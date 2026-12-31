@@ -40,7 +40,6 @@
 - a type that extends a conditional trait at itself overflows the stack in the checker: `trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }`, `object InCell extends { Shown, Celled[\InCell\] }`. Whether `InCell` extends `Shown` asks the condition, and that asks the same again | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXCondExtendAtItselfCompiled.fss` | siblings: R-1825, which ended only the loops through type variables. On `d1bbbfa4ca` too; walk runs it. The repair would be in `TypeAnalyzer.condition`, where a condition that is asked already answers no; its cost has to be measured, since the open questions are part of the memo's key (`READER.md`).
 
 - a method whose own `where` clause does not hold at an instance counts there as the body of an inherited abstract method: `object Bag[\T extends Object\](t: T) extends Sized size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\](Plain)`, given as a `Sized`, runs `size` | implementation gap (checker) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereClauseMemberImplementsAbstract.test` | siblings: R-773, R-777. On `d1bbbfa4ca` too; walk runs it. Way (d) of R-773 ends it (`way-d.patch`).
-- the compiled checker reads a constraint of a functional method's `where` clause, on its type's static parameter, as a bound of the method's own, where the call writes the method's static argument: `beside[\Plain\](Bag[\Word\](Word), Plain)` for `beside[\U extends Object\](self, u: U): String where { T extends Shown }` is refused, 'The static argument Plain does not satisfy the corresponding bound Shown.' | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXFunctionalMethodWhereStaticArgument.fss` | siblings: R-1465; `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`. On `d1bbbfa4ca` too. Without the written argument it runs. Walk stops at the call of such a method, 'FTypeObject cannot be cast to class … SymbolicInstantiatedType' (R-870).
 
 ## Facts whose text changes
 
@@ -78,7 +77,7 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 
 # The object expressions rung: what the record takes over
 
-"Before" is `d944027a41`, the methods rung with `takes`' first rung taken in. The code is `1b706049d2`, with `4a8086e6cf` and `9cb7b06ed8`.
+"Before" is `d944027a41`, the methods rung with `takes`' first rung taken in. The code is `1b706049d2`, with `4a8086e6cf`, `9cb7b06ed8` and the reader's four repairs (`READER-OBJECTS.md`).
 
 ## Rows that end
 
@@ -88,11 +87,14 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 | R-1303 | An object expression that leaves an inherited abstract method without a body is refused, with its place. | `XXXObjectExpressionMembersRefused`; also `XXX6an`, of the team |
 | R-1312 | An object expression that extends a value trait is refused, 'non-value subtype of value type'. | `XXXObjectExpressionMembersRefused` |
 | R-1846 | A method of an object expression finds the others that it alone declares, also one without a result type. | `ObjectExpressions`, `ownMembers` |
+| R-1826 | `BottomType` has a run-time type below every other, `RTTIbottom` (`8f39d82e76`). So a function whose result type it is, or whose result holds it, can be made and tested. An exit out of an object expression in a generic function is such a one. | `ThrowInFunctionResult`, was `XXXThrowInFunctionResultTuple`; `ObjectExpressions`, `outOf` |
 
 ## Rows that change
 
 - **R-597** stays, for walk alone. Compiled, the program is refused, 'Invalid comprises clause', as before. Walk prints `f(S)`: `ComprisesCheck` reads declared types alone.
 - **R-405:** its part on an object expression ends: `ApiTypeExtractor` walks an object expression as an object. Its reproducer, `XXXObjectExpressionMethodTypesFromImplemented`, is `ObjectExpressionMethodTypesFromImplemented` now, so the row needs another: a function's untyped parameter, compiled, and walk's `tests/XXXTraitMethodTypesFromImplementedWalk.fss`. In the row's first field, "and an object expression's" goes.
+- **R-1445** is wider than its text: the call with its static argument written stops under walk also where only a second generic object declares the name, with no top-level function (`programs/reader-objects/We1.fss`).
+- **R-774** holds for an object expression too: a type test takes its conditional `extends` entry as holding, on both paths.
 - **R-693, R-665** stand, for walk: the same programs are refused compiled.
 - Rows that name `XXXObjExprRungS` or 'Can't compile ObjectExpr' as what stops a program: R-1303, R-1312, R-1846, in their last field.
 
@@ -103,6 +105,15 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 - under walk, a call that only a coercion makes fit counts a functional method that the object's `override` has replaced: 'Ambiguous coercion' at `m(O, k)`, for `T` with `m(self, x: Deg)` and `O extends T` with `override m(self, x: W)`, where `Deg extends W` and both take a `ZZ32` by coercion | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideBesideCoercionWalk.fss` | siblings: R-694, R-1760. Compiled it runs (`compiler_tests/OverrideOfImportedTrait`).
 - under walk, an object expression in a generic function lacks the functional methods of a generic trait that another component declares: 'Missing value: gtag in environment' at the call, for `taggedAt[\T extends Object\](t: T, k: String): G[\T\] = object extends G[\T\] gtag(self, n: ZZ32): String = k || n end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/XXXObjectExpressionImportedTraitWalk.fss` | siblings: R-648. It runs in a function without static parameters, with a trait of the same component, and compiled. Read, not tried: `FTraitOrObjectOrGeneric.finishFunctionalMethods` looks for the name at the component's top level, where only a declaration or an expression without static parameters has put it.
 - under walk, an object expression's functional method of an inherited name, at other parameters than the trait's, is not found by the expression's own methods: 'Failed to find any matching overload' at `size(self, k)`, for `object extends Pile size(self): ZZ32 = n; size(self, k: ZZ32): ZZ32 = k + n; grown(self, k: ZZ32): ZZ32 = size(self, k) end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" ("only with a name that is already declared by one of its supertraits") | `ProjectFortress/tests/XXXObjectExpressionFunctionalOverloadWalk.fss` | the row above. A declared object's runs, and so does this one compiled.
+
+- under walk, a compound assignment to a tuple of left sides applies the operator to each pair of elements, a wrong answer without a word: `(a, b) += (10, 20)` with a `+` on pairs gives `11 22`, and compiled `21 12` | implementation gap (walk) | `basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/tests/XXXCompoundAssignTupleOperatorWalk.fss` | `DesugaringVisitor.forAssignment` takes the tuple apart before it applies the operator. With the repair, a program that has no `+` on tuples is refused, as it is compiled; walk runs such programs today.
+- a generic functional method that overrides one of a trait with another number of static parameters stopped the checker, 'Number of args does not equal number of parameters in StaticTypeReplacer', and with as many in another order it was refused | FIXED, `f8247e02cd` | implementation gap (checker) | `basic/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/GenericTraitFunctionalMethodOverride.fss`
+- under walk, an object expression lacked a static parameter that only it names, 'Missing type m', and each size that a type names | FIXED, `a2b3b228ce` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/ObjectExpressionStaticParametersWalk.fss` | siblings: R-665, R-693
+- under walk, a compound assignment to a field evaluated its receiver twice | FIXED, `59ec8db63c` | implementation gap (walk) | `basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/tests/CompoundAssignReceiverOnceWalk.fss`
+
+**Not to be opened where `takes` lands too.** The defect behind this expected failure is ended by `takes`' `Signature`; the test passes there and is promoted (`0c975024fd` on `probe/together-2`):
+
+- the compiled checker reads a constraint of a functional method's `where` clause, on its type's static parameter, as a bound of the method's own, where the call writes the method's static argument: `beside[\Plain\](Bag[\Word\](Word), Plain)` for `beside[\U extends Object\](self, u: U): String where { T extends Shown }` is refused, 'The static argument Plain does not satisfy the corresponding bound Shown.' | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXFunctionalMethodWhereStaticArgument.fss` | siblings: R-1465; `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`. On `d1bbbfa4ca` too. Without the written argument it runs. Walk stops at the call of such a method, 'FTypeObject cannot be cast to class … SymbolicInstantiatedType' (R-870).
 
 ## Facts whose text changes
 
@@ -120,6 +131,7 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 - `references/compiler.md`, the point '... should be a subtype of the ...': its last sentence goes ("In an object expression, test the rule with a `typecheck` test, as …"). `XXXObjectExpressionGetterReturnType` stays as it is.
 - `references/revival-changes.md`, "Write every parameter type": "A trait's or object's method also takes it" becomes "A method of a trait, an object or an object expression also takes it", and the sentence "The compiled checker refuses an object expression's untyped parameter, also where an inherited abstract method gives its type." goes.
 - `references/sources.md`: the lines that give the sources of these, and the one that names `compiler_tests/XXXObjExprRungS`.
+- `references/tests-writing.md`, "Writing an `XXX` test", and `references/sources.md` name `compiler_tests/XXXThrowInFunctionResultTuple.test` as the example of the key `run_err_contains`. It is a plain test now. `compiler_tests/XXXBoolParameterAsValueCompiled.test` has the key too.
 - New, for `references/compiler.md`: "An object expression is compiled as an object: `ObjectExpressions` names it before the check and lifts it after. A message names it by its place, `object expression at 19:12`."
 
 ## The team's pieces that go, and where their ideas live on (P-210)

@@ -159,7 +159,7 @@ I tried both as patches on this branch's end, `way-a.patch` and `way-d.patch`, o
 **Defects near it, on today's code as well,** each with an expected failure in `compiler_tests/` and a draft row in `record.md`:
 
 - **A member whose clause fails counts as an implementation.** `object Bag[\T\](t: T) extends Sized  size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\]` runs `size` as a `Sized` (`WhereClauseMemberImplementsAbstract.test`). (d) ends this, and (a) leaves it open.
-- **A generic functional method with a clause on its type's parameter** is refused where a call writes its static argument (`XXXFunctionalMethodWhereStaticArgument`). Without the written argument it runs. Beside it stands `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`: a clause that names one of two parameters of the type. Both would be mended with (d).
+- **A generic functional method with a clause on its type's parameter** is refused where a call writes its static argument (`XXXFunctionalMethodWhereStaticArgument`). Without the written argument it runs. With `takes` the call is accepted, and the test is promoted there. Beside it stands `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`: a clause that names one of two parameters of the type. Both would be mended with (d).
 
 Walk does not read a member's clause at a dotted call (R-777), so it runs `ImplNarrow`. After the switch-over the checker refuses that on both paths.
 
@@ -237,6 +237,9 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 | `1b706049d2` | the code, with the deletions |
 | `dab0b900fa` | the merge of `wip/read-members`, the methods rung as its reader left it |
 | `5e29d095b0` | tests of what the reader asked to be tried, and two expected failures of walk |
+| `267b5fb9d2` to `dffbf5dbba` | the reader of this rung: four repairs, each behind its test, one more expected failure of walk, and the account, `READER-OBJECTS.md` |
+
+**The two rungs end here,** at the commit that brings this sentence: a batch that takes them without the third rung (a member's own `where` clause) takes this commit. It follows the reader's last one, `dffbf5dbba`, and nothing of the third rung is before it.
 
 **What it leans on.** On the methods rung, with the reader's commits: `AbstractMethodChecker`, `OverloadingChecker` and `Thunker` read the table there, and so they need no word on object expressions. Without that rung it would be written over the older listing of a declared object's methods, which knows an object by its name too. I did not try that. On `takes` it does not lean: of its changes only one line of `OverloadingChecker.toMethodArrows` meets a line of `takes`, the receiver of a declaration. On `ab98b56e49`, the methods rung before `takes`, `git merge-tree` gives that one conflict in the code, and that side's lines are right as they stand. I did not build it there.
 
@@ -271,6 +274,12 @@ The tests are in `compiler_tests/ObjectExpressions.fss`.
 **An object expression over traits of another component:** generic ones, with an abstract method, a getter, a functional method with an override, and a supertrait under a condition. It compiles and runs with both libraries, at four threads and at one, and it is in `OverrideOfImportedTrait` now (`reed`, `reedOf`). Walk stops at one of these programs, below.
 
 **An object expression that extends a type under a condition** was wrong in two ways in the rung's first form, and I met it only in the trial for R-773. `object extends { Shape, Load[\T\] where { T extends Heavy } }` had the type `Load[\T\]` also where the condition does not hold. So a wrong use was refused as "a defect of the compiler", and so was a right one of `Shape`. And an expression inside such an expression did not know the condition. Now it has the types whose conditions hold at its place, as `basic/trait-parameters.tex`, "Where Clauses", says of a declared type (`4a8086e6cf`; `ObjectExpressions`, `loaded`). At run time a type test still takes such an entry as holding, which is R-774, on both paths.
+
+## Its reader
+
+`READER-OBJECTS.md` is the account. It found four faults, all older than the rung, and mended them. An exit out of an object expression died in every generic function, since `BottomType` had no run-time type (this ends R-1826). A generic functional method that overrides one in a type with other static parameters stopped the checker. Under walk, an object expression lacked a static parameter that only it names, and a compound assignment to a field evaluated its receiver twice.
+
+**After the merge I built both libraries from these sources and compared their class files** with those of `d1bbbfa4ca`. Of the prelude's 588 none differs, and of the one library's 3544 the same five as before the reader's repairs ("What was run").
 
 ## How each test fails before it
 
