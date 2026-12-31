@@ -195,11 +195,14 @@ public class FnNameInfo {
 
     /**
      * The function that a method with static parameters is the closure of: self is its first
-     * parameter, at the type that the call gives it, its first static parameter.
+     * parameter, at the type that the call gives it, its first static parameter, and a varargs
+     * parameter its last, at the type of the array that it takes.
      */
     FnNameInfo convertGenericMethodToClosureDecl() {
-        List<Type> param_types = parameterCount == 1 ? Useful.list(paramType)
-            : NodeUtil.isVoidType(paramType) ? Collections.<Type>emptyList() : ((TupleType) paramType).getElements();
+        Type taken = paramType instanceof TupleType && ((TupleType) paramType).getVarargs().isSome()
+            ? NamingCzar.varargsDomainAsArray((TupleType) paramType) : paramType;
+        List<Type> param_types = parameterCount == 1 ? Useful.list(taken)
+            : NodeUtil.isVoidType(taken) ? Collections.<Type>emptyList() : ((TupleType) taken).getElements();
         if (self != Naming.NO_SELF)
             param_types = new DeletedList<Type>(param_types, self);
         param_types = new InsertedList<Type>(param_types, 0,

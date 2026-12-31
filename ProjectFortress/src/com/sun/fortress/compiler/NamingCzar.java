@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -771,6 +772,18 @@ public class NamingCzar {
 
         public void take(String nameAtInstance) {
             taken.add(nameAtInstance);
+        }
+
+        private final Set<Functional> chosen = Collections.newSetFromMap(new IdentityHashMap<Functional, Boolean>());
+
+        /** A dispatch method or class of the scope chooses among f and others. */
+        public void choosesAmong(Functional f) {
+            chosen.add(f);
+        }
+
+        /** The declarations among which the scope's dispatch methods and classes choose. */
+        public Set<Functional> chosen() {
+            return chosen;
         }
 
         /**

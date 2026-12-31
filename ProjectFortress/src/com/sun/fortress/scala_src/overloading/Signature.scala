@@ -171,6 +171,12 @@ final class Signature private (val staticParams: List[StaticParam],
     case _ => domain
   }
 
+  /** The domain with a functional method's self in its place at the type t. */
+  def withSelfAt(t: Type): Type = self match {
+    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, t), varargs, keywords)
+    case _ => domain
+  }
+
   /**
    * The domain without self, a varargs parameter read as one parameter of its type: one of the
    * expansions of a varargs declaration, by which some checks still know it.
@@ -407,12 +413,17 @@ object Signature {
                     p.isAbsorbsParam, p.getKind, true)
 
   /** Whether some tuple of n values, () for none, can be of the type. A type parameter's bound may still refuse it. */
-  private def canHoldTuple(t: Type, n: Int): Boolean = t match {
-    case STupleType(_, es, varargs, _) => if (varargs.isDefined) n >= es.size else n == es.size
+  private def canHoldTuple(t: Type, n: Int): Boolean = canHoldTuple(t, Some(n))
+
+  /** Whether some value of the type can be a tuple, or (). */
+  def canHoldTuple(t: Type): Boolean = canHoldTuple(t, None)
+
+  private def canHoldTuple(t: Type, n: Option[Int]): Boolean = t match {
+    case STupleType(_, es, varargs, _) => n.forall(k => if (varargs.isDefined) k >= es.size else k == es.size)
     case SIntersectionType(_, es) => es.forall(canHoldTuple(_, n))
     case SUnionType(_, es) => es.exists(canHoldTuple(_, n))
     // the library's Index holds the tuples of indices (P-156)
-    case STraitType(_, name, _, _) => n > 0 && name.getText == WellKnownNames.indexTypeName
+    case STraitType(_, name, _, _) => n.forall(_ > 0) && name.getText == WellKnownNames.indexTypeName
     case _: AnyType | _: TypeVariable | _: UnknownType => true
     case _ => false
   }

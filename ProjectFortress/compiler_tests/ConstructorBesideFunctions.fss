@@ -1,0 +1,66 @@
+(** The constructor of an object is a declaration of its name like any other
+    (Specification/basic/objects.tex, "Object Declarations"): a call chooses
+    among it and the functions of that name by the values it hands over
+    (Specification/basic/overloading.tex, "Overloading Resolution"). *)
+component ConstructorBesideFunctions
+export Executable
+
+trait Shown
+    shown(): String
+end
+object Plain(s: String) extends Shown
+    shown() = s
+end
+trait Shape end
+object Dot extends Shape end
+
+(* the object below a function *)
+object Foo(x: ZZ32) extends Shown
+    shown() = "object"
+end
+Foo(a: Any): Shown = Plain("function")
+
+(* a generic object below a function, and beside one of two values *)
+object Bax[\T extends Shape\](x: T) extends Shown
+    shown() = "generic object"
+end
+Bax(a: Any): Shown = Plain("function")
+Bax(a: Any, b: Any): Shown = Plain("two values")
+
+(* the object below a generic function *)
+object Ring(n: ZZ32) extends Shown
+    shown() = "object"
+end
+Ring[\T\](x: T): Shown = Plain("generic function")
+
+fooOf[\T\](x: T): Shown = Foo(x)
+baxOf[\T\](x: T): Shown = Bax(x)
+baxAt[\T extends Shape\](x: T): Shown = Bax[\T\](x)
+ringOf[\T\](x: T): Shown = Ring(x)
+
+check(is: String, should: String, what: String): () =
+    if is =/= should then fail("" || is || " =/= " || should || "; " || what) end
+
+run(): () = do
+    n: Any = 3
+    dot: Any = Dot
+    check(Foo(3).shown(), "object", "the object, called at its own type")
+    check(Foo("a").shown(), "function", "the function beside the object")
+    check(Foo(n).shown(), "object", "a ZZ32 held at Any")
+    check(fooOf[\Any\](3).shown(), "object", "from a generic function")
+    check(fooOf[\String\]("a").shown(), "function", "a String from a generic function")
+    check(Bax(Dot).shown(), "generic object", "the generic object, called at its own type")
+    check(Bax(dot).shown(), "generic object", "a Dot held at Any")
+    check(Bax(3).shown(), "function", "the function beside the generic object")
+    check(Bax(3, 4).shown(), "two values", "two values")
+    check(baxOf[\Any\](Dot).shown(), "generic object", "the generic object from a generic function")
+    check(baxOf[\ZZ32\](3).shown(), "function", "a ZZ32 from a generic function")
+    check(baxAt[\Dot\](Dot).shown(), "generic object", "the static argument written")
+    check(Ring(3).shown(), "object", "the object below a generic function")
+    check(Ring("a").shown(), "generic function", "a String")
+    check(Ring(n).shown(), "object", "a ZZ32 held at Any, beside a generic function")
+    check(ringOf[\Any\](3).shown(), "object", "a ZZ32 from a generic function")
+    println("PASS")
+end
+
+end
