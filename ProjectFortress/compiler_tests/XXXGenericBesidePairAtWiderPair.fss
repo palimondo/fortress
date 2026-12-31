@@ -1,0 +1,26 @@
+(* A generic declaration that returns its type parameter, beside a declaration of a pair of an object type that returns such a pair: a call at a wider pair type runs the one of the pair where its value is one, and has the wider type (overloading.tex, section "Overloading Resolution"; types-vals-vars.tex, section "Tuple Types"). *)
+component XXXGenericBesidePairAtWiderPair
+export Executable
+
+object Circle end
+
+object Runs
+  var last: String = ""
+end
+
+ident[\T\](x: T): T = do Runs.last := "generic"; x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do Runs.last := "pair"; x end
+
+atAnys(p: (Any, Any)): String = do
+    q: (Any, Any) = ident(p)
+    Runs.last
+  end
+
+run(): () = do
+  println("REACHED")
+  assert(atAnys(("s", Circle)), "generic", "a String and a Circle")
+  assert(atAnys((Circle, Circle)), "pair", "two Circles")
+  println("PASS")
+end
+
+end
