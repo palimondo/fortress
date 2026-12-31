@@ -1,0 +1,16 @@
+month
+  2026-08         271 messages   110 name a fault   41 %
+  2026-09         995 messages   302 name a fault   30 %
+  2026-10         941 messages   336 name a fault   36 %
+  2026-11         850 messages   339 name a fault   40 %
+  2026-12        1407 messages   492 name a fault   35 %
+half month
+  2026-08 16-     271 messages   110 name a fault   41 %
+  2026-09 1-15    204 messages    64 name a fault   31 %
+  2026-09 16-     791 messages   238 name a fault   30 %
+  2026-10 1-15    528 messages   163 name a fault   31 %
+  2026-10 16-     413 messages   173 name a fault   42 %
+  2026-11 1-15    442 messages   152 name a fault   34 %
+  2026-11 16-     408 messages   187 name a fault   46 %
+  2026-12 1-15    575 messages   187 name a fault   33 %
+  2026-12 16-     832 messages   305 name a fault   37 %
