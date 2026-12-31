@@ -135,6 +135,7 @@ def world(repo):
             result(203, at(22, 5), 'r1', '# Rules\n\n**Where the brief** and the `skill` differ,\nthe brief holds.', by=202),
             answer(204, at(26), use('r2', 'Bash', command="python3 - <<'EOF'\np='explorations/rule.md'\ns=open(p).read()\nopen(p,'w').write(s.replace('x', '%s'))\nEOF\ngit commit -q -m 'The rule in other words' -- explorations/rule.md && git log -1 --format=%%h" % NEWER, description='Word it anew')),
             result(205, at(26, 40), 'r2', second[:9], by=204),
+            {'type': 'attachment', 'uuid': uid(207), 'timestamp': at(26, 50), 'attachment': {'type': 'queued_command', 'prompt': 'Say when it is on main.', 'origin': {'kind': 'coordinator'}}},
             answer(206, at(27), text('Done: it is worded anew, and it is on main.'), stop='end_turn')]),
         CLONE: (dict(agentType='fork', description='Look into the cellar', toolUseId='c5'), [
             dict(answer(15, at(45), use('c5', 'Agent', description='Look into the cellar', subagent_type='fork', prompt='You are a clone. Look into the cellar.'))),
@@ -224,6 +225,7 @@ def main():
         check('a line of a file on main', '§ "Nothing."' in ask('down', 'explorations/rule.md:3') or ask('down', 'explorations/rule.md:3'), True)
         told_of = ask('up', 'Seven of nine lanterns in the cellar had lost their wick, says the clone.')
         check('from the coordinator\'s own words up to nobody\'s report, since none came', 'first typed by the coordinator' in told_of)
+        check('a message that came while an agent worked stands above what it wrote next', 'Say when it is on main.' in ask('up', rec(206)) and 'Say when' not in ask('origin', NEWER))
         whole = ask('agent', READER)
         check('an agent: its launch, what it had, wrote and committed', all(x in whole for x in (rec(7), 'explorations/rule.md', second[:10], rec(8))))
         check('... and what went on', FINDING.split()[0] not in ask('agent', WORKER) and 'received by the coordinator' in ask('agent', WORKER))

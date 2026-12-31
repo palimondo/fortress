@@ -386,6 +386,10 @@ class Trace:
     def chain(self, a, ts=None):
         """The launches above an agent, up to the curator's message."""
         copied = set()
+        later = [x for x in self.joints(a, 'told')[1:] if x['ts'] < ts][-1:] if ts and a['kind'] != 'coordinator' else ()
+        for x in later:
+            n = self.x.one('select n from records where rec = ? and agent = ?', x['rec'], a['n'])
+            self.line('  ^', stamp(x['ts']), x['rec'], 'the last message sent to it before that:', '"%s"' % clip(self.texts(n), 200) if n else '')
         while a and a['kind'] != 'coordinator':
             above, rec, at, sure = self.told_by(a)
             if not above:
