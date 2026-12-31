@@ -24,6 +24,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SExprUtil._
@@ -1863,22 +1864,23 @@ trait Functionals { self: STypeChecker with Common =>
       return None
     }
 
-    // A method whose where clause constrains its trait's or object's static
-    // parameter applies only where the receiver's static argument meets the
+    // A method, getter or setter whose where clause constrains its trait's or object's
+    // static parameter applies only where the receiver's static argument meets the
     // constraint. Each method comes instantiated at the receiver, its self
     // type at the arguments that its original's self type gives the trait's
     // parameters. A constraint whose bound names the method's own static
     // parameters or where-clause variables is not read here.
     import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.substitute
-    def unmetWhere(m: Method): Option[(Type, Type)] = (m, m.originalMethod) match {
-      case (d: DeclaredMethod, o: DeclaredMethod) => toOption(o.ast.getHeader.getWhereClause) match {
+    def unmetWhere(m: Method): Option[(Type, Type)] = {
+      val o = m.originalMethod
+      Signature.whereClauseOf(o) match {
         case Some(SWhereClause(_, bindings, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) =>
           def selfArgs(st: Option[SelfType]): Option[List[StaticArg]] = st match {
             case Some(STraitSelfType(_, STraitType(_, _, as, _), _)) => Some(as)
             case _ => None
           }
           val params = toListFromImmutable(o.traitStaticParameters)
-          val args = selfArgs(toOption(d.selfType)).getOrElse(return None)
+          val args = selfArgs(toOption(m.selfType)).getOrElse(return None)
           if (args.size != params.size) return None
           val own = (toListFromImmutable(o.staticParameters).map(_.getName.getText) ++
                      bindings.map(_.getName.getText)).toSet
@@ -1907,7 +1909,6 @@ trait Functionals { self: STypeChecker with Common =>
           }.headOption
         case _ => None
       }
-      case _ => None
     }
     val unmet = arrowsAndSchemataAndMethods.map(a => unmetWhere(a._3))
     if (unmet.exists(_.isDefined)) {

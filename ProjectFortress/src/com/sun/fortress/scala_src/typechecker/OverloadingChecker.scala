@@ -506,7 +506,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * parameter type of an explicit setter (declarations.tex, "Reach and Scope of
      * Declarations"); an implicit one has the field's type. A setter that its getter's type
      * refuses is reported by checkSetters alone. The types are read as ti's members are
-     * checked, under its where clause.
+     * checked, under its where clause, and an accessor's under its own too.
      */
     private def checkFieldAccessors(ti: TraitIndex): Unit = {
             val decl = ti.ast.asInstanceOf[TraitObjectDecl]
@@ -518,14 +518,16 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                 case _ => Nil }
             for ( f <- fields ; fieldType <- toOption(NU.optTypeOrPatternToType(f.getIdType)) ) {
                 val name = f.getName
+                def fits(accessor: JavaFunctional, t: Type, s: Type) =
+                  analyzer.extend(Nil, Signature.whereClauseOf(accessor)).lteq(t, s)
                 def mustBe(what: String) =
                   "The type of the field " + name + ", " + fieldType + ", must be " + what + " with the same name, "
                 for ( getter <- Option(ti.getters.get(name)) ; if getter.fnDecl.isSome ;
-                      returnType <- toOption(getter.getReturnType) ; if ! analyzer.lteq(fieldType, returnType) )
+                      returnType <- toOption(getter.getReturnType) ; if ! fits(getter, fieldType, returnType) )
                     returnTypeError(getter.getSpan,
                           mustBe("a subtype of\n    the return type of a getter") + returnType + ".")
                 for ( setter <- Option(ti.setters.get(name)) ; if setter.fnDecl.isSome && setterFitsGetter(ti, name) ;
-                      paramType <- setterParameterType(ti, name) ; if ! analyzer.lteq(paramType, fieldType) )
+                      paramType <- setterParameterType(ti, name) ; if ! fits(setter, paramType, fieldType) )
                     error(setter.getSpan,
                           mustBe("a supertype of\n    the parameter type of a setter") + paramType + ".")
             }

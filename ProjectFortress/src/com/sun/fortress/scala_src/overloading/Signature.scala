@@ -315,6 +315,7 @@ object Signature {
     case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
     case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
     case d: Coercion => toOption(d.ast.getHeader.getWhereClause)
+    case g: FieldGetterOrSetterMethod => toOption(g.fnDecl).flatMap(d => toOption(d.getHeader.getWhereClause))
     case _ => None
   }
 
