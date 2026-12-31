@@ -13,7 +13,7 @@ Each test was seen to fail first, in the way that its commit says.
 | | what went wrong | seen | repair | test |
 |---|---|---|---|---|
 | 1 | A generic declaration of one parameter, beside a generic one of another number of parameters, at a value of the type `Any`: the arm wrote its static argument over the list of the values. | `VerifyError: Bad type on operand stack in arraylength` | `6cad1c8ea9` | `PairAtAnyTwoParameters` (`76df363955`) |
-| 2 | A type parameter with two unrelated bounds, `both[\T extends {A, B}\](x: T, y: T)` beside `both(x: Any, y: Any)`: the less specific declaration ran, **silently**. Since `5692e80f02`, one that no value names ran at the type of `()`, so `Box[\T\]` was a `Box[\()\]`, silently too. | `FAIL: any =/= both` | `37b08d9ab8` | `XXXIntersectionInstanceInDispatch`, and its Link (`3976ee3505`) |
+| 2 | A type parameter with two unrelated bounds, `both[\T extends {A, B}\](x: T, y: T)` beside `both(x: Any, y: Any)`: the less specific declaration ran, **silently**. One that no value names ran at the type of `()` (`5692e80f02`, as before the branch), so its `Box[\T\]` was of a wrong type, silently too. | `FAIL: any =/= both` | `37b08d9ab8` | `XXXIntersectionInstanceInDispatch`, and its Link (`3976ee3505`) |
 | 3 | Of an open number of values, `takes[\T extends Shape\](a: ZZ32, fs: (T -> ZZ32)...)`, only the first ones and the last had a say in `T`: a wrong instance, **silently**. | `at Shape =/= at Circle` | `37b08d9ab8` | `OneLibraryVarargsPairChoice` (`c3668182f1`) |
 | 4 | A pair or `()` held at `Any`, where the declaration that the call names has a varargs parameter: the less specific declaration ran, **silently**. Without a varargs parameter the probe does it right. | `Any... 1 =/= ZZ32... 1` | `e854bd24c5` | `OneLibraryVarargsOneArgument` (`8d3cb41fb0`) |
 | 5 | A varargs parameter of a tuple or arrow type without static parameters, `(ZZ32, String)...`. | `NoSuchFieldError: ... RTTI` | `ede938a173` | `OneLibraryVarargsPairChoice` |
@@ -32,7 +32,7 @@ This changes two sentences of the worker's: DESIGN.md, "The dispatch would die t
 
 ## Older gaps, not of the probe
 
-The old code does the same in each. For the first five I found no row by the words of their messages.
+The old code does the same in each. I searched the ledger for the words of the messages and for `n = m`, and found no row.
 
 | program | compiled | walk |
 |---|---|---|
