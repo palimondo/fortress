@@ -1,0 +1,47 @@
+(* Methods whose where clause introduces a variable, dotted and functional: a declaration of the same parameter types, its variable of another name, replaces the inherited one, one with the modifier override and wider parameter types overrides it, and each defines an abstract one, in an object and in an object expression (trait-parameters.tex, section "Where Clauses"; traits.tex, section "Method Declarations"). *)
+component WhereVariableMemberReplacedCompiled
+export Executable
+
+trait X[\nat n\] end
+object O extends { X[\3\] } end
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+
+trait A
+  m[\U\](u: U): ZZ32 where [\nat n\] { U extends {X[\n\]} } = 1
+  f[\U\](self, u: U): ZZ32 where [\nat n\] { U extends {X[\n\]} } = 10
+  a[\U\](u: U): ZZ32 where [\nat n\] { U extends {X[\n\]} }
+end
+object B extends A
+  m[\V\](u: V): ZZ32 where [\nat k\] { V extends {X[\k\]} } = do y: X[\k\] = u; 20 + sizeOfX(y) end
+  f[\V\](self, u: V): ZZ32 where [\nat k\] { V extends {X[\k\]} } = do y: X[\k\] = u; 30 + sizeOfX(y) end
+  a[\V\](u: V): ZZ32 where [\nat k\] { V extends {X[\k\]} } = do y: X[\k\] = u; 40 + sizeOfX(y) end
+end
+object C extends A
+  override m[\V\](u: V): ZZ32 = 50
+  override f[\V\](self, u: V): ZZ32 = 60
+  override a[\V\](u: V): ZZ32 = 70
+end
+made(): A = object extends A
+    m[\V\](u: V): ZZ32 where [\nat k\] { V extends {X[\k\]} } = do y: X[\k\] = u; 80 + sizeOfX(y) end
+    a[\V\](u: V): ZZ32 where [\nat k\] { V extends {X[\k\]} } = do y: X[\k\] = u; 90 + sizeOfX(y) end
+  end
+
+run(): () = do
+  assert(B.m(O), 23, "a dotted method, replaced")
+  assert(f(B, O), 33, "a functional method, replaced")
+  assert(B.a(O), 43, "an abstract method, defined")
+  assert(C.m(O), 50, "a dotted method, overridden at wider parameter types")
+  assert(f(C, O), 60, "a functional method, overridden at wider parameter types")
+  assert(C.a(O), 70, "an abstract method, overridden at wider parameter types")
+  b: A = B
+  assert(b.m(O), 23, "replaced, called at the trait")
+  assert(f(b, O), 33, "a functional method, replaced, called at the trait")
+  assert(b.a(O), 43, "defined, called at the trait")
+  e = made()
+  assert(e.m(O), 83, "replaced in an object expression")
+  assert(f(e, O), 10, "inherited by an object expression")
+  assert(e.a(O), 93, "defined in an object expression")
+  println("PASS")
+end
+
+end
