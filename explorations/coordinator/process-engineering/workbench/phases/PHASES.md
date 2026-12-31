@@ -7,7 +7,7 @@
 - **The whole talk has its phases now,** 18 August to 31 December: 110 phases in 47 rounds, and 384 places where the curator was pleased. They cost 5.06 dollars and seven minutes.
 - **They are sound as a map, and not as a history.** All 20 turns drawn at random hold what is said of them. All sixteen rounds that a worker had found without the lens show in it, each by a trigger that sets a phase off or turns it. But 51 of the 82 phases on the way of working have no end, and a phase that lasts for weeks swallows what lies in it.
 - **Seven questions were answered from the lenses,** in some 25 searches and with one search for words (`../../next-steps-2026-12-31/seven-questions.md`). The lens `way` and the new `pleased` carried furthest, and not the phases.
-- **The backup carries what readers made,** `phases`, `pleased`, `way`, `mistakes` and `agreements`, since 31 December, 08:22. `events` stays on this machine: a script makes it anew in four seconds, and a stored copy hides what came after it.
+- **The backup carries what readers made,** `phases`, `pleased`, `way`, `mistakes` and `agreements`, since 31 December, 08:22. `events` is not stored: `map.py` works it out at each call, in some five seconds, since a stored copy hid what came after it.
 
 ## All lenses, and what each answers
 
@@ -21,11 +21,14 @@ Beside `conversation/`, in `/home/user/fortress-transcripts-blinded/workbench/`.
 - `way` (4,554 questions and objections of the curator's): what set each off, in twelve kinds of situation, what he saw and asked for, what was found, and what he did then.
 - `mistakes` (2,605, in twelve kinds, with the message that went wrong), `agreements` (902, with what became of each and at which step it fell).
 
+Worked out at each call: `events` (script), below.
+
 On trial, on this machine alone:
-- `events` (script): below.
 - `across` (reader): ties between weeks for 80 of 261 matters; 66 of 100 right, 29 half (`../reading-blocks/ACROSS.md`).
 - `entries`, `screens` (scripts): the places that name an entry of the record; the usage screens.
 - From the pilots of 24 December, five parts each, of no more use: `failures`, `failure-kinds`, `questions`, `moves`, `kept-back`, `reading-*`.
+
+**How far each reaches:** `annotations`, `glosses` and the lenses of a script grow with the talk. The others that readers made end at their last run: `across`, `way`, `mistakes` and `agreements` on 25 December, `phases` and `pleased` on 31 December, about 08:00. Whoever runs one again writes the new date here.
 
 ## The new lenses
 
