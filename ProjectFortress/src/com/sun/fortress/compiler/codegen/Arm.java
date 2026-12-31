@@ -192,11 +192,9 @@ public final class Arm {
         return false;
     }
 
-    /** What fixes the argument of the static parameter sp. */
-    public Unknown unknown(StaticParam sp) {
-        for (Unknown u : unknowns)
-            if (u.parameter == sp) return u;
-        throw new CompilerError("No static parameter of this arm: " + sp);
+    /** The local that takes the argument of the declaration's static parameter at the place i. */
+    public int argument(int i) {
+        return unknowns.get(unknowns.size() - 1 - i).local;
     }
 
     /* What fixes each of statics, the last first, since a bound names the parameters before its

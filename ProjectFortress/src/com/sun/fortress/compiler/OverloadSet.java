@@ -1379,7 +1379,7 @@ members.get(0) + "\n" +
                    
                    //store parameters into array
                    for(int k = 0; k < staticParams.size(); k++) {
-                       int index = arm.unknown(staticParams.get(k)).local;
+                       int index = arm.argument(k);
                        mv.visitLdcInsn(k); //index is the static param number
                        mv.visitVarInsn(Opcodes.ALOAD, index);
                        mv.visitInsn(Opcodes.AASTORE);                       
@@ -1395,7 +1395,7 @@ members.get(0) + "\n" +
                     
                     //load parameter RTTIs
                     for(int k = 0; k < staticParams.size(); k++) {
-                        int index = arm.unknown(staticParams.get(k)).local;
+                        int index = arm.argument(k);
                         mv.visitVarInsn(Opcodes.ALOAD, index);                      
                     }
                     
