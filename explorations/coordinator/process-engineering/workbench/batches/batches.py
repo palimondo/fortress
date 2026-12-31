@@ -9,10 +9,11 @@ changes nothing.
   batches.py --parts [PART]          the shortest form: what changed in each part of Fortress, month by month, in a few lines with their rungs
   batches.py --list FILTER ...       the changes that fit all filters, a line each, by batch
   batches.py --file NAME [--in M]    who changed a file, or in it the methods that fit the pattern M, and why each time
-  batches.py --ties [mends]          what repaired, replaced or finished an earlier change of ours: mends, replaces, finishes
+  batches.py --ties [mends]          what repaired, replaced or finished an earlier change of ours, as the sources say it: mends, replaces, finishes.
+                                     The filters below hold too. A rung (31/F) also shows whose lines it rewrote, by git
   batches.py --row R-1796 | --entry P-204 | --commit HASH      from an entry of the record, or a commit, to its rung
 
-FILTER: words, as a pattern over a change's sentences, topics, files and its rung's title ("numeral", "getter|setter"); --part PART; --topic TOPIC;
+FILTER: words, as a pattern over a change's sentences, topics, files and methods ("numeral", "getter|setter"); --part PART; --topic TOPIC;
 --effect EFFECT; --seen walk|compiled|both; --from 2026-10 and --to 2026-11, days or months; --batch 40 or 39-41. With them:
   --long      each change with its full sentences          --by topic|part|effect|month    grouped so, in place of by batch
   --count     only how many, by part and month
@@ -35,7 +36,7 @@ def key(b):
 
 class Lens:
     def __init__(self):
-        self.D = [json.load(open(LENS + f)) for f in sorted(os.listdir(LENS)) if f.endswith('.json') and f != 'parts.json']
+        self.D = [json.load(open(LENS + f)) for f in sorted(os.listdir(LENS)) if f.endswith('.json') and f not in ('parts.json', 'faults.json')]
         self.U = {}                                                       # unit -> (its record, its batch)
         for d in self.D:
             for u in d['units']:
@@ -44,7 +45,15 @@ class Lens:
         self.D.sort(key=lambda d: (first(d), key(d['batch'])))
         self.B = {d['batch']: d for d in self.D}
         self.first = first
+        self.of = {h[:9]: u['unit'] for u, d in self.U.values() for h in u['commits']}
         self._rows = None
+
+    def over(self, u, most=6):
+        """Whose lines a unit deleted or rewrote, by git blame: "46/A 126, 41/C 55"."""
+        n = collections.Counter()
+        for h, k in u.get('over', {}).items():
+            n[self.of.get(h[:9], h)] += k
+        return ', '.join('%s %d' % x for x in n.most_common(most))
 
     # ---- the changes, each with the unit and the parts in which it lies
     def changes(self):
@@ -57,14 +66,30 @@ class Lens:
                     P = list(dict.fromkeys(map(part, at))) or (['tests'] if u['tests'] and not u['files'] else list(dict.fromkeys(map(part, u['files'])))[:1] or ['tools'])
                     yield dict(c, unit=u['unit'], u=u, batch=d['batch'], date=u['date'], parts=P)
 
+    def within(self, b, wanted):
+        """Whether a batch is the one wanted, or lies in a stretch such as 39-41, whose last number takes its later runs in."""
+        if not wanted or b == wanted:
+            return True
+        lo, _, hi = wanted.partition('-')
+        return bool(hi) and wanted not in self.B and key(lo) <= key(b) and key(b)[0] <= key(hi)[0]
+
+    def faults(self):
+        """[(the unit that closed a row, its batch, whose units wrote the row's faulty lines, the row)], from lens/faults.json, by date."""
+        F, rows = json.load(open(LENS + 'faults.json')) if os.path.exists(LENS + 'faults.json') else {}, self.rows()
+        for d in self.D:
+            for u in d['units']:
+                for r in self.closed(u):
+                    by = [x for x in dict.fromkeys(self.of.get(h[:9], '') for h in F.get(str(r), {})) if x and x != u['unit']]
+                    if by and rows[r]['fixed'] and any(h.startswith(rows[r]['fixed'][:9]) for h in u['commits']):
+                        yield u, d, by, r
+
     def pick(self, a):
-        rx = re.compile('|'.join('(?=.*%s)' % w if False else w for w in [' '.join(a.words)]) if a.words else '', re.I)
-        lo, hi = (a.batch.split('-') * 2)[:2] if a.batch and not a.batch[-1].isalpha() and '-' in a.batch and a.batch not in self.B else (None, None)
+        rx = re.compile(' '.join(a.words), re.I)
         for c in self.changes():
-            text = ' '.join([c['short'], c['since'], ' '.join(c['topics']), ' '.join(w['file'] + ' ' + ' '.join(w['in']) for w in c['where']), c['u']['title'] or ''])
+            text = ' '.join([c['short'], c['since'], ' '.join(c['topics']), ' '.join(w['file'] + ' ' + ' '.join(w['in']) for w in c['where'])])
             if (not a.words or rx.search(text)) and (not a.part or a.part in c['parts'] or a.part == 'library' and 'prelude' in c['parts']) and (not a.topic or a.topic in c['topics']) and (not a.effect or c['effect'] in a.effect.split(',')) \
                     and (not a.seen or c['seen'] in (a.seen, 'both')) and (not a.frm or (c['date'] or '') >= a.frm) and (not a.to or (c['date'] or '9')[:len(a.to)] <= a.to) \
-                    and (not a.batch or c['batch'] == a.batch or lo and key(lo) <= key(c['batch']) and (key(c['batch'])[0] <= key(hi)[0])):
+                    and self.within(c['batch'], a.batch):
                 yield c
 
     # ---- the gap ledger
@@ -177,6 +202,8 @@ def unit(L, name):
         print('  %s +%d -%d%s' % (p.replace('ProjectFortress/src/com/sun/fortress/', ''), a, e, ': ' + ', '.join('%s %d' % x for x in list(M.items())[:14]) if M else ''))
     if len(u['files']) > 14:
         print('  and %d more' % (len(u['files']) - 14))
+    if L.over(u):
+        print('our own earlier lines that it deleted or rewrote: ' + L.over(u, 10))
     if u['tests']:
         print('tests: %d%s' % (len(u['tests']), ', ' + ', '.join(u['tests'][:30]) + (' ...' if len(u['tests']) > 30 else '')))
     for w, N in (('closed', L.closed(u)), ('opened', L.opened(u))):
@@ -189,8 +216,11 @@ def unit(L, name):
         print('decisions named: ' + ', '.join('P-%d' % n for n in u['decisions']))
     for c in L.changes():
         for e in c['earlier']:
-            if e['unit'] == name or e['unit'] and any(h.startswith(e['unit'][:9]) for h in u['commits']):
+            if e['unit'] == name or len(e['unit']) >= 7 and any(h.startswith(e['unit'][:9]) for h in u['commits']):
                 print('later: %s %s it: %s' % (c['unit'], e['how'], c['short']))
+    for v, _, by, r in L.faults():
+        if name in by:
+            print('later: %s mended a fault of its lines: %s' % (v['unit'], L.row(r)[:170]))
     print('read on: git show %s; %s' % (' '.join(u['commits']), '; '.join('%s %s' % (k, ' '.join(v) if isinstance(v, list) else v) for k, v in u['sources'].items())))
 
 
@@ -222,14 +252,24 @@ def of_file(L, name, inside, a):
 
 def ties(L, how, a):
     n = 0
+    said = collections.defaultdict(set)
     for c in L.pick(a):
         for e in c['earlier']:
             if not how or e['how'] == how:
                 n += 1
-                print('%-7s %s %s %s: %s' % (c['unit'], c['date'][5:], e['how'], e['unit'] or 'ours, not said which', c['short']))
+                said[c['unit']].add(e['unit'])
+                print('%-7s %s %s %s: %s' % (c['unit'], c['date'][5:], e['how'], e['unit'] or 'ours, and the source does not say whose; it rewrites lines of %s' % (L.over(c['u'], 3) or 'nobody'), c['short']))
                 if a.long:
                     print('          %s\n          "%s"' % (c['since'], e['words']))
-    print('%d ties' % n)
+    print('%d ties that the sources name' % n)
+    if how in ('', 'mends'):
+        print("\nRows of the gap ledger that a rung closed and whose faulty lines another of ours had written, by git; for the rows on file until 29 December:")
+        k = 0
+        for u, d, by, r in L.faults():
+            if (not a.frm or u['date'] >= a.frm) and (not a.to or u['date'][:len(a.to)] <= a.to) and L.within(d['batch'], a.batch):
+                k += 1
+                print('%-7s %s mends %s: %s' % (u['unit'], u['date'][5:], ', '.join(by[:3]), L.row(r)[:150]))
+        print('%d rows' % k)
 
 
 def parts(L, which, a):
