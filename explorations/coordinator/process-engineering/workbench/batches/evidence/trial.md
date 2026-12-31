@@ -56,4 +56,4 @@ At the prices of the interface, 31 December 2026, 08:35 to 09:50 UTC:
 | Readers tried for the batches and the parts | 182 | 15.80 |
 | **All** | **1,789** | **279.29** |
 
-32.5 million tokens read, 4.2 million written.
+32.5 million tokens read, 4.2 million written, some seven points of the week by `workbench.py --week`. Without the trials, the samples and what was read twice, a run over all of it is about 180 dollars.

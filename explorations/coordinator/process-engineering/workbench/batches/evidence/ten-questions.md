@@ -20,8 +20,8 @@
 - **Answered.** Where a rung changed a method in passing, no entry names it, and the nearest ones stand there, marked so.
 
 **4. What was climb batch 31 about?** (curator) `B 31`
-- **The lens:** four walls between the compiled path and the one library, and walk and the checker made ready for merging the number types; what still fails; that some classes which now load run another overload than walk does; the six rungs with 14 changes.
-- **By hand:** the plan, `RECORD.md` and the review say the same, the last point too (R-1038).
+- **The lens:** four walls between the compiled path and the one library, and walk and the checker made ready for merging the number types; why then; that all six rungs landed, which forms still fail, and that the merge itself was still to do; the six rungs with 13 changes.
+- **By hand:** the plan, `RECORD.md` and the review say the same. The review also warns that a class which now loads can run another overload than walk does (R-1038). That stands one level down, in `B 31/M`.
 - **Answered.**
 
 **5. What has a rung repaired that an earlier rung had brought in?** (reviewer) `B --ties mends`
