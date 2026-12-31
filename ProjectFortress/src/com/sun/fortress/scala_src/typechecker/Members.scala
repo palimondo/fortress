@@ -11,14 +11,17 @@
 
 package com.sun.fortress.scala_src.typechecker
 
+import _root_.java.util.IdentityHashMap
 import _root_.java.util.{List => JavaList}
 import scala.collection.mutable.HashMap
+import scala.collection.mutable.HashSet
 import com.sun.fortress.compiler.index.{Unit => _, _}
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.ExtendsCondition
 import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
@@ -42,9 +45,10 @@ import com.sun.fortress.scala_src.useful.STypesUtil
  * along another. It then stands behind the one that replaced it, which a lower type declares:
  * the two take the same arguments, and the lower type's is more specific by its receiver.
  *
- * What a conditional extends entry brings, a type has only where the entry's conditions hold
- * (basic/trait-parameters.tex, "Where Clauses"). So the answer is given in readings, each under
- * some of the conditions.
+ * What a conditional extends entry brings, a type has only where the entry's conditions hold, and
+ * a declaration whose own where clause states a condition on the type's static parameters only where
+ * that holds (basic/trait-parameters.tex, "Where Clauses"). So the answer is given in readings, each
+ * under some of the conditions.
  */
 class Members private (val tt: TraitType, private val index: TraitIndex, analyzer: TypeAnalyzer) {
   import Members._
@@ -78,20 +82,37 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   def all(name: IdOrOp): List[Declaration] = gathered.getOrElse(name, Nil)
   def isOwn(d: Declaration): Boolean = d._3 eq self.owner
 
-  /* The conditions x extends b, at tt, of the conditional extends entries, by their printed
-   * forms, less those that hold in tt in any case; and each type's extends entries, by the
-   * type's name, each as the name of the type that it names and its conditions. */
+  /* The conditions x extends b, at tt, of the conditional extends entries and of the declarations,
+   * by their printed forms, less those that hold in tt in any case; and each type's extends entries,
+   * by the type's name, each as the name of the type that it names and its conditions. */
   private val condition = new HashMap[String, (Type, BaseType)]()
+  /* Those that hold at no instance: tt writes the types in them, and names no static parameter there. */
+  private val never = new HashSet[String]()
   private val entries: Map[String, List[(String, Set[String])]] = above.map { case (k, a) =>
     (k, toListFromImmutable(a.index.extendsTypes).collect {
       case tw@STraitTypeWhere(_, p: TraitType, _) if above.contains(keyOf(p.getName)) =>
-        (keyOf(p.getName), (for (SWhereExtends(_, x, bs) <- KindEnv.extendsConditions(tw) ; b <- bs ;
-                                 c = (a.replacer.replaceIn(NF.makeVarType(NU.getSpan(x), x)),
-                                      a.replacer.replaceIn(b).asInstanceOf[BaseType]) ;
-                                 if !analyzer.holds(List(c))) yield {
-                              val text = c._1.toString + " extends " + c._2
-                              condition(text) = c
-                              text }).toSet) }) }
+        (keyOf(p.getName), conditionsAt(a.replacer, for (SWhereExtends(_, x, bs) <- KindEnv.extendsConditions(tw) ; b <- bs) yield
+                                                      (NF.makeVarType(NU.getSpan(x), x), b))) }) }
+
+  /* The conditions `T extends U` that the where clause of each declaration states on a static
+   * parameter of the type that declares it. tt has the declaration only where they hold
+   * (basic/trait-parameters.tex, "Where Clauses"). One whose bound names a static parameter or
+   * a variable of the declaration is left to the call. */
+  private val stated = new IdentityHashMap[Functional, Set[String]]()
+  for ((f, replacer, _) <- gathered.values.flatten ; if Signature.whereClauseOf(f).isDefined ; s <- Signature.of(f)) {
+    val own = s.staticParams.filterNot(_.isLifted).map(_.getName.getText)
+    stated.put(f, conditionsAt(replacer, s.condition.collect { case c: ExtendsCondition => (c.tested, c.bound) }.
+                                           filterNot(c => own.exists(Signature.mentioned(List(NF.makeTypeArg(c._2)))))))
+  }
+  private def conditionsOf(d: Declaration): Set[String] = Option(stated.get(d._1)).getOrElse(Set())
+
+  /* The conditions x extends b by their printed forms, with the static arguments in place. */
+  private def conditionsAt(at: StaticTypeReplacer, cs: List[(Type, Type)]): Set[String] =
+    cs.map { case (x, b) => (at.replaceIn(x), at.replaceIn(b).asInstanceOf[BaseType]) }.filterNot(c => analyzer.holds(List(c))).map { c =>
+      val text = c._1.toString + " extends " + c._2
+      condition(text) = c
+      if (Signature.mentioned(List(NF.makeTypeArg(c._1), NF.makeTypeArg(c._2))).isEmpty) never += text
+      text }.toSet
 
   /* Under which conditions tt extends each type of above: a set of them for each way that leads there. */
   private val paths: Map[String, Set[Set[String]]] = {
@@ -148,13 +169,17 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     /* The extends entries of the types reached whose conditions do not hold here. */
     private[Members] lazy val shut: List[(String, Set[String])] =
       reached.toList.flatMap(entries(_)).filterNot(e => holdHere(e._2))
+    /* The declarations of the name in the types reached whose own conditions do not hold here, with these. */
+    private[Members] def withheld(name: IdOrOp): List[(Declaration, Set[String])] =
+      all(name).filter(d => reached(keyOf(d._3.getName))).map(d => (d, conditionsOf(d))).filterNot(d => holdHere(d._2))
 
     private val answers = new HashMap[IdOrOp, Named]()
     /** What tt has of the name. */
     def named(name: IdOrOp): Named = answers.getOrElseUpdate(name, {
-      val byOwner = all(name).groupBy(d => keyOf(d._3.getName))
+      val there = all(name).filter(d => holdHere(conditionsOf(d)))
+      val byOwner = there.groupBy(d => keyOf(d._3.getName))
       // a type's own declarations do not replace each other
-      if (byOwner.size < 2) new Named(all(name).filter(d => reached(keyOf(d._3.getName))), Nil)
+      if (byOwner.size < 2) new Named(there.filter(d => reached(keyOf(d._3.getName))), Nil)
       else {
         var replaced = List[(Declaration, Declaration, Boolean)]()
         val memo = new HashMap[String, List[Declaration]]()
@@ -214,33 +239,44 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   private val readingsMadeOf = new HashMap[IdOrOp, List[Reading]]()
   /** The readings in which tt can have other methods of the name than in any before: the first is
    *  under no condition, and each other one takes in, beside those of one before it, the conditions of
-   *  an extends entry that leads to a declaration of the name which tt does not have there. */
+   *  an extends entry that leads to a declaration of the name which tt does not have there, or of
+   *  such a declaration. */
   def readingsOf(name: IdOrOp): List[Reading] = readingsMadeOf.getOrElseUpdate(name, {
     def grow(found: Set[Set[String]], last: Set[Set[String]]): Set[Set[String]] =
       if (last.isEmpty || condition.isEmpty) found
       else {
         val next = last.flatMap { held =>
           val leading = leadingTo(reading(held).lacked(name))
-          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } } -- found
+          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } ++
+            reading(held).withheld(name).map(held ++ _._2) }.filterNot(_.exists(never)) -- found
         grow(found ++ next, next) }
     inOrder(grow(Set(Set()), Set(Set()))) })
   /** Those of every name. */
   lazy val readings: List[Reading] = inOrder(names.flatMap(readingsOf(_)).map(_.conditions).toSet)
   private def inOrder(rs: Set[Set[String]]) = rs.toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
 
-  /** What tt has where every condition holds: in the class that every instance shares. */
-  lazy val inside: Reading = reading(condition.keySet.toSet)
+  /** What tt has where every condition that can hold does: in the class that every instance shares. */
+  lazy val inside: Reading = reading(condition.keySet.toSet -- never)
 
   /* What the instance of tt with the static arguments args has, as the analyzer at a use of it reads the conditions. */
   private def at(args: StaticTypeReplacer, use: TypeAnalyzer): Reading =
     reading(if (condition.isEmpty) Set()
             else condition.collect { case (text, (x, b)) if use.holds(List((args.replaceIn(x), args.replaceIn(b).asInstanceOf[BaseType]))) => text }.toSet)
 
-  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name:
-   *  they are checked with the conditions of tt's own extends entries holding, and no others. */
-  def inherited: List[Method] =
-    names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
-      STypesUtil.instantiateMethodApart(m, owner.getArgs) }
+  /** The dotted methods, getters and setters that tt inherits under no condition, which the bodies of its members can name. */
+  def inherited: List[Method] = inheritedOf(names.toList.flatMap(reading(Set()).named(_).provided))
+
+  /** Those that the body of a member with the where clause w can name besides: tt inherits them where w holds. */
+  def inheritedUnder(w: Option[WhereClause]): List[Method] =
+    if (w.isEmpty || condition.isEmpty) Nil
+    else {
+      val inBody = analyzer.extend(Nil, w)
+      val there = reading(condition.collect { case (text, c) if inBody.holds(List(c)) => text }.toSet)
+      inheritedOf(names.toList.flatMap(n => there.named(n).provided.filterNot(d => reading(Set()).named(n).provided.exists(_._1 eq d._1))))
+    }
+
+  private def inheritedOf(ds: List[Declaration]): List[Method] = ds.collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+    STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
   private val parameterTypes = new HashMap[Functional, Option[Type]]()
   /**
@@ -364,6 +400,17 @@ object Members {
   def dotted(t: Type, name: IdOrOp, analyzer: TypeAnalyzer): List[Method] =
     types(t, analyzer).flatMap(provided(_, name, analyzer)).distinctBy(d => (d._1, d._3)).collect {
       case (m: Method, _, owner) => STypesUtil.instantiateMethodApart(m, owner.getArgs) }
+
+  /**
+   * The condition x extends b, at t's static arguments, of the where clause of a dotted method,
+   * getter or setter of the name, one that isAsked, which a value of type t does not have since the
+   * condition does not hold.
+   */
+  def unmetCondition(t: Type, name: IdOrOp, isAsked: Method => Boolean, analyzer: TypeAnalyzer): Option[(Type, Type)] =
+    (for (tt <- types(t, analyzer) ; m <- of(tt.getName, analyzer.traits).toList ; args = argsOf(tt, m) ;
+          ((f: Method, _, _), cs) <- m.at(args, analyzer).withheld(name) ; if isAsked(f) ;
+          (x, b) <- cs.toList.sorted.map(m.condition) ; c = (args.replaceIn(x), args.replaceIn(b)) ;
+          if !analyzer.holds(List((c._1, c._2.asInstanceOf[BaseType])))) yield c).headOption
 
   /**
    * Whether a call with a self of type t can name the functional method f of the trait or object

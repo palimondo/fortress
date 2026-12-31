@@ -277,6 +277,12 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
                 labelExitTypes,
                 errors)
 
+  /** The checker of a member of the type with these members, which has the where clause w. */
+  def inMember(members: Members, w: Option[WhereClause]): STypeChecker = members.inheritedUnder(w) match {
+    case Nil => this
+    case ms => extendWithListOfFunctions(ms)
+  }
+
   def extendWithout(declSite: Node, names: Set[Id]) =
     constructor(current,
                 traits,

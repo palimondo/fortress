@@ -50,7 +50,6 @@ import com.sun.fortress.repository.ProjectProperties
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
 import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
-import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.useful._
 import com.sun.fortress.scala_src.useful.Lists._
@@ -510,7 +509,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      */
     private def checkFieldAccessors(ti: TraitIndex): Unit = {
             val decl = ti.ast.asInstanceOf[TraitObjectDecl]
-            lazy val analyzer = memberWhere(decl).foldLeft(typeAnalyzer)((a, w) => a.extend(Nil, Some(w)))
+            lazy val analyzer = typeAnalyzer.extend(Nil, toOption(NU.getWhereClause(decl)))
             val fields: List[Binding] =
               toOption(NU.getParams(decl)).map(toListFromImmutable(_)).getOrElse(Nil) ++
               toListFromImmutable(NU.getDecls(decl)).flatMap {
@@ -583,11 +582,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       staticParamsInScope = outerParams
       checkOverridesSomething(kindAndName, members, overridden)
     }
-
-    /* The where clause under which the members of a trait or object are checked. */
-    private def memberWhere(d: TraitObjectDecl): Option[WhereClause] =
-      KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)),
-                                    toListFromImmutable(NU.getExtendsClause(d)))
 
     /* Each instance of a trait or object with an opr static parameter that the unit makes: an
      * entry of the extends clause of a trait, an object or an object expression, and a reference
