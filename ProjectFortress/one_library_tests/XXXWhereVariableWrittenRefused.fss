@@ -1,0 +1,17 @@
+(* Static arguments that a call writes, at which no value of the where clause's variable meets the constraint that names it, are refused (trait-parameters.tex, section "Where Clauses"). *)
+component XXXWhereVariableWrittenRefused
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object R end
+g[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "g"
+both[\U, V\](u: U, v: V): String where [\nat n\]{U extends {X[\n\]}, V extends {X[\n\]}} = "both"
+object O2 extends {X[\2\]} end
+
+run(): () = do
+  println(g[\R\](R))
+  println(both[\O, O2\](O, O2))
+end
+
+end
