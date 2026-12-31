@@ -21,7 +21,7 @@ States: design, design stands, building, with the reader, ready.
 
 Found by the designs of 31 December, each to stand in the probe's report or `record.md` before its branch is called ready. I look for each of them there. Until then this is its home.
 
-The curator's word of 31 December: such questions are to be settled from the record, the specification and the papers. Held against these, 15:20 to 15:40 UTC; I read the passages myself. Each worker has its answer.
+The curator's word of 31 December: such questions are to be settled from the record, the specification and the papers. Held against these, 15:20 to 15:28 UTC; I read the passages myself. Each worker has its answer.
 
 Settled by the sources, no question any more:
 
