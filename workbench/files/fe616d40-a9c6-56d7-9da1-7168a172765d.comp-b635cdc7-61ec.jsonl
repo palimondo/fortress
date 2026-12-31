@@ -64,3 +64,7 @@
 {"id": "71484e01-3b51", "file": "explorations/coordinator/tools/skills-put-back.py", "version": "cd1ba13034da", "how": "read", "part": "1-40"}
 {"id": "71484e01-3b51", "file": "/tmp/claude-0/s/942566632896/scratchpad/spb.txt", "how": "read", "part": "last 30"}
 {"id": "71484e01-3b51", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/REPORT.md", "version": "706072349cb3", "how": "searched", "part": "17-17 25-25, filtered", "words": "token"}
+{"id": "54d6d553-e9f5", "file": "explorations/coordinator/process-engineering/workbench/accounts/README.md", "version": "b3cfe45c650c", "how": "read", "part": "part"}
+{"id": "54d6d553-e9f5", "file": "explorations/coordinator/HELD.md", "version": "589e7986ea8a", "how": "searched", "part": "43-44 51-51 61-61 121-121, filtered", "words": "episode"}
+{"id": "54d6d553-e9f5", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/10-16-haiku-as-coordinator.yaml", "version": "a6000d956ac9", "how": "read"}
+{"id": "8d69cb7a-a9c4", "file": "explorations/coordinator/process-engineering/context-2026-12-31/REPORT.md", "version": "4b7ab2a4b2e5", "how": "searched", "part": "15-15 82-82", "words": "points of the week\\|per point\\|a point"}
