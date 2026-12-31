@@ -23,16 +23,16 @@ Each study has a folder here, with its plan, its prompts, the script that counts
 
 ## How a study starts
 
-1. Write the question in one line. Look in `STUDIES.md` for one like it, and in `workbench/` for a lens that answers a part of it.
+1. Write the question in one line. Look in `STUDIES.md`, "By what one asks", for what was found on it, and in `phases/PHASES.md` for a lens that answers a part of it.
 2. Take the lenses that you need with `workbench.py --take`. `--help` gives every call. What they lack, `--raw` prints from the transcript.
 3. If readers judge, read `DESIGN.md`, section 12, first. Give them the blind share (`--share`) and no other text. Try them on contexts where the answer is known, then start the long run.
-4. Store what was found as a lens of its own, with `--put`. It starts on trial. If it proves useful, a line in `workbench/.gitignore` makes it permanent.
-5. Leave `<study>/REPORT.md` here, with the script that counts, and one line in INDEX.
+4. Store what was found as a lens of its own, with `--put`, in the same step as the report. A scratch folder is no place for it: three studies lay in one for six days, and nobody knew. A lens starts on trial. If it proves useful, a line in `workbench/.gitignore` makes it permanent.
+5. Leave `<study>/REPORT.md` here, with the script that counts, one line in INDEX, and in `STUDIES.md` a line under each question that it answers.
 
 ## The files
 
 - `REQUIREMENTS.md`: what the workbench has to do, in plain words.
 - `evidence/requirements-list.md`: an older numbered list for the builders, with its case studies. `REQUIREMENTS.md` overrules it.
 - `DESIGN.md`: the design as built; the fields that the filter keeps, the lenses, the outputs, the steps and their state, and the practices of a study.
-- `STUDIES.md`: the earlier studies, and what each needed.
+- `STUDIES.md`: what the earlier studies found, by what one asks, and what each needed.
 - `phases/PHASES.md`: every lens that there is and what it answers, and the levels above the messages: `phases/map.py` leads from a phase of the project to its episodes, their messages and what was built.

@@ -91,7 +91,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 ### What a worker has
 
-- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a study.
+- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a question on how we work.
 - It commits its own files on its branch and pushes them. The brief need not ask for it. It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.
 - A probe puts its report, patch and programs into the `probes/` folder that its brief names. A report that only feeds another report goes into an `evidence/` folder beside it, with no line in the index, so that a study has one line there.
 - The Write tool refuses a worker a `.md` file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. `fortress-repo` tells it the way around. A worker without that skill needs another file name.
@@ -99,6 +99,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 ### What exists already
 
+- The studies of how we work and what we did, and what readers marked in the talk: `references/analysis.md`, "Finding out what happened".
 - `workbench.py ID -C 2` prints a message in its place, so what has a known ID needs no scout. `--workers DATE now | grep -i WORD` finds earlier workers. `--brief ID` and `--report ID` show what one was told, and what it gave back. `--help` shows the rest.
 - `.claude/skills/*/references/sources.md`: where each rule of a skill came from. `research/authorship.md`: who wrote what in the team's code.
 - What a brief on design has to know: the decisions P-190, P-193, P-198 and P-210, and the nine steps, `references/road.md`.

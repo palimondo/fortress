@@ -102,7 +102,7 @@ class Map:
             print('   turn, %s, %s: %s' % (day(t['episode']), t['episode'], t['what']), *self.words(t['episode'], 1, t['what']), sep='\n')
         if p['closed']:
             print('   %s, %s, %s: %s' % (p['closed']['how'], day(p['closed']['episode']), p['closed']['episode'], self.E[p['closed']['episode']]['came']), *self.words(p['closed']['episode'], 2), sep='\n')
-        ev = [e for e in events.stored() if a <= e['timestamp'] <= b]
+        ev = [e for e in events.found() if a <= e['timestamp'] <= b]
         for k in ('launched', 'landed'):
             print('   %s meanwhile: %s' % (k, ', '.join(dict.fromkeys(e['of'] for e in ev if e['event'] == k)) or 'nothing'))
         print('   changed meanwhile: ' + (', '.join('%s %d' % x for x in collections.Counter(w for e in ev if e['event'] == 'changed' for w in e['of'].split(', ')).most_common(7)) or 'nothing'))
@@ -177,7 +177,7 @@ class Map:
             if mine or p['act'] in ('decide', 'retract', 'offer', 'answer') or 'executionPositive' in p['more']:
                 said = ' '.join(self.M.words(p).split())
                 print('   %s %s %-11s %s: %s' % (self.M.ts(p)[5:16].replace('T', ' '), p['id'], 'CURATOR' if mine else 'coordinator', '+'.join([p['act'], *p['more']]), '"%s"' % said[:400] if mine else (self.M.gloss(p) or said)[:200]))
-        ev = [x for x in events.stored() if x['id'] in inside]
+        ev = [x for x in events.found() if x['id'] in inside]
         for x in ev:
             print('   %s: %s %s %s' % (x['event'], x['of'], x.get('commit') or x.get('runId') or '', x.get('subject', '')[:100]))
         for name, show in (('agreements', lambda r: 'agreed: %s -> %s%s' % (r.get('agreed'), r.get('became'), ', at the step "%s": %s' % (r.get('step'), r.get('fell')) if r.get('became') == 'lost' else '')), ('mistakes', lambda r: 'mistake: %s: %s' % (r.get('kind'), r.get('what')))):

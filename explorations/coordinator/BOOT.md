@@ -14,21 +14,14 @@
 - "We don't play this blame game. We wrote it, it has a bug in it, it's ours." No excuse, no special case that moves a fault of ours to somebody else.
 - "No, if this, then that." Process texts are motivation and process.
 
-## 1. What runs
+## 1. What runs (written at 08:45 UTC on 31 December; the rest of this note is of the 29th, and `HELD.md`, 2026-12-29, has all that came since)
 
-**The study of the gap ledger, run `wf_9f60a3cf-95b`,** in its last stage since 13:00 UTC. All 745 rows are judged by Sonnet 5.6, and our own faults are counted. The report is written, `SUMMARY.md`. Since 13:19 UTC the last agent works, a fresh reader who judges 20 rows anew, tries to break the report, commits the folder and pushes. Estimate: about 11M tokens in all, the end at about 14:00 UTC. The script with its arguments in it: `<old>/ledger-study/whole/ledger-origins-whole.js`; a resume is `Workflow({scriptPath, resumeFromRunId})` with that file unchanged. Check-in 4 stands at 13:46 UTC (`trig_011PY9vxxqUdNBZ7vFbKS9jq`).
-
-The study's folder: `process-engineering/ledger-origins-2026-12-28/` (PLAN.md, the pilot in `evidence/pilot-of-the-judges.md`, the answers in `judged/`, the numbers by `tools/numbers.py`, the report as `SUMMARY.md`).
-
-**What it is for,** his words of 10:05 UTC, dictated, as I read them: to see whether the current process is too loose, and he needs to constrain our work during the coding sessions much more, to ensure good enough quality; and to lower the bug count during the consolidation, before the optimization work.
-
-**When it ends:**
-1. Read SUMMARY.md whole against that purpose, and the numbers against `tools/numbers.py`. Weigh each constraint that it names by his words and by the rules that exist already.
-2. Tell him: is the process too loose, at which step, how many, which constraint would have stopped it; bugs of ours, bugs of the team's, missing things; the rows that we worked beside and left, kept or missed, his special note (`6b3814f2-8a2c`). In plain words, with one example each.
-3. The rows that a judge saw gone on `main` go to `ledger.py close`, each with its run.
-4. Review-queue item 726, what ends phase 6, gets its numbers from it. He decides, not before he has seen them.
-
-What is known so far, none of it final: of the 80 pilot rows 48 are bugs of the team's, 19 of ours, 10 missing, 3 texts or tools. 209 of the 625 open rows had a change of ours in their method since they were filed. A briefing or a report named the row in 30 % of such changes before his order P-180, in 73 % while each batch record asked for it, and in 11 % since climb batch 43's record of 23 December dropped the order (he was told on 30 December that it was not the role files' rewrite).
+- **The accounts of episodes are stopped** (run `wf_b12e984c-425`, not to be resumed as it was): the curator refused the form, and a sample of another one waits for his word (`workbench/accounts/README.md`).
+- **The lens on the flow of information** through the workers' sessions, a worker on `wip/flow-lens`.
+- **The lens on the batches,** a worker, `process-engineering/workbench/batches/`.
+- **The skill's way to the workbench,** a clone with the skill writer.
+- **Waits for his yes:** the workflows of our process move beside the coordinator skill, their prompts into files, the shared ones once (his order of 31 December, reflected back at about 08:30 UTC).
+- **Held back by him:** `process-engineering/next-steps-2026-12-31/DRAFT.md`, what comes next. The meta goal in his account: `next-steps-2026-12-31/his-account.md`.
 
 ## 2. What waits for him
 
