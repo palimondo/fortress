@@ -62,14 +62,14 @@ Numbers as in `places.md`, "How many values a call hands over".
 They are built in the order 1, 2, 4, 3, 5: with the names of rung 4 in place, rung 3 can accept a call whose `where` variable is inferred, and it runs.
 
 1. **Gather.** The place, the builders, the renamers, place 7. A place that answers wrongly today keeps its answer and is named. No verdict changes, so equal class files are the proof. The checker's time is compared here and after each later rung (P-148).
-2. **The number of values.** Ends R-691, R-805, R-1048, R-1315, R-1553, R-1776, and the checker's half of R-1724 and, for a list display of one value, of R-1331.
+2. **The number of values.** Ends R-691, R-805, R-1315, R-1553, R-1776, and the checker's half of R-1724 and, for a list display of one value, of R-1331.
 3. **The condition.** Ends R-1752, R-1825, R-1732, and what was to be tried: R-831, R-1370, R-1755. R-1852 and R-1716 stay (REPORT.md).
 4. **`where` variables in class names.** `FnNameInfo` leaves them out, while the call names them. It takes them from the place: R-867, R-1753, R-1756.
 
 5. **R-1544**, a piece of its own ("Settled since", below).
-6. **The last commit, on top of `dispatch`'s third group**, on `probe/together-2`: what the checker may accept only once the code generator calls the reading that the checker chose. It holds the order of functions at the call's number of values (R-1510, R-1581), the whole tuple at a varargs declaration (R-1723, `{k |-> v}` of R-1331), and the tie of two readings. The report says it line by line.
+6. **The last commit, on top of `dispatch`'s third group**, on `probe/together-2`: what the checker may accept only once the code generator calls the reading that the checker chose. It holds the order of functions at the call's number of values (R-1510, R-1581), the whole tuple at a varargs declaration (R-1723, `{k |-> v}` of R-1331), the tie of two readings, and the pairs of R-1048, which the compiled dispatch does not run right yet (R-1310, R-1827). The report says it line by line.
 
-No rung accepts a program that then dies when it runs: R-1753 and R-1756 come with rung 3, after the names of rung 4, and the four rows of the last commit stay refused, or as they are today, until then.
+No rung accepts a program that then dies when it runs: R-1753 and R-1756 come with rung 3, after the names of rung 4, and the rows of the last commit stay refused, or as they are today, until then.
 
 **Rows that stay**, reasons in `rows.md`: R-682, R-751, R-756, R-1238, R-1369, R-1430, R-1689, R-1742, R-1743, R-1849, R-1851. Walk decides for itself and is not touched.
 
