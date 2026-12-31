@@ -58,3 +58,6 @@
 {"id": "5df9e937-fb26", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "32-47 101-127 145-160 174-189 194-194", "words": "proxy"}
 {"id": "9486af02-20f2", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "35f0beaf-4da4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-october-method-retold.yaml", "version": "20f2abd2d566", "how": "read", "part": "1-5"}
+{"id": "4dba8e4d-0821", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "240455a3504b", "how": "read", "part": "1-12"}
+{"id": "4dba8e4d-0821", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "240455a3504b", "how": "read", "part": "part"}
+{"id": "d9324f01-7fbd", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "8ab5dd35f329", "how": "read", "part": "1-1"}
