@@ -1,0 +1,5 @@
+# Every argument's type is known, so the call names the declaration that the checker chose, which passes over one whose clause the scope leaves open; the expected failure turns red when the call tests the clause where it runs.
+tests=XXXAsIfFunctionClauseCompiled
+run
+run_out_contains=REACHED
+run_err_contains=any =/= bag
