@@ -1,0 +1,16 @@
+(* On the compiled path, a program's own trait named Char is no character of the one library, whose Char the program does not import: a declaration over it bound to an int helper is refused at the declaration, naming the parameter. *)
+component XXXNativeHelperOwnCharOneLibrary
+import FortressBuiltin.{...} except Char
+export Executable
+
+trait Char end
+object C extends Char end
+
+code(c: Char): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+
+run():() = do
+  println(code(C))
+  println("PASS")
+end
+
+end

@@ -1,0 +1,3 @@
+tests=XXXNativeHelperOwnCharOneLibrary
+compile
+compile_err_contains=XXXNativeHelperOwnCharOneLibrary.fss:9:23-93:\n    Native helper com.sun.fortress.nativeHelpers.simpleIntArith.intNeg: no Java type carries the declared type of parameter c.
