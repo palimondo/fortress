@@ -38,3 +38,14 @@
 {"id": "590583d9-b8b4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "version": "9961b8e7e919", "how": "read", "part": "part"}
 {"id": "030dcc4f-1070", "file": "explorations/coordinator/tools/record-clarity/writer-stream.sh", "version": "3e50bd4739a0", "how": "read", "part": "1-60"}
 {"id": "b8860c0e-c736", "file": "tmp/against-their-days/*.err", "how": "read"}
+{"id": "df76da45-acf1", "file": "tmp/against-their-days/09-24-diagonal-third-way.md", "how": "read"}
+{"id": "df76da45-acf1", "file": "tmp/against-their-days/12-25-question-walkthrough.md", "how": "read"}
+{"id": "c43d0813-0b01", "file": "tmp/against-their-days/10-02-shared-base-build.md", "how": "read"}
+{"id": "c43d0813-0b01", "file": "tmp/against-their-days/08-21-wall-of-text.md", "how": "read"}
+{"id": "a742f226-e1ed", "file": "tmp/against-their-days/09-19-boot-size.md", "how": "read"}
+{"id": "a742f226-e1ed", "file": "tmp/against-their-days/10-12-record-consolidation.md", "how": "read"}
+{"id": "68c9b8e6-a02d", "file": "explorations/coordinator/process-engineering/workbench/accounts/episode.py", "version": "9b95634d7dcc", "how": "read", "part": "1-140"}
+{"id": "68c9b8e6-a02d", "file": "explorations/coordinator/process-engineering/workbench/accounts/evidence/stopped-trial-2026-12-31/write.md", "version": "31a1217da8fc", "how": "read", "part": "part"}
+{"id": "68c9b8e6-a02d", "file": "explorations/coordinator/process-engineering/workbench/accounts/-", "how": "read", "part": "part, filtered"}
+{"id": "68c9b8e6-a02d", "file": "explorations/coordinator/process-engineering/workbench/accounts/write.md", "version": "6e46703eed42", "how": "read", "part": "part, filtered"}
+{"id": "300fbf90-2a1d", "file": ".claude/skills/coordinator/scripts/workbench.py", "version": "aa65241c1183", "how": "read", "part": "part"}
