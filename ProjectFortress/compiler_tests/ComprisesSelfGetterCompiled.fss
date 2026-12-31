@@ -1,0 +1,76 @@
+(* A getter or a method of the type that the comprises clause lists, read on self in the trait, compiles and runs, in a generic trait too, also where the trait has another declaration of the name (var-ref.tex, section "Identifier References"; types-vals-vars.tex, section "Intersection and Union Types"). *)
+component ComprisesSelfGetterCompiled
+export Executable
+
+trait Q comprises { R }
+    den(): ZZ32 = self.d
+    whole(): ZZ32 = self.times(3)
+end
+
+value object R(n: ZZ32, d: ZZ32) extends Q
+    times(k: ZZ32): ZZ32 = k n
+end
+
+trait Opt[\T extends Any\] comprises { Full[\T\] }
+    inside(): T = self.held
+    besideIt[\U extends Any\](u: U): (T, U) = (self.take(), u)
+end
+
+object Full[\T extends Any\](held: T) extends Opt[\T\]
+    take(): T = held
+end
+
+(* the trait has the names too: the listed type answers more narrowly, or takes more *)
+trait Fruit end
+object Apple extends Fruit end
+object Lemon extends Fruit end
+trait Wrap[\T extends Any\] comprises { Wrapped[\T\] }
+    getter label1(): Any = "Wrap"
+    plain(): Any = "Wrap"
+    eat(x: Lemon): String = "Wrap eats a lemon"
+    ofGetter(): String = self.label1
+    ofPlain(): String = self.plain()
+    ofApple(): String = self.eat(Apple)
+    ofBinder(): String = typecase self of
+        w: Tagged => w.eat(Apple)
+        else => "no"
+      end
+    ofVariable(): String = do
+        me = self
+        me.eat(Apple)
+      end
+end
+trait Tagged end
+trait Eater
+    eat(x: Fruit): String = "Eater eats a fruit"
+end
+object Wrapped[\T extends Any\](held: T) extends { Wrap[\T\], Tagged, Eater }
+    getter label1(): String = "Wrapped"
+    plain(): String = "Wrapped"
+    eat(x: Lemon): String = "Wrapped eats a lemon"
+end
+asked[\T extends Any\](w: Wrap[\T\]): (String, String, String, String, String) =
+    (w.ofGetter(), w.ofPlain(), w.ofApple(), w.ofBinder(), w.ofVariable())
+
+ofOpt[\T extends Any\](o: Opt[\T\]): T = o.inside()
+nested[\T extends Any\](t: T): T = ofOpt[\T\](Full[\T\](t))
+
+run(): () = do
+    q: Q = R(1, 2)
+    assert(q.den(), 2, "the listed type's getter read on self")
+    assert(q.whole(), 3, "its method called on self")
+    assert(nested[\String\]("s"), "s", "in a generic trait, called from inside another generic function")
+    o: Opt[\String\] = Full[\String\]("t")
+    (t, k) = o.besideIt[\ZZ32\](4)
+    assert(t, "t", "in a generic method of a generic trait")
+    assert(k, 4, "that method's own argument")
+    (g, p, a, b, v) = asked[\ZZ32\](Wrapped[\ZZ32\](5))
+    assert(g, "Wrapped", "the listed type's getter, whose type is narrower than the trait's")
+    assert(p, "Wrapped", "its method, whose return type is narrower")
+    assert(a, "Eater eats a fruit", "a method of the trait's name that the listed type inherits elsewhere")
+    assert(b, "Eater eats a fruit", "the same on a typecase binder of self")
+    assert(v, "Eater eats a fruit", "the same on a variable that holds self")
+    println("PASS")
+  end
+
+end

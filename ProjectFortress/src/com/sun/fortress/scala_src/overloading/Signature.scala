@@ -174,15 +174,6 @@ final class Signature private (val staticParams: List[StaticParam],
     case _ => domain
   }
 
-  /**
-   * The domain without self, a varargs parameter read as one parameter of its type: one of the
-   * expansions of a varargs declaration, by which some checks still know it.
-   */
-  def atOneVararg: Type = domainWithoutSelf match {
-    case t@STupleType(_, es, Some(_), _) => disjunctFromTuple(t, es.size + 1)
-    case t => t
-  }
-
   // For Java.
   def staticParameters(): JList[StaticParam] = toJavaList(staticParams)
   def parameterTypes(): JList[Type] = toJavaList(plain)
@@ -353,6 +344,7 @@ object Signature {
     case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
     case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
     case d: Coercion => toOption(d.ast.getHeader.getWhereClause)
+    case g: FieldGetterOrSetterMethod => toOption(g.fnDecl).flatMap(d => toOption(d.getHeader.getWhereClause))
     case _ => None
   }
 

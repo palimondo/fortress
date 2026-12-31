@@ -1,0 +1,51 @@
+component GenOver
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait G
+  pick[\X extends Fruit\](x: X): String = "G"
+end
+trait H extends G
+  pick[\Y extends Fruit\](x: Y): String = "H"
+end
+object Hoa extends H end
+object Hob extends { G, H } end
+trait H2 extends G
+  override pick[\Y extends Object\](y: Y): String = "H2"
+end
+object Hoc extends H2 end
+object Hod extends G
+  override pick(x: Object): String = "H3"
+end
+object Hoe extends G
+  override pick[\Y\](x: Y): String = "H4"
+end
+trait K[\T extends Object\]
+  put[\S extends Object\](x: T, y: S): String = "K"
+end
+object L[\S extends Object\](s: S) extends K[\S\]
+  put[\T extends Object\](x: S, y: T): String = "L"
+end
+object W extends G
+  pick[\Y extends Object\](x: Y): String where { Y extends Fruit } = "W"
+end
+viaG[\T extends G\](g: T): String = g.pick(Lemon)
+viaK[\T extends Object, Kk extends K[\T\]\](k: Kk, t: T): String = k.put(t, Apple)
+run(): () = do
+  println(Hoa.pick(Lemon))
+  println(Hob.pick(Lemon))
+  println(Hoc.pick(Lemon))
+  println(Hoc.pick("s"))
+  println(Hoc.pick[\Citrus\](Lemon))
+  println(Hod.pick(Lemon))
+  println(Hoe.pick(Lemon))
+  println(Hoe.pick(3))
+  println(W.pick(Lemon))
+  println(viaG(Hoa) viaG(Hob) viaG(Hoc) viaG(Hod) viaG(Hoe) viaG(W))
+  println(L[\String\]("a").put("b", Lemon))
+  println(viaK[\String, L[\String\]\](L[\String\]("a"), "b"))
+  println("PASS")
+end
+end

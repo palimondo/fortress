@@ -1,0 +1,17 @@
+(* An object's generic method with the modifier override overrides an inherited generic one with the same static parameters at a narrower parameter type, so a call runs the override (traits.tex, section "Method Declarations"). *)
+component XXXOverrideGenericByGenericWalk
+export Executable
+
+trait Fruit end
+object Lemon extends Fruit end
+
+trait Basket
+  put[\U\](x: Fruit, u: U): Any = "inherited"
+end
+object Bag extends Basket
+  override put[\U\](x: Object, u: U): U = u
+end
+
+run(): () = assert(Bag.put[\String\](Lemon, "override"), "override", "the override runs")
+
+end

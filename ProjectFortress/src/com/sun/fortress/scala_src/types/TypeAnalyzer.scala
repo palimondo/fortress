@@ -1064,7 +1064,7 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
 
   /* Whether the conditions of a conditional parent hold in this analyzer, each read as
    * the subtype relation reads it (condition). */
-  private def holds(conds: List[(Type, BaseType)]): Boolean =
+  def holds(conds: List[(Type, BaseType)]): Boolean =
     conds.forall { case (x, b) => isTrue(condition(normalize(x), normalize(b))(false, Set())) }
 
   /* t's conditional parents whose conditions hold at t: parents of t, as the subtype

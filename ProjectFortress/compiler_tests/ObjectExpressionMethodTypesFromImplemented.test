@@ -1,0 +1,5 @@
+# An object expression's method that leaves out its parameter types takes them from the declaration that it implements, compiled and run.
+tests=ObjectExpressionMethodTypesFromImplemented
+link
+run
+run_out_contains=PASS

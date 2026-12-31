@@ -1,0 +1,34 @@
+(* An object expression's method that leaves out its parameter type takes it from the abstract declaration that it implements, as an object's method does (traits.tex, section "Method Declarations"). *)
+component ObjectExpressionMethodTypesFromImplemented
+export Executable
+
+trait Scaler
+    scale(k: ZZ32): ZZ32
+end
+
+mk(base: ZZ32): Scaler = object extends Scaler
+    scale(k) = base + k
+end
+
+trait Chain[\T extends Any\]
+    before(x: T, self): Chain[\T\]
+    first(): T
+end
+
+chain[\T extends Any\](t: T): Chain[\T\] = object extends Chain[\T\]
+    before(x, self) = object extends Chain[\T\]
+        before(y, self) = chain[\T\](y)
+        first(): T = x
+    end
+    first(): T = t
+end
+
+run(): () = do
+    assert(mk(4).scale(3), 7, "the object expression's method takes its parameter's type from the trait's declaration")
+    c = chain[\String\]("a")
+    assert(before("b", c).first(), "b", "a functional method, at the instance that the object expression extends")
+    assert(before("c", before("b", c)).first(), "c", "that of an object expression inside another")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,52 @@
+(* An object expression must define what it inherits without a body, and extend no value trait, as a declared object must, and has a type that it extends under a condition only where the condition holds (basic/traits.tex, sections "Method Declarations" and "Value Traits"; basic/trait-parameters.tex, section "Where Clauses"; basic/expressions/object.tex). *)
+component ObjectExpressionMembersRefused
+export Executable
+
+trait A
+    f(x: ZZ32): String
+    g(x: ZZ32): String
+end
+
+trait B[\X extends Any\]
+    h(x: X): String
+end
+
+value trait V
+    getter v(): ZZ32
+end
+
+(* Without g. *)
+ofA(): A = object extends A
+        f(x: ZZ32): String = "f"
+    end
+
+(* Without h, in a generic method of a generic trait. *)
+trait Around[\Y extends Any\]
+    ofB[\Z extends Any\](y: Y, z: Z): B[\Y\] = object extends B[\Y\]
+            other(): Z = z
+        end
+end
+
+ofV(n: ZZ32): V = object extends V
+        getter v(): ZZ32 = n
+    end
+
+(* An A only where T is one. *)
+ofC[\T extends Object\](t: T): A = object extends { A where { T extends A } }
+        f(x: ZZ32): String = "f"
+        g(x: ZZ32): String = "g"
+    end
+
+(* Both define all that they inherit. *)
+wholeA(): A = object extends A
+        f(x: ZZ32): String = "f"
+        g(x: ZZ32): String = f(x)
+    end
+
+wholeB[\Z extends Any\](z: Z): B[\Z\] = object extends B[\Z\]
+        h(x: Z): String = "h"
+    end
+
+run(): () = println(wholeA().g(1) wholeB[\ZZ32\](1).h(2))
+
+end

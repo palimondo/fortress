@@ -1,0 +1,31 @@
+component PathDeep
+export Executable
+trait Shown end
+trait Num end
+object Yes extends { Shown, Num } end
+object No end
+object Half extends Shown end
+trait Base
+  kind(x: Object): String = "base"
+  nick(self, x: Object): String = "base"
+end
+trait Mid extends Base
+  kind(x: Object): String = "mid"
+  nick(self, x: Object): String = "mid"
+end
+trait Low[\T extends Object\] extends { Mid where { T extends Num } }
+  low(): String = "low"
+end
+(* Base along its own line, under Shown; Mid through Low, under Num *)
+object Ax[\T extends Object\]() extends { Low[\T\], Base where { T extends Shown } } end
+object Bx[\T extends Object\]() extends { Base, Low[\T\] } end
+of1[\T extends Object\](b: Bx[\T\]): String = b.kind(1) " " nick(b, 1)
+run(): () = do
+  println(Ax[\Yes\]().kind(1) " " nick(Ax[\Yes\](), 1))
+  println(Ax[\Half\]().kind(1) " " nick(Ax[\Half\](), 1))
+  println(Bx[\No\]().kind(1) " " nick(Bx[\No\](), 1))
+  println(Bx[\Yes\]().kind(1) " " nick(Bx[\Yes\](), 1))
+  println(of1[\No\](Bx[\No\]()) " " of1[\Yes\](Bx[\Yes\]()))
+  println("PASS")
+end
+end

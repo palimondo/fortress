@@ -1,0 +1,13 @@
+component SizeB
+export Executable
+trait NatParamT comprises { Nt[\n\] } where [\nat n\]
+  one(): ZZ32 = just(self)
+end
+object Nt[\nat n\]() extends NatParamT
+  just(self): ZZ32 = n
+end
+run(): () = do
+  x: NatParamT = Nt[\3\]()
+  println(x.one())
+end
+end

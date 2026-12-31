@@ -1,0 +1,14 @@
+component UnionOwn
+export Executable
+object P
+  only(): String = "p's"
+end
+object Q
+  only(): String = "q's"
+end
+pick(b: Boolean): String = (if b then P else Q end).only()
+run(): () = do
+  println(pick(true))
+  println(pick(false))
+end
+end

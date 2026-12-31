@@ -1,0 +1,125 @@
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
+@@ -158,11 +158,26 @@
+       else {
+         var replaced = List[(Declaration, Declaration, Boolean)]()
+         val memo = new HashMap[String, List[Declaration]]()
++        // TRIAL, R-773 (a): what each type of above inherits where every condition holds. A declaration
++        // of its own that replaces some of it, but nothing of what it inherits here, is not here.
++        val ever = new HashMap[String, List[Declaration]]()
++        def everProvidedBy(k: String, path: Set[String]): List[Declaration] =
++          if (path(k)) Nil
++          else ever.getOrElse(k, {
++            val own = byOwner.getOrElse(k, Nil)
++            val found = own ++ everInherited(k, path).filter(p => !own.exists(replaces(_, p).isDefined))
++            ever(k) = found
++            found })
++        def everInherited(k: String, path: Set[String]) =
++          entries(k).flatMap(e => everProvidedBy(e._1, path + k)).distinctBy(_._1)
+         def providedBy(k: String, path: Set[String]): List[Declaration] =
+           if (path(k)) Nil
+           else memo.getOrElse(k, {
+-            val own = byOwner.getOrElse(k, Nil)
+-            val inherited = lines(k).flatMap(providedBy(_, path + k)).distinctBy(_._1).filter { p =>
++            val inheritedHere = lines(k).flatMap(providedBy(_, path + k)).distinctBy(_._1)
++            val own = byOwner.getOrElse(k, Nil).filter { o =>
++              val redeclared = everInherited(k, path).filter(replaces(o, _).isDefined)
++              redeclared.isEmpty || redeclared.exists(p => inheritedHere.exists(_._1 eq p._1)) }
++            val inherited = inheritedHere.filter { p =>
+               val by = own.flatMap(o => replaces(o, p).map(equal => (o, p, equal)))
+               replaced = replaced ++ by
+               by.isEmpty }
+@@ -238,9 +253,16 @@
+ 
+   /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name:
+    *  they are checked with the conditions of tt's own extends entries holding, and no others. */
+-  def inherited: List[Method] =
+-    names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
++  def inherited: List[Method] = inherited(reading(entries(self.key).flatMap(_._2).toSet))
++  /** TRIAL, R-773 (a): those that a body can name which is checked without the conditions. */
++  def inheritedInAnyCase: List[Method] = inherited(readings.head)
++  private def inherited(in: Reading): List[Method] =
++    names.toList.flatMap(in.named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
++  /** TRIAL, R-773 (a): the declarations of its own that tt has only under a condition. */
++  lazy val ownUnderCondition: List[Functional] =
++    if (condition.isEmpty) Nil
++    else for (n <- names.toList ; d <- inside.named(n).provided ; if isOwn(d) && !readings.head.named(n).provided.exists(_._1 eq d._1)) yield d._1
+ 
+   private val parameterTypes = new HashMap[Functional, Option[Type]]()
+   /**
+@@ -376,8 +398,10 @@
+       case Some(declarer: TraitIndex) =>
+         val below = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => (m, m.at(argsOf(tt, m), analyzer)))).
+                       filter { case (_, r) => r.reaches(declarer) }
+-        below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) } ||
+-        !below.exists { case (_, r) => r.inPlaceOf(f, declarer).exists(offers) }
++        // TRIAL, R-773 (a)
++        def away(m: Members) = m.ownUnderCondition.exists(_ eq f)
++        below.exists { case (m, r) => ((m.index eq declarer) && !away(m)) || r.provides(f, declarer) } ||
++        !below.exists { case (m, r) => r.inPlaceOf(f, declarer).exists(offers) || ((m.index eq declarer) && away(m)) }
+       case _ => true
+     }
+ 
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
+@@ -75,6 +75,10 @@
+   // ---------------------------------------------------------------------------
+   // CHECK IMPLEMENTATION ------------------------------------------------------
+ 
++  /* TRIAL, R-773 (a): whether d is a member that its type has only under the conditions of a conditional extends entry. */
++  private def underCondition(has: Members, d: FnDecl): Boolean =
++    has.ownUnderCondition.exists(f => f.getSpan == NU.getSpan(d))
++
+   def checkDecls(node: Node): Node = node match {
+ 
+     case SComponent(info, name, imports, decls, comprises, isNative, exports) =>
+@@ -111,15 +115,21 @@
+           val dottedMethods = toSet(ti.asInstanceOf[TraitIndex].dottedMethods.secondSet)
+           val methods = inheritedMethods ++ dottedMethods
+           method_checker = method_checker.extendWithListOfFunctions(methods)
++          val has = Members.of(name.asInstanceOf[Id], traits).get
++          var anyCase = decls.foldRight(this.extend(sparams, params, where): STypeChecker)((d: Decl, c: STypeChecker) => d match {
++                                        case SVarDecl(_,lhs,_) => c.extend(lhs)
++                                        case _ => c }).
++            extendWithListOfFunctions(has.inheritedInAnyCase ++ dottedMethods.filterNot(m => has.ownUnderCondition.exists(_ eq m)))
+           // Extend method checker with self
+           selfType match {
+             case Some(ty) =>
+               method_checker = method_checker.addSelf(ty)
++              anyCase = anyCase.addSelf(ty)
+               // Check declarations
+               val newDecls = decls.map( (d:Decl) => d match {
+                                         case SFnDecl(_,_,_,_,_) =>
+                                           // methods see extra variables in scope
+-                                          method_checker.checkDecl(d)
++                                          (if (underCondition(has, d.asInstanceOf[FnDecl])) method_checker else anyCase).checkDecl(d)
+                                         case SVarDecl(_,lhs,_) =>
+                                           // fields see other fields
+                                           val newD = field_checker.checkDecl(d)
+@@ -158,6 +168,11 @@
+           val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
+           val methods = inheritedMethods ++ dottedMethods
+           method_checker = method_checker.extendWithListOfFunctions(methods)
++          val has = Members.of(name.asInstanceOf[Id], traits).get
++          var anyCase = Thunker.typedFields(field_checker, decls).foldRight(
++            this.extend(sparams, params, where).
++              extendWithListOfFunctions(has.inheritedInAnyCase ++ dottedMethods.filterNot(m => has.ownUnderCondition.exists(_ eq m))).
++              extend(List[StaticParam](), params, None): STypeChecker)((lhs: List[LValue], c: STypeChecker) => c.extend(lhs))
+           // Extend method checker with fields, over the methods: a naked
+           // reference to a field reads the field, not a getter of its name;
+           // a field without a type has its initializer's
+@@ -168,11 +183,12 @@
+           selfType match {
+             case Some(ty) =>
+               method_checker = method_checker.addSelf(ty)
++              anyCase = anyCase.addSelf(ty)
+               // Check declarations, storing them in the same order
+               val newDecls = decls.map( (d:Decl) => d match {
+                                         case SFnDecl(_,_,_,_,_) =>
+                                           // Methods get some extra vars in their declarations
+-                                          method_checker.checkDecl(d)
++                                          (if (underCondition(has, d.asInstanceOf[FnDecl])) method_checker else anyCase).checkDecl(d)
+                                         case SVarDecl(_,lhs,_) =>
+                                           // Fields get to see earlier fields, each with
+                                           // the type that its check gives it

@@ -1,0 +1,4 @@
+tests=OverrideOfImportedTrait
+link
+run
+run_out_WIcontains=reed brush brush brush PASS

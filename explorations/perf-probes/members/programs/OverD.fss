@@ -1,0 +1,33 @@
+component OverD
+export Executable
+trait Num end
+object One extends Num end
+object Fn end
+trait Sized
+    size(): ZZ32
+    kind(x: Object): String = "Sized"
+    off(self, x: Object): String = "Sized"
+end
+(* a member with a clause of its own among overloads: the call is dispatched on the value *)
+object Bag[\E extends Object\](e: E) extends { Sized where { E extends Num } }
+    size(): ZZ32 where { E extends Num } = 1
+    pick(x: Object): String = "any"
+    pick(x: E): String where { E extends Num } = "num"
+    how(self, x: Object): String = "any"
+    how(self, x: E): String where { E extends Num } = "num"
+    kind(x: E): String where { E extends Num } = "Bag"
+    off(self, x: E): String where { E extends Num } = "Bag"
+end
+all[\E extends Object\](b: Bag[\E\], x: Object): String = b.pick(x) || " " || how(b, x)
+some[\E extends Num\](b: Bag[\E\], x: Object): String = b.kind(x) || " " || off(b, x)
+run(): () = do
+    n: Object = One
+    f: Object = Fn
+    println(all[\One\](Bag[\One\](One), n))
+    println(some[\One\](Bag[\One\](One), n))
+    println(some[\One\](Bag[\One\](One), f))
+    println("REACHED")
+    println(all[\Fn\](Bag[\Fn\](Fn), f))
+    println("PASS")
+end
+end

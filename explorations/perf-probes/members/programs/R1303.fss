@@ -1,0 +1,8 @@
+component R1303
+export Executable
+trait A
+  f(x: ZZ32): String
+end
+mk(): A = object extends A end
+run(): () = println("built")
+end

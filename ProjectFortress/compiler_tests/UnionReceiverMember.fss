@@ -1,0 +1,68 @@
+(* A method or a getter of a receiver whose type is a union: the union lies below each type above all its arms, so its values have the members of those types, and a call runs the declaration of the value's own type (types-vals-vars.tex, section "Intersection and Union Types"; if.tex, section "If Expressions"). *)
+component UnionReceiverMember
+export Executable
+
+object Box(n: ZZ32) end
+value object Pt(x: ZZ32) end
+
+render(b: Boolean): String = (if b then Box(1) else Pt(2) end).asString
+
+trait Named
+  getter tag(): String
+  name(): String
+  twice[\V extends Any\](v: V): (V, V) = (v, v)
+end
+trait Sized
+  size(): ZZ32 = 1
+end
+object P extends { Named, Sized }
+  getter tag(): String = "tag of P"
+  name(): String = "P"
+  size(): ZZ32 = 2
+end
+object Q extends { Sized, Named }
+  getter tag(): String = "tag of Q"
+  name(): String = "Q"
+end
+
+either(b: Boolean): String = (if b then P else Q end).name()
+eitherTag(b: Boolean): String = (if b then P else Q end).tag
+eitherSize(b: Boolean): ZZ32 = (if b then P else Q end).size()
+eitherTwice(b: Boolean): ZZ32 = do
+  (x, y) = (if b then P else Q end).twice[\ZZ32\](3)
+  x + y
+end
+
+trait Cell[\T extends Any\]
+  held(): T
+  heldBy(d: String): T = held()
+end
+object One[\T extends Any\](x: T) extends Cell[\T\]
+  held(): T = x
+end
+object Other[\T extends Any\](x: T, y: T) extends Cell[\T\]
+  held(): T = y
+end
+
+ofCells[\T extends Any\](x: T, y: T, b: Boolean): T = (if b then One[\T\](x) else Other[\T\](x, y) end).held()
+inherited[\T extends Any\](x: T, y: T, b: Boolean): T =
+  (if b then One[\T\](x) else Other[\T\](x, y) end).heldBy("d")
+ofVariables[\X extends Named, Y extends Named\](x: X, y: Y, b: Boolean): String = (if b then x else y end).name()
+ofCallers[\X extends Named, Y extends Named\](x: X, y: Y, b: Boolean): String = ofVariables[\Y, X\](y, x, b)
+
+run(): () = do
+    assert(render(true), "Box", "two objects that share no trait, at true")
+    assert(render(false), "Pt", "the same at false")
+    assert(either(true) || either(false), "PQ", "a method of a trait of both")
+    assert(eitherTag(true) || eitherTag(false), "tag of Ptag of Q", "a getter of a trait of both")
+    assert(eitherSize(true), 2, "a method of another trait of both, which one arm declares again")
+    assert(eitherSize(false), 1, "and the other inherits")
+    assert(eitherTwice(true), 6, "a generic method of a trait of both")
+    assert(ofCells[\String\]("x", "y", true) || ofCells[\String\]("x", "y", false), "xy", "a method of a generic trait of both")
+    assert(inherited[\String\]("x", "y", true) || inherited[\String\]("x", "y", false), "xy", "one that both inherit")
+    assert(ofVariables[\P, Q\](P, Q, true) || ofVariables[\P, Q\](P, Q, false), "PQ", "two type variables below one trait")
+    assert(ofCallers[\P, Q\](P, Q, true), "Q", "called from inside another generic function")
+    println("PASS")
+  end
+
+end

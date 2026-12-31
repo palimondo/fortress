@@ -1,0 +1,40 @@
+component ImplGen
+export Executable
+trait Num end
+trait Small extends Num end
+object One extends { Num, Small } end
+object Two extends Num end
+object Fn end
+trait Sized
+    size(): ZZ32
+    twice(): ZZ32 = 2 size()
+    mag(self): ZZ32
+end
+trait Named
+    name(): String
+end
+(* each member states the condition of the entry that it implements *)
+object Bag[\E\](e: E) extends { Sized where { E extends Num }, Named }
+    size(): ZZ32 where { E extends Num } = 1
+    mag(self): ZZ32 where { E extends Num } = 3
+    name(): String = "bag"
+    both(): ZZ32 where { E extends Num } = size() + twice() + mag(self) + self.size()
+end
+(* the condition of a subtype: narrower *)
+trait Crate[\E\] extends { Sized where { E extends Num } }
+    size(): ZZ32 where { E extends Num } = 4
+    mag(self): ZZ32 where { E extends Num } = 5
+end
+object Box[\E\](e: E) extends Crate[\E\] end
+f(s: Sized): ZZ32 = s.size() + mag(s)
+gfn[\T extends Num\](t: T): ZZ32 = Bag[\T\](t).both() + f(Bag[\T\](t)) + f(Box[\T\](t)) + mag(Bag[\T\](t))
+run(): () = do
+    println(Bag[\One\](One).size())
+    println(f(Bag[\One\](One)))
+    println(Bag[\One\](One).both())
+    println(Bag[\Fn\](Fn).name())
+    println(gfn[\Two\](Two))
+    println(f(Box[\Two\](Two)))
+    println("PASS")
+end
+end

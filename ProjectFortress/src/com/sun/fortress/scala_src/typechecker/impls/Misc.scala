@@ -20,7 +20,6 @@ import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.UnionRelation
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.Method
-import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.compiler.WellKnownNames
@@ -31,7 +30,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Modifiers
 import com.sun.fortress.scala_src.typechecker._
-import com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv
+import com.sun.fortress.scala_src.typechecker.staticenv.{KindEnv, STypeEnv}
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.ASTGenHelper._
@@ -420,58 +419,31 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                 Some(chosenMethod(best.fnl.get.asInstanceOf[Method], field, best.arrow, None)))
     }
 
-    //ToDo: Why isn't this a Decl?
+    // Its members are checked as the declared object's that it becomes (ObjectExpressions), with
+    // the names around it in scope. Its type is that of the traits that it extends
+    // (basic/expressions/object.tex), one under a condition where the condition holds
+    // (basic/trait-parameters.tex, "Where Clauses").
     case o@SObjectExpr(SExprInfo(span,parenthesized,_),
-                       STraitTypeHeader(sparams, mods, name, where,
-                                        throwsC, contract, extendsC, params, decls),
+                       STraitTypeHeader(sparams, mods, name: Id, where,
+                                        throwsC, _, extendsC, _, _),
                        selfType) => {
       // Verify that no extends clauses try to extend an object.
       extendsC.foreach( (t:TraitTypeWhere) =>
                         assertTrait(t.getBaseType,
                                     "Objects can only extend traits.", t.getBaseType) )
-      var method_checker: STypeChecker = self
-      var field_checker: STypeChecker = self
-      val newContract = contract match {
-        case Some(e) => Some(method_checker.check(e).asInstanceOf[Contract])
-        case _ => contract
-      }
-      // Extend type checker with methods and functions
-      // that will now be in scope as regular functions
-      val oi = IndexBuilder.buildObjectExprIndex(o)
-      val omethods = toSet(oi.asInstanceOf[ObjectTraitIndex].dottedMethods.secondSet)
-      val imethods = commonInheritedMethods(extendsC, analyzer.traits)
-      val methods = (omethods.toList ++ imethods)
-      method_checker = method_checker.extendWithListOfFunctions(methods)
-      method_checker = method_checker.extendWithFunctions(oi.asInstanceOf[ObjectTraitIndex].functionalMethods)
-      // Extend the type checker with all of the field decls, over the methods: a
-      // naked reference to a field reads the field, not a getter of its name;
-      // a field without a type has its initializer's, as an object's does
-      method_checker = Thunker.typedFields(field_checker, decls).foldRight(method_checker)
-                                      { (lhs:List[LValue], c:STypeChecker) => c.extend(lhs) }
-      // Extend method checker with self
-      selfType match {
-        case Some(ty) =>
-          method_checker = method_checker.addSelf(ty)
-          // Typecheck each declaration
-          val newDecls = decls.map( (d:Decl) => d match {
-                                    case SFnDecl(_,_,_,_,_) =>
-                                      // Methods get a few more things in scope than everything else
-                                      method_checker.check(d).asInstanceOf[Decl]
-                                    case SVarDecl(_,lhs,_) =>
-                                      // fields get to see earlier fields, each with
-                                      // the type that its check gives it
-                                      val newD = field_checker.check(d).asInstanceOf[Decl]
-                                      field_checker = field_checker.extend(newD match {
-                                        case SVarDecl(_, checked, _) =>
-                                          checked.filter(_.getIdType.isSome)
-                                        case _ => lhs.filter(_.getIdType.isSome) })
-                                      newD
-                                    case _ => check(d).asInstanceOf[Decl] } )
-          SObjectExpr(SExprInfo(span,parenthesized,Some(normalize(ty))),
-                      STraitTypeHeader(sparams, mods, name, where,
-                                       throwsC, newContract, extendsC, params, newDecls),
+      val around = env.getType(NF.makeId(span, "self")).
+                       foldLeft(self: STypeChecker)((c, t) => c.extend(ObjectExpressions.outerSelf(name), t))
+      val decl = ObjectExpressions.declaredWithin(o)
+      Thunker.primeObjectExpression(around, decl)
+      around.checkDecl(decl) match {
+        case d@SObjectDecl(_, STraitTypeHeader(_, _, _, _, _, newContract, _, _, newDecls), _) =>
+          val extended = extendsC.filter(tw => analyzer.holds(
+            for (SWhereExtends(_, x, bs) <- KindEnv.extendsConditions(tw) ; b <- bs) yield (NF.makeVarType(NU.getSpan(x), x), b)))
+          val extendedTypes = if (extended.isEmpty) List(Types.OBJECT) else extended.map(_.getBaseType)
+          SObjectExpr(SExprInfo(span,parenthesized,Some(normalize(NF.makeMaybeIntersectionType(toJavaList(extendedTypes))))),
+                      STraitTypeHeader(sparams, mods, name, where, throwsC, newContract, extendsC,
+                                       Some(ObjectExpressions.captured(d, around.env)), newDecls),
                       selfType)
-        case _ => signal(o, errorMsg("Self type is not inferred for ", o)); o
       }
     }
 

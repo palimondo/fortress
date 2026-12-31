@@ -1,0 +1,40 @@
+component SelfTypecase
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Foo
+  foo(): String = "foo"
+end
+trait Q extends Foo comprises { R }
+  eat(x: Citrus): String = "Q"
+  bound(): String =
+    typecase self of
+      b: Foo => b.eat(Apple)
+      else => "no"
+    end
+  boundR(): String =
+    typecase self of
+      b: R => b.eat(Apple) b.only()
+      else => "no"
+    end
+  hold(): String = do
+    me = self
+    me.eat(Apple)
+  end
+  cond(b: Boolean): String = (if b then self else self end).eat(Apple)
+  mixed(b: Boolean): String = (if b then self else R end).eat(Apple)
+end
+object R extends Q
+  override eat(x: Fruit): String = "R"
+  only(): String = "only"
+end
+run(): () = do
+  println(R.bound())
+  println(R.boundR())
+  println(R.hold())
+  println(R.cond(true) R.mixed(false))
+  println("PASS")
+end
+end

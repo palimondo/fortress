@@ -293,6 +293,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
   private def schema(c: AppCandidate): ArrowType =
     c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
 
+  // The span of the declaration that a call offers with the index entry fnl and
+  // the overloading.
+  private def spanOf(fnl: Option[Functional], overloading: Option[Overloading]): Option[Span] =
+    fnl.flatMap(f => Option(f.getSpan)).orElse(overloading.map(o => NU.getSpan(o.getUnambiguousName)))
+
   /**
    * A candidate as it is ranked: with its declaration's arrow where it is
    * compared on its declared domain, and whether the promotion instantiated it.
@@ -302,8 +307,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // The span of a candidate's declaration: its index entry's, or that of
     // its overloading's unambiguous name, which the declaration's span makes.
     // A candidate with neither, as an arrow of a variable's type, has none.
-    lazy val span: Option[Span] =
-      candidate.fnl.flatMap(f => Option(f.getSpan)).orElse(candidate.overloading.map(o => NU.getSpan(o.getUnambiguousName)))
+    lazy val span: Option[Span] = spanOf(candidate.fnl, candidate.overloading)
 
     // Whether the candidate comes before b: by its declaration's place
     // (Span.comparePlaces), then, where files of one name, as those of the
@@ -427,7 +431,22 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     private def isGeneric(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
 
     private def candidatesOf(es: Attempt): List[Ranked] =
-      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.sortWith(_ before _)
+      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.filter(isThere).sortWith(_ before _)
+
+    // Whether the call at its argument for self can name the candidate, a
+    // functional method: not where the argument's type has another of the
+    // call's declarations in its place (Members). A dotted call's candidates
+    // are the methods that its receiver has.
+    private def isThere(c: Ranked): Boolean = c.isDotted || (selfDeclaration(c) match {
+      case Some((f, owner, i)) =>
+        (c.candidate.args match {
+          case List(a) => getType(a).flatMap(getTypeAt(_, i))
+          case as => as.lift(i).flatMap(getType)
+        }).forall(Members.isNamed(_, f, owner, offered, analyzer))
+      case None => true
+    })
+    private lazy val offeredAt = q.declarations.flatMap(d => spanOf(d.fnl, d.overloading)).toSet
+    private def offered(f: Functional): Boolean = offeredAt(f.getSpan)
 
     // A coercion the call needs, not one the promotion introduced, nor the
     // one that gave an arg of the call its type, a numeral beside a value.
@@ -530,25 +549,6 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
         case (t, p) => within.definitelyExcludes(t, p) }
     }
 
-    // A tie that the rules leave, which an override decides: of the tied
-    // declarations without the ones that another of them overrides, the one
-    // that the rules order above every other.
-    private def decideByOverride(distinct: List[Ranked]): Option[Ranked] = {
-      val unhidden = distinct.filterNot(d => distinct.exists(c => !(c eq d) && overrides(c, d)))
-      if (unhidden.size < distinct.size) decide(unhidden) else None
-    }
-
-    // Whether a's declaration, with the modifier override, overrides b's: a
-    // method or functional method of a type below b's declaring type, with
-    // self at the same position. A call that both take has a receiver of a's
-    // type, which does not inherit b's (traits.tex, "Method Declarations").
-    private def overrides(a: Ranked, b: Ranked): Boolean = (selfDeclaration(a), selfDeclaration(b)) match {
-      case (Some((f, ft, fp)), Some((g, gt, gp))) =>
-        f.mods.isOverride && fp == gp && f.isInstanceOf[FunctionalMethod] == g.isInstanceOf[FunctionalMethod] &&
-        inherits(ft, gt)
-      case _ => false
-    }
-
     // A candidate's declaration as a method or functional method, with its
     // declaring trait and self's position: its index entry, or, for a call of
     // a functional method, the entry of the trait that its arrow's self type
@@ -564,31 +564,12 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
             case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
               case Some(ti: TraitIndex) =>
                 com.sun.fortress.scala_src.useful.Sets.toSet(ti.functionalMethods.secondSet).find(m => c.span.exists(_ == m.getSpan)).
-                  map(m => (m.asInstanceOf[Functional], m.declaringTrait, m.selfPosition))
+                  map(m => (m.asInstanceOf[Functional], tt.getName, m.selfPosition))
               case _ => None
             }
             case _ => None
           }
         }
-    }
-
-    // Whether the trait or object named n extends the one named m, at any
-    // depth.
-    private def inherits(n: Id, m: Id): Boolean = {
-      var seen = Set[String]()
-      var work = List(n)
-      while (work.nonEmpty) {
-        val t = work.head
-        work = work.tail
-        toOption(traits.typeCons(t)) match {
-          case Some(ti: TraitIndex) =>
-            val ps = toListFromImmutable(ti.extendsTypes).map(_.getBaseType).collect { case tt: TraitType => tt.getName }
-            if (ps.exists(p => NU.nameString(p) == NU.nameString(m))) return true
-            ps.foreach { p => if (!seen(NU.nameString(p))) { seen += NU.nameString(p); work = p :: work } }
-          case _ =>
-        }
-      }
-      false
     }
 
     // A tie among declarations whose declared domains are equivalent, which
@@ -653,14 +634,12 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // ATTEMPTS: which candidates the choice is made among ---------------------
 
     // The type of the call that the candidates resolve to: the decided
-    // declaration's, else P-60's tie's, else the one an override decides,
-    // else the first candidate no other is more specific than, or the first
-    // where each has one more specific.
+    // declaration's, else P-60's tie's, else the first candidate no other is
+    // more specific than, or the first where each has one more specific.
     private def callType(cs: List[Ranked]): Type = {
       val top = minimal(cs)
       val distinct = distinctOf(top)
       decide(distinct).map(_.candidate.arrow.getRange).orElse(tieType(top)).
-        orElse(decideByOverride(distinct).map(_.candidate.arrow.getRange)).
         getOrElse(top.headOption.getOrElse(cs.head).candidate.arrow.getRange)
     }
     private def isKept(es: Attempt, coerce: Boolean) = holds(es, coerce) && expected.forall(c =>
@@ -786,11 +765,9 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
         else if (top.isEmpty || tieType(top).isDefined || top.exists(_.span.isEmpty) ||
                  duplicates(distinct))
           sorted.headOption
-        // A tie that an override decides; any other tie that the rules leave
-        // is a static error, among the unit's own declarations as among
-        // imported ones (P-181).
-        else decideByOverride(distinct).orElse(
-          return Tied(distinct.map(_.declared), top.exists(counted), distinct.flatMap(_.span)))
+        // A tie that the rules leave is a static error, among the unit's own
+        // declarations as among imported ones (P-181).
+        else return Tied(distinct.map(_.declared), top.exists(counted), distinct.flatMap(_.span))
       Chosen(head.toList.map(_.candidate) ++ sorted.filterNot(c => head.exists(_ eq c)).map(_.candidate),
              (if (decided.isDefined) None else tieType(top)).getOrElse(reduced(head.getOrElse(sorted.head).candidate.arrow.getRange)))
     }

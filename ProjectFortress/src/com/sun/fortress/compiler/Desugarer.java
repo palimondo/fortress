@@ -27,6 +27,7 @@ import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.FieldRef;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+import com.sun.fortress.scala_src.typechecker.ObjectExpressions;
 import com.sun.fortress.scala_src.typechecker.TraitTable;
 
 import edu.rice.cs.plt.iter.IterUtil;
@@ -142,7 +143,10 @@ public class Desugarer {
         	TypeAscriptionDesugarer typeAscriptionDesugarer = new TypeAscriptionDesugarer();
         	comp = (Component) comp.accept(typeAscriptionDesugarer);
         }
-        
+
+        // Make each object expression a declared object and a call of its constructor
+        if (Shell.getObjExprDesugaring()) comp = ObjectExpressions.lifted(comp);
+
         return comp;
     }
 

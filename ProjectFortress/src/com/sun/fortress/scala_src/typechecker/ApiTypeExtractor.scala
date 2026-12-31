@@ -51,7 +51,26 @@ class ApiTypeExtractor(component: ComponentIndex,
     for ( api <- toSet(component.exports) ) {
       exports += ((api, globalEnv.api(api)))
     }
-    walk(component.ast)
+    walk(component.ast) match {
+      case ast: Node if !ObjectExpressions.all(ast).isEmpty => InObjectExpressions.walk(ast)
+      case ast => ast
+    }
+  }
+
+  /* An object expression's members, walked as an object's. */
+  private object InObjectExpressions extends Walker {
+    override def walk(node: Any): Any = node match {
+      case SObjectExpr(info, STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls), self) =>
+        inTraitOrObject = Some(name)
+        inExtends = baseTypes(extendsC)
+        val typed = ApiTypeExtractor.this.walk(decls)
+        inTraitOrObject = None
+        inExtends = Nil
+        SObjectExpr(info, STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params,
+                                           walk(typed).asInstanceOf[List[Decl]]), self)
+      case _: Type | _: FunctionalRef => node
+      case _ => super.walk(node)
+    }
   }
 
   val errors = new ArrayList[StaticError]()

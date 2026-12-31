@@ -1,0 +1,29 @@
+component NearUnion
+import FarTraits.{...}
+export Executable
+object NearOne extends { FarNamed, FarCell[\String\] }
+  name(): String = "near"
+  loud(): String = "NEAR"
+  item(): String = "cell"
+end
+trait NearSized
+  size(): ZZ32 = 7
+end
+object Both extends { NearSized, FarNamed }
+  name(): String = "both"
+end
+ofEither(b: Boolean): String = (if b then FarOne else NearOne end).loud()
+heldOf[\T extends Any\](b: Boolean, t: T): T = (if b then FarOne else NearOne end).held[\T\](t)
+met[\X extends { NearSized, FarNamed }\](x: X): String = x.name() " " x.size() " " x.loud()
+opened(x: FarNamed): String = typecase x of
+    y: NearSized => y.loud() " " y.size()
+    z: FarCell[\String\] => z.loud() " " z.item()
+    else => x.name()
+  end
+run(): () = do
+  println(ofEither(true) " " ofEither(false))
+  println(heldOf[\String\](true, "a") heldOf[\ZZ32\](false, 3))
+  println(met[\Both\](Both))
+  println(opened(Both) ", " opened(NearOne) ", " opened(FarOne))
+end
+end

@@ -1,0 +1,18 @@
+component SizeRepl
+export Executable
+trait Base
+  kind(self, x: Object): String = "base"
+  only(self, x: ZZ32): String = "base"
+end
+object Ax[\nat n\]() extends Base
+  kind(self, x: Object): String where { n > 5 } = "own"
+  override only(self, x: Object): String where { n > 5 } = "own"
+end
+run(): () = do
+  println(kind(Ax[\7\](), ""))
+  println(only(Ax[\7\](), 1))
+  println(kind(Ax[\3\](), ""))
+  println(only(Ax[\3\](), 1))
+  println("PASS")
+end
+end

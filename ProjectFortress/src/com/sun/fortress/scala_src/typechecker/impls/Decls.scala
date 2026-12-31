@@ -107,7 +107,7 @@ trait Decls { self: STypeChecker with Common =>
         case Some(ti) =>
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = commonInheritedMethods(extendsC, analyzer.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
           val dottedMethods = toSet(ti.asInstanceOf[TraitIndex].dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods
           method_checker = method_checker.extendWithListOfFunctions(methods)
@@ -155,7 +155,7 @@ trait Decls { self: STypeChecker with Common =>
           // Extend type checker with methods and functions
           // that will now be in scope as regular functions
           val dottedMethods = toSet(oi.asInstanceOf[TraitIndex].dottedMethods.secondSet)
-          val inheritedMethods = commonInheritedMethods(extendsC, analyzer.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
           val methods = inheritedMethods ++ dottedMethods
           method_checker = method_checker.extendWithListOfFunctions(methods)
           // Extend method checker with fields, over the methods: a naked

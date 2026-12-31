@@ -1,0 +1,17 @@
+component WalkGenOver
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait Sum
+  gens[\U extends Object\](self, x: Citrus, u: U): Object = "inherited"
+end
+trait Wider extends Sum
+  override gens[\U extends Object\](self, x: Fruit, u: U): String = "override"
+end
+object Ob extends Wider end
+run(): () = do
+  println(gens(Ob, Lemon, "a"))
+  println("PASS")
+end
+end

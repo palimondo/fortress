@@ -490,7 +490,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   }
   
   def getNoSelfDomainType(f: Functional): Type = {
-    // might be better calling makeArrowWithoutSelfFromFunctional
+    // might be better calling Signature.domainWithoutSelf
     val fa = makeArrowFromFunctional(f, true, true, None).get
     val fd = sa.makeDomainFromArrow(fa)
     fd

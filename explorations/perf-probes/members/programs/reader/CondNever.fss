@@ -1,0 +1,17 @@
+component CondNever
+export Executable
+trait Show
+  show(): String
+  tell(): String = "tell"
+end
+trait Box[\T extends Object\] extends { Show where { T extends Show } }
+end
+object Plain end
+object O extends Box[\Plain\]
+  hello(): String = "hello"
+end
+run(): () = do
+  println(O.hello())
+  println("PASS")
+end
+end

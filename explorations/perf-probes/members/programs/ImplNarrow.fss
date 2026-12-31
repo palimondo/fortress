@@ -1,0 +1,17 @@
+component ImplNarrow
+export Executable
+trait Num end
+trait Small extends Num end
+object Two extends Num end
+trait Sized
+    size(): ZZ32
+end
+object Bag[\E\](e: E) extends { Sized where { E extends Num } }
+    size(): ZZ32 where { E extends Small } = 1
+end
+object Cup[\E\](e: E) extends { Sized where { E extends Small } }
+    size(): ZZ32 where { E extends Num } = 1
+end
+f(s: Sized): ZZ32 = s.size()
+run(): () = println(f(Bag[\Two\](Two)))
+end

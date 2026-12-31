@@ -1,0 +1,22 @@
+component GetterMethod
+export Executable
+trait T
+  x(): ZZ32 = 1
+  y(): ZZ32 = 2
+end
+object O(x: ZZ32) extends T end
+trait U
+  getter y(): ZZ32 = 3
+end
+object P extends { T, U }
+  getter y(): ZZ32 = 4
+end
+run(): () = do
+  o = O(5)
+  t: T = o
+  println(o.x)
+  println(t.x())
+  println(o.x())
+  println("PASS")
+end
+end

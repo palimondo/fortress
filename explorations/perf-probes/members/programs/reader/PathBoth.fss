@@ -1,0 +1,23 @@
+component PathBoth
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait Shown end
+object Yes extends Shown end
+object No end
+trait Base
+  kind(x: Citrus): Object = "base"
+end
+trait Mid extends Base
+  override kind(x: Fruit): String = "mid"
+end
+object Ax[\T extends Object\] extends { Mid, Base } end
+run(): () = do
+  println(Ax[\No\].kind(Lemon))
+  println(Ax[\Yes\].kind(Lemon))
+  s: String = Ax[\Yes\].kind(Lemon)
+  println(s)
+  println("PASS")
+end
+end

@@ -1,4 +1,4 @@
-(* A loop body and a function expression inside an object's method read and write the object's var field itself, not a copy made when the body or the function was built. *)
+(* A loop body and a function expression inside an object's method, and a function in a field's initial value, read and write the object's var field itself, not a copy made when the body or the function was built. *)
 component VarFieldCapturedCompiled
 export Executable
 
@@ -12,6 +12,14 @@ object Ctr(var n: ZZ32)
     set(x: ZZ32): () = do n := x; m := x end
 end
 
+object Held(var n: ZZ32)
+    var m: ZZ32 = n + 1
+    reader: () -> ZZ32 = fn () => n + m
+    writer: ZZ32 -> () = fn (x: ZZ32) => do n := x; m := x + 1 end
+    set(x: ZZ32): () = do n := x; m := x end
+    sum(): ZZ32 = n + m
+end
+
 run(): () = do
     c = Ctr(1)
     r = c.reader()
@@ -23,6 +31,16 @@ run(): () = do
     third = c.count + c.other
     c.fill(1000)
     fourth = c.count
+    h = Held(1)
+    fifth = (h.reader)()
+    h.set(5)
+    sixth = (h.reader)()
+    (h.writer)(7)
+    seventh = h.sum()
+    if NOT ((fifth = 3) AND (sixth = 10) AND (seventh = 15)) then
+        println("FAIL: the reads of a function in a field's initial value " fifth " and " sixth " (expected 3 and 10), after its write "
+                seventh " (expected 15)")
+    end
     if (first = 11) AND (second = 10) AND (third = 15) AND (fourth = 1007) then
         println("PASS")
     else

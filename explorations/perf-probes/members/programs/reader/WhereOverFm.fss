@@ -1,0 +1,21 @@
+component WhereOverFm
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Orange extends Citrus end
+object Apple extends Fruit end
+object Crate[\T extends Object\](v: T) where { T extends Citrus }
+  puts(self, x: T): String = "T"
+  puts(self, x: Fruit): String = "fruit"
+end
+run(): () = do
+  c = Crate[\Lemon\](Lemon)
+  println(puts(c, Lemon))
+  println(puts(c, Orange))
+  println(puts(c, Apple))
+  l: Fruit = Lemon
+  println(puts(c, l))
+  println("PASS")
+end
+end

@@ -1,0 +1,45 @@
+component TwoBounds
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait A
+  m(x: Citrus): String = "A"
+  n(): String = "An"
+  gen[\U extends Object\](u: U): String = "Ag"
+end
+trait B extends A
+  m(x: Citrus): String = "B"
+  gen[\U extends Object\](u: U): String = "Bg"
+end
+trait C extends A
+  c(): String = "C"
+end
+object O extends { B, C }
+end
+object W extends { B, C }
+  override m(x: Fruit): String = "W"
+  n(): String = "Wn"
+end
+trait D[\T extends Object\] extends { C, B }
+  d(x: T): String = "D"
+end
+object E[\T extends Object\](v: T) extends D[\T\] end
+two[\T extends { B, C }\](t: T): String = t.m(Lemon) t.n() t.gen(3) t.gen[\String\]("a") t.c()
+owt[\T extends { C, B }\](t: T): String = t.m(Lemon) t.n() t.gen(3) t.gen[\String\]("a") t.c()
+via[\T extends C\](t: T): String = typecase t of
+    x: B => x.m(Lemon) x.n() x.gen(3)
+    else => "no B"
+  end
+con(c: C): String = c.m(Lemon) c.n() c.gen(3)
+conT[\T extends Object, X extends D[\T\]\](x: X, t: T): String = x.m(Lemon) x.d(t) x.gen(t) two(x)
+run(): () = do
+  println(two(O) two(W) two(E[\ZZ32\](1)))
+  println(owt(O) owt(W) owt(E[\ZZ32\](1)))
+  println(via(O) via(W) via(E[\ZZ32\](1)))
+  println(con(O) con(W) con(E[\ZZ32\](1)))
+  println(conT[\ZZ32, E[\ZZ32\]\](E[\ZZ32\](1), 2))
+  println("PASS")
+end
+end

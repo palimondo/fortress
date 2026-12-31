@@ -1,0 +1,43 @@
+(* A method of a type parameter's bound, called on a typecase binder typed by the parameter met with a trait, runs the method of the value's object: a plain one, a generic one, and one of a generic trait. *)
+component TypecaseBinderParameterBound
+export Executable
+
+trait Shape
+  name(): String = "shape"
+  beside[\V extends Any\](v: V): V = v
+end
+trait Marked
+  mark(): String = "mark"
+end
+object MarkedSquare extends { Shape, Marked }
+  name(): String = "marked square"
+end
+trait Src[\E extends Any\]
+  get(): E
+end
+object MarkedCell[\E extends Any\](e: E) extends { Src[\E\], Marked }
+  get(): E = e
+end
+
+describe[\X extends Shape\](x: X): String = typecase x of
+    x': Marked => x'.name()
+    else => "plain"
+  end
+both[\X extends Shape\](x: X): String = typecase x of
+    x': Marked => x'.mark() || " " || x'.beside[\String\]("s")
+    else => "plain"
+  end
+fetch[\E extends Any, X extends Src[\E\]\](x: X, other: E): E = typecase x of
+    x': Marked => x'.get()
+    else => other
+  end
+fetchCell[\E extends Any\](e: E, other: E): E = fetch[\E, MarkedCell[\E\]\](MarkedCell[\E\](e), other)
+
+run(): () = do
+  assert(describe[\MarkedSquare\](MarkedSquare), "marked square", "a method of the bound on the binder")
+  assert(both[\MarkedSquare\](MarkedSquare), "mark s", "the trait's method and the bound's generic one")
+  assert(fetchCell[\String\]("a", "b"), "a", "a method of a generic trait, from inside another generic function")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,18 @@
+component ClauseOther
+export Executable
+trait Shown end
+object Yes extends Shown end
+object Nope end
+trait Sized
+  size(): ZZ32
+end
+(* the abstract method is there always, the body only under the clause *)
+object Bag[\T extends Object\](t: T) extends Sized
+  size(): ZZ32 where { T extends Shown } = 1
+end
+f(s: Sized): ZZ32 = s.size()
+run(): () = do
+  println(f(Bag[\Yes\](Yes)))
+  println(f(Bag[\Nope\](Nope)))
+end
+end

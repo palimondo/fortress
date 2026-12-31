@@ -1,0 +1,9 @@
+component OverrideOfImportedTraitBelow
+import OverrideOfImportedTraitApi.{ Pen }
+export OverrideOfImportedTraitBelow
+
+trait Brush extends Pen
+    tip(self): String = "brush"
+end
+
+end

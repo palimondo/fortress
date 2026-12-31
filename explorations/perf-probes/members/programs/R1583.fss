@@ -1,0 +1,13 @@
+component R1583
+export Executable
+trait A
+  f(self, other: ZZ32): Any = "A"
+end
+object B extends A
+  override f(self, other: Number): String = "B"
+end
+run(): () = do
+  s: String = f(B, 17)
+  println(s)
+end
+end

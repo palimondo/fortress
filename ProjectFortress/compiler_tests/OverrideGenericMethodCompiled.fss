@@ -1,4 +1,4 @@
-(* An object's generic method with the modifier override overrides the inherited declaration at a narrower parameter type, so the program compiles and both calls run the override (traits.tex, section "Method Declarations"). *)
+(* An object's generic method with the modifier override overrides the inherited declaration at a narrower parameter type, a plain one or a generic one, so the program compiles and each call runs the override, also on a type variable and where the parameter type is a trait's static parameter (traits.tex, section "Method Declarations"). *)
 component OverrideGenericMethodCompiled
 export Executable
 
@@ -10,9 +10,26 @@ object B extends A
   override f[\U\](x: U): String = "f PASS"
 end
 
+trait Fruit end
+object Lemon extends Fruit end
+
+trait Basket[\T extends Fruit\]
+  put[\U\](x: T, u: U): Any = "inherited"
+end
+object Bag[\T extends Fruit\] extends Basket[\T\]
+  override put[\U\](x: Object, u: U): U = u
+end
+
+inBag[\T extends Fruit\](x: T): String = Bag[\T\].put[\String\](x, "override")
+inferred[\T extends Fruit\](x: T): String = Bag[\T\].put(x, "override")
+onVariable[\T extends Fruit, V extends Bag[\T\]\](v: V, x: T): String = v.put[\String\](x, "override")
+
 run(): () = do
     a: A = B
     println(B.f(3) || " " || a.f(3))
+    assert(inBag[\Lemon\](Lemon), "override", "a generic method over a generic one, at a written static argument")
+    assert(inferred[\Lemon\](Lemon), "override", "at an inferred one")
+    assert(onVariable[\Lemon, Bag[\Lemon\]\](Bag[\Lemon\], Lemon), "override", "on a type variable")
   end
 
 end

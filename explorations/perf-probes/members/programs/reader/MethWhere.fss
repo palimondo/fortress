@@ -1,0 +1,38 @@
+component MethWhere
+export Executable
+trait Fruit
+  nm(): String = "fruit"
+end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Holder[\T extends Object\]
+  tag(x: T): String = "plain tag"
+  tag2[\U extends Object\](x: T, u: U): String = "plain tag2"
+  opr PAR(self, x: T): String = "plain PAR"
+end
+object Bag[\T extends Object\](v: T) extends Holder[\T\]
+  tag2[\W extends Object\](x: T, w: W): String = "bag tag2"
+  opr PAR(self, x: T): String = "bag PAR"
+end
+trait Mid[\A extends Object, B extends Object\] extends Holder[\B\]
+  tag(x: B): String = "mid tag"
+  pair(a: A, b: B): String = tag(b) " " self.tag(b) " " (self PAR b) " " tag2[\A\](b, a)
+end
+object Swap[\A extends Object, B extends Object\](a: A, b: B) extends Mid[\B, A\]
+  override tag(x: Object): String = "swap tag"
+  back(): String = pair(b, a) " " tag(b) " " tag2(a, b)
+end
+object SelfB[\T extends Object\](v: T) extends Mid[\SelfB[\T\], T\]
+  me(): String = pair(self, v)
+end
+ask[\X extends Object, Y extends Object, M extends Mid[\X, Y\]\](m: M, x: X, y: Y): String =
+  m.pair(x, y) " / " m.tag(y) " / " (m PAR y) " / " m.tag2(y, x)
+run(): () = do
+  println(Bag[\ZZ32\](1).tag(2) Bag[\ZZ32\](1).tag2(2, "a") (Bag[\ZZ32\](1) PAR 3))
+  println(Swap[\ZZ32, String\](1, "a").back())
+  println(ask[\String, ZZ32, Swap[\ZZ32, String\]\](Swap[\ZZ32, String\](1, "a"), "b", 2))
+  println(SelfB[\String\]("s").me())
+  println("PASS")
+end
+end

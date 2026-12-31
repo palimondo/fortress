@@ -15,7 +15,9 @@ import _root_.java.util.{Set => JavaSet}
 import com.sun.fortress.compiler.index.{Unit=>JUnit,_}
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.nodes._
+import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.ErrorLog
 import com.sun.fortress.scala_src.useful.Sets._
@@ -50,7 +52,8 @@ class Thunker(var typeChecker: STypeChecker)
     case t@STraitDecl(info,
                       STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
                       selfType, excludes, comprises, hasEllipses) => {
-      typeChecker = typeChecker.extend(sparams, params, where)
+      // A conditional extension's conditions hold in the members' bodies (Decls).
+      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
       // Add field declarations (getters/setters?) to method_checker
       typeChecker = decls.foldRight(typeChecker)
                                       {(d:Decl, c:STypeChecker) => d match {
@@ -60,7 +63,7 @@ class Thunker(var typeChecker: STypeChecker)
         case Some(ti:TraitIndex) =>
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = commonInheritedMethods(extendsC, typeChecker.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
           val functionalMethods = ti.functionalMethods
           val dottedMethods = toSet(ti.dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods
@@ -82,7 +85,8 @@ class Thunker(var typeChecker: STypeChecker)
     case o@SObjectDecl(info,
                        STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
                        selfType) => {
-      typeChecker = typeChecker.extend(sparams, params, where)
+      // A conditional extension's conditions hold in the members' bodies (Decls).
+      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
       // Add field declarations (getters/setters?) to method_checker; a field
       // without a type takes its initializer's
       val fields = Thunker.typedFields(typeChecker, decls)
@@ -96,7 +100,7 @@ class Thunker(var typeChecker: STypeChecker)
             g.putThunk(SimpleBox.make(lv.getIdType.asInstanceOf[JOption[Type]]))
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = commonInheritedMethods(extendsC, typeChecker.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
           val functionalMethods = toSet(to.functionalMethods.secondSet)
           val dottedMethods = toSet(to.dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods
@@ -151,6 +155,19 @@ object Thunker {
       c = c.extend(names)
       names
     }
+  }
+
+  /**
+   * Primes the members of an object expression that give no type, at the types that the names
+   * around it have for the checker. A member keeps no type of an earlier visit: the checker can
+   * visit one expression more than once, with other types around it.
+   */
+  def primeObjectExpression(checker: STypeChecker, decl: ObjectDecl)
+                           (implicit cycleChecker: CyclicReferenceChecker): Unit = {
+    for (oi <- toOption(checker.traits.typeCons(NU.getName(decl).asInstanceOf[Id])).collect { case oi: ObjectTraitIndex => oi })
+      (toSet(oi.dottedMethods.secondSet) ++ toSet(oi.functionalMethods.secondSet) ++
+       toSet(CollectUtil.asSet(oi.getters.values))).foreach((f: Functional) => f.clearThunk())
+    new Thunker(checker).walk(decl)
   }
 
   /** For each index in the set, construct and insert its thunk. */

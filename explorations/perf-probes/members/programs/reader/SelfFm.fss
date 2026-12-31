@@ -1,0 +1,32 @@
+component SelfFm
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Q[\T extends Object\] comprises { R[\T\] }
+  eats(self, x: Citrus): String = "Q"
+  ask(): String = eats(self, Apple) eats(self, Lemon)
+  askO(t: T): String = only(self, t)
+  gen(t: T): String = gens(self, t) gens[\T\](self, t)
+end
+object R[\T extends Object\] extends Q[\T\]
+  override eats(self, x: Fruit): String = "R"
+  only(self, t: T): String = "only"
+  gens[\U extends Object\](self, u: U): String = "gens"
+end
+trait Q1 comprises { R1 }
+  opr -(self): Object = "Q-"
+  neg(): String = -self
+end
+object R1 extends Q1
+  opr -(self): String = "R-"
+end
+run(): () = do
+  println(R[\ZZ32\].ask())
+  println(R[\ZZ32\].askO(3))
+  println(R[\ZZ32\].gen(3))
+  println(R1.neg())
+  println("PASS")
+end
+end

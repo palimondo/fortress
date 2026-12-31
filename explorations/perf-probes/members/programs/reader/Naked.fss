@@ -1,0 +1,36 @@
+component Naked
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+foo(x: String): String = "top"
+trait T
+  foo(x: ZZ32): String = "T"
+  kind(x: Citrus) = "T kind"
+end
+trait S extends T
+  override foo(x: Object): String = "S"
+  bar(): String = foo(3)
+  baz(): String = foo("a")
+  kind(x: Citrus) = "S kind"
+  ask() = kind(Lemon)
+end
+trait M extends T end
+object O extends S
+  qux(): String = foo("z")
+  ask2() = kind(Lemon)
+end
+object N extends T
+  fee(): String = foo(3)
+end
+run(): () = do
+  println(O.bar())
+  println(O.baz())
+  println(O.qux())
+  println(O.ask())
+  println(O.ask2())
+  println(N.fee())
+  println("PASS")
+end
+end

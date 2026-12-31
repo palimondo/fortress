@@ -1,0 +1,4 @@
+# Four uses of a member that the receiver's type does not have, each refused with its name.
+tests=XXXMemberNotProvided
+compile
+compile_err_matches=(?s).*O has no getter called x.*OOf\\[\\\\T\\\\\\] has no getter called y.*V has no getter called x.*No such method OR\\((A,B|B,A)\\)\\.only\\..*has 4 errors\\.\\s*

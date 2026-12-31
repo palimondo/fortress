@@ -1,0 +1,34 @@
+(* Two types that take the operator of one trait's operator parameter at one instance each answer it, compiled: each inherits the trait's method under the operator's name (Specification/basic/trait-parameters.tex, section "Operator Parameters"). So does an object that inherits the method through two traits, and so do two generic objects. *)
+component OprParamTwoObjectsOneInstance
+export Executable
+
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+object One extends Baz[\OCIRC\] end
+object Two extends Baz[\OCIRC\] end
+
+trait L extends Baz[\BOXTIMES\] end
+trait R extends Baz[\BOXTIMES\] end
+object Both extends { L, R } end
+
+trait Keep[\T extends Any, opr OP\]
+  opr OP(self, y: T): T = y
+end
+object OneOf[\S extends Any\]() extends Keep[\S, BOXPLUS\] end
+object TwoOf[\S extends Any\]() extends Keep[\S, BOXPLUS\] end
+inOne[\S extends Any\](s: S): S = OneOf[\S\]() BOXPLUS s
+inTwo[\S extends Any\](s: S): S = TwoOf[\S\]() BOXPLUS s
+inBound[\S extends Any, K extends Keep[\S, BOXPLUS\]\](k: K, s: S): S = k BOXPLUS s
+
+run(): () = do
+  assert(One OCIRC 5, 5, "One OCIRC 5")
+  assert(Two OCIRC 6, 6, "Two OCIRC 6")
+  assert(Both BOXTIMES 7, 7, "through two traits")
+  assert(inOne[\ZZ32\](8), 8, "a generic object, called from inside a generic function")
+  assert(inTwo[\String\]("s"), "s", "another generic object at the same instance")
+  assert(inBound[\ZZ32, TwoOf[\ZZ32\]\](TwoOf[\ZZ32\](), 9), 9, "a type variable")
+  println("PASS")
+end
+
+end

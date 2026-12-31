@@ -350,6 +350,8 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
           walk(tw); analyzer = inDecl }
         walk(decls); walk(self)
         analyzer = oldAnalyzer
+      // An object expression is checked as the declared object that it becomes.
+      case o: ObjectExpr => walk(o.getInfo); walk(ObjectExpressions.declaredWithin(o))
       case f@SFnDecl(_,
               SFnHeader(sparams, _, _, where,
                   throwsC, contract, params, returnType),

@@ -1,0 +1,33 @@
+component UseOrchard
+import Orchard.{ Fruit, Citrus, Lemon, Apple, Big, Quiet, Gen, Crate, fill, puts }
+export Executable
+(* a trait of the name of one that Orchard does not lend *)
+trait Basket
+  put(x: Citrus): String = "own Basket"
+  puts(self, x: Citrus): String = "own Basket s"
+end
+object Mine extends Big end
+object Silent extends Quiet end
+object Wide extends Quiet
+  override put(x: Object): String = "Wide"
+  override puts(self, x: Object): String = "Wide s"
+end
+object G[\T extends Object\] extends Gen[\T\] 
+  put(x: Fruit): String = "G"
+end
+object Two extends Basket end
+via[\T extends Big\](t: T): String = t.put(Lemon) puts(t, Lemon)
+viaQ[\T extends Quiet\](t: T): String = t.put(Lemon) puts(t, Lemon)
+run(): () = do
+  println(Mine.put(Lemon) puts(Mine, Lemon) puts(Mine, Apple))
+  println(Silent.put(Lemon) puts(Silent, Lemon))
+  println(Wide.put(Lemon) puts(Wide, Lemon))
+  println(G[\String\].put(Lemon) puts(G[\String\], Lemon) G[\String\].only("a"))
+  println(Crate.put(Lemon) puts(Crate, Lemon))
+  println(via(Mine) via(Crate) via(G[\String\]))
+  println(viaQ(Silent) viaQ(Wide))
+  println(fill(Mine) fill(Silent) fill(Wide) fill(G[\ZZ32\]))
+  println(Two.put(Lemon) puts(Two, Lemon))
+  println("PASS")
+end
+end

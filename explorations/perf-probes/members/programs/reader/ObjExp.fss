@@ -1,0 +1,26 @@
+component ObjExp
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait A[\T extends Object\]
+  m(x: Citrus): String = "A"
+  id(x: T): T = x
+  abs(x: T): String
+end
+trait B[\T extends Object\] extends A[\T\]
+  override m(x: Fruit): String = "B"
+end
+mk[\T extends Object\](t: T): B[\T\] = object extends B[\T\]
+    override m(x: Object): String = "expr"
+    abs(x: T): String = m(Lemon) m("a")
+    two(): T = id(t)
+    own(): String = self.m("a") self.abs(t)
+  end
+run(): () = do
+  o = mk("a")
+  println(o.m(Lemon))
+  println(o.abs("b"))
+  println("PASS")
+end
+end

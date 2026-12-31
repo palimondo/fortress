@@ -1,0 +1,389 @@
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/Signature.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/Signature.scala
+@@ -313,9 +313,9 @@
+     case c: Constructor => toOption(c.where)
+     case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
+     case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
++    case g: FieldGetterMethod => toOption(g.fnDecl).flatMap(d => toOption(d.getHeader.getWhereClause)) // TRIAL, R-773 (d)
+     case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
+     case d: Coercion => toOption(d.ast.getHeader.getWhereClause)
+-    case g: FieldGetterOrSetterMethod => toOption(g.fnDecl).flatMap(d => toOption(d.getHeader.getWhereClause))
+     case _ => None
+   }
+ 
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
+@@ -85,13 +85,37 @@
+   private val entries: Map[String, List[(String, Set[String])]] = above.map { case (k, a) =>
+     (k, toListFromImmutable(a.index.extendsTypes).collect {
+       case tw@STraitTypeWhere(_, p: TraitType, _) if above.contains(keyOf(p.getName)) =>
+-        (keyOf(p.getName), (for (SWhereExtends(_, x, bs) <- KindEnv.extendsConditions(tw) ; b <- bs ;
+-                                 c = (a.replacer.replaceIn(NF.makeVarType(NU.getSpan(x), x)),
+-                                      a.replacer.replaceIn(b).asInstanceOf[BaseType]) ;
+-                                 if !analyzer.holds(List(c))) yield {
+-                              val text = c._1.toString + " extends " + c._2
+-                              condition(text) = c
+-                              text }).toSet) }) }
++        (keyOf(p.getName), named(a, KindEnv.extendsConditions(tw))) }) }
++  private def named(a: Above, cs: List[WhereExtends]): Set[String] =
++    (for (SWhereExtends(_, x, bs) <- cs ; b <- bs ;
++          c = (a.replacer.replaceIn(NF.makeVarType(NU.getSpan(x), x)),
++               a.replacer.replaceIn(b).asInstanceOf[BaseType]) ;
++          if !analyzer.holds(List(c))) yield {
++       val text = c._1.toString + " extends " + c._2
++       condition(text) = c
++       text }).toSet
++
++  /* TRIAL, R-773 (d): the conditions that a member's own where clause puts on the static parameters of
++   * the type that declares it. The type has the member only where they hold. A condition that names a
++   * static parameter or a variable of the member is left to the call. */
++  private val clause = new java.util.IdentityHashMap[Functional, Set[String]]()
++  for (ds <- gathered.values ; (f, _, owner) <- ds ; w@SWhereClause(_, bindings, cs) <- Signature.whereClauseOf(f)) {
++    val a = above(keyOf(owner.getName))
++    val params = toListFromImmutable(a.index.staticParameters).map(_.getName.getText).toSet
++    val own = toListFromImmutable(f.staticParameters).map(_.getName.getText).toSet ++ bindings.map(_.getName.getText)
++    def ofMember(b: Type): Boolean = {
++      var found = false
++      object finder extends com.sun.fortress.scala_src.nodes.Walker {
++        override def walk(node: Any): Any = node match {
++          case v: VarType if own(v.getName.getText) => found = true; node
++          case r: IntRef if own(r.getName.getText) => found = true; node
++          case _ => super.walk(node) } }
++      finder(b)
++      found }
++    val asked = cs.collect { case c@SWhereExtends(_, x, bs) if params(x.getText) && !own(x.getText) && !bs.exists(ofMember) => c }
++    if (!asked.isEmpty) clause.put(f, named(a, asked))
++  }
++  private def clauseOf(d: Declaration): Set[String] = Option(clause.get(d._1)).getOrElse(Set())
+ 
+   /* Under which conditions tt extends each type of above: a set of them for each way that leads there. */
+   private val paths: Map[String, Set[Set[String]]] = {
+@@ -146,15 +170,17 @@
+         map(d => keyOf(d._3.getName)).toSet
+     }
+     /* The extends entries of the types reached whose conditions do not hold here. */
++    private[Members] def unmet(name: IdOrOp): List[Set[String]] = all(name).map(clauseOf).filterNot(holdHere)
+     private[Members] lazy val shut: List[(String, Set[String])] =
+       reached.toList.flatMap(entries(_)).filterNot(e => holdHere(e._2))
+ 
+     private val answers = new HashMap[IdOrOp, Named]()
+     /** What tt has of the name. */
+     def named(name: IdOrOp): Named = answers.getOrElseUpdate(name, {
+-      val byOwner = all(name).groupBy(d => keyOf(d._3.getName))
++      val there = all(name).filter(d => holdHere(clauseOf(d)))
++      val byOwner = there.groupBy(d => keyOf(d._3.getName))
+       // a type's own declarations do not replace each other
+-      if (byOwner.size < 2) new Named(all(name).filter(d => reached(keyOf(d._3.getName))), Nil)
++      if (byOwner.size < 2) new Named(there.filter(d => reached(keyOf(d._3.getName))), Nil)
+       else {
+         var replaced = List[(Declaration, Declaration, Boolean)]()
+         val memo = new HashMap[String, List[Declaration]]()
+@@ -221,7 +247,7 @@
+       else {
+         val next = last.flatMap { held =>
+           val leading = leadingTo(reading(held).lacked(name))
+-          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } } -- found
++          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } ++ reading(held).unmet(name).map(held ++ _) } -- found
+         grow(found ++ next, next) }
+     inOrder(grow(Set(Set()), Set(Set()))) })
+   /** Those of every name. */
+@@ -236,11 +262,14 @@
+     reading(if (condition.isEmpty) Set()
+             else condition.collect { case (text, (x, b)) if use.holds(List((args.replaceIn(x), args.replaceIn(b).asInstanceOf[BaseType]))) => text }.toSet)
+ 
+-  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name:
+-   *  they are checked with the conditions of tt's own extends entries holding, and no others. */
+-  def inherited: List[Method] =
+-    names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
++  /** The dotted methods, getters and setters that tt inherits, which the body of a member of its own
++   *  with the where clause w can name. TRIAL, R-773 (d): what comes under a condition only where w gives it. */
++  def inherited(w: Option[WhereClause]): List[Method] = {
++    val inBody = if (condition.isEmpty || w.isEmpty) analyzer else analyzer.extend(Nil, w)
++    val held = condition.collect { case (text, c) if inBody.holds(List(c)) => text }.toSet
++    names.toList.flatMap(reading(held).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
++  }
+ 
+   private val parameterTypes = new HashMap[Functional, Option[Type]]()
+   /**
+@@ -361,9 +390,17 @@
+    * The dotted methods, getters and setters of the name that a value of type t has, each at the
+    * static arguments at which t has it.
+    */
+-  def dotted(t: Type, name: IdOrOp, analyzer: TypeAnalyzer): List[Method] =
+-    types(t, analyzer).flatMap(provided(_, name, analyzer)).distinctBy(d => (d._1, d._3)).collect {
++  def dotted(t: Type, name: IdOrOp, analyzer: TypeAnalyzer): List[Method] = {
++    val has = types(t, analyzer)
++    // TRIAL, R-773 (d): a declaration whose own clause does not hold is given where there is no other, for the call's message
++    (has.flatMap(provided(_, name, analyzer)) match {
++      case Nil => has.flatMap(tt => of(tt.getName, analyzer.traits).toList.flatMap(m =>
++                    m.all(name).filter(d => d._1.isInstanceOf[DeclaredMethod] && m.isOwn(d) && !m.clauseOf(d).isEmpty).map { case (f, r, owner) =>
++                      (f, r, argsOf(tt, m).replaceIn(owner).asInstanceOf[TraitType]) }))
++      case ds => ds
++    }).distinctBy(d => (d._1, d._3)).collect {
+       case (m: Method, _, owner) => STypesUtil.instantiateMethodApart(m, owner.getArgs) }
++  }
+ 
+   /**
+    * Whether a call with a self of type t can name the functional method f of the trait or object
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ObjectExpressions.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ObjectExpressions.scala
+@@ -91,12 +91,12 @@
+         case _: Type | _: FunctionalRef => node
+         case d: TraitObjectDecl =>
+           within(toListFromImmutable(NU.getStaticParams(d)),
+-                 KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)), toListFromImmutable(NU.getExtendsClause(d))), node)
++                 toOption(NU.getWhereClause(d)), node) // TRIAL, R-773 (d)
+         case f: FnDecl => within(toListFromImmutable(NU.getStaticParams(f)), toOption(f.getHeader.getWhereClause), node)
+         case SObjectExpr(info, STraitTypeHeader(_, mods, _, _, throwsC, contract, extendsC, _, decls), _) =>
+           val name = fresh(info.getSpan)
+           val self = NF.makeSelfType(NF.makeTraitType(name, STypesUtil.staticParamsToArgs(toJavaList(sparams))))
+-          within(Nil, KindEnv.withExtendsConditions(None, extendsC), new SelfParamDisambiguator().replaceSelfParamsWithType(
++          within(Nil, None, /* TRIAL, R-773 (d) */ new SelfParamDisambiguator().replaceSelfParamsWithType(
+             SObjectExpr(info, STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, Some(Nil), decls),
+                         Some(self)), self))
+         case _ => super.walk(node)
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+@@ -585,9 +585,7 @@
+     }
+ 
+     /* The where clause under which the members of a trait or object are checked. */
+-    private def memberWhere(d: TraitObjectDecl): Option[WhereClause] =
+-      KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)),
+-                                    toListFromImmutable(NU.getExtendsClause(d)))
++    private def memberWhere(d: TraitObjectDecl): Option[WhereClause] = toOption(NU.getWhereClause(d)) // TRIAL, R-773 (d)
+ 
+     /* Each instance of a trait or object with an opr static parameter that the unit makes: an
+      * entry of the extends clause of a trait, an object or an object expression, and a reference
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala
+@@ -17,7 +17,7 @@
+ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.{NodeUtil => NU}
+ import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
++import com.sun.fortress.scala_src.overloading.Signature
+ import com.sun.fortress.scala_src.useful.Options._
+ import com.sun.fortress.scala_src.useful.ErrorLog
+ import com.sun.fortress.scala_src.useful.Sets._
+@@ -52,8 +52,8 @@
+     case t@STraitDecl(info,
+                       STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
+                       selfType, excludes, comprises, hasEllipses) => {
+-      // A conditional extension's conditions hold in the members' bodies (Decls).
+-      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
++      // TRIAL, R-773 (d): a conditional extension's conditions hold in a member that states them (Decls).
++      typeChecker = typeChecker.extend(sparams, params, where)
+       // Add field declarations (getters/setters?) to method_checker
+       typeChecker = decls.foldRight(typeChecker)
+                                       {(d:Decl, c:STypeChecker) => d match {
+@@ -63,7 +63,8 @@
+         case Some(ti:TraitIndex) =>
+           // Extend method checker with methods and functions
+           // that will now be in scope
+-          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
++          val has = Members.of(name.asInstanceOf[Id], typeChecker.traits).get
++          val inheritedMethods = has.inherited(None)
+           val functionalMethods = ti.functionalMethods
+           val dottedMethods = toSet(ti.dottedMethods.secondSet)
+           val methods = inheritedMethods ++ dottedMethods
+@@ -71,12 +72,9 @@
+           // Extend method checker with self
+           selfType.foreach(ty => typeChecker = typeChecker.addSelf(ty))
+           //Create a tryChecker
+-          val tryChecker = STypeCheckerFactory.makeTryChecker(typeChecker)
+           // Prime all the functional indices in this object to set their return
+           // types.
+-          Thunker.primeFunctionals(dottedMethods, tryChecker)
+-          Thunker.primeFunctionals(functionalMethods.secondSet, tryChecker)
+-          Thunker.primeFunctionals(CollectUtil.asSet(ti.getters.values), tryChecker)
++          primeMembers(has, dottedMethods ++ toSet(functionalMethods.secondSet) ++ toSet(CollectUtil.asSet(ti.getters.values)))
+ 
+         case _ => ()
+       }
+@@ -85,8 +83,8 @@
+     case o@SObjectDecl(info,
+                        STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
+                        selfType) => {
+-      // A conditional extension's conditions hold in the members' bodies (Decls).
+-      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
++      // TRIAL, R-773 (d): a conditional extension's conditions hold in a member that states them (Decls).
++      typeChecker = typeChecker.extend(sparams, params, where)
+       // Add field declarations (getters/setters?) to method_checker; a field
+       // without a type takes its initializer's
+       val fields = Thunker.typedFields(typeChecker, decls)
+@@ -100,7 +98,8 @@
+             g.putThunk(SimpleBox.make(lv.getIdType.asInstanceOf[JOption[Type]]))
+           // Extend method checker with methods and functions
+           // that will now be in scope
+-          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
++          val has = Members.of(name.asInstanceOf[Id], typeChecker.traits).get
++          val inheritedMethods = has.inherited(None)
+           val functionalMethods = toSet(to.functionalMethods.secondSet)
+           val dottedMethods = toSet(to.dottedMethods.secondSet)
+           val methods = inheritedMethods ++ dottedMethods
+@@ -112,12 +111,9 @@
+             case _ =>
+           }
+           //Create a TryChecker
+-          val tryChecker = STypeCheckerFactory.makeTryChecker(typeChecker)
+           // Prime all the functional indices in this object to set their return
+           // types.
+-          Thunker.primeFunctionals(dottedMethods, tryChecker)
+-          Thunker.primeFunctionals(functionalMethods, tryChecker)
+-          Thunker.primeFunctionals(CollectUtil.asSet(to.getters.values), tryChecker)
++          primeMembers(has, dottedMethods ++ functionalMethods ++ toSet(CollectUtil.asSet(to.getters.values)))
+ 
+         case _ => ()
+     }
+@@ -126,10 +122,22 @@
+     case _ =>
+   }
+ 
++  private def primeMembers(has: Members, members: Iterable[Functional]): Unit =
++    members.groupBy(Signature.whereClauseOf(_)).foreach { case (w, ms) =>
++      Thunker.primeFunctionals(ms, STypeCheckerFactory.makeTryChecker(Thunker.inMember(typeChecker, has, w))) }
++
+ }
+ 
+ object Thunker {
+ 
++  /* TRIAL, R-773 (d): the checker of a member with the where clause w: what its type inherits under it is there too. */
++  def inMember(c: STypeChecker, has: Members, w: Option[WhereClause]): STypeChecker =
++    if (w.isEmpty) c
++    else {
++      val always = has.inherited(None)
++      c.extendWithListOfFunctions(has.inherited(w).filterNot(m => always.exists(_.originalMethod eq m.originalMethod)))
++    }
++
+   type TypeThunk = Thunk[JOption[Type]]
+ 
+   /**
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+@@ -310,15 +310,11 @@
+         val header = oldAnalyzer.extend(sparams, where)
+         analyzer = header
+         walk(sparams); walk(where); walk(throwsC); walk(contract)
+-        // which hold while the value parameters and the members are checked,
+-        val inDecl =
+-          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
+-            oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
+-          else header
+-        analyzer = inDecl
++        // TRIAL, R-773 (d): and so are the value parameters and the members, each under its own where clause,
++        val inDecl = header
+         // and an extends entry is checked with its own conditions only.
+         for (tw <- extendsC) {
+-          if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
++          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
+             analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
+           walk(tw); analyzer = inDecl }
+         walk(params); walk(decls); walk(self)
+@@ -337,15 +333,11 @@
+         analyzer = header
+         // and so are the value parameters, which the constructor takes at every instance,
+         walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params)
+-        // which hold while the members are checked,
+-        val inDecl =
+-          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
+-            oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
+-          else header
+-        analyzer = inDecl
++        // TRIAL, R-773 (d): and so are the members, each under its own where clause,
++        val inDecl = header
+         // and an extends entry is checked with its own conditions only.
+         for (tw <- extendsC) {
+-          if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
++          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
+             analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
+           walk(tw); analyzer = inDecl }
+         walk(decls); walk(self)
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
+@@ -92,9 +92,8 @@
+                       STraitTypeHeader(sparams, mods, name, where,
+                                        throwsC, contract, extendsC, params, decls),
+                       selfType, excludes, comprises, hasEllipses) => {
+-      // A conditional extension's conditions hold while the members are checked.
+-      val checkerWSparams: STypeChecker =
+-        this.extend(sparams, params, staticenv.KindEnv.withExtendsConditions(where, extendsC))
++      // TRIAL, R-773 (d): a conditional extension's conditions hold in a member that states them.
++      val checkerWSparams: STypeChecker = this.extend(sparams, params, where)
+       var method_checker = checkerWSparams
+       var field_checker = checkerWSparams
+       // Add field declarations (getters/setters?) to method_checker
+@@ -107,19 +106,18 @@
+         case Some(ti) =>
+           // Extend method checker with methods and functions
+           // that will now be in scope
+-          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
++          val has = Members.of(name.asInstanceOf[Id], traits).get
+           val dottedMethods = toSet(ti.asInstanceOf[TraitIndex].dottedMethods.secondSet)
+-          val methods = inheritedMethods ++ dottedMethods
+-          method_checker = method_checker.extendWithListOfFunctions(methods)
++          method_checker = method_checker.extendWithListOfFunctions(has.inherited(None) ++ dottedMethods)
+           // Extend method checker with self
+           selfType match {
+             case Some(ty) =>
+               method_checker = method_checker.addSelf(ty)
+               // Check declarations
+               val newDecls = decls.map( (d:Decl) => d match {
+-                                        case SFnDecl(_,_,_,_,_) =>
++                                        case f@SFnDecl(_,_,_,_,_) =>
+                                           // methods see extra variables in scope
+-                                          method_checker.checkDecl(d)
++                                          Thunker.inMember(method_checker, has, toOption(f.getHeader.getWhereClause)).checkDecl(d)
+                                         case SVarDecl(_,lhs,_) =>
+                                           // fields see other fields
+                                           val newD = field_checker.checkDecl(d)
+@@ -139,9 +137,8 @@
+                        STraitTypeHeader(sparams, mods, name, where,
+                                         throwsC, contract, extendsC, params, decls),
+                        selfType) => {
+-      // A conditional extension's conditions hold while the members are checked.
+-      val checkerWSparams: STypeChecker =
+-        this.extend(sparams, params, staticenv.KindEnv.withExtendsConditions(where, extendsC))
++      // TRIAL, R-773 (d): a conditional extension's conditions hold in a member that states them.
++      val checkerWSparams: STypeChecker = this.extend(sparams, params, where)
+       var method_checker = checkerWSparams
+       var field_checker = checkerWSparams
+       val newContract = contract match {
+@@ -155,9 +152,8 @@
+           // Extend type checker with methods and functions
+           // that will now be in scope as regular functions
+           val dottedMethods = toSet(oi.asInstanceOf[TraitIndex].dottedMethods.secondSet)
+-          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
+-          val methods = inheritedMethods ++ dottedMethods
+-          method_checker = method_checker.extendWithListOfFunctions(methods)
++          val has = Members.of(name.asInstanceOf[Id], traits).get
++          method_checker = method_checker.extendWithListOfFunctions(has.inherited(None) ++ dottedMethods)
+           // Extend method checker with fields, over the methods: a naked
+           // reference to a field reads the field, not a getter of its name;
+           // a field without a type has its initializer's
+@@ -170,9 +166,9 @@
+               method_checker = method_checker.addSelf(ty)
+               // Check declarations, storing them in the same order
+               val newDecls = decls.map( (d:Decl) => d match {
+-                                        case SFnDecl(_,_,_,_,_) =>
++                                        case f@SFnDecl(_,_,_,_,_) =>
+                                           // Methods get some extra vars in their declarations
+-                                          method_checker.checkDecl(d)
++                                          Thunker.inMember(method_checker, has, toOption(f.getHeader.getWhereClause)).checkDecl(d)
+                                         case SVarDecl(_,lhs,_) =>
+                                           // Fields get to see earlier fields, each with
+                                           // the type that its check gives it
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -495,9 +495,7 @@
+    * conditions of its conditional extends entries, as the checker reads them.
+    */
+   def analyzerInside(h: TraitTypeHeader, analyzer: TypeAnalyzer): TypeAnalyzer =
+-    analyzer.extend(toListFromImmutable(h.getStaticParams),
+-                    staticenv.KindEnv.withExtendsConditions(toOption(h.getWhereClause),
+-                                                            toListFromImmutable(h.getExtendsClause)))
++    analyzer.extend(toListFromImmutable(h.getStaticParams), toOption(h.getWhereClause)) // TRIAL, R-773 (d)
+ 
+   /** The type schema with each static parameter that is in scope, its own declaration's, at the bounds that it has there. */
+   def atBoundsInScope(t: Type)(implicit analyzer: TypeAnalyzer): Type = {

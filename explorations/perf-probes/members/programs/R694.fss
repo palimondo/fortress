@@ -1,0 +1,13 @@
+component R694
+export Executable
+trait A
+  f(x: NN32, y: NN32): Any = "A"
+end
+object B extends A
+  override f(x: Number, y: NN32): String = "B"
+end
+run(): () = do
+  s: String = B.f(3, 4)
+  println(s)
+end
+end

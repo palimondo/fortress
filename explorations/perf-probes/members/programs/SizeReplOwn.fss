@@ -1,0 +1,15 @@
+component SizeReplOwn
+export Executable
+object Vec[\nat n\]() end
+trait Base
+  kind[\nat n\](self, x: Vec[\n\]): String = "base"
+end
+object Ax extends Base
+  kind[\nat n\](self, x: Vec[\n\]): String where { n > 5 } = "own"
+end
+run(): () = do
+  println(kind(Ax, Vec[\7\]()))
+  println(kind(Ax, Vec[\3\]()))
+  println("PASS")
+end
+end

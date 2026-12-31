@@ -17,8 +17,6 @@ import scala.collection.Set
 import scala.collection.mutable.HashMap
 import scala.collection.mutable.HashSet
 import scala.Iterator._
-import edu.rice.cs.plt.collect.Relation
-import com.sun.fortress.compiler.GlobalEnvironment
 import com.sun.fortress.compiler.Types.BOTTOM
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.{DeclaredMethod => JavaDeclaredMethod}
@@ -28,36 +26,32 @@ import com.sun.fortress.compiler.index.{FunctionalMethod => JavaFunctionalMethod
 import com.sun.fortress.compiler.index.HasSelfType
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
-import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
-import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
-import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil
-import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Iterators._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.useful.SNodeUtil._
 import com.sun.fortress.scala_src.useful.STypesUtil._
+import com.sun.fortress.useful.Debug
 
 /* All inherited abstract methods in object declarations and
  * object expressions should be defined,
  * with compatible signatures and modifiers.
  */
 class AbstractMethodChecker(component: ComponentIndex,
-                            globalEnv: GlobalEnvironment)
-    extends ExpressionWalker {
-  implicit var typeAnalyzer = TypeAnalyzer.make(new TraitTable(component, globalEnv))
+                            unitAnalyzer: TypeAnalyzer) {
+  implicit var typeAnalyzer = unitAnalyzer
   var errors = List[StaticError]()
   val componentName = component.ast.getName
   private def error(loc: Span, msg: String) =
@@ -70,60 +64,69 @@ class AbstractMethodChecker(component: ComponentIndex,
                  case _ =>
                }
     }
-    // check object expressions
-    walk(component.ast)
     errors
   }
 
-  private def traceObjectDeclMethods(o: ObjectDecl, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {
+  private def traceObjectDeclMethods(o: ObjectDecl, ms: List[Members.Declaration]) = {
     println(ms.size + " method" + (if (ms.size == 1) "" else "s") + " for object " + o + ":" + o.getHeader.getStaticParams)
-    for { (meth, _, tt) <- ms.secondSet } println(tt + ": " + meth)
+    for { (meth, _, tt) <- ms } println(tt + ": " + meth)
   }
 
   private def checkObjectDeclaration(od: ObjectDecl) = {
-    val tth = od.getHeader
-    val fakeArgs = staticParamsToArgs(tth.getStaticParams)
-    val tt = NF.makeTraitTypeForScala(tth.getName.asInstanceOf[Id], fakeArgs)
     val oldTypeAnalyzer = typeAnalyzer
-    // Add static parameters of the enclosing trait or object
-    typeAnalyzer = typeAnalyzer.extend(toList(tth.getStaticParams), None)
-    // the methods the object provides, by the traits chapter's inheritance: an abstract
-    // method that a declaration with the modifier override overrides is not inherited
-    val methods = providedMethods(tt, allMethods(tt, typeAnalyzer), typeAnalyzer, d => d match {
-      case (meth, str, _) => makeArrowWithoutSelfFromFunctional(meth).map(_ => str.replaceIn(domainApart(meth))) })
-    // traceObjectDeclMethods(od, methods)
+    val members = Members.of(NU.getName(od).asInstanceOf[Id], typeAnalyzer.traits).get
+    var checked = Set[JavaFunctional]()
+    if (ObjectExpressions.isName(NU.getName(od)))
+      for ((f: JavaFunctionalMethod, _, _) <- toListFromImmutable(members.all) ; if members.all(f.name).forall(members.isOwn(_)))
+        error(f.getSpan, "Object expressions should not define any new functional methods.")
+    // The methods that the object provides, also where the conditions of its conditional extends entries hold.
+    for (reading <- members.readings) {
+      typeAnalyzer = reading.analyzer
+      val methods = for (n <- members.names.toList ; d <- reading.named(n).provided) yield (n, d)
+      // traceObjectDeclMethods(od, methods.map(_._2))
+      checkImplemented(od, members, methods, checked)
+      checked ++= methods.map(_._2._1)
+    }
+    typeAnalyzer = oldTypeAnalyzer
+  }
+
+  /* Each abstract method among the methods, which the object provides, each with its name there,
+   * that is not among those checked before must be covered by the object's concrete ones. */
+  private def checkImplemented(od: ObjectDecl, members: Members, methods: List[(IdOrOp, Members.Declaration)],
+                               checked: Set[JavaFunctional]) = {
+    val tth = od.getHeader
     val tsa = new TypeSchemaAnalyzer()(typeAnalyzer)
     // In the order of their declarations, as the errors and the notes below give them.
-    val byPlace = methods.secondSet.toList.sortWith(providedBefore)
-    val concreteMethods = byPlace.filter(x => x match { case (meth, _, tt) => 
+    val byPlace = methods.filter(x => members.parameters(x._2).isDefined).sortWith((x, y) => providedBefore(x._2, y._2))
+    val concreteMethods = byPlace.filter(x => x match { case (_, (meth, _, tt)) =>
       !isAbstractMethod(meth, tt)})
     // For each abstract method, check to see whether it is covered by one or more concrete definitions.
-    for ((meth, str, tt) <- byPlace) {
-      if (isAbstractMethod(meth, tt)) {
-        val thisDomain = str.replaceIn(domainApart(meth))
-	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (meth2, _, _) =>
-            (meth2.name == meth.name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)})
-        val concreteMethodsAndDomains = relevantConcreteMethods.map(x => x match { case (meth2, str2, _) =>
-            (meth2, str2.replaceIn(domainApart(meth2)))}).toList
+    for ((name, d@(meth, _, tt)) <- byPlace) {
+      if (isAbstractMethod(meth, tt) && !checked(meth)) {
+        val thisDomain = members.parameters(d).get
+	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (name2, (meth2, _, _)) =>
+            (name2 == name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)})
+        val concreteMethodsAndDomains = relevantConcreteMethods.map(x => (x._2._1, members.parameters(x._2).get))
         val moreSpecificConcreteMethodsAndDomains = concreteMethodsAndDomains.filter(x => x match { case (meth2, dom2) => tsa.subtypeED(dom2, thisDomain)})
         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList
         val domainUnion = domainList.fold(BOTTOM)(tsa.joinED)
         if (!tsa.subtypeED(thisDomain, domainUnion) && !coveredByParts(thisDomain, domainList)) {
-	  // Not Scala's println, which keeps the stream that System.out was at its first use in the JVM.
-	  System.out.println("\nThis domain: " + thisDomain)
-	  System.out.println("Concrete methods and domains: " + concreteMethodsAndDomains)
-	  System.out.println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
-	  System.out.println("Domain union of " + domainList + " is " + domainUnion)
-	  // GLS 5/30/12 The following println produces a lousy message because the bounds of any method type parameters are not printed, and that matters.
-  	  System.out.println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
+	  if (Debug.isOnFor(1, Debug.Type.CHECKER)) {
+	    // Not Scala's println, which keeps the stream that System.out was at its first use in the JVM.
+	    System.out.println("\nThis domain: " + thisDomain)
+	    System.out.println("Concrete methods and domains: " + concreteMethodsAndDomains)
+	    System.out.println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
+	    System.out.println("Domain union of " + domainList + " is " + domainUnion)
+	    // GLS 5/30/12 The following println produces a lousy message because the bounds of any method type parameters are not printed, and that matters.
+  	    System.out.println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
+	  }
 	  error(NU.getSpan(od),
 		"The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
-		"\n    has no concrete implementation in the object " + tth.getName +
+		"\n    has no concrete implementation in the " + ObjectExpressions.kindAndName(tth.getName) +
 		" in component " + componentName + ".")
         }
       }
     }
-    typeAnalyzer = oldTypeAnalyzer
   }
 
   // the bounds of walk's search for a cover (OverloadedFunction.OVERLAP_STEPS, OVERLAP_PARTS)
@@ -183,64 +186,6 @@ class AbstractMethodChecker(component: ComponentIndex,
       if (i == n) cs.exists(c => inside(chosen.reverse, c))
       else ps(i).forall(p => all(i + 1, p :: chosen))
     all(0, Nil)
-  }
-
-  /* The domain of an inherited method, a functional one's self in its place at one type for all
-   * (Signature.domainAtAnySelf), as a type schema over the method's own static parameters, each
-   * whose name is a static parameter of the object being checked renamed apart, so that the
-   * arguments the replacer puts in place of the declaring trait's parameters are not captured, as
-   * the overloading checker's paramsWithoutSelf does; the declaring trait's parameters are left to
-   * the replacer. A where clause that constrains an own static parameter bounds it, as a
-   * bound in its header does (P-151), as the overloading checker reads it. */
-  private def domainApart(f: JavaFunctional): Type = {
-    val s = Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
-    insertStaticParams(s.domainAtAnySelf, s.ownAndVariables)
-  }
-
-  private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {
-    println(ms.size + " method" + (if (ms.size == 1) "" else "s") + " for object expression " + o)
-    for { (meth, _, tt) <- ms.secondSet } println(tt + ": " + meth)
-  }
-
-  // This doesn't work, but the eventual plan is to lift all object expressions to become top-level objects with generated names.
-  private def checkObjectExpression(oe: ObjectExpr) = {
-    // An object expression does not have static parameters, so no need to make a new TypeAnalyzer.
-    val tth = oe.getHeader
-    val methods = allMethodsOfObjectExpr(oe, typeAnalyzer)
-    // traceObjectExprMethods(oe, methods)
-    // If any method inherited and not overridden is abstract,
-    // then there was a failure to provide a concrete definition.
-    for ((meth, _, tt) <- methods.secondSet) {
-      if (isAbstractMethod(meth, tt)) {
-// TODO: Unfortunately, this code does not work properly.  The typechecker needs for object expression types to have names.
-//         error(NU.getSpan(oe),
-//               "The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
-//               "\n    has no concrete implementation in the object expression in component " + componentName + ".")
-      }
-    }
-  }
-
-  override def walk(node:Any):Any = {
-    node match {
-      case o@SObjectExpr(SExprInfo(span, _, _),
-                         STraitTypeHeader(_, _, name, _, _, _, extendsC, _, decls),
-                         _) => {
-        checkObjectExpression(o)
-        val methods = inheritedMethods(extendsC, typeAnalyzer)
-        val inheritedNames = toSet(methods.firstSet)
-                        .map(_.asInstanceOf[IdOrOpOrAnonymousName])
-        for {
-          d <- decls;
-          if d.isInstanceOf[FnDecl];
-          val f = d.asInstanceOf[FnDecl];
-          if NU.isFunctionalMethod(NU.getParams(f));
-          if !inheritedNames.contains(NU.getName(f))
-        } error(NU.getSpan(d),
-                "Object expressions should not define any new functional methods.")
-      }
-      case _ => super.walk(node)
-    }
-    node
   }
 
   private def isAbstractMethod(meth: JavaFunctional, tt: TraitType): Boolean = {

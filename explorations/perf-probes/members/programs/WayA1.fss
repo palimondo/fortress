@@ -1,0 +1,14 @@
+component WayA1
+export Executable
+trait Sized
+  size(): ZZ32
+end
+trait Num end
+object One extends Num end
+object Fn(f: ZZ32 -> ZZ32) end
+object Bag[\E extends Any\](e: E) extends { Sized where { E extends Num } }
+  size(): ZZ32 = 1
+end
+inc(x: ZZ32): ZZ32 = x + 1
+run(): () = println("size " Bag[\Fn\](Fn(inc)).size())
+end

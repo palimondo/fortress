@@ -1,0 +1,83 @@
+component ManyCond
+export Executable
+trait P0 end
+trait A0
+  m0(): String = "A0"
+  same0(self): String = "s0"
+end
+trait P1 end
+trait A1
+  m1(): String = "A1"
+  same1(self): String = "s1"
+end
+trait P2 end
+trait A2
+  m2(): String = "A2"
+  same2(self): String = "s2"
+end
+trait P3 end
+trait A3
+  m3(): String = "A3"
+  same3(self): String = "s3"
+end
+trait P4 end
+trait A4
+  m4(): String = "A4"
+  same4(self): String = "s4"
+end
+trait P5 end
+trait A5
+  m5(): String = "A5"
+  same5(self): String = "s5"
+end
+trait P6 end
+trait A6
+  m6(): String = "A6"
+  same6(self): String = "s6"
+end
+trait P7 end
+trait A7
+  m7(): String = "A7"
+  same7(self): String = "s7"
+end
+trait P8 end
+trait A8
+  m8(): String = "A8"
+  same8(self): String = "s8"
+end
+trait P9 end
+trait A9
+  m9(): String = "A9"
+  same9(self): String = "s9"
+end
+trait P10 end
+trait A10
+  m10(): String = "A10"
+  same10(self): String = "s10"
+end
+trait P11 end
+trait A11
+  m11(): String = "A11"
+  same11(self): String = "s11"
+end
+object All extends { P0, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11 } end
+object X[\T extends Object\](t: T) extends { A0 where { T extends P0 },
+    A1 where { T extends P1 },
+    A2 where { T extends P2 },
+    A3 where { T extends P3 },
+    A4 where { T extends P4 },
+    A5 where { T extends P5 },
+    A6 where { T extends P6 },
+    A7 where { T extends P7 },
+    A8 where { T extends P8 },
+    A9 where { T extends P9 },
+    A10 where { T extends P10 },
+    A11 where { T extends P11 } }
+  own(): String = m0() m1()
+end
+run(): () = do
+  x = X[\All\](All)
+  println(x.m0() x.m11() x.own())
+  println("PASS")
+end
+end
