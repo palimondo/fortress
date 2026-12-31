@@ -29,12 +29,13 @@ public abstract class FunctionalRef extends Primary {
     private final List<Overloading> _newOverloadings;
     private final Option<Type> _overloadingType;
     private final Option<Type> _overloadingSchema;
+    private final boolean _staticArgsWritten;
 
     /**
      * Constructs a FunctionalRef.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public FunctionalRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema) {
+    public FunctionalRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, boolean in_staticArgsWritten) {
         super(in_info);
         if (in_staticArgs == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'staticArgs' to the FunctionalRef constructor was null");
@@ -65,13 +66,28 @@ public abstract class FunctionalRef extends Primary {
             throw new java.lang.IllegalArgumentException("Parameter 'overloadingSchema' to the FunctionalRef constructor was null");
         }
         _overloadingSchema = in_overloadingSchema;
+        _staticArgsWritten = in_staticArgsWritten;
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public FunctionalRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema) {
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, false);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public FunctionalRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, boolean in_staticArgsWritten) {
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), in_staticArgsWritten);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public FunctionalRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType) {
-        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none());
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), false);
     }
 
     public List<StaticArg> getStaticArgs() { return _staticArgs; }
@@ -82,6 +98,7 @@ public abstract class FunctionalRef extends Primary {
     public List<Overloading> getNewOverloadings() { return _newOverloadings; }
     public Option<Type> getOverloadingType() { return _overloadingType; }
     public Option<Type> getOverloadingSchema() { return _overloadingSchema; }
+    public boolean isStaticArgsWritten() { return _staticArgsWritten; }
 
     public abstract int generateHashCode();
     /**
@@ -97,6 +114,7 @@ public abstract class FunctionalRef extends Primary {
         _newOverloadings = null;
         _overloadingType = null;
         _overloadingSchema = null;
+        _staticArgsWritten = false;
     }
 
     /**
@@ -114,6 +132,7 @@ public abstract class FunctionalRef extends Primary {
         _newOverloadings = null;
         _overloadingType = null;
         _overloadingSchema = null;
+        _staticArgsWritten = false;
     }
 
 }

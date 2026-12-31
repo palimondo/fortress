@@ -1,0 +1,24 @@
+(* Each api declaration at its own header, but c, whose generic declaration implements both. *)
+component StaticArgsWrittenApi
+export StaticArgsWrittenApi
+
+trait Shape end
+object Circle extends Shape end
+
+f[\T\](x: T): String = "generic"
+f(x: ZZ32): String = "plain"
+
+c[\T\](x: T): String = "generic"
+
+w[\T extends Object\](x: T): String = "wide"
+w[\T extends Shape\](x: T): String = "narrow"
+
+trait Holder[\E\]
+  k[\S\](self, x: S): String = "generic"
+  k(self, x: ZZ32): String = "plain"
+  m[\S\](x: S): String = "generic"
+  m(x: ZZ32): String = "plain"
+end
+object Hold[\E\] extends Holder[\E\] end
+
+end

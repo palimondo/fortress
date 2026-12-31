@@ -1207,6 +1207,12 @@ public class Naming {
         public static final String GENERIC_SEPARATOR = ",";
         public static final char GENERIC_SEPARATOR_CHAR = GENERIC_SEPARATOR.charAt(0);
         public static final String NON_OVERLOADED_TAG = "\u2659"; // Pawn
+        /**
+         * Star: after the name of a generic function in its template's name, the function that a
+         * call reaches which writes the static arguments (InstantiatingClassloader.instantiateWritten);
+         * before the text of a generic method's static arguments, that the call writes them.
+         */
+        public static final String WRITTEN_TAG = "\u2606";
         public static final String METHOD_SPECIALS =
             NON_OVERLOADED_TAG + INDEX + GENERIC_SEPARATOR +
             LEFT_HEAVY_ANGLE + RIGHT_HEAVY_ANGLE + HEAVY_X + HEAVY_CROSS;

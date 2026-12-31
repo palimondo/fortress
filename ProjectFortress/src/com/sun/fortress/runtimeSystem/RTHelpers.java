@@ -4,14 +4,18 @@
  */
 package com.sun.fortress.runtimeSystem;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.runtimeValues.RTTI;
+import com.sun.fortress.compiler.runtimeValues.RTTIsize;
 import com.sun.fortress.useful.MagicNumbers;
 
 public class RTHelpers {   
@@ -69,7 +73,8 @@ public class RTHelpers {
         if (InstantiatingClassloader.LOG_LOADS)
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +", " + sig +")");
     
-        String class_we_want = atArguments(tcn, CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        String class_we_want = atArguments(asCalled(tcn, written), written.arguments());
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
@@ -80,15 +85,29 @@ public class RTHelpers {
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +
                     ", " + sig +", " + trait_sig + ")");
     
-        List<CompiledName> arguments = new ArrayList<CompiledName>(CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        List<CompiledName> arguments = new ArrayList<CompiledName>(written.arguments());
         arguments.addAll(CompiledName.read(trait_sig).arguments());
-        String class_we_want = atArguments(tcn, arguments);
+        String class_we_want = atArguments(asCalled(tcn, written), arguments);
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
-    /* The class file's name for the class of the template named template at these static arguments. */
-    private static String atArguments(String template, List<CompiledName> arguments) {
-        return Naming.mangleFortressIdentifier(CompiledName.read(template).withArguments(arguments).text());
+    /*
+     * The template that a call reaches through a generic method's finder, which names the
+     * template named template, with the static arguments' text sig: where the call writes them
+     * (Naming.WRITTEN_TAG) and the finder's type chooses among several methods, the one that
+     * chooses for such calls.
+     */
+    private static CompiledName asCalled(String template, CompiledName sig) {
+        CompiledName plain = CompiledName.read(template);
+        if (!sig.stem().equals(Naming.WRITTEN_TAG)) return plain;
+        CompiledName tagged = plain.tagged(Naming.WRITTEN_TAG);
+        return InstantiatingClassloader.hasTemplate(MainWrapper.icl, tagged) ? tagged : plain;
+    }
+
+    /* The class file's name for the class of the template at these static arguments. */
+    private static String atArguments(CompiledName template, List<CompiledName> arguments) {
+        return Naming.mangleFortressIdentifier(template.withArguments(arguments).text());
     }
 
     /**
@@ -164,7 +183,7 @@ public class RTHelpers {
         //otherwise, get new instance by building class to get
         List<CompiledName> arguments = new ArrayList<CompiledName>(params.length);
         for (RTTI param : params) arguments.add(CompiledName.read(param.className()));
-        String class_we_want = Naming.sepToDot(atArguments(stem, arguments));
+        String class_we_want = Naming.sepToDot(atArguments(CompiledName.read(stem), arguments));
         
         //load closure class and save into table, with the serial numbers that it is made for
         long[] serialNumbers = new long[params.length];
@@ -209,6 +228,77 @@ public class RTHelpers {
     public static Object loadClosureClass(BAlongTree t, String stem, RTTI param1, RTTI param2, RTTI param3, RTTI param4, RTTI param5, RTTI param6) {
         RTTI[] params = { param1, param2, param3, param4, param5, param6 };
         return loadClosureClass(t, stem, params);
+    }
+
+    /** The one of a and b that lies below the other; null where neither does, or where one is null. */
+    public static RTTI least(RTTI a, RTTI b) {
+        if (a == null || b == null) return null;
+        return b.runtimeSupertypeOf(a) ? a : a.runtimeSupertypeOf(b) ? b : null;
+    }
+
+    /** The one of a and b that lies above the other; null where neither does, or where one is null. */
+    public static RTTI join(RTTI a, RTTI b) {
+        if (a == null || b == null) return null;
+        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : null;
+    }
+
+    /* argumentsOf's answers, by the type and then by the stem; NONE where there is none. */
+    private static final ConcurrentHashMap<RTTI, ConcurrentHashMap<String, RTTI[]>> argumentsFound =
+        new ConcurrentHashMap<RTTI, ConcurrentHashMap<String, RTTI[]>>();
+    private static final RTTI[] NONE = {};
+
+    /**
+     * The static arguments of the instance of the type stem that the type t is or extends, null
+     * where it is below none.  places has for each static parameter of stem an o where it is an
+     * operator, which the names of a type's descriptors hold, or a t where a descriptor's
+     * getter answers the argument.
+     */
+    public static RTTI[] argumentsOf(RTTI t, String stem, String places) {
+        ConcurrentHashMap<String, RTTI[]> found = argumentsFound.get(t);
+        if (found == null) {
+            argumentsFound.putIfAbsent(t, new ConcurrentHashMap<String, RTTI[]>());
+            found = argumentsFound.get(t);
+        }
+        RTTI[] arguments = found.get(stem);
+        if (arguments == null) {
+            for (Class c = t.getClass(); c != null; c = c.getSuperclass())
+                arguments = argumentsIn(c.getInterfaces(), t, stem, places, arguments);
+            found.put(stem, arguments == null ? NONE : arguments);
+        }
+        return arguments == NONE ? null : arguments;
+    }
+
+    private static RTTI[] argumentsIn(Class[] interfaces, RTTI t, String stem, String places, RTTI[] found) {
+        for (Class c : interfaces) {
+            CompiledName name = CompiledName.ofClass(c.getName());
+            if (name.hasBrackets() && name.atOperators() && name.stem().equals(stem)) {
+                RTTI[] here = argumentsAt(c, name.argumentTexts(), t, places);
+                if (found != null && !Arrays.equals(found, here))
+                    throw new Error("The type " + t.className() + " is below two instances of " + stem);
+                found = here;
+            }
+            found = argumentsIn(c.getInterfaces(), t, stem, places, found);
+        }
+        return found;
+    }
+
+    private static RTTI[] argumentsAt(Class descriptors, List<String> operators, RTTI t, String places) {
+        RTTI[] arguments = new RTTI[places.length()];
+        int operator = 0, other = Naming.STATIC_PARAMETER_ORIGIN;
+        for (int i = 0; i < arguments.length; i++)
+            if (places.charAt(i) == 'o') {
+                arguments[i] = RTTIsize.of(operators.get(operator++));
+            } else {
+                String getter = Naming.staticParameterGetterName("", other++);
+                for (Method m : descriptors.getDeclaredMethods())
+                    if (m.getName().endsWith(getter))
+                        try {
+                            arguments[i] = (RTTI) m.invoke(t);
+                        } catch (ReflectiveOperationException e) {
+                            throw new Error(e);
+                        }
+            }
+        return arguments;
     }
 
     /**

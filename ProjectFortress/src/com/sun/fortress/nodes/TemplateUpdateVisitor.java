@@ -330,12 +330,12 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
 
     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
         if (that.getInfo() == info_result && that.getStaticArgs() == staticArgs_result && that.getOriginalName() == originalName_result && that.getNames() == names_result && that.getInterpOverloadings() == interpOverloadings_result && that.getNewOverloadings() == newOverloadings_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result) return that;
-        else return new FnRef(info_result, staticArgs_result, that.getLexicalDepth(), originalName_result, names_result, interpOverloadings_result, newOverloadings_result, overloadingType_result, overloadingSchema_result);
+        else return new FnRef(info_result, staticArgs_result, that.getLexicalDepth(), originalName_result, names_result, interpOverloadings_result, newOverloadings_result, overloadingType_result, overloadingSchema_result, that.isStaticArgsWritten());
     }
 
     public Node forOpRefOnly(OpRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
         if (that.getInfo() == info_result && that.getStaticArgs() == staticArgs_result && that.getOriginalName() == originalName_result && that.getNames() == names_result && that.getInterpOverloadings() == interpOverloadings_result && that.getNewOverloadings() == newOverloadings_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result) return that;
-        else return new OpRef(info_result, staticArgs_result, that.getLexicalDepth(), originalName_result, names_result, interpOverloadings_result, newOverloadings_result, overloadingType_result, overloadingSchema_result);
+        else return new OpRef(info_result, staticArgs_result, that.getLexicalDepth(), originalName_result, names_result, interpOverloadings_result, newOverloadings_result, overloadingType_result, overloadingSchema_result, that.isStaticArgsWritten());
     }
 
     public Node for_RewriteFnRefOnly(_RewriteFnRef that, ExprInfo info_result, Expr fnExpr_result, List<StaticArg> staticArgs_result) {
@@ -400,7 +400,7 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
 
     public Node forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result) {
         if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result) return that;
-        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
+        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result, that.isStaticArgsWritten());
     }
 
     public Node forMathPrimaryOnly(MathPrimary that, ExprInfo info_result, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result) {

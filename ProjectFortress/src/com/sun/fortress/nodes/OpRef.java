@@ -26,15 +26,29 @@ public class OpRef extends FunctionalRef {
      * Constructs a OpRef.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
+    public OpRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, boolean in_staticArgsWritten) {
+        super(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, in_staticArgsWritten);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
     public OpRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema) {
-        super(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema);
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, false);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public OpRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, boolean in_staticArgsWritten) {
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), in_staticArgsWritten);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public OpRef(ExprInfo in_info, List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType) {
-        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none());
+        this(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), false);
     }
 
 
@@ -100,6 +114,9 @@ public class OpRef extends FunctionalRef {
             Option<Type> temp_overloadingSchema = getOverloadingSchema();
             Option<Type> casted_overloadingSchema = casted.getOverloadingSchema();
             if (!(temp_overloadingSchema == casted_overloadingSchema || temp_overloadingSchema.equals(casted_overloadingSchema))) return false;
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            boolean casted_staticArgsWritten = casted.isStaticArgsWritten();
+            if (!(temp_staticArgsWritten == casted_staticArgsWritten)) return false;
             return true;
         }
     }
@@ -130,6 +147,8 @@ public class OpRef extends FunctionalRef {
         code ^= NodeHash.of(temp_overloadingType);
         Option<Type> temp_overloadingSchema = getOverloadingSchema();
         code ^= NodeHash.of(temp_overloadingSchema);
+        boolean temp_staticArgsWritten = isStaticArgsWritten();
+        code ^= temp_staticArgsWritten ? 1231 : 1237;
         return code;
     }
 
@@ -150,7 +169,7 @@ public class OpRef extends FunctionalRef {
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "OpRef", 9)) {
+        if (w.visitNode(this, "OpRef", 10)) {
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
                 temp_info.walk(w);
@@ -264,7 +283,12 @@ public class OpRef extends FunctionalRef {
                 }
                 w.endNodeField("overloadingSchema", temp_overloadingSchema);
             }
-            w.endNode(this, "OpRef", 9);
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            if (w.visitNodeField("staticArgsWritten", temp_staticArgsWritten)) {
+                w.visitBoolean(temp_staticArgsWritten);
+                w.endNodeField("staticArgsWritten", temp_staticArgsWritten);
+            }
+            w.endNode(this, "OpRef", 10);
         }
     }
 

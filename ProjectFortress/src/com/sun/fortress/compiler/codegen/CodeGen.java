@@ -47,6 +47,7 @@ import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
+import com.sun.fortress.compiler.index.Constructor;
 import com.sun.fortress.compiler.index.DeclaredFunction;
 import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
 import com.sun.fortress.compiler.index.Function;
@@ -594,11 +595,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         FnDecl new_fm_ast = (FnDecl) fm.ast().accept(inst);
                         FunctionalMethod new_fm = new FunctionalMethod(new_fm_ast,
                                 tci_decl, tci_sps);
-                        // Filter out functions already defined in the overload.
+                        // Filter out functions already defined in the overload.  Two types that have
+                        // one method at one instance of its trait give it at one arrow, whose self
+                        // is that instance: one function of it runs the receiver's own.
                         boolean duped = false;
+                        ArrowType arrow = STypesUtil.makeArrowFromFunctional(new_fm, true).get();
                         Set<? extends Functional> defs = augmentedFunctions.matchFirst(nn);
                         for (Functional af : defs) {
-                            if (oa.lteq(af, new_fm) && oa.lteq(new_fm, af)) {
+                            if (oa.lteq(af, new_fm) && oa.lteq(new_fm, af) ||
+                                oa.equiv(STypesUtil.makeArrowFromFunctional(af, true).get(), arrow)) {
                                 duped = true;
                                 break;
                             }
@@ -2169,7 +2174,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Set<String> tables = new java.util.LinkedHashSet<String>();
         for (Functional def : tabledInWrittenOrder(this.topLevelOverloads))
             //table name built off the unambiguous name for the function definition (includes line numbers)
+        {
             tables.add(Naming.cacheTableName(def.unambiguousName().getText()));
+            if (def instanceof FunctionalMethod && !def.staticParameters().isEmpty())
+                tables.add(Naming.cacheTableName(def.unambiguousName().getText()) + Naming.WRITTEN_TAG);
+        }
         Set<String> callersTables = new java.util.TreeSet<String>();
         for (RewrittenSet named : rewrittenSets.values())
             for (OverloadSet.AmongApis os : named.sets.values())
@@ -3425,71 +3434,81 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
              * Step 3: call the appropriate, returned, closure.
              */
             
-            /* The closure's class is a template over the trait's or object's static
-               parameters, followed by the method's own, as its schema lists them; a call
-               names it at the receiver's instance of the first (callNamed). */
-            CodeGen cg = new CodeGen(this);
-            cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
-            
-            ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
-
-            // This creates the closure bits
-            InstantiatingClassloader.closureClassPrefix(function.owner, cg.cw, function.owner, function.closureSignature(),
-                                                        null, isf_list);
-
-            // Need to invoke a generic method
-            cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, function.name, function.signature(), null, null);
-            cg.mv.visitCode();
-
-            Param self_param = params.get(d.self);
-            Type self_type = (Type) self_param.getIdType().unwrap(); // better not be a pattern
-            
-            String string_sargs = NamingCzar.genericDecoration(self_type, d.static_params, null, thisApi());
-            
-            // Obtain self
-            Slots in = Slots.ofStatic(function.signature());
-            in.load(cg.mv, d.self);
-
-            Type paramType = d.paramType();
-            Type prepended_domain = null;
-            if (! (paramType instanceof TupleType) || d.self == 0) {
-                prepended_domain = paramType;
-            } else {
-                TupleType tpt = (TupleType) paramType;
-                List<Type> lt = tpt.getElements();
-                // need to fix the list call
-                prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), new SwappedList<Type>(lt, d.self));
-            }
-            
-            // find closure
-            String castToArrowType = cg.emitFindGenericMethodClosure(
-                    method.name, self_type, prepended_domain, d.returnType(),
-                    string_sargs, true);
-            
-            // generic method closure (gmc) signature
-            String gmc_sig = Entry.of(d, Entry.Place.BODY, null).signature();
-            
-            // Push params
-            in.loadAllBut(cg.mv, d.self);
-            
-            // invoke closure
-            cg.emitInvokeGenericMethodClosure(gmc_sig,
-                    castToArrowType);            
-            
-            cg.mv.visitInsn(ARETURN);
-            cg.mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);            
-        //            cg.mv.visitMaxs(2, 3);
-            cg.mv.visitEnd();
-            
-            InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
-            
-            cg.cw.dumpClass(function.templateClass(), function.templateData());
+            genericMethodWrapper(d, params, function, method, "");
+            genericMethodWrapper(d, params, function.written(), method, Naming.WRITTEN_TAG);
         } else if (function.isTemplate()) {
             functionalMethodOfGenericTraitObjectWrapper(function, method, d.self);
         } else {
             functionalForwardingMethod(cw, function.name, function.signature(), traitOrObjectName,
                     method.name, d.self, method.call == Entry.Call.INTERFACE);
         }
+    }
+
+    /*
+     * Writes the class of the function that a call of the functional method d reaches, whose
+     * parameters params are, and which has static parameters itself: function's, which calls the
+     * closure that the finder method gives for the static arguments, their text after written.
+     */
+    private void genericMethodWrapper(FnNameInfo d, List<Param> params, Entry function, Entry method, String written) {
+        /* The closure's class is a template over the trait's or object's static
+           parameters, followed by the method's own, as its schema lists them; a call
+           names it at the receiver's instance of the first (callNamed). */
+        CodeGen cg = new CodeGen(this);
+        cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
+        
+        ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
+
+        // This creates the closure bits
+        InstantiatingClassloader.closureClassPrefix(function.owner, cg.cw, function.owner, function.closureSignature(),
+                                                    null, isf_list);
+
+        // Need to invoke a generic method
+        cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, function.name, function.signature(), null, null);
+        cg.mv.visitCode();
+
+        Param self_param = params.get(d.self);
+        Type self_type = (Type) self_param.getIdType().unwrap(); // better not be a pattern
+        
+        String string_sargs = written + NamingCzar.genericDecoration(self_type, d.static_params, null, thisApi());
+        
+        // Obtain self
+        Slots in = Slots.ofStatic(function.signature());
+        in.load(cg.mv, d.self);
+
+        Type paramType = d.paramType();
+        Type prepended_domain = null;
+        if (! (paramType instanceof TupleType) || d.self == 0) {
+            prepended_domain = paramType;
+        } else {
+            TupleType tpt = (TupleType) paramType;
+            List<Type> lt = tpt.getElements();
+            // need to fix the list call
+            prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), new SwappedList<Type>(lt, d.self));
+        }
+        
+        // find closure
+        String castToArrowType = cg.emitFindGenericMethodClosure(
+                method.name, self_type, prepended_domain, d.returnType(),
+                string_sargs, true);
+        
+        // generic method closure (gmc) signature
+        String gmc_sig = Entry.of(d, Entry.Place.BODY, null).signature();
+        
+        // Push params
+        in.loadAllBut(cg.mv, d.self);
+        
+        // invoke closure
+        cg.emitInvokeGenericMethodClosure(gmc_sig,
+                castToArrowType);            
+        
+        cg.mv.visitInsn(ARETURN);
+        cg.mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);            
+        //            cg.mv.visitMaxs(2, 3);
+        cg.mv.visitEnd();
+        
+        InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
+        
+        cg.cw.dumpClass(function.templateClass(), function.templateData());
     }
 
     /**
@@ -4015,12 +4034,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (OverloadSet.TaggedFunctionName f : members)
                 if (entryAt(f, sargs).signature().equals(takenSig)) takers.add(f);
             if (!takers.isEmpty()) {
-                memberValue(among, takers, sargs).pushClosure(mv);
+                memberValue(x, among, takers, sargs).pushClosure(mv);
                 return;
             }
             /* The declaration taken can stand among those of another number of arguments. */
             if (taken != null || members.isEmpty() || open) continue;
-            Entry function = memberValue(among, members, sargs);
+            Entry function = memberValue(x, among, members, sargs);
             if (function == null)
                 throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
                               "and no declaration of " + count + " parameters is less specific than each other one");
@@ -4039,20 +4058,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The function that the declarations members are at the static arguments sargs: the dispatch
+     * The function that the declarations members of the reference x are at the static arguments sargs: the dispatch
      * among them, which the set among of their number of parameters writes, else the one member's
      * entry.  Of members that take the same arguments there, as generic declarations that only
      * their static parameters' bounds tell apart, a call runs the most specific, so it is that
      * one's.  Null where members of different signatures have no dispatch method.
      */
-    private Entry memberValue(OverloadSet among, List<OverloadSet.TaggedFunctionName> members, List<StaticArg> sargs) {
-        Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : Entry.writtenIn(thisApi(), sargs));
+    private Entry memberValue(FunctionalRef x, OverloadSet among, List<OverloadSet.TaggedFunctionName> members, List<StaticArg> sargs) {
+        Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : Entry.writtenIn(thisApi(), sargs),
+                                                                 x.isStaticArgsWritten() ? cw : null);
         if (dispatch != null) return dispatch;
-        if (members.size() == 1) return calledEntry(members.get(0), sargs);
+        if (members.size() == 1) return calledEntry(x, members.get(0), sargs);
         Set<String> sigs = new HashSet<String>();
         for (OverloadSet.TaggedFunctionName f : members) sigs.add(entryAt(f, sargs).signature());
         OverloadSet.TaggedFunctionName f = sigs.size() == 1 ? among.mostSpecific(members) : null;
-        return f == null ? null : memberValue(among, Collections.singletonList(f), sargs);
+        return f == null ? null : memberValue(x, among, Collections.singletonList(f), sargs);
     }
 
     /* The declaration that the reference x names alone, with the api or component that holds it;
@@ -4073,12 +4093,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * What a call of the declaration f at the static arguments sargs reaches: its entry, or that
-     * of the api's declaration above it (entryAboveCovered).
+     * What a call reaches that writes the static arguments of the declaration f, whose entry at
+     * them is entry.  Where f stands beside others, or its component is another, so that this one
+     * does not know, the class loader finds it (Naming.WRITTEN_TAG).  A functional method hands
+     * the static arguments on as written ones, to choose among its type's methods.
      */
-    private Entry calledEntry(OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
-        Entry above = sargs.isEmpty() ? entryAboveCovered(f) : null;
-        return above != null ? above : entryAt(f, sargs);
+    private Entry writtenEntry(OverloadSet.TaggedFunctionName f, Entry entry) {
+        boolean alone = f.getA().equals(thisApi()) && !topLevelOverloadedNamesAndSigs.takes(entry.nameAtInstance());
+        return f.getF().staticParameters().isEmpty() || f.getF() instanceof Constructor || alone && !(f.getF() instanceof FunctionalMethod)
+            ? entry : entry.written();
+    }
+
+    /*
+     * What a call of the declaration f at the static arguments sargs reaches: its entry, or that
+     * of the api's declaration above it (entryAboveCovered), or, where the reference x writes them,
+     * writtenEntry.
+     */
+    private Entry calledEntry(FunctionalRef x, OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
+        Entry above = sargs.isEmpty() ? entryAboveCovered(f) : null, entry = above != null ? above : entryAt(f, sargs);
+        return x.isStaticArgsWritten() ? writtenEntry(f, entry) : entry;
     }
 
     /*
@@ -4192,7 +4225,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
         if (f != null && !whereArgument) {
             TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
-            Entry entry = calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs));
+            Entry entry = calledEntry(x, f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs));
             entry.pushClosure(mv);
             if (!entry.isClosureOf(arrow)) return Left.at(null);
         } else {
@@ -4251,21 +4284,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * gives it from its principal member, as it writes its template; where one generic member
      * alone has that number, x names that member's own template.  Otherwise x names its
      * declaration's own template, at x's overloading schema, or at arrow where x has none or has
-     * Any.
+     * Any.  Where x writes its static arguments, it is the template that they reach (writtenEntry).
      */
     private String genericTemplate(FunctionalRef x, String pkgClass, String fn, String decoration, Type arrow) {
-        IdOrOp n = x.getNames().get(0);
-        RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
-        if (named != null) {
-            for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
-                OverloadSet set = named.sets.get(count);
-                Entry template = set == null || !set.hasPrincipalMember() ? null : set.entry(null);
-                if (template != null && template.isTemplate()) return template.templateClass(decoration);
-                OverloadSet.TaggedFunctionName g = named.alone(count);
-                if (g != null && !g.getF().staticParameters().isEmpty())
-                    return entryAt(g, Collections.<StaticArg>emptyList()).templateClass(decoration);
-            }
-        }
+        Entry template = templateInSet(x, null);
+        if (template != null) return template.templateClass(decoration);
+        OverloadSet.TaggedFunctionName f = x.isStaticArgsWritten() ? declared(x) : null;
+        if (f != null && entryAt(f, Collections.<StaticArg>emptyList()).isTemplate())
+            return calledEntry(x, f, Collections.<StaticArg>emptyList()).templateClass(decoration);
         Option<Type> oschema = x.getOverloadingSchema();
         Type schema = arrow;
         if (oschema.isSome()) {
@@ -4277,6 +4303,30 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         return Naming.genericFunctionPkgClass(pkgClass, fn, decoration,
                                               NamingCzar.jvmTypeDesc(schema, thisApi(), Flatten.Role.CLASS));
+    }
+
+    /*
+     * The template's entry, at the static arguments at, that this component's overload set gives
+     * a call of x: the dispatch method of the principal member at x's number of parameters, or
+     * the one generic member of that number.  Null where x names no such set or a plain member's
+     * method, and where at holds an argument for a variable of a where clause, which no template has.
+     */
+    private Entry templateInSet(FunctionalRef x, List<StaticArg> at) {
+        IdOrOp n = x.getNames().get(0);
+        RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
+        if (named == null) return null;
+        for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
+            OverloadSet set = named.sets.get(count);
+            OverloadSet.TaggedFunctionName g = named.alone(count);
+            List<StaticParam> statics = set != null && set.hasPrincipalMember() ? set.templateStaticParams()
+                : g != null ? g.getF().staticParameters() : null;
+            if (statics == null || statics.isEmpty()) continue;
+            if (at != null && at.size() != statics.size()) return null;
+            if (g == null) return x.isStaticArgsWritten() ? set.writtenEntry(at, cw) : set.entry(at);
+            Entry entry = entryAt(g, at == null ? Collections.<StaticArg>emptyList() : at);
+            return x.isStaticArgsWritten() ? writtenEntry(g, entry) : entry;
+        }
+        return null;
     }
 
     /* The numbers of parameters that a declaration of the arrow type t can have: the
@@ -4352,8 +4402,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         ArrowType callArrow = left.domain == arrow.getDomain() ? arrow
             : NodeFactory.makeArrowType(NodeUtil.getSpan(arrow), left.domain, arrow.getRange());
-        if (!assumedArgumentsCall(x, arrow, pkgClass, theFunction, args, decoration.length() > 0))
-            callStaticSingleOrOverloaded(x, callArrow, pkgClass, theFunction);
+        if (!assumedArgumentsCall(x, arrow, pkgClass, theFunction, args, decoration.length() > 0)) {
+            String sig = NamingCzar.jvmTypeDesc(callArrow, thisApi(), Flatten.Role.METHOD);
+            Entry template = decoration.isEmpty() ? null : templateInSet(x, Entry.writtenIn(thisApi(), sargs));
+            if (template == null || sig.equals(template.signature())) {
+                callStaticSingleOrOverloaded(x, callArrow, pkgClass, theFunction);
+            } else {
+                /* The checker chose another declaration than the set's principal one: at the call's
+                   static arguments both take the same types, and their results differ. */
+                addLineNumberInfo(x);
+                callAbove(mv, template, sig, arrow.getRange(), thisApi());
+            }
+        }
         return answered(arrow.getRange());
     }
     
@@ -7398,7 +7458,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             String castToArrowType = emitFindGenericMethodClosure(
                     methodName, receiverType, prepended_domain, range_type,
-                    string_sargs, anySymbolic);
+                    (x.isStaticArgsWritten() ? Naming.WRITTEN_TAG : "") + string_sargs, anySymbolic);
 
             // evaluate args, above the closure and the receiver
             Taken declared = one_parameter ? Taken.whole(domain_type) : Taken.at(domain_type);
@@ -8901,6 +8961,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 public Entry above(OverloadSet.TaggedFunctionName f) {
                     return entryAboveCovered(f);
                 }
+                public Entry written(OverloadSet.TaggedFunctionName f, List<StaticArg> at) {
+                    return writtenEntry(f, entryAt(f, at == null ? Collections.<StaticArg>emptyList() : at));
+                }
             });
             os.split(true);
             named.sets.put(entry.getKey(), os);
@@ -8927,7 +8990,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
         fmv.visitCode();
         Slots.ofStatic(sig).loadFrom(fmv, 0);
-        callAbove(fmv, calledEntry(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
+        Entry above = entryAboveCovered(f);
+        callAbove(fmv, above != null ? above : entryAt(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         fmv.visitEnd();
@@ -9011,6 +9075,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     OverloadSet os = overload_factory.make(api_name, name,
                                 ta, fs, i);
                     os.takeNamesIn(overloaded_names_and_sigs);
+                    os.declareTemplates();
 
                     /*
                      * Temporarily, do not generate code for generic

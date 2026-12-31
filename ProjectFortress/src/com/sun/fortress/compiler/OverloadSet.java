@@ -49,10 +49,16 @@ import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.exceptions.CompilerBug;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.nodes.AnyType;
+import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
+import com.sun.fortress.nodes.BoolArg;
+import com.sun.fortress.nodes.BoolBase;
+import com.sun.fortress.nodes.BoolRef;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.Id;
+import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
@@ -60,11 +66,13 @@ import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.Op;
+import com.sun.fortress.nodes.OpArg;
 import com.sun.fortress.nodes.Param;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
 import com.sun.fortress.nodes.TraitSelfType;
 import com.sun.fortress.nodes.TraitType;
+import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes.TypeArg;
 import com.sun.fortress.nodes.TypeOrPattern;
@@ -89,6 +97,7 @@ import com.sun.fortress.useful.CycleInRelation;
 import com.sun.fortress.useful.DefaultComparator;
 import com.sun.fortress.useful.F;
 import com.sun.fortress.useful.MagicNumbers;
+import com.sun.fortress.useful.Pair;
 import com.sun.fortress.useful.TopSort;
 import com.sun.fortress.useful.TopSortItemImpl;
 import com.sun.fortress.useful.Useful;
@@ -302,6 +311,13 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         overloadNames = scope;
     }
     
+    /** Tells the scope the templates of this set's generic declarations, before their names are asked for. */
+    public void declareTemplates() {
+        for (TaggedFunctionName f : lessSpecificThanSoFar)
+            if (staticParametersOf(f.tagF) != null)
+                Entry.of(new FnNameInfo(f.tagF, f.tagA), Entry.Place.FUNCTION, null).declareIn(overloadNames);
+    }
+
     /**
      * Used to answer subtype questions.
      */
@@ -970,9 +986,21 @@ members.get(0) + "\n" +
                 // invokevirtual RTTI.runtimeSupertypeOf
                 // A payload object's RTTI is a static field of the object's class; descriptors name its payload class.
                 String rttiOwner = NamingCzar.payloadObjectClassOfPayload(fullname);
-                mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner != null ? rttiOwner : fullname, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
-                mv.visitInsn(Opcodes.SWAP);
+                if (rttiOwner == null) rttiOwner = fullname;
+                if (variance == INVARIANT) {
+                    // the two are equal where each lies below the other
+                    mv.visitInsn(Opcodes.DUP);
+                    mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+                }
+                mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                if (variance != CONTRAVARIANT) mv.visitInsn(Opcodes.SWAP);
                 mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+                if (variance == INVARIANT) {
+                    mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+                    mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+                    mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                    mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+                }
             }
             mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
         }
@@ -992,6 +1020,46 @@ members.get(0) + "\n" +
             mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE,
                     Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
             mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+        }
+    }
+
+    /**
+     * A type with an operator argument that the value tells.  The names of a type's descriptors
+     * hold its operators, so the run time finds the type's static arguments by its name.
+     */
+    public static class OperatorStructure extends TypeStructure {
+        private final String places;
+        public OperatorStructure(String fullname, String stem, String places, TypeStructure[] parameters,
+                                 int localIndex, int successorIndex, int variance) {
+            super(fullname, stem, parameters, localIndex, successorIndex, variance, true, false);
+            this.places = places;
+        }
+        void emitInstanceOf(MethodVisitor mv, Label if_fail, boolean value_cast) {
+            if (value_cast)
+                mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, Naming.ANY_TYPE_CLASS, Naming.RTTI_GETTER, Naming.STATIC_PARAMETER_GETTER_SIG);
+            mv.visitLdcInsn(rttiStem);
+            mv.visitLdcInsn(places);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "argumentsOf",
+                               Naming.makeMethodDesc(Naming.RTTI_CONTAINER_DESC + NamingCzar.descString + NamingCzar.descString, Naming.RTTI_CONTAINER_ARRAY_DESC));
+            mv.visitInsn(Opcodes.DUP);
+            mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+            mv.visitJumpInsn(Opcodes.IFNULL, if_fail);
+            for (int i = 0; i < staticParameters.length; i++) {
+                mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+                mv.visitLdcInsn(i);
+                mv.visitInsn(Opcodes.AALOAD);
+                staticParameters[i].emitInstanceOf(mv, if_fail, false);
+            }
+        }
+    }
+
+    /** The parameter type of an arrow type, below which the arm's own type lies: kept, and held against that once its static arguments are known (Arm.Cap). */
+    public static class CapStructure extends TypeStructure {
+        public CapStructure(String fullname, int localIndex) {
+            super(fullname, null, null, localIndex, localIndex + 1, CONTRAVARIANT, true, false);
+        }
+        void emitInstanceOf(MethodVisitor mv, Label if_fail, boolean value_cast) {
+            mv.visitVarInsn(Opcodes.ASTORE, localIndex);
         }
     }
 
@@ -1021,47 +1089,9 @@ members.get(0) + "\n" +
         
     }
     
-    protected List<StaticParam> templateStaticParams() {
+    /** The static parameters of the principal member, at which this set's template is written; null without one. */
+    public List<StaticParam> templateStaticParams() {
         return principalMember == null ? null : staticParametersOf(principalMember.tagF);
-    }
-
-    protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
-        List<StaticParam> tsp = templateStaticParams();
-        List<StaticParam> fsp = staticParametersOf(f.getF());
-        if (tsp == null || fsp == null || tsp.size() != fsp.size()
-            || !callersPrincipal(f) &&
-               (!(f.getF() instanceof DeclaredFunction) || !(principalMember.getF() instanceof DeclaredFunction)))
-            return null;
-        List<StaticArg> args = new ArrayList<StaticArg>();
-        for (StaticParam sp : tsp) {
-            if (!(sp.getKind() instanceof KindType) && !callersPrincipal(f)) return null;
-            args.add(STypesUtil.staticParamToArg(sp));
-        }
-        StaticTypeReplacer atT = new StaticTypeReplacer(fsp, args);
-        return f.equals(principalMember) || boundsHold(fsp, atT, args) ? atT : null;
-    }
-
-    /* Whether the template's static parameters, args, meet the bounds of the arm's, fsp:
-       where one does not, the arm runs at the values' types, and its bounds are tested. */
-    private boolean boundsHold(List<StaticParam> fsp, StaticTypeReplacer atT, List<StaticArg> args) {
-        TypeAnalyzer inTemplate = ta.extendJ(templateStaticParams(),
-                edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.WhereClause>none());
-        for (int i = 0; i < fsp.size(); i++)
-            for (BaseType b : fsp.get(i).getExtendsClause())
-                if (!(args.get(i) instanceof TypeArg)
-                    || !inTemplate.lteq(((TypeArg) args.get(i)).getTypeArg(), atT.replaceIn(b)))
-                    return false;
-        return true;
-    }
-
-    /*
-     * Whether f is the principal member of a caller's overload set, the declaration that the
-     * checker chose.  It runs at the call's static arguments, those of the template, whatever
-     * their kinds; and where another component declares it, this one can name no table of its
-     * instances.
-     */
-    protected boolean callersPrincipal(TaggedFunctionName f) {
-        return false;
     }
 
     /**
@@ -1075,15 +1105,62 @@ members.get(0) + "\n" +
     /*
      * The static argument that a call of this set's template gives the static parameter sp of
      * the arm f, the one at its place, where f has as many static parameters of its own as the
-     * principal member; else null.  An arm takes it where none of its parameters' types names
-     * sp, so that no argument tells it.
+     * principal member; else null.
      */
     protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
-        List<StaticParam> called = templateStaticParams();
-        int own = ownStaticParams(f), place = f.tagF.staticParameters().indexOf(sp) - firstOwnStaticParam();
+        List<StaticParam> called = argumentsWritten ? writtenParameters() : templateStaticParams();
+        int own = ownStaticParams(f), place = -firstOwnStaticParam();
+        for (StaticParam p : f.tagF.staticParameters()) {
+            if (p.getName().getText().equals(sp.getName().getText())) break;
+            place++;
+        }
         return called != null && called.size() == own && 0 <= place && place < own && sp.getKind().equals(called.get(place).getKind())
             ? STypesUtil.staticParamToArg(called.get(place)) : null;
     }
+
+    /* The static parameters that the principal member declares itself, after its trait's, to which a call can write arguments. */
+    private List<StaticParam> writtenParameters() {
+        List<StaticParam> all = templateStaticParams();
+        return all.subList(all.size() - principalMember.tagF.staticParameters().size(), all.size());
+    }
+
+    /** Whether the calls of this set's dispatch method write the static arguments. */
+    protected boolean argumentsWritten;
+    private OverloadSet writtenSet;
+
+    /**
+     * The set that chooses, for the calls that write the static arguments of this one's generic
+     * principal member, among the declarations that take them, at them: those with static
+     * parameters of the same number and kinds.
+     */
+    protected OverloadSet writtenSet() {
+        if (writtenSet == null) {
+            List<StaticParam> written = writtenParameters();
+            Set<TaggedFunctionName> members = new HashSet<TaggedFunctionName>();
+            for (TaggedFunctionName f : lessSpecificThanSoFar) {
+                List<StaticParam> own = f.tagF.staticParameters();
+                boolean takes = own.size() == written.size();
+                for (int i = 0; takes && i < own.size(); i++) takes = own.get(i).getKind().equals(written.get(i).getKind());
+                if (takes) members.add(f);
+            }
+            writtenSet = among(members, principalMember);
+            writtenSet.argumentsWritten = true;
+        }
+        return writtenSet;
+    }
+
+    /**
+     * What a call that writes the static arguments of this set's generic principal member
+     * reaches, at them.  The first that asks writes its class, beside cv's.
+     */
+    public Entry writtenEntry(List<StaticArg> at, CodeGenClassWriter cv) {
+        if (!writtenSet().isWritten) {
+            writtenSet().isWritten = true;
+            writtenSet().generateAnOverloadDefinitionInner(cv);
+        }
+        return writtenSet().entry(at);
+    }
+    private boolean isWritten;
 
     /* How many of the static parameters of the closure f, from firstOwnStaticParam on, its declaration has. */
     protected int ownStaticParams(TaggedFunctionName f) {
@@ -1112,12 +1189,13 @@ members.get(0) + "\n" +
      * one that this set, or a subset of it, has at the member that is less specific than each
      * other one.  It dispatches among whatever else of this set is more specific than that member
      * too, as a call of the member does.  Null where there is no such member, or nothing below it.
+     * Where the static arguments at are written, it is writtenEntry's, beside cv's class; else cv is null.
      */
-    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at) {
+    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at, CodeGenClassWriter cv) {
         for (OverloadSet s : getOverloadSubsets().values())
             if (s.principalMember != null && members.contains(s.principalMember)
                 && s.lessSpecificThanSoFar.containsAll(members))
-                return s.entry(at);
+                return cv == null ? s.entry(at) : s.writtenEntry(at, cv);
         return null;
     }
 
@@ -1126,8 +1204,9 @@ members.get(0) + "\n" +
      * place of the principal member's, under the set's name, in the component that writes it.
      */
     public Entry entry(List<StaticArg> at) {
-        return Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
+        Entry entry = Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
             .named(NamingCzar.javaPackageClassForApi(ifNone), name.stringName());
+        return argumentsWritten ? entry.written() : entry;
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1147,27 +1226,17 @@ members.get(0) + "\n" +
          * types join to another type takes the tuple as one value. */
         int dispatchArgCount = Flatten.parameterCount(getSignature(selfIndex()));
 
+        List<StaticParam> template = templateStaticParams();
+        Arm.Call dispatched = new Arm.Call(ifNone, oa,
+                template == null ? ta : ta.extendJ(template, edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.WhereClause>none()),
+                getRange(), dispatchArgCount);
         Arm[] arms = new Arm[l];
-        for (int i = 0; i < l; i++) {
-            final TaggedFunctionName f = functionsToCall[i];
-            arms[i] = new Arm(ifNone, oa, f.getF(), staticParametersOf(f.getF()), atTemplateParams(f), dispatchArgCount,
-                              f != specificDispatchOrder[i] ? Naming.NO_SELF : selfIndex(),
-                              new Arm.SelfTypes() {
-                                  public TraitType selfType(Method closure) {
-                                      return atItsOperators(closure, NodeFactory.makeTraitTypeFromParams(declaringTrait(closure),
-                                                                                                         closure.traitStaticParameters()));
-                                  }
-                              },
-                              new F<StaticParam, StaticArg>() {
-                                  public StaticArg apply(StaticParam sp) {
-                                      return calledWith(f, sp);
-                                  }
-                              });
-        }
+        for (int i = 0; i < l; i++) arms[i] = arm(functionsToCall[i], specificDispatchOrder[i], dispatched);
 
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
             Arm arm = arms[i];
+            if (arm.lacksArgument) continue;
 
             boolean last_case = i == l-1;
 
@@ -1202,158 +1271,8 @@ members.get(0) + "\n" +
             if (arm.isInferred()) {
                 List<StaticParam> staticParams = staticParametersOf(f.getF());
 
-                //infer and load RTTIs
-                for (Arm.Unknown u : arm.unknowns) {
-                    List<Integer> invariantInstances = u.exact;
-                    List<Integer> covariantInstances = u.below;
-                    List<Integer> contravariantInstances = u.above;
+                emitStaticArguments(mv, arm, lookahead);
 
-                    // if any invariant instances, we must use that RTTI and check that 
-                    //1) any other invariant instances are the same type (each subtypes the other)
-                    //2) any covariant instances are subtypes of the invariant instance
-                    //3) any contravariant instances are supertypes of the invariant instance
-                    if (invariantInstances.size() > 0) {
-                        
-                        //a valid instantiation must use the runtime type
-                        //of all invariant instances (which must all be the same)
-                        //thus, wlog, we can use the first invariant instance
-                        int RTTItoUse = invariantInstances.get(0); 
-                        
-                        //1) for each other invariant instance, they must be the same
-                        //which we test by checking that each subtypes the other
-                        for (int k = 1; k < invariantInstances.size(); k++) {
-                            int RTTIcompare = invariantInstances.get(k);
-                            //RTTItoUse.runtimeSupertypeOf(RTTIcompare)
-                            mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTIcompare);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead);  //if false fail
-                            //RTTIcompare.runtimeSupertypeOf(RTTItoUse)
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTIcompare);
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTItoUse);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead);  //if false fail
-                        }
-                        
-                        //2) for each covariant instance, the runtime type (RTTIcompare) must be a
-                        // subtype of the instantiated type (RTTItoUse)
-                        for (int RTTIcompare : covariantInstances) {
-                            //RTTItoUse.runtimeSupertypeOf(RTTIcompare)
-                            mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTIcompare);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead); //if false fail
-                        }
-                        
-                        //3) for each contravariant instance, the instantiated type (RTTItoUse) must be a 
-                        // subtype of the runtime type (RTTIcompare)
-                        for (int RTTIcompare : contravariantInstances) {
-                            //RTTIcompare.runtimeSupertypeOf(RTTItoUse)
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTIcompare);
-                            mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead); //if false fail
-                        }
-                        
-                        //check lower bounds given by other variables
-                        for (Arm.Unknown lb : u.bounded) {
-                            //RTTItoUse.runtimeSupertypeOf(otherLB)
-                            int otherOffset = lb.local;
-                            mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                            mv.visitVarInsn(Opcodes.ALOAD, otherOffset);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead); //if false fail
-                        }
-                        
-                        //verify meets upper bounds
-                        for (Type cub : u.bounds) {
-                            //transform into RTTI
-                            generateRTTIfromStaticType(mv, cub);
-                            mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                            mv.visitJumpInsn(Opcodes.IFEQ, lookahead); //if false fail
-                        }
-                        
-                        //generate more bounds for generic upper bounds
-                        for (TypeStructure newTS : u.openBounds) {
-                            mv.visitVarInsn(Opcodes.ALOAD, RTTItoUse);
-                            newTS.emitInstanceOf(mv, lookahead, false); //fail if RTTItoUse doesn't have this structure
-                        }
-                        
-                        
-                        //checks out, so store the RTTI we will use into the lower bound for this parameter
-                        mv.visitVarInsn(Opcodes.ALOAD,RTTItoUse);
-                        mv.visitVarInsn(Opcodes.ASTORE, u.local);
-                        
-                    } else { //we can do inference for covariant-only occurrences
-                         
-                        boolean started = false;
-                        if (u.called != null) {
-                            started = true;
-                            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.magicInterpClass,
-                                    Naming.opForString(MethodInstantiater.RTTI_METHOD, NamingCzar.instantiatedGenericDecoration(Useful.list(u.called), ifNone)),
-                                    "()" + Naming.RTTI_CONTAINER_DESC);
-                        } else if (covariantInstances.size() > 0) {
-                            started = true;
-                            mv.visitVarInsn(Opcodes.ALOAD, covariantInstances.get(0));
-                           
-                            for (int k = 1; k < covariantInstances.size(); k++ ) {
-                                mv.visitVarInsn(Opcodes.ALOAD, covariantInstances.get(k));
-                                //TODO: allow unions
-                                joinStackNoUnion(mv,lookahead); //fails if cannot join w/o union
-                            }
-                        } 
-                        
-                        //incorporate lower bounds 
-                        for (Arm.Unknown lb : u.bounded) {
-                            mv.visitVarInsn(Opcodes.ALOAD, lb.local);
-                            if (started) { //join it in
-                                //TODO: allow unions
-                                joinStackNoUnion(mv,lookahead);
-                           } else { //start with this lower bound
-                               started = true;
-                           }
-                        }
-                        
-                        if (started) { 
-                            
-                            //verify meets upper bounds
-                            for (Type cub : u.bounds) {
-                                Label cleanup = new Label();
-                                Label next = new Label();
-                                
-                                mv.visitInsn(Opcodes.DUP);
-                                generateRTTIfromStaticType(mv, cub);  //transform concrete bound into RTTI
-                                mv.visitInsn(Opcodes.SWAP);  // LB <: CUB
-                                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-                                mv.visitJumpInsn(Opcodes.IFEQ, cleanup);
-                                mv.visitJumpInsn(Opcodes.GOTO, next);
-                                mv.visitLabel(cleanup);
-                                mv.visitInsn(Opcodes.POP);
-                                mv.visitJumpInsn(Opcodes.GOTO, lookahead);
-                                mv.visitLabel(next);
-                            }
-                            
-                            //checks out, so store to lower bound of sp
-                            mv.visitVarInsn(Opcodes.ASTORE, u.local);
-                            
-                            //generate more bounds for generic upper bounds
-                            for (TypeStructure newTS : u.openBounds) {
-                                mv.visitVarInsn(Opcodes.ALOAD, u.local);
-                                newTS.emitInstanceOf(mv, lookahead, false); //fail if candidate doesn't have this structure
-                            }
-                            
-                        } else {
-                            //Bottom is ok - no need to check upper bounds
-                            //or generate lower bounds
-                            mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.RT_VALUES_PKG + "VoidRTTI", Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
-                            mv.visitVarInsn(Opcodes.ASTORE, u.local);
-                        
-                        }
-    
-                    }
-                }
-                
                 //load instance cache table to avoid classloader when possible
                 String tableName = this.generateClosureTableName(specificDispatchOrder[i]); //use original function for table name
                 String tableOwner = this.generateClosureTableOwner(specificDispatchOrder[i]);
@@ -1453,19 +1372,176 @@ members.get(0) + "\n" +
                     }
                 }
            
-                StaticTypeReplacer atT = atTemplateParams(f);
                 if (f.tagF instanceof VarargsExpansion)
                     armCallsVarargsDeclaration(mv, f, firstArgIndex);
-                else if (atT != null)
-                    entry(f, STypesUtil.staticParamsToArgs(templateStaticParams())).call(mv);
+                else if (arm.instance != null)
+                    entry(f, arm.instance).call(mv);
                 else
                     invokeParticularMethod(mv, f);
-                armAnswers(mv, f, armResult(f, atT));
+                armAnswers(mv, f, armResult(f, arm.instance));
             }
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
         }
+    }
+
+    /* What the member f of this set asks of a call; run is f, or the closure that the arm calls for a generic method. */
+    private Arm arm(final TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
+        boolean closure = run != f;
+        List<Type> taken = overloadedDomain();
+        if (closure) {
+            // self comes first, whose type the value tells
+            if (selfIndex() != Naming.NO_SELF) taken.remove(selfIndex());
+            taken.add(0, null);
+        }
+        /* The declaration that the static call chose runs at the call's static arguments. */
+        List<StaticArg> at = closure || templateStaticParams() == null || !f.equals(principalMember)
+            ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
+        return new Arm(dispatched, run.getF(), staticParametersOf(run.getF()), taken, at, closure ? Naming.NO_SELF : selfIndex(),
+                       new Arm.SelfTypes() {
+                           public TraitType selfType(Method closure) {
+                               return atItsOperators(closure, NodeFactory.makeTraitTypeFromParams(declaringTrait(closure),
+                                                                                                  closure.traitStaticParameters()));
+                           }
+                       },
+                       new F<StaticParam, StaticArg>() {
+                           public StaticArg apply(StaticParam sp) {
+                               return calledWith(run, sp);
+                           }
+                       }, argumentsWritten);
+    }
+
+    /*
+     * Finds the arm's static arguments in the types that its tests have found, and leaves the
+     * descriptor of each in its local; goes to otherwise where the values are of the
+     * declaration's types at none.
+     */
+    private void emitStaticArguments(MethodVisitor mv, Arm arm, Label otherwise) {
+        for (Arm.Unknown u : arm.unknowns)
+            if (u.written != null) {
+                emitDescriptor(mv, u.written, null);
+                mv.visitVarInsn(Opcodes.ASTORE, u.writtenAt);
+            }
+        for (Arm.Step step : arm.steps) {
+            Arm.Unknown u = step.of;
+            if (step.fixed) {
+                /* The first place is the argument, and each other one is the same type: each lies below the other. */
+                int argument = u.exact.get(0);
+                for (int place : u.exact.subList(1, u.exact.size())) emitSame(mv, argument, place, otherwise);
+                for (int place : u.below) emitBelow(mv, place, argument, otherwise);
+                for (int place : u.above) emitBelow(mv, argument, place, otherwise);
+                for (Arm.Unknown b : u.bounded) emitBelow(mv, b.local, argument, otherwise);
+                emitWithinBounds(mv, u, argument, otherwise);
+            } else {
+                for (int place : u.lowers()) {
+                    for (int cap : u.above) emitBelow(mv, place, cap, otherwise);
+                    emitWithinBounds(mv, u, place, otherwise);
+                }
+            }
+            for (Arm.Match m : step.matches) {
+                mv.visitVarInsn(Opcodes.ALOAD, m.place);
+                m.bound.emitInstanceOf(mv, otherwise, false);
+                for (Pair<Arm.Unknown, Integer> again : m.again)
+                    emitSame(mv, again.first().exact.get(0), again.second(), otherwise);
+            }
+            if (step.fixed) {
+                mv.visitVarInsn(Opcodes.ALOAD, u.exact.get(0));
+                mv.visitVarInsn(Opcodes.ASTORE, u.local);
+            }
+        }
+        for (Arm.Unknown u : arm.chosen) {
+            emitChosen(mv, u, arm, otherwise);
+            mv.visitVarInsn(Opcodes.ASTORE, u.local);
+        }
+        for (Arm.Cap cap : arm.caps) {
+            mv.visitVarInsn(Opcodes.ALOAD, cap.place);
+            emitDescriptor(mv, cap.type, arm);
+            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+            mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
+        }
+    }
+
+    /* Goes to otherwise unless the type in the local below lies below the one in the local above. */
+    private static void emitBelow(MethodVisitor mv, int below, int above, Label otherwise) {
+        mv.visitVarInsn(Opcodes.ALOAD, above);
+        mv.visitVarInsn(Opcodes.ALOAD, below);
+        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+        mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
+    }
+
+    private static void emitSame(MethodVisitor mv, int one, int other, Label otherwise) {
+        emitBelow(mv, other, one, otherwise);
+        emitBelow(mv, one, other, otherwise);
+    }
+
+    /* Goes to otherwise unless the type in the local place lies below each bound of u that names no static parameter. */
+    private void emitWithinBounds(MethodVisitor mv, Arm.Unknown u, int place, Label otherwise) {
+        for (Type b : u.bounds) {
+            emitDescriptor(mv, b, null);
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+            mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
+        }
+    }
+
+    /*
+     * Pushes the argument of u, which no value fixes: the one that the call tells, or the least
+     * of the upper bounds.  Where no type is the least of them, so that the argument would be
+     * an intersection, it is the join of the types below it, one of them.
+     */
+    private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm, Label otherwise) {
+        if (u.given != null) {
+            emitDescriptor(mv, u.given, null);
+            return;
+        }
+        Label have = new Label();
+        List<Integer> lowers = u.lowers();
+        if (u.joins) {
+            emitJoin(mv, lowers);
+            mv.visitInsn(Opcodes.DUP);
+            mv.visitJumpInsn(Opcodes.IFNONNULL, have);
+            mv.visitInsn(Opcodes.POP);
+        }
+        int n = 0;
+        for (int place : u.above) {
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            if (n++ > 0) emitOneOf(mv, "least");
+        }
+        for (Type t : u.openUpper) {
+            emitDescriptor(mv, t, arm);
+            if (n++ > 0) emitOneOf(mv, "least");
+        }
+        for (Type t : u.upper) {
+            emitDescriptor(mv, t, null);
+            if (n++ > 0) emitOneOf(mv, "least");
+        }
+        if (n > 1) {
+            mv.visitInsn(Opcodes.DUP);
+            mv.visitJumpInsn(Opcodes.IFNONNULL, have);
+            mv.visitInsn(Opcodes.POP);
+            if (!lowers.isEmpty()) {
+                emitJoin(mv, lowers);
+                mv.visitInsn(Opcodes.DUP);
+                mv.visitJumpInsn(Opcodes.IFNONNULL, have);
+                mv.visitInsn(Opcodes.POP);
+            }
+            mv.visitJumpInsn(Opcodes.GOTO, otherwise);
+        }
+        mv.visitLabel(have);
+    }
+
+    /* Pushes the one of the types in places that the others lie below, null where none is. */
+    private static void emitJoin(MethodVisitor mv, List<Integer> places) {
+        for (int i = 0; i < places.size(); i++) {
+            mv.visitVarInsn(Opcodes.ALOAD, places.get(i));
+            if (i > 0) emitOneOf(mv, "join");
+        }
+    }
+
+    private static void emitOneOf(MethodVisitor mv, String helper) {
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, helper,
+                           Naming.makeMethodDesc(Naming.RTTI_CONTAINER_DESC + Naming.RTTI_CONTAINER_DESC, Naming.RTTI_CONTAINER_DESC));
     }
 
     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
@@ -1481,62 +1557,92 @@ members.get(0) + "\n" +
         }
     }
 
-    //Generates an RTTI from a Type by recursing through the structure
-    //grabbing singleton RTTIs or invoking factory methods.
-    private void generateRTTIfromStaticType(MethodVisitor mv, Type t) {
-        if (t instanceof TraitType) {
+    /*
+     * Pushes the descriptor of the type t, by recursing through the structure, grabbing
+     * singletons or invoking factory methods.  The argument of a static parameter of arm, where
+     * that is not null, stands in its local; where t names no such one but one of the code
+     * around, the class loader writes the descriptor (MethodInstantiater.RTTI_METHOD).
+     */
+    private void emitDescriptor(MethodVisitor mv, Type t, Arm arm) {
+        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
+        boolean open = arm != null && arm.names(t);
+        if (!open && namesStaticParameterAround(t)) {
+            emitLoadersDescriptor(mv, NodeFactory.makeTypeArg(t));
+        } else if (t instanceof VarType) {
+            mv.visitVarInsn(Opcodes.ALOAD, arm.local(((VarType) t).getName()));
+        } else if (t instanceof TraitType) {
             List<StaticArg> args = ((TraitType) t).getArgs();
             if (args != null && args.size() > 0) {
                 //recurse
-                for (StaticArg sa : args) {
-                    if (sa instanceof TypeArg) {
-                        generateRTTIfromStaticType(mv, ((TypeArg) sa).getTypeArg());
-                    } else if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntBase) {
-                        MethodInstantiater.sizeReference(mv, sa.accept(NamingCzar.spkTagger(null)).getB());
-                    } else {
-                        throw new CompilerError("Expected TypeArg for RTTI generation");
-                    }
-                }
+                List<String> operators = new ArrayList<String>();
+                for (StaticArg sa : args)
+                    if (sa instanceof OpArg) operators.add(((OpArg) sa).getId().getText());
+                    else emitDescriptor(mv, sa, arm);
                 //find component for type and call factory
-                String typeName = CodeGen.stemFromId(((TraitType) t).getName(), packageAndClassName);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(typeName),Naming.RTTI_FACTORY, Naming.rttiFactorySig(args.size()));
+                String typeName = Naming.oprArgAnnotatedRTTI(CodeGen.stemFromId(((TraitType) t).getName(), packageAndClassName), operators);
+                int n = args.size() - operators.size();
+                if (n == 0)
+                    mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(typeName), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+                else
+                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(typeName),Naming.RTTI_FACTORY, Naming.rttiFactorySig(n));
             } else {
                 //find component for type and grab singleton RTTI
                 String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, Flatten.Role.CLASS);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
             }
+        } else if (open && t instanceof TupleType) {
+            List<Type> es = ((TupleType) t).getElements();
+            for (Type e : es) emitDescriptor(mv, e, arm);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(es.size())), Naming.RTTI_FACTORY, Naming.rttiFactorySig(es.size()));
+        } else if (open && t instanceof ArrowType) {
+            emitDescriptor(mv, ((ArrowType) t).getDomain(), arm);
+            emitDescriptor(mv, ((ArrowType) t).getRange(), arm);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(2)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(2));
+        } else if (open) {
+            throw new CompilerError("No descriptor of the type " + t);
+        } else if (t instanceof AnyType) {
+            mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(Naming.ANY_TYPE_CLASS), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
         } else {
-            throw new CompilerError("Expected Trait Type for RTTI generation");
+            mv.visitFieldInsn(Opcodes.GETSTATIC, NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.CAST_TARGET), Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }
     }
-    
-    //checks that the two RTTI on the top of the stack are in a subtyping
-    //relationship.  If they are, it leave the more general one on
-    //the stack.  If they aren't it removes both and continues execution
-    //at the lookahead label.
-    private void joinStackNoUnion(MethodVisitor mv, Label lookahead) {
-        Label try2 = new Label();
-        Label next = new Label();
-        Label cleanup = new Label();
-        
-        mv.visitInsn(Opcodes.DUP2);  //#2 <: #1
-        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-        mv.visitJumpInsn(Opcodes.IFEQ, try2);  //if no, try opposite
-        mv.visitInsn(Opcodes.POP); // want #1 (lower on the stack)
-        mv.visitJumpInsn(Opcodes.GOTO, next);  //done
-        mv.visitLabel(try2);
-        mv.visitInsn(Opcodes.SWAP);
-        mv.visitInsn(Opcodes.DUP2); // #1 <: #2
-        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
-        mv.visitJumpInsn(Opcodes.IFEQ, cleanup);  //if no, fail dispatch
-        mv.visitInsn(Opcodes.POP); // want #2 (now lower on the stack)
-        mv.visitJumpInsn(Opcodes.GOTO, next);  //done
-        mv.visitLabel(cleanup);
-        mv.visitInsn(Opcodes.POP2);
-        mv.visitJumpInsn(Opcodes.GOTO, lookahead);
-        mv.visitLabel(next);
+
+    private void emitDescriptor(MethodVisitor mv, StaticArg sa, Arm arm) {
+        if (sa instanceof TypeArg) {
+            emitDescriptor(mv, ((TypeArg) sa).getTypeArg(), arm);
+            return;
+        }
+        IdOrOp name = Arm.nameOf(sa);
+        if (name != null && arm != null && arm.isOwn(name))
+            mv.visitVarInsn(Opcodes.ALOAD, arm.local(name));
+        else if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntBase || sa instanceof BoolArg && ((BoolArg) sa).getBoolArg() instanceof BoolBase)
+            MethodInstantiater.sizeReference(mv, sa.accept(NamingCzar.spkTagger(null)).getB());
+        else
+            emitLoadersDescriptor(mv, sa);
     }
-    
+
+    /* Whether the type t names a static parameter of the code that holds this dispatch method. */
+    private boolean namesStaticParameterAround(Type t) {
+        final Set<String> operators = new HashSet<String>();
+        if (templateStaticParams() != null)
+            for (StaticParam sp : templateStaticParams())
+                if (sp.getKind() instanceof KindOp) operators.add(sp.getName().getText());
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) { found[0] = true; }
+            @Override public void forIntRef(IntRef r) { found[0] = true; }
+            @Override public void forBoolRef(BoolRef r) { found[0] = true; }
+            @Override public void forOpArg(OpArg a) { found[0] |= operators.contains(a.getId().getText()); }
+        });
+        return found[0];
+    }
+
+    private void emitLoadersDescriptor(MethodVisitor mv, StaticArg sa) {
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.magicInterpClass,
+                Naming.opForString(MethodInstantiater.RTTI_METHOD, NamingCzar.instantiatedGenericDecoration(Useful.list(sa), ifNone)),
+                "()" + Naming.RTTI_CONTAINER_DESC);
+    }
+
         protected void loadThisForMethods(MethodVisitor mv) {
             // default does nothing
         }
@@ -1609,13 +1715,13 @@ members.get(0) + "\n" +
     }
 
     /*
-     * The type at which the method that the arm f calls answers, the template's static parameters
-     * in the place of f's own where atT is not null.  Null where the type names static parameters
-     * of f, which no class of this dispatch method names.
+     * The type at which the method that the arm f calls answers, at the static arguments at.
+     * Null where at is and the type names static parameters of f, which no class of this
+     * dispatch method names.
      */
-    private Type armResult(TaggedFunctionName f, StaticTypeReplacer atT) {
+    private Type armResult(TaggedFunctionName f, List<StaticArg> at) {
         Type declared = f.getReturnType();
-        if (atT != null) return atT.replaceIn(declared);
+        if (at != null) return new StaticTypeReplacer(staticParametersOf(f.getF()), at).replaceIn(declared);
         return f != principalMember && namesStaticParameter(declared, armStaticParameters(f.getF())) ? null : declared;
     }
 
@@ -1720,8 +1826,19 @@ members.get(0) + "\n" +
     }
 
     protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
-        if (principalMember != null)
+        if (principalMember != null) {
             writeDispatch(entry(null), cv);
+            if (choosesAmongWritten()) writtenEntry(null, cv);
+        }
+    }
+
+    /*
+     * Whether this set, a component's own, writes a class beside its dispatch method's for the
+     * calls that write the static arguments: several of its declarations take them.  Else such a
+     * call reaches the one that does (Naming.WRITTEN_TAG).
+     */
+    protected boolean choosesAmongWritten() {
+        return !argumentsWritten && !principalMember.tagF.staticParameters().isEmpty() && writtenSet().lessSpecificThanSoFar.size() > 1;
     }
 
     /* Writes the static method entry, which dispatches among the members, in cv, or in a class
@@ -1874,15 +1991,20 @@ members.get(0) + "\n" +
      */
     public void generateDispatchAmong(Set<TaggedFunctionName> members, TaggedFunctionName principal,
                                       String methodName, CodeGenClassWriter cv) {
+        OverloadSet among = among(members, principal);
+        Entry entry = among.entry(null);
+        among.writeDispatch(entry.named(entry.owner, methodName), cv);
+    }
+
+    /* The set of members, some of this set's, below principal, in the whole set's order, as split gives its subsets. */
+    private OverloadSet among(Set<TaggedFunctionName> members, TaggedFunctionName principal) {
         OverloadSet among = makeSubset(new HashSet<TaggedFunctionName>(members), principal, this);
         among.overloadSubsets = overloadSubsets;
-        /* The whole set's order, as split gives its subsets. */
         List<TopSortItemImpl<TaggedFunctionName>> order = new ArrayList<TopSortItemImpl<TaggedFunctionName>>();
         for (TaggedFunctionName f : specificDispatchOrder)
             order.add(new POTFN(f));
         among.splitInternal(order);
-        Entry entry = among.entry(null);
-        among.writeDispatch(entry.named(entry.owner, methodName), cv);
+        return among;
     }
 
     protected int firstArg() {
@@ -2091,7 +2213,8 @@ members.get(0) + "\n" +
                 ? Entry.of(info(f), Entry.Place.METHOD, at).on(cnb.className, call)
                 : Entry.of(new FnNameInfo(f, cg.currentTraitObjectDecl, cg.thisApi()), Entry.Place.BODY, at)
                     .named(NamingCzar.javaPackageClassForApi(ifNone),
-                           cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name));
+                           cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name)
+                           + (argumentsWritten ? Naming.WRITTEN_TAG : ""));
         }
 
         /** The name of the finder of the generic method f in this trait or object. */
@@ -2104,13 +2227,6 @@ members.get(0) + "\n" +
         @Override
         protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
             if (principalMember != null && !principalMember.tagF.staticParameters().isEmpty()) {
-                CodeGen.GenericMethodBodyMaker gmbm = new CodeGen.GenericMethodBodyMaker () {
-                    @Override
-                    public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
-                        MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
-                        generateBody(mv, 1);
-                    }
-                };
                 boolean in_a_trait = call == Entry.Call.INTERFACE;
                 /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
                 List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
@@ -2120,7 +2236,8 @@ members.get(0) + "\n" +
                 for (TaggedFunctionName f : found)
                     planned |= cg.dispatchesAt(slot(f) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, Entry.FINDER_SIGNATURE);
                 if (!planned) return;
-                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
+                String template = writeTemplate(this);
+                writeTemplate(writtenSet());
                 for (TaggedFunctionName f : found) {
                     overloadNames.take(entry(f.tagF, Entry.Place.METHOD).nameAtInstance());
                     cg.generateGenericMethodClosureFinder(slot(f), Naming.cacheTableName(slot(f)), template,
@@ -2138,6 +2255,17 @@ members.get(0) + "\n" +
             }
         }
         
+        /* Writes the class of the dispatch method of the set s, whose principal member is generic. */
+        private String writeTemplate(final OverloadSet s) {
+            return cg.generateGenericFunctionClass(s.entry(null), new CodeGen.GenericMethodBodyMaker() {
+                @Override
+                public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
+                    MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
+                    s.generateBody(mv, 1);
+                }
+            }, cg.traitOrObjectName);
+        }
+
         /**
          * @param fu
          * @return
@@ -2257,6 +2385,8 @@ members.get(0) + "\n" +
      */
     public interface CallTargets {
         Entry above(TaggedFunctionName f);
+        /** What a call that writes the static arguments of f reaches, at at; at f's own static parameters where at is null. */
+        Entry written(TaggedFunctionName f, List<StaticArg> at);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -2266,18 +2396,6 @@ members.get(0) + "\n" +
 
         public void setCallTargets(CallTargets targets) {
             callTargets = targets;
-        }
-
-        @Override
-        protected boolean callersPrincipal(TaggedFunctionName f) {
-            return callTargets != null && f.equals(principalMember);
-        }
-
-        /* A caller's overload set runs its principal member alone at the template's static
-           arguments, the call's: each other generic member's come from the values. */
-        @Override
-        protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
-            return callTargets != null && !f.equals(principalMember) ? null : super.atTemplateParams(f);
         }
 
         /*
@@ -2291,9 +2409,23 @@ members.get(0) + "\n" +
 
         @Override
         protected String generateClosureTableName(TaggedFunctionName f) {
-            return tabledByCaller(f) ?
+            String name = tabledByCaller(f) ?
                 Naming.cacheTableName(f.tagA.getText() + "." + f.tagF.unambiguousName().getText()) :
                 super.generateClosureTableName(f);
+            return argumentsWritten && (callTargets != null || f.tagF instanceof FunctionalMethod) ? name + Naming.WRITTEN_TAG : name;
+        }
+
+        @Override
+        protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+            if (argumentsWritten && callTargets != null) return callTargets.written(f, at);
+            Entry own = super.entry(f, at);
+            return argumentsWritten && f.tagF instanceof FunctionalMethod ? own.written() : own;
+        }
+
+        /* A caller's set writes one where a call names it (writtenEntry). */
+        @Override
+        protected boolean choosesAmongWritten() {
+            return callTargets == null && super.choosesAmongWritten();
         }
 
         @Override
@@ -2308,6 +2440,9 @@ members.get(0) + "\n" +
             for (TaggedFunctionName f : lessSpecificThanSoFar)
                 if (staticParametersOf(f.tagF) != null && !f.equals(principalMember))
                     names.add(generateClosureTableName(f));
+            if (!argumentsWritten)
+                for (OverloadSet s : getOverloadSubsets().values())
+                    if (s.writtenSet != null) names.addAll(((AmongApis) s.writtenSet).callersTables());
             return names;
         }
 
