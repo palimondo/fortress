@@ -1,0 +1,152 @@
+episode: >-
+  "Ten-process protocol", a benchmarking rule of at least ten JVM processes for
+  each timing, which the curator refused as performance cargo cult: it had been
+  ascribed to the curator's own work on Swift, from the message of a commit
+  whose code nobody had read. The code showed a loop's limit for giving up.
+  Remains of the rule were still found after the record had been called clean
+when: 2026-12-14
+matter: >-
+  From 2017 to 2020 the curator had built the way in which Swift's benchmark
+  suite measures. On the curator's word a worker studied that work, so that its
+  principles could serve the timings of compiled Fortress.
+wrong: >-
+  The worker's report said that the curator had "raised Swift's minimum from 5
+  to 10 independent runs", and proposed that a timing here take at least 10 JVM
+  processes. No such minimum had ever existed. The report marked its proposals
+  as undecided. But the coordinator's next message to the curator said that the
+  ten processes become "the rule", a later one that "the protocol is now ten
+  processes", and the brief of a second study, on benchmarking the JVM, listed
+  "several independent processes" among what was already adopted. That study
+  found a ten in a published paper as well (Barrett and others, "Virtual
+  Machine Warmup Blows Hot and Cold", 2017: ten processes gave nearly the
+  result of thirty) and took it as a confirmation of the curator's. So when the
+  curator asked what the "ten-process protocol" is, the coordinator answered
+  that the ten was "yours twice over", once from Swift and once from the paper.
+
+  The curator refused it as "performance cargo cult", and said that something
+  crucial about the Swift work must have been misunderstood.
+why: >-
+  The number came from the message of one commit: "This increases the minimal
+  number of independent samples from 5 to 10." The brief had asked for the
+  curator's own words, and the worker quoted them faithfully. But it did not
+  look at what the commit had changed. It read the messages of the curator's
+  commits in long lists, from a copy of Swift's repository that held the
+  commits without their files. Three things that the worker had before it said
+  that the number was about less than every measurement: the commit's title,
+  "Increase # of independent samples for changes"; the loop itself, whose first
+  line in a later version of the script it had printed two and a half minutes
+  earlier; and a note of October on the curator's public work, with the words
+  "before a possible change is reported". The report kept only the number.
+
+  What the commit changed is one line in `run_smoke_bench`, the script of
+  Swift's quick check of a pull request. The script measures each benchmark
+  once for the old and the new build. Then it measures again only those that
+  seem to have changed, both builds in turn. It stops when none is left, or
+  when a number of rounds in a row has cleared none, and this number went from
+  5 to 10. So the report had made the point at which a loop gives up into the
+  least that every timing must do. The cost was another one too: such a round
+  takes 10 to 25 ms for each benchmark, and a JVM process would have taken some
+  13 seconds.
+
+  Three long messages of the coordinator's had carried the number since the
+  morning, without an objection. It came out when the curator met the bare
+  words "ten-process protocol" in a fourth, asked what they mean, and got a
+  short answer that named the source.
+method: >-
+  1. Have the code read against the claim. The coordinator put the objection
+  word for word into the brief of a new Opus worker, "fundamentally
+  misunderstanding how the benchmark driver works", and named the doubtful
+  sentence of the report and its own message, which had gone further. The brief
+  said: "Read the code, not prose", at the commit, before it and today, with
+  the tests, since these pin what is meant. Each answer had to come with the
+  lines of code that prove it: what one sample is, whether each "independent
+  sample" starts a new process, what the commit changed ("10 of WHAT, in which
+  loop, costing what"), and where the report and the message misread it. After
+  ten minutes the correction was committed. The wrong sentences were mended
+  where they stood, a dated section at the end says what had been wrong, and
+  the curator's quoted words stayed as they were.
+
+  2. Try a new recipe on data where nothing has changed. The curator then
+  showed a page of the Swift write-up, where the curator doubts a verdict that
+  rests on a few extreme values, the minimums of ten runs. From it the
+  coordinator at once made another recipe: throw the samples of all processes
+  together and let a significance test decide. It sent this to the same worker
+  as the corrected form. The worker first tried it on the raw data behind that
+  page, which are public. It compared two measurements of one benchmark, with
+  the same program under the same load, by a Mann-Whitney U-test over all
+  samples. The test reported a change, with p = 8 × 10^-122. A whole process
+  can lie at a level of its own, so its hundreds of samples are not independent
+  of each other, and the unit of a test has to be the process. The recipe was
+  not taken.
+
+  3. Look for the copies. This was not done until the curator asked, an hour
+  later, whether any of it was left in the record. The coordinator then
+  searched for patterns such as "ten process" and "at least 10" in FACTS, in
+  its own files (the plan, the boot note, the questions and points for the
+  curator) and in the second report, which still had the rule in four places. A
+  worker got these places, with what was wrong in each, and the order to look
+  for more and to hold every reference to the first report against its
+  corrected text. That way it found one more false statement about the
+  curator's method. The coordinator then told the curator that the record and
+  both reports were clean.
+
+  4. Hold the day's talk against the files. In the evening the curator had the
+  day checked for what had been promised and not recorded. A worker read the
+  talk since 10:30 UTC and looked for each correction made there in the files.
+  It found three places more. Two were other fixed counts in the first report,
+  "at least five pairs" and "10 values a side". The search had neither patterns
+  for them nor that report in it, since it counted as corrected. The third was
+  the note of October, which did not say yet what the commit had really
+  changed. All three got a dated note.
+worked: >-
+  The code and the raw data settled in 15 minutes what two reports had taken
+  from words. The reports now say that the number of processes is a result and
+  no rule. One way is to run processes of both versions in turn until the
+  difference is clear, or until a budget set before is used up. The curator's
+  own loop has this shape. The other way is to calculate the number once for
+  each benchmark from a trial. The ten of the paper stands as that paper's
+  finding, on its own benchmarks and machines.
+
+  The raw data also showed which number of a process is steady. Over ten
+  processes of one benchmark the minimum went from 823 to 905 microseconds,
+  which bears out the curator's doubt. The p10, the time below which the
+  fastest tenth of the samples lies, was 873 in eight of the ten, and 908 in
+  the two that lay at another level.
+open: >-
+  Which test decides whether a change made a program faster, and which of the
+  two ways gives the number of processes. Both wait for the benchmark suite,
+  which the curator will design later. Until then the curator wants no rules on
+  benchmarking for the workers, wants to see each method of measuring before it
+  is used, and does not want time spent on running everything ten times.
+from:
+  matter: ae70d420-6ee4.1,2,3 709469c2-5cd7.1,2
+  wrong: >-
+    bf3ed2a6-8ff8.6 9d69a5fe-f4f9.1 3639108e-d198.6 c40573e4-333e.1
+    79d2334b-85ab.1,2 c67e9844-c87d.1 5c654a6c-e743.2
+  why: >-
+    e118d8a5-b153.1 8ea47a5f-74ec.4,5,6 00f586db-b0af.3 c40573e4-333e.1
+    79d2334b-85ab.2
+  method: >-
+    e8212de1-8b2c.3,4 9e2691de-f30f.1 8ea47a5f-74ec.2 6fdeb613-3222
+    b3e48527-7218.2,3,4 4b0ddd17-cc91.4 0bea7550-2e5c.1 c08c5eb8-bf10.1,2
+    39390279-1f91.1 596eb3cc-b344.1 34725e5a-1793.2 75853145-9c69.6
+    028fdc1a-b9bb.1
+  worked: 8ea47a5f-74ec.4 4b0ddd17-cc91.3,5 39390279-1f91.1
+  open: 4b0ddd17-cc91.5 39390279-1f91.2 37f357f7-7408.1,2,3,4
+commits: >-
+  6c7b36080f the first report, 998a53fbf1 the second, 6aa90cefb4 9f6a27054f the
+  first corrected, 54131dcdee the second corrected, 111fbe3d3f the rest
+workers: >-
+  a972cb2a3ad67ee00 the first report, and what it had read before,
+  a609bbeac59139a80 the second, a946bd38fb2798381 the reading of the code and
+  the test on raw data, a2ed4334b7896d464 the second report corrected,
+  a22daaebfdc05c67b the check in the evening, ac6a6895dccc09688 its findings
+  mended
+docs: >-
+  reviews/swift-benchmarking-method-2026-12-14.md,
+  reviews/jvm-benchmarking-method-2026-12-14.md,
+  coordinator/curator-profile/public-work.md
+phases: 90
+kind: >-
+  source misread, number taken over from another setting, correction that left
+  copies standing, benchmarks
