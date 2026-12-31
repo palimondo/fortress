@@ -1,2 +1,2 @@
-tests=XXXGenericInstanceReturnOnly
+tests=GenericInstanceReturnOnly
 link

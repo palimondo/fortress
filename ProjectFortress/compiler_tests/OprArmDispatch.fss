@@ -1,4 +1,4 @@
-(* A function overloaded by a declaration generic in an opr static parameter, whose return type names that parameter, compiles, and its dispatch runs the generic arm. *)
+(* A function overloaded by a declaration generic in an opr static parameter, whose return type names that parameter, compiles, and its dispatch runs the generic arm at the operator of the value's type (overloading.tex, section "Overloading Resolution"). *)
 component OprArmDispatch
 export Executable
 
@@ -11,18 +11,47 @@ end
 object Plain() extends Shape
   tag(): ZZ32 = 1
 end
+trait Joined[\T extends Object, opr ODOT\] extends Shape
+  first(): T
+end
+object Pair[\T extends Object, opr ODOT\](a: T) extends Joined[\T, ODOT\]
+  tag(): ZZ32 = 3
+  first(): T = self.a
+end
 
 pick(x: Shape): Shape = Plain()
 pick[\opr ODOT\](x: OpBox[\ODOT\]): OpBox[\ODOT\] = x
 
+(* An operator beside a type, in one declaration and in two arguments. *)
+join(x: Shape, y: Shape): String = "apart"
+join[\T extends Object, opr ODOT\](x: Joined[\T, ODOT\], y: Joined[\T, ODOT\]): String = "joined"
+
+(* Beside a generic declaration. *)
+open[\opr ODOT\](x: Object, y: OpBox[\ODOT\]): ZZ32 = 1
+open[\opr ODOT\](x: OpBox[\ODOT\], y: OpBox[\ODOT\]): ZZ32 = 2
+
 shapeOf(x: Shape): Shape = x
+pickGeneric[\S extends Shape\](s: S): ZZ32 = pick(s).tag()
+openGeneric[\opr OPLUS\](x: Object, y: OpBox[\OPLUS\]): ZZ32 = open(x, y)
 
 run(): () = do
   println("REACHED")
   s: Shape = shapeOf(OpBox[\+\]())
   p: Shape = shapeOf(Plain())
-  assert(pick(s).tag(), 2, "overloading.tex, section \"Overloading Resolution\": the generic arm takes an OpBox")
-  assert(pick(p).tag(), 1, "overloading.tex, section \"Overloading Resolution\": the plain declaration takes a Plain")
+  assert(pick(s).tag(), 2, "the generic arm takes an OpBox")
+  assert(pick(p).tag(), 1, "the plain declaration takes a Plain")
+  assert(pickGeneric[\Shape\](s), 2, "the generic arm takes an OpBox from a generic function")
+  a: Shape = Pair[\String, +\]("a")
+  b: Shape = Pair[\String, +\]("b")
+  c: Shape = Pair[\String, -\]("c")
+  d: Shape = Pair[\Object, +\]("d")
+  assert(join(a, b), "joined", "one type and one operator")
+  assert(join(a, c), "apart", "two operators")
+  assert(join(a, d), "apart", "two types")
+  o: Object = OpBox[\+\]()
+  assert(open(o, OpBox[\+\]()), 2, "beside a generic declaration, one operator")
+  assert(open(o, OpBox[\-\]()), 1, "beside a generic declaration, two operators")
+  assert(openGeneric[\+\](o, OpBox[\+\]()), 2, "beside a generic declaration, from a generic function")
   println("PASS")
 end
 

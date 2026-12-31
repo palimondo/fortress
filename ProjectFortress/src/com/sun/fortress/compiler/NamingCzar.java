@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -164,6 +165,7 @@ public class NamingCzar {
     // Base class for misc RTS routines
     public static final String miscCodegen = "com/sun/fortress/runtimeSystem/MiscCodegenFunctions";
     public static final String matchFailure = "overloadMatchFailure";
+    public static final String missingStaticArgument = "missingStaticArgument";
     public static final String errorReturn = "()Ljava/lang/Error;";
 
     // Base class for non-executable Fortress Components
@@ -762,6 +764,7 @@ public class NamingCzar {
      */
     public static final class OverloadNames {
         private final Set<String> taken = new HashSet<String>();
+        private final Map<String, Set<String>> declared = new HashMap<String, Set<String>>();
 
         /** A method's name at its instance: its name and its JVM descriptor. */
         public static String method(String name, String desc) {
@@ -772,6 +775,18 @@ public class NamingCzar {
             taken.add(nameAtInstance);
         }
 
+        private final Set<Functional> chosen = Collections.newSetFromMap(new IdentityHashMap<Functional, Boolean>());
+
+        /** A dispatch method or class of the scope chooses among f and others. */
+        public void choosesAmong(Functional f) {
+            chosen.add(f);
+        }
+
+        /** The declarations among which the scope's dispatch methods and classes choose. */
+        public Set<Functional> chosen() {
+            return chosen;
+        }
+
         /**
          * Whether a declaration's own method or class, whose name at its instance is
          * nameAtInstance, carries the pawn (ownName): whether a dispatch method or class of
@@ -779,6 +794,20 @@ public class NamingCzar {
          */
         public boolean takes(String nameAtInstance) {
             return taken.contains(nameAtInstance);
+        }
+
+        /** A generic declaration of the scope, which stands at place, has a template of the name nameAtInstance. */
+        public void declare(String nameAtInstance, String place) {
+            declared.computeIfAbsent(nameAtInstance, n -> new HashSet<String>()).add(place);
+        }
+
+        /**
+         * What the own class of the declaration at place has after the pawn: its place where the
+         * templates of two declarations have the one name, as those that only the bounds of their
+         * static parameters tell apart have, else nothing.
+         */
+        public String apart(String nameAtInstance, String place) {
+            return declared.getOrDefault(nameAtInstance, Collections.<String>emptySet()).size() > 1 ? place : "";
         }
     }
 
@@ -960,7 +989,7 @@ public class NamingCzar {
         return NodeUtil.optTypeOrPatternToType(p.getIdType()).unwrap();
     }
 
-    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardToMember). */
+    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardFrom). */
     public static String jvmSignatureFor(Functional f, APIName ifNone) {
         return jvmSignatureFor(NodeUtil.getParamType(f.parameters(), f.getSpan()), f.getReturnType().unwrap(), ifNone);
     }

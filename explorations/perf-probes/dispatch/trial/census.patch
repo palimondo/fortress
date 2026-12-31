@@ -1,0 +1,120 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index d9ecb837d6..a8cd763be7 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -1465,6 +1465,7 @@ members.get(0) + "\n" +
+                 }
+             }
+ 
++            trial(i, l, f, staticParams, atTemplateParams(f) != null, infer, last_case, spmaps[i], f_type_structures.length, dispatchArgCount, tuple_arms[i] != null, element_arms[i]);
+             if (infer || !last_case)
+                 for (int j = 0; j < f_type_structures.length; j++) {
+                     // Load actual parameter
+@@ -1831,6 +1832,48 @@ members.get(0) + "\n" +
+         }
+     }
+ 
++    /* TRIAL, the census of the probe dispatch: one line for each arm of each dispatch method, in the file that
++     * DISPATCH_CENSUS names. */
++    public static void trialPair(String line) { trialLine(line); }
++    static synchronized void trialLine(String line) {
++        String file = System.getenv("DISPATCH_CENSUS");
++        if (file == null) return;
++        try (java.io.FileWriter w = new java.io.FileWriter(file, true)) { w.write(line + "\n"); }
++        catch (java.io.IOException e) { throw new RuntimeException(e); }
++    }
++    private void trial(int i, int l, TaggedFunctionName f, List<StaticParam> sps, boolean atTemplate, boolean infer, boolean last,
++                       MultiMap<String, TypeStructure> places, int tested, int taken, boolean whole, boolean elements) {
++        StringBuilder b = new StringBuilder("ARM\t").append(getClass().getSimpleName()).append(callersPrincipal(principalMember == null ? f : principalMember) ? " call" : " own")
++            .append('\t').append(ifNone).append('\t').append(name).append('\t').append(i + 1).append('/').append(l).append('\t');
++        if (sps == null || sps.isEmpty()) b.append(last ? "plain last" : "plain tested");
++        else if (!infer) {
++            b.append(atTemplate ? "template" : "generic not inferred").append(last ? " last" : " tested");
++            final String result = oa.getRangeType(f.getF()).toString(), taken1 = oa.getDomainType(f.getF()).toString();
++            for (StaticParam sp : sps) {
++                String n = sp.getName().getText();
++                java.util.regex.Pattern w = java.util.regex.Pattern.compile("(?<![A-Za-z0-9_])" + java.util.regex.Pattern.quote(n) + "(?![A-Za-z0-9_])");
++                b.append(' ').append(n).append(w.matcher(result).find() ? " in result" : "").append(w.matcher(taken1).find() ? "" : " in no parameter").append(';');
++            }
++        }
++        else {
++            b.append("inferred");
++            for (StaticParam sp : sps) {
++                int exact = 0, lower = 0, upper = 0;
++                Set<TypeStructure> at = places.get(sp.getName().getText());
++                if (at != null) for (TypeStructure t : at) if (t.variance == 0) exact++; else if (t.variance > 0) lower++; else upper++;
++                b.append(' ').append(sp.getKind().getClass().getSimpleName().substring(4)).append(exact > 0 ? " exact" : lower > 1 ? " lower2" : lower == 1 ? " lower" : " none");
++                for (BaseType t : sp.getExtendsClause()) b.append(t instanceof AnyType ? "" : isGenericOrNot(t) ? "<G" : t instanceof VarType ? "<P" : "<T");
++                b.append(sp.getExtendsClause().size() > 1 ? "*" : "").append(';');
++            }
++        }
++        if (f.tagF instanceof VarargsExpansion) b.append(" varargs");
++        b.append("\tvalues ").append(taken).append(whole ? " whole" : elements ? " elements" : "").append('\t').append(f.tagF);
++        trialLine(b.toString().replace('\n', ' '));
++    }
++    private boolean isGenericOrNot(Type t) {
++        return t instanceof TraitType && !((TraitType) t).getArgs().isEmpty();
++    }
++
+     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
+      * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
+     private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+index 2511a1ada7..2ae1901465 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+@@ -640,6 +640,7 @@ public final class ClassPlan {
+      * equal place by place, a declaration below top does so too whose bounds leave out some of
+      * top's static arguments: one that takes them all replaces top.
+      */
++    boolean trialMoreSpecific(Entry e, Member o, Member top) { return moreSpecific(o, top, at(e.asked)); }
+     private boolean moreSpecific(Member o, Member top, View v) {
+         return v.takesMore(top, o) ||
+             v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index ea68d0dafb..8f53b41e61 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -1206,10 +1206,26 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                 if (byCount == null) out.put(name, byCount = new MultiMap<Integer, Functional>(DefaultComparator.<Integer>normal()));
+                 byCount.putItem(f.parameters().size(), f);
+             }
++            if (System.getenv("DISPATCH_CENSUS") != null) trialOrders(e);
+         }
+         return out;
+     }
+ 
++    /* TRIAL: the plan's order of each two declarations beside the dispatch's. */
++    private void trialOrders(ClassPlan.Entry e) {
++        com.sun.fortress.scala_src.overloading.OverloadingOracle o = new com.sun.fortress.scala_src.overloading.MemberOracle(amongMembers);
++        List<ClassPlan.Member> among = e.among();
++        for (ClassPlan.Member a : among)
++            for (ClassPlan.Member b : among)
++                if (a != b && a.functional.parameters().size() == b.functional.parameters().size()) {
++                    boolean plan = trialPlan.trialMoreSpecific(e, a, b);
++                    Functional fa = atInstance(a), fb = atInstance(b);
++                    boolean below = o.lteq(fa, fb), above = o.lteq(fb, fa);
++                    OverloadSet.trialPair((plan == (below && !above) ? "SAME" : "OTHER") + (below && above ? " tie" : "") + "\t" + traitOrObjectName + "\t" + a + "\tplan " + plan + " oracle " + (below && !above) + "\t" + b);
++                }
++    }
++    ClassPlan trialPlan;
++
+     /**
+      * Returns the "Type" for the domain of a method, with self removed from
+      * the parameter list, and the static parameters of the method itself
+@@ -5113,6 +5129,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+          * where the object's own methods leave its name and descriptor free (CodeGenClassWriter). */
+         ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
+         amongMembers = plan.underItsConditions();
++        trialPlan = plan;
+         Map<String, ClassPlan.Entry> planned =
+             plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
+         checkCompilable(plan);
+@@ -5781,6 +5798,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer));
+         ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), true, newcg.typeAnalyzer, thisApi(), springBoardClass);
+         newcg.amongMembers = plan.underItsConditions();
++        newcg.trialPlan = plan;
+         /* The methods that the trait's api does not declare have their code in an interface of their own. */
+         Map<String, ClassPlan.Entry> declared = plan.interfaceEntries(exportedTraits(), extendsC, typeAnalyzer);
+         Map<String, ClassPlan.Entry> unexported = ClassPlan.takeUnexported(declared);

@@ -4,14 +4,26 @@
  */
 package com.sun.fortress.runtimeSystem;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+import java.lang.reflect.Method;
+import java.math.BigInteger;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
+import com.sun.fortress.compiler.WellKnownNames;
+import com.sun.fortress.compiler.runtimeValues.FVoid;
+import com.sun.fortress.compiler.runtimeValues.FZZ32;
 import com.sun.fortress.compiler.runtimeValues.RTTI;
+import com.sun.fortress.compiler.runtimeValues.RTTIsize;
+import com.sun.fortress.compiler.runtimeValues.TupleValue;
 import com.sun.fortress.useful.MagicNumbers;
 
 public class RTHelpers {   
@@ -69,7 +81,8 @@ public class RTHelpers {
         if (InstantiatingClassloader.LOG_LOADS)
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +", " + sig +")");
     
-        String class_we_want = atArguments(tcn, CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        String class_we_want = atArguments(asCalled(tcn, written), written.arguments());
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
@@ -80,15 +93,29 @@ public class RTHelpers {
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +
                     ", " + sig +", " + trait_sig + ")");
     
-        List<CompiledName> arguments = new ArrayList<CompiledName>(CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        List<CompiledName> arguments = new ArrayList<CompiledName>(written.arguments());
         arguments.addAll(CompiledName.read(trait_sig).arguments());
-        String class_we_want = atArguments(tcn, arguments);
+        String class_we_want = atArguments(asCalled(tcn, written), arguments);
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
-    /* The class file's name for the class of the template named template at these static arguments. */
-    private static String atArguments(String template, List<CompiledName> arguments) {
-        return Naming.mangleFortressIdentifier(CompiledName.read(template).withArguments(arguments).text());
+    /*
+     * The template that a call reaches through a generic method's finder, which names the
+     * template named template, with the static arguments' text sig: where the call writes them
+     * (Naming.WRITTEN_TAG) and the finder's type chooses among several methods, the one that
+     * chooses for such calls.
+     */
+    private static CompiledName asCalled(String template, CompiledName sig) {
+        CompiledName plain = CompiledName.read(template);
+        if (!sig.stem().equals(Naming.WRITTEN_TAG)) return plain;
+        CompiledName tagged = plain.tagged(Naming.WRITTEN_TAG);
+        return InstantiatingClassloader.hasTemplate(MainWrapper.icl, tagged) ? tagged : plain;
+    }
+
+    /* The class file's name for the class of the template at these static arguments. */
+    private static String atArguments(CompiledName template, List<CompiledName> arguments) {
+        return Naming.mangleFortressIdentifier(template.withArguments(arguments).text());
     }
 
     /**
@@ -164,7 +191,7 @@ public class RTHelpers {
         //otherwise, get new instance by building class to get
         List<CompiledName> arguments = new ArrayList<CompiledName>(params.length);
         for (RTTI param : params) arguments.add(CompiledName.read(param.className()));
-        String class_we_want = Naming.sepToDot(atArguments(stem, arguments));
+        String class_we_want = Naming.sepToDot(atArguments(CompiledName.read(stem), arguments));
         
         //load closure class and save into table, with the serial numbers that it is made for
         long[] serialNumbers = new long[params.length];
@@ -209,6 +236,185 @@ public class RTHelpers {
     public static Object loadClosureClass(BAlongTree t, String stem, RTTI param1, RTTI param2, RTTI param3, RTTI param4, RTTI param5, RTTI param6) {
         RTTI[] params = { param1, param2, param3, param4, param5, param6 };
         return loadClosureClass(t, stem, params);
+    }
+
+    /** The one of a and b that lies below the other; null where neither does, or where one is null. */
+    public static RTTI least(RTTI a, RTTI b) {
+        if (a == null || b == null) return null;
+        return b.runtimeSupertypeOf(a) ? a : a.runtimeSupertypeOf(b) ? b : null;
+    }
+
+    /** The one of a and b that lies above the other; null where neither does, or where one is null. */
+    public static RTTI join(RTTI a, RTTI b) {
+        if (a == null || b == null) return null;
+        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : null;
+    }
+
+    /** The number that the static argument of a size's descriptor is. */
+    public static BigInteger size(RTTI size) {
+        return ((RTTIsize) size).value();
+    }
+
+    /** The size that op makes of l and r, null where it is not computed (Naming.sizeOp). */
+    public static BigInteger size(BigInteger l, BigInteger r, String op) {
+        return l == null || r == null ? null : Naming.sizeOp(op, l, r);
+    }
+
+    /** Whether the condition l op r holds; a size that is not computed meets none. */
+    public static boolean sizesHold(BigInteger l, BigInteger r, String op) {
+        return l != null && r != null && Naming.sizeCompare(op, l, r);
+    }
+
+    /** Whether the static argument of a boolean's descriptor is true. */
+    public static boolean isTrue(RTTI bool) {
+        return bool.className().equals("true");
+    }
+
+    /* argumentsOf's answers, by the type and then by the stem; NONE where there is none. */
+    private static final ConcurrentHashMap<RTTI, ConcurrentHashMap<String, RTTI[]>> argumentsFound =
+        new ConcurrentHashMap<RTTI, ConcurrentHashMap<String, RTTI[]>>();
+    private static final RTTI[] NONE = {};
+
+    /**
+     * The static arguments of the instance of the type stem that the type t is or extends, null
+     * where it is below none.  places has for each static parameter of stem an o where it is an
+     * operator, which the names of a type's descriptors hold, or a t where a descriptor's
+     * getter answers the argument.
+     */
+    public static RTTI[] argumentsOf(RTTI t, String stem, String places) {
+        ConcurrentHashMap<String, RTTI[]> found = argumentsFound.get(t);
+        if (found == null) {
+            argumentsFound.putIfAbsent(t, new ConcurrentHashMap<String, RTTI[]>());
+            found = argumentsFound.get(t);
+        }
+        RTTI[] arguments = found.get(stem);
+        if (arguments == null) {
+            for (Class c = t.getClass(); c != null; c = c.getSuperclass())
+                arguments = argumentsIn(c.getInterfaces(), t, stem, places, arguments);
+            found.put(stem, arguments == null ? NONE : arguments);
+        }
+        return arguments == NONE ? null : arguments;
+    }
+
+    private static RTTI[] argumentsIn(Class[] interfaces, RTTI t, String stem, String places, RTTI[] found) {
+        for (Class c : interfaces) {
+            CompiledName name = CompiledName.ofClass(c.getName());
+            if (name.hasBrackets() && name.atOperators() && name.stem().equals(stem)) {
+                RTTI[] here = argumentsAt(c, name.argumentTexts(), t, places);
+                if (found != null && !Arrays.equals(found, here))
+                    throw new Error("The type " + t.className() + " is below two instances of " + stem);
+                found = here;
+            }
+            found = argumentsIn(c.getInterfaces(), t, stem, places, found);
+        }
+        return found;
+    }
+
+    private static RTTI[] argumentsAt(Class descriptors, List<String> operators, RTTI t, String places) {
+        RTTI[] arguments = new RTTI[places.length()];
+        int operator = 0, other = Naming.STATIC_PARAMETER_ORIGIN;
+        for (int i = 0; i < arguments.length; i++)
+            if (places.charAt(i) == 'o') {
+                arguments[i] = RTTIsize.of(operators.get(operator++));
+            } else {
+                String getter = Naming.staticParameterGetterName("", other++);
+                for (Method m : descriptors.getDeclaredMethods())
+                    if (m.getName().endsWith(getter))
+                        try {
+                            arguments[i] = (RTTI) m.invoke(t);
+                        } catch (ReflectiveOperationException e) {
+                            throw new Error(e);
+                        }
+            }
+        return arguments;
+    }
+
+    /** The values that a call hands over as the one value v: the elements of a tuple, none for (), else v alone. */
+    public static Object[] values(Object v) {
+        if (v instanceof FVoid) return new Object[0];
+        if (!(v instanceof TupleValue)) return new Object[] { v };
+        TupleValue t = (TupleValue) v;
+        Object[] values = new Object[t.size()];
+        for (int i = 0; i < values.length; i++) values[i] = t.get(i);
+        return values;
+    }
+
+    /** The one value that values are together, a tuple of the types that they have now, () of none, or one value itself. */
+    public static Object tuple(Object[] values) {
+        if (values.length == 0) return FVoid.make();
+        if (values.length == 1) return values[0];
+        List<CompiledName> types = new ArrayList<CompiledName>();
+        for (Object v : values) types.add(CompiledName.read(((fortress.AnyType.Any) v).getRTTI().className()));
+        String tuple = atArguments(CompiledName.read(InstantiatingClassloader.CONCRETE_TUPLE + CompiledName.TEMPLATE_ARGUMENTS), types);
+        try {
+            return method(MainWrapper.icl.loadClass(Naming.sepToDot(tuple)), "make", values.length).invoke(null, values);
+        } catch (ReflectiveOperationException e) {
+            throw new Error(e);
+        }
+    }
+
+    /**
+     * The array of a varargs parameter whose elements have the type elem, of the values from the
+     * place from on, in order.  factory names the template of the library's function that makes
+     * one (CodeGen.varargsFactory).
+     */
+    public static Object varargsArray(String factory, RTTI elem, Object[] values, int from) {
+        try {
+            Object make = loadClosureClass(factories, factory, elem, RTTIsize.of("0"), RTTIsize.of(String.valueOf(values.length - from)));
+            Object array = (Object) MADE.get(make.getClass()).invokeExact(make);
+            MethodHandle put = PUT.get(array.getClass());
+            for (int i = from; i < values.length; i++) put.invokeExact(array, FZZ32.make(i - from), values[i]);
+            return array;
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new Error(e);
+        }
+    }
+
+    private static final BAlongTree factories = new BAlongTree();
+
+    /** By the class of the closure of a function without parameters: its call. */
+    private static final ClassValue<MethodHandle> MADE = new ClassValue<MethodHandle>() {
+        @Override
+        protected MethodHandle computeValue(Class<?> c) {
+            try {
+                return MethodHandles.publicLookup().unreflect(method(c, Naming.APPLY_METHOD, 0)).asType(MethodType.genericMethodType(1));
+            } catch (IllegalAccessException e) {
+                throw new Error(e);
+            }
+        }
+    };
+
+    /** By the class of a varargs parameter's array: what puts an element, cast to the elements' type, at its index. */
+    private static final ClassValue<MethodHandle> PUT = new ClassValue<MethodHandle>() {
+        @Override
+        protected MethodHandle computeValue(Class<?> c) {
+            try {
+                MethodHandle put = MethodHandles.publicLookup().unreflect(method(c, WellKnownNames.arrayPutter, 2));
+                Class<?> elem = put.type().parameterType(2);
+                CompiledName.Kind kind = CompiledName.ofClass(elem.getName()).kind();
+                /* as InstantiatingClassloader.generalizedCastTo casts it */
+                Method cast = kind == CompiledName.Kind.TUPLE ? method(elem.getClassLoader().loadClass(InstantiatingClassloader.CONCRETE_ + elem.getName()), InstantiatingClassloader.CAST_TO, 1)
+                    : kind == CompiledName.Kind.ARROW ? elem.getClassLoader().loadClass(InstantiatingClassloader.ABSTRACT_ + elem.getName()).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
+                    : null;
+                if (cast != null) put = MethodHandles.filterArguments(put, 2, MethodHandles.publicLookup().unreflect(cast));
+                return put.asType(MethodType.methodType(void.class, Object.class, FZZ32.class, Object.class));
+            } catch (ReflectiveOperationException e) {
+                throw new Error(e);
+            }
+        }
+    };
+
+    /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest. */
+    private static Method method(Class<?> c, String name, int parameters) {
+        Method found = null;
+        for (Method m : c.getMethods())
+            if (m.getName().equals(name) && m.getParameterCount() == parameters &&
+                (found == null || parameters > 0 && found.getParameterTypes()[parameters - 1].isAssignableFrom(m.getParameterTypes()[parameters - 1])))
+                found = m;
+        if (found == null) throw new Error("No method " + name + " in " + c.getName());
+        return found;
     }
 
     /**

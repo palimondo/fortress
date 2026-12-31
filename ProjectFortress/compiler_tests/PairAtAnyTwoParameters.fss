@@ -1,0 +1,76 @@
+(* A value of the static type Any can be a tuple or (): a call with it as the one argument runs the most specific declaration that is applicable to the dynamic call, whatever number of parameters that one has.  A tuple among other arguments is one value (overloading.tex, sections "Applicability to Named Functional Calls", "Applicability to Dotted Method Calls" and "Overloading Resolution"). *)
+component PairAtAnyTwoParameters
+export Executable
+
+taken(x: Any): String = "one value"
+taken(x: Any, y: Any): String = "two values"
+
+count(): String = "none"
+count(x: Any): String = "one"
+count(a: ZZ32, b: ZZ32): String = "two ZZ32"
+count(a: Any, b: Any, c: Any): String = "three"
+
+object Box[\T extends Object\](v: T) end
+
+(* A generic declaration of two parameters, beside one of one parameter. *)
+same(x: Any): String = "any"
+same[\T extends Object\](x: T, y: Box[\T\]): String = "a value and its box"
+
+countWithin[\T\](x: T): String = count(x)
+sameWithin[\T\](x: T): String = same(x)
+sameAtBox[\T extends Object\](x: T): String = do
+    p: Any = (x, Box[\T\](x))
+    same(p)
+  end
+
+trait Counter
+  size(): String = "none"
+  size(x: Any): String = "one"
+  size(a: ZZ32, b: ZZ32): String = "two ZZ32"
+end
+object C extends Counter end
+
+trait Shown
+  shown(self, x: Any): String = "one"
+  shown(self, a: ZZ32, b: ZZ32): String = "two ZZ32"
+end
+object S extends Shown end
+
+methodWithin[\T\](c: Counter, x: T): String = c.size(x)
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    p: Any = (n, "s")
+    pair: Any = (n, n)
+    three: Any = (n, "s", n)
+    empty: Any = ()
+    one: Any = n
+    assert(taken(p), "two values", "a pair at Any")
+    assert(taken(one), "one value", "a number at Any")
+    assert(count(empty), "none", "() at Any")
+    assert(count(pair), "two ZZ32", "two ZZ32 at Any")
+    assert(count(p), "one", "a pair that no declaration of two parameters takes")
+    assert(count(three), "three", "three values at Any")
+    assert(count(one), "one", "a number")
+    boxed: Any = (n, Box[\ZZ32\](n))
+    other: Any = (n, Box[\String\]("s"))
+    assert(same(boxed), "a value and its box", "a generic declaration of two parameters")
+    assert(same(other), "any", "a box of another type")
+    assert(countWithin[\Any\](pair), "two ZZ32", "within a generic function, at Any")
+    assert(countWithin[\(ZZ32, ZZ32)\](n, n), "two ZZ32", "within a generic function, at a tuple type")
+    assert(countWithin[\Any\](empty), "none", "within a generic function, () at Any")
+    assert(countWithin[\String\]("s"), "one", "within a generic function, at String")
+    assert(sameWithin[\Any\](boxed), "a value and its box", "a generic one within a generic function")
+    assert(sameAtBox[\String\]("s"), "a value and its box", "a pair made within a generic function")
+    c: Counter = C
+    assert(c.size(pair), "two ZZ32", "a method, two ZZ32 at Any")
+    assert(c.size(empty), "none", "a method, () at Any")
+    assert(c.size(p), "one", "a method, another pair")
+    assert(methodWithin[\Any\](c, pair), "two ZZ32", "a method within a generic function")
+    assert(shown(S, pair), "one", "a pair beside self is one value")
+    assert(shown(S, n, n), "two ZZ32", "two values beside self")
+    println("PASS")
+  end
+
+end

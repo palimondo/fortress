@@ -90,7 +90,8 @@ run(): () = do
     assert(pointed BOXDOT a, "Narrow", "a generic operator, a fruit")
     assert(pointed BOXDOT s, "Wide", "a generic operator, a string")
     shown: Own = Shown
-    assert(shown.show[\Object, +\](a), "Shown", "an operator parameter of its own, a fruit")
+    assert(shown.show[\Fruit, +\](Apple), "Shown", "an operator parameter of its own, a fruit")
+    assert(shown.show[\Object, +\](a), "Own", "an operator parameter of its own, a fruit at Object")
     assert(shown.show[\Object, MAX\](s), "Own", "an operator parameter of its own, a string")
     assert(Both BOXPLUS 3, 4, "two types at two operators, the first's")
     assert(Both BOXTIMES 3, "Right", "the second's")

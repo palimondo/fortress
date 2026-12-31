@@ -259,6 +259,10 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   def parameters(d: Declaration): Option[Type] = parameterTypes.getOrElseUpdate(d._1,
     signature(d).map(s => d._2.replaceIn(STypesUtil.insertStaticParams(s.domainWithoutSelf, s.ownAndVariables))))
 
+  /** What a call of the declaration hands over (Signature.besideSelf), as tt has it: a type schema as parameters gives one. */
+  def besideSelf(d: Declaration): Option[Type] =
+    signature(d).map(s => d._2.replaceIn(STypesUtil.insertStaticParams(s.besideSelf, s.ownAndVariables)))
+
   /** Whether o, of two methods of one kind, takes each number of values that p takes (Signature.takesAsMany). */
   def takesAsMany(o: Declaration, p: Declaration): Boolean =
     signature(o).exists(s => signature(p).exists(s.takesAsMany(_)))

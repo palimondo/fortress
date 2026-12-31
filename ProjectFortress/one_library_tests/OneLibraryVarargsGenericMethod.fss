@@ -5,6 +5,7 @@ export Executable
 object Counter
   count[\T\](xs: ZZ32...): ZZ32 = |xs|
   countAny[\T\](xs: T...): ZZ32 = |xs|
+  after[\T extends Object\](x: ZZ32, xs: T...): ZZ32 = x + |xs|
 end
 
 trait Counts[\E\]
@@ -16,6 +17,8 @@ trait Counts[\E\]
 end
 object CountsAt[\E\]() extends Counts[\E\] end
 
+afterWithin[\E extends Object\](x: E): ZZ32 = Counter.after(3, x, x)
+countWithin[\E extends Object\](n: ZZ32): ZZ32 = Counter.count[\E\](n, n, n)
 inGeneric[\S\](c: Counts[\S\], x: S): ZZ32 = c.behind(x, x, x)
 selfSecondInGeneric[\S\](c: Counts[\S\], x: S): ZZ32 = selfSecond(x, c, x, x)
 
@@ -24,6 +27,9 @@ run(): () = do
   assert(Counter.count[\String\](4, 5), 2, "two arguments at a generic method's varargs parameter")
   assert(Counter.count[\String\](), 0, "no argument at a generic method's varargs parameter")
   assert(Counter.countAny("s", "t", "u"), 3, "at a varargs parameter of the static parameter's type")
+  assert(Counter.after(3, "a", "b", "c"), 6, "a varargs parameter of the static parameter's type after a plain one")
+  assert(afterWithin[\String\]("a"), 5, "within a generic function, its static parameter inferred")
+  assert(countWithin[\String\](4), 3, "within a generic function, its static parameter written")
   c = CountsAt[\String\]()
   assert(c.behind("s", 4, 5), 2, "behind a plain parameter, in a generic trait")
   assert(c.behindTwo[\ZZ32, String\](4, "s", "t"), 1, "behind two plain parameters")

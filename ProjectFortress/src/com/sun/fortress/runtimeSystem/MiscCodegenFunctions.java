@@ -19,4 +19,11 @@ public abstract class MiscCodegenFunctions {
     public static Error overloadMatchFailure() {
         return new Error("Overloading instanceof match failure: Should not happen!");
     }
+
+    /** The error of a call that gets to a declaration, at the place given, whose static parameter
+     * neither the arguments nor the type of the call give, and which has no bound to be its argument.
+     */
+    public static Error missingStaticArgument(String declaration, String place, String parameter) {
+        return new Error("A call runs " + declaration + " (" + place + "), and neither its arguments nor its type give the static argument " + parameter);
+    }
 }

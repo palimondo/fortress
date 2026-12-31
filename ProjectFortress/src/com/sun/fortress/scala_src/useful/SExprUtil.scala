@@ -173,14 +173,14 @@ object SExprUtil {
     lazy val ischms = tsa.duplicateFreeIntersection(schms)
     if (skipOverloads) 
     fnRef match {
-      case SFnRef(a, b, c, d, e, f, _, g, h) => SFnRef(a, b, c, d, e, f, overs, g, h)
-      case SOpRef(a, b, c, d, e, f, _, g, h) => SOpRef(a, b, c, d, e, f, overs, g, h)
+      case SFnRef(a, b, c, d, e, f, _, g, h, w) => SFnRef(a, b, c, d, e, f, overs, g, h, w)
+      case SOpRef(a, b, c, d, e, f, _, g, h, w) => SOpRef(a, b, c, d, e, f, overs, g, h, w)
       case _ => NI.nyi()
     }
     else
     fnRef match {
-      case SFnRef(a, b, c, d, e, f, _, _, g) => SFnRef(a, b, c, d, e, f, overs, Some(ityps), Some(ischms))
-      case SOpRef(a, b, c, d, e, f, _, _, g) => SOpRef(a, b, c, d, e, f, overs, Some(ityps), Some(ischms))
+      case SFnRef(a, b, c, d, e, f, _, _, g, w) => SFnRef(a, b, c, d, e, f, overs, Some(ityps), Some(ischms), w)
+      case SOpRef(a, b, c, d, e, f, _, _, g, w) => SOpRef(a, b, c, d, e, f, overs, Some(ityps), Some(ischms), w)
       case _ => NI.nyi()
     }
       
@@ -191,23 +191,23 @@ object SExprUtil {
     val overs = toListFromImmutable(other.getNewOverloadings)
     val (typ, schema) = (toOption(other.getOverloadingType), toOption(other.getOverloadingSchema))
     fnRef match {
-      case SFnRef(a, b, c, d, e, f, _, _, _) => SFnRef(a, b, c, d, e, f, overs, typ, schema)
-      case SOpRef(a, b, c, d, e, f, _, _, _) => SOpRef(a, b, c, d, e, f, overs, typ, schema)
+      case SFnRef(a, b, c, d, e, f, _, _, _, w) => SFnRef(a, b, c, d, e, f, overs, typ, schema, w)
+      case SOpRef(a, b, c, d, e, f, _, _, _, w) => SOpRef(a, b, c, d, e, f, overs, typ, schema, w)
       case _ => NI.nyi()
     }
   }
 
   /** The reference with these overloadings in place of its own. */
   def withOverloadings(fnRef: FunctionalRef, overs: List[Overloading]): FunctionalRef = fnRef match {
-    case SFnRef(a, b, c, d, e, f, _, g, h) => SFnRef(a, b, c, d, e, f, overs, g, h)
-    case SOpRef(a, b, c, d, e, f, _, g, h) => SOpRef(a, b, c, d, e, f, overs, g, h)
+    case SFnRef(a, b, c, d, e, f, _, g, h, w) => SFnRef(a, b, c, d, e, f, overs, g, h, w)
+    case SOpRef(a, b, c, d, e, f, _, g, h, w) => SOpRef(a, b, c, d, e, f, overs, g, h, w)
     case _ => NI.nyi()
   }
 
   /** The reference with these static args in place of its own. */
   def withStaticArgs(fnRef: FunctionalRef, sargs: List[StaticArg]): FunctionalRef = fnRef match {
-    case SFnRef(a, _, c, d, e, f, g, h, i) => SFnRef(a, sargs, c, d, e, f, g, h, i)
-    case SOpRef(a, _, c, d, e, f, g, h, i) => SOpRef(a, sargs, c, d, e, f, g, h, i)
+    case SFnRef(a, _, c, d, e, f, g, h, i, w) => SFnRef(a, sargs, c, d, e, f, g, h, i, w)
+    case SOpRef(a, _, c, d, e, f, g, h, i, w) => SOpRef(a, sargs, c, d, e, f, g, h, i, w)
     case _ => NI.nyi()
   }
 
@@ -217,10 +217,18 @@ object SExprUtil {
    */
   def addStaticArgs(fnRef: FunctionalRef,
                     sargs: List[StaticArg]): FunctionalRef = fnRef match {
-    case SFnRef(a, Nil, c, d, e, f, g, h, i) => SFnRef(a, sargs, c, d, e, f, g, h, i)
-    case SOpRef(a, Nil, c, d, e, f, g, h, i) => SOpRef(a, sargs, c, d, e, f, g, h, i)
+    case SFnRef(a, Nil, c, d, e, f, g, h, i, w) => SFnRef(a, sargs, c, d, e, f, g, h, i, w)
+    case SOpRef(a, Nil, c, d, e, f, g, h, i, w) => SOpRef(a, sargs, c, d, e, f, g, h, i, w)
     case f:FnRef => f
     case f:OpRef => f
+    case _ => NI.nyi()
+  }
+
+  /** The reference, with whether the program wrote its static arguments. */
+  def withStaticArgsWritten(fnRef: FunctionalRef, written: Boolean): FunctionalRef = fnRef match {
+    case _ if fnRef.isStaticArgsWritten == written => fnRef
+    case SFnRef(a, b, c, d, e, f, g, h, i, _) => SFnRef(a, b, c, d, e, f, g, h, i, written)
+    case SOpRef(a, b, c, d, e, f, g, h, i, _) => SOpRef(a, b, c, d, e, f, g, h, i, written)
     case _ => NI.nyi()
   }
 

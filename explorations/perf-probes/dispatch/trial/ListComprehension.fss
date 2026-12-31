@@ -1,0 +1,13 @@
+(* What a list comprehension gives where T of opr APPCOV[\T, A extends T, B extends T\] (Library/CovariantCollection.fss) takes its bound, Any, and not the join of A and B: with bound-of-T.patch, and without it. *)
+component ListComprehension
+import List.{...}
+export Executable
+
+run(): () = do
+  one: List[\ZZ32\] = <|[\ZZ32\] x x | x <- 3#1 |>
+  println("of one element " one)
+  five: List[\ZZ32\] = <|[\ZZ32\] x x | x <- 1:5 |>
+  println("of five elements " five)
+end
+
+end

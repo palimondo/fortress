@@ -1,0 +1,25 @@
+(* Two generic methods of a generic trait, one at the trait's static parameter and one at its bound, are two methods, and each call runs its own (advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXGenericMethodAtTraitParameter
+export Executable
+
+trait G[\E extends Any\]
+  h[\X extends Any\](x: X, y: Any): String = "any"
+  h[\X extends Any\](x: X, y: E): String = "element"
+end
+object R extends G[\String\] end
+
+within[\E\](g: G[\E\], y: Any): String = g.h("x", y)
+
+run(): () = do
+    println("REACHED")
+    g: G[\String\] = R
+    s: Any = "s"
+    b: Any = true
+    assert(g.h("x", b), "any", "at a value of another type")
+    assert(g.h("x", s), "element", "at a value of the trait's argument")
+    assert(within[\String\](g, b), "any", "at a value of another type, in a generic function")
+    assert(within[\String\](g, s), "element", "at a value of the trait's argument, in a generic function")
+    println("PASS")
+  end
+
+end

@@ -2,9 +2,10 @@ component CovariantCollectionArmsWalk
 import CovariantCollection.{...}
 import List.{...}
 import Map.{...}
+import Set.{...}
 export Executable
 
-(* Under walk, APPCOV of empty and non-empty covariant collections at a narrower and a wider element type answers a collection at the wider type, whose toImmutableArray, toArray and dirtyIAF give its elements, and a list comprehension, which goes through covariantCompr, holds its elements in order, also values of two instantiations of one generic object, as a map comprehension holds them (aggregate.tex, subsection "List Expressions"). *)
+(* Under walk, APPCOV of empty and non-empty covariant collections at a narrower and a wider element type answers a collection at the wider type, whose toImmutableArray, toArray and dirtyIAF give its elements, the reduction CVReduction at a type gives a collection of that type, and a list comprehension, which goes through covariantCompr, holds its elements in order, also values of two instantiations of one generic object, as a map and a set comprehension hold them (aggregate.tex, subsection "List Expressions"). *)
 
 shapeOf(c: AnyCovColl): String =
     typecase c of
@@ -18,6 +19,8 @@ shapeOf(c: AnyCovColl): String =
     end
 
 half(x: ZZ32): Number = if x = 1 then 0.5 else x end
+
+joined[\T\](x: AnyCovColl, y: AnyCovColl): AnyCovColl = CVReduction[\T\].join(x, y)
 
 run(): () = do
     e32 = Empty[\ZZ32\]
@@ -64,6 +67,10 @@ run(): () = do
     a5 = r5.toArray()
     assert(a5[1], 4, "the lifted append's toArray holds its second element")
 
+    assert(shapeOf(CVReduction[\Number\].join(s1, s1)), "NonEmpty Number", "the reduction at Number appends two singletons of ZZ32 at Number")
+    assert(shapeOf(joined[\Number\](e32, s1)), "Singleton Number", "the reduction at Number, in a generic function, lifts a singleton of ZZ32 beside an empty collection")
+    assert(shapeOf(joined[\ZZ32\](a34, s1)), "NonEmpty ZZ32", "the reduction at ZZ32, in a generic function, appends at ZZ32")
+
     d = immutableArray[\Number\](3)
     s1.dirtyIAF[\Number\](d, 0)
     r3.dirtyIAF[\Number\](d, 1)
@@ -92,6 +99,15 @@ run(): () = do
     assert(second, 2.0, "the comprehension's second matrix, of the other size, in its place")
     mp = { i |-> (if i = 0 then m23 else m43 end) | i <- 0#2 }
     assert(|mp|, 2, "a map comprehension whose values are matrices of two sizes holds each")
+    m5: Map[\ZZ32,Number\] = {[\ZZ32,Number\] i |-> half(i) | i <- 0#5 }
+    assert(|m5|, 5, "a map comprehension of five elements of two types holds each")
+    assert(m5[1], 0.5, "the map comprehension's RR64 value at its key")
+    assert(m5[4], 4, "the map comprehension's ZZ32 value at its key")
+    t5: Set[\ZZ32\] = {[\ZZ32\] i i | i <- 0#5 }
+    assert(|t5|, 5, "a set comprehension of five elements holds each")
+    assert(16 IN t5, true, "the set comprehension's last element")
+    t2: Set[\Any\] = {[\Any\] (if i > 2 then "s" else "t" end) | i <- 0#5 }
+    assert(|t2|, 2, "a set comprehension of five values of which two differ holds two")
     println("PASS")
   end
 

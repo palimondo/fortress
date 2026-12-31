@@ -803,6 +803,10 @@ interface Node() extends HasAt;
                                  Option<Overloading> overloading = Option.<Overloading>none()) implements Lhs;
                         /**
                          * named functional in functional applications
+                         * staticArgsWritten: whether the program wrote the static
+                         * arguments, as the checker found them; it infers the others,
+                         * and a call that writes them runs a declaration that takes
+                         * them, at them
                          */
                         abstract FunctionalRef(List<StaticArg> staticArgs,
                                                int lexicalDepth,
@@ -811,7 +815,8 @@ interface Node() extends HasAt;
                                                List<Overloading> interpOverloadings,
                                                List<Overloading> newOverloadings,
                                                Option<Type> overloadingType,
-                                               Option<Type> overloadingSchema = Option.<Type>none());
+                                               Option<Type> overloadingSchema = Option.<Type>none(),
+                                               boolean staticArgsWritten = false);
                             /**
                              * expression with static instantiations
                              * list of ids allows cross-API overloading
@@ -1004,11 +1009,13 @@ interface Node() extends HasAt;
                          * its arrow at the call's static arguments; and its
                          * schema at the bounds of its static parameters,
                          * which a getter and a setter, having none, leave out
+                         * staticArgsWritten: as a FunctionalRef's
                          */
                         MethodInvocation(Expr obj, IdOrOp method,
                                          List<StaticArg> staticArgs,
                                          Expr arg,
-                                         Option<Overloading> overloading = Option.<Overloading>none());
+                                         Option<Overloading> overloading = Option.<Overloading>none(),
+                                         boolean staticArgsWritten = false);
                         /**
                          * primary expression without any dots
                          * MathPrimary ::= PrimaryFront MathItem*

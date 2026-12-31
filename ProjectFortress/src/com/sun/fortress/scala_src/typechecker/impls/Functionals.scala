@@ -2027,7 +2027,7 @@ trait Functionals { self: STypeChecker with Common =>
   private def subscriptAssignmentAtOneIndex(expr: Expr, expected: Option[Type]): Option[Expr] =
     expr match {
       case SMethodInvocation(info, obj, method: Op, sargs,
-                             arg@STupleExpr(tinfo, v :: subs, None, Nil, inApp), overloading)
+                             arg@STupleExpr(tinfo, v :: subs, None, Nil, inApp), overloading, written)
           if subs.size > 1 && method.isEnclosing && method.getText.endsWith(":=") =>
         val tryChecker = STypeCheckerFactory.makeTryChecker(this)
         def checks(call: Expr) =
@@ -2038,7 +2038,7 @@ trait Functionals { self: STypeChecker with Common =>
           val index = EF.makeTupleExpr(NU.spanTwo(subs.head, subs.last), toJavaList(subs))
           val nested = SMethodInvocation(info, obj, method, sargs,
                                          STupleExpr(tinfo, List(v, index), None, Nil, inApp),
-                                         overloading)
+                                         overloading, written)
           if (checks(nested)) Some(checkMethodInvocation(nested, expected)) else None
         }
       case _ => None
@@ -2174,7 +2174,7 @@ trait Functionals { self: STypeChecker with Common =>
 
   /** Check a method invocation with its argument as written. */
   def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
-    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _) = expr
+    val SMethodInvocation(SExprInfo(span, paren, typed), obj, method, sargs, arg, _, written) = expr
     val (checkedObj, best, callType) =
       checkDottedCall(expr, obj, method, sargs, arg, expected, DottedKind.Method).getOrElse(return expr)
 
@@ -2192,7 +2192,9 @@ trait Functionals { self: STypeChecker with Common =>
                       newSargs,
                       bestArg,
                       Some(chosenMethod(chosen, method, bestArrow,
-                                        Some(schemaAtBounds(chosen, bestOver.getSchema.get)))))
+                                        Some(schemaAtBounds(chosen, bestOver.getSchema.get)))),
+                      // A call that this checker has typed holds the arguments that it inferred.
+                      if (typed.isDefined) written else !sargs.isEmpty)
   }
 
   // ---------------------------------------------------------------------------
@@ -2246,7 +2248,7 @@ trait Functionals { self: STypeChecker with Common =>
                      newSargs)
     }
 
-    case SMethodInvocation(_, _, _, _, _, _) =>
+    case SMethodInvocation(_, _, _, _, _, _, _) =>
       subscriptAssignmentAtOneIndex(expr, expected).getOrElse(checkMethodInvocation(expr, expected))
 
     // A reference that this checker has typed, with the static arguments that it
@@ -2255,12 +2257,13 @@ trait Functionals { self: STypeChecker with Common =>
     // first check gave it, and inferred static arguments are not read as written.  A
     // static argument opened from an argument's value (TypeAnalyzer.opensSizes) is of
     // that one check, so there the reference is checked as it stood before its call.
-    case fn@SFunctionalRef(_, sargs, _, _, _, _, overloadings, _, _) if !sargs.isEmpty && getType(fn).isDefined =>
+    case fn@SFunctionalRef(_, sargs, _, _, _, _, overloadings, _, _, _) if !sargs.isEmpty && getType(fn).isDefined =>
       if (!isAtOpenedSize(fn)) fn
       else checkExpr(withOverloadings(withStaticArgs(fn, Nil), overloadings.map {
         case SOverloading(info, name, origName, _, schema) => SOverloading(info, name, origName, schema, schema) }))
 
-    case fn@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _) => {
+    case ref@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _, _) => {
+      val fn = withStaticArgsWritten(ref, !sargs.isEmpty)
       // Error if this is a getter
       val thisEnv = getRealName(name, toListFromImmutable(current.ast.getImports)) match {
         case id@SIdOrOpOrAnonymousName(_, Some(api)) => getEnvFromApi(api)
@@ -2421,7 +2424,7 @@ trait Functionals { self: STypeChecker with Common =>
                       Some(SArrowType(typeInfo, dom, rng, effect, io,
                               Some(mi@SMethodInfo(selfType, selfPos))))),
                               staticArgs, _, origName: Id,
-                              names, iOverloadings, newOverloadings, overloadingType, overloadingSchema) if selfPos == -1 =>
+                              names, iOverloadings, newOverloadings, overloadingType, overloadingSchema, written) if selfPos == -1 =>
         if (opt_overloading.isSome()) {
             val ov = opt_overloading.get.getUnambiguousName()
             val xxx = env.lookup(ov).get.fnIndices
@@ -2442,7 +2445,8 @@ trait Functionals { self: STypeChecker with Common =>
         val res : MethodInvocation =
           SMethodInvocation(info, selfRef, origName, staticArgs, bestArg,
                   Some(chosenMethod(declaredMethod, origName, bestArrow,
-                                    Some(schemaAtBounds(declaredMethod, opt_overloading.get.getSchema.get)))))
+                                    Some(schemaAtBounds(declaredMethod, opt_overloading.get.getSchema.get)))),
+                  written)
                   // System.err.println(span+": app of "+checkedFn+
                   //                    "\n  selfType="+selfType+
                   //                    "\n  self: "+getType(selfRef)+

@@ -1,4 +1,0 @@
-# Compiled, a static parameter is not inferred where one argument's arrow type takes a supertype of what another argument fixes.
-tests=XXXArrowDomainInferenceCompiled
-run
-run_out_contains=REACHED

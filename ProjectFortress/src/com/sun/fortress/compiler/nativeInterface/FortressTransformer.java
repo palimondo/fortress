@@ -27,7 +27,6 @@ import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.runtimeSystem.Naming;
-import com.sun.fortress.useful.MultiMap;
 
 public class FortressTransformer {
     static String repository = ProjectProperties.NATIVE_WRAPPER_CACHE_DIR + "/";
@@ -36,7 +35,7 @@ public class FortressTransformer {
     @SuppressWarnings("unchecked")
     public static void transform(String inputClassName,
             APIName api_name,
-            Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> size_partitioned_overloads,
+            Map<IdOrOpOrAnonymousName,Set<Functional>> overloads_by_name,
             TypeAnalyzer ta) {
         try {
             ClassReader cr = new ClassReader(inputClassName);
@@ -49,7 +48,7 @@ public class FortressTransformer {
             // generics requrie a JarOutputStream to be provided to cw so that they have some way
             // to write out fresh classes for the closures.
             FortressMethodAdapter fa = new FortressMethodAdapter(cw,
-                    inputClassName, outputClassName, api_name, size_partitioned_overloads, ta);
+                    inputClassName, outputClassName, api_name, overloads_by_name, ta);
             cr.accept(fa, 0);
 
             // Note: we are not generating a jar, and did not provide

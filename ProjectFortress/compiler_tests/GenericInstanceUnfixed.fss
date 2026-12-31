@@ -1,0 +1,98 @@
+(* A generic declaration that a call reaches only at run time, whose type parameter the value does not fix, runs at the parameter's bound under the static type of the call, not at the value's type, nor at the static argument that the call has at its place, unless the call writes it (overloading.tex, section "Overloading Resolution"). *)
+component GenericInstanceUnfixed
+export Executable
+
+object Box[\T\](v: Any) end
+trait Key end
+object K extends Key end
+
+wrap[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+wrap(x: Any, k: Any): Any = "plain"
+
+(* Beside a generic declaration, which the call selects at the argument's type. *)
+pack[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+pack[\U\](x: U, k: Any): Any = "plain"
+
+(* The value fixes the instance at another place. *)
+hold[\S\](x: Any, k: Any, like: Box[\S\]): Any = "plain"
+hold[\T\](x: Any, k: Key, like: Box[\T\]): Box[\T\] = Box[\T\](x)
+
+(* Beside one whose static argument at the call lies within the parameter's bound: nothing names the parameter, or it is a value's whole type. *)
+trait Shape end
+trait Circle extends Shape end
+object Dot extends Circle end
+make[\T extends Circle\](x: Any): Any = "plain"
+make[\U extends Shape\](x: ZZ32): Any = Box[\U\](x)
+keep[\T extends Shape\](x: T, y: Any): Any = "plain"
+keep[\U extends Shape\](x: U, y: ZZ32): Any = Box[\U\](x)
+
+(* One that bounds others, which the values fix: not at the join of these. *)
+pair[\T, A extends T, B extends T\](a: Box[\A\], b: Box[\B\]): Any = Box[\T\](a)
+pair(a: Any, b: Any): Any = "plain"
+mark[\T extends Number, A extends T, B extends T\](a: Box[\A\], b: Box[\B\]): Any = Box[\T\](a)
+mark(a: Any, b: Any): Any = "plain"
+
+object Shop
+  pair[\T, A extends T, B extends T\](a: Box[\A\], b: Box[\B\]): Any = Box[\T\](a)
+  pair(a: Any, b: Any): Any = "plain"
+  make[\T extends Circle\](x: Any): Any = "plain"
+  make[\U extends Shape\](x: ZZ32): Any = Box[\U\](x)
+  keep[\T extends Shape\](x: T, y: Any): Any = "plain"
+  keep[\U extends Shape\](x: U, y: ZZ32): Any = Box[\U\](x)
+  wrap[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+  wrap[\T extends Number\](x: T, k: Any): Any = "plain"
+end
+
+wrapGeneric[\S extends Number\](z: S, k: Any): Any = wrap(z, k)
+packGeneric[\S extends Number\](z: S, k: Any): Any = pack(z, k)
+makeGeneric[\S\](z: S): Any = make(z)
+keepGeneric[\S extends Circle, R\](x: S, y: R): Any = keep(x, y)
+keepWritten[\S extends Circle\](x: S, y: Any): Any = keep[\S\](x, y)
+pairGeneric[\S, R\](x: S, y: R): Any = pair(x, y)
+markGeneric[\S, R\](x: S, y: R): Any = mark(x, y)
+keepOfShop[\S extends Circle, R\](x: S, y: R): Any = Shop.keep(x, y)
+
+kind(r: Any): String = typecase r of
+    Box[\Number\] => "Box[Number]"
+    Box[\ZZ32\] => "Box[ZZ32]"
+    Box[\Any\] => "Box[Any]"
+    Box[\Shape\] => "Box[Shape]"
+    Box[\Circle\] => "Box[Circle]"
+    String => "plain"
+    else => "other"
+  end
+
+run(): () = do
+  z: ZZ32 = 3
+  k: Any = K
+  println("REACHED")
+  assert(kind(wrap(z, k)), "Box[Number]", "beside a plain declaration, at the bound")
+  assert(kind(wrapGeneric[\ZZ32\](z, k)), "Box[Number]", "beside a plain declaration, from a generic function")
+  assert(kind(pack(z, k)), "Box[Number]", "beside a generic declaration, at the bound")
+  assert(kind(packGeneric[\ZZ32\](z, k)), "Box[Number]", "beside a generic declaration, from a generic function")
+  assert(kind(hold(z, k, Box[\ZZ32\](z))), "Box[ZZ32]", "at the static argument that a value fixes")
+  assert(kind(Shop.wrap[\ZZ32\](z, k)), "Box[ZZ32]", "a method, at the call's static argument")
+  y: Any = z
+  c: Circle = Dot
+  assert(kind(make(y)), "Box[Shape]", "a parameter that nothing names")
+  assert(kind(makeGeneric[\Any\](y)), "Box[Shape]", "a parameter that nothing names, from a generic function")
+  assert(kind(keep(c, y)), "Box[Shape]", "a parameter that is a value's whole type")
+  assert(kind(keepGeneric[\Circle, Any\](c, y)), "Box[Shape]", "a parameter that is a value's whole type, from a generic function")
+  assert(kind(Shop.make(y)), "Box[Shape]", "a method, a parameter that nothing names")
+  assert(kind(Shop.keep(c, y)), "Box[Shape]", "a method, a parameter that is a value's whole type")
+  assert(kind(keepOfShop[\Circle, Any\](c, y)), "Box[Shape]", "a method, from a generic function")
+  assert(kind(keep[\Circle\](c, y)), "Box[Circle]", "at the static argument that the call writes")
+  assert(kind(keepWritten[\Circle\](c, y)), "Box[Circle]", "at the static argument that the call writes, from a generic function")
+  zs: Any = Box[\ZZ32\](z)
+  ns: Any = Box[\Number\](z)
+  ss: Any = Box[\String\]("s")
+  assert(kind(pair(zs, ns)), "Box[Any]", "a parameter that bounds two others")
+  assert(kind(pairGeneric[\Any, Any\](zs, ns)), "Box[Any]", "a parameter that bounds two others, from a generic function")
+  assert(kind(Shop.pair(zs, ns)), "Box[Any]", "a method, a parameter that bounds two others")
+  assert(kind(mark(zs, zs)), "Box[Number]", "a parameter that bounds two others, at its own bound")
+  assert(kind(markGeneric[\Any, Any\](zs, zs)), "Box[Number]", "a parameter that bounds two others, at its own bound, from a generic function")
+  assert(kind(mark(zs, ss)), "plain", "a value past the bound of the parameter that bounds its own")
+  println("PASS")
+end
+
+end

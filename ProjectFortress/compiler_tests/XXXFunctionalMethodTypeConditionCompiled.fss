@@ -1,0 +1,21 @@
+(* A functional method whose where clause asks something of one of its trait's two type parameters runs where the clause holds, and another method of the name where it does not (trait-parameters.tex, section "Where Clauses"). *)
+component XXXFunctionalMethodTypeConditionCompiled
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+trait Holder[\T extends Object, U extends Object\]
+  kind(self, x: Object): String = "any"
+  kind(self, x: String): String where { T extends Shape } = "shape"
+end
+object H[\T extends Object, U extends Object\]() extends Holder[\T, U\] end
+
+run(): () = do
+  println("REACHED")
+  s: Object = "s"
+  assert(kind(H[\Sq, String\](), s), "shape", "the condition holds")
+  assert(kind(H[\String, String\](), s), "any", "the condition does not hold")
+  println("PASS")
+end
+
+end

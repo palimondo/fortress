@@ -290,7 +290,7 @@ object ObjectExpressions {
                      toListFromImmutable(STypesUtil.staticParamsToArgs(toJavaList(sparams))), EF.defaultLexicalDepth, name, List(name),
                      List(SOverloading(NF.makeSpanInfo(span), name, name, None, None)),
                      List(SOverloading(NF.makeSpanInfo(span), name, name, Some(constructor), Some(schema))),
-                     Some(constructor), Some(schema))
+                     Some(constructor), Some(schema), true)
     val arg = taken.map(_._2) match {
       case Nil => nothing(span)
       case List(a) => a

@@ -430,7 +430,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                   else result = Some(SVarRef(info, newId, sargs, depth))
                 } else if (env.hasQualifiedFunction(newId)) {
                   result = Some(SFnRef(info, sargs, depth, name, List(name),
-                                       List(), List(), None, None))
+                                       List(), List(), None, None, false))
                   // TODO: insert correct number of to-infer arguments?
                 } else {
                   error("Unrecognized name: " + NU.nameString(name), vref)
@@ -481,7 +481,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                   result = Some(SFnRef(info, sargs, depth, name, new_fns,
                                        new_fns.map(new Overloading(info, _, name, None)),
                                        unambiguous_fns.map(new Overloading(info, _, name, None)),
-                                       None, None))
+                                       None, None, false))
                 case (1, 0, 1) =>
                   result = Some(SVarRef(info, objs.iterator.next, sargs, depth))
                 case (v, f, o) if v == 0 && f == 0 && o == 0 =>
@@ -505,7 +505,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           new_node
         }
 
-      case fnref@SFnRef(info, sargs, depth, name, names, ovl, newOvl, _, _) =>
+      case fnref@SFnRef(info, sargs, depth, name, names, ovl, newOvl, _, _, written) =>
         // Many FnRefs will be covered by the VarRef case, since many functions
         // are parsed as variables.  FnRefs can be parsed if, for example,
         // explicit static arguments are provided.  These function references
@@ -536,13 +536,13 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                  // Create a list of overloadings for this FnRef from the matching
                  // function names.
                  new_fns.map(new Overloading(info, _, fn_name, None)),
-                 unambiguous_fns.map(new Overloading(info, _, fn_name, None)), None, None)
+                 unambiguous_fns.map(new Overloading(info, _, fn_name, None)), None, None, written)
         }
 
-      case opref@SOpRef(info, sargs, depth, name, names, ovl, newOvl, _, _) =>
+      case opref@SOpRef(info, sargs, depth, name, names, ovl, newOvl, _, _, written) =>
         opRefHelper(opref).getOrElse {
           // Make sure to populate the 'originalName' field.
-          SOpRef(info, sargs, depth, names.head, names, ovl, newOvl, None, None)
+          SOpRef(info, sargs, depth, names.head, names, ovl, newOvl, None, None, written)
         }
 
       // OpExpr checks to make sure its OpRef can be disambiguated, since
@@ -1086,7 +1086,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * its own method of the operator that it passes.
    */
   private def opRefHelper(op: FunctionalRef) = op match {
-    case SOpRef(info, sargs, depth, _, names, oldOvl, overloadings, _, _) =>
+    case SOpRef(info, sargs, depth, _, names, oldOvl, overloadings, _, _, written) =>
       val op_name = names.head.asInstanceOf[Op]
       val parametric_ops: Set[(IdOrOp, IdOrOp)] = 
         toSet(env.getParametricOperators).map(toPair(_))
@@ -1106,7 +1106,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                     explicit_ops.map(_._1),
                     interpreter_ops.map{case (a,b) => SOverloading(info, b, a, None, None)},
                     unambiguous_ops.map{case (a,b) => SOverloading(info, b, a, None, None)},
-                    None, None))
+                    None, None, written))
       }
       case _ => None
   }

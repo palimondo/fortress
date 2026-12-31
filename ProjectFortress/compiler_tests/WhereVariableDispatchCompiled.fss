@@ -1,0 +1,36 @@
+(* A declaration whose where clause introduces a variable applies where some argument for the variable meets the clause (trait-parameters.tex, section "Where Clauses"). *)
+component WhereVariableDispatchCompiled
+export Executable
+
+trait X[\nat n\] end
+object Short extends X[\1\] end
+object Long extends X[\7\] end
+object Longer extends X[\9\] end
+
+size[\U\](u: U): String where [\nat n\] { U extends X[\n\] } = "sized"
+size(u: Any): String = "any"
+long[\U\](u: U): String where [\nat n\] { U extends X[\n\], n > 2 } = "long"
+long(u: Any): String = "any"
+between[\U\](u: U): String where [\nat n\] { U extends X[\n\], n > 2, n < 9 } = "between"
+between(u: Any): String = "any"
+longGeneric[\S\](x: S): String = long(x)
+
+run(): () = do
+  println("REACHED")
+  a: Any = Short
+  b: Any = Long
+  s: Any = "s"
+  o: Any = Longer
+  assert(size(a), "sized", "a size that the clause introduces")
+  assert(size(s), "any", "a size that the clause introduces, no such type")
+  assert(long(a), "any", "a condition on it that is false")
+  assert(long(b), "long", "a condition on it that holds")
+  assert(long(s), "any", "a condition on it, no such type")
+  assert(longGeneric[\Any\](a), "any", "a condition on it that is false, from a generic function")
+  assert(longGeneric[\Any\](b), "long", "a condition on it that holds, from a generic function")
+  assert(between(b), "between", "two conditions on it")
+  assert(between(o), "any", "two conditions on it, the second false")
+  println("PASS")
+end
+
+end

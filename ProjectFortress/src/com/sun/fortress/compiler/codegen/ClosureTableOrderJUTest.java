@@ -20,7 +20,7 @@ import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.TestCaseWrapper;
 
-/** A component class writes the closure tables of an overloaded name's generic declarations in one order on every compile: by name, then in the order the declarations are written, whatever the identity hashes. */
+/** A component class writes the closure tables of the generic declarations that a dispatch of theirs chooses in one order on every compile: by name, then in the order the declarations are written, whatever the identity hashes. */
 public class ClosureTableOrderJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "ClosureTableOrder";
@@ -34,27 +34,32 @@ public class ClosureTableOrderJUTest extends TestCaseWrapper {
         "object Kc extends K end\n" +
         "object Kd extends K end\n" +
         "object Ke extends K end\n" +
+        "h1[\\T extends Object\\](x: T, k: K): ZZ32 = 0\n" +
         "h1[\\T extends Object\\](x: T, k: Ka): ZZ32 = 1\n" +
         "h1[\\T extends Object\\](x: T, k: Kb): ZZ32 = 2\n" +
         "h1[\\T extends Object\\](x: T, k: Kc): ZZ32 = 3\n" +
         "h1[\\T extends Object\\](x: T, k: Kd): ZZ32 = 4\n" +
         "h1[\\T extends Object\\](x: T, k: Ke): ZZ32 = 5\n" +
+        "h2[\\T extends Object\\](x: T, k: K): ZZ32 = 0\n" +
         "h2[\\T extends Object\\](x: T, k: Ke): ZZ32 = 5\n" +
         "h2[\\T extends Object\\](x: T, k: Kd): ZZ32 = 4\n" +
         "h2[\\T extends Object\\](x: T, k: Kc): ZZ32 = 3\n" +
         "h2[\\T extends Object\\](x: T, k: Kb): ZZ32 = 2\n" +
         "h2[\\T extends Object\\](x: T, k: Ka): ZZ32 = 1\n" +
+        "h3[\\T extends Object\\](x: T, k: K): ZZ32 = 0\n" +
         "h3[\\T extends Object\\](x: T, k: Kc): ZZ32 = 3\n" +
         "h3[\\T extends Object\\](x: T, k: Ka): ZZ32 = 1\n" +
         "h3[\\T extends Object\\](x: T, k: Ke): ZZ32 = 5\n" +
         "h3[\\T extends Object\\](x: T, k: Kb): ZZ32 = 2\n" +
         "h3[\\T extends Object\\](x: T, k: Kd): ZZ32 = 4\n" +
+        "h4[\\T extends Object\\](x: T, k: K): ZZ32 = 0\n" +
         "h4[\\T extends Object\\](x: T, k: Kb): ZZ32 = 2\n" +
         "h4[\\T extends Object\\](x: T, k: Kd): ZZ32 = 4\n" +
         "h4[\\T extends Object\\](x: T, k: Ka): ZZ32 = 1\n" +
         "h4[\\T extends Object\\](x: T, k: Ke): ZZ32 = 5\n" +
         "h4[\\T extends Object\\](x: T, k: Kc): ZZ32 = 3\n" +
-        "run(): () = println(h1(0, Ka) + h2(0, Kb) + h3(0, Kc) + h4(0, Kd))\n" +
+        "each(k: K): ZZ32 = h1(0, k) + h2(0, k) + h3(0, k) + h4(0, k)\n" +
+        "run(): () = println(each(Ka) + each(Kb))\n" +
         "end\n";
 
     private static final Pattern LINE = Pattern.compile("\\.fss:(\\d+):");
@@ -110,13 +115,13 @@ public class ClosureTableOrderJUTest extends TestCaseWrapper {
                      expected, seen);
     }
 
-    public void testTablesOfH1() throws Throwable { assertTablesInOrder(9, 13); }
-    public void testTablesOfH2() throws Throwable { assertTablesInOrder(14, 18); }
-    public void testTablesOfH3() throws Throwable { assertTablesInOrder(19, 23); }
-    public void testTablesOfH4() throws Throwable { assertTablesInOrder(24, 28); }
+    public void testTablesOfH1() throws Throwable { assertTablesInOrder(9, 14); }
+    public void testTablesOfH2() throws Throwable { assertTablesInOrder(15, 20); }
+    public void testTablesOfH3() throws Throwable { assertTablesInOrder(21, 26); }
+    public void testTablesOfH4() throws Throwable { assertTablesInOrder(27, 32); }
     public void testTablesByName() throws Throwable {
         List<Integer> expected = new ArrayList<Integer>();
-        for (int l = 9; l <= 28; l++) expected.add(l);
+        for (int l = 9; l <= 32; l++) expected.add(l);
         assertEquals("every closure table of the component, in the class's order", expected, tableLines());
     }
 }

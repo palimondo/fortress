@@ -1,0 +1,21 @@
+component FBound
+export Executable
+(* A type parameter bounded by a type at itself, reached by dispatch alone, at a value two levels below. *)
+trait Eq2[\T extends Eq2[\T\]\] end
+trait Base extends Eq2[\Base\] end
+object Sub extends Base end
+object Sub2 extends Base end
+same[\T extends Eq2[\T\]\](a: T, b: T): String = "generic"
+same(a: Any, b: Any): String = "any"
+one[\T extends Eq2[\T\]\](a: T): String = "generic"
+one(a: Any): String = "any"
+run(): () = do
+  a: Any = Sub
+  b: Any = Sub2
+  println("one(Sub): " one(a))
+  println("same(Sub, Sub): " same(a, a))
+  println("same(Sub, Sub2): " same(a, b))
+  x: Any = 3
+  println("same(3, Sub): " same(x, a))
+end
+end

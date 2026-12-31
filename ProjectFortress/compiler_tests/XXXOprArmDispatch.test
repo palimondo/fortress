@@ -1,4 +1,0 @@
-# Compiled, a call dispatched over a plain declaration and one generic in an opr static parameter runs the generic one where it is more specific; today it runs the plain one.
-tests=OprArmDispatch
-run
-run_out_contains=REACHED
