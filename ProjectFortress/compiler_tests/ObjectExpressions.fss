@@ -1,0 +1,205 @@
+(* An object expression (basic/expressions/object.tex) makes an object as a declaration of an object does, from what the declarations around it give: their variables, their functions and methods, their static parameters and their labels. *)
+component ObjectExpressions
+export Executable
+
+trait Shape
+    getter name(): String = "shape"
+end
+
+trait Step
+    step(k: ZZ32): ZZ32
+end
+
+trait Counter
+    add(k: ZZ32): ()
+    now(): ZZ32
+end
+
+(* Alone, with fields and methods of its own, and each evaluation another object. *)
+
+alone(): Shape = object extends Shape end
+
+ownMembers(): Step = object extends Step
+        base: ZZ32 = 10
+        twice = base + base
+        var calls: ZZ32 = 0
+        up(x: ZZ32): ZZ32 = x + twice
+        half(x: ZZ32) = up(x) + base
+        step(k: ZZ32): ZZ32 = do
+            calls := calls + 1
+            half(k) + self.up(k) + calls
+        end
+    end
+
+named(): Shape = object extends Shape
+        getter name(): String = "mine"
+    end
+
+(* What it uses of the declarations around it. *)
+
+top: ZZ32 = 40
+var changed: ZZ32 = 1
+
+ofTopLevel(): Step = object extends Step
+        step(k: ZZ32): ZZ32 = do
+            changed := changed + k
+            top + changed
+        end
+    end
+
+ofValues(p: ZZ32): Step = do
+    l = p + 1
+    object extends Step
+        own: ZZ32 = l + p
+        step(k: ZZ32): ZZ32 = own + l + p + k
+    end
+end
+
+ofFunction(p: ZZ32): Step = do
+    f(y: ZZ32): ZZ32 = if y > 10 then y else f(y + p) end
+    object extends Step
+        step(k: ZZ32): ZZ32 = f(k)
+    end
+end
+
+object Around(v: ZZ32, var w: ZZ32) extends Shape
+    held: ZZ32 = v + 1
+    var changing: ZZ32 = 0
+    inField: Step = object extends Step
+            step(k: ZZ32): ZZ32 = do
+                w := w + k
+                w + held
+            end
+        end
+    getter name(): String = "around"
+    plus(x: ZZ32): ZZ32 = x + v
+    ofFields(): Step = object extends Step
+            step(k: ZZ32): ZZ32 = do
+                changing := changing + k
+                w := w + changing
+                v + held + w
+            end
+        end
+    ofMethod(): Step = object extends Step
+            step(k: ZZ32): ZZ32 = plus(k) + 1
+        end
+    ofBoth(): Step = object extends Step
+            plus(x: ZZ32): ZZ32 = 1000
+            step(k: ZZ32): ZZ32 = plus(k)
+        end
+    sum(): ZZ32 = w + changing
+end
+
+(* A variable that changes, from tasks beside each other and in a transaction. *)
+
+shared(): ZZ32 = do
+    var n: ZZ32 = 0
+    c: Counter = object extends Counter
+            add(k: ZZ32): () = atomic do n := n + k end
+            now(): ZZ32 = n
+        end
+    for i <- 0#101 do c.add(i) end
+    assert(c.now(), 5050, "tasks beside each other add to one variable of the function")
+    atomic do n := 7; c.add(1) end
+    n
+end
+
+(* Static parameters of a generic trait and of its generic method, from a generic function. *)
+
+trait Two[\X extends Any, Y extends Any\]
+    left(): X
+    right(): Y
+    both(): String
+end
+
+trait Maker[\A extends Any\]
+    a(): A
+    make[\B extends Any\](b: B, name: String): Two[\A, B\] = object extends Two[\A, B\]
+            left(): A = a()
+            right(): B = b
+            both(): String = name "!"
+        end
+end
+
+object Made[\T extends Any\](t: T) extends Maker[\T\]
+    a(): T = t
+end
+
+second[\P extends Any, Q extends Any\](p: P, q: Q): Two[\P, Q\] = Made[\P\](p).make[\Q\](q, "second")
+
+(* One inside another. *)
+
+trait Cell[\X extends Any\]
+    got(): X
+end
+
+within[\X extends Any\](x: X, y: ZZ32): Cell[\Step\] = do
+    var last: ZZ32 = 0
+    object extends Cell[\Step\]
+        own: ZZ32 = y + 1
+        more(z: ZZ32): ZZ32 = z + own
+        got(): Step = object extends Step
+                step(k: ZZ32): ZZ32 = do
+                    last := last + 1
+                    more(k) + y + last
+                end
+            end
+    end
+end
+
+(* A way out of it, to a label around it. *)
+
+out(x: ZZ32): ZZ32 = label outer
+        y: ZZ32 = label inner
+                s: Step = object extends Step
+                        step(k: ZZ32): ZZ32 = if k > 5 then exit outer with k else exit inner with k + 1 end
+                    end
+                s.step(x)
+            end inner
+        y + 1000
+    end outer
+
+yes(b: Boolean): String = if b then "yes" else "no" end
+
+run(): () = do
+    assert(alone().name, "shape", "an object expression with nothing of its own")
+    assert(named().name, "mine", "its own getter")
+    o = ownMembers()
+    assert(o.step(1), 53, "its own fields and methods, two of them without a type")
+    assert(o.step(1), 54, "its own field that changes")
+    assert(yes(alone() SEQV alone()), "no", "two evaluations are two objects")
+    assert(yes(o SEQV o), "yes", "an object is itself")
+    assert(yes(ofValues(1) SEQV ofValues(1)), "no", "two evaluations at the same values are two objects")
+
+    assert(ofTopLevel().step(2), 43, "variables of the top level")
+    assert(changed, 3, "a write of a variable of the top level")
+    assert(ofValues(3).step(100), 114, "a value parameter and a local variable of the function")
+    assert(ofFunction(4).step(1), 13, "a local function")
+
+    a = Around(1, 100)
+    f = a.ofFields()
+    assert(f.step(5), 108, "fields of the object around it")
+    assert(f.step(5), 118, "its writes of these fields")
+    assert(a.sum(), 125, "these writes, read by the object around it")
+    assert(a.ofMethod().step(5), 7, "a method of the object around it")
+    assert(a.ofBoth().step(5), 1000, "its own method of a name that the object around it has too")
+    assert(a.inField.step(5), 122, "an object expression in a field's initial value")
+    assert(a.sum(), 130, "its write, read by the object around it")
+
+    assert(shared(), 8, "a write in a transaction")
+
+    s = second[\String, ZZ32\]("p", 3)
+    assert(s.left(), "p", "a value at the trait's static parameter")
+    assert(s.right(), 3, "a value at the method's static parameter")
+    assert(s.both(), "second!", "a value of neither")
+
+    w = within[\String\]("s", 5).got()
+    assert(w.step(10), 22, "an object expression inside another")
+    assert(w.step(10), 23, "its write of a variable around both")
+
+    assert(out(3), 1004, "an exit to the inner label")
+    assert(out(7), 7, "an exit to the outer label")
+    println("PASS")
+end
+
+end

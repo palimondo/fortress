@@ -1,0 +1,3 @@
+tests=ObjectExpressionMembersRefused
+typecheck
+typecheck_err_matches=(?s).*abstract method g.*no concrete implementation in the object expression.*abstract method h.*no concrete implementation in the object expression.*non-value subtype of value type V.*has 3 errors.*
