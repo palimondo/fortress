@@ -100,6 +100,7 @@ import com.sun.fortress.scala_src.overloading.Condition;
 import com.sun.fortress.scala_src.overloading.ExtendsCondition;
 import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Reading;
 import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.overloading.SizeCondition;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
@@ -209,65 +210,6 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
     }
 
     /**
-     * A top-level function with a varargs parameter, read at one number of
-     * arguments as the expansion rule reads it (overloading.tex, section
-     * "Applicability for Functionals with Varargs and Keyword Parameters"): its
-     * plain parameters, then one parameter of the varargs type for each further
-     * argument.  The dispatch method of that many parameters holds it as a
-     * member; its branch makes the varargs array of the further arguments and
-     * calls the declaration itself (armCallsVarargsDeclaration).
-     */
-    public static class VarargsExpansion extends DeclaredFunction {
-        private final DeclaredFunction declared;
-
-        public VarargsExpansion(DeclaredFunction declared, int arity) {
-            super(expandedAt(declared.ast(), arity));
-            this.declared = declared;
-            if (_thunk.isNone())
-                _thunk = edu.rice.cs.plt.tuple.Option.<edu.rice.cs.plt.lambda.Thunk<edu.rice.cs.plt.tuple.Option<Type>>>some(
-                    edu.rice.cs.plt.lambda.SimpleBox.make(declared.getReturnType()));
-        }
-
-        /** The declaration, with its varargs parameter. */
-        public DeclaredFunction declared() { return declared; }
-
-        /** The number of its plain parameters. */
-        public int plainCount() { return declared.parameters().size() - 1; }
-
-        /** The type of each argument that its varargs parameter takes. */
-        public Type elementType() {
-            List<Param> ps = declared.parameters();
-            return ps.get(ps.size() - 1).getVarargsType().unwrap();
-        }
-
-        /** Whether f is a top-level function without static parameters whose last
-         *  parameter is a varargs parameter.  A call of a generic one calls it
-         *  itself (CodeGen.varargsCallDispatches). */
-        public static boolean expands(Functional f) {
-            if (!(f instanceof DeclaredFunction) || f instanceof VarargsExpansion) return false;
-            if (!f.staticParameters().isEmpty()) return false;
-            List<Param> ps = f.parameters();
-            return !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
-        }
-
-        private static FnDecl expandedAt(FnDecl d, int arity) {
-            com.sun.fortress.nodes.FnHeader h = d.getHeader();
-            List<Param> ps = h.getParams();
-            Param va = ps.get(ps.size() - 1);
-            List<Param> out = new ArrayList<Param>(ps.subList(0, ps.size() - 1));
-            Span span = NodeUtil.getSpan(va);
-            for (int i = out.size(); i < arity; i++)
-                out.add(NodeFactory.makeParam(NodeFactory.makeId(span, va.getName().getText() + "$" + i),
-                                              va.getVarargsType().unwrap()));
-            com.sun.fortress.nodes.FnHeader nh = new com.sun.fortress.nodes.FnHeader(
-                h.getStaticParams(), h.getMods(), h.getName(), h.getWhereClause(), h.getThrowsClause(),
-                h.getContract(), out, h.getReturnType());
-            return new FnDecl(d.getInfo(), nh, d.getUnambiguousName(), d.getBody(), d.getImplementsUnambiguousName());
-        }
-    }
-
-
-    /**
      * The set of functions that are less-specific-than-or-equal to the
      * parameters seen so far, so the parameter seen so far would be legal
      * for any of them.  The goal is to thin this set as more parameters
@@ -343,8 +285,6 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      */
     final OverloadSet parent;
  
-    final int paramCount;
-
     final APIName ifNone;
     final String packageAndClassName;
 
@@ -359,7 +299,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
 
     protected OverloadSet(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, OverloadingOracle oa,
                           Set<OverloadSet.TaggedFunctionName> lessSpecificThanSoFar,
-                          OverloadSet parent, int paramCount) {
+                          OverloadSet parent) {
         this.ifNone = ifNone;
         this.packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
         this.name = name;
@@ -367,38 +307,14 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         this.oa = oa;
         this.lessSpecificThanSoFar = lessSpecificThanSoFar;
         this.parent = parent;
-        this.paramCount = paramCount;
     }
 
     
 
     protected OverloadSet(IdOrOpOrAnonymousName name, TypeAnalyzer ta, OverloadingOracle oa,
                           Set<OverloadSet.TaggedFunctionName> lessSpecificThanSoFar,
-                          int paramCount, APIName ifNone) {
-        this(ifNone, name, ta, oa, lessSpecificThanSoFar, 
-                null, paramCount);
-    }
-
-    protected OverloadSet(final APIName apiname, IdOrOpOrAnonymousName name, TypeAnalyzer ta, OverloadingOracle oa, Set<Functional> defs, int n) {
-
-        this(name, ta, oa, Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
-
-            @Override
-            public TaggedFunctionName apply(Functional f) {
-                return new TaggedFunctionName(apiname, f);
-            }
-        }), n, apiname);
-
-        // Ensure that they are all the same size.
-        for (TaggedFunctionName f : lessSpecificThanSoFar) {
-            if (CodeGenerationPhase.debugOverloading >= 2)
-                System.err.println("Overload: " + f);
-            List<Param> parameters = f.getParameters();
-            int this_size = parameters.size();
-            if (this_size != paramCount)
-                throw new CompilerError("Need to handle variable arg dispatch elsewhere " + name);
-
-        }
+                          APIName ifNone) {
+        this(ifNone, name, ta, oa, lessSpecificThanSoFar, null);
     }
 
     /** Writes the call of f, a member of this set, with the arguments on the stack. */
@@ -587,6 +503,7 @@ members.get(0) + "\n" +
             dispatchedToo.add(narrower.principalMember);
         }
         overloadNames.take(taken);
+        for (TaggedFunctionName f : lessSpecificThanSoFar) overloadNames.choosesAmong(f.tagF);
     }
 
     /* The principal members of the sets below this one whose name this one took.  The members of
@@ -620,24 +537,13 @@ members.get(0) + "\n" +
     }
 
     /**
-     * Returns true if the parameter list of g is more specific than or equal
-     * to the parameter list of f.  If any of g's parameters fails to be more
-     * specific than the corresponding parameter of f (using the
-     * "tweakedSubtypeTest"), then returns false.
-     * 
-     * @param f
-     * @param g
-     * @return
+     * Whether g comes before f in a dispatch method that has both (OverloadingOracle.before):
+     * without a varargs parameter in either, where g's parameter list is more specific than or
+     * equal to f's.
      */
     private boolean fLessSpecThanG(TaggedFunctionName f, TaggedFunctionName g) {
-        List<Param> msf_parameters = f.getParameters();
-        List<Param> cand_parameters = g.getParameters();
-        if (msf_parameters.size() != cand_parameters.size()) {
-            throw new CompilerError("Diff length parameter lists, should not be possible");
-        }
-
 	//	System.err.println("Is " + g + " more specific than " + f + "?  (Comparing " + g.tagF + " and " + f.tagF + ")");
-        boolean result =  oa.lteq(g.tagF, f.tagF);
+        boolean result =  oa.before(g.tagF, f.tagF);
 	//	System.err.println("Answer to: Is " + g + " more specific than " + f + "? " + result);
         return result;
     }
@@ -649,10 +555,6 @@ members.get(0) + "\n" +
 
     public IdOrOpOrAnonymousName getName() {
         return name;
-    }
-
-    public int getParamCount() {
-        return paramCount;
     }
 
     /**
@@ -742,18 +644,20 @@ members.get(0) + "\n" +
         return buf.toString();
    }
 
+    /*
+     * The type of each value that this set's dispatch method takes, self among them: the
+     * principal member's parameters, a tuple type's elements where it has that one parameter,
+     * and the array of a varargs one.  Without a principal member, the joins of the members'.
+     */
     protected List<Type> overloadedDomain() {
-        List<Type> res = new ArrayList<Type>(paramCount);
-        if (principalMember != null) {
-            List<Param> params = principalMember.getParameters();
-            List<StaticParam> sparams = principalMember.tagF.staticParameters();
-            for (int i = 0; i < paramCount; i++) {
-                Param p = params.get(i);
-                res.add(sParamTaggedTypeFromParam(p, sparams));
-                
-            }
-        } else  for (int i = 0; i < paramCount; i++) {      
-            res.add(overloadedParamType(i));
+        TaggedFunctionName f = principalMember != null ? principalMember : lessSpecificThanSoFar.iterator().next();
+        List<Param> params = f.getParameters();
+        List<StaticParam> sparams = f.tagF.staticParameters();
+        List<Type> res = new ArrayList<Type>(params.size());
+        for (int i = 0; i < params.size(); i++) {
+            if (principalMember == null) res.add(overloadedParamType(i));
+            else if (NodeUtil.isVarargsParam(params.get(i))) res.add(NamingCzar.varargsParamType(params.get(i).getVarargsType().unwrap()));
+            else res.add(sParamTaggedTypeFromParam(params.get(i), sparams));
         }
         return res;
     }
@@ -1205,10 +1109,15 @@ members.get(0) + "\n" +
      * Where the static arguments at are written, it is writtenEntry's, beside cv's class; else cv is null.
      */
     public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at, CodeGenClassWriter cv) {
+        OverloadSet s = setAmong(members);
+        return s == null ? null : cv == null ? s.entry(at) : s.writtenEntry(at, cv);
+    }
+
+    /** The set that has that dispatch method, or null. */
+    public OverloadSet setAmong(java.util.Collection<TaggedFunctionName> members) {
         for (OverloadSet s : getOverloadSubsets().values())
             if (s.principalMember != null && members.contains(s.principalMember)
-                && s.lessSpecificThanSoFar.containsAll(members))
-                return cv == null ? s.entry(at) : s.writtenEntry(at, cv);
+                && s.lessSpecificThanSoFar.containsAll(members)) return s;
         return null;
     }
 
@@ -1222,213 +1131,401 @@ members.get(0) + "\n" +
         return argumentsWritten ? entry.written() : entry;
     }
 
-    public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
+    private void generateCall(MethodVisitor mv) {
         if (!splitDone) {
             throw new CompilerError("Must split overload set before generating call(s)");
         }
-        int l = specificDispatchOrder.length;
-
-        TaggedFunctionName[] functionsToCall = new TaggedFunctionName[l];
-        for(int i = 0; i < l; i++) {
-            functionsToCall[i] = getFunctionToCall(specificDispatchOrder[i]);
-        }
-        
-        /* The number of JVM parameters of this dispatch method.  A member's parameter of a
-         * tuple type is its elements, one JVM parameter each, so a dispatch method whose
-         * descriptor is such a member's takes the elements; one whose members' parameter
-         * types join to another type takes the tuple as one value. */
-        int dispatchArgCount = Flatten.parameterCount(getSignature(selfIndex()));
-
         List<StaticParam> template = templateStaticParams();
         Arm.Call dispatched = new Arm.Call(ifNone, oa,
                 template == null ? ta : ta.extendJ(template, edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.WhereClause>none()),
-                getRange(), dispatchArgCount);
-        Arm[] arms = new Arm[l];
-        for (int i = 0; i < l; i++) arms[i] = arm(functionsToCall[i], specificDispatchOrder[i], dispatched);
+                getRange());
+        ArmCalls calls = new ArmCalls(mv);
+        List<Arm> arms = new ArrayList<Arm>();
+        List<TaggedFunctionName> declarations = new ArrayList<TaggedFunctionName>(), functionsToCall = new ArrayList<TaggedFunctionName>();
+        for (TaggedFunctionName f : specificDispatchOrder) {
+            TaggedFunctionName run = getFunctionToCall(f);
+            if (calls.callsPrincipal && f.equals(principalMember)) continue;
+            for (Arm arm : calls.arms(run, f, dispatched)) {
+                arms.add(arm);
+                declarations.add(f);
+                functionsToCall.add(run);
+            }
+        }
+        boolean lists = false;
+        for (Arm arm : arms) lists |= arm.listed != null && !arm.never;
+        if (lists) calls.emitList();
 
-        for (int i = 0; i < l; i++) {
-            TaggedFunctionName f = functionsToCall[i];
-            Arm arm = arms[i];
+        for (int i = 0; i < arms.size(); i++) {
+            Arm arm = arms.get(i);
             if (arm.never) continue;
-
-            boolean last_case = i == l-1;
-
 
             /* Trust the static checker; no need to verify
              * applicability of the last one.
              * Also, static parameters will be provided by static checker for the last one
              */
+            boolean last_case = i == arms.size() - 1 && !calls.callsPrincipal;
+            calls.emitArm(arm, functionsToCall.get(i), declarations.get(i), last_case);
+        }
+        if (calls.callsPrincipal) calls.emitPrincipal();
+    }
+
+    /*
+     * Writes the arms of this set's dispatch method: where it has the values of a call, how each
+     * arm tests them, and how it hands them to its declaration.
+     */
+    private final class ArmCalls {
+        private final MethodVisitor mv;
+        /* The local of the first value beside the receiver, and the number of them, each a JVM parameter. */
+        private final int first, count;
+        /* The type of each value, a functional method's self among them. */
+        private final List<Type> taken;
+        /* The place of the principal member's varargs array among the count parameters; -1 where it has none. */
+        final int array;
+        /* Whether the method ends with the call of that member, which takes what the method took. */
+        final boolean callsPrincipal;
+        /* Locals: the values as one array, where their number is only known at a run, a counter, and the first free one. */
+        private final int list, counter, free;
+
+        ArmCalls(MethodVisitor mv) {
+            this.mv = mv;
+            first = firstArg();
+            int parameters = Flatten.parameterCount(getSignature(selfIndex()));
+            count = parameters - (firstOwnStaticParam() == 1 && templateStaticParams() != null ? 1 : 0);
+            List<Type> domain = overloadedDomain();
+            Type only = domain.size() == 1 ? domain.get(0) : null;
+            if (only instanceof TupleType && count != 1) {
+                /* A member's parameter of a tuple type is its elements, one JVM parameter each. */
+                taken = new ArrayList<Type>();
+                for (Type e : ((TupleType) only).getElements())
+                    taken.add(STypesUtil.insertStaticParams(e, only.getInfo().getStaticParams()));
+            } else
+                taken = domain;
+            array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
+            callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
+            list = parameters + 1;
+            counter = list + 1;
+            free = counter + 1;
+        }
+
+        /* The place of self in what run takes, which is f or the closure that a call of f reaches; NO_SELF where it takes none. */
+        private int receiver(boolean closure) {
+            return closure ? 0 : selfIndex();
+        }
+
+        /*
+         * The arms for the member f, one for each way in which this method can have the values
+         * that f takes; run is f, or the closure that they call for a generic method.
+         */
+        List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
+            boolean closure = run != f;
+            Signature signature = signature(run, f);
+            Type varargs = signature.varargsType().unwrap(null);
+            List<Type> asked = new ArrayList<Type>(signature.parameterTypes());
+            if (receiver(closure) != Naming.NO_SELF) asked.remove(receiver(closure));
+            int least = asked.size();
+            /* A closure takes self beside the others, so it takes no value as the tuple of them. */
+            boolean fits = varargs != null ? !oneCanBeMore() : !closure || least == count || least == 1 && asked.get(0) instanceof TupleType;
+            if (array < 0 && fits)
+                return Useful.list(arm(run, f, signature, dispatched, null));
+            /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
+            List<Arm> arms = new ArrayList<Arm>();
+            if (varargs == null) {
+                Type only = least == 1 ? asked.get(0) : null;
+                int n = only instanceof TupleType ? ((TupleType) only).getElements().size() : least;
+                if (n >= array) arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false, free)));
+                return arms;
+            }
+            /* Of the further values each finds the static arguments that the first one has found. */
+            int n = Math.max(array, least);
+            boolean generic = staticParametersOf(run.tagF) != null;
+            for (int more = 0; more < (generic ? 2 : 1); more++)
+                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false, free)));
+            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true, free)));
+            return arms;
+        }
+
+        /* Whether this method takes one value that can be a tuple, or (). */
+        private boolean oneCanBeMore() {
+            return count == 1 && taken.size() == 1 && Signature.canHoldTuple(taken.get(0));
+        }
+
+        /* What the member f of this set asks of a call. */
+        private Arm arm(final TaggedFunctionName run, TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed) {
+            boolean closure = run != f;
+            List<Type> values = new ArrayList<Type>(taken);
+            if (selfIndex() != Naming.NO_SELF) values.remove(selfIndex());
+            if (listed != null) {
+                List<Type> each = new ArrayList<Type>();
+                for (int i = 0; i < listed.count; i++)
+                    each.add(array < 0 ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
+                values = each;
+            }
+            // the type of a closure's self is the value's to tell
+            if (receiver(closure) != Naming.NO_SELF) values.add(receiver(closure), closure || listed != null ? null : taken.get(selfIndex()));
+            /* The declaration that the static call chose runs at the call's static arguments. */
+            List<StaticArg> at = closure || templateStaticParams() == null || !f.equals(principalMember)
+                ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
+            return new Arm(dispatched, run.getF(), signature, staticParametersOf(run.getF()), values, at, closure ? Naming.NO_SELF : selfIndex(),
+                           new Arm.SelfTypes() {
+                               public TraitType selfType(Method closure) {
+                                   return atItsOperators(closure, NodeFactory.makeTraitTypeFromParams(declaringTrait(closure),
+                                                                                                      closure.traitStaticParameters()));
+                               }
+                           },
+                           new F<StaticParam, StaticArg>() {
+                               public StaticArg apply(StaticParam sp) {
+                                   return calledWith(run, sp);
+                               }
+                           }, argumentsWritten, listed);
+        }
+
+        /* Makes the array of the values from the varargs array and the values before it, or from the one value. */
+        void emitList() {
+            if (array < 0) {
+                mv.visitVarInsn(Opcodes.ALOAD, first);
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + Naming.internalToDesc(NamingCzar.internalObject) + ")" + LIST_DESC);
+                mv.visitVarInsn(Opcodes.ASTORE, list);
+            } else
+                CodeGen.emitValuesOfArray(mv, varargsOf(principalMember.tagF), first, array, list, counter, principalMember.tagA);
+        }
+
+        /* The local of the value that the arm's test j is of. */
+        private int local(Arm arm, int j, boolean closure) {
+            int self = receiver(closure);
+            return j == self ? 0 : (arm.listed != null ? arm.listed.first : first) + (self != Naming.NO_SELF && j > self ? j - 1 : j);
+        }
+
+        private void loadFromList(int index, int local) {
+            mv.visitVarInsn(Opcodes.ALOAD, list);
+            if (index < 0) mv.visitVarInsn(Opcodes.ILOAD, counter); else mv.visitLdcInsn(index);
+            mv.visitInsn(Opcodes.AALOAD);
+            mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.ANY_TYPE_CLASS);
+            mv.visitVarInsn(Opcodes.ASTORE, local);
+        }
+
+        void emitArm(Arm arm, TaggedFunctionName f, TaggedFunctionName declaration, boolean last_case) {
             // Will need lookahead for the next one.
-            Label lookahead = new Label();
+            Label lookahead = new Label(), again = new Label();
 
             // if this was a generic method that needs inference, we need to include the receiver argument
             // in the inference even if the firstArgIndex is 1 so that we can include it in inference
             // and dispatch
             //KBN-WIP is there a cleaner way to do this?
             /* A generic method's closure takes self first and then the other arguments, wherever its declaration has self. */
-            boolean closure = f != specificDispatchOrder[i];
+            boolean closure = f != declaration;
             int self = closure ? Naming.NO_SELF : selfIndex();
-            int offset = (arm.elements || !closure) ? firstArgIndex : 0; 
+            Arm.Listed listed = arm.listed;
+
+            if (listed != null) {
+                mv.visitVarInsn(Opcodes.ALOAD, list);
+                mv.visitInsn(Opcodes.ARRAYLENGTH);
+                mv.visitLdcInsn(listed.count);
+                mv.visitJumpInsn(listed.open ? Opcodes.IF_ICMPLT : Opcodes.IF_ICMPNE, lookahead);
+                for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, listed.first + j);
+                if (listed.open) {
+                    mv.visitLdcInsn(listed.count - 1);
+                    mv.visitVarInsn(Opcodes.ISTORE, counter);
+                    mv.visitLabel(again);
+                    loadFromList(-1, listed.first + listed.count - 1);
+                }
+            }
 
             if (arm.isInferred() || !last_case)
                 for (int j = 0; j < arm.tests.length; j++) {
                     // Load actual parameter
                     if (j != self) {
-                        mv.visitVarInsn(Opcodes.ALOAD, closure ? j : argumentLocal(j, offset));
+                        mv.visitVarInsn(Opcodes.ALOAD, local(arm, j, closure));
                         arm.tests[j].emitInstanceOf(mv, lookahead, true);
                     }
                 }
 
-            
             if (arm.isInferred()) emitStaticArguments(mv, arm, lookahead);
             if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
+
+            if (listed != null && listed.open) {
+                mv.visitIincInsn(counter, 1);
+                mv.visitVarInsn(Opcodes.ILOAD, counter);
+                mv.visitVarInsn(Opcodes.ALOAD, list);
+                mv.visitInsn(Opcodes.ARRAYLENGTH);
+                mv.visitJumpInsn(Opcodes.IF_ICMPLT, again);
+            }
 
             //Runtime inference for some cases
             List<StaticParam> staticParams = arm.isInferred() ? staticParametersOf(f.getF()) : null;
             if (staticParams != null) {
-                //load instance cache table to avoid classloader when possible
-                String tableName = this.generateClosureTableName(specificDispatchOrder[i]); //use original function for table name
-                String tableOwner = this.generateClosureTableOwner(specificDispatchOrder[i]);
-                mv.visitFieldInsn(Opcodes.GETSTATIC, tableOwner, tableName, Naming.CACHE_TABLE_DESC);
-                
-                //load template class name
-                mv.visitLdcInsn(entry(specificDispatchOrder[i], null).templateClass());
-                
-                String ic_sig;
-                if (staticParams.size() > 6) { //use an array
-                   //load the function: RThelpers.loadClosureClass:(BAlongTree,String,RTTI[])
-                   String paramList = Naming.CACHE_TABLE_DESC + NamingCzar.descString + Naming.RTTI_CONTAINER_ARRAY_DESC;
-                   ic_sig = Naming.makeMethodDesc(paramList, Naming.internalToDesc(NamingCzar.internalObject));
-                   
-                   mv.visitLdcInsn(staticParams.size());
-                   mv.visitTypeInsn(Opcodes.ANEWARRAY, Naming.RTTI_CONTAINER_TYPE);
-                   
-                   //dup array enough times to store RTTIs into it  //know need at least 6 more
-                   mv.visitInsn(Opcodes.DUP);  //first one to get arrays as top two elts on stack
-                   
-                   for (int numDups = staticParams.size()-1; numDups > 0; numDups = numDups/2) mv.visitInsn(Opcodes.DUP2);
-                   if (staticParams.size() % 2 == 0) mv.visitInsn(Opcodes.DUP);  //if even, started halving with an odd number, so needs one last
-                   
-                   //store parameters into array
-                   for(int k = 0; k < staticParams.size(); k++) {
-                       int index = arm.argument(k);
-                       mv.visitLdcInsn(k); //index is the static param number
-                       mv.visitVarInsn(Opcodes.ALOAD, index);
-                       mv.visitInsn(Opcodes.AASTORE);                       
-                   }
-                   
-                   //array left on stack
-                   
-                } else {
-                    //load the function: RTHelpers.loadClosureClass:(BAlongTree,(String,RTTI)^n)Object
-                    ic_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, staticParams.size(), 
-                        Naming.RTTI_CONTAINER_TYPE, 
-                        Naming.internalToDesc(NamingCzar.internalObject));
-                    
-                    //load parameter RTTIs
-                    for(int k = 0; k < staticParams.size(); k++) {
-                        int index = arm.argument(k);
-                        mv.visitVarInsn(Opcodes.ALOAD, index);                      
-                    }
-                    
-                }
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", ic_sig);
-                
+                emitClosure(arm, declaration, staticParams);
+
                 //cast to object arrow
                 /* A member whose one parameter is a tuple takes the tuple's elements, one
                  * parameter each, as its closure's apply does: the arm passes the elements, of
                  * the tuple that this dispatch method takes as one value (Arm.whole), or as it
                  * takes them (Arm.elements), as the plain arm below does. */
-                int numParams = f.getParameters().size();
-                if (arm.whole != null)
-                    numParams = arm.whole.getElements().size();
-                else if (arm.elements)
-                    numParams = arm.tests.length;
-                String objectAbstractArrow = NamingCzar.objectAbstractArrowTypeForNParams(numParams);
-                InstantiatingClassloader.generalizedCastTo(mv, objectAbstractArrow);
-                
-                //if a method parameters converted
-                //loadThisForMethods(mv);
-                
+                boolean together = closure && arm.elements;
+                int numParams = arm.whole != null ? arm.whole.getElements().size() : together ? 2 : arm.varargs != null ? arm.plain + 1 : arm.tests.length;
+                InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.objectAbstractArrowTypeForNParams(numParams));
+
                 //load parameters
-                for (int j = 0; j < arm.tests.length; j++) {
+                for (int j = 0; j < (together ? 1 : arm.plain); j++) {
                     // Load actual parameter
-                    if (j != self) {
-                        mv.visitVarInsn(Opcodes.ALOAD, j ); // DRC back this out+ one_if_method_closure); // + firstArgIndex); KBN if a method, parameters already converted
+                    if (j != self && numParams > 0) {
+                        mv.visitVarInsn(Opcodes.ALOAD, local(arm, j, closure));
                         //no cast needed here - done by apply method
                         if (arm.whole != null)
                             pushUntypedTupleElements(mv, numParams);
                     }
                 }
-                
+                if (together) {
+                    emitValues(arm, 1, closure);
+                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "tuple", "(" + LIST_DESC + ")" + Naming.internalToDesc(NamingCzar.internalObject));
+                }
+                if (arm.varargs != null) emitVarargs(arm, f, closure);
+
                 //call apply method
                 String objectArrow = NamingCzar.objectArrowTypeForNParams(numParams);
                 String applySig = InstantiatingClassloader.jvmSignatureForNTypes(numParams, NamingCzar.internalObject, Naming.internalToDesc(NamingCzar.internalObject));
                 mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, objectArrow, Naming.APPLY_METHOD, applySig);
-                
+
                 armAnswers(mv, f, null);
             } else {
-            
+
                 //no inferences needed
                 loadThisForMethods(mv);
-    
-                int loaded = f.tagF instanceof VarargsExpansion ?
-                    ((VarargsExpansion) f.tagF).plainCount() :
-                    arm.whole != null && arm.whole.getElements().isEmpty() ? 0 : arm.tests.length;
+
+                int loaded = arm.whole != null && arm.whole.getElements().isEmpty() ? 0 : arm.plain;
                 for (int j = 0; j < loaded; j++) {
                     // Load actual parameter
                     if (j != self) {
-                        mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
+                        mv.visitVarInsn(Opcodes.ALOAD, local(arm, j, closure));
                         InstantiatingClassloader.generalizedCastTo(mv, arm.tests[j].fullname);
                         if (arm.whole != null)
                             CodeGen.pushTupleElements(mv, arm.tests[j].fullname);
                     }
                 }
-           
-                if (f.tagF instanceof VarargsExpansion)
-                    armCallsVarargsDeclaration(mv, f, firstArgIndex);
-                else if (arm.instance != null)
+                if (arm.varargs != null) emitVarargs(arm, f, closure);
+
+                if (arm.instance != null)
                     entry(f, arm.instance).call(mv);
                 else
                     invokeParticularMethod(mv, f);
                 armAnswers(mv, f, armResult(f, arm.instance));
             }
 
-            if (lookahead != null)
-                mv.visitLabel(lookahead);
+            mv.visitLabel(lookahead);
+        }
+
+        /* Pushes the closure of the arm's generic declaration at the static arguments found. */
+        private void emitClosure(Arm arm, TaggedFunctionName declaration, List<StaticParam> staticParams) {
+            //load instance cache table to avoid classloader when possible
+            String tableName = generateClosureTableName(declaration); //use original function for table name
+            String tableOwner = generateClosureTableOwner(declaration);
+            mv.visitFieldInsn(Opcodes.GETSTATIC, tableOwner, tableName, Naming.CACHE_TABLE_DESC);
+
+            //load template class name
+            mv.visitLdcInsn(entry(declaration, null).templateClass());
+
+            String ic_sig;
+            if (staticParams.size() > 6) { //use an array
+               //load the function: RThelpers.loadClosureClass:(BAlongTree,String,RTTI[])
+               String paramList = Naming.CACHE_TABLE_DESC + NamingCzar.descString + Naming.RTTI_CONTAINER_ARRAY_DESC;
+               ic_sig = Naming.makeMethodDesc(paramList, Naming.internalToDesc(NamingCzar.internalObject));
+
+               mv.visitLdcInsn(staticParams.size());
+               mv.visitTypeInsn(Opcodes.ANEWARRAY, Naming.RTTI_CONTAINER_TYPE);
+
+               //dup array enough times to store RTTIs into it  //know need at least 6 more
+               mv.visitInsn(Opcodes.DUP);  //first one to get arrays as top two elts on stack
+
+               for (int numDups = staticParams.size()-1; numDups > 0; numDups = numDups/2) mv.visitInsn(Opcodes.DUP2);
+               if (staticParams.size() % 2 == 0) mv.visitInsn(Opcodes.DUP);  //if even, started halving with an odd number, so needs one last
+
+               //store parameters into array
+               for(int k = 0; k < staticParams.size(); k++) {
+                   int index = arm.argument(k);
+                   mv.visitLdcInsn(k); //index is the static param number
+                   mv.visitVarInsn(Opcodes.ALOAD, index);
+                   mv.visitInsn(Opcodes.AASTORE);
+               }
+
+               //array left on stack
+
+            } else {
+                //load the function: RTHelpers.loadClosureClass:(BAlongTree,(String,RTTI)^n)Object
+                ic_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(Naming.CACHE_TABLE_TYPE + ";L" + NamingCzar.internalString, staticParams.size(),
+                    Naming.RTTI_CONTAINER_TYPE,
+                    Naming.internalToDesc(NamingCzar.internalObject));
+
+                //load parameter RTTIs
+                for(int k = 0; k < staticParams.size(); k++) {
+                    int index = arm.argument(k);
+                    mv.visitVarInsn(Opcodes.ALOAD, index);
+                }
+
+            }
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "loadClosureClass", ic_sig);
+        }
+
+        /*
+         * Pushes the array of the arm's varargs parameter, of the values after its plain ones, in
+         * order (functions.tex, section "Function Applications").
+         */
+        private void emitVarargs(Arm arm, TaggedFunctionName f, boolean closure) {
+            int more = arm.tests.length - arm.plain;
+            boolean open = arm.listed != null && arm.listed.open;
+            if (!open && !arm.names(arm.varargs)) {
+                int[] slots = new int[more];
+                for (int j = 0; j < more; j++) slots[j] = local(arm, arm.plain + j, closure);
+                CodeGen.emitVarargsArray(mv, arm.varargs, slots, f.tagA);
+                return;
+            }
+            mv.visitLdcInsn(CodeGen.varargsFactory(f.tagA, arm.varargs));
+            emitDescriptor(mv, arm.varargs, arm);
+            if (arm.listed != null) {
+                mv.visitVarInsn(Opcodes.ALOAD, list);
+                mv.visitLdcInsn(arm.plain - (receiver(closure) != Naming.NO_SELF ? 1 : 0));
+            } else {
+                emitValues(arm, arm.plain, closure);
+                mv.visitLdcInsn(0);
+            }
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "varargsArray",
+                               "(" + NamingCzar.descString + Naming.RTTI_CONTAINER_DESC + LIST_DESC + "I)" + Naming.internalToDesc(NamingCzar.internalObject));
+            if (!arm.isInferred())
+                InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(NamingCzar.varargsParamType(arm.varargs), ifNone, Flatten.Role.CAST_TARGET));
+        }
+
+        /* Pushes the array of the arm's values from the one at place from. */
+        private void emitValues(Arm arm, int from, boolean closure) {
+            mv.visitLdcInsn(arm.tests.length - from);
+            mv.visitTypeInsn(Opcodes.ANEWARRAY, NamingCzar.internalObject);
+            for (int j = from; j < arm.tests.length; j++) {
+                mv.visitInsn(Opcodes.DUP);
+                mv.visitLdcInsn(j - from);
+                mv.visitVarInsn(Opcodes.ALOAD, local(arm, j, closure));
+                mv.visitInsn(Opcodes.AASTORE);
+            }
+        }
+
+        /* The call of the principal member, which takes what the method took. */
+        void emitPrincipal() {
+            TaggedFunctionName f = principalMember;
+            List<StaticArg> at = templateStaticParams() == null ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
+            loadThisForMethods(mv);
+            for (int j = 0; j < count; j++) mv.visitVarInsn(Opcodes.ALOAD, first + j);
+            if (at != null) entry(f, at).call(mv); else invokeParticularMethod(mv, f);
+            armAnswers(mv, f, armResult(f, at));
         }
     }
 
-    /* What the member f of this set asks of a call; run is f, or the closure that the arm calls for a generic method. */
-    private Arm arm(final TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
-        boolean closure = run != f;
-        List<Type> taken = overloadedDomain();
-        if (closure) {
-            // self comes first, whose type the value tells
-            if (selfIndex() != Naming.NO_SELF) taken.remove(selfIndex());
-            taken.add(0, null);
-        }
-        /* The declaration that the static call chose runs at the call's static arguments. */
-        List<StaticArg> at = closure || templateStaticParams() == null || !f.equals(principalMember)
-            ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
-        return new Arm(dispatched, run.getF(), signature(run, f), staticParametersOf(run.getF()), taken, at, closure ? Naming.NO_SELF : selfIndex(),
-                       new Arm.SelfTypes() {
-                           public TraitType selfType(Method closure) {
-                               return atItsOperators(closure, NodeFactory.makeTraitTypeFromParams(declaringTrait(closure),
-                                                                                                  closure.traitStaticParameters()));
-                           }
-                       },
-                       new F<StaticParam, StaticArg>() {
-                           public StaticArg apply(StaticParam sp) {
-                               return calledWith(run, sp);
-                           }
-                       }, argumentsWritten);
+    private static final String LIST_DESC = "[Ljava/lang/Object;";
+
+    /* The type of the elements of f's varargs parameter, null where it has none. */
+    private static Type varargsOf(Functional f) {
+        List<Param> ps = f.parameters();
+        return ps.isEmpty() || !NodeUtil.isVarargsParam(ps.get(ps.size() - 1)) ? null : ps.get(ps.size() - 1).getVarargsType().unwrap();
     }
 
     /** What the member f of this set takes, over the static parameters of run, which is f, or the closure of a generic method. */
     protected Signature signature(TaggedFunctionName run, TaggedFunctionName f) {
-        Functional declared = run.tagF instanceof VarargsExpansion ? ((VarargsExpansion) run.tagF).declared() : run.tagF;
-        return Signature.of(declared).get();
+        return Signature.of(run.tagF).get();
     }
 
     /* Goes to otherwise where a condition of the arm's where clause does not hold at the static arguments found. */
@@ -1741,8 +1838,6 @@ members.get(0) + "\n" +
             TaggedFunctionName f) {
         int i = firstArgIndex;
         List<Param> params = f.getParameters();
-        if (f.tagF instanceof VarargsExpansion)
-            params = params.subList(0, ((VarargsExpansion) f.tagF).plainCount());
         
         for (Param p : params) {
             mv.visitVarInsn(Opcodes.ALOAD, i);
@@ -1757,27 +1852,8 @@ members.get(0) + "\n" +
         if (CodeGenerationPhase.debugOverloading >= 3)
             System.err.println("Emitting call " + f.tagF + " " + entry(f, null));
 
-        if (f.tagF instanceof VarargsExpansion)
-            armCallsVarargsDeclaration(mv, f, firstArgIndex);
-        else
-            invokeParticularMethod(mv, f);
+        invokeParticularMethod(mv, f);
         armAnswers(mv, f, armResult(f, null));
-    }
-
-    /*
-     * The branch of a varargs declaration, its plain arguments on the stack: the
-     * further arguments, this dispatch method's parameters after the plain ones,
-     * become the declaration's varargs array, in order, and the declaration is
-     * called at its own signature (functions.tex, section "Function Applications").
-     */
-    private void armCallsVarargsDeclaration(MethodVisitor mv, TaggedFunctionName f, int firstArgIndex) {
-        VarargsExpansion ve = (VarargsExpansion) f.tagF;
-        int p = ve.plainCount();
-        int[] slots = new int[paramCount - p];
-        for (int j = 0; j < slots.length; j++)
-            slots[j] = firstArgIndex + p + j;
-        CodeGen.emitVarargsArray(mv, ve.elementType(), slots, f.tagA);
-        invokeParticularMethod(mv, new TaggedFunctionName(f.tagA, ve.declared()));
     }
 
     /*
@@ -1845,7 +1921,7 @@ members.get(0) + "\n" +
                 com.sun.fortress.scala_src.typechecker.OverloadingChecker$.MODULE$.boundedStaticParameters(fu, true);
             if (lsp.size() > 0)
                 params = lsp;
-        } else if (fu instanceof DeclaredMethod) {
+        } else if (fu instanceof DeclaredMethod || fu instanceof Constructor) {
             List<StaticParam> lsp = Signature.boundedParameters(fu);
             if (lsp.size() > 0)
                 params = lsp;
@@ -1853,8 +1929,6 @@ members.get(0) + "\n" +
             List<StaticParam> lsp = fu.staticParameters();
             if (lsp.size() > 0)
                 params = lsp;
-        } else if (fu instanceof Constructor) {
-            throw new CompilerError("Unimplemented arm of jvm signature " + fu);
         } else {
             throw new CompilerError("Unexpected subtype of FunctionalMethod " + fu);
         }
@@ -1948,12 +2022,6 @@ members.get(0) + "\n" +
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
         
         if (entry.isTemplate()) {
-            for (TaggedFunctionName f : lessSpecificThanSoFar) {
-                List<Param> ps = f.getParameters();
-                if (!ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1)))
-                    throw new CompilerError(f.getF().getSpan(), "Can't compile a varargs declaration with static parameters yet " +
-                                            "beside another declaration of its name of as many parameters");
-            }
             // If we have static arguments, then our caller must be
             // invoking us by instantiating a closure class and then
             // calling its apply method.  Thus we need to make sure
@@ -1969,7 +2037,7 @@ members.get(0) + "\n" +
                     null, // signature, // depends on generics, I think
                     getExceptions()); // exceptions);
         
-        generateBody(mv, 0);
+        generateBody(mv);
         
         if (entry.isTemplate()) {
             InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cv);
@@ -1977,11 +2045,11 @@ members.get(0) + "\n" +
         }
     }
 
-    protected void generateBody(MethodVisitor mv, int one_if_method_closure) {
+    protected void generateBody(MethodVisitor mv) {
         mv.visitCode();
      //   Label fail = new Label();
 
-        generateCall(mv, firstArg(), one_if_method_closure); // Guts of overloaded method
+        generateCall(mv); // Guts of overloaded method
 
         // Emit failure case
 //        mv.visitLabel(fail);
@@ -1992,7 +2060,7 @@ members.get(0) + "\n" +
                            NamingCzar.miscCodegen, NamingCzar.matchFailure, NamingCzar.errorReturn);
         mv.visitInsn(Opcodes.ATHROW);
 
-        mv.visitMaxs(getParamCount(), getParamCount()); // autocomputed
+        mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter); // autocomputed
         mv.visitEnd();
     }
 
@@ -2041,6 +2109,7 @@ members.get(0) + "\n" +
      * below it: these are the members at or below principal whose parameter at
      * each assumed position takes the assumed type, and whose parameter at each
      * other position the static type does not exclude, principal among them.
+     * One argument can be the tuple of the parameters that a member below takes.
      * Answers null where a member below principal has static parameters, whose
      * instances this does not read.
      */
@@ -2049,9 +2118,12 @@ members.get(0) + "\n" +
         Set<TaggedFunctionName> result = new HashSet<TaggedFunctionName>();
         for (TaggedFunctionName g : membersAtOrBelow(principal)) {
             if (g != principal && staticParametersOf(g.tagF) != null) return null;
-            boolean takes = true;
-            for (int j = 0; takes && j < paramCount; j++) {
-                Type p = oa.getParamType(g.tagF, j);
+            Signature signature = signature(g, g);
+            List<Reading> readings = signature.readingsOf(assumed.size());
+            boolean oneByOne = !readings.isEmpty() && !readings.get(0).whole();
+            boolean takes = oneByOne || assumed.size() == 1;
+            for (int j = 0; takes && j < assumed.size(); j++) {
+                Type p = oneByOne ? readings.get(0).typeList().get(j) : signature.domain();
                 if (assumed.get(j) != null)
                     takes = ta.lteq(assumed.get(j), p);
                 else if (others.get(j) != null)
@@ -2088,41 +2160,34 @@ members.get(0) + "\n" +
         return among;
     }
 
+    /** The local of a dispatch method that holds the first value beside the receiver. */
     protected int firstArg() {
         return 0;
     }
 
-    /**
-     * The local of a dispatch method that holds the argument at place j of a
-     * member's parameters, where the argument at place 0 is in the local first.
-     */
-    protected int argumentLocal(int j, int first) {
-        return j + first;
-    }
-
     static public class Local extends AmongApis {
-        public Local(final APIName apiname, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<Functional> defs, int n) {
+        public Local(final APIName apiname, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<Functional> defs) {
             super(apiname, name, ta, Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
 
                 @Override
                 public TaggedFunctionName apply(Functional f) {
                     return new TaggedFunctionName(apiname, f);
                 }
-            }), n);
+            }));
         }
 
     }
 
     static public abstract class Factory {
-        abstract public OverloadSet make(final APIName apiname, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<Functional> defs, int n);
+        abstract public OverloadSet make(final APIName apiname, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<Functional> defs);
     }
     
     static public final Factory localFactory = new Factory() {
 
         @Override
         public OverloadSet make(APIName apiname, IdOrOpOrAnonymousName name,
-                TypeAnalyzer ta, Set<Functional> defs, int n) {
-            return new Local(apiname, name, ta, defs, n);
+                TypeAnalyzer ta, Set<Functional> defs) {
+            return new Local(apiname, name, ta, defs);
         }
         
     };
@@ -2156,7 +2221,7 @@ members.get(0) + "\n" +
 
         @Override
         public OverloadSet make(APIName apiname, IdOrOpOrAnonymousName name,
-                TypeAnalyzer ta, Set<Functional> defs, int n) {
+                TypeAnalyzer ta, Set<Functional> defs) {
             
             /* The member that names the set and places self: the first in MEMBER_ORDER.  The
              * first of defs, which iterates in the order of the identity hashes, named a trait's
@@ -2179,7 +2244,7 @@ members.get(0) + "\n" +
 
             }
             
-            return new ForTraitOrObject(apiname, name, ta, defs, null, n, self_index, cnb, call, cg);
+            return new ForTraitOrObject(apiname, name, ta, defs, null, self_index, cnb, call, cg);
         }
         
     };
@@ -2199,7 +2264,7 @@ members.get(0) + "\n" +
         
         ForTraitOrObject(
                 final APIName apiname, IdOrOpOrAnonymousName name,
-                TypeAnalyzer ta, Set<Functional> defs, OverloadSet parent, int n,
+                TypeAnalyzer ta, Set<Functional> defs, OverloadSet parent,
                 int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
             super(apiname, name, ta, new MemberOracle(cg.amongMembers()), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
 
@@ -2207,7 +2272,7 @@ members.get(0) + "\n" +
                 public TaggedFunctionName apply(Functional f) {
                     return new TaggedFunctionName(apiname, f);
                 }
-            }), null, n);
+            }), null);
             
             selfIndex = self_index;
             this.cnb = cnb;
@@ -2219,10 +2284,10 @@ members.get(0) + "\n" +
                 IdOrOpOrAnonymousName name,
                 TypeAnalyzer ta,
                 Set<TaggedFunctionName> childLSTSF,
-                OverloadSet parent, int paramCount,
+                OverloadSet parent,
                 boolean this_disambiguates_the_erasure,
                 int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
-            super(ifNone, name, ta, new MemberOracle(cg.amongMembers()), childLSTSF, null, paramCount);
+            super(ifNone, name, ta, new MemberOracle(cg.amongMembers()), childLSTSF, null);
             selfIndex = self_index;
             this.cnb = cnb;
             this.call = call;
@@ -2230,7 +2295,7 @@ members.get(0) + "\n" +
         }
 
         protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
-            OverloadSet subset = new ForTraitOrObject(ifNone, name, ta, childLSTSF, parent, paramCount, true, selfIndex, cnb, call, cg);
+            OverloadSet subset = new ForTraitOrObject(ifNone, name, ta, childLSTSF, parent, true, selfIndex, cnb, call, cg);
             subset.principalMember = _principalMember;
             subset.overloadNames = parent.overloadNames;
             return subset;
@@ -2245,23 +2310,15 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ALOAD, 0);
         }
 
-        protected int firstArg() {
-            return selfIndex() == Naming.NO_SELF ? 1 : 0;
-        }
-        
         /**
          * The dispatch method of a functional method is a method of the
          * receiver's class: self is the receiver, in local 0, and the other
          * arguments follow in their order, without self, as a functional
-         * method's own body takes them.  So an argument before self's place is
-         * in the local after its place, and one after self's place in the
-         * local at its place.
+         * method's own body takes them.
          */
         @Override
-        protected int argumentLocal(int j, int first) {
-            if (selfIndex != Naming.NO_SELF && j < selfIndex)
-                return j + 1;
-            return j + first;
+        protected int firstArg() {
+            return 1;
         }
         
         @Override
@@ -2324,7 +2381,8 @@ members.get(0) + "\n" +
                     cg.generateGenericMethodClosureFinder(slot(f), Naming.cacheTableName(slot(f)), template,
                             in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
                 }
-            } else if (cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
+            } else if ((principalMember != null || takeOneNumberOfValues()) &&
+                       cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
                 /* Not a subset whose declarations no slot has together, nor one whose method the superclass has. */
                 MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, // access,
                         NodeUtil.nameSuffixString(name), // name,
@@ -2332,17 +2390,23 @@ members.get(0) + "\n" +
                         null, // signature, // depends on generics, I think
                         getExceptions()); // exceptions);
 
-                generateBody(mv, 0);
+                generateBody(mv);
             }
         }
         
+        private boolean takeOneNumberOfValues() {
+            Set<Integer> numbers = new HashSet<Integer>();
+            for (TaggedFunctionName f : lessSpecificThanSoFar) numbers.add(varargsOf(f.tagF) != null ? -1 : f.getParameters().size());
+            return numbers.size() == 1 && !numbers.contains(-1);
+        }
+
         /* Writes the class of the dispatch method of the set s, whose principal member is generic. */
         private String writeTemplate(final OverloadSet s) {
             return cg.generateGenericFunctionClass(s.entry(null), new CodeGen.GenericMethodBodyMaker() {
                 @Override
                 public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
                     MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
-                    s.generateBody(mv, 1);
+                    s.generateBody(mv);
                 }
             }, cg.traitOrObjectName);
         }
@@ -2560,20 +2624,20 @@ members.get(0) + "\n" +
 
         protected AmongApis(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, OverloadingOracle oa, 
                             Set<TaggedFunctionName> lessSpecificThanSoFar,
-                            OverloadSet parent, int paramCount) {
-            super(ifNone, name, ta, oa, lessSpecificThanSoFar, parent, paramCount);
+                            OverloadSet parent) {
+            super(ifNone, name, ta, oa, lessSpecificThanSoFar, parent);
         }
 
-        public AmongApis(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<TaggedFunctionName> defs, int n) {
-            super(name, ta, new OverloadingOracle(ta), defs, n, ifNone);
+        public AmongApis(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<TaggedFunctionName> defs) {
+            super(name, ta, new OverloadingOracle(ta), defs, ifNone);
         }
         
-        protected AmongApis(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<TaggedFunctionName> defs, OverloadSet parent, int n) {
-            super(ifNone, name, ta, new OverloadingOracle(ta), defs, parent, n);
+        protected AmongApis(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, Set<TaggedFunctionName> defs, OverloadSet parent) {
+            super(ifNone, name, ta, new OverloadingOracle(ta), defs, parent);
         }
 
 		protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
-            AmongApis subset = new AmongApis(ifNone, name, ta, new OverloadingOracle(ta), childLSTSF, parent, paramCount);
+            AmongApis subset = new AmongApis(ifNone, name, ta, new OverloadingOracle(ta), childLSTSF, parent);
             subset.principalMember = _principalMember;
             subset.overloadNames = parent.overloadNames;
             if (parent instanceof AmongApis)

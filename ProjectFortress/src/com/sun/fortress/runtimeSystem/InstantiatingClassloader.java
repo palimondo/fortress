@@ -57,7 +57,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
 
      public static final String IS_A = "isA";
 
-    private static final String CAST_TO = "castTo";
+    static final String CAST_TO = "castTo";
     public static final String TUPLE_TYPED_ELT_PFX = "e";
     public static final String TUPLE_OBJECT_ELT_PFX = "o";
     public static final String TUPLE_FIELD_PFX = "f";
@@ -1633,7 +1633,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
 
         final int n = Integer.parseInt(parameters.get(0));
         final String any_tuple_n = anyTupleName(n);
-        String[] superInterfaces = { any_tuple_n };
+        String[] superInterfaces = { any_tuple_n, Naming.runtimeValues + "TupleValue" };
         cw.visit( JVM_BYTECODE_VERSION,
                 Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
                 dename, null, super_type, superInterfaces);
