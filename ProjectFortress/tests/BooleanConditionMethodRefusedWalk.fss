@@ -1,0 +1,13 @@
+(* A method whose boolean condition is false at its object's static argument is refused at the call (trait-parameters.tex, section "Where Clauses"). *)
+component BooleanConditionMethodRefusedWalk
+export Executable
+
+object Flagged[\bool p\]()
+  plain(): String where { NOT p } = "plain"
+end
+
+said = Flagged[\true\]().plain()
+
+run() = println("FAIL: the refused initialiser above was accepted")
+
+end

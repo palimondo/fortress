@@ -1,0 +1,19 @@
+(* A boolean condition of a where clause is decided as a size condition is: a function, a method and a type are refused where it is false at the static arguments, and a call in a generic declaration is refused that does not state it (trait-parameters.tex, section "Where Clauses"). *)
+component BooleanConditionRefusedCompiled
+export Executable
+
+plain[\bool p\](): String where { NOT p } = "plain"
+object Flags[\bool p, bool q\]()
+  both(): String where { p AND q } = "both"
+end
+trait Off[\bool p\] where { NOT p } end
+
+open[\bool r\](): String = plain[\r\]()
+
+run(): () = do
+  println(plain[\true\]())
+  println(Flags[\true, false\]().both())
+  off: Off[\true\] = 1
+end
+
+end

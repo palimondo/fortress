@@ -1,0 +1,11 @@
+(* A function whose boolean condition is false at the static argument written at its call is refused there (trait-parameters.tex, section "Where Clauses"). *)
+component BooleanConditionFunctionRefusedWalk
+export Executable
+
+plain[\bool p\](): String where { NOT p } = "plain"
+
+said = plain[\true\]()
+
+run() = println("FAIL: the refused initialiser above was accepted")
+
+end

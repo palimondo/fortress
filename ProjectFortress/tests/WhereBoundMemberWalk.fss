@@ -1,4 +1,4 @@
-(* A member whose where clause constrains a static parameter of its trait or object, a type or a size, is missing from an instance at which the constraint fails, so an overload beside it, or the method that it overrides, runs there, and an abstract one asks for nothing; at any other instance it runs (trait-parameters.tex, section "Where Clauses"). *)
+(* A member whose where clause constrains a static parameter of its trait or object, a type, a size or a boolean, is missing from an instance at which the constraint fails, so an overload beside it, or the method that it overrides, runs there, and an abstract one asks for nothing; at any other instance it runs (trait-parameters.tex, section "Where Clauses"). *)
 component WhereBoundMemberWalk
 export Executable
 
@@ -43,6 +43,11 @@ object Bits[\nat b\]() extends Teller[\Plain\]
   size(): ZZ32 where { b > 0 } = 2
   kind[\U\](u: U): String where { b > 0 } = "sized"
 end
+object Flags[\bool p, bool q\]() extends Teller[\Plain\]
+  size(): ZZ32 where { NOT p } = 3
+  pick(a: Any): String = "any"
+  pick(a: ZZ32): String where { p AND q } = "both"
+end
 
 run(): () = do
     w = Holder[\Word\](Word)
@@ -60,6 +65,10 @@ run(): () = do
     assert(Bits[\0\]().size(), 0, "and where it fails")
     assert(Bits[\1\]().kind(1), "sized", "a method with static parameters of its own, where the size condition holds")
     assert(Bits[\0\]().kind(1), "any", "and the inherited one, where it fails")
+    assert(Flags[\false, true\]().size(), 3, "where a boolean condition holds")
+    assert(Flags[\true, true\]().size(), 0, "and where it fails")
+    assert(Flags[\true, true\]().pick(1), "both", "an overload, where a condition on two booleans holds")
+    assert(Flags[\true, false\]().pick(1), "any", "and where it fails")
     assert(w.asked(), "asked", "a method that implements an abstract one under the same constraint")
     assert(Silent.told(Plain), "any", "an object that does not have the abstract method")
     assert(w.mixed(Word, 1), "word", "a generic method, where its constraint holds")
