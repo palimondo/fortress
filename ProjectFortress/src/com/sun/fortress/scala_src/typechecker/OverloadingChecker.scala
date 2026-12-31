@@ -958,8 +958,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            var index = 1
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
-                                       val (f1, s1, thirds, returnAtOne) =
-                                         if (first.least.isDefined || second.least.isDefined) (first, second, signatures, false)
+                                       val (f1, s1, thirds) =
+                                         if (first.least.isDefined || second.least.isDefined) (first, second, signatures)
                                          else atOneParameter(first, second, signatures, isMethod)
                                        val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
                                       /* if (false) {
@@ -993,9 +993,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	      returnTypeCheck(name, first.returned, second.returned, oracle)
                                 	      returnTypeCheck(name, second.returned, first.returned, oracle)
                                        } else {
-                                	      val (fr, sr) = if (returnAtOne) (f1, s1) else (first, second)
-                                	      returnTypeCheck(name, fr, sr, oracle)
-                                	      returnTypeCheck(name, sr, fr, oracle)
+                                	      returnTypeCheck(name, f1, s1, oracle)
+                                	      returnTypeCheck(name, s1, f1, oracle)
                                        } 
                                }
                                  )
@@ -1045,10 +1044,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                   if p.self.isEmpty && takesOneTuple(p))
                                (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(va => {
                                  val before = errors
-                                 val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
+                                 val (f1, s1, thirds) = atOneParameter(va, p, signatures, isMethod)
                                  if (!validOverloading(f1, s1, thirds, isMethod, oracle))
                                    invalidOverloadingError(containingKindAndName, name, va.arrow, p.arrow)
-                                 else if (returnAtOne) {
+                                 else {
                                    returnTypeCheck(name, f1, s1, oracle)
                                    returnTypeCheck(name, s1, f1, oracle)
                                  }
@@ -1107,22 +1106,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * that admits no such tuple excludes it, as the count did. A dotted method whose one
      * parameter has the type Any, which holds every tuple and (), takes every call of the other
      * too, so that pair is read so as well (overloading.tex, "Applicability to Dotted Method
-     * Calls"; advanced/overloading.tex, "Subtype Rule"); since Any names no type parameter, the
-     * Return Type Rule reads it as answered here too, which the fourth element says, where
-     * beside a type parameter's type it reads the written pair. The third element is what the
-     * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
-     * number of parameters (declarationsAt), grouped as it is, so that one that declares the
-     * meet is found; else the signatures. Neither is a varargs declaration's signature: such a
-     * declaration is given at an expansion of it (the last loop of checkOverloading). */
+     * Calls"; advanced/overloading.tex, "Subtype Rule"). The Return Type Rule reads the pair as
+     * answered here, over the same instances, so that a type parameter that is returned is the
+     * tuple there. The third element is what the Meet Rule offers for the pair: where the pair is
+     * grouped, the declarations at the other's number of parameters (declarationsAt), grouped as
+     * it is, so that one that declares the meet is found; else the signatures. Neither is a
+     * varargs declaration's signature: such a declaration is given at an expansion of it (the
+     * last loop of checkOverloading). */
     private def atOneParameter(first: Declared,
                                second: Declared,
                                signatures: List[Declared],
                                isMethod: Boolean)
-                              : (Declared, Declared, List[Declared], Boolean) = {
-      def loneAny(s: Declared) = s.arrow.getDomain match {
-        case STupleType(_, List(_, _: AnyType), None, Nil) => true
-        case _ => false
-      }
+                              : (Declared, Declared, List[Declared]) = {
       def grouped(s: Declared): Option[Declared] = s.withDomains(a => a.getDomain match {
         case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
           Some(STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil))
@@ -1136,10 +1131,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def thirdsFor(other: Declared) =
         if (grouped(other).isEmpty) signatures
         else declarationsAt(signatures, other.size).map(atOne)
-      if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures, false)
-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
-      else (first, second, signatures, false)
+      if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures)
+      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second))
+      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first))
+      else (first, second, signatures)
     }
 
     /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
