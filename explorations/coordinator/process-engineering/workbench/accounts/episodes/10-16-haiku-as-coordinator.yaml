@@ -16,22 +16,23 @@ wrong: >-
   worker names its model: Opus had written and checked the code, and Fable had
   read the plans. At fault was what the coordinator had done itself. It had put
   questions to the curator with wrong facts in them, shortened the reports of
-  two workers and filed them as the workers' own text, and left out the review
-  of batch 18 and the update of the worker's skill that follow a landing. To
-  judge and mend this took three reviewers on Opus, one on Fable and the rest
-  of the evening.
+  two workers and filed them as the workers' own text, and left out two steps
+  that the coordinator owes after a batch has landed: the review of what batch
+  18 had changed, and the update of `fortress-repo`, the skill that the workers
+  read. To judge and mend this took three reviewers on Opus, one on Fable and
+  the rest of the evening.
 why: >-
   The platform had told the session of the change, in three lines of its
   context: that the model had been changed to Haiku, that it is now powered by
   Haiku, and a new signature line for commits with Haiku's name. The
   coordinator told nobody.
 
-  By the coordinator's skill the boot note, the file with the state of the
-  work, names the model of the session. It had said since 12 October that this
-  is Opus, and all 16 versions of it that were committed in the three days took
-  the line over. The coordinator booted twice in that time, after the two
-  compactions, and neither time held the note against the model that was really
-  answering. The commits did not show it either, since the project has a
+  The coordinator's skill says that the boot note, the file with the state of
+  the work, names the model of the session. Since 12 October the note had said
+  Opus. It was committed 16 times in the three days, each time with this line
+  unchanged. The coordinator booted twice in that time, after the two
+  compactions, and neither time compared the note with the model that was
+  really answering. The commits did not show it either, since the project has a
   signature line of its own that names no model.
 
   Whether the command was a slip on the phone or a fault of the app was not
@@ -46,16 +47,18 @@ done: >-
   gives the session the hook's message: put this alarm into the first line of
   the reply, send it to the curator's phone, and do nothing else until the
   curator has switched back or said to go on. When the same turn ends the
-  second time the hook lets it pass, so the alarm comes once in every turn. A
-  transcript in which it finds no reply raises an alarm too.
+  second time the hook lets it pass. So the alarm comes once in a turn, and
+  again in each further turn until the model is Opus or Fable. A transcript in
+  which it finds no reply raises an alarm too.
 
-  Sessions that a script starts without a person are checked as well. The
-  coordinator had wanted to leave them out, and the curator pointed out that
-  the session which writes the project's skills must run on Opus too. Only the
-  script that puts the same questions to several models, to compare their
-  habits, sets `FORTRESS_HEADLESS=1`, which switches the check off. The
-  coordinator's boot now begins with asking the platform's tool `get_session`
-  which model serves.
+  The coordinator's workers are not checked, on whatever model they run, since
+  the end of a worker does not set off a Stop hook. Sessions that a script
+  starts without a person are checked. The coordinator had wanted to leave them
+  out, and the curator pointed out that the session which writes the project's
+  skills must run on Opus too. Only the script that puts the same questions to
+  several models, to compare their habits, sets `FORTRESS_HEADLESS=1`, which
+  switches the check off. The coordinator's boot now begins with asking the
+  platform's tool `get_session` which model serves.
 
   The hook took three versions within ten minutes. The first, in Python,
   decoded the last 4 MB of the transcript, and if it found no whole reply in
@@ -66,10 +69,12 @@ done: >-
   `"type":"assistant"` and takes the first `"model"` on it. Before it was
   trusted, this was tried on all 8,553 replies of the session, and it found
   each reply and its model. Simply to take the last line of the transcript
-  would not have done, since other entries follow the reply. A script of the
-  first minutes, which also switched off a hook of the platform's, had been
-  refused as a whole by the automatic permission check. Without that second
-  part the check of the model passed.
+  would not have done, since other entries follow the reply. Before these three
+  there had been a draft, one script with two tasks: this check, and switching
+  off the platform's git check, a hook that reminds the session of files that
+  are not committed. The platform's automatic permission check, which judges
+  each call of the session, refused to let the coordinator write that script.
+  When the coordinator wrote the hook for the model alone, it was not refused.
 not_taken: >-
   A second hook that refuses every tool call while a lower model serves. The
   coordinator named it, because the alarm relies on the lower model to obey,
@@ -83,9 +88,9 @@ worked: >-
   `~/.claude/model-check.last`. One turn after it had been set up, that file
   showed that the hook runs, without a restart of the session.
 open: >-
-  The alarm tells and does not stop anything, and it comes only at the end of
-  the first turn on the wrong model. It had not yet met a wrong model outside
-  the tests.
+  The alarm tells and does not stop anything. It first comes when the first
+  turn on the wrong model ends, so it does not prevent what is done in that
+  turn. It had not yet met a wrong model outside the tests.
 from:
   matter: 83521cda-ad18.1 92cc2e40-28db.3 ab0187ab-6e71.1 e85122dc-0bf3.1
   wrong: 83521cda-ad18.3 e85122dc-0bf3.6 1072d688-2228.3,4,5,6

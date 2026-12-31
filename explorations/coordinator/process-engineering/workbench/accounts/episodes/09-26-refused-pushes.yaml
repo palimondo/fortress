@@ -1,9 +1,10 @@
 episode: >-
-  Pushes to `main` refused by the automatic permission check (auto mode), 26
-  September to 19 October: two workers whose briefs did not name the push that
-  they tried, and then the coordinator itself; a refused launch passed once the
-  curator's permission was quoted in its brief, and the exact push commands
-  became allow rules in the project's settings
+  Pushes to `main` and its two copies refused by the automatic permission check
+  (auto mode), 26 September to 19 October: once a worker's and once a batch
+  planner's, which their briefs had not named, and once the coordinator's own;
+  a refused launch passed once the curator's permission was quoted in its
+  brief, and the exact push commands became allow rules in the project's
+  settings
 when: 2026-09-26 to 2026-10-19
 matter: >-
   In auto mode a second model of the platform judges each call of the
@@ -15,26 +16,33 @@ matter: >-
   `git push origin main:blinded-fable`, the branch from which the platform
   rebuilds a lost container. The last two are copies of `main`.
 wrong: >-
-  Nearly ninety workers that the coordinator had launched by hand pushed `main`
-  in these weeks. The check refused two workers a push and another one a
-  commit, it refused the launch of one, and it refused a push of the
-  coordinator's own. Each refusal held up more than the one call.
+  In these weeks nearly ninety workers pushed `main`. The coordinator had
+  launched each of them itself, with the Agent tool and not by a workflow
+  script. The check refused a push three times: to a worker in the night of 26
+  September, to another worker on 17 October, and to the coordinator on 19
+  October. It also refused a third worker a commit, and the launch of a fourth.
+  Each refusal held up more than the one call.
 
   In the night of 26 September it refused a worker the push of its note. It
   refused another worker the commit of its note, and then all further runs of
-  its test programs, so that 8 of 22 were not run. The coordinator held back
-  its own pushes for five hours, until the curator was there to say yes, since
-  any push of `main` would have taken the refused commit along. At noon of the
-  same day it refused to launch a worker whose brief gave it the push commands.
+  its test programs, so that 8 of 22 were not run. The first worker's note was
+  committed on the local `main`, and any push of `main` would have published
+  this commit too, though its own push had been refused. So the coordinator
+  held back all its pushes for five hours, until the curator was there and said
+  to push everything. At noon of the same day the check refused to launch a
+  worker whose brief gave it the push commands.
 
-  On 17 October it refused a command with which the planner of a climb batch
-  pushed to all three branches. The planner then sent the push of `main` alone,
-  and 13 seconds after the refusal that passed. The two copies stayed behind,
-  since the project's skill said to try nothing a second time that was refused,
-  and the coordinator told the curator that a permission was needed. The
-  curator had given it on 26 September. It had been written down in the boot
-  note of that day and inside an entry of POSITIONS about another question, and
-  a clean-up in the next night had taken this entry out.
+  On 17 October it refused one command with which the planner of a climb batch,
+  the worker that drafts the batch's record before the launch, pushed to all
+  three branches. The workers' skill said at that time that a worker whose push
+  is refused pushes nothing more and reports it. The planner kept to this only
+  for the two copies. The push of `main`, which its brief had ordered, it sent
+  once more by itself, and 13 seconds after the refusal that passed. The two
+  copies stayed one commit behind, and the coordinator told the curator that a
+  permission was needed. The curator had given one on 26 September. It had been
+  written down in the boot note of that day and inside an entry of POSITIONS
+  about another question, and a clean-up of POSITIONS in the night of 27
+  September had taken this entry out.
 
   On 19 October the coordinator had put a commit and its pushes into one
   command. The check refused it whole, so the commit was not made either, and
@@ -50,39 +58,46 @@ why: >-
   they worked, in a message of the coordinator's. The planner's brief named the
   push of `main` and no other. The platform's own instructions to the
   coordinator name one branch and forbid a push to another without explicit
-  permission, and by the coordinator's explanation of 19 October the check did
-  not take the rule in the project's skill for such a permission. No worker was
-  refused a push command that its own brief gave it.
+  permission. The coordinator explained the refusal of 19 October by them: the
+  check had not taken the rule in the project's skill for such a permission.
+  The check itself had not said so. No worker was refused a push command that
+  its own brief gave it.
 
   This does not explain all. An hour before the planner, a worker whose brief
   had the same line pushed to all three branches in one command, and that
   passed. And the brief of the refused launch did give the push commands. It
-  did not say that the curator had allowed them, and a climb batch was running;
-  the coordinator took the push during a batch for the reason.
+  did not say that the curator had allowed them, and a climb batch was running
+  at the time. The coordinator thought it most likely that the check objected
+  to a push to `main` while a batch runs.
 done: >-
-  On 26 September the coordinator committed and pushed what the two workers of
-  the night had left, and ran the 8 programs itself. After the refused launch
-  the curator wrote into the talk that they give explicit permission to push.
-  The coordinator sent the same launch again, with one addition to the brief,
-  right after the words that the curator had approved the task: that the
-  curator "has explicitly authorized" the worker to commit and push its own
-  files to `main` and to the branch of the session, with the curator's sentence
-  in quotation marks and its date. This launch went through. Five more briefs
-  of that evening gave the push commands with the words that the worker has
-  explicit permission. Later ones gave only the commands, and that was enough.
+  In the morning of 26 September, on the curator's word to push everything, the
+  coordinator committed and pushed what the two workers of the night had left,
+  and it ran the 8 programs itself. At noon, after the refused launch, the
+  curator gave a second word and wrote into the talk that they give explicit
+  permission to push. The coordinator sent the same launch again, with one
+  addition to the brief, right after the words that the curator had approved
+  the task: that the curator "has explicitly authorized" the worker to commit
+  and push its own files to `main` and to the branch of the session, with the
+  curator's sentence in quotation marks and its date. This launch went through.
+  Five more briefs of that evening gave the push commands with the words that
+  the worker has explicit permission. Later ones gave only the commands, and
+  that was enough.
 
-  On 19 October the coordinator listed for the curator what it wanted to do,
-  the commit, the three pushes and one edit, and asked for manual approval for
-  these steps. Then a rule took the place of asking. The project's
-  `.claude/settings.json` got six entries under `permissions.allow`, such as
-  `Bash(git push origin main)`: the three push commands, each with and without
-  `-q`. They are the whole commands and no prefixes, so a forced push or a push
-  to another branch still goes to the check. The curator had thought of
-  entering them by `/permissions`. The coordinator advised against it, since
-  that writes into a file of the machine, which a lost container loses, while
-  the project's settings lie in git and hold for every session. The check
-  refused this edit as well, since a session would change its own permissions,
-  and it was made when the curator had switched to manual approval once more.
+  On 19 October the coordinator named to the curator the steps that it wanted
+  to take: the commit, the three pushes, and an edit of a hook, which had
+  nothing to do with the pushes. It asked the curator to switch the session to
+  manual approval for them, and the curator did. Then a rule took the place of
+  asking. The project's `.claude/settings.json` got six entries under
+  `permissions.allow`, such as `Bash(git push origin main)`: the three push
+  commands, once as the workers' skill gives them and once with the `-q` that
+  the coordinator used. They are the whole commands and no prefixes, so a
+  forced push or a push to another branch still goes to the check. The curator
+  had thought of entering them by `/permissions`. The coordinator advised
+  against it, since that writes into a file of the machine, which a lost
+  container loses, while the project's settings lie in git and hold for every
+  session. The check refused this edit as well, since a session would change
+  its own permissions, and it was made when the curator had switched to manual
+  approval once more.
 worked: >-
   The permission in the curator's own words: the same launch was refused at
   12:28 and passed at 12:35. By then the words stood both in the talk and in
@@ -93,9 +108,9 @@ worked: >-
   the rules went in. So that day does not show whether the rules do anything.
 open: >-
   Whether the rules let a push through that stands in one call with other
-  commands, as those of the coordinator did that evening. And the coordinator's
-  skill, which says how to brief a worker, had no word on naming the pushes in
-  the brief.
+  commands, as those of the coordinator did that evening. And on 19 October the
+  coordinator's skill, which says how to brief a worker, had no word on naming
+  the pushes in the brief.
 from:
   matter: f8677d2d-b2a7.1 1072d688-2228.15 47dafc79-993d.1
   wrong: >-
@@ -104,13 +119,15 @@ from:
     e98654d7-be8e.1
   why: eeabe7da-ddf3.3 0e2c6f5a-5c82.2 8142af4b-f3e9.3 4fc5c741-2ed0.4
   done: >-
-    bb46f029-5e25.1,2 47f11702-1e2c.1 0322ee9b-88af.1 1072d688-2228.16,17,18
-    211e832e-1d8f.1,2 f4251a26-37ab.1,2,3,8 bfb0fc2a-bef9.1
+    583918f3-69e3.1 a548270e-0263.1 bb46f029-5e25.1,2 47f11702-1e2c.1
+    0322ee9b-88af.1 1072d688-2228.16,17,18 e98654d7-be8e.1 211e832e-1d8f.1,2
+    f4251a26-37ab.1,2,3,8 bfb0fc2a-bef9.1
   worked: 0322ee9b-88af.1 e98654d7-be8e.1 ff207ceb-d114.4 4fc5c741-2ed0.3
   open: f4251a26-37ab.8
 commits: >-
   0bbf760af0 the permission written into POSITIONS, 892687076f taken out again,
-  100e40b7b4 the rules
+  c2ac88ea13 the workers' skill as it stood on 17 October (`committing.md`,
+  "Pushing"), 100e40b7b4 the rules
 workers: >-
   ae8b08ad9d6070dbd aff924743a512c5fa the two of the night of 26 September,
   a1f06fdd590cac0cb the launch that passed, ac37ad69e840b08a6 whose push to all
