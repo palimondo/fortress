@@ -2,6 +2,7 @@
 component CrossComponentDispatchTupleParam
 import CrossDispTupC.{ g }
 import CrossDispTupD.{ g }
+import CrossDispGenA.{ q }
 export Executable
 
 object Box[\T extends Object\](v: T) end
@@ -11,6 +12,9 @@ both[\T extends Object\](p: (T, Box[\T\])): String = "a value and its box"
 
 within[\T extends Object, U extends Object\](x: T, y: U): String = g(x, y)
 bothWithin[\T extends Object\](x: Object, y: Box[\T\]): String = both(x, y)
+
+q(p: (ZZ32, ZZ32)): String = "own tuple of ZZ32"
+qWithin[\T, U\](x: T, y: U): String = q((x, y))
 
 run(): () = do
   println("REACHED")
@@ -23,6 +27,8 @@ run(): () = do
   assert(both(a, c), "a value and its box", "a generic declaration of one tuple parameter")
   assert(both(a, b), "two Objects", "no box")
   assert(bothWithin[\Object\](b, Box[\Object\](a)), "a value and its box", "and within a generic function")
+  assert(qWithin[\Object, Object\](a, b), "own tuple of ZZ32", "this component's own beside another's generic one")
+  assert(qWithin[\Object, String\](a, "s"), "generic", "a pair of others")
   println("PASS")
 end
 end
