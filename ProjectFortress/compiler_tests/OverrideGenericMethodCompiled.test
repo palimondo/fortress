@@ -1,4 +1,4 @@
-# A generic method's override of an inherited plain one compiles and runs.
+# A generic method's override of an inherited plain one and of a generic one compiles and runs.
 tests=OverrideGenericMethodCompiled
 link
 run

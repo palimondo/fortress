@@ -1,0 +1,19 @@
+(* A type inherits an operator parameter's method under the operator that its extends clause passes, so beside another inherited method of that operator the two must keep the Meet Rule there: an object, a generic object, and an object below a trait that passes its own operator parameter on (trait-parameters.tex, section "Operator Parameters"; overloading.tex, section "Principles of Overloading"). *)
+component XXXOperatorParameterMethodMeet
+export Executable
+
+trait Passed[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+trait Further[\opr OPP\] extends Passed[\OPP\] end
+trait Plain
+  opr OPLUS(self, y: ZZ32): String = "Plain"
+end
+
+object Direct extends { Passed[\OPLUS\], Plain } end
+object Generic[\T extends Any\](t: T) extends { Passed[\OPLUS\], Plain } end
+object Through extends { Further[\OPLUS\], Plain } end
+
+run(): () = println("declared")
+
+end

@@ -1,0 +1,15 @@
+component OverrideOfImportedTraitApi
+export OverrideOfImportedTraitApi
+
+trait Shape end
+trait Square extends Shape end
+object Tile extends Square end
+
+trait Pen
+    draw(x: Square): String = "inherited"
+end
+trait PenOf[\S extends Shape\]
+    draw(x: S): String = "inherited"
+end
+
+end

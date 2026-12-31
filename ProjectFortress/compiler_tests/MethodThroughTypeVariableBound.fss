@@ -1,0 +1,34 @@
+(* A method called on a value of a type variable bounded by another type variable, itself bounded by the method's trait: a plain method, a getter, a generic method, and one of a generic trait. *)
+component MethodThroughTypeVariableBound
+export Executable
+
+trait Gen
+  getter g(): ZZ32 = 8
+  n(): ZZ32 = 7
+  m[\T extends Any\](y: T): T = y
+end
+object G extends Gen end
+trait Src[\E extends Any\]
+  get(): E
+end
+object Cell[\E extends Any\](e: E) extends Src[\E\]
+  get(): E = e
+end
+
+chained[\H extends Gen, F extends H\](x: F): ZZ32 = x.n()
+chainedGetter[\H extends Gen, F extends H\](x: F): ZZ32 = x.g
+chainedGeneric[\H extends Gen, F extends H\](x: F): String = x.m[\String\]("m")
+thrice[\K extends Gen, H extends K, F extends H\](x: F): ZZ32 = x.n()
+ofGeneric[\E extends Any, H extends Src[\E\], F extends H\](x: F): E = x.get()
+caller[\E extends Any\](e: E): E = ofGeneric[\E, Src[\E\], Cell[\E\]\](Cell[\E\](e))
+
+run(): () = do
+  assert(chained[\G, G\](G), 7, "the method of the bound's bound")
+  assert(chainedGetter[\Gen, G\](G), 8, "its getter")
+  assert(chainedGeneric[\Gen, G\](G), "m", "its generic method")
+  assert(thrice[\Gen, G, G\](G), 7, "a bound of a bound of a bound")
+  assert(caller[\String\]("e"), "e", "a generic trait's method, from inside another generic function")
+  println("PASS")
+end
+
+end

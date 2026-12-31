@@ -1,0 +1,25 @@
+(* A call that an override and the method of an imported trait that it overrides both take: it names the override, which the object has in place of the other. *)
+component OverrideOfImportedTrait
+import OverrideOfImportedTraitApi.{...}
+export Executable
+
+object Quill extends Pen
+    override draw(x: Shape): String = "override"
+end
+object QuillOf[\S extends Shape\] extends PenOf[\S\]
+    override draw(x: Shape): String = "override"
+end
+
+sketch(x: Square): String = Quill.draw(x)
+sketchOf[\S extends Shape\](x: S): String = QuillOf[\S\].draw(x)
+sketchBy[\P extends Pen\](p: P, x: Square): String = p.draw(x)
+sketchFrom[\S extends Shape\](x: S): String = sketchOf[\S\](x)
+
+run(): () = do
+    assert(sketch(Tile), "override", "an object's override")
+    assert(sketchFrom[\Square\](Tile), "override", "a generic object's, from inside another generic function")
+    assert(sketchBy[\Quill\](Quill, Tile), "override", "on a type variable")
+    println("PASS")
+end
+
+end

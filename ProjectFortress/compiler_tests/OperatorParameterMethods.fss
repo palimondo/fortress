@@ -1,4 +1,4 @@
-(* The methods of a type below a trait with an operator parameter: one that the parameter names, dispatched and inherited under the operator of the instance, and a generic one beside another, which gets that operator. *)
+(* The methods of a type below a trait with an operator parameter: one that the parameter names, dispatched and inherited under the operator of the instance, and a generic one beside another, which gets that operator; and those of two types, each at an operator of its own. *)
 component OperatorParameterMethods
 export Executable
 
@@ -41,6 +41,17 @@ object Shown extends { Other, Own }
     show[\X extends Fruit, opr ODOT\](x: X): String = "Shown"
 end
 
+(* Two types whose operator parameters have one name, at two operators and below a third type. *)
+trait Left[\opr ODOT\]
+    opr ODOT(self, y: ZZ32): ZZ32 = y + 1
+end
+trait Right[\opr ODOT\]
+    opr ODOT(self, y: ZZ32): String = "Right"
+end
+object Both extends { Left[\BOXPLUS\], Right[\BOXTIMES\] } end
+trait BothOf[\opr OPLUS, opr OTIMES\] extends { Left[\OPLUS\], Right[\OTIMES\] } end
+object BothBelow extends BothOf[\BOXPLUS, BOXTIMES\] end
+
 run(): () = do
     s: Object = "s"
     a: Object = Apple
@@ -69,6 +80,10 @@ run(): () = do
     shown: Own = Shown
     assert(shown.show[\Object, +\](a), "Shown", "an operator parameter of its own, a fruit")
     assert(shown.show[\Object, MAX\](s), "Own", "an operator parameter of its own, a string")
+    assert(Both BOXPLUS 3, 4, "two types at two operators, the first's")
+    assert(Both BOXTIMES 3, "Right", "the second's")
+    assert(BothBelow BOXPLUS 3, 4, "the same through a trait's two operator parameters, the first's")
+    assert(BothBelow BOXTIMES 3, "Right", "the second's")
     println("PASS")
 end
 

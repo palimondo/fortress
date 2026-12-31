@@ -1,8 +1,15 @@
-(* The trait whose method XXXOverrideOfImportedTrait.fss overrides. *)
+(* The traits whose methods OverrideOfImportedTrait.fss overrides. *)
 api OverrideOfImportedTraitApi
+
 trait Shape end
 trait Square extends Shape end
+object Tile extends Square end
+
 trait Pen
-  draw(x: Square): String
+    draw(x: Square): String
 end
+trait PenOf[\S extends Shape\]
+    draw(x: S): String
+end
+
 end

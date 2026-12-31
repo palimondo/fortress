@@ -1,0 +1,17 @@
+(* A numeral at the fill of an array takes the array's element type, ZZ64 here, at one and two dimensions and at a size that a static parameter gives. *)
+component OneLibraryFillNumeral
+export Executable
+
+ones[\nat n\](): ZZ64 = array1[\ZZ64,n\]().fill(1)[n-1]
+onesOf[\nat n\](): ZZ64 = ones[\n\]()
+
+run(): () = do
+    a = array1[\ZZ64,2\]().fill(1)
+    assert(a[1], 1, "one dimension")
+    b = array2[\ZZ64,2,3\]().fill(4)
+    assert(b[1,2], 4, "two dimensions")
+    assert(onesOf[\3\](), 1, "a static parameter's size, from inside another generic function")
+    println("PASS")
+  end
+
+end

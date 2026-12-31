@@ -1,0 +1,4 @@
+# Three objects that inherit two methods at one operator, one of them through an operator parameter, are refused.
+tests=XXXOperatorParameterMethodMeet
+compile
+compile_err_matches=(?s).*Invalid overloading of OPLUS in object.*has 3 errors\\.\\s*

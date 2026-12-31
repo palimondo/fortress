@@ -1,0 +1,54 @@
+(* A type has an override in place of the declaration that it overrides, so a call that both would take is a call of the override, or of a more specific declaration of the type's own beside it: at arguments of declared types and at numerals, which convert; in a generic trait; and on a type variable (traits.tex, section "Method Declarations"). *)
+component OverrideBesideOwnNarrower
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+
+trait Wide
+    kind(x: Citrus): String = "inherited"
+end
+object Narrow extends Wide
+    override kind(x: Object): String = "override"
+    kind(x: Fruit): String = "narrower"
+end
+
+trait Sum
+    add(x: NN32, y: NN32): Any = "inherited"
+end
+object Wider extends Sum
+    override add(x: Number, y: NN32): String = "override"
+end
+trait SumOf[\S extends Any\]
+    addTo(s: S, x: NN32): Any = "inherited"
+end
+object WiderOf[\S extends Any\] extends SumOf[\S\]
+    override addTo(s: Any, x: NN32): String = "override"
+end
+
+trait WideOf[\T extends Fruit\]
+    kind(x: T): String = "inherited"
+end
+trait NarrowOf[\S extends Fruit, T extends S\] extends WideOf[\T\]
+    override kind(x: Object): String = "override"
+    kind(x: S): String = "narrower"
+end
+object NarrowOne[\S extends Fruit, T extends S\] extends NarrowOf[\S, T\] end
+
+ofTrait[\S extends Fruit, T extends S\](n: NarrowOf[\S, T\], x: T): String = n.kind(x)
+ofVariable[\N extends NarrowOf[\Fruit, Citrus\]\](n: N, x: Citrus): String = n.kind(x)
+caller[\S extends Fruit, T extends S\](x: T): String = ofTrait[\S, T\](NarrowOne[\S, T\], x)
+added[\S extends Any\](s: S): String = WiderOf[\S\].addTo(s, 4)
+
+run(): () = do
+    assert(Narrow.kind(Lemon), "narrower", "a lemon")
+    s: String = Wider.add(3, 4)
+    assert(s, "override", "two numerals")
+    assert(added[\ZZ32\](3), "override", "a numeral, in a generic object")
+    assert(caller[\Fruit, Citrus\](Lemon), "narrower", "a generic trait, from inside another generic function")
+    assert(ofVariable[\NarrowOne[\Fruit, Citrus\]\](NarrowOne[\Fruit, Citrus\], Lemon), "narrower", "a type variable")
+    println("PASS")
+end
+
+end

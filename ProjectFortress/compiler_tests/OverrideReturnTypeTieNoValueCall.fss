@@ -1,4 +1,4 @@
-(* An override whose return type is not a subtype of the overridden one's, called where the tie of the two declarations has no value, reports the override's refusal beside the call's error. *)
+(* An override whose return type is not a subtype of the overridden one's, is refused, and a call that both would take is not: the object has the override alone (traits.tex, section "Method Declarations"). *)
 component OverrideReturnTypeTieNoValueCall
 export Executable
 

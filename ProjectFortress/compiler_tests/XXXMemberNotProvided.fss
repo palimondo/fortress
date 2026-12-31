@@ -1,0 +1,33 @@
+(* A call or a read of a member that the receiver's type does not have is refused: a getter that a method of its name in the type keeps it from inheriting (field-access.tex, section "Dotted Field Accesses"; traits.tex, section "Method Declarations"), in an object, a generic trait and a type variable's bound; and a method that only the arms of a union have, one by one (types-vals-vars.tex, section "Intersection and Union Types"). *)
+component XXXMemberNotProvided
+export Executable
+
+trait P
+  getter x(): ZZ32 = 1
+end
+object O extends P
+  x(): ZZ32 = 2
+end
+trait POf[\T extends Any\]
+  getter y(): ZZ32 = 1
+end
+trait OOf[\T extends Any\] extends POf[\T\]
+  y(): ZZ32 = 2
+end
+
+read(): ZZ32 = O.x
+readOf[\T extends Any\](o: OOf[\T\]): ZZ32 = o.y
+readBy[\V extends O\](v: V): ZZ32 = v.x
+
+object A
+  only(): String = "A"
+end
+object B
+  only(): String = "B"
+end
+
+pick(b: Boolean): String = (if b then A else B end).only()
+
+run(): () = println(read())
+
+end
