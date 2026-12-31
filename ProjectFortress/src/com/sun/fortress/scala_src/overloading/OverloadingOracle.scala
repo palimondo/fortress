@@ -103,10 +103,12 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     }
   }
 
-  /** The same of what two declarations take, each a type schema. */
-  def before(fd: Type, gd: Type): Boolean = {
-    def arrow(d: Type) = makeArrowType(NU.getSpan(d), clearStaticParams(d), ANY, toJavaList(getStaticParams(d)))
-    before(arrow(fd), arrow(gd))
+  /** The same of two methods, by the types that declare them and by what each takes beside its receiver, a type schema. */
+  def before(fSelf: Type, fd: Type, gSelf: Type, gd: Type): Boolean = {
+    def arrow(self: Type, d: Type) =
+      makeArrowType(NU.getSpan(d), false, clearStaticParams(d), ANY, makeEffect(NU.getSpan(d)),
+                    toJavaList(getStaticParams(d)), none[WhereClause], some(SMethodInfo(self, -1)))
+    before(arrow(fSelf, fd), arrow(gSelf, gd))
   }
 
   // An answer below a domain without static parameters needs no inference, so it is asked first.

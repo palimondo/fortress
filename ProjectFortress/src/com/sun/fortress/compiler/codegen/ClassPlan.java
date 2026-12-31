@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.Types;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
 import com.sun.fortress.compiler.index.HasSelfType;
@@ -246,8 +247,27 @@ public final class ClassPlan {
             return generic() && plain != o.plain;
         }
 
+        /** Whether it takes values as a getter does, none, or as a setter does, one. */
+        private boolean accessor(int values) {
+            return !generic() && varargs == null && plain == values && !(functional instanceof FunctionalMethod);
+        }
+
+        private Type result() {
+            return instance.replaceIn(functional.getReturnType().unwrap());
+        }
+
+        /**
+         * Whether it sets what o reads.  The two are methods of one name by now
+         * (DesugaringVisitor), and an assignment of () runs the setter.  No overloads are so: the
+         * getter, which () reaches too, does not return the setter's ().
+         */
+        private boolean setterOf(Member o) {
+            return accessor(1) && o.accessor(0) && analyzer.equiv(result(), Types.VOID) && !analyzer.lteq(o.result(), Types.VOID);
+        }
+
         /** Whether some call hands over a number of values that both it and o take. */
         boolean meets(Member o) {
+            if (setterOf(o) || o.setterOf(this)) return false;
             int n = least(), its = o.least();
             return n == ANY || its == ANY || (n < its ? varargs != null : n == its || o.varargs != null);
         }
@@ -292,7 +312,7 @@ public final class ClassPlan {
         }
 
         private String resultDesc() {
-            return NamingCzar.jvmTypeDesc(instance.replaceIn(functional.getReturnType().unwrap()), api, Flatten.Role.RESULT);
+            return NamingCzar.jvmTypeDesc(result(), api, Flatten.Role.RESULT);
         }
 
         private String desc;
@@ -498,7 +518,7 @@ public final class ClassPlan {
 
         /** Whether a dispatch tries a before b, of which one has a varargs parameter. */
         boolean before(Member a, Member b) {
-            return oracle.before(a.schema, b.schema);
+            return oracle.before(a.owner, a.schema, b.owner, b.schema);
         }
 
         /** Whether the result of a lies strictly below that of b. */

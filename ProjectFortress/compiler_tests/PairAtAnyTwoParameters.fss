@@ -36,6 +36,15 @@ trait Shown
 end
 object S extends Shown end
 
+(* Overloads that return as a getter and a setter do. *)
+object Log(var last: String)
+  told(): Boolean = true
+  told(x: Object): Any = do last := "Object"; x end
+  told(x: ZZ32): () = do last := "ZZ32" end
+  kept(): () = do last := "none" end
+  kept(x: Any): () = do last := "one" end
+end
+
 methodWithin[\T\](c: Counter, x: T): String = c.size(x)
 
 run(): () = do
@@ -68,6 +77,12 @@ run(): () = do
     assert(c.size(empty), "none", "a method, () at Any")
     assert(c.size(p), "one", "a method, another pair")
     assert(methodWithin[\Any\](c, pair), "two ZZ32", "a method within a generic function")
+    notes = Log("")
+    o: Object = n
+    _ = notes.told(o)
+    assert(notes.last, "ZZ32", "a method that returns (), beside one of no parameter that does not")
+    notes.kept(empty)
+    assert(notes.last, "none", "two methods that return (), () at Any")
     assert(shown(S, pair), "one", "a pair beside self is one value")
     assert(shown(S, n, n), "two ZZ32", "two values beside self")
     println("PASS")

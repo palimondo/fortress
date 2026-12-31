@@ -288,6 +288,8 @@ public class Naming {
 
     public final static String APPLY_METHOD = "apply";
     public final static String APPLIED_METHOD = "the_function";
+    /** The method of the library's arrays that puts an element at an index, by which a varargs parameter's array is filled. */
+    public final static String ARRAY_PUTTER = "init";
 
     /**
      * The springboard's name and descriptor: the static method of an executable component's

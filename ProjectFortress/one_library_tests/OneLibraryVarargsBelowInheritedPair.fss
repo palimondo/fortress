@@ -1,0 +1,68 @@
+(* A trait's m(xs: ZZ32...) beside the m(x: ZZ32, y: ZZ32) that it inherits is more specific at two arguments by its receiver, so an object of the trait runs it there, whichever type the call names, and at every other number of arguments too; where the trait declares the pair and inherits the varargs one, the pair is the more specific at two (basic/overloading.tex, sections "Applicability to Dotted Method Calls", "Overloading Resolution" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryVarargsBelowInheritedPair
+export Executable
+
+trait Pair
+  m(x: ZZ32, y: ZZ32): String = "Pair"
+  f(self, x: ZZ32, y: ZZ32): String = "Pair"
+end
+trait Some extends Pair
+  m(xs: ZZ32...): String = "Some"
+  f(self, xs: ZZ32...): String = "Some"
+end
+object O extends Some end
+
+trait AnyNumber
+  k(xs: ZZ32...): String = "AnyNumber"
+end
+trait Two extends AnyNumber
+  k(x: ZZ32, y: ZZ32): String = "Two"
+end
+object P extends Two end
+
+trait PairOf[\E\]
+  m(x: E, y: E): String = "PairOf"
+end
+trait SomeOf[\E\] extends PairOf[\E\]
+  m(xs: E...): String = "SomeOf"
+end
+object V[\E\]() extends SomeOf[\E\] end
+three[\S\](v: SomeOf[\S\], s: S): String = v.m(s, s, s)
+two[\S\](v: PairOf[\S\], s: S): String = v.m(s, s)
+
+trait GenericPair
+  h[\X\](x: X, y: X): String = "GenericPair"
+end
+trait GenericSome extends GenericPair
+  h[\X\](xs: X...): String = "GenericSome"
+end
+object W extends GenericSome end
+threeOf[\S\](w: GenericSome, s: S): String = w.h[\S\](s, s, s)
+twoOf[\S\](w: GenericPair, s: S): String = w.h[\S\](s, s)
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    pair: Pair = O
+    some: Some = O
+    assert(pair.m(n, n), "Some", "two arguments, through the trait of the pair")
+    assert(some.m(n), "Some", "one argument")
+    assert(some.m(n, n, n), "Some", "three arguments")
+    assert(f(pair, n, n), "Some", "a functional method, two arguments")
+    assert(f(some, n), "Some", "a functional method, one argument")
+    assert(f(some, n, n, n), "Some", "a functional method, three arguments")
+    a: AnyNumber = P
+    t: Two = P
+    assert(a.k(n, n), "Two", "the pair declared below, two arguments, through the other's trait")
+    assert(t.k(n, n), "Two", "the pair declared below, two arguments")
+    assert(t.k(n), "AnyNumber", "the pair declared below, one argument")
+    v: SomeOf[\ZZ32\] = V[\ZZ32\]()
+    assert(v.m(n), "SomeOf", "a generic trait's, one argument")
+    assert(two[\ZZ32\](v, n), "SomeOf", "within a generic function, two arguments")
+    assert(three[\String\](V[\String\](), "s"), "SomeOf", "within a generic function, three arguments")
+    assert(twoOf[\String\](W, "s"), "GenericSome", "generic methods, two arguments")
+    assert(threeOf[\String\](W, "s"), "GenericSome", "generic methods, three arguments")
+    println("PASS")
+  end
+
+end
