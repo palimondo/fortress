@@ -21,7 +21,7 @@ The unboxing is planned on the new library, and its first rung changes how nearl
 ## What is there
 
 - The report above, with every changed line tried: `evidence/respell.patch`, `hand.tsv`, `trials.tsv`; the tools `tests-move.py`, `runs.py`, `promote.py`.
-- It stands on `a67d6e4a2a`. Since then climb batch 46 and the last days have brought some 240 test files and removed or renamed some 60. On today's `main` the patch no longer fits at three programs. A test that failed for its row's reason can fail for another one now, since the checker goes on after an error.
+- It stands on `a67d6e4a2a`. Since then climb batch 46 and the last days have brought some 240 test files and removed or renamed some 50. On today's `main` the patch no longer fits at three programs. A test that failed for its row's reason can fail for another one now, since the checker goes on after an error.
 - Why turn the tracks and not move the files: its section 2.1. That is taken as decided.
 
 **The rows** that lose their failing program, since the new library is right: the report's section 1.1, "Gone". Each stays open until the old library is deleted.
