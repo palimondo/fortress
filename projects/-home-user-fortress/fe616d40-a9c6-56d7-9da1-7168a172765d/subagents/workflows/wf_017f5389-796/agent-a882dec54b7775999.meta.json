@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"cold read 12-25-what-facts-are-for","workflowPhase":"ColdRead","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-6","inWorkflowRun":true}
