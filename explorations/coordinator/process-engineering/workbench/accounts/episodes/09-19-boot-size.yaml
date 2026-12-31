@@ -1,0 +1,38 @@
+episode: The size of the boot, and why FACTS grew back after each cut
+when: 2026-09-19 to 2026-10-02
+matter: >-
+  The boot is what the coordinator reads after each compaction: the protocol, FACTS (what is true of the tree), POSITIONS (what
+  the curator decided) and INDEX (a line for each note). With it the curator need not be the project's memory, and accepted 125K
+  tokens for that. But he also holds that the model works worse as its context fills. A count of 25 December found no rise in
+  named mistakes from 250K to 785K.
+wrong: >-
+  FACTS was cut on 19, 20 and 24 September and grew back within days: 53 KB on the 20th, 155 on the 26th, 333 on the 29th. The
+  boot went from 124K tokens (without INDEX) to 245K and 310K.
+why: >-
+  The batches. Each rung's worker wrote its whole finding into FACTS as well as into its report, since the rule was "at the length
+  it takes". By the count of 2 October batches had added 244 KB, workers with probes 98, the coordinator 44. Consolidations folded
+  new text in: of ten from 27 to 29 September eight left the file larger.
+done: >-
+  What no longer governs the work moved word for word into history files. On 30 September a Fable worker rewrote FACTS and
+  POSITIONS as what is true now, without dates and origins: POSITIONS from 99 to 63 KB, FACTS from 328 to 284. On 2 October 65
+  rung entries were cut to the fact, its source and its test (311 to 219 KB), and the batch script asked for entries of a few
+  lines.
+not_taken: >-
+  Targets of 25K and 40K tokens: the curator wanted relevance and fidelity to decide. A second agent that holds the record: it
+  answers only what somebody thinks of asking, said the coordinator.
+worked: >-
+  The cuts did not last. That of 2 October took the boot from 285K to 250K tokens, but on 8 October the redesigned batch script
+  lost the limit on an entry's length. FACTS had 302 KB on the 12th, was cut to 90 on the 13th, and had 427 on 24 November and 992
+  in December. Reading less has lasted: INDEX is only searched since 16 November, and most of FACTS is read by its first sentences
+  since 5 December. Yet a boot took 350K by Christmas, since the decisions and the facts under them grew.
+from:
+  matter: 7d274d97-5f26.3 be40d9ec-41a1.1 3f5f3a3a-865d.3
+  wrong: b7287502-928b.1 be47e002-1d40.1 fcf5e1f2-158c.3 0eda9ce1-8134.2
+  why: 083ff15d-78fe.1 91f936b9-bb16.2
+  done: cf8610ca-10df.4 71e1948e-7063.10 6022233b-f92d.5 f21f9ac0-a4b9.1 acd0f5d6-228a.2
+  not_taken: 3f5f3a3a-865d.2 71621760-4ce5.8 f302b58e-8f82.3
+  worked: 887a3ea4-fbe8.2
+commits: ea1b769928 93eda3889f 2f105225a8 first cuts, d11dfaf43b rewrite, d4ddb06c4e 6a9661477e short entries, e020159857 limit lost, 8b16560989 INDEX out
+docs: coordinator/process-engineering/record-growth/README.md, coordinator/process-engineering/full-context-2026-12-25/REPORT.md, coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md
+phases: 19, 24, 26, 34
+kind: record that grows back, context of the coordinator

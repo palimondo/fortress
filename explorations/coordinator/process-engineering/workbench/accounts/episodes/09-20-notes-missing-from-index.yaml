@@ -1,0 +1,35 @@
+episode: Notes on file that the coordinator did not know of, and the index kept by hand
+when: 2026-09-20 to 2026-09-29
+matter: >-
+  INDEX.md has a line for each note under `explorations/`: its path and what it found. The coordinator read it at the boot and
+  wrote briefs from it, so that nobody works out again what is on record. That fails if a note has no line, or if INDEX is not
+  read.
+wrong: >-
+  On 20 September the review of the array design was briefed without the plan for checking sizes in types (`nat`) and its sibling
+  for templates. The curator had seen the file by chance and asked. On the 21st the coordinator told the curator that nobody had
+  looked into the type checker to see how large the work on sizes is. That plan, 677 lines, says it: about 24 functions in five
+  files. On the 24th the coordinator had skipped INDEX at the boot to save tokens, had offered a clean-up without knowing the note
+  on it, and proposed to write down that INDEX is searched and not read.
+why: >-
+  The lines were added by hand. Of 118 notes 42 had none, and 48 a day later, among them each design document of the last three
+  days. The rule to search INDEX before calling a thing absent had not been followed on the 21st, and would not have helped.
+done: >-
+  The script `check-index.sh` names notes without a line and lines without a file. The 48 lines were added on 21 September. The
+  curator had INDEX read whole at the boot, and held to that on 30 September against the coordinator's advice.
+worked: >-
+  Partly. The check at each boot, agreed on 24 September, stood only in an old note in the held list. It was not run, and on the
+  29th 14 notes were missing. Since then it is a step of the boot. That step fed the opposite fault: it named every note without a
+  line, and by 23 December the coordinator had caused 226 of 242 lines for reports that only feed another report. Since that day
+  the check names such studies first. The whole reading paid little: over 27 boots in October, 55 of 587 uses of a note came from
+  it alone. Since 16 November INDEX is searched. The other half of the remedy, that each worker searches the record first, was
+  only advice in the batch scripts until 27 September (phase 27).
+from:
+  matter: 52938544-ceaa.1
+  wrong: d03fa6ff-5750.2 f037003a-dee9.1 20aae468-daf1.2 fed1cf37-f8a8.1 47ef656f-d5f0.2 47ef656f-d5f0.3 83593f08-6a5c.5 434d9474-c017.6
+  why: 52938544-ceaa.1 9d813fe8-8b97.10 9d813fe8-8b97.11
+  done: 80df247a-81c1.4 8fd686b2-2933.1 bc8fa1ec-f822.2 b88eb4b5-6647.1
+  worked: 434d9474-c017.3 7e03a02a-1d6e.2 7e03a02a-1d6e.3 52938544-ceaa.3 0626b6e2-839b.2
+commits: 29a8278774 the check, 2c837b175b the 48 lines, 9acc5ce338 the check in the boot order
+docs: coordinator/explorations-inventory.md, coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md, coordinator/process-engineering/index-use-archaeology.md
+phases: 19, 24, 34
+kind: knowledge on file that is not found, a rule written where no step reads it
