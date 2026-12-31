@@ -7,12 +7,12 @@ episode: >-
 when: 2026-10-22 to 2026-10-23
 matter: >-
   After a compaction, which replaces the session's talk by a summary, the
-  coordinator boots: a hook tells it to load its skills and read the record.
-  The curator had seen several boots fail to open a file `boot.md`, and asked
-  for the root cause. The same evening they wanted a light boot as a mode of
-  its own. And they wanted the worker skill `fortress-repo` read before the
-  coordinator's skill, since a model takes the terms of the second in the sense
-  of the first.
+  coordinator boots: a hook, a command that Claude Code runs by itself at that
+  moment, tells it to load its skills and read the record. The curator had seen
+  several boots fail to open a file `boot.md`, and asked for the root cause.
+  The same evening they wanted a light boot as a mode of its own. And they
+  wanted the worker skill `fortress-repo` read before the coordinator's skill,
+  since a model takes the terms of the second in the sense of the first.
 wrong: >-
   Six boots between 13 and 19 October had tried to read `references/boot.md`, a
   part of the coordinator's skill which had been deleted on 13 October. A
@@ -20,12 +20,13 @@ wrong: >-
   ended it.
 
   The boot also read things twice. Its first step was to read `CLAUDE.md` and
-  the coordinator's skill, some 23K characters, though every session has the
-  one from its start, and whoever gets to that step has the other. The step had
-  outlived two rewritings of the skill. A second list of the boot's steps stood
-  in the coordinator's README and was out of date. And the check of the serving
-  model called `get_session`, which returns the whole session's record, 6K
-  tokens, for two fields.
+  the coordinator's skill, some 23K characters, though Claude Code gives
+  `CLAUDE.md` to every session at its start, and whoever reads the steps of the
+  boot has the coordinator's skill open already. The step had outlived two
+  rewritings of the skill. A second list of the boot's steps stood in the
+  coordinator's README and was out of date. And the check of the serving model
+  called `get_session`, which returns the whole session's record, 6K tokens,
+  for two fields.
 why: >-
   Claude Code keeps a list of the skills that the Skill tool has loaded. After
   each compaction it attaches a copy of each, cut at 20,000 characters, as the
@@ -75,8 +76,9 @@ worked: >-
   coordinator's skill had been short, 4.8K characters. The current ones of both
   skills are cut at 20,000 each. The rest of the difference was a longer
   summary. So the larger start is mostly the price of copies that are true. The
-  boot loads both skills whole as well, since the copies are cut, so some 8K
-  tokens of copies stand in the context beside the whole text.
+  boot loads both skills whole as well, since the copies are cut, so the
+  copies, some 8K tokens by the coordinator's estimate, stand in the context
+  beside the whole text.
 
   The test sessions had a flaw of their own. A headless `claude -p` started
   without `--session-id` writes into the coordinator's transcript, where its

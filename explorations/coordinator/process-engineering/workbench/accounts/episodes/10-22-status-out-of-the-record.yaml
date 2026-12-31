@@ -1,9 +1,9 @@
 episode: >-
   Plan and status in FACTS and POSITIONS: a rule had made "Built", "Still to
   build" and pointers to PLAN part of each decision, and such lines go false
-  when work lands; they were cut out by deletion only, which a script proves,
-  after the coordinator's first model of what belongs where had ignored the
-  rules that stood
+  when work lands; they were cut out by deleting only, and a script checks that
+  no text gains a word, after the coordinator's first model of what belongs
+  where had ignored the rules that stood
 when: 2026-10-22
 matter: >-
   FACTS holds what is true of the tree, POSITIONS what the curator decided, and
@@ -15,10 +15,11 @@ matter: >-
 wrong: >-
   52 of the 81 entries of POSITIONS named plan or status, and 39 ended in
   "Built." or "Still to build:". Such a line is false as soon as the work
-  lands, and a worker can do nothing with an item of PLAN. When a batch had
-  built something beside a decision, the coordinator had written that into the
-  entry too, marked as "a choice taken without the curator's word". So choices
-  of agents stood where the curator's word is looked for.
+  lands, and a worker can do nothing with an item of PLAN. When the agents of a
+  batch had built something else than the curator had chosen, or had settled a
+  detail on which the curator had not ruled, the coordinator had written that
+  into the entry too, marked as "a choice taken without the curator's word". So
+  choices of agents stood where the curator's word is looked for.
 why: >-
   The coordinator's skill asked for it. By its part on the record an entry of
   POSITIONS holds "what is still to build, with its PLAN item", and the line on
@@ -29,8 +30,9 @@ why: >-
   moved from the coordinator's skill into the worker skill, as the curator had
   suggested. A script that checks the skills flagged five lines at once, since
   it keeps the coordinator's planning out of the worker skill. The skill writer
-  let the flags stand, because the move had been asked for. They were right:
-  what did not belong was the use of these words in the entries.
+  let the flags stand, because the move had been asked for. But the script was
+  right: these words did not belong in the worker skill, and the fault was that
+  the entries used them.
 method: >-
   1. The rule: an entry states the present, or what always holds. Something
   that the tree lacks is a row of the ledger, and the entry may name that row.
@@ -51,12 +53,15 @@ method: >-
   and a commit took its place.
 
   4. For each deleted pointer the worker looked whether the item in PLAN or the
-  queue names the entry, and listed those that do not, so that the link could
-  be added there and nothing was lost.
+  queue names the entry, and listed those that do not, so that a later worker
+  could add the link there and nothing was lost.
 
-  5. The skill's line was changed the same hour. The step that brings new facts
-  into the record cuts plan and status since then, and the definitions went
-  back to the coordinator's skill.
+  5. The line in the coordinator's skill that had asked for the status was
+  changed the same hour. By that skill, the new facts of a worker or a batch go
+  through a pass that settles the wording of the entries, and this pass has
+  since then also cut plan and status. The definitions of PLAN, batch, rung and
+  the like were taken out of the worker skill and went back to the
+  coordinator's.
 
   The script lies in `explorations/coordinator/tools/record-clarity/`.
 not_taken: >-
@@ -73,9 +78,10 @@ not_taken: >-
 worked: >-
   POSITIONS lost 5.9K of 79.8K characters and FACTS 2.2K of 222.7K. The
   coordinator had announced 17K for POSITIONS. It had counted each sentence
-  that describes the tree as it is, and these stay by the rule. Of the entries
-  of POSITIONS that the brief's search had found, it found only one again, on
-  the order of the project's phases, where the order is the decision itself.
+  that describes the tree as it is, and these stay by the rule. When the search
+  of the brief was run again on the new texts, it still found one entry of
+  POSITIONS, the one on the order of the project's phases. That one was left on
+  purpose, since there the order is the decision itself.
 
   Two things a deletion could not settle. Six decisions still held a choice of
   an agent's, marked as such. And eight had a part that is not built, and now

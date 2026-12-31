@@ -17,12 +17,13 @@ wrong: >-
   meant. What the curator requires stood in the same words as what the tree
   already does.
 why: >-
-  By a review of Astra's, an assistant of another vendor whom the curator had
-  asked, taking the history out of an entry makes it shorter but not yet
-  understandable. Whether a text is true to its source is one check, and
-  whether it can be understood is another. The audit had made only the first,
-  and had to change as little as possible. For that reason even 19 sentences
-  that its own reader without the context had misread were left as they were.
+  The curator had asked Astra, an assistant of another vendor, for a review,
+  and it named the cause: taking the history out of an entry makes it shorter
+  but not yet understandable, and whether a text is true to its source is one
+  check, and whether it can be understood is another. The audit had made only
+  the first, and had to change as little as possible. For that reason even 19
+  sentences that its own reader without the context had misread were left as
+  they were.
 method: >-
   1. The writer's brief: the title states the decision or the fact in plain
   words, no broader than the body. Then come the conditions and limits, all of
@@ -93,13 +94,16 @@ worked: >-
   The cost was 9.5M tokens written for POSITIONS. For FACTS it was 16.1M, where
   9M had been estimated.
 open: >-
-  The length of an entry, near 600 characters, was "a check, not a cap", and
-  nothing bounded a group or a file. After the next full boot FACTS alone stood
-  for 84K tokens of context and POSITIONS for 26K. The test of decisions, by
-  which the coordinator's skill wants a consolidation to end, was not run, so
-  nobody knew whether a reader decides as well with the new texts as with the
-  old ones. The curator had listened to the pilot at double speed and answered
-  none of its questions, so these went to the review queue.
+  The writer's brief called the length of an entry, near 600 characters, "a
+  check, not a cap", and nothing bounded a group or a file. After the next full
+  boot, at which the coordinator reads the whole record, FACTS alone stood for
+  84K tokens of context and POSITIONS for 26K. By the coordinator's skill, a
+  rewriting of the whole record ends with a test: a fresh worker decides some
+  cases from the new entries, and the decisions must be as good as before. It
+  was not run, so nobody knew whether a reader decides as well with the new
+  texts as with the old ones. The curator had not read the pilot's ten texts
+  but listened to them at double speed, without close attention, and so could
+  answer none of the pilot's questions. These went to the review queue.
 from:
   matter: 541bfa56-e676.4,5,6 5a89c027-142a.11
   wrong: 541bfa56-e676.4 78987e80-dd90.1

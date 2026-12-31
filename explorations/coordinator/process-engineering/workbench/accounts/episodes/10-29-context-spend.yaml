@@ -26,15 +26,15 @@ worked: >-
   128K in the inputs of its calls, that is briefs, commit messages and the
   rewriting of notes, 86K thinking and 49K text to the curator. Results of
   tools were 25 percent, the workers' last messages 13, notices of the system
-  8.
+  8, and all else 9, the curator's messages among it.
 
   Reading the comments made up 6 of these 25 percent. A read costs 1.7K tokens,
   and 70 percent of that is a fixed frame around the thread. The morning with
   the comments grew by 40K tokens an hour, no faster than some hours of the day
-  before. What cost was the pattern: each of the 25 turns that answered a
-  comment took some four calls and 5K tokens, with an edit of the held list,
-  where points wait for the skill, and a commit each time, and the thinking
-  around it.
+  before. What cost was the pattern: the sixteen comments, with what was said
+  on them afterwards, took 25 turns, and each of these took some four calls and
+  5K tokens, with an edit of the held list, where points wait for the skill,
+  and a commit each time, and the thinking around it.
 
   Before the numbers came, the coordinator had guessed that the comment tool
   and the workers' messages were the cause.
@@ -44,11 +44,12 @@ done: >-
   done, answer briefly on the thread, and bring the points to the chat as one
   list.
 open: >-
-  Both skills stood in the context twice after the boot, as a cut copy that
-  Claude Code attaches after a compaction and as the whole that the boot loads.
-  The whole ones took 14K tokens. No way to switch the copies off was known.
-  How to write shorter briefs and notes, the largest part of the growth, was
-  not taken up.
+  Both skills stood in the context twice after the boot, as a copy that Claude
+  Code attaches after a compaction, cut at 20,000 characters, and as the whole
+  that the boot loads. The whole ones were hardly longer than the copies and
+  took 14K tokens, so about that much was there twice. No way to switch the
+  copies off was known. How to write shorter briefs and notes, the largest part
+  of the growth, was not taken up.
 from:
   matter: a58f67bc-60b3.1,2,4
   method: b0df4a8c-9732.1

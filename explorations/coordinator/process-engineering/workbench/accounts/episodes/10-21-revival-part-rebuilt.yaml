@@ -34,9 +34,9 @@ why: >-
   The skill also said to load the part when a source or one's training
   disagrees with the skill. So nobody was told to read it whole.
 method: >-
-  1. Who reads what is settled first. The coordinator loads the whole record. A
-  worker reads a short orientation whole, before work, and looks up the rest.
-  The budget is 8K to 12K characters.
+  1. First it is settled which reader gets which text. The coordinator loads
+  the whole record. A worker reads a short orientation whole, before work, and
+  looks up the rest. The budget is 8K to 12K characters.
 
   2. The outline follows the concepts that a worker uses: dispatch, traits,
   static parameters, numbers, reductions, limits of the implementation. It does
@@ -48,8 +48,8 @@ method: >-
   acts differently without it.
 
   4. A table gives each old entry a place before anything is written: 23 became
-  a rule, 13 were merged into one, 4 were in another part of the skill already,
-  13 went to the history, and one to FACTS.
+  a rule, 13 joined a rule that came from another entry, 4 were in another part
+  of the skill already, 13 went to the history, and one to FACTS.
 
   5. An Opus writer writes from the outline and the table. Then three look at
   the text. One holds it against the old entries and lists what was lost or
@@ -80,10 +80,11 @@ worked: >-
   sentence that the writer had just added: "only" at certain types the
   compiler's library has powers. That was true of powers of whole numbers, and
   the reader took it for all powers. The judge held two of the six sections
-  back, for one sentence each, and wrote how each sentence should read. By its
-  rule the old entries of these two sections, 21K characters, would have
-  stayed. The coordinator put the judge's two sentences into the text instead,
-  and had all six sections put in place of the old part.
+  back, for one sentence each, and wrote how each sentence should read. For a
+  section that is held back the old entries stay, here 21K characters, until
+  the coordinator has decided on it. The coordinator decided at once: it put
+  the judge's two sentences into the text, and had all six sections put in
+  place of the old part.
 
   The run took 84 minutes and 2.1M tokens.
 open: >-

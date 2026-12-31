@@ -17,21 +17,23 @@ wrong: >-
   The texts told history instead of stating what holds, with dates, counts and
   numbers of batches that go out of date with the next change. They had grown
   from 11.2K to 21.2K characters, one from 1.2K to 3.2K, where an entry is to
-  be near 600. Their register was not the plain one that the project writes in.
-  Nothing of them had entered the record. The run cost 2.7M tokens, against
-  1.5M estimated.
+  be near 600 characters. Their register was not the plain one that the project
+  writes in. Nothing of them had entered the record. The run cost 2.7M tokens,
+  against 1.5M estimated.
 why: >-
   By the account of an Opus worker, corrected twice by the curator, the steps
-  up to the launch were all right. What went wrong stood in one text, the
-  coordinator's brief for the run.
+  up to the launch were all right, also the step from two entries to 13 and the
+  wish for the process that had worked before. What went wrong stood in one
+  text, the coordinator's brief for the run.
 
   The clarity workflow (`explorations/coordinator/tools/record-clarity/`)
   rewrites an entry so that it can be understood, and its writer must "keep the
   meaning". This job was to change the meaning. The coordinator had seen the
-  difference, since its brief begins with it, and did not tell the curator that
-  the tool does not fit. It built a hook into the workflow's script instead, by
-  which its own brief reached the writer, the round of mending, the checker and
-  the judge, with the sentence "Where they differ, this brief wins."
+  difference when it wrote the brief, since the brief begins with it, and did
+  not tell the curator that the tool does not fit. It changed the workflow's
+  script instead, so that its own brief reached the writer, the round of
+  mending, the checker and the judge, with the sentence "Where they differ,
+  this brief wins."
 
   That brief made a list binding. The coordinator had asked Fable to list, for
   each entry, what the new text must make the coordinator do. The list had up
@@ -41,35 +43,39 @@ why: >-
   texts back, pushed them on. Of length it said "as short as the behaviours
   allow".
 
-  A session just booted wrote this in minutes, eight after a compaction and
-  already at 466K tokens of context. Its plan came from before the compaction,
-  from the boot note, which the coordinator leaves for its next start and had
-  written at some 690K tokens, and from the summary, which marked the rewriting
-  as approved. It did not hold the plan against the record's own rules for an
-  entry, which say the opposite: near 600 characters, and a date goes to the
-  history.
+  The brief was written eight minutes after a compaction. By then the boot,
+  which reads the whole record, and the reading for the brief had already
+  filled the context from 124K to 466K tokens. The plan came from before the
+  compaction, from the boot note, which the coordinator leaves for its next
+  start and had written at some 690K tokens, and from the summary, which marked
+  the rewriting as approved. The coordinator did not hold the plan against the
+  record's own rules for an entry, which say the opposite: near 600 characters,
+  and a date goes to the history.
 
-  The skill had not helped. It said of each tool that rewrites the record what
-  the tool does, and not for which job it is, and named none for correcting
-  entries after a review. What had made the last run good was not in it. The
-  rule to change as little as possible stood only in the brief of an older
-  tool. That the curator reads a first small part before the rest is written
-  stood nowhere.
+  The coordinator's skill had not helped. It said of each tool that rewrites
+  the record what the tool does, and not for which job it is, and named none
+  for correcting entries after a review. What had made the last run good was
+  not in it. The rule to change as little as possible stood only in the brief
+  of an older tool. That the curator reads a first small part before the rest
+  is written stood nowhere.
 missed_by: >-
-  The test put four situations to a reader who had only the entries and the
-  skills. The new texts got 12 of 12 points and the old ones 10. It measures
-  decisions, and says nothing of length, register or history in a text. The
-  coordinator took it as an approval, and had not held the 13 texts against the
-  rules for an entry before it sent the page. The workflow's own last step, a
-  judge for each half of the entries, had let all 13 through. The curator saw
-  all texts at once, at the end.
+  The test put four situations, for three points each, to a reader who had only
+  the entries and the skills. The new texts got 12 of 12 points and the old
+  ones 10. It measures decisions, and says nothing of length, register or
+  history in a text. The coordinator took it as an approval, and had not held
+  the 13 texts against the rules for an entry before it sent the page. The
+  workflow's own last step, a judge for each half of the entries, had let all
+  13 through. The curator saw all texts at once, at the end.
 after_the_rejection: >-
-  Four proposals in two days were refused as well. First to keep two sentences
-  and drop the rest: the review had found a dozen real issues, and that work
-  was not to be thrown away. Then three new rules for the skill, which did not
-  touch the cause. Then a new process of five steps, although tried ones
-  existed. Then a list of corrections in the coordinator's own numbering, which
-  the curator could not read.
+  Four proposals of the coordinator's in two days were refused as well. The
+  first was to add the missing reason to each of the two entries of the start
+  and to drop all else. The curator took it for a way round the question of
+  what had gone wrong, and said the next day that the review had found a dozen
+  real issues, and that this work was not to be thrown away. The second was
+  three new rules for the skill, which did not touch the cause. The third was a
+  new process of five steps, although tried ones existed. The fourth was a list
+  of corrections in the coordinator's own numbering, which the curator could
+  not read.
 
   What helped was to ask first how the last good consolidation had worked,
   which tools it had made, and what of it had reached the skills. Four workers
@@ -79,13 +85,14 @@ after_the_rejection: >-
   the account. The curator corrected it: it had put its weight on whether the
   widening from 2 to 13 entries was approved, and the question was what had
   bent the brief. So a scout traced each instruction of that brief to its
-  origin. For the override, the hook and the order to give years it found no
-  other origin than the coordinator itself.
+  origin. For the sentence that the brief wins, the change of the script and
+  the order to give years it found no other origin than the coordinator itself.
 done: >-
-  The hook was taken out, so that a run can give the workflow its data and no
-  rules. The 13 texts were dropped. By the curator's word Fable writes nothing
-  that goes into the record as it stands. That alone would not have helped
-  here, since Opus had written the texts, from Fable's list.
+  The change of the script was taken back, so that a run can give the workflow
+  its data and no rules. The 13 texts were dropped. By the curator's word no
+  text that Fable has written goes into the record unedited. Fable may comment
+  on what Opus writes. That alone would not have helped here, since Opus had
+  written the texts, from Fable's list.
 open: >-
   The corrections of the review were still to be made. Three changes to the
   skill waited: each tool named by the job it is for, a run gets data and never
@@ -103,12 +110,12 @@ from:
   after_the_rejection: >-
     743c6e65-9079.1 947e18a7-ed61.1 23161b8d-b0ab.1,2 472fef2d-c812.1,2
     9a2ff971-c2a5.3,9,10 8d581161-0a54.2,3,4 71c2c4e7-d431.2,9
-    2b786d67-cbda.2,4 d8042367-4389.4
-  done: b4db2b3e-f6b4.2 547b57ab-f1dc.9 0d6bace4-6230.2,3
+    2b786d67-cbda.2,4 d8042367-4389.4 547b57ab-f1dc.7
+  done: b4db2b3e-f6b4.2 547b57ab-f1dc.9 0d6bace4-6230.2,3 547b57ab-f1dc.10
   open: 9a2ff971-c2a5.10 678d2547-f7ea.4,5 a9e87dc9-9b45.1
 commits: >-
-  bedc80b01 the hook, 18788035c the hook taken out, d9ca11c4a the corrected
-  account
+  bedc80b01 the change of the script, 18788035c the change taken back,
+  d9ca11c4a the corrected account
 docs: >-
   coordinator/postmortem-2026-10-28/evidence/account.md,
   coordinator/postmortem-2026-10-28/evidence/brief-genesis.md,

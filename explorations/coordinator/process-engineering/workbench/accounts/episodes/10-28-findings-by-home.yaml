@@ -20,11 +20,13 @@ choice_of_tool: >-
   its own scouts find in the curator's words.
 
   The coordinator then wanted the findings weighed against what the curator had
-  said. The curator stopped it: whether an entry is right follows from the
-  sources that the original team left, and not from the curator's words. A
-  worker who read the review itself settled it. The findings are readings of
-  the specification, the papers, the library and the code. So the steps of the
-  clarity workflow fit, if each finding's ground counts as a source.
+  said. The curator stopped it: the review had looked for the right decision
+  where the sources that the original team left contradict each other, and that
+  is no question of the curator's words. A worker then read the review itself.
+  By its account the findings overturned no decision. They were about the
+  reasons and statements in the entries, and rested on the specification, the
+  papers, the library and the code. So the steps of the clarity workflow fit,
+  if each finding's ground counts as a source.
 
   Three short additions went into the workflow's own briefs, their wording
   shown to the curator first. A run gets a file `findings.md` for each group of
@@ -33,21 +35,22 @@ choice_of_tool: >-
   source, and counts as a fault any change that no finding asks for and any
   growth beyond need.
 first_try: >-
-  A pilot of four entries came first, since the curator wanted three or four
-  and not nine. Its texts held the grounds themselves, with dates and file
-  names, and one text more than doubled. Two more sentences went into the
-  briefs: an entry states the corrected reading and points to the fact or
-  report that holds its ground, and dates, counts and commits go to the
-  history. The pilot ran again and passed. The other 14 entries ran in the
-  night, under limits set beforehand: nothing enters the record, no entry grows
-  to twice its length, and the new texts do not score lower than the old ones
-  in the test of decisions. Together the 18 grew by 21 percent.
+  A pilot of four entries came first. The plan had been to begin with nine of
+  the 18, and the curator wanted three or four. Its texts held the grounds
+  themselves, with dates and file names, and one text more than doubled. Two
+  more sentences went into the briefs: an entry states the corrected reading
+  and points to the fact or report that holds its ground, and dates, counts and
+  commits go to the history. The pilot ran again and passed. The other 14
+  entries ran in the night, under limits set beforehand: nothing enters the
+  record, no entry grows to twice its length, and the new texts do not score
+  lower than the old ones in the test of decisions. Together the 18 grew by 21
+  percent.
 
   The curator read them entry by entry in the morning. By the second text they
   saw a pattern: the findings were real, but a correction of what an entry
   rests on does not change what a reader does, and belongs in the history.
-  Later they missed any judgement of weight: the review had been told to find
-  faults, and each one it found was written in.
+  Later they said that nobody had judged whether a finding matters: a model
+  sent to find faults had found some, and each one was being written in.
 why: >-
   The workflow has one output, the text of an entry. So a finding became text,
   whatever it was. The curator sent a picture of a child's toy with a square
@@ -65,19 +68,22 @@ method: >-
 
   2. Sort them again by weight, with one question: does a reader of the entry
   decide or do something else because of it? 11 did, 16 were true and changed
-  nothing, 3 were quibbles. Of the 11, five waited for the curator and two went
-  to FACTS. Four needed new words in an entry.
+  nothing, 3 were quibbles. Of the 11, five waited for the curator's word, two
+  went to FACTS, and four needed new words in an entry. These four were half of
+  the 8 that the first sort had given to the text. For the other half a cut or
+  a changed word was enough.
 
   3. Look up what decides a single entry. Three small searches did: what the
   curator had said since September on what belongs in the library; whether the
   fate of the compiler's file `CompilerSystem` at the switch-over had ever been
   decided (it had not); and where a sentence came from that the run had cut.
 
-  4. One Opus writer gets the two sorts, the curator's sixteen comments, which
-  rule, and the three searches. Its brief names each entry with the least
-  change it needs, and says that no other changes. No date, count, commit or
-  path goes into an entry. It writes the lines for `record.py`, the notes for
-  the history, the two new facts, and old beside new for the page.
+  4. One Opus writer gets the two sorts, the curator's sixteen comments on the
+  night's texts, which stand above the sorts, and the results of the three
+  searches. Its brief names each entry with the least change it needs, and says
+  that no other entry changes. No date, count, commit or path goes into an
+  entry. It writes the lines for `record.py`, the notes for the history, the
+  two new facts, and old beside new for the page.
 
   5. The workflow's own checker and cold reader go over it. The checker passed
   14 of 16 and had two mended.
@@ -91,10 +97,12 @@ worked: >-
   container, and that the night's run had had the container wrong. The curator
   found that it had been much labour to go through all points.
 
-  The test of decisions had passed the night's texts in 8 of 9 situations, by
-  the better of two readings. The ninth fell because of two sentences that the
-  run had added. As with the rejected rewriting, no check had found the wrong
-  form, only the curator's reading.
+  In the test of decisions a fresh reader decides cases from the entries. The
+  night's texts had done no worse in it than the old ones in 8 of 9 cases.
+  Where they first did worse, a second reader was asked, and the better result
+  counted. The ninth case failed twice, because of two sentences that the run
+  had added. As with the rejected rewriting, no check had found the wrong form,
+  only the curator's reading.
 
   The two pilots, the runs of the night and their checks cost 5.9M tokens.
 open: >-

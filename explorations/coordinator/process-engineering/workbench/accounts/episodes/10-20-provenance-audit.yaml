@@ -15,27 +15,30 @@ matter: >-
   the record was checked.
 wrong: >-
   P-86 was the coordinator's short version of a review by Astra, an assistant
-  of another vendor. The curator's only word behind it was a yes to putting
-  that review's checks into the briefs of one batch. The short version kept one
-  reason of the review, that such a bound would shut out arrays of integers.
-  That had not been true any more since 27 September, a day after the entry was
-  written. It left out the reason that still held: a function that only copies
-  elements needs less than one that computes with them.
+  of another vendor. The curator's only word behind it was a yes to putting the
+  checks that this review proposed for the array work into the briefs of one
+  batch. The short version kept one reason of the review, that such a bound
+  would shut out arrays of integers. That had not been true any more since 27
+  September, a day after the entry was written. It left out the reason that
+  still held: a function that only copies elements needs less than one that
+  computes with them.
 
-  It was not the only entry of that kind. `POSITIONS-history.md` keeps the old
-  texts of each entry and says where they came from. Of its 121 blocks that add
-  or rewrite an entry, 61 named a document as the source, and only 43 the
-  curator's words.
+  It was not the only entry of that kind.
+  `explorations/coordinator/POSITIONS-history.md` keeps the old texts of each
+  entry and says where they came from. Of its 121 blocks that add or rewrite an
+  entry, 61 named a document as the source, and only 43 the curator's words.
 why: >-
-  An approval for one task was written down as a standing decision, a minute
-  after it was given. Three days later it was rightly moved to the history as
-  carried out. The next day a worker that rewrote all of POSITIONS put it back,
-  and no reason for that was found. Six of the first ten entries that were
-  traced had their last wording from the rewriting of the whole file on 13
-  October, which cited only the curator's general go for that night. The
-  coordinator took this for the main lesson: an entry goes wrong where one
-  worker rewrites many at once and no word of the curator's stands behind the
-  change.
+  P-86 began as an approval for one task that was written down as a standing
+  decision, a minute after it was given. Three days later it was rightly moved
+  to the history as carried out. The next day a worker that rewrote all of
+  POSITIONS put it back, and no reason for that was found.
+
+  The coordinator saw the main lesson in the rewriting, and not in the hasty
+  note before it: an entry goes wrong where one worker rewrites many at once
+  and no word of the curator's stands behind the change. The first ten entries
+  that were traced bore this out. Six of them had their last wording from a
+  second rewriting of the whole file, on 13 October, which cited only the
+  curator's general go for that night.
 method: >-
   1. Study a search that worked before scripting it. The first scout on P-86, a
   worker who only searches the past talk and the history, had found the whole
@@ -77,16 +80,18 @@ method: >-
   goes to the review queue, the list of what waits for the curator's word. A
   carried-out approval and a remark are struck. A changed meaning is put right
   from the curator's words, as a fair rewording and not as a quote, since the
-  curator dictates. If their words give no wording, it becomes a question. A
-  sentence without a source keeps its text and becomes a question. A premise
-  that is false today is corrected, a measured number goes to FACTS, and a
-  later word of the curator's on the subject updates the entry.
+  curator speaks the messages into a dictation program and they hold misheard
+  words. If their words give no wording, it becomes a question. A sentence
+  without a source keeps its text and becomes a question. A premise that is
+  false today is corrected, a measured number goes to FACTS, and a later word
+  of the curator's on the subject updates the entry.
 
-  6. A cold reader says what each new text asks of a worker, and another reader
-  compares that with the curator's words.
+  6. A cold reader, who gets only the new texts, says what each asks of a
+  worker, and another reader compares that with the curator's words.
 
-  7. The page for the curator groups the changes by type, so that one yes
-  covers a group. The entries without a change stand at the end.
+  7. The web page on which the curator reads the changes groups them by type,
+  so that one yes covers a group. The entries without a change stand at the
+  end.
 
   The scripts, the briefs and the workflow lie in
   `explorations/coordinator/positions-audit/`, and its README says how to run
@@ -114,20 +119,26 @@ worked: >-
   The audit caught P-86, though its scout had not been told that it was
   suspect. All 1,100 quotes of the curator's in the reports on the 75 were
   exact. 50 of the 75 needed a change: 12 stated something false, 10 had
-  drifted from the curator's meaning, 8 held a default, 8 a status, 6 an
-  approval for one task, 2 were struck, and 4 waited for an answer. The other
-  25 stayed as they were. In the morning one yes of the curator's covered all
-  groups. With the trial, POSITIONS went from 85 entries to 81. `record.py`,
-  the tool that writes the record, got a command that adds a source to the
-  history of an entry whose text does not change.
+  drifted from the curator's meaning, 8 held a default, 8 told what was built
+  so far or gave a count, 6 held an approval for one task or a remark, 2 were
+  struck, and 4 waited for an answer. The other 25 stayed as they were. In the
+  morning the curator called the changes a good first pass, and later gave a
+  general yes to the plan for the day. The coordinator took that as a yes to
+  all groups, said so, and put the changes into the record. With the trial,
+  POSITIONS went from 85 entries to 81.
+  `explorations/coordinator/tools/record.py`, the tool that writes the record,
+  got a command that adds a source to the history of an entry whose text does
+  not change.
 
-  The run over the 75 took three hours of a night, with four Workflow runs side
-  by side, since one run has at most two agents at work on this machine. It
-  wrote 19.3M tokens, where 16M to 17M had been estimated, and the whole audit
-  25.8M. That counts the input and what went into the prompt cache, and not
-  what was read from it.
+  The run over the 75 took three hours of a night, with four runs of the
+  Workflow tool side by side, since one run has at most two agents at work on
+  this machine. It cost 19.3M tokens, where 16M to 17M had been estimated, and
+  the whole audit 25.8M. That counts what the agents took in for the first
+  time, and neither what they read again from the prompt cache nor what they
+  put out.
 open: >-
-  The curator could not approve again what each corrected entry says: the
+  The curator's yes was to the changes as a whole, and not to the text of each
+  entry. What each corrected entry says they could not approve again, since the
   wording was too compressed to follow without the talk behind it. 16 questions
   waited for an answer in the review queue. FACTS was not audited, at the
   curator's word. For new entries there were only the rules that an approval
@@ -142,10 +153,13 @@ from:
     470a5278-5041.1,4 6d96cdfc-ef49.3,8 87923983-0904.1
     d987450d-3d01.3,4,5,6,8,9,10 3da710c6-ef7d.2 d9817389-b01c.5,6
     061a51b0-d098.5 b207b289-a84e.3 054c8010-10ca.1 b9400a62-8fe6.1,2
+    94851b1f-9fa9.1
   trial: >-
     792a7013-9031.1,2,3 054c8010-10ca.3,4 a99eaa82-10d3.2,4,5 061a51b0-d098.5
     ecaa21a8-b17a.2 5e770d66-13f4.1,2 2d57393b-eaf6.2,3 b81f7bb4-a6f7.7,8
-  worked: 896f479f-3f57.3,7,8 0a72914e-d43c.1 b81f7bb4-a6f7.2 1526530d-0cd0.4
+  worked: >-
+    896f479f-3f57.3,7,8 0a72914e-d43c.1 b81f7bb4-a6f7.2 1526530d-0cd0.4
+    541bfa56-e676.3 5a89c027-142a.8
   open: 541bfa56-e676.4,6 896f479f-3f57.5 9d9f8b81-359e.1 b1c214fd-a587.4
 commits: >-
   4543f9bf4 the scripts, 93b7c921e P-86 struck, d9a11f134 the results of the

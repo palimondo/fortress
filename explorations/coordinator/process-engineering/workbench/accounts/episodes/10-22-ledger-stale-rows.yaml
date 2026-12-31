@@ -14,8 +14,11 @@ wrong: >-
   the old text. In 40 open rows the note that would have said so stood in a
   batch's record and had never gone in. Of 43 open rows, a sample from all 15
   sections, 20 were sound, 17 had to be rewritten, 4 needed a new look at their
-  evidence, and 2 had been repaired and never closed. Projected, that is about
-  180 of 439, between 120 and 250. 10 of all 793 rows failed the tool's own
+  evidence, and 2 had been repaired and never closed. For the whole ledger that
+  makes about 180 of 439, between 120 and 250. The share is smaller than in the
+  sample, since the sample held more than its part of the rows in which a
+  script had seen a sign of staleness (step 1 below). Of all open rows 60 had
+  such a sign, and 379 had none. 10 of all 793 rows failed the tool's own
   check, and a row that fails it takes no note at all. For 280 open rows no
   test that runs at a landing would notice a repair.
 why: >-
@@ -50,16 +53,17 @@ method: >-
   3. The tool gets what was missing, test first: `rewrite` puts a whole new
   line through the row's template and keeps the old one in the history. `close`
   can now also close a row marked `CONTESTED`, once the question behind that
-  mark is settled, and a row whose test stands outside the test folders.
+  mark is settled, and a row whose repair is shown by something else than a
+  test in the test folders, such as a script's own test.
 
   4. `ledger.py landing-check BASE` looks at what a script can see. It reports
   any row that fails the template, an open row whose test the landing has
   deleted or renamed, and an open row that a commit of the landing says it
   repaired. It also compares words: an entry of FACTS or POSITIONS that calls a
-  row fixed while the row is open, or the other way round. The batch script
-  runs it when the changes of a batch are merged and again at the review, and
-  any finding stops the landing. A worker whose change alters what a row says
-  hands over the whole new line.
+  row fixed while the row is open, or the other way round. The script that runs
+  a climb batch calls it when the changes of the batch are merged, and again
+  when the merged changes are reviewed, and any finding stops the landing. A
+  worker whose change alters what a row says hands over the whole new line.
 
   5. The 58 rows with the clearest signs were rewritten the same day, in five
   chunks: a writer, a checker who looks into the tree, and a judge who applies
@@ -67,11 +71,11 @@ method: >-
   `explorations/coordinator/tools/ledger-clarity/`.
 worked: >-
   All ten failing rows were mended, and the check passed over the whole ledger.
-  Tried on the landing of batch 12, the new check found in four ways the row
-  that had been landed as open there though it was repaired. Of the 58 rows 53
-  were rewritten, one was closed, one stayed as it was, and three waited for a
-  question. The check of the ledger's health cost 0.33M tokens, the tool 0.32M,
-  the 58 rows 2.6M.
+  Tried on the landing of batch 12, the new check found the row that had been
+  landed there as open though it was repaired, and each of the four things that
+  it looks at showed it. Of the 58 rows 53 were rewritten, one was closed, one
+  stayed as it was, and three waited for a question. The check of the ledger's
+  health cost 0.33M tokens, the tool 0.32M, the 58 rows 2.6M.
 open: >-
   The rest of the stale rows, more than a hundred by the projection, was put
   off until the weekly limit was reset. No batch had landed since, so nothing
