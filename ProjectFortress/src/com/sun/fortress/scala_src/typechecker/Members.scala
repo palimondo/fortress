@@ -129,12 +129,24 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
 
     /* The names of the types that the type named k extends here. */
     private val lines: Map[String, List[String]] = entries.map { case (k, es) =>
-      (k, es.collect { case (s, cs) if cs.forall(c => held(c) || analyzer.holds(List(condition(c)))) => s }) }
+      (k, es.collect { case (s, cs) if holdHere(cs) => s }) }
+    private def holdHere(cs: Set[String]) = cs.forall(c => held(c) || analyzer.holds(List(condition(c))))
     private val reached: Set[String] = {
       def walk(found: Set[String], k: String): Set[String] =
         if (found(k)) found else lines(k).foldLeft(found + k)(walk)
       walk(Set(), self.key)
     }
+    /* The names of the types whose declaration of the name tt does not provide here, less those that
+     * one of tt's own has replaced, which tt has along no entry. */
+    private[Members] def lacked(name: IdOrOp): Set[String] = {
+      val has = named(name)
+      all(name).filterNot(d => has.provided.exists(_._1 eq d._1) ||
+                               has.replaced.exists { case (o, p, _) => (p._1 eq d._1) && isOwn(o) }).
+        map(d => keyOf(d._3.getName)).toSet
+    }
+    /* The extends entries of the types reached whose conditions do not hold here. */
+    private[Members] lazy val shut: List[(String, Set[String])] =
+      reached.toList.flatMap(entries(_)).filterNot(e => holdHere(e._2))
 
     private val answers = new HashMap[IdOrOp, Named]()
     /** What tt has of the name. */
@@ -192,10 +204,28 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   private val readingsMade = new HashMap[Set[String], Reading]()
   private def reading(held: Set[String]): Reading = readingsMade.getOrElseUpdate(held, new Reading(held))
 
-  /** The readings in which tt can have other methods than in any before: the first is under no condition. */
-  lazy val readings: List[Reading] =
-    paths.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c)).
-      toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
+  /* The names of the types from which extends entries lead to one of those named ks, and these. */
+  private def leadingTo(ks: Set[String]): Set[String] = {
+    val more = ks ++ entries.collect { case (k, es) if es.exists(e => ks(e._1)) => k }
+    if (more.size == ks.size) ks else leadingTo(more)
+  }
+
+  private val readingsMadeOf = new HashMap[IdOrOp, List[Reading]]()
+  /** The readings in which tt can have other methods of the name than in any before: the first is
+   *  under no condition, and each other one takes in, beside those of one before it, the conditions of
+   *  an extends entry that leads to a declaration of the name which tt does not have there. */
+  def readingsOf(name: IdOrOp): List[Reading] = readingsMadeOf.getOrElseUpdate(name, {
+    def grow(found: Set[Set[String]], last: Set[Set[String]]): Set[Set[String]] =
+      if (last.isEmpty || condition.isEmpty) found
+      else {
+        val next = last.flatMap { held =>
+          val leading = leadingTo(reading(held).lacked(name))
+          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } } -- found
+        grow(found ++ next, next) }
+    inOrder(grow(Set(Set()), Set(Set()))) })
+  /** Those of every name. */
+  lazy val readings: List[Reading] = inOrder(names.flatMap(readingsOf(_)).map(_.conditions).toSet)
+  private def inOrder(rs: Set[Set[String]]) = rs.toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
 
   /** What tt has where every condition holds: in the class that every instance shares. */
   lazy val inside: Reading = reading(condition.keySet.toSet)
