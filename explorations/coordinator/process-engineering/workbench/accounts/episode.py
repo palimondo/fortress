@@ -64,7 +64,8 @@ def sources_bad(d):                        # the commits and the documents that 
     return bad
 def workers_bad(text):                     # the workers that a text names by their agent ID
     return ['no such worker: ' + a for a in re.findall(r'\ba[0-9a-f]{16}\b', text) if subprocess.run(['grep', '-rqF', a, STORE + 'workers']).returncode]
-def speaks(text):
+def speaks(text):                          # a sentence that is quoted, such as one of a brief, may say you
+    text = re.sub(r'"[^"]*"', '', text)
     said = sorted(set(re.findall(r"\b(I|we|We|our|Our|us|you|You|your|Your|my|My)\b", text)))
     return ['speaks to or for somebody: ' + ', '.join(said)] if said else []
 def check_later(f):                        # later.yaml: by episode and day, what was found about the time after an episode

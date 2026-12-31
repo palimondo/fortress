@@ -1,0 +1,12 @@
+{
+ "groups": [
+  {
+   "name": "11-08-static-numerals",
+   "topic": "the design of the numerals' types that the curator gave, and what climb batch 29 built of it",
+   "from": "2026-11-08",
+   "to": "2026-11-10",
+   "phases": [69, 70],
+   "files": ["11-08-static-numerals"]
+  }
+ ]
+}
