@@ -1701,12 +1701,6 @@ members.get(0) + "\n" +
         }
         Label have = new Label();
         List<Integer> lowers = u.lowers();
-        if (u.joins) {
-            emitJoin(mv, lowers);
-            mv.visitInsn(Opcodes.DUP);
-            mv.visitJumpInsn(Opcodes.IFNONNULL, have);
-            mv.visitInsn(Opcodes.POP);
-        }
         int n = 0;
         for (int place : u.above) {
             mv.visitVarInsn(Opcodes.ALOAD, place);
