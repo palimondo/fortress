@@ -4783,7 +4783,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         });
         for (FunctionalMethod ofm : orphans) {
-            if (refusals.isEmpty()) System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
+            debug("Orphaned functional method, trait ", for_class_id, ", fmethod ", ofm);
             functionalMethodWrapper(ofm.ast());
         }
     }
