@@ -1,5 +1,5 @@
 (* A subtrait declares again the functional method that an operator parameter names, and a call of the operator at the trait's instance runs the subtrait's. *)
-component XXXOperatorParameterMethodRedeclared
+component OperatorParameterMethodRedeclared
 export Executable
 
 trait Mag[\T extends Object, opr ODOT\]

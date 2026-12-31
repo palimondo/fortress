@@ -165,6 +165,11 @@ public class FnNameInfo {
         return d == null ? Collections.<StaticParam>emptyList() : d.getHeader().getStaticParams();
     }
 
+    /** Where the declaration stands in its file, after the type that has it, if one does. */
+    String place() {
+        return (type == null ? "" : type.getName().getText() + "-") + span.begin.getLine() + "-" + span.begin.column();
+    }
+
     /**
      * The static parameters of the entry at the place, in the order in which its class or its
      * type lists them: a method's closure's begin with the type of the receiver at the call.

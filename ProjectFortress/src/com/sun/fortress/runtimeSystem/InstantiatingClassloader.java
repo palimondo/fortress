@@ -2054,7 +2054,15 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
                      null, // generics sig?
                      null); // exceptions
         	mv.visitCode();
-        	mv.visitFieldInsn(GETSTATIC, classname, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+        	/* The type of a tuple is that of its elements' run-time types, which can lie below
+        	 * the types at which it was made, those of the class. */
+        	for (int i = 0; i < n; i++) {
+        	    mv.visitVarInsn(Opcodes.ALOAD, 0);
+        	    mv.visitMethodInsn(INVOKEVIRTUAL, dename, TUPLE_OBJECT_ELT_PFX + (i + Naming.TUPLE_ORIGIN),
+        	                       "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
+        	    mv.visitMethodInsn(INVOKEINTERFACE, Naming.ANY_TYPE_CLASS, Naming.RTTI_GETTER, Naming.STATIC_PARAMETER_GETTER_SIG);
+        	}
+        	mv.visitMethodInsn(INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(n)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(n));
 
         	areturnEpilogue(mv);
 

@@ -762,6 +762,7 @@ public class NamingCzar {
      */
     public static final class OverloadNames {
         private final Set<String> taken = new HashSet<String>();
+        private final Map<String, Set<String>> declared = new HashMap<String, Set<String>>();
 
         /** A method's name at its instance: its name and its JVM descriptor. */
         public static String method(String name, String desc) {
@@ -779,6 +780,20 @@ public class NamingCzar {
          */
         public boolean takes(String nameAtInstance) {
             return taken.contains(nameAtInstance);
+        }
+
+        /** A generic declaration of the scope, which stands at place, has a template of the name nameAtInstance. */
+        public void declare(String nameAtInstance, String place) {
+            declared.computeIfAbsent(nameAtInstance, n -> new HashSet<String>()).add(place);
+        }
+
+        /**
+         * What the own class of the declaration at place has after the pawn: its place where the
+         * templates of two declarations have the one name, as those that only the bounds of their
+         * static parameters tell apart have, else nothing.
+         */
+        public String apart(String nameAtInstance, String place) {
+            return declared.getOrDefault(nameAtInstance, Collections.<String>emptySet()).size() > 1 ? place : "";
         }
     }
 

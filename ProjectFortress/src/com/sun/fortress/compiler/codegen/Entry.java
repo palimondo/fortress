@@ -124,12 +124,15 @@ public final class Entry {
     private static final class Template {
         final String pkg, function, schema;
         final List<StaticParam> statics;
+        /* Where the declaration stands, which the name leaves out, as it does the static parameters' bounds. */
+        final String place;
 
-        Template(String pkg, String function, String schema, List<StaticParam> statics) {
+        Template(String pkg, String function, String schema, List<StaticParam> statics, String place) {
             this.pkg = pkg;
             this.function = function;
             this.schema = schema;
             this.statics = statics;
+            this.place = place;
         }
 
         String at(String decoration) {
@@ -191,7 +194,7 @@ public final class Entry {
             text = NamingCzar.apiAndMethodToMethod(d.ifNone, text);
             return statics.isEmpty()
                 ? new Entry(pkg, text, Call.STATIC, parameters, result, arrow(d, inst))
-                : ofTemplate(new Template(pkg, text, schema(d), statics), decoration(statics, at, d), parameters, result,
+                : ofTemplate(new Template(pkg, text, schema(d), statics, d.place()), decoration(statics, at, d), parameters, result,
                              arrow(d, inst));
         }
         case METHOD: {
@@ -249,7 +252,7 @@ public final class Entry {
         }
         return ofTemplate(new Template(NamingCzar.javaPackageClassForApi(d.type.getName().getApiName().unwrap(d.ifNone)),
                                        d.type.getName().getText() + Naming.UP_INDEX + d.getName().getText(),
-                                       schema(closure), statics),
+                                       schema(closure), statics, d.place()),
                           decoration(statics, at, d), parameters, result(d, inst), null);
     }
 
@@ -348,22 +351,28 @@ public final class Entry {
      * and classes: apart from the one that takes this entry's name, if one does.
      */
     public Entry own(NamingCzar.OverloadNames taken) {
-        return taken.takes(nameAtInstance()) ? pawned() : this;
+        String called = nameAtInstance();
+        return !taken.takes(called) ? this : template == null ? pawned()
+            : named(template.pkg, NamingCzar.ownName(template.function, true) + taken.apart(called, template.place));
+    }
+
+    /** Tells names of this generic declaration's template, for those of the scope that have its name (own). */
+    public void declareIn(NamingCzar.OverloadNames names) {
+        names.declare(nameAtInstance(), template.place);
     }
 
     /** The same entry under the name that a declaration's own method has beside a dispatch method (NamingCzar.ownName). */
     public Entry pawned() {
         if (template == null)
             return new Entry(owner, NamingCzar.ownName(name, true), call, parameters, result, signature, null, null, arrow);
-        Template t = new Template(template.pkg, NamingCzar.ownName(template.function, true), template.schema, template.statics);
-        return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration, arrow);
+        return named(template.pkg, NamingCzar.ownName(template.function, true));
     }
 
     /** The dispatch method that takes this entry's place under the name function in the class pkg. */
     public Entry named(String pkg, String function) {
         if (template == null)
             return new Entry(pkg, function, call, parameters, result, signature, null, null, arrow);
-        Template t = new Template(pkg, function, template.schema, template.statics);
+        Template t = new Template(pkg, function, template.schema, template.statics, template.place);
         return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration, arrow);
     }
 

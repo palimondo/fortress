@@ -594,11 +594,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         FnDecl new_fm_ast = (FnDecl) fm.ast().accept(inst);
                         FunctionalMethod new_fm = new FunctionalMethod(new_fm_ast,
                                 tci_decl, tci_sps);
-                        // Filter out functions already defined in the overload.
+                        // Filter out functions already defined in the overload.  Two types that have
+                        // one method at one instance of its trait give it at one arrow, whose self
+                        // is that instance: one function of it runs the receiver's own.
                         boolean duped = false;
+                        ArrowType arrow = STypesUtil.makeArrowFromFunctional(new_fm, true).get();
                         Set<? extends Functional> defs = augmentedFunctions.matchFirst(nn);
                         for (Functional af : defs) {
-                            if (oa.lteq(af, new_fm) && oa.lteq(new_fm, af)) {
+                            if (oa.lteq(af, new_fm) && oa.lteq(new_fm, af) ||
+                                oa.equiv(STypesUtil.makeArrowFromFunctional(af, true).get(), arrow)) {
                                 duped = true;
                                 break;
                             }
@@ -4254,18 +4258,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Any.
      */
     private String genericTemplate(FunctionalRef x, String pkgClass, String fn, String decoration, Type arrow) {
-        IdOrOp n = x.getNames().get(0);
-        RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
-        if (named != null) {
-            for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
-                OverloadSet set = named.sets.get(count);
-                Entry template = set == null || !set.hasPrincipalMember() ? null : set.entry(null);
-                if (template != null && template.isTemplate()) return template.templateClass(decoration);
-                OverloadSet.TaggedFunctionName g = named.alone(count);
-                if (g != null && !g.getF().staticParameters().isEmpty())
-                    return entryAt(g, Collections.<StaticArg>emptyList()).templateClass(decoration);
-            }
-        }
+        Entry template = templateInSet(x, null);
+        if (template != null) return template.templateClass(decoration);
         Option<Type> oschema = x.getOverloadingSchema();
         Type schema = arrow;
         if (oschema.isSome()) {
@@ -4277,6 +4271,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         return Naming.genericFunctionPkgClass(pkgClass, fn, decoration,
                                               NamingCzar.jvmTypeDesc(schema, thisApi(), Flatten.Role.CLASS));
+    }
+
+    /*
+     * The template's entry, at the static arguments at, that this component's overload set gives
+     * a call of x: the dispatch method of the principal member at x's number of parameters, or
+     * the one generic member of that number.  Null where x names no such set or a plain member's
+     * method, and where at holds an argument for a variable of a where clause, which no template has.
+     */
+    private Entry templateInSet(FunctionalRef x, List<StaticArg> at) {
+        IdOrOp n = x.getNames().get(0);
+        RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
+        if (named == null) return null;
+        for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
+            OverloadSet set = named.sets.get(count);
+            OverloadSet.TaggedFunctionName g = named.alone(count);
+            List<StaticParam> statics = set != null && set.hasPrincipalMember() ? set.templateStaticParams()
+                : g != null ? g.getF().staticParameters() : null;
+            if (statics == null || statics.isEmpty()) continue;
+            return at != null && at.size() != statics.size() ? null : g == null ? set.entry(at)
+                : entryAt(g, at == null ? Collections.<StaticArg>emptyList() : at);
+        }
+        return null;
     }
 
     /* The numbers of parameters that a declaration of the arrow type t can have: the
@@ -4352,8 +4368,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         ArrowType callArrow = left.domain == arrow.getDomain() ? arrow
             : NodeFactory.makeArrowType(NodeUtil.getSpan(arrow), left.domain, arrow.getRange());
-        if (!assumedArgumentsCall(x, arrow, pkgClass, theFunction, args, decoration.length() > 0))
-            callStaticSingleOrOverloaded(x, callArrow, pkgClass, theFunction);
+        if (!assumedArgumentsCall(x, arrow, pkgClass, theFunction, args, decoration.length() > 0)) {
+            String sig = NamingCzar.jvmTypeDesc(callArrow, thisApi(), Flatten.Role.METHOD);
+            Entry template = decoration.isEmpty() ? null : templateInSet(x, Entry.writtenIn(thisApi(), sargs));
+            if (template == null || sig.equals(template.signature())) {
+                callStaticSingleOrOverloaded(x, callArrow, pkgClass, theFunction);
+            } else {
+                /* The checker chose another declaration than the set's principal one: at the call's
+                   static arguments both take the same types, and their results differ. */
+                addLineNumberInfo(x);
+                callAbove(mv, template, sig, arrow.getRange(), thisApi());
+            }
+        }
         return answered(arrow.getRange());
     }
     
@@ -9011,6 +9037,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     OverloadSet os = overload_factory.make(api_name, name,
                                 ta, fs, i);
                     os.takeNamesIn(overloaded_names_and_sigs);
+                    os.declareTemplates();
 
                     /*
                      * Temporarily, do not generate code for generic
