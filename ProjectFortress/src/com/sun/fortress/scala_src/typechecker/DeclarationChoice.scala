@@ -137,7 +137,10 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
    * does where that one type is wider than the value's, as Any, and such a
    * declaration is more specific than the one so chosen.
    */
-  def choose(q: CallQuestion): Choice = choose(q, true)
+  def choose(q: CallQuestion): Choice = choose(q, true) match {
+    case Chosen(candidates, callType) => Chosen(candidates.map(forCall(q)), callType)
+    case refusal => refusal
+  }
 
   private def choose(q: CallQuestion, retry: Boolean): Choice = {
     val args = q.args
@@ -268,18 +271,47 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
   /**
    * The arrow of a declaration as the call meets it: one with a varargs parameter at its
    * expansion to the number of values that the call hands over (basic/overloading.tex,
-   * "Applicability for Functionals with Varargs and Keyword Parameters"). A function's stays as
-   * it is declared: the code generator does not call the expansion of a function yet.
+   * "Applicability for Functionals with Varargs and Keyword Parameters").
    */
-  private def atCall(q: CallQuestion, a: ArrowType): ArrowType = (a, a.getDomain, toOption(a.getMethodInfo)) match {
-    case (SArrowType(i, _, r, e, io, m), t: TupleType, Some(SMethodInfo(_, -1))) if t.getVarargs.isSome =>
-      val n = q.args match {
-        case List(Left(e)) => getType(e).map(t => Signature.valuesOf(normalize(t))).getOrElse(1)
-        case as => as.size
-      }
-      Signature.readings(t, n).headOption.map(d => SArrowType(i, d.domain, r, e, io, m)).getOrElse(a)
-    case _ => a
+  private def atCall(q: CallQuestion, a: ArrowType): ArrowType =
+    if (hasVarargs(a)) Signature.readings(a.getDomain, values(q)).headOption.map(r => withDomain(a, r.domain)).getOrElse(a)
+    else a
+
+  /** How many values the call hands over. */
+  private def values(q: CallQuestion): Int = q.args match {
+    case List(Left(e)) => getType(e).map(t => Signature.valuesOf(normalize(t))).getOrElse(1)
+    case as => as.size
   }
+
+  /**
+   * The declaration, where it has a varargs parameter, at its expansion to one parameter, which
+   * takes all of the call's values as one tuple; none where it takes no such tuple. It is
+   * another declaration for the choice than the expansion that takes the values one by one, as a
+   * varargs declaration stands for each of its expansions. Its arrow, without varargs where the
+   * declaration has them, tells it (readAs). A function expression whose parameter types are
+   * still open is no element of the tuple.
+   */
+  private def ofOneTuple(q: CallQuestion, pc: PreAppCandidate): Option[PreAppCandidate] =
+    if (hasVarargs(pc.arrow) && pc.overloading.exists(_.getSchema.isSome) && q.args.forall(_.isLeft))
+      Signature.readings(pc.arrow.getDomain, values(q)).find(_.whole).
+        map(r => PreAppCandidate(withDomain(pc.arrow, r.domain), pc.overloading, pc.fnl))
+    else None
+
+  private def takesOneTuple(c: AppCandidate): Boolean =
+    !hasVarargs(c.arrow) && c.overloading.exists(o => toOption(o.getSchema).exists(hasVarargs(_)))
+
+  /**
+   * The candidate as the call's tree holds it: the one that takes the call's values as one tuple
+   * with its declared varargs parameter, which it hands no value or that tuple.
+   */
+  private def forCall(q: CallQuestion)(c: AppCandidate): AppCandidate =
+    if (!takesOneTuple(c)) c
+    else {
+      val declared = q.declarations.find(pc => (pc.overloading eq c.overloading) && (pc.fnl eq c.fnl)).get.arrow
+      val (lifted, own) = c.sargs.partition(_.isLifted)
+      val arrow = staticInstantiationLiftedAndUnlifted(lifted, own, declared).get.asInstanceOf[ArrowType]
+      AppCandidate(arrow, c.sargs, List(asOneArgument(c.args)), c.overloading, c.fnl)
+    }
 
   private def isSubtype(t: Type, u: Type): Boolean = isTrue(analyzer.subtype(t, u))
 
@@ -291,7 +323,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
 
   /** The arrow of the candidate's declaration, as it is declared. */
   private def schema(c: AppCandidate): ArrowType =
-    c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
+    c.overloading.flatMap(o => toOption(o.getSchema)).map(readAs(c.arrow, _)).getOrElse(c.arrow)
 
   // The span of the declaration that a call offers with the index entry fnl and
   // the overloading.
@@ -338,13 +370,14 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
       val arrow = candidate.fnl match {
         // a dotted member, getters and setters among them, at its declaration with its
         // trait's static parameters lifted, so that they are bound where it is compared
-        case Some(m: Method) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
-        case _ => schema
+        case Some(m: Method) => readAs(candidate.arrow, makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema))
+        case _ => readAs(candidate.arrow, schema)
       }
       analyzer.kept[ArrowType](("at its trait", arrow), _ => true)(atTrait(arrow).asInstanceOf[ArrowType])
     }
 
     def isDotted: Boolean = candidate.fnl.exists(_.isInstanceOf[Method])
+    lazy val ofOneTuple: Boolean = takesOneTuple(candidate)
 
     /** The arrow by which a message names the candidate among those that coercions tie. */
     def shown: ArrowType = generic.getOrElse(candidate.arrow)
@@ -409,11 +442,19 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
 
     // Filter the overloadings that are applicable, by subtyping or with
     // coercion. A candidate without static parameters is checked alike in
-    // every attempt, so it is checked once.
-    private val plain = scala.collection.mutable.Map[Int, Tried]()
-    private def attempt(ctx: Option[Type], coerce: Boolean): Attempt = q.declarations.zipWithIndex.map { case (pc, i) =>
+    // every attempt, so it is checked once. A varargs declaration is tried at its expansion to
+    // one parameter too (ofOneTuple), but where the one that takes the values one by one applies
+    // and is the more specific, as (Any, Any) is than Any.
+    private val plain = scala.collection.mutable.Map[(Int, Boolean), Tried]()
+    private def attempt(ctx: Option[Type], coerce: Boolean): Attempt = q.declarations.zipWithIndex.flatMap { case (pc, i) =>
+      val oneByOne = answered(pc, (i, false), ctx, coerce)
+      oneByOne :: ofOneTuple(q, pc).
+        filter(one => oneByOne.answer.isRight || !moreSpecificAt(q, pc.arrow, one.arrow)).
+        map(answered(_, (i, true), ctx, coerce)).filter(_.answer.isLeft).toList
+    }
+    private def answered(pc: PreAppCandidate, key: (Int, Boolean), ctx: Option[Type], coerce: Boolean): Tried =
       if (getStaticParams(pc.arrow).isEmpty)
-        plain.getOrElseUpdate(i, Tried(check(pc, ctx, coerce), None, false))
+        plain.getOrElseUpdate(key, Tried(check(pc, ctx, coerce), None, false))
       else check(pc, ctx, coerce) match {
         case Left(c) if !coerce && c.sargs.exists(isUnion) =>
           check(pc, ctx, false, Some(c.sargs.filter(!_.isLifted))) match {
@@ -423,7 +464,6 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
         case Left(c) if coerce && isGeneric(pc) => Tried(Left(c), Some(pc.arrow), false)
         case e => Tried(e, None, false)
       }
-    }
     private def isUnion(sarg: StaticArg) = sarg match {
       case STypeArg(_, false, _: UnionType) => true
       case _ => false
@@ -502,9 +542,9 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // TIES: which of the most specific candidates the call runs ---------------
 
     // Of the most specific candidates, one declaration met twice, as through
-    // an api and an import, counts once.
+    // an api and an import, counts once; not one at two of its expansions.
     private def sameDeclaration(a: Ranked, b: Ranked) = (a.span, b.span) match {
-      case (Some(f), Some(g)) => f == g
+      case (Some(f), Some(g)) => f == g && a.ofOneTuple == b.ofOneTuple
       case _ => false
     }
     private def distinctOf(top: List[Ranked]) =
@@ -525,9 +565,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // types both (overloading.tex, "Overloading Resolution"), and the
     // overloading check accepts a dotted method's set by the Meet Rule alone,
     // never by coverage (OverloadingChecker.coverageRule), so no declarations
-    // are known to hold every value of the tied ones' overlap.
+    // are known to hold every value of the tied ones' overlap. Nor are they for
+    // a varargs declaration's expansion to one parameter, at which that check
+    // does not read it.
     private def tieType(top: List[Ranked]): Option[Type] =
-      if (top.size > 1 && !top.exists(counted) && !top.exists(_.isDotted) &&
+      if (top.size > 1 && !top.exists(counted) && !top.exists(c => c.isDotted || c.ofOneTuple) &&
           top.forall(c => c.generic.isEmpty && !c.promoted && c.candidate.sargs.isEmpty && getStaticParams(c.declared).isEmpty) &&
           !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
           !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&

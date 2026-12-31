@@ -343,9 +343,14 @@ public class MethodInstantiater extends MethodVisitor {
     }
 
     public void visitTypeInsn(int opcode, String type) {
-        type = xlation.getTypeName(type);
-       type = Naming.internalToType(type);
-       mv.visitTypeInsn(opcode, type);
+        String instance = Naming.internalToType(xlation.getTypeName(type));
+        /* The value can be one of another type parameter that this one bounds. At a tuple or an arrow type it
+           has the class of its own type alone, so it is converted, as the code generator does where the type is written. */
+        if (opcode == Opcodes.CHECKCAST && CompiledName.read(type).kind() == CompiledName.Kind.WORD &&
+            InstantiatingClassloader.isTupleOrArrow(instance))
+            InstantiatingClassloader.generalizedCastTo(mv, instance);
+        else
+            mv.visitTypeInsn(opcode, instance);
     }
 
     public void visitVarInsn(int opcode, int var) {

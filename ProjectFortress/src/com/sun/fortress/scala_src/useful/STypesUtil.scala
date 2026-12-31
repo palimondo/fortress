@@ -127,6 +127,32 @@ object STypesUtil {
       val newArg = EF.makeArgumentExpr(loc, toJavaList(args))
       AppCandidate(arrow, sargs, List(newArg), overloading, fnl)
     }
+
+    /**
+     * The arrow that the arguments are held against: where they are one tuple for a varargs
+     * declaration (asOneArgument), that of its expansion to one parameter.
+     */
+    def held: ArrowType = args match {
+      case List(e) if isOneArgument(e) => toOneParameter(arrow)
+      case _ => arrow
+    }
+  }
+
+  /**
+   * The argument of a call whose values a varargs declaration takes together, as one tuple, at
+   * its expansion to one parameter: a tuple expression with the tuple of them, or with the one
+   * argument that is it, as its only element. No program writes one of a single element, and
+   * the code generator hands over a tuple expression's elements.
+   */
+  def asOneArgument(args: List[Expr]): Expr = {
+    val span = args.headOption.map(a => NU.spanTwo(a, args.last)).getOrElse(NF.typeSpan)
+    val whole = EF.makeArgumentExpr(span, toJavaList(args))
+    STupleExpr(SExprInfo(span, false, getType(whole)), List(whole), None, Nil, true)
+  }
+
+  def isOneArgument(e: Expr): Boolean = e match {
+    case STupleExpr(_, List(_), None, Nil, _) => true
+    case _ => false
   }
 
   def getStaticParameters(f: Functional, lifted: Boolean): JList[StaticParam] = f match {
@@ -434,6 +460,29 @@ object STypesUtil {
     val params = getStaticParams(typ)
     if (ignoreLifted) params.exists(!_.isLifted) else !params.isEmpty
   }
+
+  /** Whether a declaration of the arrow has a varargs parameter. */
+  def hasVarargs(a: ArrowType): Boolean = a.getDomain match {
+    case t: TupleType => t.getVarargs.isSome
+    case _ => false
+  }
+
+  /** The arrow with another domain. */
+  def withDomain(a: ArrowType, domain: Type): ArrowType = {
+    val SArrowType(info, _, range, effect, io, method) = a
+    SArrowType(info, domain, range, effect, io, method)
+  }
+
+  /** The arrow of a varargs declaration's expansion to one parameter; any other arrow as it is. */
+  def toOneParameter(a: ArrowType): ArrowType =
+    Signature.expansionToOne(a.getDomain).map(withDomain(a, _)).getOrElse(a)
+
+  /**
+   * A declaration's schema, read as the arrow at which a call takes it: at the expansion to one
+   * parameter where the declaration has a varargs parameter and the arrow has none.
+   */
+  def readAs(arrow: ArrowType, schema: ArrowType): ArrowType =
+    if (hasVarargs(schema) && !hasVarargs(arrow)) toOneParameter(schema) else schema
 
   /**
    *  Get all the static parameters out of the given type.
@@ -1511,7 +1560,6 @@ object STypesUtil {
 
     val SOverloading(ovInfo, ovName, origName, Some(ovType), schema) = overloading
     var newOvType: ArrowType = ovType
-    val bestArrowDomainAndSelfType = getDomainAndSelfType(bestArrow)
 
     // Instantiate the unlifted static params at the unlifted static args, and
     // the lifted ones at the lifted, inferred static args, in one substitution:
@@ -1521,12 +1569,11 @@ object STypesUtil {
         .getOrElse(return None).asInstanceOf[ArrowType]
 
     // If there are still some static params in it, then we can't infer them
-    // so it's not applicable. If this is not a subtype of the best arrow, then
-    // it cannot be picked at runtime.
-    if (hasStaticParams(newOvType) ||
-      !isSubtype(getDomainAndSelfType(newOvType),
-        bestArrowDomainAndSelfType))
-      return None
+    // so it's not applicable. If this is not a subtype of the best arrow, nor
+    // its expansion to one parameter one, then it cannot be picked at runtime.
+    if (hasStaticParams(newOvType)) return None
+    def below(a: ArrowType) = isSubtype(getDomainAndSelfType(a), getDomainAndSelfType(bestArrow))
+    if (!below(newOvType) && !(hasVarargs(newOvType) && below(toOneParameter(newOvType)))) return None
 
     Some(SOverloading(ovInfo, ovName, origName, Some(newOvType), schema))
   }
@@ -1553,10 +1600,6 @@ object STypesUtil {
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],
                           bestArrow: ArrowType)(implicit analyzer: TypeAnalyzer): List[Overloading] = {
-    def varargs(ty: ArrowType) = ty.getDomain match {
-      case t: TupleType => t.getVarargs.isSome
-      case _ => false
-    }
     // The place of self among a functional method's parameters; -1 for a dotted method.
     def selfPlace(ty: ArrowType) = toOption(ty.getMethodInfo).map(_.getSelfPosition)
     if (applicable.isEmpty || selfPlace(bestArrow) == Some(-1)) return applicable
@@ -1572,7 +1615,7 @@ object STypesUtil {
       val self = selfPlace(arrow)
       private val compared = scala.collection.mutable.Map[Visible, Boolean]()
       def atOrBelow(m: Visible): Boolean = compared.getOrElseUpdate(m,
-        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || varargs(a))) oracle.before(arrow, m.arrow)
+        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || hasVarargs(a))) oracle.before(arrow, m.arrow)
         else isSubtype(arrow.getDomain, m.arrow.getDomain))
       def mayMeet(ty: ArrowType) = {
         val sps = getStaticParams(arrow)
@@ -1585,7 +1628,7 @@ object STypesUtil {
         self.isDefined && self == d.self && getStaticParams(d.arrow).forall(_.isLifted)
     }
     val chosen = new Visible(applicable.head,
-                             toOption(applicable.head.getSchema).filter(hasStaticParams(_)).getOrElse(bestArrow))
+                             toOption(applicable.head.getSchema).filter(hasStaticParams(_)).map(readAs(bestArrow, _)).getOrElse(bestArrow))
     val held = applicable.map(key).toSet
     val others = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).collect {
       case o@SOverloading(_, _, _, Some(ty), _) if selfPlace(ty) != Some(-1) => new Visible(o, ty)
@@ -1622,6 +1665,7 @@ object STypesUtil {
   /* An argument that is a type assumption, or a tuple of arguments that holds one. */
   private def assumesType(e: Expr): Boolean = e match {
     case _: AsIfExpr => true
+    case t: TupleExpr if isOneArgument(t) => assumesType(t.getExprs.get(0))
     case t: TupleExpr => toListFromImmutable(t.getExprs).exists(_.isInstanceOf[AsIfExpr])
     case _ => false
   }
@@ -1650,7 +1694,7 @@ object STypesUtil {
         // Overloading nodes; so use those instead of the ones on fn.
         def applicable = if (skipOverloads) Nil else pruneMethodCandidates(candidates, sma).flatMap { c =>
           c.overloading.flatMap { o =>
-            isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
+            isDynamicallyApplicable(o, sma.held, unliftedSargs, liftedSargs)
           }
         }
         // A call with a type assumption among its arguments keeps its applicable
@@ -1659,7 +1703,7 @@ object STypesUtil {
         // it, as any other call does.
         val assumed = sma.args.exists(assumesType)
         def filtered = addOverloadings(fn, if (skipOverloads || assumed) applicable
-                                           else reachedOverloadings(fn, applicable, bestArrow), skipOverloads)
+                                           else reachedOverloadings(fn, applicable, sma.held), skipOverloads)
 
         // They depend on the reference's declarations and on the candidates'
         // instances alone, so they are found once for the calls that are alike.
@@ -1667,7 +1711,7 @@ object STypesUtil {
           if (skipOverloads) filtered
           else withOverloadingsOf(fn, analyzer.kept[FunctionalRef](
                  ("applicand", toListFromImmutable(fn.getNewOverloadings),
-                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed),
+                  candidates.map(c => (c.held, c.sargs, c.overloading)), assumed),
                  ref => analyzer.wellFormed(constructedTypes(ref)))(filtered))
 
         // Add in the filtered overloadings, the inferred static args,

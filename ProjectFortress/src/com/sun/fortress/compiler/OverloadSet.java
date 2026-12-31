@@ -1171,6 +1171,8 @@ members.get(0) + "\n" +
         final int array;
         /* Whether the method ends with the call of that member, which takes what the method took. */
         final boolean callsPrincipal;
+        /* Whether the one value that the array and the parameters before it hold can be a tuple, whose elements are then the values. */
+        private final boolean spreads;
         /* Locals: the values as one array, where their number is only known at a run, a counter, and the first free one. */
         private final int list, counter, free;
 
@@ -1190,6 +1192,8 @@ members.get(0) + "\n" +
                 taken = domain;
             array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
+            spreads = (array == 0 || array == 1) && selfIndex() == Naming.NO_SELF &&
+                Signature.canHoldTuple(array == 1 ? taken.get(0) : varargsOf(principalMember.tagF));
             list = parameters + 1;
             counter = list + 1;
             free = counter + 1;
@@ -1214,26 +1218,32 @@ members.get(0) + "\n" +
             Type only = varargs == null && least == 1 ? asked.get(0) : null;
             /* A closure takes self beside the others, so it takes no value as the tuple of them. */
             boolean fits = varargs != null ? !oneCanBeMore() : !closure || least == count || only instanceof TupleType;
-            if (array < 0 && fits)
-                return Useful.list(arm(run, f, signature, dispatched, null));
-            /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
             List<Arm> arms = new ArrayList<Arm>();
+            /* Beside the values one by one, a varargs declaration can take them all as one tuple. */
+            boolean together = receiver(closure) == Naming.NO_SELF && count != 0 && signature.takesTogether();
+            if (array < 0 && fits) {
+                arms.add(arm(run, f, signature, dispatched, null));
+                if (together && count != 1) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
+                return arms;
+            }
+            /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
             if (varargs == null) {
                 int n = only instanceof TupleType ? ((TupleType) only).getElements().size() : least;
                 /* One that answers a declaration which it overrides takes each call of it. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
                     arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
-                else if (n >= array)
+                else if (spreads || n >= array)
                     arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false, free)));
                 return arms;
             }
             /* Of the further values each finds the static arguments that the first one has found. */
-            int n = Math.max(array, least);
+            int n = spreads ? least : Math.max(array, least);
             boolean generic = staticParametersOf(run.tagF) != null;
             for (int more = 0; more < (generic ? 2 : 1); more++)
                 arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false, free)));
             arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true, free)));
+            if (together) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
             return arms;
         }
 
@@ -1250,7 +1260,7 @@ members.get(0) + "\n" +
             if (listed != null) {
                 List<Type> each = new ArrayList<Type>();
                 for (int i = 0; i < listed.count; i++)
-                    each.add(array < 0 ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
+                    each.add(array < 0 || spreads || listed.together ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
                 values = each;
             }
             // the type of a closure's self is the value's to tell
@@ -1274,7 +1284,10 @@ members.get(0) + "\n" +
                            }, argumentsWritten, listed);
         }
 
-        /* Makes the array of the values from the varargs array and the values before it, from the one value, or from each. */
+        /*
+         * Makes the array of the values from the varargs array and the values before it, from the one value, or from each.
+         * One value that is a tuple gives its elements (overloading.tex, section "Applicability to Named Functional Calls").
+         */
         void emitList() {
             if (array < 0 && count != 1) {
                 mv.visitLdcInsn(count);
@@ -1292,6 +1305,11 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ASTORE, list);
             } else
                 CodeGen.emitValuesOfArray(mv, varargsOf(principalMember.tagF), first, array, list, counter, principalMember.tagA);
+            if (spreads) {
+                mv.visitVarInsn(Opcodes.ALOAD, list);
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + LIST_DESC + ")" + LIST_DESC);
+                mv.visitVarInsn(Opcodes.ASTORE, list);
+            }
         }
 
         /* The local of the value that the arm's test j is of. */
@@ -1505,7 +1523,7 @@ members.get(0) + "\n" +
             }
             mv.visitLdcInsn(CodeGen.varargsFactory(f.tagA, arm.varargs));
             emitDescriptor(mv, arm.varargs, arm);
-            if (arm.listed != null) {
+            if (arm.listed != null && !arm.listed.together) {
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitLdcInsn(arm.plain - (receiver(closure) != Naming.NO_SELF ? 1 : 0));
             } else {

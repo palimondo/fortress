@@ -840,13 +840,15 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
 
     /* A call at an arrow type: its argument is below the domain, and its type is the range, or below it where several
      * declarations take the call, each with a range of its own. */
-    private void call(String kind, Expr call, Type function, Type argument) {
+    private void call(String kind, Expr call, Type function, List<? extends Expr> args) {
         if (function == null) return;
         if (!ask(Rule.FITS, kind + ".function", call, function instanceof ArrowType, () -> function)) return;
         ArrowType arrow = (ArrowType) function;
         if (!arrow.getInfo().getStaticParams().isEmpty()) return;
+        // The one tuple that a varargs declaration takes.
+        if (args.size() == 1 && STypesUtil.isOneArgument(args.get(0))) arrow = STypesUtil.toOneParameter(arrow);
         // The checker opened the argument's type where the domain names a type of its own.
-        if (!namesOpened(arrow.getDomain())) below(kind + ".argument", call, argument, usable(arrow.getDomain()));
+        if (!namesOpened(arrow.getDomain())) below(kind + ".argument", call, together(args), usable(arrow.getDomain()));
         Type value = typeOf(call), range = usable(arrow.getRange());
         // The call of a function that was ascribed a wider arrow type is a kind of its own: it has the ascribed range.
         boolean above = value != null && range != null && !lteq(value, range) && lteq(range, value);
@@ -862,7 +864,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         recur(that.getArgument());
         // An operator is applied by an OpExpr.
         ask(Rule.FITS, "_RewriteFnApp.operator", that, !(that.getFunction() instanceof OpRef), () -> that.getFunction());
-        call("_RewriteFnApp", that, typeOf(that.getFunction()), typeOf(that.getArgument()));
+        call("_RewriteFnApp", that, typeOf(that.getFunction()), Collections.singletonList(that.getArgument()));
     }
 
     @Override
@@ -872,7 +874,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         called = that.getOp();
         recur(called);
         recurOnListOfExpr(that.getArgs());
-        call("OpExpr", that, typeOf(that.getOp()), together(that.getArgs()));
+        call("OpExpr", that, typeOf(that.getOp()), that.getArgs());
     }
 
     @Override
@@ -883,7 +885,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
         chosen("MethodInvocation", that, choice(that), schema(that), that.getStaticArgs());
-        call("MethodInvocation", that, usable(choice(that)), typeOf(that.getArg()));
+        call("MethodInvocation", that, usable(choice(that)), Collections.singletonList(that.getArg()));
     }
 
     @Override
@@ -892,7 +894,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         recur(that.getInfo());
         recur(that.getObj());
         chosen("FieldRef", that, choice(that), Option.<Type>none(), new ArrayList<StaticArg>());
-        call("FieldRef", that, usable(choice(that)), VOID);
+        call("FieldRef", that, usable(choice(that)), Collections.<Expr>emptyList());
     }
 
     /* A declaration that a builtinPrimitive string binds holds the Java method that the checker picked for its types. */

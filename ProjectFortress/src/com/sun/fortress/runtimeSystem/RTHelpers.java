@@ -339,6 +339,11 @@ public class RTHelpers {
         return values;
     }
 
+    /** The values that a call hands over as these: of one alone, its values. */
+    public static Object[] values(Object[] values) {
+        return values.length == 1 ? values(values[0]) : values;
+    }
+
     /** The one value that values are together, a tuple of the types that they have now, () of none, or one value itself. */
     public static Object tuple(Object[] values) {
         if (values.length == 0) return FVoid.make();

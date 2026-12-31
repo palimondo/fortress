@@ -89,10 +89,14 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     if (f.varargs.isEmpty && g.varargs.isEmpty) lteq(fa, ga)
     else {
       def at(a: ArrowType, s: Signature, n: Int) =
-        s.readings(n).headOption.map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
-                                                        a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
-      val answers = (0 to (f.plain.size max g.plain.size) + 1).toList.flatMap(n =>
-        for (x <- at(fa, f, n); y <- at(ga, g, n)) yield (lteq(x, y), lteq(y, x)))
+        s.readings(n).map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
+                                             a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
+      // Where neither is below the other with the values taken one by one, as far as each does,
+      // one that takes them as one tuple can be.
+      val answers = (0 to (f.plain.size max g.plain.size) + 1).toList.flatMap { n =>
+        val pairs = for (x <- at(fa, f, n).iterator; y <- at(ga, g, n).iterator) yield (lteq(x, y), lteq(y, x))
+        pairs.find(a => a._1 || a._2)
+      }
       if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
       else answers.contains((true, true)) &&
         (f.varargs.isEmpty || g.varargs.isDefined && f.plain.size > g.plain.size)
@@ -116,14 +120,13 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     satisfiesReturnTypeRule(fa, ga)
   }
 
-  // together tells that x is a dotted method whose parameters are read as one tuple.
-  def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType, together: Boolean = false): Boolean =
+  def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType): Boolean =
     // The rule asks something of y's return type only where x's domain is below an instance of
     // y's: without static parameters, where x is the more specific, which lteq answers from its memo.
     if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty && !lteq(x, y)) true
-    else ta.answered(if (together) "returnTypeRuleTogether" else "returnTypeRule", x, y)(returnTypeRuleHolds(x, y, together))
+    else ta.answered("returnTypeRule", x, y)(returnTypeRuleHolds(x, y))
 
-  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType, together: Boolean): Boolean =
+  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType): Boolean =
     (alphaRenameTypeSchema(x, ta.extend(toList(x.getInfo.getStaticParams), None).env),
      alphaRenameTypeSchema(y, ta.extend(toList(y.getInfo.getStaticParams), None).env)) match {
       case (fa@SArrowType(STypeInfo(s1, p1, sp1, w1), d1, r1, e1, i1, m1), 
@@ -149,7 +152,9 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 	    val forced = sp2.zip(newargs).zip(forcedArgs(fd, gd, newargs))
 	    val str = new StaticTypeReplacer(forced.collect { case ((p, _), true) => p },
 	                                      forced.collect { case ((_, a), true) => a })
-	    val kept = forced.collect { case ((p, _), false) => str.replaceStaticParam(p) }
+	    val unforced = forced.collect { case ((p, _), false) => str.replaceStaticParam(p) }
+	    val (gd2, gr2) = (bindEscaped(str.replaceIn(d2)), bindEscaped(str.replaceIn(r2)))
+	    val (kept, opened) = openedTuples(d1, gd2, gr2, sp1, unforced)
 	    val nsp1 = sp1 ++ kept
 	    // Build the special arrow that we use when checking the return type rule
 	    val nta = ta.extend(nsp1, None)
@@ -160,9 +165,9 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 	    // type there is an object type, the two meet only at the instances where
 	    // the parameter holds the object: there the parameter is read as its union
 	    // with the object type, which ranges over just those instances.
-	    val meeting = meetingInstances(d1, d2, kept, together)
-	    val newr2 = meeting(bindEscaped(str.replaceIn(r2)))
-	    val ra = ntsa.normalizeUA(SArrowType(STypeInfo(s1, p1, nsp1, None), nta.meet(d1,meeting(bindEscaped(str.replaceIn(d2)))), newr2, nta.mergeEffect(e1,e2), i1 && i2, None))
+	    val meeting = meetingInstances(d1, opened(gd2), kept)
+	    val newr2 = meeting(opened(gr2))
+	    val ra = ntsa.normalizeUA(SArrowType(STypeInfo(s1, p1, nsp1, None), nta.meet(d1,meeting(opened(gd2))), newr2, nta.mergeEffect(e1,e2), i1 && i2, None))
 	    // Now test against that special arrow
 	    val result = sa.subtypeUA(fa, ra)
 	    if (!result) {
@@ -176,35 +181,69 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 	}
     }
 
+  // The parameter types of the two domains d1 and d2 side by side; where only one of them is
+  // a tuple type, as the types of one parameter each.
+  private def positions(d1: Type, d2: Type): List[(Type, Type)] = (d1, d2) match {
+    case (STupleType(_, fs, None, Nil), STupleType(_, gs, None, Nil)) => if (fs.size == gs.size) fs.zip(gs) else Nil
+    case (STupleType(_, _, Some(_), _), _) | (_, STupleType(_, _, Some(_), _)) => Nil
+    case _ => List((d1, d2))
+  }
+
+  // For the Return Type Rule: a type parameter U of g that is one whole parameter type of g's
+  // domain d2, where f's domain d1 has a tuple type.  At arguments of types X and Y the least
+  // of g's instances is that at U = (X, Y), and where g's return type r2 has U only covariantly,
+  // a type below r2 there is below it at every other one.  So U is read as the tuple of fresh
+  // type parameters, one below each element of f's tuple type: U in r[\U\](x: U): U beside
+  // r[\A, B\](a: A, b: B): (A, B).  The answer is g's type parameters so read, those named
+  // like one of others apart, and the reading of a type.
+  private def openedTuples(d1: Type, d2: Type, r2: Type, others: List[StaticParam],
+                           params: List[StaticParam]): (List[StaticParam], Type => Type) = {
+    def covariantly(name: String)(t: Type): Boolean = t match {
+      case _: VarType => true
+      case STupleType(_, es, None, Nil) => es.forall(covariantly(name))
+      case SArrowType(_, d, r, _, _, _) => !Signature.mentioned(d)(name) && covariantly(name)(r)
+      case _ => !Signature.mentioned(t)(name)
+    }
+    val taken = (others ++ params).map(_.getName.getText).toSet
+    val opened = params.filter(_.getKind.isInstanceOf[KindType]).flatMap { p =>
+      val name = p.getName.getText
+      positions(d1, d2).filter(x => Signature.mentioned(x._2)(name)) match {
+        case List((STupleType(_, es, None, Nil), _: VarType))
+            if es.size > 1 && es.forall(_.isInstanceOf[BaseType]) && covariantly(name)(r2) =>
+          val names = Iterator.from(1).map(name + "$" + _).filterNot(taken).take(es.size).toList
+          Some((p, names.zip(es).map { case (n, e) =>
+            makeTypeParam(NU.getSpan(p), makeId(NU.getSpan(p), n), toJavaList(List(e.asInstanceOf[BaseType])), none[Type], false) }))
+        case _ => None
+      }
+    }
+    if (opened.isEmpty) return (params, (t: Type) => t)
+    val str = new StaticTypeReplacer(opened.map(_._1), opened.map { case (p, us) =>
+      makeTypeArg(NU.getSpan(p), makeTupleType(NU.getSpan(p), toJavaList(us.map(u => makeVarType(NU.getSpan(p), u.getName.asInstanceOf[Id]): Type))), p.isLifted): StaticArg })
+    (params.filterNot(p => opened.exists(_._1 eq p)).map(str.replaceStaticParam(_)) ++ opened.flatMap(_._2),
+     (t: Type) => str.replaceIn(t))
+  }
+
   // For the Return Type Rule: the reading of g's kept type parameters at the instances
   // whose domain can meet f's domain d1.  A kept type parameter that is a whole parameter
   // type of g's domain d2, where d1 has an object type at that position, is replaced by
   // its union with that object type; every other type is left as it is.  A tuple type of
-  // object types has one value too.  It is read so only where f's parameters are read as one
-  // tuple (together): the compiled dispatch does not run every call of the other pairs of
-  // that kind yet, so they stay refused, as ident[\T\](x: T): T beside
-  // ident(x: (Circle, Circle)): (Circle, Circle).
-  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam], together: Boolean): Type => Type = {
-    def positions(d: Type): Option[List[Type]] = d match {
-      case STupleType(_, es, None, Nil) => Some(es)
-      case _: TupleType => None
-      case t => Some(List(t))
-    }
+  // object types has one value too.
+  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam]): Type => Type = {
     def isObject(t: Type): Boolean = t match {
       case tt: TraitType => toOption(ta.traits.typeCons(tt.getName)).exists(_.isInstanceOf[ObjectTraitIndex])
       case STraitSelfType(_, named, _) => isObject(named)
-      case STupleType(_, es, None, Nil) => together && es.forall(isObject)
+      case STupleType(_, es, None, Nil) => es.forall(isObject)
       case _ => false
     }
     val typeParams = kept.filter(_.getKind.isInstanceOf[KindType])
     if (typeParams.isEmpty) return (t: Type) => t
-    val held: List[(StaticParam, List[Type])] = (positions(d1), positions(d2)) match {
-      case (Some(fs), Some(gs)) if fs.size == gs.size =>
-        typeParams.flatMap { p =>
-          val os = fs.zip(gs).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct
-          if (os.isEmpty) None else Some((p, os))
-        }
-      case _ => Nil
+    def leaves(p: (Type, Type)): List[(Type, Type)] = p match {
+      case (_: TupleType, _: TupleType) => positions(p._1, p._2).flatMap(leaves)
+      case _ => List(p)
+    }
+    val held: List[(StaticParam, List[Type])] = typeParams.flatMap { p =>
+      val os = leaves((d1, d2)).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct
+      if (os.isEmpty) None else Some((p, os))
     }
     if (held.isEmpty) return (t: Type) => t
     val str = new StaticTypeReplacer(held.map(_._1),

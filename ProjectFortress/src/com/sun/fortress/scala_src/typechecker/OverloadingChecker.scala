@@ -177,11 +177,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      *   its receiver, as where the traits have no self type (lowerByReceiver).
      * least is the least number of arguments that a varargs one takes, the receiver counted, and
      * each the declaration with the varargs type in its domain; none where a dotted method's one
-     * parameter has a tuple type, whose elements are read as parameters (tupleParamSpread).
-     * asOneTuple tells a dotted method whose parameters are read as one tuple (atOneParameter). */
+     * parameter has a tuple type, whose elements are read as parameters (tupleParamSpread). */
     private final case class Declared(arrow: ArrowType, self: Option[Int], functional: Option[JavaFunctional],
                                       forExclusion: ArrowType, byReceiver: Option[ArrowType],
-                                      least: Option[Int], each: Option[Declared], asOneTuple: Boolean = false) {
+                                      least: Option[Int], each: Option[Declared]) {
 
       /* Its arrow types with other domains; none where there is none for arrow. */
       def withDomains(f: ArrowType => Option[Type]): Option[Declared] = {
@@ -203,6 +202,22 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def at(n: Int): Option[Declared] =
         if (least.forall(_ + 1 == n)) Some(this)
         else each.flatMap(_.oneByOne(n)).map(_.copy(least = least, each = each))
+
+      /* A varargs one at its expansion to one parameter, which takes the arguments of a call as
+       * one tuple where that parameter's type holds it; none for a functional method, which takes
+       * self beside the parameter, and none where the signature is that expansion. */
+      def ofOneTuple(isMethod: Boolean): Option[Declared] =
+        if (self.isDefined) None
+        else each.flatMap(_.withDomains(a => {
+          val s = Signature.of(a)
+          (s.plain, isMethod) match {
+            case (List(t), false) if Signature.canHoldTuple(t) => Some(t)
+            case (receiver :: rest, true) if rest.size < 2 =>
+              rest.headOption.orElse(s.varargs).filter(Signature.canHoldTuple(_)).map(t => Signature.domainOf(t match {
+                case STupleType(_, es, None, Nil) if !es.isEmpty => receiver :: es
+                case _ => List(receiver, t) }, None, Nil))
+            case _ => None
+          } }))
 
       /* As the Return Type Rule reads it. */
       def returned: Declared = copy(arrow = byReceiver.getOrElse(arrow))
@@ -884,6 +899,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                returnTypeCheck(name, ga, fa, oracle)
                              }
                            }
+                           // Whether a rule refuses the pair, which is then reported.
+                           def refused(va: Declared, p: Declared): Boolean = {
+                             val before = errors
+                             val (f1, s1, thirds) = atOneParameter(va, p, signatures, isMethod)
+                             if (!validOverloading(f1, s1, thirds, isMethod, oracle))
+                               invalidOverloadingError(containingKindAndName, name, va.arrow, p.arrow)
+                             else {
+                               returnTypeCheck(name, f1, s1, oracle)
+                               returnTypeCheck(name, s1, f1, oracle)
+                             }
+                             !(errors eq before)
+                           }
                            // A dotted method whose one parameter takes a call's arguments as one
                            // tuple (takesOneTuple) meets a varargs one at every number of arguments
                            // that the varargs one takes, so the pair is read at each of those numbers
@@ -894,17 +921,20 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                   if a.least.isDefined != b.least.isDefined;
                                   (v, p) = if (a.least.isDefined) (a, b) else (b, a);
                                   if p.self.isEmpty && takesOneTuple(p))
-                               (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(va => {
-                                 val before = errors
-                                 val (f1, s1, thirds) = atOneParameter(va, p, signatures, isMethod)
-                                 if (!validOverloading(f1, s1, thirds, isMethod, oracle))
-                                   invalidOverloadingError(containingKindAndName, name, va.arrow, p.arrow)
-                                 else {
-                                   returnTypeCheck(name, f1, s1, oracle)
-                                   returnTypeCheck(name, s1, f1, oracle)
-                                 }
-                                 !(errors eq before)
-                               })
+                               (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(refused(_, p))
+                           // A varargs declaration's expansion to one parameter takes a call's
+                           // arguments as one tuple too (ofOneTuple), so it is read beside each other
+                           // declaration at each number of arguments but one, which is read above.
+                           for (v <- signatures; w <- v.ofOneTuple(isMethod); p <- signatures; if !(p eq v)) {
+                             val single = if (isMethod) 2 else 1
+                             val others = p.least match {
+                               case Some(l) => (l to past).toList.flatMap(p.at(_))
+                               case None => List(p)
+                             }
+                             others.filter(_.size != single).exists(pa =>
+                               if (oracle.equiv(w.arrow, pa.arrow)) { duplicateError(name, w, pa, isMethod); true }
+                               else refused(w, pa))
+                           }
     }
 
     /* The declarations of a set as the Meet Rule offers them for a pair of n arguments: each
@@ -915,7 +945,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def duplicateError(name: IdOrOpOrAnonymousName, first: Declared, second: Declared, isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val Declared(shown, shownSp, _, _, _, _, _, _) =
+      val Declared(shown, shownSp, _, _, _, _, _) =
         if (Span.comparePlaces(NU.getSpan(second.arrow), NU.getSpan(first.arrow)) < 0) second else first
       error(mergeSpan(first.arrow, second.arrow),
             "There are multiple declarations of " +
@@ -979,7 +1009,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         case _ => None
       })
       // at its own number of parameters alone
-      def atOne(s: Declared) = grouped(s).map(_.copy(asOneTuple = true)).getOrElse(s).copy(least = None, each = None)
+      def atOne(s: Declared) = grouped(s).getOrElse(s).copy(least = None, each = None)
       def thirdsFor(other: Declared) =
         if (grouped(other).isEmpty) signatures
         else declarationsAt(signatures, other.size).map(atOne)
@@ -1126,7 +1156,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       if (fsp != gsp || (isMethod && fsp.isEmpty)) false
       else {
         val hs = declarationsAt(signatures, first.size).collect {
-          case Declared(ha, hsp, _, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
+          case Declared(ha, hsp, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
                                oa.lteq(ha, fa) && oa.lteq(ha, ga) => ha }
         if (isMethod) {
           val i = fsp.get
@@ -1208,7 +1238,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val (fa, fsp) = (first.arrow, first.self)
       val (ga, gsp) = (second.arrow, second.self)
 //          println("Satisfies return type rule?\n   " + typeAndSpanToString(fa) + "\n   " + typeAndSpanToString(ga))
-      if (!oa.satisfiesReturnTypeRule(fa, ga, first.asOneTuple)) {
+      if (!oa.satisfiesReturnTypeRule(fa, ga)) {
 //        println("For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
         returnTypeError(mergeSpan(fa, ga),
 	      "For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))

@@ -5613,7 +5613,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         FunctionalRef op = x.getOp();
         List<Expr> args = x.getArgs();
 
-        return callNamed(op, args, evalArguments(x, args, takenBy(op)));
+        boolean together = args.size() == 1 && STypesUtil.isOneArgument(args.get(0));
+        return callNamed(op, together ? callArgList(args.get(0)) : args, evalArguments(x, args, takenBy(op)));
     }
 
     /*
@@ -7033,7 +7034,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return compile(x.getExpr(), Wanted.at(x.getAnnType()));
     }
 
-    private static List<Expr> callArgList(Expr arg) {
+    /* The arguments of a call, each by itself also where a varargs declaration takes them as one tuple (STypesUtil.asOneArgument). */
+    private List<Expr> callArgList(Expr arg) {
+        if (STypesUtil.isOneArgument(arg)) {
+            List<Expr> args = callArgList(((TupleExpr) arg).getExprs().get(0));
+            int assumed = assumptionCount(args);
+            if (assumed != 0 && assumed != args.size()) throw sayWhat(arg, ASSUMPTION_PARTIAL_CALL);
+            return args;
+        }
         if (arg instanceof TupleExpr)
             return ((TupleExpr) arg).getExprs();
         if (arg instanceof VoidLiteralExpr)
