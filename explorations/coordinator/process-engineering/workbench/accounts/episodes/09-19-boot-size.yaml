@@ -29,13 +29,9 @@ not_taken: >-
   decide. A second agent that holds the record: it answers only what somebody
   thinks of asking, said the coordinator.
 worked: >-
-  The cuts did not last. That of 2 October took the boot from 285K to 250K
-  tokens, but on 8 October the redesigned batch script lost the limit on an
-  entry's length. FACTS had 302 KB on the 12th, was cut to 90 on the 13th, and
-  had 427 on 24 November and 992 in December. Reading less has lasted: INDEX is
-  only searched since 16 November, and most of FACTS is read by its first
-  sentences since 5 December. Yet a boot took 350K by Christmas, since the
-  decisions and the facts under them grew.
+  In part. The cuts of September held for days, by the sizes above. That of 2
+  October took the boot from 285K to 250K tokens, nearly all of it from the
+  shorter FACTS.
 from:
   matter: 7d274d97-5f26.3 be40d9ec-41a1.1 3f5f3a3a-865d.3
   wrong: b7287502-928b.1 be47e002-1d40.1 fcf5e1f2-158c.3 0eda9ce1-8134.2
@@ -47,7 +43,7 @@ from:
   worked: 887a3ea4-fbe8.2
 commits: >-
   ea1b769928 93eda3889f 2f105225a8 first cuts, d11dfaf43b rewrite, d4ddb06c4e
-  6a9661477e short entries, e020159857 limit lost, 8b16560989 INDEX out
+  6a9661477e short entries
 docs:
   "coordinator/process-engineering/record-growth/README.md,
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\

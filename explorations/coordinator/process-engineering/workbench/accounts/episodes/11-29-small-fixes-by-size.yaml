@@ -1,7 +1,7 @@
 episode: >-
   Climb batch 37: its repairs were picked from the gap ledger by their size and
   not by their use, so FACTS and the worker skill did not shrink
-when: 2026-11-29 to 2026-12-31
+when: 2026-11-29 to 2026-11-30
 matter: >-
   FACTS, the gap ledger and the worker skill carried much text about defects
   whose repair is a few lines. The example was R-808, a wrong start of the
@@ -29,26 +29,19 @@ done: >-
   matrix loads, was an old row that no plan had tied to the model.
 worked: >-
   The repairs were cheap, 75K tokens a row against about 280K in the two runs
-  before, and the open rows went from 569 to 527. The aim was missed. Climb
-  batch 38 was again mostly cleanup. One sentence of batch 37 outlived its
-  reason: a rung reports a row that proves not small and does not widen its
-  repair. The plans up to batch 42d copied it as a ban, against the curator's
-  order to repair defects as the work goes.
+  before, and the open rows went from 569 to 527. The aim was missed.
 open: >-
-  By the ledger study of 30 December a row still does not say how large its
-  repair is, what it waits for or what it matters for. The sorting stayed in
-  the files of that batch, and of batches 35 to 46 no other was planned from
-  the ledger. By P-213 of 31 December a consolidation starts where several rows
-  have one root in the code.
+  The sorting by size stayed in the files of that batch. A row did not say how
+  large its repair is, what it waits for or what it matters for.
 from:
   matter: 871a60a3-e41b.11 a650ce8a-7ce7.27,30 959a8b67-811a.2,3,7
   wrong: 0b0bb97f-aef2.9 841ce0d6-5055.8 d516b249-fc13.7,10,11
   why: 11ff2585-0713.5,6 0b0bb97f-aef2.10 841ce0d6-5055.7
   done: 0b0bb97f-aef2.12 841ce0d6-5055.12 9814636f-8469.2,3
-  worked: eace8608-5523.4 0a9121ab-5383.3 21589781-a258.1
+  worked: eace8608-5523.4 0a9121ab-5383.3
 commits: b465ba04ab R-808 repaired
 docs: >-
   coordinator/CLIMB-BATCH-37.md, compile-ladder/plan-38/probes/ladder.md,
   coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md
 phases: 76, 73
-kind: work chosen by the wrong measure, a rule that outlives its reason
+kind: work chosen by the wrong measure

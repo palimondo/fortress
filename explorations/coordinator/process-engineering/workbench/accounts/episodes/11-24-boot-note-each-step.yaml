@@ -1,7 +1,7 @@
 episode: >-
   The boot note: the coordinator rewrote it after every step instead of at the
   compaction, by rules of its own skill
-when: 2026-11-24 to 2026-12-26
+when: 2026-11-24 to 2026-12-16
 matter: >-
   The boot note carries the state of the work across a compaction. The curator
   asks before each compaction whether it can come, and that is the moment to
@@ -28,13 +28,10 @@ done: >-
   followed the same day. On 16 December, after the curator had objected twice
   more, the note was taken out of the rule on promises.
 worked: >-
-  Not lastingly. By the commits in git there were four writes in the half hour
-  after the next boot, 28 on 7 December, 95 on 8 December, and 23 to 37 a day
-  from 13 to 15 December. From 16 to 21 December, with the rule on promises
-  mended, there were 1 to 8 a day, then 14 to 44 again from 22 to 26 December,
-  and since then 1 to 6. Some of these writes the skill asks for itself, such
-  as the links of pages and the estimate of a long job.
-open: Why the number rose again on 22 December was not looked into.
+  Not in these weeks. By the commits in git there were four writes in the half
+  hour after the next boot, 28 on 7 December, 95 on 8 December, and 23 to 37 a
+  day from 13 to 15 December. Some of these writes the skill asks for itself,
+  such as the links of pages and the estimate of a long job.
 from:
   matter: 29579e88-a9b8.2
   wrong: 48714952-1e49.2 e3d0d0c5-3b7d.10

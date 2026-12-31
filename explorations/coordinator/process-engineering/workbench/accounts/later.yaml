@@ -1,0 +1,330 @@
+# What the makers of the episodes found about later days, by episode and day,
+# with its IDs. No episode holds it: an account ends with its days (write.md).
+# It is material for the level above the episodes, which is not built
+# (README.md, "The level above"). Written and checked by episode.py like the
+# episodes.
+09-19-boot-size:
+  2026-10-08:
+    what: >-
+      The redesigned batch script lost the limit on an entry's length. No
+      commit says why.
+    commits: e020159857
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+  2026-10-13:
+    what: >-
+      FACTS went from 302K to 90K characters in two passes; the stretch
+      10-10-the-great-cut has them. In the night seven Opus workers cut it
+      slice by slice to what a decision needs, to 258K, since most of what they
+      cut they wrote back. In the evening an entry was defined anew, Sonnet
+      scouts gathered what belongs to each, and Opus writers rewrote nine
+      groups of FACTS and POSITIONS with the default to cut and a bound of 600
+      characters an entry. Line numbers, lists of tests and measurements stayed
+      in the reports, the earlier text of each entry went to FACTS-history, and
+      27 entries with rules of work moved into the skills. Readers decided as
+      well from the new record as from the old, 30 points against 28.
+    from: >-
+      7add3c26-4246.3 839ac6a2-9fa1.7 14654070-22c8.1,2 9380cce9-c699.4
+      ff2e8c8e-795d.1 72ea489f-b248.1,2
+    commits: >-
+      3072a043a3 to 1558a22ede the night, 55f1a1352d to f29f7273c7 the evening,
+      1632b5dfa7 out to the skills, b67abe3d26 at 90K
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md,
+      coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+      pilot-review/b-size.md"
+  2026-11-16:
+    what: The boot no longer reads INDEX, which is only searched since.
+    commits: 8b16560989
+  2026-11-24:
+    what: >-
+      FACTS stood at 427K characters again. The episode 11-24-facts-grew-back
+      goes on from there.
+  2026-12-05:
+    what: >-
+      The boot reads most of FACTS by the first sentences of its entries. The
+      episode 11-30-facts-by-openings has this.
+  2026-12-25:
+    what: >-
+      A boot took 350K tokens, since the decisions and the facts under them had
+      grown.
+    docs:
+      "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
+      the-boot-since-summer.md"
+  2026-12-31:
+    what: FACTS had 992K characters.
+09-19-git-check-hook:
+  2026-11-04:
+    what: No such reminder had come since.
+    from: 0199b33a-fe4b.2
+  2026-12-31:
+    what: >-
+      The coordinator's transcripts since 19 October hold no such reminder. The
+      platform's script now skips its check by itself while a worker or a
+      workflow runs, so the switch may no longer be needed.
+09-19-own-reading:
+  2026-10-02:
+    what: >-
+      A compaction did not disturb climb batch 8, whose rungs went on. Runs
+      have outlasted compactions since.
+    from: 887a3ea4-fbe8.3
+  2026-12-24:
+    what: >-
+      The coordinator's own searching had come back. Since 22 December copies
+      of the coordinator, later called clones, were to take it over. In the
+      first two days 46 of them did 2.2M tokens of work and put 0.11M into its
+      context. But more was looked up for each question than before, the
+      coordinator's own reading went up as well, and its context grew as fast
+      as in the week before.
+    docs: reviews/copy-practice-2026-12-24.md
+09-20-notes-missing-from-index:
+  2026-10-20:
+    what: >-
+      The whole reading of INDEX paid little: over 27 boots since 8 October, 55
+      of 587 uses of a note came from it alone.
+    docs: coordinator/process-engineering/index-use-archaeology.md
+  2026-11-16:
+    what: INDEX is searched since, and no longer read at the boot.
+    commits: 8b16560989
+  2026-12-23:
+    what: >-
+      The step at the boot had fed the opposite fault. It named every note
+      without a line, and the coordinator had caused 226 of 242 lines for
+      reports that only feed another report. Since that day the check names
+      such studies first.
+    docs: >-
+      coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md
+09-26-boot-skipped:
+  2026-11-16:
+    what: >-
+      By a count of that day a step that the boot names gets done, while parts
+      of the skills that it does not name are mostly not loaded when their work
+      begins.
+    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+  2026-12-29:
+    what: >-
+      Since the check of 25 October both skills were loaded after 104 of 105
+      compactions. In the one left, on 15 December, the curator had said not to
+      boot yet. That is also the only time that the check is known to have
+      fired, so nothing shows that it was the check that helped.
+    from: 2e673d1a-7b27.1
+09-26-refused-pushes:
+  2026-12-31:
+    what: >-
+      The refusals ended. From 8 December, 13:09 UTC, none of about 1,480 such
+      calls was refused, by a count over all transcripts. Which measure did it
+      is not known: two thirds of them still have something before or after the
+      push. The coordinator gave the rule and the explanation as the reason on
+      23 December.
+    from: 184fa910-d313.3
+09-27-remarks-into-the-record:
+  2026-12-16:
+    what: >-
+      Reading by the letter came back. The coordinator, on Opus 5.5, wanted to
+      leave swapped operators in the tests because of the rule against repairs
+      in the compiler's own library, whose purpose was another.
+    from: 74aafbfb-2529.4 dbe15dbc-a6d3.4
+09-27-rules-lost-in-rewrites:
+  2026-10-10:
+    what: >-
+      The second wording was filed as settled, since the brief of a batch's
+      skeptic says so.
+    commits: 2b9c451657
+  2026-11-24:
+    what: >-
+      The habit came back. The coordinator wrote briefs for a consolidation
+      from its own summary of the earlier ones, and lost their rule to remove
+      no entry. The episode 11-24-october-method-retold has this.
+    from: 34815701-5999.4
+  2026-12-25:
+    what: >-
+      Before a skill is rewritten, a worker lists since then what must survive.
+      For other changes that the coordinator accepts from a worker nothing says
+      it.
+    commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      `record.py check` compares the old and the new text of FACTS and
+      POSITIONS before each commit.
+10-16-haiku-as-coordinator:
+  2026-10-23:
+    what: >-
+      The boot asks for the serving model by a script of its own, which reads
+      the transcript.
+    commits: db2b751b12
+  2026-12-08:
+    what: >-
+      The alarm met a small test session on Sonnet, started without
+      `FORTRESS_HEADLESS=1`, and again on 23 December. Sonnet obeyed: it sent
+      the alarm to the curator's phone and stopped (backup, sessions 9eb6d216
+      and e42dd49f).
+    from: 108a061d-1ff8.1 2a70d5d5-7288.1
+  2026-12-13:
+    what: >-
+      A safety filter flagged a message, and the platform itself moved the
+      session from Fable 5 to Opus 4.8. The check let that pass, since it looks
+      only for a model that is neither Opus nor Fable. The coordinator saw the
+      notice and said nothing, and the curator noticed after 82 minutes.
+      Reviews found false claims in the record and in two questions to the
+      curator. Should the check also alarm when the model is not the one that
+      the curator set? Item 696 of the review queue, not yet put on 31
+      December.
+    from: >-
+      9ff12ffe-37d2.1,2 3f7b6890-c8d9.1,2,3,4 84155a20-1bee.9 9f8a79b1-18aa.2,5
+    docs: coordinator/process-engineering/opus48-review-2026-12-13.md
+  2026-12-31:
+    what: No smaller model has answered as the coordinator again.
+11-08-static-numerals:
+  2026-11-16:
+    what: The same kind of error came back, and again on 23 November.
+    from: efd2d247-3050.1 9a1f8aec-1d65.2
+  2026-11-24:
+    what: >-
+      The curator ordered a second post-mortem, on all the places that had led
+      the work astray. It was never made.
+    from: 82d5bce8-40f0.4
+  2026-12-23:
+    what: >-
+      For the hook nothing shows an effect. It fired 116 times in six days, and
+      there were too few errors to count.
+    docs: >-
+      coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
+      coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md
+  2026-12-31:
+    what: The design stands.
+11-24-boot-note-each-step:
+  2026-12-21:
+    what: >-
+      With the rule on promises mended there were 1 to 8 writes a day since 16
+      December.
+  2026-12-26:
+    what: >-
+      From 22 to 26 December there were 14 to 44 writes a day again. Why was
+      not looked into.
+  2026-12-31:
+    what: Since 27 December there were 1 to 6 writes a day.
+11-24-facts-grew-back:
+  2026-12-23:
+    what: >-
+      The growth had gone on faster. Since 4 December 53 percent of it came
+      with changes of the code, 41 percent from probes and reviews filed
+      between landings, and 6 percent from the landing workflow, which adds
+      more than it removes.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+  2026-12-25:
+    what: >-
+      Workers hand in what they found, the record's writer judges what is
+      needed, and a batch's own facts pass through the clarity workflow before
+      the record landing. It ran so once: of 26 new facts 14 would have misled
+      a reader, and the mended ones are a fifth longer.
+    from: 97044892-6ca5.5 93341bbe-4f38.3,4,6
+    commits: 2c91720c6b a74b8bbc1f
+  2026-12-31:
+    what: >-
+      FACTS had 992K characters, after 434K on 5 December. No batch had run
+      since the change of 25 December, so nothing showed that the growth slows.
+11-24-held-list:
+  2026-12-16:
+    what: >-
+      A study found that most corrections put on the list never reached the
+      text by which the coordinator acts. The coordinator said that nothing
+      schedules the work on the points: a batch or a new problem always came
+      first.
+    from: 614f4579-5c5d.1
+    docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
+  2026-12-25:
+    what: >-
+      The list stood at 87K characters, and at 20K after a third clean-up. The
+      skill says since then that it is no store for what can be done now: a
+      correction holds at once, and its wording goes to the skill writer before
+      the next compaction.
+    commits: 7a4a04440f 91fccf8516
+  2026-12-31:
+    what: >-
+      The list stood at 48K characters. For what is neither a rule nor a
+      question the skill still names no moment.
+11-29-skill-update-cut-off:
+  2026-12-24:
+    what: >-
+      The landings of climb batches 38c to 44b updated the skill again, as its
+      commits show.
+11-29-small-fixes-by-size:
+  2026-12-05:
+    what: >-
+      Climb batch 38 was planned, again mostly cleanup, with two rungs of
+      direct work on the switch-over.
+    from: 21589781-a258.1
+  2026-12-22:
+    what: >-
+      One sentence of batch 37 had outlived its reason: a rung reports a row
+      that proves not small and does not widen its repair. The plans up to
+      batch 42d copied it as a ban, against the curator's order to repair
+      defects as the work goes.
+    docs: coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md
+  2026-12-30:
+    what: >-
+      By the ledger study a row still did not say how large its repair is, what
+      it waits for or what it matters for, and of batches 35 to 46 none but
+      batch 37 was planned from the ledger.
+    docs: coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md
+  2026-12-31:
+    what: >-
+      By P-213 a consolidation starts where several rows have one root in the
+      code.
+11-30-design-repaired-as-defect:
+  2026-12-28:
+    what: >-
+      The question went into the worker skill and the head of the ledger, with
+      this case as the example.
+    commits: ee673777c7
+  2026-12-31:
+    what: >-
+      No batch had run since, so nothing showed whether the question helps
+      there. The curator's ruling still stood only in the ledger row.
+11-30-facts-by-openings:
+  2026-12-25:
+    what: >-
+      A boot took about 350K tokens, since the decisions and the facts under
+      them had grown.
+    docs:
+      "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
+      the-boot-since-summer.md"
+  2026-12-29:
+    what: >-
+      A boot at the curator's word that took only the openings, and the
+      decisions by their titles, ended at 242K tokens. Whether it becomes the
+      rule was not said. Its risk is a decision missed because only its title
+      was read, and nobody has counted that. In the two days after it the
+      coordinator printed one decision whole.
+    from: a9765526-469f.3 4d046b3e-3719.2
+11-30-one-defect-a-row:
+  2026-12-28:
+    what: >-
+      The curator had the rows on working things closed, and the status for
+      them was removed.
+    from: 94df3e10-4eee.1
+    commits: 34dca5443f bdc9ec3713
+  2026-12-31:
+    what: The form R-307 is in use since the change.
+11-30-orientation-outgrows-budget:
+  2026-12-24:
+    what: >-
+      The orientation had grown again to 24.2K characters, more slowly than
+      before, but at nearly each landing.
+  2026-12-25:
+    what: >-
+      By a study the update of this one part takes 48 of the 146 minutes of a
+      landing and 27 percent of its cost.
+    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+  2026-12-31:
+    what: >-
+      The value for the alarm was never set, and no script measures the size.
+      The held list names the decision of 30 November as not met, and owes a
+      second consolidation.
+12-01-specification-names-ledger-rows:
+  2026-12-31:
+    what: The specification names no row since, and the check reports none.

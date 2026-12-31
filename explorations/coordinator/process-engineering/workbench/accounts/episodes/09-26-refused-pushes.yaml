@@ -31,10 +31,8 @@ done: >-
   its notes on the matter, and the order was found again only after the refusal
   of 8 December.
 worked: >-
-  The refusals ended. From 8 December, 13:09 UTC, to 31 December none of about
-  1,480 such calls was refused, by a count over all transcripts. Which measure
-  did it is not known: two thirds of them still have something before or after
-  the push.
+  Not the first two. After the rules of 19 October pushes were refused again on
+  29 and 30 November, and after that of 30 November on 4 and 8 December.
 from:
   matter: 47f11702-1e2c.1 1072d688-2228.15
   wrong: 1072d688-2228.2 262053c2-82bc.3,4
@@ -44,7 +42,7 @@ from:
   done: >-
     bfb0fc2a-bef9.1 e09a13dd-ea39.1 c80191bc-5fcd.3 f3a78cad-e80b.6,7
     1f800441-29d7.1 b2dc0a62-4a01.2,3,6
-  worked: 184fa910-d313.3
+  worked: 9ddb4881-0844.1 262053c2-82bc.3 74655142-64c9.1
 commits: >-
   100e40b7b4 first rules, 8580e0100a the atomic push, c455506e49 its rule,
   6955dd6de5 the second form, ad77bca4fd the skill

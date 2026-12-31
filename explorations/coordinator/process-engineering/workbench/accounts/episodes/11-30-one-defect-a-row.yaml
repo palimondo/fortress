@@ -1,7 +1,7 @@
 episode: >-
   Gap ledger: rows that held several defects were split into one defect a row,
   and citations of rows took the form R-307
-when: 2026-11-30 to 2026-12-28
+when: 2026-11-30 to 2026-12-04
 matter: >-
   The gap ledger has a numbered row for each thing that is broken, and FACTS,
   the worker skill and the tests point to it by that number. If a row holds two
@@ -27,21 +27,18 @@ done: >-
   were split, and one split was undone. The night took 14.5M tokens against an
   estimate of 6M. The rule of one gap a row stands in the worker skill.
 worked: >-
-  Yes. No wrong citation was found in a sample of 200, and the form is in use
-  since. A check on 4 December read 200 of the 723 open rows, found 7 that
-  still held several defects, and estimated 2 percent for the whole. One of
-  them came from the tool that sorts FACTS, whose instructions lacked the rule,
-  and there it was added. The rows on working things stayed until 28 December.
-  Then the curator had them closed, and the status for them was removed.
+  Yes. No wrong citation was found in a sample of 200. A check on 4 December
+  read 200 of the 723 open rows, found 7 that still held several defects, and
+  estimated 2 percent for the whole. One of them came from the tool that sorts
+  FACTS, whose instructions lacked the rule, and there it was added.
+open: The 117 rows that told of something that works stayed.
 from:
   matter: bf13257e-5606.4 da2fc9f3-6b51.5
   wrong: 4a507dfd-e89e.5 f968c3f5-4976.2 da2fc9f3-6b51.5 cfcaecfd-7cb2.2
   why: 4a507dfd-e89e.8
   done: f968c3f5-4976.6 db1993b9-c261.30 bbb92ba4-1a72.1 b8f191d0-d3f4.2,3,17
-  worked: 1b43fb27-0490.1,2,3 ab4a8238-fffd.3 94df3e10-4eee.1
-commits: >-
-  3f67b6e21e the commands, a02c7396a4 citations, 38a6ea0d13 last split,
-  34dca5443f and bdc9ec3713 rows on working things
+  worked: 1b43fb27-0490.1,2,3 ab4a8238-fffd.3
+commits: 3f67b6e21e the commands, a02c7396a4 citations, 38a6ea0d13 last split
 docs: >-
   coordinator/process-engineering/ledger-splits-coverage-2026-12-04.md,
   coordinator/process-engineering/positive-rows-2026-12-02.md,

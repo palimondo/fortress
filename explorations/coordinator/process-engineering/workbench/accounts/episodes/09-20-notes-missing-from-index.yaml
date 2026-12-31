@@ -1,7 +1,7 @@
 episode: >-
   INDEX.md: 42 of 118 notes had no line in it, so briefs and answers missed
   research that was on file
-when: 2026-09-20 to 2026-09-29
+when: 2026-09-20 to 2026-09-30
 matter: >-
   INDEX.md has a line for each note under `explorations/`: its path and what it
   found. The coordinator read it at the boot and wrote briefs from it, so that
@@ -25,18 +25,12 @@ done: >-
   The script `check-index.sh` names notes without a line and lines without a
   file. The 48 lines were added on 21 September. The curator had INDEX read
   whole at the boot, and held to that on 30 September against the coordinator's
-  advice.
+  advice. On the 29th the check became a step of the boot.
 worked: >-
   Partly. The check at each boot, agreed on 24 September, stood only in an old
   note in the held list. It was not run, and on the 29th 14 notes were missing.
-  Since then it is a step of the boot. That step fed the opposite fault: it
-  named every note without a line, and by 23 December the coordinator had
-  caused 226 of 242 lines for reports that only feed another report. Since that
-  day the check names such studies first. The whole reading paid little: over
-  27 boots in October, 55 of 587 uses of a note came from it alone. Since 16
-  November INDEX is searched. The other half of the remedy, that each worker
-  searches the record first, was only advice in the batch scripts until 27
-  September (phase 27).
+  The other half of the remedy, that each worker searches the record first, was
+  only advice in the batch scripts until 27 September (phase 27).
 from:
   matter: 52938544-ceaa.1
   wrong: >-
@@ -50,10 +44,7 @@ from:
 commits: >-
   29a8278774 the check, 2c837b175b the 48 lines, 9acc5ce338 the check in the
   boot order
-docs: >-
-  coordinator/explorations-inventory.md,
-  coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
-  coordinator/process-engineering/index-use-archaeology.md
+docs: coordinator/explorations-inventory.md
 phases: 19, 24, 34
 kind: >-
   knowledge on file that is not found, a rule written where no step reads it

@@ -24,17 +24,15 @@ done: >-
   re-read the curator's messages at each write to the held list, the boot note
   or the decisions.
 worked: >-
-  The design stands. For the hook nothing shows it: 116 firings in six days,
-  too few errors to count. The same kind of error came back on 16 and 23
-  November.
-open: The second post-mortem, ordered on 24 November, was never made.
+  By the review after the landing the tree builds the design on both paths in
+  all its main points. Code of the numerals of batch 29 still stood in the
+  interpreter in eight places, unused, and the library's own types took
+  numerals in three ways of their own, two of them planned.
 from:
   matter: b6dbefa8-3eae.2 449d8d7d-2135.2 8e46c2a7-c3c2.2
   wrong: ec623862-137e.4 aaa47141-171e.1 2ae466f7-2b19.2
   why: cae1aadb-e1be.2 bb9ecbf0-b178.1
   done: dbcd3885-38bf.4 40232056-ea12.1 61ff260e-1364.2 5388925e-5368.1
-  worked: efd2d247-3050.1 9a1f8aec-1d65.2
-  open: 82d5bce8-40f0.4
 commits: 7daf51fe8a batch 29, a26e74f5c8 batch 29b, 11ec650a16 the hook
 docs: >-
   coordinator/postmortem-2026-11-09-numerals/REPORT.md,

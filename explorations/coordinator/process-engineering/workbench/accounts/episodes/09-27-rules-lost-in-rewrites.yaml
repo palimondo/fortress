@@ -1,7 +1,7 @@
 episode: >-
   Fable's rewrite of the protocol and a clean-up of POSITIONS lost rules in
   force, approved from summaries alone
-when: 2026-09-27
+when: 2026-09-27 to 2026-09-30
 matter: >-
   In the night of 27 September two texts that steer the coordinator were
   shortened. A worker removed from POSITIONS the entries that only gave a go,
@@ -27,18 +27,12 @@ done: >-
 worked: >-
   For the files, yes. The script lay in a scratch folder until the curator
   asked for it on 29 September. With it FACTS and POSITIONS were consolidated
-  that night, and a Fable review found no real loss. Today `record.py check`
-  does this before each commit. The habit came back: on 24 November the
-  coordinator wrote briefs for a consolidation from its own summary of the
-  earlier ones, and lost their rule to remove no entry.
+  that night, and a Fable review found nothing crucial lost.
 open: >-
-  There is no general rule. The curator found the first wording, a check line
+  No general rule came of it. The curator found the first wording, a check line
   by line for each rewrite of a boot file, too narrow, and its withdrawal a
   platitude. The second, that a worker's change is reviewed by reading it and
-  not its report, got no answer. On 10 October it was filed as settled, since
-  the brief of a batch's skeptic says so. Since 25 December a worker lists what
-  must survive before a skill is rewritten. For other changes that the
-  coordinator accepts from a worker nothing says it.
+  not its report, got no answer.
 from:
   matter: 3e0c5131-33b3.1 3e0c5131-33b3.4
   wrong: >-
@@ -48,12 +42,11 @@ from:
     58b220ad-9cd4.4 45c1c35c-5598.3 af4dc5e5-ad44.1 af4dc5e5-ad44.2
     3051cf56-2d6c.4
   done: d6c46762-ac1c.1 57847b28-ddb9.2
-  worked: e56cdcd5-a24b.4 45abbf89-326d.1 2ce384e0-0165.1 34815701-5999.4
+  worked: e56cdcd5-a24b.4 45abbf89-326d.1 2ce384e0-0165.1
   open: >-
     3051cf56-2d6c.5 6f04d211-13e1.2 71df646e-b709.3 3fcdddec-8bc3.2
     2b00fdfb-0b5d.3
 commits: >-
-  9e7d12c753 892687076f losses, cda7d86a6f 0635b5b07e repair, 9355a1d79a
-  script, 2b9c451657 filed as settled, 91fccf8516 step for skills
+  9e7d12c753 892687076f losses, cda7d86a6f 0635b5b07e repair, 9355a1d79a script
 phases: 26, 34
 kind: rule lost in a rewrite, a change approved from its summary

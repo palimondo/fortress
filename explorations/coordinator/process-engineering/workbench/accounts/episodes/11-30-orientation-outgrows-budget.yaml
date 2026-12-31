@@ -1,7 +1,7 @@
 episode: >-
   The orientation, `revival-changes.md` in the worker skill, outgrew its
   budget, since each landing added to it and nothing held its size
-when: 2026-11-30 to 2026-12-31
+when: 2026-11-30 to 2026-12-07
 matter: >-
   The orientation, `revival-changes.md` in the worker skill, tells where
   revived Fortress differs from what a model expects. Nearly every worker reads
@@ -29,17 +29,16 @@ done: >-
   ledger, with one line of warning where it fails silently. A passage that
   rests on a closed row goes at the next landing. The size becomes an alarm,
   whose value is set after a consolidation. A test with six Opus readers for
-  each passage was refused for its price. The consolidation of 7 December
-  brought the orientation from 34.2K to 17.6K.
+  each passage was refused for its price. The consolidation of 7 December moved
+  what concerns one area into the parts for the interpreter, the compiled path
+  and the library, and brought the orientation from 34.2K to 17.6K.
 worked: >-
-  The size did not hold. It grew more slowly than before, but at nearly each
-  landing, to 24.2K on 24 December. By a study of the next day the update of
-  this one part takes 48 of the 146 minutes of a landing and 27 percent of its
-  cost.
+  For the text, yes. It stayed over the target, and the judge took it, since
+  four of its lists must stay complete. A cold read found that some rules for
+  both paths now stood in the area parts alone, and a line in the orientation
+  points to each.
 open: >-
-  The value for the alarm was never set, and no script measures the size. The
-  held list names the decision of 30 November as not met, and owes a second
-  consolidation.
+  The value for the alarm was still to be set, and no script measured the size.
 from:
   matter: 613622e9-93a7.2,4 267e4a70-2414.4 fc3e1b46-38ae.1,3
   wrong: 813f3c50-3021.2,4,13
@@ -47,11 +46,12 @@ from:
   done: >-
     f14ad248-d73b.15 b247175e-0d65.2,3,5,6 d98ab605-56e9.1 efddfaad-e61d.4
     de701052-fdb0.2
+  worked: de701052-fdb0.2
 commits: >-
   a97c2762ae admission by area, 42a8627827 consolidation, c1b5926e02 its cold
   read
 docs: >-
   coordinator/process-engineering/orientation-growth-2026-11-30.md,
-  coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+  coordinator/orientation-2026-12-06/judgement.md
 phases: 79, 80
 kind: a text that grows back, a limit that nothing enforces

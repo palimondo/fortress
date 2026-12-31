@@ -27,11 +27,8 @@ done: >-
   original beside it. The skill `cloud-container` describes it in
   `references/hooks.md`.
 worked: >-
-  Yes. The coordinator's transcripts from then to 31 December hold no such
-  reminder.
-open: >-
-  The platform's script of 31 December skips its check by itself while a worker
-  or a workflow runs. So the switch may no longer be needed.
+  On the day, yes. The hook was tried on a copy, and then the platform's script
+  was empty.
 from:
   matter: 2d6cfcc7-73e2.1
   wrong: >-
@@ -41,7 +38,7 @@ from:
     9bff78aa-f0a4.1,2 e71333e6-6dfc.1 010d4a42-4544.1 eb7e26aa-f791.2
     5d14813e-86a4.2 4f008503-69f2.2
   done: cafb1de5-9197.2 f453aafe-6709.3 e98654d7-be8e.2 47dafc79-993d.2
-  worked: 0199b33a-fe4b.2
+  worked: 47dafc79-993d.2
 commits: 02ac0fb152 the hook
 phases: 18, 52
 kind: the platform's tool against the project's way of working

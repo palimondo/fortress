@@ -30,14 +30,8 @@ done: >-
   added on 25 October: if both skills have not been loaded in the first turn
   after a compaction, the hook at the turn's end stops it once.
 worked: >-
-  The boots come, by a count in the stored conversation. With the first hook
-  one of 56 compactions was followed by no boot. With the check, up to 29
-  December, both skills were loaded after 104 of 105, and in the one left the
-  curator had said not to boot yet. That is also the only time that the check
-  is known to have fired, so nothing shows that it was the check that helped.
-  By the count of 16 November a step that the boot names gets done, while parts
-  of the skills that it does not name are mostly not loaded when their work
-  begins.
+  The boots came, by a count in the stored conversation. With the hook of 27
+  September one of 56 compactions was followed by no boot, that of 24 October.
 from:
   matter: fb0c704d-5228.3 6128b85d-3530.1
   wrong: >-
@@ -45,12 +39,9 @@ from:
     ce9db3a6-be39.3 0dc1dc53-2e08.4 5ed3a3bd-a9b0.1
   why: fb0c704d-5228.3 c34d18fc-050e.1 0dc1dc53-2e08.2 8c546e20-42ce.2
   done: 6be42ee4-4bbe.1 ae2d6423-8451.1 270e6c94-515a.2 56fb0d3e-53d3.4
-  worked: 2e673d1a-7b27.1
 commits: >-
   3ae7c4d840 the hook, 4f22574857 both skills, 05a4fdb115 the check at the
   turn's end
-docs: >-
-  reviews/coordinator-context-2026-09-27.md,
-  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+docs: reviews/coordinator-context-2026-09-27.md
 phases: 22, 28, 60
 kind: a step skipped after a compaction, a hook in place of a rule

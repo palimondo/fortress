@@ -33,10 +33,7 @@ worked: >-
   curator called the trial of Opus a success on 11 October; its main aim had
   been plainer language. On 13 October the opposite fault came up: agreements
   had not reached the record. That day the protocol went over into the
-  `coordinator` skill. Reading by the letter came back: on 16 December the
-  coordinator, on Opus 5.5, wanted to leave swapped operators in the tests
-  because of the rule against repairs in the compiler's own library, whose
-  purpose was another.
+  `coordinator` skill.
 from:
   matter: ec06db23-2585.1 ec06db23-2585.3
   wrong: d21ed831-6b26.2 5c5f650b-4342.1 d79e8800-d272.1 3f5f3a3a-865d.5
@@ -44,9 +41,7 @@ from:
   done: >-
     e8a991a4-604c.1 db7d6477-c891.1 ef18497d-662d.1 5d4d317f-4b52.3
     301105f0-f12c.1
-  worked: >-
-    4e8a0e16-7fc9.8 4e8a0e16-7fc9.9 51196cfd-8c29.1 74aafbfb-2529.4
-    dbe15dbc-a6d3.4
+  worked: 4e8a0e16-7fc9.8 4e8a0e16-7fc9.9 51196cfd-8c29.1
 commits: 9e7d12c753 the protocol, f0958b4db1 the clauses in FACTS
 docs: >-
   coordinator/postmortem-2026-09-27-record-keeping-REPORT.md,
