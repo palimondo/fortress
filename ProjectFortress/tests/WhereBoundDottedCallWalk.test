@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*showIt is not applicable: its where clause requires String to extend Shows.*

@@ -1,4 +1,4 @@
-(* A pair of functions is not ordered and a vector of strings does not add: a conditional extension does not hold where its condition fails, nor where nothing says that it holds, as in the members of a type that extends the conditional one, which can name no method that comes under the condition, and in a field or a member of the conditional type itself that does not state the condition in a where clause of its own (trait-parameters.tex, section "Where Clauses"). *)
+(* A pair of functions is not ordered and a vector of strings does not add: a conditional extension does not hold where its condition fails, nor where nothing says that it holds, as in the members of a type that extends the conditional one, which can name no method that comes under the condition, and in a field, a member or a coercion of the conditional type itself that does not state the condition in a where clause of its own (trait-parameters.tex, section "Where Clauses"). *)
 component XXXCondExtendRefuseChecker
 export Executable
 
@@ -36,6 +36,9 @@ object Passes[\E\](v: E) extends { Shows where { E extends Shows } }
   toFunction(): String = needs(v)
   toMethod(): String = Taker.takes(v)
   result(): Shows = v
+end
+object Flag[\E\](b: Boolean) extends { Shows where { E extends Ord[\E\] } }
+  coerce(y: Lst[\E\]) = Flag[\E\](y.a.lt(y.b))
 end
 trait Tagged[\T\] end
 tagged[\T\](x: Tagged[\T\]): String = "a Tagged"

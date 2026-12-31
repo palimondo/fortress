@@ -1,5 +1,5 @@
 (* A generic dotted method whose where clause constrains its trait's static parameter loads and runs under walk. *)
-component XXXGenericMethodTraitWhereWalk
+component GenericMethodTraitWhereWalk
 export Executable
 
 trait Named

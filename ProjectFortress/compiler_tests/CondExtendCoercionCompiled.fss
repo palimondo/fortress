@@ -1,0 +1,27 @@
+(* An object's coercion states the condition of a conditional extension in a where clause of its own, as its methods do, and calls a method of the condition's bound (trait-parameters.tex, section "Where Clauses"). *)
+component CondExtendCoercionCompiled
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Sq(s: ZZ32) extends Shape
+  area(): ZZ32 = s s
+end
+
+object Holder[\T extends Object\](v: T) end
+trait Sized[\T extends Shape\] end
+
+object Box[\T extends Object\](a: ZZ32) extends { Sized[\T\] where { T extends Shape } }
+  coerce(y: Holder[\T\]) where { T extends Shape } = Box[\T\](y.v.area())
+  made(y: Holder[\T\]): Box[\T\] where { T extends Shape } = Box[\T\](y.v.area())
+end
+
+run(): () = do
+  b: Box[\Sq\] = Holder[\Sq\](Sq(3))
+  assert(b.a, 9, "a coercion that calls a method of the condition's bound")
+  assert(b.made(Holder[\Sq\](Sq(2))).a, 4, "and a method")
+  println("PASS")
+end
+
+end

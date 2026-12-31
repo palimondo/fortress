@@ -1,4 +1,4 @@
-(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. An object's method whose where clause bounds the object's static parameter implements an abstract method that the object has under the same condition or a narrower one. *)
+(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. An object's method whose where clause bounds the object's static parameter implements an abstract method that the object has under the same condition or a narrower one. An object that has an abstract method at no instance, since the condition fails at the type that it writes, implements none. *)
 component WhereBoundImplementsAbstract
 export Executable
 
@@ -33,6 +33,12 @@ trait Between[\E\] extends { Sized where { E extends A } }
   mag(self): ZZ32 where { E extends A } = 30
 end
 object Below[\E\](e: E) extends Between[\E\] end
+trait Told[\E\] extends { Sized where { E extends A } }
+  tell(): String where { E extends A }
+  name(): String = "told"
+end
+object Untold extends Told[\String\] end
+object Halves[\E\](e: E) extends Told[\String\] end
 sizes(s: Sized): ZZ32 = s.size() + mag(s)
 ofSame[\E extends A\](e: E): ZZ32 = sizes(Same[\E\](e))
 
@@ -43,6 +49,8 @@ run(): () = do
   assert(sizes(Wider[\C\](C)), 22, "under a wider condition")
   assert(sizes(Below[\B\](B())), 33, "in a trait, for an object below it")
   assert(ofSame(B()), 11, "inside a generic function whose bound gives the condition")
+  assert(Untold.name(), "told", "an object that has neither the entry nor the abstract method with a clause")
+  assert(Halves[\B\](B()).name(), "told", "a generic object, at a type that it writes")
   println("PASS")
 end
 
