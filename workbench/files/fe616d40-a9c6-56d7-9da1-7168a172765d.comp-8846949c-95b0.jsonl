@@ -87,3 +87,5 @@
 {"id": "20390734-6c46", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "2ad52e8a-07ce", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "0c5745dc-17aa", "file": "explorations/coordinator/process-engineering/next-steps-2026-12-31/his-account.md", "version": "3a1f0490f866", "how": "read", "part": "last 260 bytes"}
+{"id": "9b1ff680-5792", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "3d4e80c1e1c9", "how": "searched", "part": "10-11 54-54 56-56 58-58 60-60 62-62 64-64 66-66 68-68 125-125 127-127 133-133, filtered", "words": "lens"}
+{"id": "9b1ff680-5792", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "ab1eba2b54a1", "how": "searched", "part": "1-1 10-11 13-13 17-17 19-21 23-23 27-27 72-72, filtered", "words": "lens"}
