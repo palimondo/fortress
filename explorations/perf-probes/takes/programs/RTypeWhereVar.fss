@@ -1,0 +1,7 @@
+component RTypeWhereVar
+export Executable
+trait X[\A\] end
+object O extends X[\ZZ32\] end
+g[\U\](u: U): String where [\E\]{ U extends {X[\E\]} } = "g"
+run(): () = println(g(O))
+end

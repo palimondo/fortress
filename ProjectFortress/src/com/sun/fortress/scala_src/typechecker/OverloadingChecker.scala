@@ -1204,8 +1204,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         if (grouped(other._1).isEmpty) signatures
         else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
       if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+      // TRIAL takes: the Return Type Rule reads the pair as it is read here
+      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), true)
+      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), true)
       else (first, second, signatures, false)
     }
 

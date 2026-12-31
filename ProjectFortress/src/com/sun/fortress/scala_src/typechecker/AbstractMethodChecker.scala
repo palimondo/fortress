@@ -192,7 +192,14 @@ class AbstractMethodChecker(component: ComponentIndex,
    * A constraint of the method's where clause on its own static parameter bounds it, as a
    * bound in its header does (P-151), as the overloading checker reads it. */
   private def domainApart(f: JavaFunctional): Type = {
-    val a = makeArrowWithoutSelfFromFunctional(f).get
+    // TRIAL takes: self keeps its place, at one type for every declaration
+    val a = f match {
+      case m: JavaFunctionalMethod =>
+        val SArrowType(i, d, r, e, io, mi) = makeArrowFromFunctional(f, true).get
+        SArrowType(i, d match {
+          case STupleType(ti, es, v, k) => STupleType(ti, es.updated(m.selfPosition, com.sun.fortress.compiler.Types.ANY), v, k)
+          case _ => com.sun.fortress.compiler.Types.ANY }, r, e, io, mi)
+      case _ => makeArrowWithoutSelfFromFunctional(f).get }
     val own = toListFromImmutable(OverloadingChecker.boundedStaticParameters(f, false))
     val env = typeAnalyzer.env
     val taken = own.map(_.getName.getText).toSet

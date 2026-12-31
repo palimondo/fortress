@@ -246,6 +246,7 @@ object STypesUtil {
         case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
         case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
         case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
+        case d: Coercion => toOption(d.ast.getHeader.getWhereClause)
         case _ => None
       }
       // The where clause's own type, nat and int variables are static
@@ -266,7 +267,7 @@ object STypesUtil {
         case _ => Nil
       }
       val sparamsJava = declWhere match {
-        case Some(SWhereClause(_, _, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) =>
+        case Some(SWhereClause(_, _, cs)) if whereVars.nonEmpty || cs.exists(_.isInstanceOf[WhereExtends]) =>
           toJavaList((declared ++ whereVars).map(sp => {
             val extra = cs.collect { case SWhereExtends(_, n, supers) if n.getText == sp.getName.getText => supers }.flatten
             if (extra.isEmpty) sp
@@ -1195,6 +1196,12 @@ object STypesUtil {
       case STupleType(_, typs, Some(_), _) => false //typs.size <= elts.size    // varargs, but ignored for now (as are keywords)
       case _ => false
     })
+
+  /** TRIAL takes: the arrow read at n values, its varargs entry replaced by as many entries as they leave. */
+  def readAt(a: ArrowType, n: Int): ArrowType = (a, a.getDomain) match {
+    case (SArrowType(i, _, r, e, io, m), t@STupleType(_, es, Some(_), _)) if n >= es.size =>
+      SArrowType(i, com.sun.fortress.scala_src.types.TypeAnalyzerUtil.disjunctFromTuple(t, n), r, e, io, m)
+    case _ => a }
 
   /** Get the nth constituent type of the given type. */
   def getTypeAt(typ: Type, index: Int): Option[Type] = {

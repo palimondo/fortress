@@ -162,13 +162,48 @@ trait Functionals { self: STypeChecker with Common =>
    */
   def checkApplicable(preCandidate: PreAppCandidate,
                       context: Option[Type],
-                      args: List[Either[Expr, FnExpr]],
+                      args0: List[Either[Expr, FnExpr]],
                       mOpName: Option[Op],
                       coerce: Boolean = false,
                       promote: Option[List[StaticArg]] = None)
                      (implicit errorFactory: ApplicationErrorFactory)
                       : Either[AppCandidate, OverloadingError] = {
+    // TRIAL takes: the expansion at the call's number of values first, and then the one
+    // whose single parameter takes all of them as one tuple
+    def read(pc: PreAppCandidate, as: List[Either[Expr, FnExpr]]) = checkApplicableRead(pc, context, as, mOpName, coerce, promote)
+    read(preCandidate, args0) match {
+      case first@Right(_) => preCandidate.arrow match {
+        case SArrowType(i, STupleType(_, es, Some(v), _), r, e, io, m) if es.size < 2 && args0.nonEmpty && args0.forall(_.isLeft) &&
+             (args0.size > 1 || getType(args0.head.left.get).exists(_.isInstanceOf[TupleType])) =>
+          val whole = if (args0.size == 1) args0 else
+            List(Left(STupleExpr(SExprInfo(NU.spanTwo(args0.head.left.get, args0.last.left.get), false, Some(getArgType(args0))),
+                                 args0.map(_.left.get), None, Nil, true)))
+          read(PreAppCandidate(SArrowType(i, es.headOption.getOrElse(v), r, e, io, m), preCandidate.overloading, preCandidate.fnl), whole) match {
+            case l@Left(_) => l
+            case _ => first }
+        case _ => first }
+      case l => l }
+  }
+
+  private def checkApplicableRead(preCandidate: PreAppCandidate,
+                      context: Option[Type],
+                      args0: List[Either[Expr, FnExpr]],
+                      mOpName: Option[Op],
+                      coerce: Boolean,
+                      promote: Option[List[StaticArg]])
+                     (implicit errorFactory: ApplicationErrorFactory)
+                      : Either[AppCandidate, OverloadingError] = {
     val arrow = preCandidate.arrow
+    // TRIAL takes: how the declaration reads that many values
+    def whole = List(Left(STupleExpr(SExprInfo(NU.spanTwo(args0.head.fold(e => e, e => e), args0.last.fold(e => e, e => e)), false, Some(getArgType(args0))),
+                                     args0.map(_.left.get), None, Nil, true)))
+    val args: List[Either[Expr, FnExpr]] =
+      if (args0.size < 2) args0
+      else arrow.getDomain match {
+        case STupleType(_, es, None, Nil) => if (es.size == args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
+        case STupleType(_, es, Some(_), _) => if (es.size <= args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
+        case _ => if (args0.forall(_.isLeft)) whole else args0
+      }
 
     // Make sure all uncheckable args correspond to arrow type params.
     zipWithDomain(args, arrow.getDomain).foreach {

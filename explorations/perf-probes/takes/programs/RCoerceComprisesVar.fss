@@ -1,0 +1,9 @@
+component RCoerceComprisesVar
+export Executable
+trait T comprises G[\X\] where [\X\]
+  coerce(x: ZZ32) = Gz
+end
+trait G[\X\] extends T end
+object Gz extends G[\ZZ32\] end
+run(): () = println("ok")
+end

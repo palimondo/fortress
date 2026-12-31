@@ -200,7 +200,8 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
         if (acc.exists(_.getText == n.getText)) acc else acc :+ n)
       names.flatMap(n => scope.lookup(n) match {
         case Some(KindBinding(bn, sp, isWhere)) if sp.getKind.isInstanceOf[KindType] =>
-          val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2)
+          val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2).
+            filterNot { case SVarType(_, id, _) => id.getText == n.getText ; case _ => false } // TRIAL takes
           val supers = toListFromImmutable(sp.getExtendsClause) ++ extra
           List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers)), isWhere))
         case _ => Nil

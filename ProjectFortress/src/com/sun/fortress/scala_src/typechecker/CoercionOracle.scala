@@ -316,7 +316,7 @@ class CoercionOracle(traits: TraitTable,
    */
   def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
     val header = c.ast.getHeader
-    val (lifted, own) = toListFromImmutable(header.getStaticParams).partition(_.isLifted)
+    val (lifted, own) = toListFromImmutable(makeArrowFromFunctional(c).get.getInfo.getStaticParams).partition(_.isLifted)
     lazy val sizes = new SizeConditions.Sizes().bind(toJavaList(lifted), toJavaList(target)).
                                                 bind(toJavaList(own), toJavaList(sargs))
     toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).
@@ -329,6 +329,9 @@ class CoercionOracle(traits: TraitTable,
                             u: Type,
                             expr: Option[Expr])
                             : Option[Option[CoercionInvocation]] = (t, u) match {
+    case (SUnionType(_, ts@(STupleType(_, es, None, Nil) :: _)), v@STupleType(_, _, Some(_), _))
+        if ts.forall { case STupleType(_, fs, None, Nil) => fs.size == es.size ; case _ => false } =>
+      checkCoercionUnion(t.asInstanceOf[UnionType], TypeAnalyzerUtil.disjunctFromTuple(v, es.size), expr)
     case (t:UnionType, _) => checkCoercionUnion(t, u, expr)
     case (_, u:TraitType) => checkCoercionTrait(t, u, expr)
     case (_, u:TraitSelfType) => checkCoercion(t, u.getNamed, expr)

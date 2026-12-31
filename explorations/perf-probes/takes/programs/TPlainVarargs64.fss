@@ -1,0 +1,15 @@
+component TPlainVarargs64
+export Executable
+
+(* TRIAL takes: the same two declarations, called without a conversion, and a varargs declaration alone called with one. *)
+take(xs: ZZ64...): String = "numbers"
+take(a: ZZ64, b: Any): String = "a number and anything"
+only(xs: ZZ64...): String = "only"
+
+run(): () = do
+  n: ZZ32 = 3
+  m: ZZ64 = 4
+  println("only(n,n)  " only(n, n))
+  println("take(m,m)  " take(m, m))
+end
+end

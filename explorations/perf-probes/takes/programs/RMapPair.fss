@@ -1,0 +1,10 @@
+component RMapPair
+import Map.{...}
+export Executable
+run(): () = do
+  k: String = "a"
+  v: ZZ32 = 3
+  m = { k |-> v }
+  println(|m|)
+end
+end
