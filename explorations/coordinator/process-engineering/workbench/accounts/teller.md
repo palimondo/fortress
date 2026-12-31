@@ -12,6 +12,8 @@ The curator leads the revival of the Fortress language. The coordinator is a lan
 - Then what became of it: what was changed, by which commit, and whether the same trouble came back. `git log` and `workbench.py --named` help. Leave out what nobody can show.
 - Don't open `kaizen-timeline-2026-12-31/`: your account must not lean on the first attempt.
 
+**What you get** is an entry of `rounds.json` beside this file: one or more phases of the talk, with their days, as a model cut them from the annotations. `python3 /home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py N` shows phase N with its turns, `map.py N --episodes` what lies under it, `map.py ID` an episode with its messages, and `map.py --help` the rest. Use it to find the messages that belong to the matter among the others of those days. It says what the annotator found, not what happened: that is in the messages. In a stretch of many days, read the curator's messages of all its days, and skip those on other matters.
+
 **The stretch and its name are only a lead.** If it holds two episodes, or half of one, tell it in the shape that fits, and say so in your answer.
 
 **Length:** what it needs. A small matter is one page, a large one perhaps three, so between 3,000 and 9,000 characters. Plain, short, literal sentences, understood when heard once. Explain each name that somebody outside that week wouldn't know. Times in UTC, and the ID of a message in brackets after a quotation, so that it can be found.

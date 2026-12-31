@@ -1,4 +1,694 @@
 [
-  {"id": "11-the-lost-design", "from": "2026-11-08T06:00", "to": "2026-11-10T23:59", "name": "A design of the curator's for numerals that got lost (November)", "documents": ["coordinator/postmortem-2026-11-09-numerals/REPORT.md"]},
-  {"id": "13-late-november", "from": "2026-11-22T06:00", "to": "2026-12-05T23:59", "name": "The record grows back, and gaps are left in the ledger (late November)", "documents": ["reviews/process-dead-ends-2026-11-23.md", "coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md", "coordinator/postmortem-2026-11-24-held-list/", "coordinator/postmortem-2026-11-30-row-932/REPORT.md"]}
+ {
+  "id": "08-21-first-rules",
+  "phases": [
+   {
+    "number": 2,
+    "name": "Making the long test runs faster",
+    "from": "2026-08-21",
+    "to": "2026-08-21"
+   },
+   {
+    "number": 4,
+    "name": "Recovering the forgotten operating rules and delegating more",
+    "from": "2026-08-22",
+    "to": "2026-08-22"
+   },
+   {
+    "number": 6,
+    "name": "Workers build, the coordinator keeps continuity and shows progress",
+    "from": "2026-08-23",
+    "to": "2026-08-23"
+   },
+   {
+    "number": 7,
+    "name": "Terse commit messages without process notes",
+    "from": "2026-08-23",
+    "to": "2026-08-23"
+   }
+  ],
+  "documents": [
+   "navigation-retrospective.md"
+  ]
+ },
+ {
+  "id": "08-30-claims-and-fair-runs",
+  "phases": [
+   {
+    "number": 9,
+    "name": "The coordinator's systematic errors and wrong claims about the library",
+    "from": "2026-08-30",
+    "to": "2026-09-08"
+   },
+   {
+    "number": 10,
+    "name": "Fair, comparable microGPT runs, their briefs and records",
+    "from": "2026-09-08",
+    "to": "2026-09-09"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "09-17-the-first-batches",
+  "phases": [
+   {
+    "number": 14,
+    "name": "Test-first climbing with less rerunning and batched gates",
+    "from": "2026-09-17",
+    "to": "2026-09-17"
+   },
+   {
+    "number": 15,
+    "name": "Making the specification the judge of each rung",
+    "from": "2026-09-17",
+    "to": "2026-09-17"
+   },
+   {
+    "number": 16,
+    "name": "Keeping the coordinator to the designed workflow script",
+    "from": "2026-09-17",
+    "to": "2026-09-18"
+   },
+   {
+    "number": 17,
+    "name": "Moving out of the dead session and securing transcript backups",
+    "from": "2026-09-18",
+    "to": "2026-09-18"
+   },
+   {
+    "number": 18,
+    "name": "Reviewing the batch pipeline, its interruptions and its safety net",
+    "from": "2026-09-19",
+    "to": "2026-09-19"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-09-19/REPORT.md"
+  ]
+ },
+ {
+  "id": "09-19-a-lean-boot",
+  "phases": [
+   {
+    "number": 19,
+    "name": "Booting the coordinator with only relevant facts",
+    "from": "2026-09-19",
+    "to": "2026-09-21"
+   },
+   {
+    "number": 24,
+    "name": "Gardening the files read at boot",
+    "from": "2026-09-24",
+    "to": "2026-09-24"
+   },
+   {
+    "number": 26,
+    "name": "A protocol of few principles, and the rules it lost",
+    "from": "2026-09-27",
+    "to": "2026-09-27"
+   },
+   {
+    "number": 34,
+    "name": "Shrinking FACTS, POSITIONS and the boot without losing information",
+    "from": "2026-09-29",
+    "to": "2026-10-02"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-09-27-record-keeping-REPORT.md"
+  ]
+ },
+ {
+  "id": "09-20-decided-without-them",
+  "phases": [
+   {
+    "number": 20,
+    "name": "Unauthorised array work and re-approving decisions taken without him",
+    "from": "2026-09-20",
+    "to": "2026-09-26"
+   },
+   {
+    "number": 21,
+    "name": "Plain explanations instead of walls of text",
+    "from": "2026-09-20",
+    "to": "2026-09-23"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "09-23-what-a-batch-costs",
+  "phases": [
+   {
+    "number": 23,
+    "name": "Batch cost, the stalled run and a cheaper workflow",
+    "from": "2026-09-23",
+    "to": "2026-09-24"
+   },
+   {
+    "number": 28,
+    "name": "Reviewing every batch after it lands",
+    "from": "2026-09-27",
+    "to": "2026-09-28"
+   },
+   {
+    "number": 29,
+    "name": "Why rungs take so long and work is rerun",
+    "from": "2026-09-27",
+    "to": "2026-09-27"
+   },
+   {
+    "number": 31,
+    "name": "Landing batches without rerunning gates for petty reasons",
+    "from": "2026-09-29",
+    "to": "2026-09-29"
+   },
+   {
+    "number": 33,
+    "name": "What the tokens buy: testing practice and committed scratch",
+    "from": "2026-09-29",
+    "to": "2026-09-29"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-09-29/REPORT.md",
+   "reviews/process-review-6b-7-7R.md"
+  ]
+ },
+ {
+  "id": "09-27-maps-nobody-opens",
+  "phases": [
+   {
+    "number": 27,
+    "name": "Getting workers to use the maps and briefings",
+    "from": "2026-09-27",
+    "to": "2026-09-27"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "09-29-true-to-the-spirit",
+  "phases": [
+   {
+    "number": 32,
+    "name": "Auditing whether decisions stay true to Fortress's spirit",
+    "from": "2026-09-29",
+    "to": "2026-09-29"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "10-02-the-leaner-batch",
+  "phases": [
+   {
+    "number": 35,
+    "name": "Skeptics that review without building, and one reused build",
+    "from": "2026-10-02",
+    "to": "2026-10-02"
+   },
+   {
+    "number": 36,
+    "name": "Why tokens are wasted and how batches should run",
+    "from": "2026-10-02",
+    "to": "2026-10-03"
+   },
+   {
+    "number": 39,
+    "name": "Why skeptic, judge and rework rounds cost so much",
+    "from": "2026-10-07",
+    "to": "2026-10-08"
+   },
+   {
+    "number": 43,
+    "name": "Test runs wasting work through empty caches and rebuilds",
+    "from": "2026-10-08",
+    "to": "2026-10-08"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/batch-redesign.md"
+  ]
+ },
+ {
+  "id": "10-03-the-worker-skill",
+  "phases": [
+   {
+    "number": 37,
+    "name": "Moving repository know-how into skills, with a minimal CLAUDE.md",
+    "from": "2026-10-03",
+    "to": "2026-10-05"
+   },
+   {
+    "number": 38,
+    "name": "Making the fortress-repo skill clear, short and lean",
+    "from": "2026-10-05",
+    "to": "2026-10-08"
+   },
+   {
+    "number": 42,
+    "name": "Rewriting the skill parts by the curator's own review principles",
+    "from": "2026-10-08",
+    "to": "2026-10-08"
+   },
+   {
+    "number": 45,
+    "name": "Whether the corrective measures and the skill worked",
+    "from": "2026-10-09",
+    "to": "2026-10-10"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "10-08-the-ledger-made-safe",
+  "phases": [
+   {
+    "number": 40,
+    "name": "Making the ledger safe to read and consolidated",
+    "from": "2026-10-08",
+    "to": "2026-10-08"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/gap-ledger-archaeology.md"
+  ]
+ },
+ {
+  "id": "10-10-the-great-cut",
+  "phases": [
+   {
+    "number": 47,
+    "name": "Reshaping the coordinator's skill around few rules and model defaults",
+    "from": "2026-10-10",
+    "to": "2026-10-13"
+   },
+   {
+    "number": 48,
+    "name": "Shrinking the record without losing what matters",
+    "from": "2026-10-12",
+    "to": "2026-10-13"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "10-13-questions-they-can-decide",
+  "phases": [
+   {
+    "number": 50,
+    "name": "Putting questions so that the curator can decide informedly",
+    "from": "2026-10-13",
+    "to": "2026-10-16"
+   },
+   {
+    "number": 53,
+    "name": "How asks and review items reach the curator",
+    "from": "2026-10-20",
+    "to": "2026-10-20"
+   },
+   {
+    "number": 55,
+    "name": "The coordinator's unclear explanations and lost alignment",
+    "from": "2026-10-20",
+    "to": "2026-10-20"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "10-19-the-wrong-model",
+  "phases": [
+   {
+    "number": 52,
+    "name": "Haiku served unnoticed as the coordinator's model",
+    "from": "2026-10-19",
+    "to": "2026-10-19"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-10-19-haiku/REPORT.md"
+  ]
+ },
+ {
+  "id": "10-20-whose-decisions",
+  "phases": [
+   {
+    "number": 57,
+    "name": "Auditing whether recorded positions are really the curator's",
+    "from": "2026-10-21",
+    "to": "2026-10-22"
+   },
+   {
+    "number": 58,
+    "name": "One home for each kind of information in the record",
+    "from": "2026-10-22",
+    "to": "2026-10-22"
+   },
+   {
+    "number": 59,
+    "name": "Light boot and context lost to re-attached skills",
+    "from": "2026-10-22",
+    "to": "2026-10-23"
+   },
+   {
+    "number": 61,
+    "name": "The failed rewrite of positions and its proper correction",
+    "from": "2026-10-26",
+    "to": "2026-10-29"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-10-20-record/REPORT.md",
+   "coordinator/postmortem-2026-10-28/REPORT.md"
+  ]
+ },
+ {
+  "id": "10-29-rules-pages-and-landing",
+  "phases": [
+   {
+    "number": 62,
+    "name": "Skill rules true to the curator's real meaning",
+    "from": "2026-10-29",
+    "to": "2026-11-02"
+   },
+   {
+    "number": 64,
+    "name": "Record landing after a batch as one workflow",
+    "from": "2026-11-01",
+    "to": "2026-11-03"
+   },
+   {
+    "number": 65,
+    "name": "Closing the post-mortem docket without walls of text",
+    "from": "2026-11-02",
+    "to": "2026-11-05"
+   },
+   {
+    "number": 67,
+    "name": "Revival page as a readable story, kept current",
+    "from": "2026-11-03",
+    "to": "2026-11-05"
+   },
+   {
+    "number": 68,
+    "name": "Skill changes and pages kept few, short and readable",
+    "from": "2026-11-05",
+    "to": "2026-11-08"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "11-16-rules-loaded-not-followed",
+  "phases": [
+   {
+    "number": 72,
+    "name": "Why the coordinator skips the record and required skill parts",
+    "from": "2026-11-16",
+    "to": "2026-11-16"
+   }
+  ],
+  "documents": [
+   "coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md"
+  ]
+ },
+ {
+  "id": "11-18-is-it-the-model",
+  "phases": [
+   {
+    "number": 74,
+    "name": "Comparing Fable and Opus workers with blind judges",
+    "from": "2026-11-18",
+    "to": "2026-11-19"
+   },
+   {
+    "number": 78,
+    "name": "Experiment without skills: why models misjudge the comparison",
+    "from": "2026-11-30",
+    "to": "2026-11-30"
+   },
+   {
+    "number": 88,
+    "name": "What poisoned the recommendations: model or pipeline",
+    "from": "2026-12-12",
+    "to": "2026-12-13"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "11-23-dead-ends-and-ritual",
+  "phases": [
+   {
+    "number": 75,
+    "name": "Process dead ends, comparisons and landing ceremony cut back",
+    "from": "2026-11-23",
+    "to": "2026-11-24"
+   },
+   {
+    "number": 92,
+    "name": "Test-first ritual and dogmatic rules cut back",
+    "from": "2026-12-16",
+    "to": "2026-12-18"
+   }
+  ],
+  "documents": [
+   "reviews/process-dead-ends-2026-11-23.md",
+   "reviews/p102-test-first-2026-12-18.md"
+  ]
+ },
+ {
+  "id": "12-01-the-landing-corrected",
+  "phases": [
+   {
+    "number": 81,
+    "name": "Reviewing and correcting the landing workflow",
+    "from": "2026-12-01",
+    "to": "2026-12-04"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "12-07-a-lost-decision",
+  "phases": [
+   {
+    "number": 82,
+    "name": "Clear landing messages and when a /clear is safe",
+    "from": "2026-12-07",
+    "to": "2026-12-08"
+   },
+   {
+    "number": 83,
+    "name": "How his decision was lost, and PLAN cleared",
+    "from": "2026-12-07",
+    "to": "2026-12-07"
+   },
+   {
+    "number": 84,
+    "name": "Obvious or settled matters left open for the curator",
+    "from": "2026-12-08",
+    "to": "2026-12-08"
+   },
+   {
+    "number": 85,
+    "name": "Short change records and plain language in the skills",
+    "from": "2026-12-08",
+    "to": "2026-12-08"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md",
+   "reviews/register-regression-2026-12-08.md"
+  ]
+ },
+ {
+  "id": "12-11-claims-that-come-back",
+  "phases": [
+   {
+    "number": 86,
+    "name": "Stale performance and boxing claims in the record",
+    "from": "2026-12-11",
+    "to": "2026-12-11"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "12-14-how-to-measure",
+  "phases": [
+   {
+    "number": 90,
+    "name": "An understood benchmarking method for the JVM",
+    "from": "2026-12-14",
+    "to": "2026-12-14"
+   }
+  ],
+  "documents": [
+   "reviews/jvm-benchmarking-method-2026-12-14.md"
+  ]
+ },
+ {
+  "id": "12-14-promises-in-the-chat",
+  "phases": [
+   {
+    "number": 91,
+    "name": "Chat promises and questions missing from the records",
+    "from": "2026-12-14",
+    "to": "2026-12-19"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "12-16-settled-from-the-sources",
+  "phases": [
+   {
+    "number": 93,
+    "name": "Questions settled from sources, not put to the curator",
+    "from": "2026-12-16",
+    "to": "2026-12-20"
+   },
+   {
+    "number": 96,
+    "name": "Asks and drafts the curator can read and decide",
+    "from": "2026-12-19",
+    "to": "2026-12-22"
+   }
+  ],
+  "documents": [
+   "reviews/process-map-2026-12-19.md"
+  ]
+ },
+ {
+  "id": "12-18-context-and-copies",
+  "phases": [
+   {
+    "number": 95,
+    "name": "Why the context is so large after a boot",
+    "from": "2026-12-18",
+    "to": "2026-12-18"
+   },
+   {
+    "number": 97,
+    "name": "Coordinator to save its context by forking copies",
+    "from": "2026-12-19",
+    "to": "2026-12-22"
+   },
+   {
+    "number": 101,
+    "name": "Coordinator's context growth and the hook for clones",
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+   }
+  ],
+  "documents": [
+   "reviews/copy-practice-2026-12-24.md",
+   "reviews/clone-hook-2026-12-25.md"
+  ]
+ },
+ {
+  "id": "12-22-the-batch-rebuilt",
+  "phases": [
+   {
+    "number": 98,
+    "name": "Slow workers and whole suites, workflow studied and rebuilt",
+    "from": "2026-12-22",
+    "to": "2026-12-23"
+   },
+   {
+    "number": 105,
+    "name": "Why landings and records cost so many tokens",
+    "from": "2026-12-25",
+    "to": "2026-12-25"
+   }
+  ],
+  "documents": [
+   "reviews/workflow-redesign-2026-12-23/REPORT.md",
+   "coordinator/process-engineering/record-landing-2026-12-25/REPORT.md"
+  ]
+ },
+ {
+  "id": "12-23-a-project-memory",
+  "phases": [
+   {
+    "number": 100,
+    "name": "Scattered reports consolidated and the index brought in order",
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+   },
+   {
+    "number": 102,
+    "name": "A fresh way to keep project memory and plan",
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md",
+   "reviews/project-memory-2026-12-24/HISTORY.md"
+  ]
+ },
+ {
+  "id": "12-24-the-workbench",
+  "phases": [
+   {
+    "number": 103,
+    "name": "Coordinator's failures studied, and a workbench built for it",
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+   },
+   {
+    "number": 104,
+    "name": "One annotation pass over the talk, for all studies",
+    "from": "2026-12-24",
+    "to": "2026-12-25"
+   },
+   {
+    "number": 107,
+    "name": "Lost orders and rules the coordinator made up itself",
+    "from": "2026-12-25",
+    "to": "2026-12-28"
+   }
+  ],
+  "documents": []
+ },
+ {
+  "id": "12-25-what-facts-are-for",
+  "phases": [
+   {
+    "number": 106,
+    "name": "Why the facts file grows and what facts are for",
+    "from": "2026-12-25",
+    "to": "2026-12-25"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md"
+  ]
+ },
+ {
+  "id": "12-28-why-the-ledger-grows",
+  "phases": [
+   {
+    "number": 108,
+    "name": "Why the gap ledger keeps growing, and whether process is too loose",
+    "from": "2026-12-28",
+    "to": "2026-12-30"
+   },
+   {
+    "number": 110,
+    "name": "Why batch prompts override the skill and grew detailed",
+    "from": "2026-12-30",
+    "to": "2026-12-31"
+   }
+  ],
+  "documents": [
+   "coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md",
+   "coordinator/process-engineering/prompt-layers-2026-12-30/REPORT.md"
+  ]
+ }
 ]
