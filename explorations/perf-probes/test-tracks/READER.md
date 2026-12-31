@@ -58,13 +58,13 @@ Rung H makes an unread key a failing test. Two kinds of check were still never m
 
 `take` puts all commits on `origin/main` at `c76407c221` without a conflict, rung by rung, and the result is this branch's tree. It does so on the heads of the other probes too. Their new and changed tests, written against the prelude or for one library, then ran against the one library:
 
-| branch | test files | cases | to look at |
+| branch | test files of the four turned folders | cases | to look at |
 |---|---:|---:|---:|
 | `probe/members` at `9a77f54ee1` | 16 | 28 | 0 |
 | `probe/dispatch` at `c94d78b217` | 38 | 64 | 0 |
 | `probe/takes` at `f48239fa72` | 6 | 8 | 0 |
 
-The first two ran before the repair of `compile_out_equals=`, a key that none of the three adds. All three were still being worked on, so the batch runs `turn.py run` again on what it merges.
+The first two ran before the repair of `compile_out_equals=`, a key that none of the three adds. All three were still being worked on, so the batch runs `turn.py run` again on what it merges. It leaves out what they add to `one_library_tests/`, which reads the one library already.
 
 ## The tools
 
