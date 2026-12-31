@@ -179,7 +179,7 @@ final class ClassPlanComparison {
             if (same && what.equals("unexported")) continue;
             Map<String, String> effect = new LinkedHashMap<String, String>();
             for (Map.Entry<String, String> x : plan.effect(e.answer).entrySet())
-                effect.put(x.getKey().startsWith("table ") ? mangledTable(x.getKey().substring(6)) : mangledParams(x.getKey()), mangledCode(x.getValue()));
+                effect.put(mangledEffectKey(x.getKey()), mangledCode(x.getValue()));
             Map<String, String> now = effect(k.getKey(), new java.util.HashSet<String>());
             if (!alone(effect).equals(alone(now))) {
                 report(what, "OTHER", e, words, there);
@@ -239,7 +239,7 @@ final class ClassPlanComparison {
             ClassPlan.Entry e = reached.get(key);
             if (e == null) effect.put(params, "abstract " + key.replace(Naming.mangleMemberName(NamingCzar.ownName("", true)) + "(", "("));
             else for (Map.Entry<String, String> x : thePlan.effect(e.answer).entrySet())
-                     effect.put(x.getKey().startsWith("table ") ? mangledTable(x.getKey().substring(6)) : mangledParams(x.getKey()), mangledCode(x.getValue()));
+                     effect.put(mangledEffectKey(x.getKey()), mangledCode(x.getValue()));
             return effect;
         }
         String there = content(m, writtenName);
@@ -249,7 +249,7 @@ final class ClassPlanComparison {
             effect.putAll(effect(there.substring(7), open));
         } else if (there.startsWith("dispatch ")) {
             for (String arm : arms(m)) {
-                if (arm.startsWith("table ")) effect.put(arm, arm);
+                if (arm.startsWith("table ") || arm.startsWith("forward ")) effect.put(arm, arm);
                 else for (Map.Entry<String, String> x : effect(arm, open).entrySet())
                          if (!effect.containsKey(x.getKey())) effect.put(x.getKey(), x.getValue());
             }
@@ -282,6 +282,10 @@ final class ClassPlanComparison {
     private static String mangledParams(String params) {
         String s = Naming.mangleMethodSignature(params + "V");
         return s.substring(0, s.length() - 1);
+    }
+
+    private static String mangledEffectKey(String key) {
+        return key.startsWith("table ") || key.startsWith("forward ") ? mangledCode(key) : mangledParams(key);
     }
 
     private static String mangledCode(String s) {
@@ -317,7 +321,7 @@ final class ClassPlanComparison {
         case DISPATCH: {
             List<String> arms = new ArrayList<String>();
             for (String a : e.arms)
-                arms.add(a.startsWith("table ") ? mangledTable(a.substring(6)) : mangledCall(a));
+                arms.add(a.startsWith("table ") || a.startsWith("forward ") ? mangledCode(a) : mangledCall(a));
             Collections.sort(arms);
             return "dispatch " + arms;
         }
@@ -416,7 +420,7 @@ final class ClassPlanComparison {
         return c;
     }
 
-    /** The arms of a dispatch, in the order of its tests: a method of the receiver, or the table of a generic declaration's closures. */
+    /** The arms of a dispatch, in the order of its tests: a method of the receiver, the code of another type's method, or the table of a generic declaration's closures. */
     private List<String> arms(MethodNode m) {
         String receiver = receiver(writtenName);
         String closure = null;
@@ -434,6 +438,7 @@ final class ClassPlanComparison {
             if (i instanceof MethodInsnNode) {
                 MethodInsnNode c = (MethodInsnNode) i;
                 if (c.owner.equals(receiver) && c.getOpcode() != Opcodes.INVOKESTATIC) arms.add(c.name + c.desc);
+                else if (c.getOpcode() == Opcodes.INVOKESTATIC && c.owner.endsWith(NamingCzar.springBoard)) arms.add("forward " + c.owner + "." + c.name + c.desc);
             } else if (i instanceof FieldInsnNode && ((FieldInsnNode) i).desc.equals(Naming.mangleMethodSignature(Naming.CACHE_TABLE_DESC))) {
                 FieldInsnNode f = (FieldInsnNode) i;
                 arms.add("table " + f.owner + "." + f.name);

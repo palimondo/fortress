@@ -1096,7 +1096,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private final Map<Functional, ClassPlan.Member> inheritedMembers = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
     private final Map<ClassPlan.Member, Functional> instances = new java.util.IdentityHashMap<ClassPlan.Member, Functional>();
 
-    /* What is known where the dispatches of the current trait or object order their arms (ClassPlan.underItsConditions). */
+    /* The plan of the current trait or object, and what is known where its dispatches order their arms (ClassPlan.underItsConditions). */
+    private ClassPlan plan;
     private TypeAnalyzer amongMembers;
 
     /** The analyzer by which the dispatches of the current trait or object compare the declarations that it has. */
@@ -1115,6 +1116,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /** The inherited declaration whose instance f stands in a dispatch of the current trait or object, else null. */
     public ClassPlan.Member inheritedMember(Functional f) {
         return inheritedMembers.get(f);
+    }
+
+    /** Whether f stands in g's place in the current trait or object at some instances alone (ClassPlan.replacesAtSome). */
+    public boolean replacesAtSome(Functional f, Functional g) {
+        ClassPlan.Member of = inheritedMember(f), og = inheritedMember(g);
+        return og != null && plan.replacesAtSome(of != null ? of : plan.member(f), og);
     }
 
     /** An own declaration as it stands, an inherited one at its instance. */
@@ -5114,7 +5121,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         debug("Dump overloaded method chaining for ", x);
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the object's own methods leave its name and descriptor free (CodeGenClassWriter). */
-        ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
+        plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
         amongMembers = plan.underItsConditions();
         Map<String, ClassPlan.Entry> planned =
             plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
@@ -5783,6 +5790,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer));
         ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), true, newcg.typeAnalyzer, thisApi(), springBoardClass);
+        newcg.plan = plan;
         newcg.amongMembers = plan.underItsConditions();
         /* The methods that the trait's api does not declare have their code in an interface of their own. */
         Map<String, ClassPlan.Entry> declared = plan.interfaceEntries(exportedTraits(), extendsC, typeAnalyzer);

@@ -228,6 +228,8 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
       toJavaList(names.toList.flatMap { n =>
         named(n).replaced.filter { case (_, p, equal) => !equal && !named(n).provided.exists(_._1 eq p._1) } })
 
+    private[Members] def states(d: Declaration): Boolean = holdHere(conditionsOf(d))
+    private[Members] def reachesOwner(d: Declaration): Boolean = reached(keyOf(d._3.getName))
     private[Members] def reaches(i: TraitIndex): Boolean = above.values.exists(a => (a.index eq i) && reached(a.key))
     private[Members] def provides(f: Functional, i: TraitIndex): Boolean =
       above.values.exists(a => (a.index eq i) && named(a.name(f)).provided.exists(_._1 eq f))
@@ -262,6 +264,11 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   /** Those of every name. */
   lazy val readings: List[Reading] = inOrder(names.flatMap(readingsOf(_)).map(_.conditions).toSet)
   private def inOrder(rs: Set[Set[String]]) = rs.toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
+
+  /** Whether tt has the type that declares p, and p's own condition holds, at some instance where the
+   *  condition that o's where clause states does not: there o neither replaces p nor overrides it. */
+  def leaves(o: Declaration, p: Declaration): Boolean =
+    !conditionsOf(o).isEmpty && readingsOf(above(keyOf(p._3.getName)).name(p._1)).exists(r => !r.states(o) && r.states(p) && r.reachesOwner(p))
 
   /** What tt has where every condition that can hold does: in the class that every instance shares. */
   lazy val inside: Reading = reading(condition.keySet.toSet -- never)

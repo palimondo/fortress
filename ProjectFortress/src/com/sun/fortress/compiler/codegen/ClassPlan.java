@@ -177,6 +177,7 @@ public final class ClassPlan {
 
     /** A method declaration that a type has, at the instance at which the type has it. */
     public final class Member {
+        private final scala.Tuple3<Functional, StaticTypeReplacer, TraitType> declaration;
         final Functional functional;
         final StaticTypeReplacer instance;
         /** The type that declares it, at its instance. */
@@ -199,6 +200,7 @@ public final class ClassPlan {
 
         Member(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> declaration, boolean own) {
             Functional f = declaration._1();
+            this.declaration = declaration;
             this.functional = f;
             this.instance = declaration._2();
             this.owner = declaration._3();
@@ -333,6 +335,21 @@ public final class ClassPlan {
             return own ? codeClass : NamingCzar.jvmTypeDesc(owner, api, Flatten.Role.INTERFACE) + NamingCzar.springBoard;
         }
 
+        private Boolean besideItsReplacer;
+        /**
+         * Whether the declaration that replaces it at some instances alone (replacesAtSome) has its
+         * slot.  A dispatch then calls the code of this one, and the slot is the other's.
+         */
+        public boolean besideItsReplacer() {
+            if (besideItsReplacer == null) {
+                besideItsReplacer = false;
+                if (!generic())
+                    for (Member o : byName.get(overloadName))
+                        if (!o.generic() && o.slot().equals(slot()) && replacesAtSome(o, this)) besideItsReplacer = true;
+            }
+            return besideItsReplacer;
+        }
+
         /** The descriptor of its code's static method there. */
         String staticDesc() {
             if (generic()) return CodeGen.genericMethodClosureFinderSig;
@@ -352,6 +369,12 @@ public final class ClassPlan {
         public com.sun.fortress.compiler.codegen.Entry entry(com.sun.fortress.compiler.codegen.Entry.Place place) {
             return com.sun.fortress.compiler.codegen.Entry.of(new FnNameInfo(functional, declaringTrait(), api), place,
                 place == com.sun.fortress.compiler.codegen.Entry.Place.BODY ? null : owner.getArgs());
+        }
+
+        /** The static method that holds the code of an inherited one without static parameters, at the type's instance. */
+        public com.sun.fortress.compiler.codegen.Entry code() {
+            return com.sun.fortress.compiler.codegen.Entry.of(new FnNameInfo(functional, declaringTrait(), api),
+                com.sun.fortress.compiler.codegen.Entry.Place.BODY, com.sun.fortress.compiler.codegen.Entry.writtenIn(api, owner.getArgs()));
         }
 
         /** The type that declares it, with its api where another component declares it. */
@@ -578,6 +601,17 @@ public final class ClassPlan {
         return o != p && declaredBelow(o, p) && v.sameParameters(o, p) && v.boundsWithin(p, o);
     }
 
+    /**
+     * Whether o takes p's arguments in its place, or overrides it, at some of the type's instances
+     * and leaves it at others: where the condition that o's where clause states does not hold
+     * (Specification/basic/trait-parameters.tex, "Where Clauses").  A dispatch tests the condition
+     * and goes on to p, which has a body.
+     */
+    boolean replacesAtSome(Member o, Member p) {
+        return o != p && p.hasBody && has.leaves(o.declaration, p.declaration) && declaredBelow(o, p) &&
+            (overriddenBy.get(p.functional) == o.functional || replaces(o, p, at(p)));
+    }
+
     /** The declaration that the type provides in p's place, p itself where it provides p. */
     private Member providedFor(Member p, View v) {
         if (v.provided.containsKey(p)) return v.provided.get(p);
@@ -586,10 +620,10 @@ public final class ClassPlan {
         Functional override = overriddenBy.get(p.functional);
         if (override != null) {
             for (Member o : group)
-                if (o.functional == override) found = o;
+                if (o.functional == override && !replacesAtSome(o, p)) found = o;
         } else {
             for (Member o : group)
-                if (replaces(o, p, v) && (found == p || lower(o, found, v))) found = o;
+                if (replaces(o, p, v) && !replacesAtSome(o, p) && (found == p || lower(o, found, v))) found = o;
         }
         v.provided.put(p, p);
         if (found != p) found = providedFor(found, v);
@@ -617,6 +651,9 @@ public final class ClassPlan {
             View v = at(m);
             Member top = providedFor(m, v);
             List<Member> group = byName.get(top.overloadName);
+            /* One that stands there at some instances alone leaves the slot to another at the others. */
+            for (Member o : group)
+                if (providedFor(o, v) == o && replacesAtSome(top, o) && (m == top ? o.slot().equals(m.slot()) : v.takesAll(o, m))) top = o;
             for (Member o : group)
                 if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
             List<Member> below = new ArrayList<Member>();
@@ -629,13 +666,14 @@ public final class ClassPlan {
     }
 
     /**
-     * Whether a call that top takes can run o in top's place: o is the more specific one, or of
-     * two of which one has a varargs parameter the one that a dispatch tries first
-     * (OverloadingOracle.before).  At parameter types that are
-     * equal place by place, a declaration below top does so too whose bounds leave out some of
-     * top's static arguments: one that takes them all replaces top.
+     * Whether a call that top takes can run o in top's place: o replaces top at some instances
+     * (replacesAtSome), or o is the more specific one, or of two of which one has a varargs
+     * parameter the one that a dispatch tries first (OverloadingOracle.before).  At parameter
+     * types that are equal place by place, a declaration below top does so too whose bounds leave
+     * out some of top's static arguments: one that takes them all replaces top.
      */
     private boolean moreSpecific(Member o, Member top, View v) {
+        if (replacesAtSome(o, top) || replacesAtSome(top, o)) return replacesAtSome(o, top);
         return (o.varargs == null && top.varargs == null ? v.takesMore(top, o) : v.before(o, top)) ||
             v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
     }
@@ -853,14 +891,14 @@ public final class ClassPlan {
             put(out, e);
         }
         /* A dispatch reaches a generic declaration by the table of its closures, and any other by this name. */
-        if (m == top && m.hasBody && !m.generic()) {
+        if ((m == top || replacesAtSome(m, top)) && m.hasBody && !m.generic() && !m.besideItsReplacer()) {
             String own = NamingCzar.ownName(m.methodName(), true);
             Entry o = m.own && !isTrait
                 ? new Entry(own, m.desc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m)
                 : new Entry(own, m.desc(), Kind.FORWARD, m.codeClass(), m.staticName(), m.staticDesc(), null,
                             new Answer(m, Collections.<Member>emptyList()), m);
             Member there = first == null ? null : first.member(m.functional);
-            o.inherited = there != null && first.provided(there);
+            o.inherited = there != null && first.provided(there) && !there.besideItsReplacer();
             put(out, o);
         }
         String elements = elementsDesc(m);
@@ -913,9 +951,13 @@ public final class ClassPlan {
     /** What runs at the slot of the answer a: by the parameters of each declaration of a, its code. */
     Map<String, String> effect(Answer a) {
         Map<String, String> effect = new LinkedHashMap<String, String>();
-        for (Member o : a.below) effect.put(o.generic() ? o.table() : params(o.desc()), code(o));
-        effect.put(a.top.generic() ? a.top.table() : params(a.top.desc()), code(a.top));
+        for (Member o : a.below) effect.put(effectKey(o), code(o));
+        effect.put(effectKey(a.top), code(a.top));
         return effect;
+    }
+
+    private String effectKey(Member m) {
+        return m.generic() || m.besideItsReplacer() ? code(m) : params(m.desc());
     }
 
     /** The code of m: the static method that holds it, the object's own method, or the table of its closures. */
@@ -931,8 +973,8 @@ public final class ClassPlan {
         Answer a = e.answer;
         View v = at(e.asked);
         Map<String, Member> at = new LinkedHashMap<String, Member>();
-        for (Member o : a.below) at.put(o.generic() ? o.table() : params(o.desc()), o);
-        at.put(a.top.generic() ? a.top.table() : params(a.top.desc()), a.top);
+        for (Member o : a.below) at.put(effectKey(o), o);
+        at.put(effectKey(a.top), a.top);
         List<Member> order = new ArrayList<Member>();
         for (String p : params) if (at.containsKey(p)) order.add(at.get(p));
         List<String> wrong = new ArrayList<String>();
@@ -949,11 +991,11 @@ public final class ClassPlan {
     }
 
     private String arm(Member m) {
-        return m.generic() ? m.table() : (dispatches(m) ? NamingCzar.ownName(m.methodName(), true) : m.methodName()) + m.desc();
+        return m.generic() || m.besideItsReplacer() ? code(m) : (dispatches(m) ? NamingCzar.ownName(m.methodName(), true) : m.methodName()) + m.desc();
     }
 
     private Map<Functional, Member> byFunctional;
-    private Member member(Functional f) {
+    Member member(Functional f) {
         if (byFunctional == null) {
             byFunctional = new IdentityHashMap<Functional, Member>();
             for (Member m : members) byFunctional.put(m.functional, m);
@@ -1001,10 +1043,11 @@ public final class ClassPlan {
     /**
      * Whether the arm that a dispatch of the first supertrait's class has for its declaration
      * o runs b on a value of this type: the arm of a generic one asks the table of o itself,
-     * and that of any other calls a slot of the value.
+     * that of one whose slot is another's (besideItsReplacer) calls the code of o, and that of
+     * any other calls a slot of the value.
      */
     private boolean reachedByArm(Member o, Member b) {
-        if (o.generic()) return o.functional == b.functional;
+        if (o.generic() || o.besideItsReplacer()) return o.functional == b.functional;
         Member here = member(o.functional);
         return answer(here).top == b && here.slot().equals(b.slot());
     }

@@ -540,7 +540,7 @@ members.get(0) + "\n" +
      * without a varargs parameter in either, where g's parameter list is more specific than or
      * equal to f's.
      */
-    private boolean fLessSpecThanG(TaggedFunctionName f, TaggedFunctionName g) {
+    boolean fLessSpecThanG(TaggedFunctionName f, TaggedFunctionName g) {
 	//	System.err.println("Is " + g + " more specific than " + f + "?  (Comparing " + g.tagF + " and " + f.tagF + ")");
         boolean result =  oa.before(g.tagF, f.tagF);
 	//	System.err.println("Answer to: Is " + g + " more specific than " + f + "? " + result);
@@ -2373,9 +2373,20 @@ members.get(0) + "\n" +
             return new FnNameInfo(f, cg.thisApi());
         }
 
-        /** A method of this set's class, or the method that holds the body of one with static parameters. */
+        /** One that stands in another's place where its where clause holds is tested before that one, and tests the clause. */
+        @Override
+        boolean fLessSpecThanG(TaggedFunctionName f, TaggedFunctionName g) {
+            return cg.replacesAtSome(g.tagF, f.tagF) || super.fLessSpecThanG(f, g);
+        }
+
+        /**
+         * A method of this set's class, or the method that holds the body of one with static
+         * parameters, or of one whose slot is another's (ClassPlan.Member.besideItsReplacer).
+         */
         @Override
         protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+            if (inherited != null && inherited.besideItsReplacer()) return inherited.code();
             return f.tagF.staticParameters().isEmpty()
                 ? Entry.of(info(f.tagF), Entry.Place.METHOD, at).on(cnb.className, call).own(overloadNames)
                 : entry(f.tagF, Entry.Place.BODY);
