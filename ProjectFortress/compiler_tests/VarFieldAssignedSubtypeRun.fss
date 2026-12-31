@@ -1,4 +1,4 @@
-(* An assignment to a var field or through a setter, of a value whose static type is a strict subtype of the field's type, runs compiled: from outside the object, at a static parameter's instance, at a tuple type, at Any, through a trait's setter, on self in the object, through a receiver typed by a type variable, and of self at a type that its trait's comprises clause lists (bindings.tex, section "Assignments"). *)
+(* An assignment to a var field or through a setter, of a value whose static type is a strict subtype of the field's type, runs compiled: from outside the object, at a static parameter's instance, at a tuple type, at Any, there of the void value too, which the getter of the field's name does not take, through a trait's setter, on self in the object, through a receiver typed by a type variable, and of self at a type that its trait's comprises clause lists (bindings.tex, section "Assignments"). *)
 component VarFieldAssignedSubtypeRun
 export Executable
 
@@ -41,6 +41,23 @@ end
 
 lift[\X extends Holder\](x: X): () = do x.h := High end
 
+trait Open
+    getter o(): Any
+    setter o(v: Any): ()
+end
+
+object OCell(var q: Any) extends Open
+    getter o(): Any = q
+    setter o(v: Any): () = do q := v end
+end
+
+empty[\X extends Open\](x: X, v: Any): () = do x.o := v end
+
+isVoid(x: Any): Boolean = typecase x of
+    () => true
+    else => false
+  end
+
 run(): () = do
     c = Cell(Low)
     println("REACHED")
@@ -64,6 +81,14 @@ run(): () = do
       z: ZZ32 => assert(z, 5, "a field at Any holds the ZZ32")
       else => assert(false, "a field at Any holds a ZZ32")
     end
+    ac.a := ()
+    assert(isVoid(ac.a), "a field at Any holds the void value")
+    oc: Open = OCell("s")
+    oc.o := ()
+    assert(isVoid(oc.o), "a trait's setter takes the void value")
+    od = OCell("s")
+    empty[\OCell\](od, ())
+    assert(isVoid(od.o), "a setter takes the void value through a receiver typed by a type variable")
     hc: Holder = HCell(Low)
     hc.h := High
     assert(hc.h.d, 2, "a trait's setter, called through a value of the trait")
