@@ -156,6 +156,8 @@ def account(s, g):
         shutil.copy(new, copy)
         a = call(key, 'second', brief('read.md') + days + '\nYour file: %s\nThe account, for later: %s' % (second, copy), session_for(key, 'fresh'), True); there(second); mark(key, 'second', a)
     if not done('cut'):
+        try: words(new)
+        except Exception: shutil.copy(copy, new)       # a stop in the middle of a write left it empty or broken
         a = call(key, 'cut', brief('cut.md') + 'Your file: %s\nThe reader\'s report: %s\nWords in your fields of text: %d' % (new, second, words(new)), writer, False); there(new)
         mend(key, 'cut', new, writer)
         if words(new) > WORDS: put(key, running=None); call(key, 'cut', 'The fields of text of %s still have %d words, and some 1,000 can be heard. Cut it to that, by the same brief, and run episode.py on it. Your last message is one line.' % (new, words(new)), writer, False); mend(key, 'cut', new, writer)
@@ -294,11 +296,14 @@ def status():
     ratio = groups_cut / olds_cut if olds_cut >= 20 else 0.4; left = groups_cut - done + olds_left * ratio
     each = spent_done / done if done else 5e5; half = total - spent_done - joins; njoin = sum(1 for s in stretches if tok(s['id'])); jleft = sum(1 for s in stretches if not cut_of(s['id']))
     rest = max(0, left * each - half) + jleft * (joins / njoin if njoin else 1.5e5)
-    print('%s UTC. %d of %d stretches in place. %d accounts written, %.0f left%s; %d of %d old files are put together.' % (now(), len(placed), len(stretches), done, left, ', an estimate' if olds_left else '', olds_cut, files))
-    print('Written so far: %.1fM tokens, some %.1f points of the week%s. The rest at this rate: some %.0fM, %.1f points%s.' % (total / 1e6, total / POINT, ', %.0fK an account' % (each / 1e3) if done else '', rest / 1e6, rest / POINT, '' if done else ' (by the trial\'s 500K an account)'))
+    began = [int(f.split('.')[-2]) for f in glob.glob(T + 'calls/*.read.*.json')]; pace = ''
+    if done >= 5 and left: pace = ' At this pace it ends at about %s UTC.' % (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=(time.time() - min(began)) / done * left)).strftime('%H:%M')
     try: one = open(T + 'lock'); fcntl.flock(one, fcntl.LOCK_EX | fcntl.LOCK_NB); runs = False
     except OSError: runs = os.path.exists(T + 'lock')
-    print('Runs: ' + ('; '.join('%s %s since %s' % (k, w, t) for t, k, w in sorted(live)) or 'yes') if runs else 'Nothing runs.' + (' Cut off: ' + ', '.join(k for _, k, _ in live) if live else ''))
+    print('%s UTC: %d of %s%.0f accounts finished, %d of %d stretches in place. %.1fM tokens, some %.1f points of the week; the rest some %.0fM, %.1f points%s.%s%s' % (now(), done, 'about ' if olds_left else '', done + left,
+        len(placed), len(stretches), total / 1e6, total / POINT, rest / 1e6, rest / POINT, '' if done else " by the trial's 500K an account", pace if runs else ' Nothing runs.', ' %d FAILED.' % len(failed) if failed else ''))
+    at = [w for _, _, w in live]
+    if at: print(('At work: ' if runs else 'Cut off: ') + ', '.join('%d %s' % (at.count(k), t) for k, t in (('join', 'putting old files together'), ('read', 'reading the days'), ('anew', 'writing'), ('second', 'reading as the second'), ('cut', 'cutting')) if k in at))
     for f in failed: print('FAILED, tried again by the next go:', f)
 def cuts(ids):
     for s in stretches:
