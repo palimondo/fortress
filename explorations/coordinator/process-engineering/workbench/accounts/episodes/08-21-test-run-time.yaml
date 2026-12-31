@@ -55,7 +55,8 @@ method: >-
   had the path of the cache written into them had to take it from this setting.
   Otherwise a suite with its own cache would still have read or wiped the
   shared one. testFast became four tracks, one for each big suite and one for
-  all the others, and testSystem four parts.
+  all the others. testSystem became four parts, each with `FORTRESS_THREADS=1`,
+  so that four interpreters do not crowd the four CPUs.
 not_taken: >-
   An early place for the speedup in the clean series, which the curator had
   asked for on 21 August, so that each later step would be faster. In the first
