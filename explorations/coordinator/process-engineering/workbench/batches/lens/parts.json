@@ -1,0 +1,1558 @@
+{
+ "by": "Opus at low, reader-part.md@0c1d2f30ac",
+ "months": {
+  "checker": {
+   "2026-08": {
+    "changes": 1,
+    "threads": [
+     {
+      "what": "Fortress builds with Scala 2.13.18 instead of 2.12.20: sources, bundled jars and the version named in the launch and test scripts. Scala 2.13 has no Ant `<scalac>` task, so `build.xml` runs the Scala compiler itself, still compiling Java and Scala together.",
+      "units": ["modernization/8"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 27,
+    "threads": [
+     {
+      "what": "The compiled checker converts arguments by coercion for generic declarations too. It infers one number type instead of a union for mixed arguments (`T` as `ZZ64` for `ZZ64` and a numeral), and uses the expected type to infer calls written `f(x)`.",
+      "units": ["N/I"]
+     },
+     {
+      "what": "The compiled checker checks `nat` and `int` arguments. Sizes must match, and two different written sizes exclude each other. It refuses arithmetic in a size, numbers beyond `NN32` (`ZZ32` for `int`), and calls whose most specific overload has a size it cannot infer.",
+      "units": ["4/N", "6/R", "5/Z", "6.5b/E"]
+     },
+     {
+      "what": "The compiled checker refuses a call as ambiguous if several declarations are reached by coercion and none is most specific. If they tie only at a numeral, it reads the numeral as `ZZ32`, or as `ZZ64` or `ZZ` if too large.",
+      "units": ["N/I"]
+     },
+     {
+      "what": "The compiled checker refuses overloads whose return types fail for some type argument, and overloads or overrides whose return types disagree on the order of static parameters. Before, such programs compiled and failed in the JVM; walk already refused them.",
+      "units": ["7b/C"]
+     },
+     {
+      "what": "The compiled checker uses `comprises` clauses further. Overlapping overloads without static parameters are accepted if others take every shared value. A generic subtrait that a closed trait does not list is accepted if its known extenders are subtypes of listed types.",
+      "units": ["7b/C", "7C/Y"]
+     },
+     {
+      "what": "Compiled programs can read and assign a mutable variable imported through an api, such as `var shared: ZZ32`. This works only where the implementing component has the api's name.",
+      "units": ["2/X"]
+     },
+     {
+      "what": "Checking the one library takes about 10 s instead of 22 s, because the checker stores each trait's supertypes and exclusions. Against that library, a `case` without an operator no longer crashes the checker. The library itself still does not pass the check.",
+      "units": ["3/M", "7R/J", "7C/Y"]
+     },
+     {
+      "what": "Compiled programs can name `Equality` without an import, because the prelude's api `CompilerAlgebra` is now imported implicitly. A component that declares its own trait `Equality` therefore clashes with it.",
+      "units": ["ladder/1"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 94,
+    "threads": [
+     {
+      "what": "A static parameter that the arguments do not fix takes its bound, not BottomType or a union. The expected type now reaches nested generic calls, juxtapositions, repeated operators, typecase clauses and a block's last expression; a type argument inferred as an intersection dies at class load.",
+      "units": ["8/I", "14/A", "11/E", "12/C", "13/V"]
+     },
+     {
+      "what": "The overloading rules now cover symbolic operators such as `+` and `||`. They also refuse functional methods duplicated with `self` elsewhere, an abstract one clashing with a concrete one or a top-level function, and one whose return type contradicts the inherited one.",
+      "units": ["21b/C", "16/K", "15/O", "17/C"]
+     },
+     {
+      "what": "`where` constraints now count: calls, types and constructor calls that break one are refused, and a conditional supertype holds only under its condition. `comprises { Box[\\E\\] } where [\\E\\]` is read too, but the code generator compiles no trait or top-level function with a where clause.",
+      "units": ["18/K", "18/X", "17/L", "17/A", "+5b11849c6f", "13/N"]
+     },
+     {
+      "what": "The export check compares members by name, fields also by modifiers; a component must declare each method its api writes abstract and match its symbolic operators exactly. It now accepts hidden subtypes, `var` on an object's parameter, and private abstract methods that the api omits.",
+      "units": ["22c/A", "21b/E", "22c/O", "22c/L", "11/C"]
+     },
+     {
+      "what": "Valid overloads that were refused now pass: generic pairs that exclude through a parameter's bound, a shared supertype or several parameters together, functional methods of traits that no declared type joins, and bounds that pair a closed trait with another. Walk still refuses some at load.",
+      "units": ["21/X", "19/P", "8/O", "15/C", "13/V"]
+     },
+     {
+      "what": "The checker accepts varargs calls, an `override` that widens a parameter type, and generic calls ending a `label`, but the code generator still compiles none of these. A varargs parameter has type `ImmutableArray`, which the prelude lacks, so any use of it is refused there.",
+      "units": ["10/C", "11/C", "12/C"]
+     },
+     {
+      "what": "A size may be a sum, difference, product or power, as in `Box[\\2 + 1\\]`; sizes are compared as written once numerals are computed. A call infers `j-1` from an argument of type `IBox[\\j-1\\]`, but a parameter type `IBox[\\i+1\\]` is not solved for `i`.",
+      "units": ["13/N", "17/C"]
+     },
+     {
+      "what": "The checker keeps its answers on subtyping, exclusion, constraints and type names; the last step cut checking the one library from 437 to 97 seconds. Properties such as `fortress.analyzer.ground.cache` switch this off.",
+      "units": ["16/S", "13b/speed"]
+     }
+    ],
+    "beside": ["14/S", "15b/R-680", "21/B"]
+   },
+   "2026-11": {
+    "changes": 57,
+    "threads": [
+     {
+      "what": "Compiled, a numeral without a declared type becomes a `ZZ32`, `ZZ64`, `ZZ` or `RR64`: in a binding, as `Any` or `Object`, for a type parameter that only numerals fix, and at the end of a block, `try` or `atomic`.",
+      "units": ["29/C", "33/C", "37/K"]
+     },
+     {
+      "what": "A program's own number type takes numerals by `coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])`: digit count, radix and value. `v` converts to `ZZ32` where that is needed. `-3` is the type's own minus applied to 3.",
+      "units": ["29b/A", "36/N"]
+     },
+     {
+      "what": "The checker picks a call's declaration by declared parameter types, also among generic ones, and settles allowed ties by source position, the same in every run. Ties that no rule orders are refused if one declaration is imported. `f(self)` takes the declaration of a type listed in `comprises`.",
+      "units": ["36/K", "28/K", "+b7b5b0c02b"]
+     },
+     {
+      "what": "The checker refuses a numeral too large for its number type, also in tuples, in branches and after local declarations. A call skips declarations whose number type cannot hold the numeral, and `k(5)` runs `k(x: NN32)` rather than `k(x: Any)`.",
+      "units": ["29/C", "29b/A", "31b/E", "32/N"]
+     },
+     {
+      "what": "The compiled path takes methods marked `override`, except some with static parameters, and a generic declaration beside one for an object. It refuses an `override` that overrides nothing, and a getter that widens an inherited getter's return type.",
+      "units": ["35/O", "34/G", "31/X"]
+     },
+     {
+      "what": "Compiled top-level bindings of several names, such as `(a, b) = (16, 4)`, run, and each name has its element's type. Declared types in partly typed bindings are checked, top-level and local. Untyped bindings also take tuples of numerals from `case`, `try` or `atomic`.",
+      "units": ["32/D", "33/C", "37/K"]
+     },
+     {
+      "what": "Compiled programs can call and overload the overloaded methods of traits from an imported api. The export check refuses object parameters renamed from the api's; it lets a getter meet an api's field, and a top-level `:=` variable an api's `var`.",
+      "units": ["33b/R", "37/K", "33/C"]
+     },
+     {
+      "what": "Compiled, a generic function can be passed where an arrow type fixes its static parameters; where nothing fixes them, it is refused with a message. A reduction may omit a static argument whose bound names the parameter itself, as in `BIG LAST[j <- 0#3] j`.",
+      "units": ["32/C"]
+     }
+    ],
+    "beside": ["29/N", "29/F", "31/M"]
+   },
+   "2026-12": {
+    "changes": 216,
+    "threads": [
+     {
+      "what": "A compiled call runs the most specific declaration for the run-time argument also where another component declares it, as walk does: plain and generic functions, and functional methods of imported traits. Before, it could silently run a less specific one. Dotted methods and varargs declarations are not covered.",
+      "units": ["43/D", "38c/D", "42d/C6"]
+     },
+     {
+      "what": "A numeral beside a typed value takes that value's type where one type is wanted for both, in arguments, branches and tuples; if it does not fit, a common wider type or its default. Numerals also take 8- and 16-bit integer types. Array literals are checked, not compiled.",
+      "units": ["43/N", "39b/N", "40b/N", "44b/B", "45/T", "42c/I", "+0918afe9d4", "38b/T"]
+     },
+     {
+      "what": "The checker refuses calls that no rule decides and declarations that clash: equal functions from two `{...}` imports, varargs or `Any` beside other parameter counts, a getter beside an inherited method of its name. Getters and setters are judged by the same rules as methods.",
+      "units": ["38/K", "42c/D2", "42/C", "42c/Q2", "44b/W", "42d/W4", "41-42/R-1485", "42b/G", "42c/G2", "42d/G3", "40b/C", "42/D", "42c/D3", "42b/Q", "38b/O"]
+     },
+     {
+      "what": "The checker decides size conditions in `where` clauses at types, calls, coercions and functions passed as values. A false one is refused; an open one must be stated around, except at constructors. Overloads are compared by `where` bounds, and a conditional parent counts only where its condition holds.",
+      "units": ["42/Z", "42d/Z4", "42c/Z3", "44b/Z", "38c/C", "39c/O"]
+     },
+     {
+      "what": "Type aliases such as `type Idx = ZZ32` work on both paths, with static parameters, in apis and in `where` clauses. A component must repeat its api's alias in the same source text. Recursive aliases and aliases named like another type are refused.",
+      "units": ["42/A", "42d/A3", "42c/A2"]
+     },
+     {
+      "what": "The export check refuses a component whose function returns more than its api declares, whose `where` clause differs, or whose one function serves separate declarations of two apis. The order of types in `extends` and bounds no longer counts, and a `var` field satisfies a `settable` one.",
+      "units": ["44b/E", "45/X", "39/K", "38c/D", "42d/A3"]
+     },
+     {
+      "what": "One compile reports type errors, invalid overloads, missing exports and variance errors together, for apis and several components. An ambiguous call that comes from an invalid pair of the component's own overloads is reported as that pair. Overloading and abstract-method errors read the same at every compile.",
+      "units": ["46/S", "+1a997bf88d", "44/J"]
+     },
+     {
+      "what": "The checker reuses its answers about types, coercions and chosen declarations. The first step cut the library's check from 450 s to 152 s in one timed pair, from 344 s to 205 s in another. Refused expressions are no longer rechecked twice, unless the checker is debugged.",
+      "units": ["43/Q", "44/D", "44b/A"]
+     }
+    ],
+    "beside": [
+     "+a02c7396a4",
+     "39/L",
+     "39d/C",
+     "+235febbc74",
+     "41/C",
+     "41/A",
+     "41-42/R-1484",
+     "42/L",
+     "42b/Z2",
+     "42d/D4",
+     "43/X",
+     "+54323c51ee",
+     "44/C",
+     "44b/F",
+     "44b/M",
+     "+c88c56dd4f",
+     "+f69391cc7b",
+     "+f54c946765",
+     "+7f970db527",
+     "45/D",
+     "45/O",
+     "45/U",
+     "45/Q",
+     "+54de154455",
+     "46/E",
+     "46/J",
+     "46/P",
+     "46/R",
+     "46/C"
+    ]
+   }
+  },
+  "code generator": {
+   "2026-08": {
+    "changes": 3,
+    "threads": [
+     {
+      "what": "Compiled programs that import a Java class such as java.lang.Math run on JDK 11. The generated wrapper class no longer copies class attributes that the bytecode library does not understand, which had caused ClassFormatError.",
+      "units": ["modernization/2"]
+     },
+     {
+      "what": "Walk and compiled programs run their tasks on the JDK's own fork-join library, java.util.concurrent; the bundled jsr166y jar is gone. Jars compiled before this still call jsr166y, so the bytecode cache must be wiped.",
+      "units": ["modernization/5"]
+     },
+     {
+      "what": "The code generator, run time and bytecode optimizer use ASM 9.10.1 instead of 3.1. `ManglingClassWriter`, which encodes Fortress names for the JVM, is now a `ClassVisitor` around an inner `ClassWriter`. Generated class files stay at version 1.6.",
+      "units": ["modernization/7"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 16,
+    "threads": [
+     {
+      "what": "Compiled programs with `nat` and `int` static parameters now check, load and run: types such as `Vec[\\3\\]`, sizes in an `extends` clause, overloads on sized parameter types, and a size read as a number. `bool`, `dim` and `unit` arguments are not covered.",
+      "units": ["5/Z", "4/N"]
+     },
+     {
+      "what": "The compiled path compiles top-level mutable variables and assignments to them, also through an api if the implementing component has its name. Writes inside `for` and `do ... also` are kept, and `atomic` covers these variables. A top-level tuple declaration is still refused.",
+      "units": ["ladder/3", "repair/R1", "2/X"]
+     },
+     {
+      "what": "A compiled numeral that needs exactly 32 or 64 bits no longer turns negative: `x: ZZ64 = 4294967295` keeps its value, and `x: ZZ32 = 8000'0000_16` fails at run time as out of range. Conversion to NN32 or NN64 refuses negative values.",
+      "units": ["repair/R2"]
+     },
+     {
+      "what": "Compiled calls to overloaded generic top-level functions test and run each declaration with the call's type arguments, by position, so some calls now choose another declaration. Some `ClassCastException` failures are gone. Generic methods, and declarations with size or operator parameters, are not covered.",
+      "units": ["6.5/G"]
+     },
+     {
+      "what": "A compiled parallel task, such as a block of `do ... also`, can use the static parameters of the generic declaration around it. A task that declares a local variable and then reads one from outside can still fail.",
+      "units": ["6.5/G"]
+     },
+     {
+      "what": "The body of a compiled `typecase` or `catch` clause can use the name that the clause binds, so the compiler library's `cast` returns a value where the type matches. `cast[\\ZZ32\\](0)` still throws, and names bound within a type pattern stay unbound.",
+      "units": ["6.5/G"]
+     },
+     {
+      "what": "On the compiled path, `import java` accepts static Java methods that take or return IntLiteral. The Java signature must name the interface `fortress.CompilerBuiltin.IntLiteral`; with the class `FIntLiteral` the program compiles but fails at run time.",
+      "units": ["ladder/7"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 6,
+    "threads": [
+     {
+      "what": "The compiled path compiles functions, methods, objects and traits with where clauses. Two forms compile but die when run: calling something whose own where clause introduces a new variable, and reading a size named in a trait's where clause from a value of that trait.",
+      "units": ["24/G"]
+     },
+     {
+      "what": "The compiled path runs `builtinPrimitive` bodies that name a public static Java method in `com.sun.fortress.nativeHelpers`, with top-level functions over NN32, NN64 and Char converted to the Java types. A misspelt helper is named in the error. Varargs declarations are not covered.",
+      "units": ["23/C", "24/H"]
+     },
+     {
+      "what": "The compiled path computes size arithmetic, so `Box[\\2 + 1\\]` and `Box[\\3\\]` are one class, and `Box[\\k + 1\\]` is computed at class loading. Sizes computed then are not checked against their `nat` or `int` range, so some that walk refuses get through.",
+      "units": ["13/N"]
+     },
+     {
+      "what": "Where the one library is in use, `int`, `long`, `double` and `String` in an imported Java method's signature are read as that library's types. A written `import java` still does not run under walk; it stops later, with `Non-top-level reference to imported ...`.",
+      "units": ["23/C"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-11": {
+    "changes": 77,
+    "threads": [
+     {
+      "what": "With `FORTRESS_LIBRARY=one`, all fourteen components of the one library compile, and compiled programs run that print text, compare strings, reduce over a range or call varargs functions. `println` of a number and `=` of two lists still fail, and the prelude still refuses varargs.",
+      "units": ["34b/C", "36/C", "33b/G", "34/L"]
+     },
+     {
+      "what": "Compiled call arguments may run in parallel, and a parallel group that throws waits for its started tasks. An exception leaving `atomic` discards its writes, concurrent atomic updates of `var` fields are not lost, and the inner of two nested `try` blocks catches first.",
+      "units": ["30/P", "30/X", "31/A"]
+     },
+     {
+      "what": "The compiled path compiles local functions, `label`/`exit`, `try` with `forbid`, methods marked `override`, `test` functions, top-level bindings such as `(a, b) = (16, 4)`, and `atomic e` without `do`. Still refused are local functions with static parameters and overrides of generic methods.",
+      "units": ["26/L", "31/L", "35/O", "25/C", "32/D", "31/A"]
+     },
+     {
+      "what": "Compiled numerals at library number types are constants, and radix-point ones are rounded once. A numeral coerced to a program's own type is converted once per place, except where the type names a type variable; a `nat` parameter read as a value is a `ZZ32`.",
+      "units": ["29b/A", "29/F", "29/C"]
+     },
+     {
+      "what": "Compiled programs run method bodies inherited from imported api traits, overloaded functional methods whose `self` is not first, a generic declaration beside one for an object, and method calls on values typed by an intersection or, for generic methods, by a type variable.",
+      "units": ["31/M", "35/S", "31/X", "34/T", "33/I", "28/T"]
+     },
+     {
+      "what": "Compiled calls with `asif` on the receiver or on arguments run the declaration for the assumed type. A name bound to an `asif` value goes by the value's own type, unlike in walk; generic methods and some overloaded calls stay refused.",
+      "units": ["27/G", "34/P", "33b/R"]
+     },
+     {
+      "what": "In a trait such as `Q comprises { R }`, compiled methods can pass, assign or return `self` as an `R`, also from one `if` arm or a function expression. A functional method call `f(self)` there takes `R`'s declaration.",
+      "units": ["31/K", "33/Q", "36/K", "35b/M"]
+     },
+     {
+      "what": "Compiled programs run methods and operators whose one parameter is a tuple, read names bound in a `typecase` tuple pattern, and hold tuples in `var` fields and mutable locals. An overloaded method called with a pair can still fail.",
+      "units": ["31b/T", "33/V", "37/G"]
+     }
+    ],
+    "beside": ["25/U", "27/W", "27/E", "+95611a87c5", "33b/N", "33b/W"]
+   },
+   "2026-12": {
+    "changes": 161,
+    "threads": [
+     {
+      "what": "A compiled call runs the most specific declaration that fits the run-time arguments, as walk does, also across components, among generic declarations with bounds, and through later supertraits. A wrong body still runs where an object repeats a generic method with a narrower `where` bound.",
+      "units": ["46/M", "43/D", "38c/D", "42d/C6", "46/E", "41/K", "45/V", "39/P"]
+     },
+     {
+      "what": "Compiled calls through later or generic supertraits, or a type variable's bounds, mostly run instead of dying at run time. With the one library, `m[i,j]`, `v[:] := w`, `SUM a`, printing an array and sizes known only at run time work compiled.",
+      "units": ["39b/S", "39/G", "38/G", "40b/D", "44b/G", "46/M", "41/K", "40/F", "39/P", "46/E", "+f54c946765", "+f69391cc7b", "+7f970db527"]
+     },
+     {
+      "what": "Compiled code takes an overloaded function as a value: as an argument, in a variable, in a tuple or as a result. A declared arrow type picks the declaration, also a generic or varargs one. Some overloaded names used as values are still refused.",
+      "units": ["46/E", "46/A", "40/F", "46/C", "46/R", "45/U"]
+     },
+     {
+      "what": "Compiled, a pair or `()` reaches an `Any` parameter whole; before, `println(p)` printed only the second element. Parameters of type `()`, imported tuple variables, nested tuple patterns, and tuples or functions given at a wider declared type now work in most places.",
+      "units": ["44b/P", "45/V", "45/U", "46/A", "42c/K2", "46/C", "46/J", "44b/G", "38b/M"]
+     },
+     {
+      "what": "Compiled `finally` runs on every way out of a `try`, and an `exit` after its label block has completed throws LabelException. `try`, `label` and `atomic` blocks also compile as a later operand or argument, and as the value of a `throw`.",
+      "units": ["39d/E", "46/C", "45/U"]
+     },
+     {
+      "what": "The code generator has single places for work that was scattered: `ClassPlan` for a class's methods, `Entry` for a declaration's JVM method, `Conversion.convert` for casts, `CodeGen.evalArguments` for arguments, `Flatten` for tuple parameters, `NativeTypes` for Java types, `NamingCzar` for names.",
+      "units": ["46/M", "46/E", "46/C", "46/A", "42b/K1", "46/P", "42c/K2", "42d/K3"]
+     },
+     {
+      "what": "Class files no longer depend on JVM hash order, on the caches or on earlier compiles in the same JVM. They are written at class-file version 69, with stack-map frames computed from class headers. A changed numeral coercion in another component is picked up.",
+      "units": ["44/C", "46/F", "42/F", "44/J", "41-42/R-1484", "41-42/R-1488", "40b/D", "39d/E", "39c/D", "40/F"]
+     },
+     {
+      "what": "Compiled programs do less extra work: most uncaptured mutable locals skip the transaction check, task objects are mostly made only where another thread may take them, calls sized at run time reuse generic instances, and the run time loads no compiler classes.",
+      "units": ["41/T", "39c/D", "41/K", "39d/E", "46/R"]
+     }
+    ],
+    "beside": ["42/C", "42/Z", "42/H", "42/T", "42/L", "42c/K4", "44b/W", "44b/M", "44b/K", "45/N", "45/B", "45/X", "45/F", "46/S"]
+   }
+  },
+  "front end": {
+   "2026-08": {
+    "changes": 5,
+    "threads": [
+     {
+      "what": "`ant compileAll` builds the whole project under JDK 8, and walk runs programs. The generated `FortressAst.scala` matches `Fortress.ast` again, with the field `getBinderName` in the pattern nodes. At that commit the compiled path did not work yet, and walk rejects `ProjectFortress/hello.fss`.",
+      "units": ["+c353a7676e"]
+     },
+     {
+      "what": "Files that tools generate are committed to the repository and are not to be edited by hand: among them the parsers `PreFortress.java` and `ImportCollector.java`, the table `Operators.java`, `FortressAst.scala`, and the library's `FortressAst.fss` and `.fsi`. Searches and diffs now meet them.",
+      "units": ["+8fe1daa8f6"]
+     },
+     {
+      "what": "A clean build no longer changes committed generated sources without cause. Syntax tree classes and Rats! parsers carry no build date, and the five `*CollectingVisitor.java` files have their `combine*` methods sorted by type name. In parsers, only dates with an English weekday name are removed.",
+      "units": ["+3c4dcdabcb", "+c4c90f9368"]
+     }
+    ],
+    "beside": ["+760f7ea2a7"]
+   },
+   "2026-09": {
+    "changes": 7,
+    "threads": [
+     {
+      "what": "The compiled checker refuses a call when a `nat` or `int` parameter of its only or most specific declaration cannot be inferred. In an overloaded set it still passes silently over a declaration whose unknown size stands in its own parameter type.",
+      "units": ["6/R", "4/N"]
+     },
+     {
+      "what": "Compiled programs import the prelude's api CompilerAlgebra implicitly, so `object O extends Equality[\\O\\]` works without an import. A compiled component that declares its own trait `Equality` now clashes with it. `ImmutableArray` and `Maybe` are still undefined there.",
+      "units": ["ladder/1"]
+     },
+     {
+      "what": "Under walk, a GCD or LCM on ZZ32 or ZZ64 whose result is too large throws IntegerOverflow, which `catch` sees, instead of possibly giving a wrapped value. Java natives throw it through `Int.overflow()`; the two exponentiation natives that check for ZZ32 overflow still end the run.",
+      "units": ["3.5/I"]
+     },
+     {
+      "what": "The compiled checker's constraint solver has unknowns for sizes, the syntax-tree node `_InferenceVarInt`, beside those for types and operators. `Formula` keeps only \"equal\" and \"not equal\" constraints on them, without arithmetic; `solve` and `unify` also return a substitution for sizes.",
+      "units": ["4/N"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 10,
+    "threads": [
+     {
+      "what": "An object or trait declared `extends Any` is now also an Object on both paths: a typecase takes its Object branch, and it has Object's methods, such as asString. For object expressions this is stated only for walk.",
+      "units": ["19/S"]
+     },
+     {
+      "what": "For `trait Shape[\\S extends Shape[\\S\\]\\]` without a comprises clause, the compiled checker takes `self` as an `S` in method bodies. It refuses `object Mark extends Shape[\\Point\\]`, because `Mark` is no `Point`; walk still loads that.",
+      "units": ["14/S"]
+     },
+     {
+      "what": "The compiled path runs `builtinPrimitive` bodies that name a public static Java method in `com.sun.fortress.nativeHelpers`, and checks the declaration against its Java signature. Strings that name walk's own Java classes are still refused there.",
+      "units": ["23/C"]
+     },
+     {
+      "what": "A comprises clause may list a generic type with a where-clause variable: `trait AnyBox comprises { Box[\\E\\] } where [\\E\\]` runs under walk and passes the checker. The code generator does not compile it, and both paths ignore a bound on `E` when checking who may extend.",
+      "units": ["17/A"]
+     },
+     {
+      "what": "The compiled checker accepts a call with no, one or many varargs arguments, also when plain parameters stand before the varargs parameter. The code generator still cannot compile a function with a varargs parameter.",
+      "units": ["10/C"]
+     },
+     {
+      "what": "The front end reports \"... is undefined.\" on both paths for an undeclared generic type in a typecase arm, and for any undeclared type name in the arm's body. A bare unknown name as the arm's type still binds the value.",
+      "units": ["11/C"]
+     },
+     {
+      "what": "The checker takes apis and prints a union's members in a repeatable order, so an error no longer varies between `OR(O0,I0)` and `OR(I0,O0)`. One error tied to an omitted return type can still come and go (R-737).",
+      "units": ["16/H"]
+     },
+     {
+      "what": "The generated Scala trait `Walker` in `FortressAst.scala`, which rebuilds syntax trees and is not the interpreter, is split into eight methods small enough for HotSpot to compile. The time saved was not stated.",
+      "units": ["15b/walker"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-11": {
+    "changes": 31,
+    "threads": [
+     {
+      "what": "Arithmetic on numerals alone is computed exactly before running, on both paths: under walk `2147483647 + 1` is 2147483648, and `0.1 + 0.2` is `0.3`. Wrapping, saturating and bitwise operators and integer division by zero stay as written.",
+      "units": ["29/F"]
+     },
+     {
+      "what": "`∑` and `∏` begin reductions, as `SUM` and `PROD` do, and are refused as infix or postfix operators. With a program's own prefix `∑`, `∑ a + b` now means `∑ (a + b)`, so its value can change without a message.",
+      "units": ["32/P"]
+     },
+     {
+      "what": "Both paths refuse a typecase arm that is one undefined name, such as `Int =>` or a catch-all `x =>`, and undefined names inside an arm's type. Write `x: Any =>` for a catch-all; names in a tuple arm still bind.",
+      "units": ["33/D"]
+     },
+     {
+      "what": "Walk loads object expressions with same-named fields, with `var` fields inside a trait's method, or with a getter at the end of a `do` block, and methods whose parameter type has a `bool` static argument. It refuses at load an undeclared operator in a chain.",
+      "units": ["37/P", "37b/L"]
+     },
+     {
+      "what": "The compiled path lets a functional method narrow its return type under a trait with `comprises`, and a call on `self` takes the listed type's declaration. Dotted methods may not narrow so. The valid `c = 0` for `c: RR32` is now refused as ambiguous.",
+      "units": ["36/K"]
+     },
+     {
+      "what": "`||` between string and character literals gives one string literal before running, so `\"foo\" || \"bar\"` is strictly equivalent to `\"foobar\"`. Two natural numerals of one radix joined by `||` become one numeral.",
+      "units": ["29/S", "29/F"]
+     },
+     {
+      "what": "A superscript may follow a dotted field or method call, `p.wq^T`; a subscript may follow a dotted method call, `B.f()[5]`; and an api may declare a postfix exponent operator such as `^T`. `B.f()[5]^2` still fails.",
+      "units": ["32/S", "32/P"]
+     },
+     {
+      "what": "Character literals accept codes up to '10FFFF', in upper or lower case, and a character past U+FFFF written as itself, such as `'😀'`. Short names that begin like a hexadecimal code, such as `'BETA'` and `'DEL'`, now parse.",
+      "units": ["37b/U", "27/C"]
+     }
+    ],
+    "beside": ["35/R"]
+   },
+   "2026-12": {
+    "changes": 90,
+    "threads": [
+     {
+      "what": "A type may not have a dotted and a functional method of one name, nor inherit a getter and a method of one name. A trait's fields and a type's getters cannot be named bare. A dotted method hides outer variables of its name.",
+      "units": ["42c/G2", "42d/G3", "42b/G", "45/Q", "44b/F"]
+     },
+     {
+      "what": "Both paths refuse one name for two parameters, two static parameters, two `where` variables, or a static parameter and a type of the component; also a local without a value reusing a name in scope, and a field's initial value naming a later field.",
+      "units": ["45/Q", "44b/M", "42d/A3", "44b/F", "40b/C"]
+     },
+     {
+      "what": "Programs with type aliases run on both paths: at top level, in apis, with static parameters, and in `where` clauses. Refused are recursive aliases, an alias repeating another type's name, and a component's alias not written as its api writes it.",
+      "units": ["42/A", "42c/A2", "42d/A3"]
+     },
+     {
+      "what": "The compiled checker refuses, the same in every compile, a generic call whose overloaded function argument leaves static arguments undecided; the call must write them. Calls with two applicable generic declarations, one more specific, or to overloaded methods from imported traits no longer die with `NoClassDefFoundError`.",
+      "units": ["42b/Q", "44/J", "43/D", "46/E", "42c/Q2"]
+     },
+     {
+      "what": "Both paths check `builtinPrimitive` declarations against the Java method's own types, by one table, `NativeTypes.java`. The compiled path now also refuses a ZZ32 parameter over a Java `long`, and accepts such bodies in local functions and `FlatString` as a result.",
+      "units": ["46/P"]
+     },
+     {
+      "what": "A grammar template keeps the parentheses it writes around a placeholder, also when the grammar is read back from the caches. It can read a variable whose name the macro's use passes in. Compiled, grammars work only with the one library.",
+      "units": ["41/A", "44b/K"]
+     },
+     {
+      "what": "After type checking and again after desugaring, `TreeCheck` tests ten rules of the compiled path's typed syntax tree and stops the compile with 'A defect of the compiler'. Known breaches are listed in `TreeCheck.OPEN` and pass; `Library/SetClosure.fss` is stopped.",
+      "units": ["46/J"]
+     },
+     {
+      "what": "Class files no longer depend on source folders or on what was compiled before. Half-written cache entries and overwritten jars are made again; `bytecode_cache/` holds links to jars named by a hash. `ant compileAll` removes classes of deleted sources.",
+      "units": ["44/C", "45/O", "41-42/R-1488", "45/C", "44/J"]
+     }
+    ],
+    "beside": [
+     "38/L",
+     "39b/B",
+     "39d/C",
+     "40/M",
+     "42/C",
+     "42/Z",
+     "42d/Z4",
+     "42d/C6",
+     "42d/D4",
+     "43/X",
+     "+54323c51ee",
+     "44b/A",
+     "45/D",
+     "45/V",
+     "45/X",
+     "45/F",
+     "+1f9e755d7e",
+     "46/S",
+     "46/C"
+    ]
+   }
+  },
+  "interpreter": {
+   "2026-08": {
+    "changes": 1,
+    "threads": [
+     {
+      "what": "Walk and compiled programs run their tasks, and draw native random numbers, on the JDK's java.util.concurrent fork-join library; the bundled jsr166y jar is gone. Jars compiled earlier still call jsr166y, so the bytecode cache must be wiped.",
+      "units": ["modernization/5"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 30,
+    "threads": [
+     {
+      "what": "In walk, fixed-width `+`, `-`, multiplication, `^`, `CHOOSE`, `GCD`, `LCM` and signed `DIV` throw a catchable IntegerOverflow when the result does not fit. `DOTPLUS`, `DOTMINUS` and `DOTTIMES` wrap. Some empty or descending ranges, such as `MIN # 0`, now throw too, an unrepaired library fault.",
+      "units": ["6b/O", "6.5b/E", "3.5/I", "5/D"]
+     },
+     {
+      "what": "Walk converts by declared coercions: arguments of functions, methods and constructors, and values in typed declarations and assignments. An overloaded call tries coercion only when no declaration applies without it. Declared return types and receivers of dotted methods are not converted.",
+      "units": ["4/C", "N/K"]
+     },
+     {
+      "what": "Between a generic and a plain function, walk chooses by declared parameter types, not by the order of writing. After a chosen generic function converts an argument, walk dispatches again. For generic dotted and functional methods the order can still decide.",
+      "units": ["7b/W"]
+     },
+     {
+      "what": "Walk's calls of generic functions work with coercion: arguments sharing a type parameter convert to their narrowest common type, so a `ZZ32` and an `NN32` give `ZZ64`. Coercions declared by generic traits apply. Generic methods called with a dot do not get the common type.",
+      "units": ["N/K"]
+     },
+     {
+      "what": "Walk loads overloads it refused before: a generic beside a plain function whose parameter types nest, and overlapping plain functions when others cover every case that `comprises` allows. Some valid generic and plain pairs are still refused. Generic functions declared to return `Any` now run.",
+      "units": ["7b/W"]
+     },
+     {
+      "what": "Walk reads `nat` sizes exactly up to 4294967295; a size used as a value is a numeral, not a ZZ32. Both paths refuse larger written sizes. Some array constructions with a size above 2147483647 still die with a Java exception.",
+      "units": ["6.5b/E"]
+     },
+     {
+      "what": "Other integer answers changed in walk: negative shift counts reverse the shift, signed `GCD` and `LCM` are nonnegative, `LCM` of two zeros is 0, `CHOOSE` outside its range is 0, and `narrow` keeps the low 32 bits. `shift(x, k)` is new, with an unbounded result.",
+      "units": ["3.5/I", "+c9faa7df4b", "6.5b/E"]
+     },
+     {
+      "what": "Walk's `round` on RR64 and RR32 sends exact halves to the even integer, as the compiled path does: `round(2.5)` is 2. A numeral very close to a half is still rounded as its nearest double, against the specification.",
+      "units": ["3/R"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 53,
+    "threads": [
+     {
+      "what": "Walk refuses at load more overloads that can tie: functional methods inherited from two unrelated traits with no deciding declaration, also in object expressions, and generic functions that take the same arguments, or whose parameter types can share a value while neither is more specific.",
+      "units": ["10/W", "16/W", "17/G", "11/W", "12/W"]
+     },
+     {
+      "what": "Walk refuses at load an `override` unless it widens an inherited declaration's parameter types, and a non-generic object that leaves an inherited abstract method undefined for some arguments. A supertrait's `override` now replaces the declaration it overrides; before, the narrower one could still run.",
+      "units": ["13/W", "12/W", "14/W", "15/O", "11/W"]
+     },
+     {
+      "what": "`SUM`, `PROD`, `BIG MAX`, `BIG UNION` and a program's own big operators run without static arguments. The type comes from a declared local variable or function result, otherwise from the elements, which walk then collects first. An empty sum with no declared type gives the `ZZ32` zero.",
+      "units": ["15/B", "11/W", "16/W"]
+     },
+     {
+      "what": "Walk infers static arguments for generic dotted and functional methods too. A type parameter that nothing fixes usually takes its declared bound, not `BottomType`; so does one whose arguments share no type by coercion. A function argument's domain can also fix it.",
+      "units": ["9/W", "18/W", "17/W", "10/W"]
+     },
+     {
+      "what": "Walk loads and runs more valid generic overloads: `[\\T extends Shape\\]` beside `[\\T extends Round\\]` where `Round` extends `Shape`, parameter types that exclude only taken together, bounds or sizes beside plain declarations, and an inherited generic method beside an object's plain one.",
+      "units": ["17/G", "19/P", "9/K", "18/W", "17/W"]
+     },
+     {
+      "what": "An integer to a negative power raises `IntegerOverflow`, or `DivisionByZero` for base 0; only bases 1 and -1 give a result. `2^(-1)` gave 0.5 before. `DIV` by zero on `ZZ32` and a `typecase` without a matching clause now raise exceptions that a program can catch.",
+      "units": ["20/I", "23/W", "9/W"]
+     },
+     {
+      "what": "Walk refuses at load a type that extends a closed trait of the main component without being listed in its `comprises` clause. Such a clause may now list a generic type over a where-clause variable, as in `comprises { N[\\n\\] } where [\\nat n\\]`.",
+      "units": ["9/K", "13/N", "17/A"]
+     },
+     {
+      "what": "`builtinPrimitive` can name a static Java method of `nativeHelpers`, with `Float` parameters and results too. Walk checks the Java types at load, including that of `self`, so a program's own trait or object cannot declare a method with such a body.",
+      "units": ["23/W", "24/W", "24/F"]
+     }
+    ],
+    "beside": ["8/Q", "14/P", "21/B"]
+   },
+   "2026-11": {
+    "changes": 78,
+    "threads": [
+     {
+      "what": "Walk converts a numeral from its digits to the declared type (`q: QQ = 0.1` is 1/10) and computes arithmetic on numerals alone exactly. A program's number type needs a coercion from `NaturalNumeral` or `RadixPointNumeral`, with digit counts, radix and value as static parameters.",
+      "units": ["29/N", "29b/A", "29/F", "36/N", "35/R"]
+     },
+     {
+      "what": "The one library declares `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` as value objects; the types `Int`, `Long`, `BigNum`, `UnsignedLong` and `Float` are gone. Walk infers and prints the language's names: `Cell(3)` is a `Cell[\\ZZ32\\]`, `Cell(\"s\")` a `Cell[\\String\\]`.",
+      "units": ["31b/O", "29/G", "27/A"]
+     },
+     {
+      "what": "Walk loads more pairs of a generic function and a plain one or a trait's method, and runs generic dotted methods of one name that differ in parameters or bounds. A generic function passed at an arrow type gets its static arguments from that type.",
+      "units": ["36/G", "35b/L", "32/F", "31/V", "26/W", "37b/L"]
+     },
+     {
+      "what": "Walk refuses at load a numeral type such as `NaturalNumeral` anywhere but as a parameter's type, a cyclic trait hierarchy, an undefined name as a `typecase` arm's type, and an undeclared operator as a chain link.",
+      "units": ["37b/L", "36/G", "33/D", "35b/L", "30/N", "37/P"]
+     },
+     {
+      "what": "An `exit` out of an `atomic` or `tryatomic` block reaches its label and keeps the block's writes; other exceptions discard them. `val()` on a spawned thread that failed throws its exception, and `wait()` returns; both looped forever before.",
+      "units": ["35/A", "36b/T", "37b/L"]
+     },
+     {
+      "what": "Under walk, `SEQV` is false for numbers of different types, value objects with different parameters, and equal strings built separately at run time. String literals of one text are `SEQV`, and so are `0.5` bound at `RR64` and an equal computed `RR64`.",
+      "units": ["27/E", "29/S", "29/N"]
+     },
+     {
+      "what": "Walk builds an array literal with a declared array type at top level and in fields too, and refuses a wrong size there and in blocks. The subscripts `x[5]^2`, `g[3][7]` and `B.f()[5]` run.",
+      "units": ["32/B", "35/W", "37b/W", "32/S"]
+     },
+     {
+      "what": "In the one library, `File`, `Reader`, `stdIn`, `ilkName` and `SEQV` over `Any` use Java helpers of the compiled path. Walk's loader passes readers, writers and `FlatString` to such helpers, and substitutes its own operations for `ilkName`, `SEQV` and those of `arrayOps`.",
+      "units": ["28/R", "27/A", "28/A", "27/W", "26/T"]
+     }
+    ],
+    "beside": ["+4445d848ba", "32/N", "34/F", "37b/U"]
+   },
+   "2026-12": {
+    "changes": 111,
+    "threads": [
+     {
+      "what": "Walk refuses at load more declarations that break the overloading rules: a top-level function more specific than a functional method, dotted methods that tie with inherited ones, a generic object's methods invalid over its type parameter, an override whose return type is no subtype.",
+      "units": ["42/W1", "40b/W1", "42c/W3", "44b/W", "42d/W4", "39c/V", "38/W", "42d/D4"]
+     },
+     {
+      "what": "A numeral takes its declared type, the type of a value beside it where both parameters have one type, or one type common to an `if`'s numeral branches. Numerals also fit ZZ8, ZZ16, NN8 and NN16; out-of-range ones are refused.",
+      "units": ["43/N", "44b/B", "39b/W", "40b/W2", "45/T", "42c/I"]
+     },
+     {
+      "what": "At a call, walk runs the more specific declaration where it ran another or stopped: a plain one over a wider varargs one, a subtrait's plain dotted method over an inherited one, the generic one whose bounds the written static arguments meet.",
+      "units": ["42b/W2", "40b/W1", "39c/V", "42c/W3", "45/L"]
+     },
+     {
+      "what": "Both paths refuse more clashes and uses of names: an inherited getter and method of one name, a dotted beside a functional method, two parameters of one name, and a getter or a trait's field named without `self.`.",
+      "units": ["45/Q", "44b/F", "42d/G3", "42b/G", "42/W1", "42c/G2", "44b/M", "42d/A3"]
+     },
+     {
+      "what": "Under walk, reads in a nested `atomic` count against the enclosing block, so updates are no longer lost, and a nested `tryatomic` can fail by itself. The new `drandom` draws the same values when a block reruns. An exit to a finished label discards the block's writes.",
+      "units": ["39c/T", "45/B", "41/P", "39d/H"]
+     },
+     {
+      "what": "Walk decides where clauses of generic functions: a call that breaks `T extends A` or a size condition such as `n > 0` is refused, and overloads may differ only in such bounds. Traits and objects with size conditions load; a method whose condition fails is left out.",
+      "units": ["42/Z", "38c/E", "39c/V"]
+     },
+     {
+      "what": "Programs with type aliases run on both paths: `type Idx = ZZ32`, at top level, in an api or in a `where` clause, stands for its type. Recursive aliases and reused type names are refused, and a component's alias must match its api's as written.",
+      "units": ["42/A", "42c/A2", "42d/A3"]
+     },
+     {
+      "what": "Walk builds array literals without a declared type, as arguments, in assignments, as results and inside typed tuples. A literal whose elements are arrays makes one larger array, and `[[\\RR64\\] 1 2 3]` has the element type written in it.",
+      "units": ["39b/W", "40b/W2", "39d/H", "38c/E"]
+     }
+    ],
+    "beside": ["38b/V", "42b/Z2", "42c/Z3", "+ff015972e5", "42d/N", "46/P"]
+   }
+  },
+  "library": {
+   "2026-08": {
+    "changes": 3,
+    "threads": [
+     {
+      "what": "In walk, `import System` now means the full `Library/System`, with `args` and `getProperty`. The small `System` in `LibraryBuiltin`, which hid it and made programs fail with undefined `FortressBuiltin.JavaString` or `StringVector`, is deleted.",
+      "units": ["+e700b442d9"]
+     },
+     {
+      "what": "Compiled programs import `getProperty` from `CompilerSystem`, where `args` already was, and no longer from `System`. The full `Library/System` does not serve them, because it declares `args` as an `ImmutableArray`, a type the compiled path lacks.",
+      "units": ["+e700b442d9"]
+     },
+     {
+      "what": "In walk, `Constants.e` is `2.718281828459045`, the double nearest to e, so `exp(1.0) = e` holds on JDK 8 and later. The old value was one step of double precision higher.",
+      "units": ["+36d1607995"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 53,
+    "threads": [
+     {
+      "what": "ZZ32, ZZ64, NN32, NN64, ZZ, QQ, RR32 and RR64 are siblings under Number, no longer subtypes of one another. Declared coercions convert to wider types; RR64 converts only from ZZ32 and RR32, so walk refuses a ZZ64, ZZ or QQ where RR64 is expected.",
+      "units": ["6/F", "6.5b/V"]
+     },
+     {
+      "what": "SUM and PROD answer in their element type, also when empty. Many sums with generators now fail unless that type is written, as in `SUM[\\ZZ32\\][j <- 0#i] f(j)`. BIG MAXN, BIG MINN and BIG MINMAXN are gone.",
+      "units": ["6/F"]
+     },
+     {
+      "what": "Ranges are built over ZZ32, its pairs and triples only; other index types fail under walk. RangeInternals' range types take no integer type arguments. ZZ32 ranges ending at the largest or smallest integer now run, though some strided ones can still raise IntegerOverflow.",
+      "units": ["7R/J", "6.5b/E", "7b/L"]
+     },
+     {
+      "what": "Library arrays initialize from a function with `a.tabulate(f)`; `fill` takes only a value. The factories that take a function are `tabulatedArray1`, `tabulatedArray2`, `tabulatedArray3` and `tabulatedVector`. A program's own subtype of StandardImmutableArrayType may have to define `fill` and `tabulate` itself.",
+      "units": ["7/A"]
+     },
+     {
+      "what": "Under walk, `/` on integers always gives a QQ, even `6/3`, and QQ is exact at any size. MAX, MIN and MINMAX of mixed integer types answer in an integer type, where they gave a QQ or stopped as ambiguous.",
+      "units": ["6/F", "N/M"]
+     },
+     {
+      "what": "The checker accepts the one library's number hierarchy, comparisons, `fill` and `tabulate`, array MIN and MAX, native function bodies, and the String and List declarations it refused as duplicate or conflicting. It still refuses the library as a whole, with errors left in the range code.",
+      "units": ["6/F", "7/A", "7/H", "7R/J", "7b/L", "7/B", "3/L"]
+     },
+     {
+      "what": "walk has the wrapping operators DOTPLUS, DOTMINUS and DOTTIMES, and `shift(x, k)` with an unbounded ZZ result. A ZZ32 under LSHIFT or RSHIFT stays a ZZ32 for ZZ, NN32 and NN64 counts too. Plain `+`, `-` and multiplication still wrap on fixed-width integers.",
+      "units": ["5/D", "3.5/I", "4/K"]
+     },
+     {
+      "what": "walk applies `+`, `-`, MIN and MAX between a numeric array and a number of its element type, on either side: `1.0 + a`. A ZZ32 variable beside an RR64 array is refused.",
+      "units": ["09-19/-", "6/F"]
+     }
+    ],
+    "beside": ["3/C", "6.5/G", "6.5/P"]
+   },
+   "2026-10": {
+    "changes": 139,
+    "threads": [
+     {
+      "what": "The checker refuses no function body any more in twelve counted components of the one library, whose apis were brought in line with the components. An integer numeral's type, `IntLiteral`, is no longer a `ZZ32` there. Compiled programs still use the prelude.",
+      "units": [
+       "22/R",
+       "8/Q",
+       "22/E",
+       "22/T",
+       "22c/L",
+       "22c/O",
+       "22c/A",
+       "21b/E",
+       "20/A",
+       "20/I",
+       "21/B",
+       "21/S",
+       "17/L",
+       "17/A",
+       "18/X",
+       "19/S",
+       "15/L",
+       "15/B",
+       "14/L",
+       "13b/bound",
+       "13/O",
+       "13/G",
+       "13/N",
+       "12/S",
+       "12/G",
+       "12/R",
+       "11/L",
+       "10/N",
+       "10/G",
+       "9/S",
+       "9/R",
+       "8/M"
+      ]
+     },
+     {
+      "what": "Walk refuses `<` and `CMP` on pairs and triples whose element types do not extend `StandardPartialOrder`, such as nested tuples; a program's own type named `Index`; a functional method `||` that can overlap `String`'s; and a `UniformDistribution` whose element type differs from its range's.",
+      "units": ["13/O", "21/S", "21/B", "8/M"]
+     },
+     {
+      "what": "About 170 native operations of the integer types, `Float` and `Char` name static Java methods that compiled code can call too. Under walk, `DIV` by zero throws a catchable `DivisionByZero` on all five integer types; `REM` and `MOD` by zero still end the run.",
+      "units": ["24/H", "24/Z", "23/W", "24/F", "24/S", "24/K"]
+     },
+     {
+      "what": "`array1` and `array2` give vectors and matrices only at eight number types, otherwise plain arrays. `Vector` and `Matrix` require a ring as element type. Walk reads the right elements when slicing an `Array2` or `Array3` based above zero, but not an `Array2` based by `shift`.",
+      "units": ["15/L", "21/N", "13b/bound"]
+     },
+     {
+      "what": "Big operators without static arguments, such as `BIG CONCAT` and `BIG MINMAX`, run under walk, typed by their elements' run-time types. A program's own reduction without identity must declare `simpleJoin` at its element type, and `embiggen` takes a `(T,T)->T` join.",
+      "units": ["15/B", "12/G", "17/L"]
+     },
+     {
+      "what": "Walk runs `flip`, range subscripts and tuple shifts on 2D and 3D ranges, and narrowing them checks bounds on every axis. `#(0,3)` is empty. On the open range `(:)`, `truncL`, `truncR`, `every`, `imposeStride` and `atMost` stop with an error.",
+      "units": ["12/R", "9/R", "11/L", "10/N"]
+     },
+     {
+      "what": "`IntMap`'s `UPLUS`, comprehensions and map expressions always throw `KeyOverlap` on a repeated key; before, that depended on the order of the entries or maps. `SYMDIFF` with a one-entry map no longer loses other entries, and `combine` runs under walk.",
+      "units": ["15/L", "14/L", "13/O"]
+     },
+     {
+      "what": "Walk slices a string by a strided range, joins a tuple or `()` on its left, and runs `rangeContains` on concatenated strings and `balanced()` on flat ones. `left` and `right` of a concatenated string answer `Just` a character, no longer its halves.",
+      "units": ["9/S", "12/S", "19/S", "22/T"]
+     }
+    ],
+    "beside": ["14/W", "21b/D"]
+   },
+   "2026-11": {
+    "changes": 85,
+    "threads": [
+     {
+      "what": "A numeral takes the type that its place declares, from its written digits: `q: QQ = 0.1` is 1/10. With no type fixed it is a number such as `ZZ32` or `RR64`. `IntLiteral` and `FloatLiteral` are gone; coercions take `NaturalNumeral` or `RadixPointNumeral`.",
+      "units": ["29/N", "29b/A", "36/N"]
+     },
+     {
+      "what": "`ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` are value objects that no program's object can extend; `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` are gone. A program's number type extends `Number`, which declares nothing, not even `=`.",
+      "units": ["31b/O", "27/N"]
+     },
+     {
+      "what": "`x.asRR64` replaces `asFloat(x)`. The five integer types have `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, which raise IntegerOverflow if the value does not fit; `ZZ` has no `narrow` or `widen`. `random` and `atan2` take an `RR64`, so a `QQ` must be converted.",
+      "units": ["36b/F", "28/V", "27/F"]
+     },
+     {
+      "what": "Most native operations of the one library, among them arithmetic, strings, files, array stores and program arguments, name static Java helpers that compiled code can call. Before, they named classes that only walk can run.",
+      "units": ["28/R", "28/A", "27/F", "27/I", "26/T", "25/D", "25/P", "25/N", "25/R", "25/U", "25/A", "27/W", "27/A", "28/S", "28/H", "28/V"]
+     },
+     {
+      "what": "Walk raises exceptions that `catch` can handle where the run used to stop: DivisionByZero for `REM` and `MOD` by zero, FileNotFoundException for a file that cannot be opened, FailCalled for a native array's subscript out of bounds.",
+      "units": ["28/R", "37/A", "25/R", "27/W"]
+     },
+     {
+      "what": "A parallel `for` or reduction over an unstrided `ZZ32` range runs chunks of at most 16 elements in index order, so `0#16` runs in sequence under walk. A program cannot change the 16; strided ranges still split to single elements.",
+      "units": ["30/P"]
+     },
+     {
+      "what": "Walk corrects wrong answers: slices of shifted two-dimensional arrays, `rangeContains` on strings with a repeated character, `strToFloat` with a leading sign, and `CMP` and `LEXICO` on some comparison values, such as `LessThan CMP GreaterThan`.",
+      "units": ["37/A", "37b/N"]
+     },
+     {
+      "what": "The one library gains operators: `EQV`, `NEQV`, `OPLUS`, `NAND`, `NOR` and the function `majority` on booleans, `DIVREM` and `DIVMOD` on integers, and `=/=` in `Equality`, defined as the negation of `=`.",
+      "units": ["36b/B", "35b/E", "37b/N", "32/N"]
+     }
+    ],
+    "beside": ["27/C", "27/E", "+a2fdc0b4be", "34/G", "34/F"]
+   },
+   "2026-12": {
+    "changes": 52,
+    "threads": [
+     {
+      "what": "`=` compares the one library's numbers by exact value, on walk and compiled, also when their static type is `Any`: a ZZ64 3 equals an RR64 3.0. `assert` and `deny` of two values are generic too. A program's own number type declares its own `=`.",
+      "units": ["44b/B", "43/N"]
+     },
+     {
+      "what": "In the one library, `INVERSE` on comparisons and Relations is now `CONVERSE`, and `SYMMETRIC_PARTIAL` is `SQCAP`. Map, IntMap and PrefixMap lose `member(k, v)`: write `m.member(k).getDefault(v)`. `AnyList` loses `addLeft` and `addRight`; `List` takes only its element type there.",
+      "units": ["41/P", "42b/S", "42d/W4", "39b/B"]
+     },
+     {
+      "what": "The one library has the integer types ZZ8, ZZ16, NN8 and NN16. Plain arithmetic past their range raises IntegerOverflow. They convert implicitly to integer types that hold all their values and, under walk, to RR64; other conversions use getters such as `asNN8`.",
+      "units": ["42c/I", "42d/I2"]
+     },
+     {
+      "what": "The one library's integers gain saturating operators such as `BOXPLUS`, the checked shift `<<<`, `floorAverage`, `ceilingAverage` and constants such as `NN16_MAX`. `DIVREM`, `DIVMOD` and `DIVIDES` accept a narrower first operand. `ℤ32` and similar names are aliases of the number types.",
+      "units": ["42d/I2", "42b/B", "44b/B", "42/A"]
+     },
+     {
+      "what": "In the one library, `indexOf` gives the first occurrence on concatenated strings too, and String has `lastIndexOf`, `backto` and `before`. `strToFloat` reads exponents such as `E-5`. `asDebugString`, and so `assert`'s failure message, writes `ZZ32: 160` without an article.",
+      "units": ["42d/V", "39/L"]
+     },
+     {
+      "what": "The one library's ranges, strided or not, and matrix products stop splitting into tasks at 16 elements per dimension, or at `FORTRESS_LOOP_CHUNK`. Under walk, the subscript `[:b:c]` starts at the axis's left end: `\"abcdef\"[:3:2]` is `\"ac\"`.",
+      "units": ["41/G"]
+     },
+     {
+      "what": "Compiled with the one library, `println` of numbers and of four- to six-element tuples, ZZ32 list comprehensions and programs importing `File` now run. The checker keeps the size of a Matrix plus or minus a number, and of `v + x` for a Vector.",
+      "units": ["40/Y", "39/L", "38c/D"]
+     },
+     {
+      "what": "Walk has `drandom` and `drandomZZ32`, which draw the same numbers at every run and with any number of threads, except that a retried `atomic` block can change them. Walk and compiled code can draw different numbers.",
+      "units": ["41/P"]
+     }
+    ],
+    "beside": ["38/L", "39c/D", "42/C", "42/W1", "44b/K"]
+   }
+  },
+  "model program": {
+   "2026-09": {
+    "changes": 2,
+    "threads": [
+     {
+      "what": "microGPT's flat and APL programs name the element type on sums with generator clauses, as in `SUM[\\ZZ32\\][j <- 0#i] matCount(j)`, because the one library no longer makes the number types subtypes of one another. The softmax takes `BIG MAX z`; `SUM e` stays.",
+      "units": ["6/F"]
+     },
+     {
+      "what": "The folder experiment/, with the instructions for the experiment runs, env.sh, setup.sh and the reference values for microGPT's check programs, now lives at explorations/experiment/. Older records and reports still cite the old path.",
+      "units": ["+7bc8177a37"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-12": {
+    "changes": 8,
+    "threads": [
+     {
+      "what": "The flat microGPT (C4) uses arrays with sizes in their types, set once in `Gpt[\\16, 16, 4, 4, 27\\]`. With the one library the checker reports no errors in it, and its full check passes 40 of 40 on the compiled path.",
+      "units": ["40b/Z", "41/K"]
+     },
+     {
+      "what": "microGPT's APL program also uses sized arrays; its APL text is unchanged. It still does not link compiled: the checker reports an error at the assignments (`←`) in `step` and `adam`, so their bodies are not yet checked.",
+      "units": ["40b/Z"]
+     },
+     {
+      "what": "C4's array operations no longer have the constructors `vec`, `zeros`, `keys` and `mat`, nor operators on unsized arrays. Some older programs that record earlier runs therefore no longer load. Arrays whose length is known only when a file is read stay unsized.",
+      "units": ["40b/Z"]
+     },
+     {
+      "what": "With the one library, the checker types a Vector plus or minus a number on its right as a Vector of the same size, so `v + x` can be bound to `Vector[\\RR64,3\\]`. With the number on the left, and for `MIN` and `MAX`, the size is still lost.",
+      "units": ["40/Y"]
+     },
+     {
+      "what": "In the APL program's array vocabulary, elementwise `/`, array `/` number, `SQRT`, `exp` and `log` take only `RR64` arrays, no longer any `Number`. Elementwise `×` needs a `MultiplicativeRing` element type, and `>` a `StandardPartialOrder`.",
+      "units": ["40/M"]
+     },
+     {
+      "what": "Comments cite known gaps as R-N instead of \"row N\". The main list of gaps and the APL program's `apl/gaps.md` are numbered separately, so R-9 can mean either; only the words beside it, where there are any, tell which.",
+      "units": ["+a02c7396a4"]
+     }
+    ],
+    "beside": []
+   }
+  },
+  "prelude": {
+   "2026-08": {
+    "changes": 1,
+    "threads": [
+     {
+      "what": "A compiled program gets `getProperty` with `import CompilerSystem.getProperty`, beside `args`. The small `System` api in `LibraryBuiltin`, which it was imported from before, is deleted. The full `Library/System` doesn't serve compiled programs: its `args` is an `ImmutableArray`, which the compiled path lacks.",
+      "units": ["+e700b442d9"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 17,
+    "threads": [
+     {
+      "what": "Compiled programs compute with numerals in variables of no declared type: comparisons, `MIN`, `MAX`, `+`, `-` and juxtaposition run instead of throwing. `DOT`, `CROSS`, `DIV` and `MINMAX` still throw. Numerals too wide for 32 bits can silently give wrong answers.",
+      "units": ["ladder/7", "ladder/6"]
+     },
+     {
+      "what": "A compiled object without `asString` prints its type name, such as `Box` or `Cell[\\ZZ32\\]`, instead of overflowing the stack. It still overflows if the object has a method, getter or field named `toString` that takes no arguments.",
+      "units": ["3/S"]
+     },
+     {
+      "what": "The prelude has `Maybe`, `Just` and a non-generic `Nothing`, beside `Option`, `Some` and `None`. Walk's spelling `Nothing[\\ZZ32\\]` is a static error when compiled, and some components that declare these names themselves now get ambiguity errors.",
+      "units": ["1/M"]
+     },
+     {
+      "what": "The prelude has `MOD`, `REM`, `GCD`, `LCM`, `LSHIFT` and `RSHIFT` on ZZ32 and ZZ64. Shifts by the width or more saturate, and negative counts shift the other way. Walk differs on negative counts and on the sign of `LCM`.",
+      "units": ["1/N", "3.5/B"]
+     },
+     {
+      "what": "Compiled programs have `widen`, `narrow`, `signed` and `unsigned` on fixed-size integers. `narrow` keeps the low 32 bits and never throws; the getter `asZZ32` still throws. Coercion from NN32 to NN64 no longer sign-extends large values.",
+      "units": ["2/W", "3.5/B"]
+     },
+     {
+      "what": "The compiled path accepts `SUM` over ZZ32 generators, as in `SUM[i <- 0#n] i`, with or without a filter. `PROD`, `BIG MIN`, sums of other types and `SUM` over a varargs parameter are not added.",
+      "units": ["ladder/8"]
+     },
+     {
+      "what": "The prelude has `exp`, `log`, the trigonometric functions, `floor`, `ceiling`, `round` and `truncate` on RR64. Compiled `round` sends an exact half to the even integer, so `round(2.5)` is 2, where walk gives 3.",
+      "units": ["1/F"]
+     },
+     {
+      "what": "The prelude also declares `HasRank`, `TryAtomicFailure`, two-value `assert` and `deny` on ZZ32, String and Character, `s // x`, `recordTime` and `printTime`. Compiled `tryatomic` still fails, and a program can no longer use its own declaration named `TryAtomicFailure`.",
+      "units": ["ladder/4", "2/B", "ladder/2", "ladder/5", "1/T"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 3,
+    "threads": [
+     {
+      "what": "In compiled programs, `=` on two ZZ32 ranges compares identity; before, it always answered false. The prelude's GeneratorZZ32 now extends Equality, and so also excludes Number, Character and String. Walk's library is not touched.",
+      "units": ["21b/C"]
+     },
+     {
+      "what": "Walk loads a trait whose comprises clause lists a type sized by a `nat` or `int` where-clause variable: `trait NatParam comprises { N[\\n\\] } where [\\nat n\\]`. `N` counts as listed at every size. Before, walk stopped with \"Missing type n\".",
+      "units": ["13/N"]
+     }
+    ],
+    "beside": ["21b/E"]
+   },
+   "2026-11": {
+    "changes": 6,
+    "threads": [
+     {
+      "what": "The prelude declares `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64` as value objects, no longer traits. The compiled path therefore refuses at compile time a program's object that extends one, such as `object MyNum extends ZZ32 end`.",
+      "units": ["33b/N"]
+     },
+     {
+      "what": "In compiled programs `ZZ32` excludes a program's trait `T`. So `f(x: ZZ32)` beside `f(x: T)` is a valid overloading, and a `typecase` clause for `T` on a `ZZ32` expression is refused as unreachable. Some pairs of a generic and a plain declaration still fail.",
+      "units": ["33b/N"]
+     },
+     {
+      "what": "Compiled programs accept an integer numeral where `RR64` or `RR32` is expected, as in `x: RR64 = 3`, and round its exact value once. The prelude still has no coercion into `RR64` from an integer type such as `ZZ32`.",
+      "units": ["30/N"]
+     },
+     {
+      "what": "Numerals are no longer run-time values, in walk or compiled. `NaturalNumeral` and `RadixPointNumeral` are traits without members, in the one library and the prelude; `IntLiteral` and `FloatLiteral` are gone. A numeral whose type nothing fixes still becomes a number, such as a `ZZ32`.",
+      "units": ["29b/A"]
+     },
+     {
+      "what": "In both libraries, integer types' coercions from a numeral write just `v` for its value, without getters such as `v.asZZ32`. `RR64` and `RR32` still call a rounding function, with bare radix and digit count. The code generator converts these bare numbers itself.",
+      "units": ["36/N"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-12": {
+    "changes": 2,
+    "threads": [
+     {
+      "what": "In the prelude, on ZZ32, ZZ64, NN32 and NN64, BOXPLUS, BOXMINUS, BOXDOT and the new BOXTIMES stop at the type's bounds; DOTPLUS, DOTMINUS and the new DOTTIMES wrap. Before, BOX operators wrapped and DOT operators saturated.",
+      "units": ["42b/B"]
+     },
+     {
+      "what": "The prelude no longer declares BOXCROSS or DOTCROSS, on ZZ or the four fixed-size types. On the fixed-size types, a program writes DOTTIMES for the old wrapping BOXCROSS, and BOXTIMES or BOXDOT for the old saturating DOTCROSS.",
+      "units": ["42b/B"]
+     }
+    ],
+    "beside": []
+   }
+  },
+  "run time": {
+   "2026-08": {
+    "changes": 4,
+    "threads": [
+     {
+      "what": "In compiled programs, a thread that waits for a task it handed to other threads may run other queued tasks meanwhile, then gets its own current task back. This is always on; the environment variable FORTRESS_HELP_JOIN is ignored.",
+      "units": ["modernization/5"]
+     },
+     {
+      "what": "On JDK 11, compiled programs no longer die with IllegalAccessError when the run time creates a Fortress exception such as DivisionByZero. The Fortress class loader leaves all jdk.* classes to the system loader, as it does sun.*.",
+      "units": ["modernization/2"]
+     },
+     {
+      "what": "The sources, the Ant build and the class path are on Scala 2.10.7 and Java 9, instead of Scala 2.9. The Scala 2.10.7 and Ant 1.9.10 jars are in the repository; Scala 2.12.5 jars are there too, only staged.",
+      "units": ["+8fe1daa8f6"]
+     },
+     {
+      "what": "The code generator, run time and bytecode optimizer use the bytecode library ASM 9.10.1 instead of 3.1. ManglingClassWriter, which encodes Fortress names for the JVM, is now a ClassVisitor around an inner ClassWriter. Generated class files stay at version 1.6.",
+      "units": ["modernization/7"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 21,
+    "threads": [
+     {
+      "what": "Compiled programs load and run types and functions with `nat` or `int` static arguments, such as `Vec[\\3\\]`, also in `extends` clauses. The body can read the size as a number, also in closures. `bool`, `dim` and `unit` arguments are not covered.",
+      "units": ["5/Z"]
+     },
+     {
+      "what": "Compiled programs no longer die with `NullPointerException` or `LinkageError` when several threads first need the same class, for example one instantiation of a generic function inside a parallel `for`. The class loader now holds a lock while it loads a class.",
+      "units": ["6.5/G"]
+     },
+     {
+      "what": "Compiled numerals that need exactly 32 or 64 bits keep their value: `x: ZZ64 = 4294967295` no longer gives -1. Where the type cannot hold the numeral, as in `x: ZZ32 = 8000'0000_16`, the program fails as out of range when it runs.",
+      "units": ["repair/R2"]
+     },
+     {
+      "what": "Compiled ZZ32 and ZZ64 negation, `|z|` and `DIV -1` accept zero, as does ZZ64 multiplication. `LSHIFT` and `RSHIFT` saturate at large counts and reverse on negative ones, where walk still differs. ZZ `<<<` throws a catchable IntegerOverflow when the result is unrepresentably large.",
+      "units": ["3.5/B", "+c9faa7df4b"]
+     },
+     {
+      "what": "Compiled `println` of an object without its own `asString` prints its type name, such as `Box` or `Cell[\\ZZ32\\]`, instead of overflowing the stack. It still overflows if the object has a method, getter or field `toString` without arguments.",
+      "units": ["3/S"]
+     },
+     {
+      "what": "Compiled code builds the debug messages of `atomic` only when debugging is on, except one in `getCurrentTransaction`. Loops run faster, and local mutable variables inside `atomic` no longer overflow the stack when their values lack an `asString`.",
+      "units": ["repair/R1", "ladder/0"]
+     },
+     {
+      "what": "Compiled programs can call `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `log`, `exp`, `floor`, `ceiling`, `truncate` and `round` on an RR64. Compiled `round(2.5)` is 2, where walk gives 3.",
+      "units": ["1/F"]
+     },
+     {
+      "what": "Compiled programs run `+`, `-`, negation and juxtaposition on variables of type IntLiteral, as in `a = 3; b = 4; println(a + b)`. `DOT`, `CROSS`, `DIV` and `|x|` still throw. `import java` accepts static methods that take or return IntLiteral.",
+      "units": ["ladder/7"]
+     }
+    ],
+    "beside": ["+8bc7a164e6"]
+   },
+   "2026-10": {
+    "changes": 4,
+    "threads": [
+     {
+      "what": "The compiled path accepts sums, differences, products and powers in sizes: `Box[\\2 + 1\\]` and `Box[\\3\\]` are one class. It solves no algebra, and a size computed at class load is not checked against its `nat` or `int` range, as walk does.",
+      "units": ["13/N"]
+     },
+     {
+      "what": "Compiled `CHOOSE` on ZZ32, ZZ64 and NN32 throws IntegerOverflow for calls like `34 CHOOSE 17`, which died with a Java exception that no `catch` saw. Parallel calls with operands near the type's limit no longer corrupt each other's results.",
+      "units": ["24/K"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-11": {
+    "changes": 57,
+    "threads": [
+     {
+      "what": "With `FORTRESS_LIBRARY=one`, compiled programs run on the one library: they print text and catch its exceptions, but `=` on strings and varargs calls still fail. Most of its native bindings for numbers, strings, output and arrays now name Java helpers that compiled code can call.",
+      "units": ["34b/C", "36b/Y", "28/A", "28/H", "28/S", "27/W", "27/F", "27/I", "26/T", "25/N", "25/P", "25/D", "25/R", "25/A"]
+     },
+     {
+      "what": "A compiled `atomic` block discards its writes when an exception leaves it, and on both paths keeps them when an `exit` does. Compiled nested blocks also check the enclosing blocks' reads, and a block no longer restarts over its own write.",
+      "units": ["30/X", "35/A"]
+     },
+     {
+      "what": "The compiled path compiles `label` and `exit`, even with the `exit` in a `for` body, a function expression or another task. A compiled parallel group that throws first waits for the tasks it started.",
+      "units": ["31/L", "30/P"]
+     },
+     {
+      "what": "Compiled generic code that died at run time now runs: a method implemented at a tuple type, a default method calling methods on its self-type parameter, dispatch that infers `ZZ32`, and a generic object whose static parameters are all `opr`.",
+      "units": ["31b/T", "33/Q", "33b/N", "37/G"]
+     },
+     {
+      "what": "A numeral too large for the number type inside its coercion is refused, by the checker only for coercions of the same component. Compiled numeral coercions run before `run`, on one thread, and may start tasks. Walk runs `round(2.5_10)`.",
+      "units": ["36/N", "30/N", "29/N"]
+     },
+     {
+      "what": "Under walk, `REM` and `MOD` by zero throw a catchable `DivisionByZero`, and getters such as `asNN32` raise `IntegerOverflow` when the value does not fit. `CHOOSE` on `ZZ` answers 0 out of range on both paths. Compiled `NN32` and `NN64` print unsigned.",
+      "units": ["25/R", "28/V", "37b/U", "25/U"]
+     },
+     {
+      "what": "A `Char` past U+FFFF stays whole in `asString`, when appended to a string and when written through a `Writer`. `asExprString` of a `Char` is a literal that the parser reads back. Both hold on both paths.",
+      "units": ["37b/U", "27/C"]
+     },
+     {
+      "what": "Compiled `SEQV` compares value objects by fields and tuples by elements, and an exception object without value parameters that Java code raises is the library's own object. Two string literals of one text are `SEQV` on both paths.",
+      "units": ["27/E", "29/S", "36b/Y"]
+     }
+    ],
+    "beside": ["28/R", "29b/A"]
+   },
+   "2026-12": {
+    "changes": 68,
+    "threads": [
+     {
+      "what": "`fortress run` refuses a compiled program before its first statement if a component is missing or comes from another compiler build, library or api text; `fortress link` mends it. Imported components are initialized before `run` starts. `ant compileAll` keeps the caches.",
+      "units": ["46/F"]
+     },
+     {
+      "what": "Compiled programs that died with Java errors now run: overloaded generic functions used as values, functions whose result is a union of two types, lists of pairs, varargs arrays of functions, members named like a static parameter. Unions of three types still fail.",
+      "units": ["46/E", "46/R", "45/N", "40/R", "46/M", "45/O", "42/E", "42/H"]
+     },
+     {
+      "what": "Compiled generic calls take sizes known only at run time, as in `f(reflect(k))`. The class loader refuses instances at sizes out of range or with a false size condition. A size of 2^31 or more, read as a value, raises `IntegerOverflow`.",
+      "units": ["39b/S", "42/Z", "44b/Z", "39c/D", "42d/Z4", "42c/Z3"]
+     },
+     {
+      "what": "Walk and the one library have the integer types `ZZ8`, `ZZ16`, `NN8` and `NN16`, with checked getters such as `asNN8` from every integer type. The prelude lacks them. Under walk all nine integer types have a checked left shift `<<<`.",
+      "units": ["42c/I", "42d/I2"]
+     },
+     {
+      "what": "`drandom` no longer depends on scheduling: an `atomic` block that reruns draws the same values, on both paths, and compiled tasks keep their own random state. One compiled case remains: a top-level variable first read, and so initialized, inside the block.",
+      "units": ["45/B", "39d/E"]
+     },
+     {
+      "what": "Compiled parallel parts mostly get a task object only where another thread may take them. `FORTRESS_LOOP_CHUNK`, 16 if unset, now also sets how finely the one library splits ranges and matrix products, on both paths; short compiled prelude loops run sequentially by default.",
+      "units": ["41/G", "41/T"]
+     },
+     {
+      "what": "Compiled programs load classes faster: the first arrays of 200 different lengths took 11.7 s instead of 22.6 s, and the run time no longer loads the compiler's classes. Raised exceptions are no longer kept in memory.",
+      "units": ["43/K", "46/R", "44b/K"]
+     },
+     {
+      "what": "Several rules now stand in one place each: `Stamping.stamp` makes generic instances, `Conversion.convert` casts values, `CompiledName` reads and writes static arguments in class names, `Flatten` spreads tuple parameters, `Naming` holds integer ranges, numeral defaults and size arithmetic.",
+      "units": ["46/R", "46/C", "45/N", "42b/K1", "42d/N", "43/N", "42c/Z3", "42b/Z2"]
+     }
+    ],
+    "beside": ["39b/B", "41-42/R-1488", "42/F", "42b/B", "42c/K2", "42d/K3", "44b/P", "45/H", "46/A"]
+   }
+  },
+  "specification": {
+   "2026-08": {
+    "changes": 3,
+    "threads": [
+     {
+      "what": "The post-1.0 draft specification is in the repository as `Specification/fortress.pdf`, 591 pages, built from the LaTeX sources. It replaces `fortress.1.0.pdf`, a duplicate of the frozen 1.0 copy. Four research papers and an example for Fortify come as PDFs too.",
+      "units": ["+414b790e3f"]
+     },
+     {
+      "what": "A draft build shows the authors' notes inside the page, as tinted blocks labelled \"Draft note\" that can break across pages; margin notes match, without the box. Its title page is dated July 19, 2012. The specification's rules are unchanged, and release builds omit the notes.",
+      "units": ["+4672b71cd9", "+414b790e3f"]
+     },
+     {
+      "what": "Running `ant tex` again without `ant clean` no longer repeats the tables of keywords, unit operators and special reserved words. The scripts that generate them overwrite their output files instead of appending to them.",
+      "units": ["+4672b71cd9"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-09": {
+    "changes": 41,
+    "threads": [
+     {
+      "what": "Declarations of one name may differ in static parameters, and a generic one may stand beside a plain one. The specification states their validity rules, compares return types over all instances, and lets several declarations together cover an overlap. Neither path runs every such program yet.",
+      "units": ["7b/S"]
+     },
+     {
+      "what": "Static arguments are inferred after the declaration is chosen: `f[\\T\\](x: T, y: T)` on a ZZ32 and a ZZ64 takes ZZ64. If no narrowest type exists, T takes its bound, Any if none is written. A numeral that fits several number types equally is ZZ32.",
+      "units": ["N/T", "7b/S"]
+     },
+     {
+      "what": "No type may extend two different instantiations of one generic trait; so `Nothing[\\T\\]` is declared per element type. The compiled checker refuses this for differing types and numerals, walk never. Four calculi of Appendix A still admit such types, as notes there say.",
+      "units": ["5/S", "+396ee649ff", "+eb2d7e1e6a", "+09d8dd4a13"]
+     },
+     {
+      "what": "ZZ, ZZ64, ZZ32, NN64, NN32, QQ, RR64 and RR32 are siblings under Number, none a subtype of another, with declared coercions. Of integers, only ZZ32 values and numerals convert to RR64 unasked. QQ holds 1/0, -1/0 and 0/0; the RationalQuantity chapter is marked superseded.",
+      "units": ["6/T", "6.5b/V"]
+     },
+     {
+      "what": "The components of an explicit range are ZZ32 values. Numerals and `nat` or `int` parameters convert to ZZ32; a component of any other integer type is a static error. A loop gets a wider counter by widening each element: `j: ZZ64 = i`.",
+      "units": ["7R/U", "N/T"]
+     },
+     {
+      "what": "A `comprises` clause means that every value of the closed trait is a value of a listed type, so a generic trait such as `Integral[\\I\\]` may extend it unlisted. Walk does not check these clauses; the compiled checker compares names and misses some violations across components.",
+      "units": ["7C/X", "7b/S", "+f052e82f56"]
+     },
+     {
+      "what": "Notes say where walk departs from the text: it chooses coercions from run-time values, not static types, and does not fix a type parameter from the expected type. It does compare generic declarations by declared parameter types, except generic dotted methods.",
+      "units": ["7b/W", "7b/S"]
+     },
+     {
+      "what": "Integer operations are pinned down: `narrow` keeps the low 32 bits, `LSHIFT` and `RSHIFT` lose bits without overflow, `0 GCD -4` is 4, and an oversized GCD or LCM throws IntegerOverflow. Negating a ZZ gives ZZ; ZZ's `^` with a negative exponent has no stated result.",
+      "units": ["6.5/P", "6/T", "+21c91d8e4f"]
+     }
+    ],
+    "beside": ["7/A"]
+   },
+   "2026-10": {
+    "changes": 54,
+    "threads": [
+     {
+      "what": "Two declarations that each apply wherever the other does are refused as duplicates by the No Duplicates Rule, by the compiled checker (symbolic operators included) and by walk at load. Appendix I still records ambiguous pairs that walk loads, such as some over generic object types.",
+      "units": ["14/P", "17/G", "21b/C", "16/K", "22c/B", "+464159846f", "+cf4ec59ea0"]
+     },
+     {
+      "what": "A type parameter that neither arguments nor expected type fix takes the intersection of its bounds, never BottomType. Walk types reductions by declared type, then elements, then bound; the inference chapter and Appendix I list where walk still differs.",
+      "units": ["8/I", "15/B", "9/W", "10/W", "17/W", "12/G"]
+     },
+     {
+      "what": "The compiled checker passes the expected type into an `if` without `else`, blocks after local declarations, `typecase` clauses, `label` bodies, `f x`, repeated operators and tight juxtapositions. Nested generic calls and generic big operators take it where the call otherwise fails.",
+      "units": ["11/E", "12/C", "14/A", "13/V"]
+     },
+     {
+      "what": "Generic parameter types exclude each other also through supertypes and tuple elements that are instances of one generic trait with different static arguments. The compiled checker also reads static parameters' bounds and the self type, so it accepts more overloads; walk still refuses some of these.",
+      "units": ["19/P", "21/X"]
+     },
+     {
+      "what": "Bodies at narrower types that together take every value define an inherited abstract method; the compiled checker reads `comprises` clauses for this. A component must declare its api's abstract methods. Appendix I names the checker's departures from the export rules.",
+      "units": ["14/W", "22c/A", "13/W", "+39f28f2f42"]
+     },
+     {
+      "what": "A numeral without a radix point has type `IntLiteral`, though not yet in walk; beside an integer, `=` and `=/=` do not convert it. Integers to negative powers have defined results or exceptions, and rounding a `QQ` infinity or `0/0` throws DivisionByZero.",
+      "units": ["8/Q", "+2c697fe52e", "20/I", "12/S"]
+     },
+     {
+      "what": "A tuple type whose element types are all subtypes of `Index` is itself a subtype of `Index`. `Index` extends `Any`, not `Object`, and stands beside `Object` as a root of the trait hierarchy.",
+      "units": ["21/B", "+6e8d7deab6"]
+     },
+     {
+      "what": "A `where` clause on an `extends` entry makes the type extend that entry only where the constraints hold. The compiled checker refuses `excludes`, `comprises` and bounds that are valid only under that condition; walk and compiled type tests do not yet follow the rule.",
+      "units": ["18/X", "+5b11849c6f"]
+     }
+    ],
+    "beside": ["+ba3651b949", "10/C", "11/C", "13/N", "14/S", "17/C", "+3b4578c2cb", "21/N", "23/W", "24/H"]
+   },
+   "2026-11": {
+    "changes": 58,
+    "threads": [
+     {
+      "what": "A numeral converts to its place's type, else takes a default such as `ZZ32` or `RR64`; numerals alone are computed exactly. Numeral types exist only at compile time, and a program's own type takes numerals only through a coercion, generic over digits, radix and value.",
+      "units": ["29b/T", "29/T", "36/N"]
+     },
+     {
+      "what": "A generic function used as a value takes its static arguments from the expected arrow type. Walk does this for parameters, typed locals, assigned variables and immutable top-level variables, but not for a declared return type or an object's field.",
+      "units": ["32/C", "37b/L", "32/F", "31/V"]
+     },
+     {
+      "what": "The specification names what is still unsupported: no varargs program runs compiled, compiled `override` fails in some cases with static parameters or `where` clauses, and keyword parameters are not built. Compiled code runs objects whose static parameters are all `opr`; walk stops on some.",
+      "units": ["33b/G", "+50a0aac2e0", "35/O", "+693fa9ec8e", "37/G", "+e2f87bd5eb", "+73213e4be4"]
+     },
+     {
+      "what": "The getters `asZZ32` to `asZZ` throw IntegerOverflow where the value does not fit; `narrow`, `widen`, `signed`, `unsigned` and `big` never do. `<`, `<=`, `>` and `>=` answer false at NaN or 0/0. Walk's integer REM and MOD by zero throw DivisionByZero.",
+      "units": ["28/V", "26/S", "25/N"]
+     },
+     {
+      "what": "Appendix I lists numeral gaps. Under walk, `u = 0` is false for a zero `NN32`, `NN64` or `RR32`, and a radix-point numeral left of an `RR32` gives `RR64`. Both paths hand a program's coercion a negative constant signed. Compiled code refuses some untyped bindings from `try`.",
+      "units": ["29b/T", "29/T", "+58860ed41c", "29/N", "31b/E", "33/C"]
+     },
+     {
+      "what": "Appendix I lists overloading gaps. Walk drops one of two generic dotted methods that differ only in bounds, and never chooses the second of two exclusive generic functional methods in one object. The checker refuses some valid narrower return types where a trait's parameter is bounded by itself.",
+      "units": ["35b/L", "+6a0f7ffc62", "34/G"]
+     },
+     {
+      "what": "Sections 2.1 to 2.3 show running programs with `fortress walk`, compiling, and generating an API, in the Working Draft's corrected wording; building is left to README.md. The components chapter says that operations such as upgrade and install are not built.",
+      "units": ["+73213e4be4", "+afea58bcde", "+e2f87bd5eb"]
+     },
+     {
+      "what": "Appendix I counts 374 of the one library's 402 functions with a Java body as naming a static Java method, which compiled code can call. The other 28, all in the component `Reflect`, cannot be called by compiled code.",
+      "units": ["29/N", "28/S", "27/W", "25/N"]
+     }
+    ],
+    "beside": ["26/W", "27/N", "27/C", "27/E", "29/C", "+7975631c9f", "32/N", "31/K", "+280835f438", "36/K", "37b/U", "37b/N"]
+   },
+   "2026-12": {
+    "changes": 52,
+    "threads": [
+     {
+      "what": "A trait's body must write `self.v` for its own field; both paths refuse a bare `v` that names nothing else. The compiled checker refuses an object's value parameter whose type is well formed only under a conditional extension's `where` condition.",
+      "units": ["44b/F", "39d/C"]
+     },
+     {
+      "what": "Compiled code now runs an overloaded function passed at an arrow type, a generic function passed beside a generic call, and narrower dotted-method returns below comprising traits. Walk infers bool static parameters and loads overloads separated by bounds and a `comprises` clause.",
+      "units": ["40/F", "39/K", "38b/O", "40b/W1", "39c/V", "+aaa9992e9c"]
+     },
+     {
+      "what": "A numeral and a value together fix a type parameter: `pick(k, 2.5)` with `k: ZZ32` is at RR64. Numeral results of `typecase`, `try` and `label` share one default, in tuples position by position. Numerals in tuple or varargs arguments convert element by element.",
+      "units": ["43/N", "44b/A", "45/T", "39b/W"]
+     },
+     {
+      "what": "By the text, a statically chosen declaration runs at its type parameters' bounds; both paths still use inferred types. Receiver and parameters compare as one tuple, types sharing only bound-breaking instances exclude each other, and methods named by an `opr` parameter are checked per instance.",
+      "units": ["39d/A", "42c/Q2", "42d/D4"]
+     },
+     {
+      "what": "An api must declare an exported trait's non-private abstract methods; a method it declares without `abstract` needs a body. One definition cannot satisfy two exported APIs. A wider function satisfies an exported one if the api declares an equally wide overload. Walk checks none of this.",
+      "units": ["40b/D", "39d/A", "+adba0ce391", "38c/E"]
+     },
+     {
+      "what": "Conditions on static sizes are decided at each instance; a false one is a static error, or the coercion or member does not apply. Compiled code can still run an overload whose condition is false, at a call or through a reference passed as a value.",
+      "units": ["42/Z", "42c/Z3", "+289a28e91b", "+adba0ce391"]
+     },
+     {
+      "what": "By the text, `typecase` clauses may name what they match, methods may omit parameter types that one abstract method gives, and undeclared array expressions take the narrowest fitting element type, which neither path always follows. Three-dimensional literals are indexed by row, position, plane.",
+      "units": ["39d/A", "40b/D"]
+     },
+     {
+      "what": "The specification dropped most notes on where walk or the compiled path departs from it, so a rule without a remark may not hold on both. Appendix I still records some gaps, such as compiled code failing on generic functional methods beside plain ones.",
+      "units": ["+f1377e6f4f", "+e790ac08d6", "38b/M", "+d9bda7bbbc", "+c0bf6d90ad", "43/D", "38/W"]
+     }
+    ],
+    "beside": ["+40efafc929", "38/L", "38c/C", "39c/O", "+4bde7cd573", "42/A", "42b/B", "42c/I", "42d/I2", "+485bbf421d", "+2bf5381899", "+e40fe4659c"]
+   }
+  },
+  "tests": {
+   "2026-12": {
+    "changes": 10,
+    "threads": [
+     {
+      "what": "169 compiler test files and 29 from two other folders now run compiled with the one library, in one_library_tests. All but three programs on the list run before a batch lands use it too. Over a thousand test files stay in compiler_tests.",
+      "units": ["42b/M1", "42b/M2"]
+     },
+     {
+      "what": "Expected-failure tests record six open gaps of the compiled path with the one library: `round` of an RR64, a strided range with no generator, a function with a contract, an exported variable beside the library's `shared`, fixed-width overflow, and an empty loop.",
+      "units": ["42b/M2"]
+     },
+     {
+      "what": "Tests pin that `drandom` and `drandomZZ32` in `tabulate` draw different values under walk and compiled with the one library. The main test accepts either path's numbers; a second, expected to fail under walk, keeps the difference as an open question.",
+      "units": ["42c/P"]
+     },
+     {
+      "what": "Tests hold boundary cases of dispatch, overloading and method scope. For clashing operator parameters and a method shadowing a top-level function they check only walk's refusal: the compiled path does not refuse the first, and runs the shadowed function in the second.",
+      "units": ["42/U"]
+     },
+     {
+      "what": "Eleven more test programs, several on integer operations, must pass compiled with the one library. They were rewritten to avoid `v.asString` on an `Any` and `DOT` on an array not typed as a vector, which the checker still refuses. Seven others rewritten alike did not pass.",
+      "units": ["43/T"]
+     },
+     {
+      "what": "New tests check microGPT's 4,192 initial weights as exact RR64 values, and SplitMix64 and L64X128MixRandom written in Fortress against the JDK's outputs. Both run under walk and compiled with the one library; the library's own random draws are unchanged.",
+      "units": ["42c/P"]
+     },
+     {
+      "what": "The JUnit test in which four tasks add into one array element and one cell inside atomic blocks no longer times out under some thread schedules: it forks three tasks and runs the fourth itself. The run time is unchanged.",
+      "units": ["42d/J"]
+     }
+    ],
+    "beside": []
+   }
+  },
+  "tools": {
+   "2026-08": {
+    "changes": 18,
+    "threads": [
+     {
+      "what": "Building Fortress needs JDK 25 or later: all `javac` tasks in `build.xml` use source and target 25 and read the sources as UTF-8. The implementation's classes do not run on older JVMs. Class files generated from Fortress programs stay in Java 6 format.",
+      "units": ["modernization/10", "modernization/6", "modernization/4", "+72716e6b03", "+8fe1daa8f6"]
+     },
+     {
+      "what": "Fortress is built with Scala 2.13.18; before this month it was Scala 2.9. The jars are in the repository, and `build.xml` starts the Scala compiler as a Java program, because Scala 2.13 has no `<scalac>` task for Ant.",
+      "units": ["modernization/8", "modernization/1", "+8fe1daa8f6"]
+     },
+     {
+      "what": "Nine scripts under `bin`, among them `run` and `comp/frun`, start Java without `-Xfuture`. JDK 25 refuses that option, so compiled programs failed at the run step.",
+      "units": ["modernization/9"]
+     },
+     {
+      "what": "The compiler no longer crashes on `import java ...` when Fortress is built under JDK 11. Every `javac` task now sets a target; without one, `javac` wrote Java 11 class files, which the bytecode library ASM 3.1 cannot read. Walk was not affected.",
+      "units": ["modernization/2"]
+     },
+     {
+      "what": "`ant testFast` runs four test groups in parallel, and `ant testSystem` splits the interpreter tests into four parallel shards. Each group or shard has its own cache under `ProjectFortress/test-caches`. The suites in `testFast` no longer reset the cache themselves.",
+      "units": ["+e0f550094e", "+4b1e500ca9"]
+     },
+     {
+      "what": "With `FORTRESS_CACHES` set, `fortress_classpath`, `run_classpath`, `runOpt` and `BytecodeOptimizeEverything.sh` use that cache directory, and `Shell.resetRepository` empties it instead of the repository's own caches. Some other cache paths are still fixed.",
+      "units": ["+e0f550094e"]
+     },
+     {
+      "what": "A clean build no longer writes the build date into the checked-in generated sources, the syntax tree nodes and the Rats! parsers. Before, every clean build changed about a thousand files.",
+      "units": ["+3c4dcdabcb"]
+     },
+     {
+      "what": "`bin/fortress_leaks`, the script for hunting memory leaks in the interpreter, takes its classpath from `bin/fortress_classpath`. Before, it was dead, because it named old Scala and ASM jars and an old JDK's `tools.jar`.",
+      "units": ["+ef45a91ca8"]
+     }
+    ],
+    "beside": ["+f7c4bf0f27"]
+   },
+   "2026-09": {
+    "changes": 2,
+    "threads": [
+     {
+      "what": "The test harness checks `run_out_WIcontains`: a test's description can name a text that the output of the program's run must contain. Before, the harness did not implement this expectation.",
+      "units": ["+a0fcf0a966"]
+     },
+     {
+      "what": "`ant testFast` always runs its tests with one Fortress thread: `build.xml` sets `FORTRESS_THREADS=1` in each parallel track, as the `testSystem` shards already did. The calling shell no longer decides the thread count.",
+      "units": ["+a0fcf0a966"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-10": {
+    "changes": 14,
+    "threads": [
+     {
+      "what": "On the compiled path, a type parameter without `extends` in a program's own declarations is bounded by `Any`, not `Object`, so it may stand for `Any`, `()`, a tuple or an arrow type, as in walk. Some calls with `()` or tuples still die at run time.",
+      "units": ["22c/B"]
+     },
+     {
+      "what": "Inside a generic with a plain `T`, the compiled path refuses to print a value of type `T` or append it to a String with `||`. The generic must write `T extends Object` for as long as the compiled path uses the prelude.",
+      "units": ["22c/B"]
+     },
+     {
+      "what": "The compiled path refuses `g[\\T\\](a: T)` beside `g(a: Any)`, `a(): ()` beside `a[\\E\\](v: E): A[\\E\\]`, and `id((3, 4))` used as a number. With `T extends Object`, `id((3, 4))` still compiles and runs as `id(3)`.",
+      "units": ["22c/B"]
+     },
+     {
+      "what": "`ant compileAll` keeps the caches and skips scalac when the build inputs and built files are as the last successful build left them. One changed Java file still deletes the caches and runs scalac over all sources; `ant cleanCache` always deletes the caches.",
+      "units": ["+4e0f344216"]
+     },
+     {
+      "what": "`testFast`, `testSystem` and `testOnly` run `compileAll` first, so they no longer test old classes. `testCompiler`, `testOtherCompiler`, `testLibrary` and `testQuick` give each collection a private cache and leave the shared caches alone.",
+      "units": ["+4e0f344216"]
+     },
+     {
+      "what": "`testFast`, `testSystem`, `testCompiler`, `testOtherCompiler`, `testLibrary` and `testQuick` run the tests with four Fortress threads, so that a test that fails or varies in parallel is found.",
+      "units": ["+4e0f344216"]
+     },
+     {
+      "what": "Test programs run through the `fastTrack` macro of `build.xml` get a 4 GB heap and 64 MB stacks, whatever the calling shell exports. `bin/fortress run` by hand is unchanged.",
+      "units": ["+840368f922"]
+     },
+     {
+      "what": "The checker takes apis and prints a union's members in a repeatable order, because syntax tree nodes compute their hashes from class names. One error, tied to an omitted return type taken from the api, can still come and go (R-737).",
+      "units": ["16/H"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-11": {
+    "changes": 4,
+    "threads": [
+     {
+      "what": "With `FORTRESS_LIBRARY=one` or `-Dfortress.library=one`, compile, typecheck and link read the one library instead of the prelude, which stays the default. `q: QQ = 1/2` then compiles. When this landed, programs compiled this way did not run yet.",
+      "units": ["33/S"]
+     },
+     {
+      "what": "The build makes a second set of hand-written run-time classes, from `ProjectFortress/src-one` into `build-one`, for the one library's `Boolean`, `Char`, `FlatString`, file reader, file writer and two array stores. `FORTRESS_LIBRARY=one` puts them first on the class path.",
+      "units": ["34b/C"]
+     },
+     {
+      "what": "With the one library chosen, all caches, walk's too, go to `default_repository/caches-one`, unless `FORTRESS_CACHES` or `fortress.caches` names a folder. The scripts that set the class path follow only the environment variable, not the property `-Dfortress.library=one`.",
+      "units": ["33/S"]
+     },
+     {
+      "what": "`ant testOneLibrary` compiles the programs in `one_library_tests` against the one library. `ant testFast` runs these tests too; `ant testUntil` and `ant testCruiseControl` leave them out.",
+      "units": ["33/S", "37/P"]
+     }
+    ],
+    "beside": []
+   },
+   "2026-12": {
+    "changes": 31,
+    "threads": [
+     {
+      "what": "`fortress compile` and walk match cached results by a hash of source text, apis, library and compiler, not by file dates. On the compiled path, imported Java classes and the switches that change results count too. An edited program no longer runs its old text once compiled.",
+      "units": ["44/C", "45/C"]
+     },
+     {
+      "what": "`fortress run` refuses, before the first statement, compiled parts that are missing or do not fit together, and names the command that mends it, `fortress link`. A linked program keeps its library parts until it is relinked or recompiled. `run` reads no sources.",
+      "units": ["46/F", "44/C"]
+     },
+     {
+      "what": "One `fortress compile` reports the errors of an api and of several components together. Before, errors in the apis or the first refused component ended the compile. Where an api is refused, its components are checked but no code is generated for them.",
+      "units": ["46/S"]
+     },
+     {
+      "what": "Compiled overload dispatch places a union below the types that hold all its members. A function returning `Circle` or `Square`, passed as `Any`, now runs the declaration for `ZZ32 -> Shape`, as in walk. Before, the program died with `VerifyError`.",
+      "units": ["46/R"]
+     },
+     {
+      "what": "`ant compileAll` keeps the caches; only `ant cleanCache` and `ant clean` delete them. Programs from an earlier build need `fortress link`. It also removes built classes whose Java or Scala source is gone or newer, and rebuilds the users of edited sources.",
+      "units": ["46/F", "45/C"]
+     },
+     {
+      "what": "`ClassPlan` lists every method slot of a trait's or object's class from the checker's index, and `CodeGen.writePlanned` writes them. This replaces seven passes of `CodeGen`. The property `fortress.class.plan` checks written classes against the plan.",
+      "units": ["46/M"]
+     },
+     {
+      "what": "`fortress api` leaves out what another api exported by the component already declares, such as `run` from Executable. `fortress api` and `unparse` print long import lists and single imported operators in a form that parses again.",
+      "units": ["45/F"]
+     },
+     {
+      "what": "The test gate's last step compiles its 500 programs in one JVM, about 16 minutes instead of 52. `testFast` starts its longest suite, the compiled path against the one library, first; that order was set and taken back twice before it stayed.",
+      "units": ["44/J", "+80d2a9b806", "+2268fffcaa", "+dcaa5bbe40", "+baa44ed5bd"]
+     }
+    ],
+    "beside": ["41-42/headers", "43/X", "45/D", "46/P"]
+   }
+  }
+ }
+}

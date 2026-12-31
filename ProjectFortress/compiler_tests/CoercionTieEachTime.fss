@@ -1,4 +1,4 @@
-(* The same ambiguous coercion at four places, two of them arguments of the same call: each place is refused, also after the first. *)
+(* The same ambiguous coercion at four places, two of them arguments of the same call: each place is refused, also after the first. The two coercions into K are refused too, since both take an M. *)
 component CoercionTieEachTime
 export Executable
 

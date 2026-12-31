@@ -1,0 +1,8 @@
+(* An imported Java method over a class that no Fortress type stands for is refused, and the message names the type, the method and its class. *)
+component XXXJavaImportOwnClassType
+import java com.sun.fortress.nativeHelpers.{ownClassHelperOps.same => jSame}
+export Executable
+
+run(): () = println("PASS")
+
+end

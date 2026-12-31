@@ -1,0 +1,44 @@
+(* throw and exit where a value is asked for: in an if of pairs, an argument, a condition, a closure, a loop's test. *)
+component NeverReturns
+export Executable
+object Oops(why: String) extends UncheckedException end
+boom(k: ZZ32): ZZ32 = throw Oops("boom " k)
+two(a: ZZ32, b: ZZ32): ZZ32 = 10 a + b
+trait Shape area(): ZZ32 end
+object Sq(n: ZZ32) extends Shape area(): ZZ32 = n n end
+object St(var a: Any, var t: (ZZ32, Shape))
+  setA(x: Any): () = a := x
+  readT(): ZZ32 = do (p, q) = t; p + q.area() end
+end
+find(k: ZZ32): ZZ32 = label done do for i <- 0#10 do if i = k then exit done with i end end; 99 end end done
+swap2[\T extends Any\](p: (T, T)): (T, T) = do (a, b) = p; (b, a) end
+both(b: Boolean): (Any, Any) = if b then (1, "one") else swap2[\Any\]((2, "two")) end
+str(x: String): String = x
+str(x: ZZ32): String = "" x
+str(x: Any): String = "?"
+val(f: () -> Any): Any = f()
+run(): () = do
+  println("REACHED")
+  println(try do (a, b) = (if 1 < 2 then throw Oops("t") else (1, 2) end); a + b end catch e Oops => 5 end)
+  println(try two(1, throw Oops("arg")) catch e Oops => 6 end)
+  println(try two(boom(1), boom(2)) catch e Oops => 7 end)
+  println(find(3)); println(find(20))
+  s = St(1, (2, Sq(3))); println(s.readT()); s.setA((4, Sq(1))); println(typecase s.a of p: (ZZ32, Sq) => do (x, y) = p; x + y.area() end; else => 0 end)
+  s.t := (7, Sq(2)); println(s.readT())
+  s.t := (if s.readT() > 5 then (8, Sq(1)) else (9, Sq(0)) end); println(s.readT())
+  (x1, x2) = both(true); println(str(x1)); println(str(x2)); (y1, y2) = both(false); println(str(y1)); println(str(y2))
+  v: Any = if find(2) = 2 then try boom(1) catch e Oops => e.why end else 3 end; println(str(v))
+  w: ZZ32 = do if find(1) = 1 then () else println("no") end; two(1, 1) end; println(w)
+  println(str(val(fn (): Any => (try boom(3) catch e Oops => 12 end))))
+  g: ZZ32 -> (Any, Any) = fn (k: ZZ32): (Any, Any) => if k > 0 then (k, "pos") else both(true) end; (g1, g2) = g(5); println(str(g1) str(g2)); (g3, g4) = g(0); println(str(g3) str(g4))
+  var tt: (Any, Any) := both(true); tt := (typecase v of q: String => (q, q); else => (1, 1) end); (t1, t2) = tt; println(str(t1))
+  while (try boom(1) catch e Oops => 0 end) > 0 do println("never") end
+  println(try (label l boom(9) end l) catch e Oops => 91 end)
+  println(label l (try (if find(1) = 1 then exit l with 1 else exit l with 2 end) finally println("f") end) end l)
+  if (try false catch e Oops => true end) then println("bad") else println("good") end
+  atomic do s.a := "at"; s.t := (0, Sq(0)) end; println(str(s.a)); println(s.readT())
+  r: (ZZ32, (ZZ32, String)) = (1, (2, "in")); (r1, r2) = r; (r3, r4) = r2; println(r1 + r3); println(r4)
+  ar = two(find(1), two(find(2), try boom(1) catch e Oops => find(4) end)); println(ar)
+  println("PASS")
+end
+end

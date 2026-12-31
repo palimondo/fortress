@@ -1,0 +1,19 @@
+component SkWB
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+both[\T extends Any\](x: T, y: T): T = x
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = both((2, 1), (2, 3000000000))
+    println("1 " || tn(a) || " " || tn(b))
+    (c, d) = both(if k = 1 then (3, 1) else (2, 1) end, (2, 3000000000))
+    println("2 " || tn(c) || " " || tn(d))
+    println("3 " || tn(both(if k = 1 then 1 else 2 end, 3000000000)))
+    (e, f) = both(if k = 1 then (3000000000, 1) else (2, 1) end, (2, 3000000000))
+    println("4 " || tn(e) || " " || tn(f))
+    (g, h) = both((3000000000, 1), (2, 3000000000))
+    println("5 " || tn(g) || " " || tn(h))
+end
+end

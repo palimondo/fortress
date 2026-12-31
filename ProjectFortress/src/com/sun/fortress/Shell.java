@@ -94,18 +94,9 @@ public final class Shell {
         return finalPhaseOrder;
     }
 
-    /** The switches of the analysis that are on. */
+    /** The switches of the analysis that are on for this command, and those that are set for this JVM. */
     public static String settings() {
-        CompileProperties p = compileProperties;
-        return on(p.macro, "macro") + on(getTypeChecking(), "check") + on(p.use_scala, "scala") + on(p.test_coercion, "testcoercion") +
-               on(p.objExpr_desugar, "objexpr") + on(p.getter_setter_desugar, "getset") +
-               on(getAssignmentDesugaring(), "assignment") + on(p.assignment_pre_desugar, "preassignment") +
-               on(p.extendsObject_pre_desugar, "extendsobject") + on(getCoercionDesugaring(), "coercion") +
-               on(getChainExprDesugaring(), "chainexpr") + on(p.compiled_expr_desugarer, "compiledexpr");
-    }
-
-    private static String on(boolean on, String name) {
-        return on ? " " + name : "";
+        return compileProperties.on() + ProjectProperties.switchesSet();
     }
 
     /**
@@ -121,8 +112,6 @@ public final class Shell {
     }
 
     private static GraphRepository specificRepository(Path p, CacheBasedRepository cache ) throws IOException {
-        // The compiled path rewrites a builtinPrimitive body naming a helper at the parse; walk loads it itself.
-        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(cache != interpreterCache);
         if (cache != interpreterCache) com.sun.fortress.repository.ForeignJava.startCompile();
         GraphRepository fr = new GraphRepository( p, cache );
         CURRENT_INTERPRETER_REPOSITORY = fr;
@@ -421,6 +410,70 @@ public final class Shell {
 
 
     /**
+     * The command that the tokens name: a component's file, or a flag before it, stands for walk.
+     */
+    private static String commandOf(String[] tokens) {
+        String what = tokens[0];
+        return what.contains(ProjectProperties.COMP_SOURCE_SUFFIX) || (what.startsWith("-") && tokens.length > 1)
+               ? "walk" : what;
+    }
+
+    /**
+     * Give the command its settings: the library, the switches and the phases that it runs. It finds the switches as in
+     * a new JVM, whatever command ran before it in this one.
+     */
+    public static void useSettingsOf(String command) {
+        compileProperties = new CompileProperties();
+
+        switch (command) {
+            case "walk":
+            case "test":
+                useInterpreterLibraries();
+                setScala(false);
+                setPhaseOrder( PhaseOrder.interpreterPhaseOrder );
+                break;
+            case "compile":
+            case "link":
+            case "build":
+                useCompilerLibraries();
+                setTypeChecking(true);
+                setPhaseOrder( PhaseOrder.compilerPhaseOrder );
+                break;
+            case "typecheck":
+            case "test-coercion":
+                useCompilerLibraries();
+                setTypeChecking(true);
+                setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
+                break;
+            case "typecheck-old":
+                useInterpreterLibraries();
+                setScala(false);
+                setTypeChecking(true);
+                setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
+                break;
+            case "desugar":
+                useCompilerLibraries();
+                setTypeChecking(true);
+                setObjExprDesugaring(true);
+                setPhaseOrder( PhaseOrder.desugarPhaseOrder );
+                break;
+            case "disambiguate":
+                useCompilerLibraries();
+                setPhaseOrder( PhaseOrder.disambiguatePhaseOrder );
+                break;
+            case "grammar":
+                useCompilerLibraries();
+                setPhaseOrder( PhaseOrder.grammarPhaseOrder );
+                break;
+            case "junit":       // each of its tests is a command of its own
+            case "expand":
+                break;
+            default:            // the commands that run no phase
+                useCompilerLibraries();
+        }
+    }
+
+    /**
      * @param tokens
      * @return
      * @throws InterruptedException
@@ -430,103 +483,56 @@ public final class Shell {
             Throwable {
         int return_code = 0;
 
-        // A command finds the switches as it finds them in a new JVM, whatever command ran before it in this one.
-        compileProperties = new CompileProperties();
-        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(false);
+        String what = commandOf(tokens);
+        useSettingsOf(what);
 
         // Now match the assembled string.
         try {
-            String what = tokens[0];
             List<String> args = Arrays.asList(tokens).subList(1, tokens.length);
-            if (what.equals("compile")) {
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.compilerPhaseOrder );
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if (what.equals("junit")) {
-                return_code = junit(args);
-            } else if (what.equals("link")) {
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.compilerPhaseOrder );
-                return_code = link(args);
-            } else if (what.equals("build")) {
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.compilerPhaseOrder );
-                return_code = link(args);
-            } else if (what.equals("walk")) {
-                useInterpreterLibraries();
-                setScala(false);
-                setPhaseOrder( PhaseOrder.interpreterPhaseOrder );
-                walk(args);
-            } else if ( what.equals("api" ) ){
-                useCompilerLibraries();
-                api(args, Option.<String>none(), Option.<String>none());
-            } else if ( what.equals("compare" ) ){
-                useCompilerLibraries();
-                compare(args);
-            } else if ( what.equals("parse" ) ){
-                useCompilerLibraries();
-                return_code = parse(args, Option.<String>none());
-            } else if ( what.equals("unparse" ) ){
-                useCompilerLibraries();
-                unparse(args, Option.<String>none(), false, false);
-            } else if ( what.equals( "disambiguate" ) ){
-                useCompilerLibraries();
-                setPhaseOrder( PhaseOrder.disambiguatePhaseOrder );
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if ( what.equals( "desugar" ) ){
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setObjExprDesugaring(true);
-                setPhaseOrder( PhaseOrder.desugarPhaseOrder );
-
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if ( what.equals( "grammar" ) ){
-                useCompilerLibraries();
-                setPhaseOrder( PhaseOrder.grammarPhaseOrder );
-
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if (what.equals("typecheck")) {
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
-
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if (what.equals("test-coercion")) {
-                useCompilerLibraries();
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
-
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if (what.equals("typecheck-old")) {
-                useInterpreterLibraries();
-                setScala(false);
-                /* TODO: remove the next line once type checking is permanently turned on */
-                setTypeChecking(true);
-                setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
-
-                return_code = compilerPhases(args, Option.<String>none(), what);
-            } else if (what.equals("test")) {
-                useInterpreterLibraries();
-                setScala(false);
-                setPhaseOrder( PhaseOrder.interpreterPhaseOrder );
-                walkTests(args, false);
-            } else if (what.contains(ProjectProperties.COMP_SOURCE_SUFFIX)
-                       || (what.startsWith("-") && tokens.length > 1)) {
-                useInterpreterLibraries();
-                setScala(false);
-                setPhaseOrder( PhaseOrder.interpreterPhaseOrder );
-                walk(Arrays.asList(tokens));
-            } else if (what.equals("help")) {
-                useCompilerLibraries();
-                printHelpMessage();
-            } else if (what.equals("expand") && tokens.length == 2) {
-                System.out.println(ProjectProperties.get(tokens[1], ""));
-            } else {
-                useCompilerLibraries();
-                printUsageMessage();
+            switch (what) {
+                case "compile":
+                case "disambiguate":
+                case "desugar":
+                case "grammar":
+                case "typecheck":
+                case "test-coercion":
+                case "typecheck-old":
+                    return_code = compilerPhases(args, Option.<String>none(), what);
+                    break;
+                case "link":
+                case "build":
+                    return_code = link(args);
+                    break;
+                case "junit":
+                    return_code = junit(args);
+                    break;
+                case "walk":
+                    walk(tokens[0].equals("walk") ? args : Arrays.asList(tokens));
+                    break;
+                case "test":
+                    walkTests(args, false);
+                    break;
+                case "api":
+                    api(args, Option.<String>none(), Option.<String>none());
+                    break;
+                case "compare":
+                    compare(args);
+                    break;
+                case "parse":
+                    return_code = parse(args, Option.<String>none());
+                    break;
+                case "unparse":
+                    unparse(args, Option.<String>none(), false, false);
+                    break;
+                case "help":
+                    printHelpMessage();
+                    break;
+                case "expand":
+                    if (tokens.length == 2) System.out.println(ProjectProperties.get(tokens[1], ""));
+                    else printUsageMessage();
+                    break;
+                default:
+                    printUsageMessage();
             }
         } catch (StaticError e) {
             System.err.println(e);
@@ -596,7 +602,7 @@ public final class Shell {
         }
         Component c = (Component) Parser.parseFileConvertExn(new File(file));
         String logFile = file + ".api.log";
-        Option<Node> result = c.accept( new ApiMaker(logFile) );
+        Option<Node> result = c.accept( new ApiMaker(logFile, c, sourcePath(file, c.getName())) );
         File log = new File( logFile );
         if ( log.length() != 0 ) {
             System.err.println("To generate an API, the following types are required:");
@@ -1331,6 +1337,18 @@ public final class Shell {
         boolean coercion_desugar = ProjectProperties.getBoolean("fortress.compile.desugar.coercion",true); // run coercion desugaring or not
         boolean chainexpr_desugar = ProjectProperties.getBoolean("fortress.compile.desugar.chainexpr",true); // run chain expr desugaring or not
         boolean compiled_expr_desugarer = true;
+
+        /** The names of the switches that are on. */
+        String on() {
+            TreeSet<String> on = new TreeSet<String>();
+            try {
+                for (java.lang.reflect.Field f : CompileProperties.class.getDeclaredFields())
+                    if (f.getBoolean(this)) on.add(f.getName());
+            } catch (IllegalAccessException e) {
+                throw new Error(e);
+            }
+            return " " + String.join(" ", on);
+        }
     }
 
 }

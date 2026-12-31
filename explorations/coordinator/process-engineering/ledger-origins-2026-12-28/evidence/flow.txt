@@ -1,0 +1,63 @@
+batch 11   2026-10-09  opened  19  fixed 106  open 306  worker 12, skeptic 4, other 2, probe 1
+batch 12   2026-10-09  opened  10  fixed  12  open 304  worker 8, probe 1, skeptic 1
+batch 13   2026-10-09  opened  23  fixed   5  open 322  worker 13, skeptic 10
+batch 14   2026-10-14  opened  14  fixed   9  open 327  other 6, skeptic 4, worker 3, review 1
+batch 15   2026-10-14  opened  18  fixed  15  open 330  worker 8, skeptic 7, probe 3
+batch 16   2026-10-16  opened  12  fixed  10  open 331  probe 6, worker 2, skeptic 2, gate 1, review 1
+batch 17   2026-10-17  opened  27  fixed   9  open 348  skeptic 11, worker 9, probe 6, review 1
+batch 18   2026-10-18  opened  10  fixed   7  open 351  worker 5, skeptic 3, probe 1, review 1
+batch 19   2026-10-20  opened   8  fixed   2  open 357  skeptic 4, probe 3, worker 1
+batch 20   2026-10-20  opened   4  fixed   2  open 359  worker 4
+batch 21   2026-10-23  opened  13  fixed   8  open 365  probe 4, other 4, worker 3, skeptic 2
+batch 21b  2026-10-23  opened   8  fixed  15  open 358  worker 4, skeptic 3, probe 1
+batch 22   2026-10-24  opened   9  fixed   1  open 366  probe 6, worker 3
+batch 22c  2026-10-30  opened  15  fixed  10  open 372  review 5, skeptic 4, worker 4, probe 2
+batch 23   2026-10-30  opened   4  fixed   1  open 375  skeptic 2, worker 2
+batch 24   2026-10-31  opened  23  fixed   3  open 395  worker 8, other 7, skeptic 7, probe 1
+batch 25   2026-11-03  opened  18  fixed   8  open 405  worker 10, skeptic 4, probe 3, review 1
+batch 26   2026-11-05  opened   3  fixed   3  open 405  skeptic 2, worker 1
+batch 27   2026-11-07  opened  29  fixed  17  open 413  review 18, worker 7, other 3, skeptic 1
+batch 28   2026-11-08  opened  14  fixed  10  open 416  worker 9, skeptic 4, gate 1
+batch 29   2026-11-09  opened  26  fixed  22  open 420  review 12, worker 9, skeptic 4, gate 1
+batch 29b  2026-11-10  opened   6  fixed   8  open 418  other 2, probe 2, worker 1, gate 1
+batch 30   2026-11-10  opened  10  fixed  15  open 413  review 4, worker 3, skeptic 3
+batch 32   2026-11-16  opened  42  fixed  15  open 440  worker 28, other 5, probe 4, skeptic 3, review 2
+batch 31   2026-11-17  opened  22  fixed  11  open 451  worker 15, other 4, skeptic 3
+batch 31b  2026-11-17  opened   7  fixed   9  open 449  skeptic 5, worker 2
+batch 33   2026-11-17  opened  15  fixed  12  open 452  worker 11, skeptic 4
+batch 33b  2026-11-18  opened  12  fixed   8  open 456  worker 6, skeptic 4, other 2
+batch 34   2026-11-20  opened   9  fixed   4  open 461  worker 6, skeptic 2, other 1
+batch 34b  2026-11-21  opened   6  fixed   2  open 465  worker 6
+batch 35   2026-11-23  opened   8  fixed   8  open 465  skeptic 4, worker 4
+batch 35b  2026-11-23  opened  16  fixed   7  open 474  worker 9, skeptic 6, gate 1
+batch 36   2026-11-24  opened  10  fixed  13  open 471  skeptic 5, worker 2, probe 2, gate 1
+batch 36b  2026-11-29  opened  13  fixed   6  open 478  review 10, skeptic 2, worker 1
+batch 37   2026-11-30  opened   9  fixed  30  open 458  worker 4, other 2, skeptic 2, review 1
+batch 37b  2026-11-30  opened   7  fixed  26  open 439  skeptic 3, review 2, worker 2
+batch 38   2026-12-07  opened  99  fixed  18  open 520  worker 34, other 22, probe 20, skeptic 15, review 8
+batch 38b  2026-12-08  opened  19  fixed  20  open 519  skeptic 12, worker 6, review 1
+batch 38c  2026-12-08  opened  10  fixed  15  open 514  skeptic 9, worker 1
+batch 39   2026-12-09  opened  40  fixed  19  open 539  review 16, probe 10, worker 7, other 5, skeptic 2
+batch 39b  2026-12-09  opened  22  fixed  35  open 526  skeptic 7, review 5, probe 4, worker 4, other 2
+batch 39c  2026-12-09  opened  18  fixed  17  open 527  skeptic 8, worker 6, review 4
+batch 39d  2026-12-10  opened  20  fixed  16  open 531  worker 13, skeptic 4, probe 2, review 1
+batch 40   2026-12-10  opened  13  fixed  18  open 525  worker 5, skeptic 5, review 3
+batch 40b  2026-12-11  opened  24  fixed  40  open 509  skeptic 13, worker 8, review 2, other 1
+batch 41   2026-12-12  opened  18  fixed  16  open 511  worker 9, probe 6, skeptic 2, review 1
+batch 42   2026-12-18  opened  78  fixed  27  open 562  other 26, review 17, probe 14, skeptic 14, worker 7
+batch 42b  2026-12-19  opened   9  fixed   8  open 563  worker 8, skeptic 1
+batch 42c  2026-12-20  opened  30  fixed  25  open 568  worker 19, skeptic 8, probe 2, review 1
+batch 42d  2026-12-22  opened  65  fixed  25  open 609  worker 28, review 14, probe 11, other 9, skeptic 3
+batch 43   2026-12-23  opened  21  fixed  15  open 615  probe 11, worker 8, review 1, other 1
+batch 44   2026-12-24  opened  19  fixed  18  open 616  other 11, probe 4, worker 3, review 1
+batch 44b  2026-12-24  opened  43  fixed  41  open 618  worker 27, skeptic 11, gate 3, review 2
+batch 45   2026-12-25  opened  50  fixed  46  open 622  worker 25, skeptic 21, other 2, review 1, probe 1
+batch 46   2026-12-26  opened  55  fixed  59  open 618  worker 18, skeptic 17, probe 12, review 4, gate 3, other 1
+
+Against the work done, in six stretches of landings (rung lines: Java, Scala and Fortress, added and deleted, no tests; a moved line counts twice)
+batches  11 to 20   rungs  39 (patched 12)  lines   8257  opened 145  fixed 177  a rung  3.7  a 1,000 lines  17.6  by a split   0  found and fixed in one landing   7  a rung by workers 1.7, skeptics 1.2; by probes 21, reviews 4
+batches  21 to 28   rungs  49 (patched 32)  lines   6863  opened 136  fixed  76  a rung  2.8  a 1,000 lines  19.8  by a split   0  found and fixed in one landing  22  a rung by workers 1.0, skeptics 0.6; by probes 17, reviews 24
+batches  29 to 34b  rungs  43 (patched  8)  lines  13542  opened 155  fixed 106  a rung  3.6  a 1,000 lines  11.4  by a split   0  found and fixed in one landing  14  a rung by workers 2.0, skeptics 0.7; by probes 6, reviews 18
+batches  35 to 39   rungs  39 (patched  1)  lines   4887  opened 231  fixed 162  a rung  5.9  a 1,000 lines  47.3  by a split  48  found and fixed in one landing   7  a rung by workers 1.8, skeptics 1.5; by probes 32, reviews 38
+batches 39b to 42d  rungs  70 (patched 14)  lines  18876  opened 297  fixed 227  a rung  4.2  a 1,000 lines  15.7  by a split   0  found and fixed in one landing  38  a rung by workers 1.5, skeptics 0.9; by probes 39, reviews 48
+batches  43 to 46   rungs  41 (patched 27)  lines  37911  opened 188  fixed 179  a rung  4.6  a 1,000 lines   5.0  by a split   0  found and fixed in one landing  23  a rung by workers 2.0, skeptics 1.2; by probes 28, reviews 9

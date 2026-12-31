@@ -350,8 +350,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, info_result, varId_result, combine(staticArgs_result));
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
-        return combine(that, info_result, obj_result, field_result, combine(overloadingType_result));
+    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloading_result) {
+        return combine(that, info_result, obj_result, field_result, combine(overloading_result));
     }
 
     public RetType forFunctionalRefOnly(FunctionalRef that, RetType info_result, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -380,6 +380,10 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
 
     public RetType for_RewriteFnAppOnly(_RewriteFnApp that, RetType info_result, RetType function_result, RetType argument_result) {
         return combine(that, info_result, function_result, argument_result);
+    }
+
+    public RetType forNativeOperationOnly(NativeOperation that, RetType info_result, List<RetType> args_result, Option<RetType> helper_result) {
+        return combine(that, info_result, combine(args_result), combine(helper_result));
     }
 
     public RetType forOpExprOnly(OpExpr that, RetType info_result, RetType op_result, List<RetType> args_result) {
@@ -414,8 +418,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, info_result, toType_result, arg_result, combine(fromTypes_result), combineListOption(fromCoercions_result));
     }
 
-    public RetType forMethodInvocationOnly(MethodInvocation that, RetType info_result, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
-        return combine(that, info_result, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloadingType_result), combine(overloadingSchema_result));
+    public RetType forMethodInvocationOnly(MethodInvocation that, RetType info_result, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result) {
+        return combine(that, info_result, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloading_result));
     }
 
     public RetType forMathPrimaryOnly(MathPrimary that, RetType info_result, RetType multiJuxt_result, RetType infixJuxt_result, RetType front_result, List<RetType> rest_result) {
@@ -844,6 +848,10 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
 
     public RetType forOverloadingOnly(Overloading that, RetType info_result, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result) {
         return combine(that, info_result, unambiguousName_result, originalName_result, combine(type_result), combine(schema_result));
+    }
+
+    public RetType forNativeHelperOnly(NativeHelper that, RetType info_result, List<RetType> domain_result, RetType range_result) {
+        return combine(that, info_result, combine(domain_result), range_result);
     }
 
     public RetType forNonterminalHeaderOnly(NonterminalHeader that, RetType info_result, RetType name_result, List<RetType> params_result, List<RetType> staticParams_result, Option<RetType> paramType_result, Option<RetType> whereClause_result) {
@@ -1482,8 +1490,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, varId_result, combine(staticArgs_result), info_result);
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
-        return combine(that, obj_result, field_result, combine(overloadingType_result), info_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloading_result, RetType info_result) {
+        return combine(that, obj_result, field_result, combine(overloading_result), info_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
@@ -1512,6 +1520,10 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
 
     public RetType for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, RetType function_result, RetType argument_result, RetType info_result) {
         return combine(that, function_result, argument_result, info_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result, Option<RetType> helper_result, RetType info_result) {
+        return combine(that, combine(args_result), combine(helper_result), info_result);
     }
 
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result, RetType info_result) {
@@ -1546,8 +1558,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, toType_result, arg_result, combine(fromTypes_result), combineListOption(fromCoercions_result), info_result);
     }
 
-    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
-        return combine(that, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloadingType_result), combine(overloadingSchema_result), info_result);
+    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result, RetType info_result) {
+        return combine(that, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloading_result), info_result);
     }
 
     public RetType for_SyntaxTransformationMathPrimaryOnly(_SyntaxTransformationMathPrimary that, RetType multiJuxt_result, RetType infixJuxt_result, RetType front_result, List<RetType> rest_result, RetType info_result) {
@@ -1976,6 +1988,10 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
 
     public RetType for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result, RetType info_result) {
         return combine(that, unambiguousName_result, originalName_result, combine(type_result), combine(schema_result), info_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that, List<RetType> domain_result, RetType range_result, RetType info_result) {
+        return combine(that, combine(domain_result), range_result, info_result);
     }
 
     public RetType for_SyntaxTransformationNonterminalHeaderOnly(_SyntaxTransformationNonterminalHeader that, RetType name_result, List<RetType> params_result, List<RetType> staticParams_result, Option<RetType> paramType_result, Option<RetType> whereClause_result, RetType info_result) {

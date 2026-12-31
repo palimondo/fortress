@@ -1,0 +1,146 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 131ab12..32b9dc3 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -79,6 +79,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.nodes_util.Span;
+ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.runtimeSystem.InitializedStaticField;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Flatten;
+ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
+ import com.sun.fortress.runtimeSystem.MethodInstantiater;
+@@ -1583,7 +1584,7 @@ members.get(0) + "\n" +
+         String fname = functionName(f);
+         return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
+                 NamingCzar.javaPackageClassForApi(f.tagA), fname,
+-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
++                CompiledName.TEMPLATE_ARGUMENTS, instanceArrowSchema(f))));
+     }
+ 
+     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
+@@ -1965,7 +1966,7 @@ members.get(0) + "\n" +
+                 //load template class name
+                 String arrow = this.instanceArrowSchema(f); //NamingCzar.makeArrowDescriptor(f.getParameters(), f.getReturnType(),f.tagA);
+                 String templateClass = Naming.genericFunctionPkgClass(
+-                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
++                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), CompiledName.TEMPLATE_ARGUMENTS, arrow);
+                 
+                 mv.visitLdcInsn(templateClass);
+                 
+@@ -2092,7 +2093,7 @@ members.get(0) + "\n" +
+     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
+      * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
+     private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
+-        String owner = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
++        String owner = InstantiatingClassloader.anyTupleName(n);
+         InstantiatingClassloader.generalizedCastTo(mv, owner);
+         for (int k = 0; k < n; k++) {
+             String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
+@@ -2459,7 +2460,7 @@ members.get(0) + "\n" +
+                                                    sparamsType, genericSchema);
+             PCNOuter =
+                 Naming.genericFunctionPkgClass(packageAndClassName, _name,
+-                                                   Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD,
++                                                   CompiledName.TEMPLATE_ARGUMENTS,
+                                                    genericSchema);
+             // System.err.println("Looks generic.\n    signature " + signature +
+             //                    "\n    gArrType " + genericArrowType +
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index bc3a5ad..8bcc4ff 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -169,6 +169,7 @@ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.runtimeSystem.BAlongTree;
+ import com.sun.fortress.runtimeSystem.InitializedInstanceField;
+ import com.sun.fortress.runtimeSystem.InitializedStaticField;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Flatten;
+ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
+ import com.sun.fortress.runtimeSystem.MethodInstantiater;
+@@ -1061,7 +1062,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
+         String returned = Naming.sigRet(thisSig);
+         if (!returned.equals(Naming.sigRet(fwdSig)) ||
+-            returned.startsWith(Naming.TUPLE_OX) || returned.startsWith(Naming.ARROW_OX))
++            InstantiatingClassloader.isTupleOrArrow(returned))
+             InstantiatingClassloader.generalizedCastTo(bmv, returned);
+         bmv.visitInsn(ARETURN);
+         bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+@@ -4811,8 +4812,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+         
+         // This will need to generalize for covariant types, I expect
+-        if (ret_type.startsWith(Naming.TUPLE_OX) ||
+-                ret_type.startsWith(Naming.ARROW_OX) ) {
++        if (InstantiatingClassloader.isTupleOrArrow(ret_type)) {
+             InstantiatingClassloader.generalizedCastTo(mv, ret_type);
+         }
+         mv.visitInsn(ARETURN);
+@@ -4984,11 +4984,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         names.PCN = stem;
+         names.PCNOuter = stem;
+         if (fvts != null && fvts.size() > 0) {
+-            names.PCN += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
+-            names.PCNOuter += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
+             names.xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
+             for (VarType v : fvts)
+                 names.xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
++            names.PCN = CompiledName.spell(stem, names.xldata.staticParameterNames());
++            names.PCNOuter = stem + CompiledName.TEMPLATE_ARGUMENTS;
+         }
+         return names;
+     }
+@@ -8218,8 +8218,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                             "<clinit>", Naming.voidToVoid, null, null);
+         pushValue.run();
+         // Might condition cast-to on inequality of static types
+-        if (tyName.startsWith(Naming.TUPLE_OX) ||
+-                tyName.startsWith(Naming.ARROW_OX)   ) {
++        if (InstantiatingClassloader.isTupleOrArrow(tyName)) {
+             InstantiatingClassloader.generalizedCastTo(mv, tyName);
+         }
+         if (isMutable) {
+@@ -8387,7 +8386,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             // used as a value is a ZZ32.
+             addLineNumberInfo(v);
+             String loadNat = Naming.opForString(Naming.natMethod,
+-                    Naming.LEFT_OXFORD + id.getText() + Naming.RIGHT_OXFORD);
++                    CompiledName.spell("", Collections.singletonList(id.getText())));
+             mv.visitMethodInsn(INVOKESTATIC, Naming.magicInterpClass, loadNat,
+                     "()" + NamingCzar.descFortressZZ32);
+             return;
+@@ -10110,7 +10109,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         openedSizeTable();
+         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
+         mv.visitLdcInsn(genericTemplate(fn, calleeInfo.first(), calleeInfo.second(),
+-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, null, arrow).first());
++                CompiledName.TEMPLATE_ARGUMENTS, null, arrow).first());
+         /* Six descriptors at most as arguments of their own, more in an array, as
+            RTHelpers.loadClosureClass takes them. */
+         boolean inArray = sargs.size() > 6;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
+index 653393e..5c6ae5d 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
+@@ -33,6 +33,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
+ // import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.nodes_util.Span;
+ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.InstantiationMap;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.useful.Debug;
+@@ -268,11 +269,7 @@ public abstract class VarCodeGen {
+ 
+             if (static_args.length() > 0) {
+                 // need to rewrite the classDesc given static args.
+-                ArrayList<String> sargs = new ArrayList<String>();
+-                InstantiationMap.canonicalizeStaticParameters(static_args,
+-                                                              static_args.indexOf(Naming.LEFT_OXFORD),
+-                                                              static_args.lastIndexOf(Naming.RIGHT_OXFORD),
+-                                                              sargs);
++                List<String> sargs = CompiledName.read(static_args).argumentTexts();
+ 
+                 Map<String, String> xlation  = Useful.map(sparams, sargs);
+ 

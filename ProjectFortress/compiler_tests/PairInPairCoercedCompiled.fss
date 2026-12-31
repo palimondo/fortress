@@ -1,0 +1,47 @@
+(* A pair in a pair converts into a wider pair type where one element of the inner pair needs a coercion and the other is a subtype as it stands, written in place, from a function and as an arm of an if (conversions-coercions.tex, section "Coercion Invocations"). *)
+component PairInPairCoercedCompiled
+export Executable
+
+trait Shape
+    name(): String
+end
+object Disc extends Shape
+    name(): String = "disc"
+end
+object Square(side: ZZ32) extends Shape
+    name(): String = "square"
+end
+
+show(p: ((ZZ64, Shape), (ZZ64, Any))): String = do
+    (q, r) = p
+    (n, s) = q
+    (x, a) = r
+    s.name() || n.asString || (if x > 2 then "+" else "-" end) || (typecase a of
+        String => "string"
+        else => "other"
+      end)
+  end
+deep(p: (((ZZ64, Shape), Any), ZZ64)): String = do
+    (q, n) = p
+    (r, a) = q
+    (m, s) = r
+    s.name() || (m + n).asString
+  end
+made(k: ZZ32): ((ZZ32, Square), (ZZ32, String)) = ((k, Square(k)), (k, "s"))
+
+run(): () = do
+    k: ZZ32 = 3
+    assert(show((k, Square(k)), (k, "s")), "square3+string", "two pairs as arguments")
+    assert(show(if k = 1 then ((1, Disc), (5, "s")) else ((k, Square(k)), (1, k)) end), "square3-other", "an arm")
+    assert(show(if k = 3 then ((1, Disc), (5, "s")) else ((k, Square(k)), (1, k)) end), "disc1+string", "the other arm")
+    assert(show(made(k)), "square3+string", "a function's result")
+    assert(deep((((k, Square(k)), "s"), k)), "square6", "a pair in a pair in a pair")
+    var v: (ZZ64, (ZZ64, Shape)) := (k, (k, Square(k)))
+    v := (4, (k, Disc))
+    (m, w) = v
+    (n, s) = w
+    assert(s.name() || (m + n).asString, "disc7", "a variable")
+    println("PASS")
+  end
+
+end

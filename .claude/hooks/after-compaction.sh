@@ -23,7 +23,7 @@ if [[ -n $agent ]]; then
     text+=" This prints the whole text of your brief, which can be long, so write it to a file: jq -r '$brief' $own"
 else
   # On the branch probe/session only: this container's main session builds probes and does not coordinate.
-  text="If you were launched with a brief, as a headless session (claude -p) is, load the fortress-repo skill again with the Skill tool, go on with your brief from where the summary leaves your work, and skip the rest of this message. You are the probe session of the Fortress revival, not its coordinating session. Your context was just compacted or cleared. Load the fortress-repo skill, then the coordinator skill, with the Skill tool, but skip the coordinator's boot. Then read explorations/coordinator/PROBE-SESSION.md whole, your brief, and explorations/coordinator/PROBE-STATUS.md beside it, look which of your workers still run, and go on from there."
+  text="If you were launched with a brief, as a headless session (claude -p) is, load the fortress-repo skill again with the Skill tool, go on with your brief from where the summary leaves your work, and skip the rest of this message. You are the probe session of the Fortress revival, not its coordinating session. Your context was just compacted or cleared. Load the fortress-repo skill, then the coordinator skill, with the Skill tool, but skip the coordinator's boot. Then read your brief, explorations/coordinator/probes-2026-12-31/README.md, whole (of the older explorations/coordinator/PROBE-SESSION.md, sections 4 and 5 still hold), and explorations/coordinator/PROBE-STATUS.md, look which of your workers still run, and go on from there."
 fi
 
 jq -n --arg t "$text" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $t}}'

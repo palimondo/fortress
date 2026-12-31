@@ -11,9 +11,11 @@
 
 package com.sun.fortress.compiler.runtimeValues;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
-import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.CompiledName;
 
 public abstract class RTTI {
     
@@ -24,9 +26,20 @@ public abstract class RTTI {
     private final long serialNumber;
     
     public boolean runtimeSupertypeOf(RTTI other) {
+        RTTI[] members = other.unionMembers();
+        if (members != null) {
+            for (RTTI m : members)
+                if (!runtimeSupertypeOf(m)) return false;
+            return true;
+        }
         boolean result =  this.javaRep.isAssignableFrom( other.javaRep );
         // System.err.println(other.toString() + (result ? " <: " : " not<: ")+ this.toString());
         return result;
+    }
+
+    /** The types of a union, which lies below each type that all of them lie below; null for any other type. */
+    public RTTI[] unionMembers() {
+        return null;
     }
     
     public RTTI(Class javaRep) {
@@ -53,11 +66,14 @@ public abstract class RTTI {
     public int hashCode() { return javaRep.hashCode(); }
     
     public String className() {
-        String className = javaRep.getCanonicalName();
-        String deMangle = Naming.demangleFortressIdentifier(className);
-        String noDots = Naming.dotToSep(deMangle);
-        return noDots;
-        
+        return CompiledName.ofClass(javaRep.getName()).text();
+    }
+
+    /** The name of each type. */
+    protected static List<String> classNames(RTTI[] types) {
+        List<String> names = new ArrayList<String>(types.length);
+        for (RTTI t : types) names.add(t.className());
+        return names;
     }
     
     public long getSN() {

@@ -9,7 +9,10 @@
 
 ******************************************************************************/
 
+import java.util.Arrays;
+
 import com.sun.fortress.compiler.runtimeValues.RTTI;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Naming;
 
 /*
@@ -35,8 +38,14 @@ public class Union {
         }
         
         public boolean runtimeSupertypeOf(RTTI other) {
+            if (other.unionMembers() != null) return super.runtimeSupertypeOf(other);
             return a.runtimeSupertypeOf(other) ||
             b.runtimeSupertypeOf(other);
+        }
+
+        @Override
+        public RTTI[] unionMembers() {
+            return new RTTI[] { a, b };
         }
         
         public String toString() {
@@ -47,9 +56,7 @@ public class Union {
             if (lazyClassName == null)
                 synchronized (this) {
                     if (lazyClassName == null) {
-                String className = Naming.UNION + Naming.LEFT_OXFORD + 
-                                    a.className() + Naming.GENERIC_SEPARATOR +
-                                    b.className() + Naming.RIGHT_OXFORD;
+                String className = CompiledName.spell(Naming.UNION, Arrays.asList(a.className(), b.className()));
                 
                 // Pretty sure this is demangled already.
                 // String deMangle = Naming.demangleFortressIdentifier(className);

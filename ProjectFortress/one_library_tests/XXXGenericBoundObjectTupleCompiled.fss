@@ -1,0 +1,10 @@
+(* A tuple expression passed at a type parameter bounded by Object is a static error, since a tuple is no Object (types-vals-vars.tex, section "Relationships between Types"). *)
+component XXXGenericBoundObjectTupleCompiled
+export Executable
+
+k[\T extends Object\](x: T): ZZ32 = 1
+pick(a: ZZ32, s: String): ZZ32 = k((a, s))
+
+run(): () = println(pick(1, "s"))
+
+end

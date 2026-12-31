@@ -375,7 +375,7 @@ Review-queue item 661 places fork 8's residue, with 8c declined by P-190, inside
 ## Sources
 
 - POSITIONS: P-27, P-84, P-180, P-190, P-191, P-192, P-196, P-199, P-200.
-- FACTS: F-18, F-129, F-302, F-333, F-497, F-500, F-502, F-510, F-511, F-521, F-544.
+- FACTS: F-18, F-129, F-302, F-333, F-497, F-500, F-502, F-510, F-511, F-521, F-543, F-544.
 - `reviews/representation-design-review-2026-12-13.md`, sections 1 to 5; `00-rungs.md`.
 - `perf-probes/unboxing-sliceH/REPORT.md`, sections 1, 2, 3, 6, 7, 10 and 11, decisions 1 and 2, "Rules for the skills"; `perf-probes/unboxing-slice3/REPORT.md`, sections 1 to 4 and decision 1; `perf-probes/unboxing-slice2/REPORT.md`, section 2, item 4, and its fact 5; `perf-probes/unboxing-plan/PLAN.md`, sections 2, 4 and 6; `reviews/array-design-decisions-2026-12-12.md`, sections 0, 1.6, 2, 3, 6, 8, 9 and 10; `reviews/array-store-memory-model-2026-12-13.md`, sections 1 and 2.2; review-queue item 661; `coordinator/BOOT.md`.
 - The code, at `5f0e12f1b2`: `runtimeSystem/InstantiatingClassloader.java`; `runtimeSystem/Instantiater.java`; `runtimeSystem/Transaction.java`; `compiler/runtimeValues/FortressArrayStore.java`; `compiler/codegen/ManglingClassWriter.java`; `compiler/codegen/CodeGen.java`; `compiler/OverloadSet.java`; `compiler/optimization/Unbox.java`; `ProjectFortress/LibraryBuiltin/NativeArray.fss`; `Library/FortressLibrary.fss`.

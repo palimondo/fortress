@@ -2,9 +2,9 @@
 """errors.py <tsv-out> <run.out>... : every distinct error the checker printed in a set of
 runs, one row each, classified by kind.
 
-Reads the `@@SC ERR` lines of add-patch.py (one per error per stage per compilation unit)
-and the crash lines (`@@SC CRASH`, and `@@TC DECL-CRASH` of desugar-codegen's per-declaration
-check).  An error is identified by its location and its message with paths cut to the file
+Reads the `@@SC ERR` lines of CheckStages.java (one per error per stage per compilation unit)
+and the crash lines (`@@SC CRASH`, and `@@TC DECL-CRASH` where the check of one declaration
+died).  An error is identified by its location and its message with paths cut to the file
 name; the same error printed by two units, by both well-formedness passes, or by two runs
 (each run re-checks the twelve prelude apis) is counted once, as the gate's own total
 counts a set.  Writes one row per distinct error to <tsv-out>:
@@ -189,5 +189,5 @@ for u in sorted(mat):
 tot = collections.Counter()
 for u in mat: tot.update(mat[u])
 print("%-26s %s %6d" % ("all", " ".join("%6d" % tot[k] for k in KS), sum(tot.values())))
-print("\n## crashes (stage crashes caught by add-patch.py; declarations the checker crashed on)")
+print("\n## crashes (stages and declarations the checker crashed on)")
 for k, n in crashes.items(): print("%6d  %s" % (n, "\t".join(k)[:300]))

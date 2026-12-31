@@ -18,7 +18,8 @@ runs that take it in. Then a line for each run: how to run it, the test, and why
   step7       a program of ProjectFortress/tests/ again, on the compiled path, by step7-again.py beside this file
   NOT-A-TEST  a changed path that is no test file
   NO-RUN      a changed test file that no test reaches and that is still there: no run shows what it does
-Exit 0 if it printed only runs, 1 if there is a NOT-A-TEST or NO-RUN line: then the whole gate has to run."""
+Exit 0 if it printed only runs, 1 if there is a NOT-A-TEST or NO-RUN line: then these runs do not answer for the whole
+change. What else has to run is decided from the paths (runsAgain in ../../climb-batch-workflow.js)."""
 import os
 import re
 import subprocess
@@ -128,7 +129,7 @@ def main(argv):
             for r, reason in runs.items():
                 every.setdefault(r, reason or ('changed' if there else 'deleted'))
         elif not path.startswith('explorations/'):
-            bad.append(('NOT-A-TEST', path, 'the whole gate has to run'))
+            bad.append(('NOT-A-TEST', path, 'no test file'))
     for kind, t in sorted(every):
         print('%s\tProjectFortress/%s\t%s' % (kind, t, every[(kind, t)]))
     for line in bad:

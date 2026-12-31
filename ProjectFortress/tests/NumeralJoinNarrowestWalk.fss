@@ -1,4 +1,4 @@
-(* An if, case, typecase, label or try whose every result is a numeral gives the result that runs at the narrowest default that holds them all (inference.tex, section "A Numeral Whose Conversions Tie"). *)
+(* An if, case, typecase, label or try whose every result is a numeral gives the result that runs at the narrowest default that holds them all, and one whose results are tuples the numerals at each position at the narrowest default that holds those (inference.tex, section "A Numeral Whose Conversions Tie"). *)
 component NumeralJoinNarrowestWalk
 export Executable
 import List.{...}
@@ -15,6 +15,7 @@ pick(b: Boolean): Boolean = b
 object Boom extends UncheckedException end
 maybe(b: Boolean): () = if b then throw Boom end
 idg[\T\](x: T): T = x
+first[\S, T\](p: (S, T)): S = do (a, b) = p; a end
 
 run(): () = do
     c = pick(true)
@@ -59,8 +60,38 @@ run(): () = do
     assert(tn(l9[0]), "RR64 1.0", "an if of numerals as a comprehension's element")
     y10 = if c then 1 else 2 end
     assert(tn(y10), "ZZ32 1", "control: an if of two ZZ32 numerals")
+    y11 = if c then 1 elif s = "y" then 3000000000 else throw Boom end
+    assert(tn(y11), "ZZ64 1", "an if of two numerals beside a throw, which gives no value")
+    l4 = label l
+        if c then 1 elif s = "y" then 3000000000 else exit l with 0.5 end
+      end l
+    assert(tn(l4), "RR64 1.0", "a label whose body ends in an exit beside numerals")
     q: QQ = if c then 4 else 5.5 end
     assert(tn(q), "QQ 4", "control: an if of numerals at a declared QQ converts from the exact value")
+    (a1, b1) = if c then (1, 2) else (3000000000, 4) end
+    assert(tn(a1), "ZZ64 1", "the first position of two pairs of numerals")
+    assert(tn(b1), "ZZ32 2", "the second position of them, whose numerals are of one default")
+    (a2, b2) = if c then (1, s) else (0.5, s) end
+    assert(tn(a2), "RR64 1.0", "a numeral beside a typed value, with a radix-point numeral in the other pair")
+    (p3, b3) = typecase s of
+        String => ((1, 2), 3)
+        else => ((4, 3000000000), 0.5)
+      end
+    (a3, d3) = p3
+    assert(tn(a3), "ZZ32 1", "a pair in a pair of a typecase, its first position")
+    assert(tn(d3), "ZZ64 2", "its second position")
+    assert(tn(b3), "RR64 3.0", "the position beside it")
+    (a4, b4) = label l
+        if c then exit l with (1, 2) end
+        (if c then 5 else 3000000000 end, 6)
+      end l
+    assert(tn(a4), "ZZ64 1", "a label whose exit and body end in pairs, one with an if inside")
+    assert(tn(first(if c then (1, 2) else (3000000000, 4) end)), "ZZ64 1", "an if of two pairs at two type parameters")
+    (a5, b5) = idg(if c then (1, 2) else (3000000000, 4) end)
+    assert(tn(a5), "ZZ64 1", "an if of two pairs at one type parameter")
+    (a6, b6): (QQ, ZZ64) = if c then (1, 2) else (0.5, 3000000000) end
+    assert(tn(a6), "QQ 1", "control: an if of two pairs at declared types converts from the exact value")
+    assert(tn(b6), "ZZ64 2", "control: the second declared type")
 end
 
 end

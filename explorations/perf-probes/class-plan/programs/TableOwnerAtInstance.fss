@@ -1,0 +1,25 @@
+(* A generic method that an object inherits from a trait with two static parameters, at one argument for both, runs beside the object's own plain method of its name. *)
+component TableOwnerAtInstance
+export Executable
+
+trait Pair[\A, B\] end
+object PairOf[\A, B\] extends Pair[\A, B\] end
+
+trait Base[\A, B\]
+    dist[\K\](r: Pair[\A, K\], k: K): String = "Base.dist"
+end
+
+object Both[\T\] extends Base[\T, T\]
+    dist(r: Pair[\T, String\], k: String): String = "Both.dist"
+end
+
+through[\T\](b: Base[\T, T\], r: Pair[\T, ZZ32\]): String = b.dist[\ZZ32\](r, 3)
+atString[\T\](b: Base[\T, T\], r: Pair[\T, String\]): String = b.dist[\String\](r, "x")
+
+run(): () = do
+    assert(atString[\Boolean\](Both[\Boolean\], PairOf[\Boolean, String\]), "Both.dist", "at String")
+    assert(through[\Boolean\](Both[\Boolean\], PairOf[\Boolean, ZZ32\]), "Base.dist", "at ZZ32")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,38 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": true,
+ "purpose": "The coordinator weighs whom to send, and when nobody is needed.",
+ "moment": "6c7c2d5b-50f6",
+ "did": [
+  "0c0b1e23-9547",
+  "c081e972-66e7"
+ ],
+ "talk": [
+  "b624d798-d8b8",
+  "b734ea38-9e79.."
+ ],
+ "known": [
+  {
+   "id": "0cfc9161-c484",
+   "says": "Your brief to the three workers who went through the list this morning said that a line is settled only by evidence that the worker has opened, and that the line's own words are none."
+  }
+ ],
+ "reports": [
+  "ac9ec716d2d806a6f"
+ ],
+ "files": [
+  {
+   "path": "explorations/coordinator/HELD.md",
+   "lines": "35"
+  },
+  {
+   "path": "explorations/coordinator/HELD.md",
+   "lines": "43-44"
+  },
+  {
+   "path": "explorations/coordinator/HELD.md",
+   "lines": "53"
+  }
+ ]
+}

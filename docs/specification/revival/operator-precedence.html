@@ -755,8 +755,15 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t1' x='45.83' y='413.85'>SMALL<tspan x='74.52'>LESS-THAN</tspan><tspan x='122.34'>SIGN</tspan></text>
 <text class='t0' x='4.98' y='425.8'>U+FF1C</text>
 <text class='t1' x='45.83' y='425.8'>FULLWIDTH<tspan x='93.65'>LESS-THAN</tspan><tspan x='141.47'>SIGN</tspan></text></svg></div></div>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-checked-shift">Section I.1.24</a><!--nc--></span></p>
+<p id="p-0be52a1b" class="nb">On the integer types the Fortress standard libraries declare VERY MUCH LESS-THAN, <svg class="tx il" data-d="28" viewBox="-0.60 -0.60 14.48 7.03" width="1.448em" height="0.703em" fill="currentColor" style="vertical-align:-0.095em"><text class='t5' x='0' y='5.48'>≪</text></svg> (<code>&lt;&lt;&lt;</code>), as the checked shift of <a class="xref" href="lib-numbers-basic.html#sec-basic-integers">Section 33.2</a><!--nc-->, which answers an integer, not a boolean. It parses as a less-than operator all the same, so that a checked shift beside a comparison or another checked shift is written in parentheses, as <svg class="tx il" data-d="29" viewBox="-0.60 -0.60 57.49 11.16" width="5.749em" height="1.116em" fill="currentColor" style="vertical-align:-0.309em"><text class='t2' x='0' y='7.47'>(</text>
+<text class='t7' x='3.87' y='7.47'>x</text>
+<text class='t5' x='12.34' y='7.47'>≪</text>
+<text class='t7' x='28.39' y='7.47'>k</text>
+<text class='t2' x='33.89' y='7.47'>)<tspan x='40.53'>=</tspan></text>
+<text class='t7' x='51.04' y='7.47'>y</text></svg>. VERY MUCH GREATER-THAN, <svg class="tx il" data-d="30" viewBox="-0.60 -0.60 14.48 7.03" width="1.448em" height="0.703em" fill="currentColor" style="vertical-align:-0.095em"><text class='t5' x='0' y='5.48'>≫</text></svg> (<code>&gt;&gt;&gt;</code>), has no declaration in the Fortress standard libraries; the checked shift at a negative count shifts to the right.</p></aside>
 <p id="p-cc212dd7" class="nb">The following are greater-than operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-180d6b9f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="28" viewBox="4.38 12.52 422.00 402.13" width="42.200em" height="40.213em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+003E</text>
+<div class="fx nb" id="c-180d6b9f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="31" viewBox="4.38 12.52 422.00 402.13" width="42.200em" height="40.213em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+003E</text>
 <text class='t1' x='45.83' y='19.33'>GREATER-THAN<tspan x='108'>SIGN</tspan></text>
 <text class='t7' x='375.99' y='19.33'>></text>
 <text class='t0' x='395.92' y='19.33'>><tspan x='406.87'>GT</tspan><tspan x='4.98' y='31.28'>U+2265</tspan></text>
@@ -834,7 +841,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='413.85'>U+FF1E</text>
 <text class='t1' x='45.83' y='413.85'>FULLWIDTH<tspan x='93.65'>GREATER-THAN</tspan><tspan x='155.82'>SIGN</tspan></text></svg></div></div>
 <p id="p-d9c29fe2" class="nb">The following are miscellaneous plain comparison operators. They might not be mixed or chained and they are nonassociative.</p>
-<div class="fx nb" id="c-7a200e23" data-kind="code"><div class="fx-r"><svg class="tx" data-d="29" viewBox="4.38 11.70 410.04 260.92" width="41.004em" height="26.092em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+226E</text>
+<div class="fx nb" id="c-7a200e23" data-kind="code"><div class="fx-r"><svg class="tx" data-d="32" viewBox="4.38 11.70 410.04 260.92" width="41.004em" height="26.092em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+226E</text>
 <text class='t1' x='45.83' y='19.33'>NOT<tspan x='64.96'>LESS-THAN</tspan></text>
 <text class='t12' x='375.99' y='19.33'>≮</text>
 <text class='t0' x='395.92' y='19.33'>NLT<tspan x='4.98' y='31.28'>U+226F</tspan></text>
@@ -891,7 +898,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='271.81'>U+2AA5</text>
 <text class='t1' x='45.83' y='271.81'>GREATER-THAN<tspan x='108'>BESIDE</tspan><tspan x='141.47'>LESS-THAN</tspan></text></svg></div></div>
 <p id="p-78375c0a" class="nb">The following are not really comparison operators, but it is convenient to list them here because they also have lower precedence than any operator listed in Sections <a class="xref" href="#sec-precedence-multdivops">F.4.1</a><!--nc-->, <a class="xref" href="#sec-precedence-addsubops">F.4.2</a><!--nc-->, and <a class="xref" href="#sec-precedence-miscarithops">F.4.3</a><!--nc-->. They are left associative and they have the same precedence.</p>
-<div class="fx nb" id="c-f80b14af" data-kind="code"><div class="fx-r"><svg class="tx" data-d="30" viewBox="4.38 12.27 404.07 31.78" width="40.407em" height="3.178em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+0023</text>
+<div class="fx nb" id="c-f80b14af" data-kind="code"><div class="fx-r"><svg class="tx" data-d="33" viewBox="4.38 12.27 404.07 31.78" width="40.407em" height="3.178em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+0023</text>
 <text class='t1' x='45.83' y='19.33'>NUMBER<tspan x='79.3'>SIGN</tspan></text>
 <text class='t3' x='375.99' y='19.33'>#</text>
 <text class='t0' x='395.92' y='19.33'>#<tspan x='4.98' y='31.28'>U+003A</tspan></text>
@@ -905,7 +912,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <h3 id="s-set-comparison-operators" class="nb"><span class="num">F.5.3</span> Set Comparison Operators</h3>
 <p id="p-fb8120fe" class="nb">Every operator listed in this section has lower precedence than any operator listed in <a class="xref" href="#sec-precedence-setops">Section F.4.4</a><!--nc-->.</p>
 <p id="p-841aefb1" class="nb">The following are subset comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-52b022f3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="31" viewBox="4.38 12.52 445.91 186.94" width="44.591em" height="18.694em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2282</text>
+<div class="fx nb" id="c-52b022f3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="34" viewBox="4.38 12.52 445.91 186.94" width="44.591em" height="18.694em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2282</text>
 <text class='t1' x='45.83' y='19.33'>SUBSET<tspan x='79.3'>OF</tspan></text>
 <text class='t4' x='375.99' y='19.33'>⊂</text>
 <text class='t0' x='395.92' y='19.33'>SUBSET<tspan x='4.98' y='31.28'>U+2286</tspan></text>
@@ -942,7 +949,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='198.66'>U+2AD5</text>
 <text class='t1' x='45.83' y='198.66'>SUBSET<tspan x='79.3'>ABOVE</tspan><tspan x='108'>SUBSET</tspan></text></svg></div></div>
 <p id="p-05b74bb0" class="nb">The following are superset comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-771cb0f5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="32" viewBox="4.38 12.52 445.91 186.94" width="44.591em" height="18.694em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2283</text>
+<div class="fx nb" id="c-771cb0f5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="35" viewBox="4.38 12.52 445.91 186.94" width="44.591em" height="18.694em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2283</text>
 <text class='t1' x='45.83' y='19.33'>SUPERSET<tspan x='88.87'>OF</tspan></text>
 <text class='t4' x='375.99' y='19.33'>⊃</text>
 <text class='t0' x='395.92' y='19.33'>SUPSET<tspan x='4.98' y='31.28'>U+2287</tspan></text>
@@ -979,7 +986,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='198.66'>U+2AD6</text>
 <text class='t1' x='45.83' y='198.66'>SUPERSET<tspan x='88.87'>ABOVE</tspan><tspan x='117.56'>SUPERSET</tspan></text></svg></div></div>
 <p id="p-76e269e5" class="nb">The following are miscellaneous set comparison operators. They might not be mixed or chained and they are nonassociative.</p>
-<div class="fx nb" id="c-5c848b38" data-kind="code"><div class="fx-r"><svg class="tx" data-d="33" viewBox="4.38 11.81 445.91 92.01" width="44.591em" height="9.201em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2284</text>
+<div class="fx nb" id="c-5c848b38" data-kind="code"><div class="fx-r"><svg class="tx" data-d="36" viewBox="4.38 11.81 445.91 92.01" width="44.591em" height="9.201em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2284</text>
 <text class='t1' x='45.83' y='19.33'>NOT<tspan x='64.96'>A</tspan><tspan x='74.52'>SUBSET</tspan><tspan x='108'>OF</tspan></text>
 <text class='t4' x='375.99' y='19.33'>⊂</text><path class='nw' transform='translate(375.99 19.33) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t0' x='395.92' y='19.33'>NSUBSET<tspan x='4.98' y='31.28'>U+2285</tspan></text>
@@ -1004,7 +1011,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <h3 id="s-square-comparison-operators" class="nb"><span class="num">F.5.4</span> Square Comparison Operators</h3>
 <p id="p-50f86e5e" class="nb">Every operator listed in this section has lower precedence than any operator listed in <a class="xref" href="#sec-precedence-squareops">Section F.4.5</a><!--nc-->.</p>
 <p id="p-c46fffd5" class="nb">The following are square “image of” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-898595a4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="34" viewBox="4.38 12.52 451.89 32.48" width="45.189em" height="3.248em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+228F</text>
+<div class="fx nb" id="c-898595a4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="37" viewBox="4.38 12.52 451.89 32.48" width="45.189em" height="3.248em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+228F</text>
 <text class='t1' x='45.83' y='19.33'>SQUARE<tspan x='79.3'>IMAGE</tspan><tspan x='108'>OF</tspan></text>
 <text class='t5' x='375.99' y='19.33'></text>
 <text class='t0' x='395.92' y='19.33'>SQSUBSET<tspan x='4.98' y='31.28'>U+2291</tspan></text>
@@ -1013,7 +1020,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='395.92' y='31.28'>SQSUBSETEQ<tspan x='4.98' y='43.24'>U+22E4</tspan></text>
 <text class='t1' x='45.83' y='43.24'>SQUARE<tspan x='79.3'>IMAGE</tspan><tspan x='108'>OF</tspan><tspan x='122.34'>OR</tspan><tspan x='136.69'>NOT</tspan><tspan x='155.82'>EQUAL</tspan><tspan x='184.51'>TO</tspan></text></svg></div></div>
 <p id="p-20d2c881" class="nb">The following are square “original of” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-be0da30e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="35" viewBox="4.38 12.52 451.89 32.48" width="45.189em" height="3.248em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2290</text>
+<div class="fx nb" id="c-be0da30e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="38" viewBox="4.38 12.52 451.89 32.48" width="45.189em" height="3.248em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2290</text>
 <text class='t1' x='45.83' y='19.33'>SQUARE<tspan x='79.3'>ORIGINAL</tspan><tspan x='122.34'>OF</tspan></text>
 <text class='t5' x='375.99' y='19.33'></text>
 <text class='t0' x='395.92' y='19.33'>SQSUPSET<tspan x='4.98' y='31.28'>U+2292</tspan></text>
@@ -1022,7 +1029,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='395.92' y='31.28'>SQSUPSETEQ<tspan x='4.98' y='43.24'>U+22E5</tspan></text>
 <text class='t1' x='45.83' y='43.24'>SQUARE<tspan x='79.3'>ORIGINAL</tspan><tspan x='122.34'>OF</tspan><tspan x='136.69'>OR</tspan><tspan x='151.03'>NOT</tspan><tspan x='170.16'>EQUAL</tspan><tspan x='198.85'>TO</tspan></text></svg></div></div>
 <p id="p-b08a34c9" class="nb">The following are miscellaneous square comparison operators. They might not be mixed or chained and they are nonassociative.</p>
-<div class="fx nb" id="c-df3b55be" data-kind="code"><div class="fx-r"><svg class="tx" data-d="36" viewBox="4.38 11.81 379.96 22.01" width="37.996em" height="2.201em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22E2</text>
+<div class="fx nb" id="c-df3b55be" data-kind="code"><div class="fx-r"><svg class="tx" data-d="39" viewBox="4.38 11.81 379.96 22.01" width="37.996em" height="2.201em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22E2</text>
 <text class='t1' x='45.83' y='19.33'>NOT<tspan x='64.96'>SQUARE</tspan><tspan x='98.43'>IMAGE</tspan><tspan x='127.12'>OF</tspan><tspan x='141.47'>OR</tspan><tspan x='155.82'>EQUAL</tspan><tspan x='184.51'>TO</tspan></text>
 <text class='t4' x='375.99' y='19.33'></text><path class='nw' transform='translate(375.99 19.33) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t0' x='4.98' y='31.28'>U+22E3</text>
@@ -1033,7 +1040,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <h3 id="s-curly-comparison-operators" class="nb"><span class="num">F.5.5</span> Curly Comparison Operators</h3>
 <p id="p-a1cdb16c" class="nb">Every operator listed in this section has lower precedence than any operator listed in <a class="xref" href="#sec-precedence-curlyops">Section F.4.6</a><!--nc-->.</p>
 <p id="p-a90788f9" class="nb">The following are curly “precedes” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-e6c69c3a" data-kind="code"><div class="fx-r"><svg class="tx" data-d="37" viewBox="4.38 12.52 439.93 151.07" width="43.993em" height="15.107em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+227A</text>
+<div class="fx nb" id="c-e6c69c3a" data-kind="code"><div class="fx-r"><svg class="tx" data-d="40" viewBox="4.38 12.52 439.93 151.07" width="43.993em" height="15.107em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+227A</text>
 <text class='t1' x='45.83' y='19.33'>PRECEDES</text>
 <text class='t4' x='375.99' y='19.33'>≺</text>
 <text class='t0' x='395.92' y='19.33'>PREC<tspan x='4.98' y='31.28'>U+227C</tspan></text>
@@ -1065,7 +1072,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='162.79'>U+2ABB</text>
 <text class='t1' x='45.83' y='162.79'>DOUBLE<tspan x='79.3'>PRECEDES</tspan></text></svg></div></div>
 <p id="p-2c90d57b" class="nb">The following are curly “succeeds” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-3cae39b5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="38" viewBox="4.38 12.52 439.93 151.07" width="43.993em" height="15.107em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+227B</text>
+<div class="fx nb" id="c-3cae39b5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="41" viewBox="4.38 12.52 439.93 151.07" width="43.993em" height="15.107em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+227B</text>
 <text class='t1' x='45.83' y='19.33'>SUCCEEDS</text>
 <text class='t4' x='375.99' y='19.33'></text>
 <text class='t0' x='395.92' y='19.33'>SUCC<tspan x='4.98' y='31.28'>U+227D</tspan></text>
@@ -1097,7 +1104,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='162.79'>U+2ABC</text>
 <text class='t1' x='45.83' y='162.79'>DOUBLE<tspan x='79.3'>SUCCEEDS</tspan></text></svg></div></div>
 <p id="p-4d8d5ad9" class="nb">The following are miscellaneous curly comparison operators. They might not be mixed or chained and they are nonassociative.</p>
-<div class="fx nb" id="c-08e9ac83" data-kind="code"><div class="fx-r"><svg class="tx" data-d="39" viewBox="4.38 11.70 422.00 46.03" width="42.200em" height="4.603em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2280</text>
+<div class="fx nb" id="c-08e9ac83" data-kind="code"><div class="fx-r"><svg class="tx" data-d="42" viewBox="4.38 11.70 422.00 46.03" width="42.200em" height="4.603em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2280</text>
 <text class='t1' x='45.83' y='19.33'>DOES<tspan x='69.74'>NOT</tspan><tspan x='88.87'>PRECEDE</tspan></text>
 <text class='t12' x='375.99' y='19.33'>⊀</text>
 <text class='t0' x='395.92' y='19.33'>NPREC<tspan x='4.98' y='31.28'>U+2281</tspan></text>
@@ -1115,21 +1122,21 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <section class="sec" data-num="F.5.6" data-title="Triangular Comparison Operators">
 <h3 id="s-triangular-comparison-operators" class="nb"><span class="num">F.5.6</span> Triangular Comparison Operators</h3>
 <p id="p-584e4c56" class="nb">The following are triangular “subgroup” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-c44d8ccc" data-kind="code"><div class="fx-r"><svg class="tx" data-d="40" viewBox="4.38 12.52 379.96 20.72" width="37.996em" height="2.072em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22B2</text>
+<div class="fx nb" id="c-c44d8ccc" data-kind="code"><div class="fx-r"><svg class="tx" data-d="43" viewBox="4.38 12.52 379.96 20.72" width="37.996em" height="2.072em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22B2</text>
 <text class='t1' x='45.83' y='19.33'>NORMAL<tspan x='79.3'>SUBGROUP</tspan><tspan x='122.34'>OF</tspan></text>
 <text class='t5' x='375.99' y='19.33'></text>
 <text class='t0' x='4.98' y='31.28'>U+22B4</text>
 <text class='t1' x='45.83' y='31.28'>NORMAL<tspan x='79.3'>SUBGROUP</tspan><tspan x='122.34'>OF</tspan><tspan x='136.69'>OR</tspan><tspan x='151.03'>EQUAL</tspan><tspan x='179.73'>TO</tspan></text>
 <text class='t5' x='375.99' y='31.28'></text></svg></div></div>
 <p id="p-167e6be8" class="nb">The following are triangular “contains as subgroup” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-06320ee4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="41" viewBox="4.38 12.52 379.96 20.72" width="37.996em" height="2.072em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22B3</text>
+<div class="fx nb" id="c-06320ee4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="44" viewBox="4.38 12.52 379.96 20.72" width="37.996em" height="2.072em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22B3</text>
 <text class='t1' x='45.83' y='19.33'>CONTAINS<tspan x='88.87'>AS</tspan><tspan x='103.21'>NORMAL</tspan><tspan x='136.69'>SUBGROUP</tspan></text>
 <text class='t5' x='375.99' y='19.33'></text>
 <text class='t0' x='4.98' y='31.28'>U+22B5</text>
 <text class='t1' x='45.83' y='31.28'>CONTAINS<tspan x='88.87'>AS</tspan><tspan x='103.21'>NORMAL</tspan><tspan x='136.69'>SUBGROUP</tspan><tspan x='179.73'>OR</tspan><tspan x='194.07'>EQUAL</tspan><tspan x='222.76'>TO</tspan></text>
 <text class='t5' x='375.99' y='31.28'></text></svg></div></div>
 <p id="p-929f32dd" class="nb">The following are miscellaneous triangular comparison operators. They might not be mixed or chained and they are nonassociative.</p>
-<div class="fx nb" id="c-495dbb47" data-kind="code"><div class="fx-r"><svg class="tx" data-d="42" viewBox="4.38 11.70 379.96 47.11" width="37.996em" height="4.711em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22EA</text>
+<div class="fx nb" id="c-495dbb47" data-kind="code"><div class="fx-r"><svg class="tx" data-d="45" viewBox="4.38 11.70 379.96 47.11" width="37.996em" height="4.711em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22EA</text>
 <text class='t1' x='45.83' y='19.33'>NOT<tspan x='64.96'>NORMAL</tspan><tspan x='98.43'>SUBGROUP</tspan><tspan x='141.47'>OF</tspan></text>
 <text class='t12' x='375.99' y='19.33'></text>
 <text class='t0' x='4.98' y='31.28'>U+22EB</text>
@@ -1145,7 +1152,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <section class="sec" data-num="F.5.7" data-title="Chickenfoot Comparison Operators">
 <h3 id="s-chickenfoot-comparison-operators" class="nb"><span class="num">F.5.7</span> Chickenfoot Comparison Operators</h3>
 <p id="p-6df8d2cb" class="nb">The following are chickenfoot “smaller than” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-84957ec4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="43" viewBox="4.38 12.52 445.91 20.82" width="44.591em" height="2.082em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2AAA</text>
+<div class="fx nb" id="c-84957ec4" data-kind="code"><div class="fx-r"><svg class="tx" data-d="46" viewBox="4.38 12.52 445.91 20.82" width="44.591em" height="2.082em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2AAA</text>
 <text class='t1' x='45.83' y='19.33'>SMALLER<tspan x='84.08'>THAN</tspan></text>
 <text class='t7' x='375.99' y='19.33'>&lt;</text>
 <text class='t4' x='377.1' y='19.33'>−</text>
@@ -1154,7 +1161,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t4' x='375.99' y='31.28'>≤<tspan x='377.1' y='30.61'>−</tspan></text>
 <text class='t0' x='395.92' y='31.28'>SMALLEREQ</text></svg></div></div>
 <p id="p-60ca165c" class="nb">The following are chickenfoot “larger than” comparison operators. They may be mixed and chained with each other and with equivalence operators (see <a class="xref" href="#sec-precedence-equivops">Section F.5.1</a><!--nc-->).</p>
-<div class="fx nb" id="c-4dea5b6e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="44" viewBox="4.38 12.52 439.93 20.82" width="43.993em" height="2.082em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2AAB</text>
+<div class="fx nb" id="c-4dea5b6e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="47" viewBox="4.38 12.52 439.93 20.82" width="43.993em" height="2.082em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2AAB</text>
 <text class='t1' x='45.83' y='19.33'>LARGER<tspan x='79.3'>THAN</tspan></text>
 <text class='t4' x='375.99' y='19.33'>−</text>
 <text class='t7' x='377.1' y='19.33'>></text>
@@ -1166,7 +1173,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <section class="sec" data-num="F.5.8" data-title="Miscellaneous Relational Operators">
 <h3 id="s-miscellaneous-relational-operators" class="nb"><span class="num">F.5.8</span> Miscellaneous Relational Operators</h3>
 <p id="p-a14f8b23" class="nb">The following operators are considered to be relational operators, having higher precedence than certain boolean operators, as described in a later section. They are nonassociative.</p>
-<div class="fx nb" id="c-531648f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="45" viewBox="4.38 12.52 439.93 234.76" width="43.993em" height="23.476em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2208</text>
+<div class="fx nb" id="c-531648f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="48" viewBox="4.38 12.52 439.93 234.76" width="43.993em" height="23.476em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2208</text>
 <text class='t1' x='45.83' y='19.33'>ELEMENT<tspan x='84.08'>OF</tspan></text>
 <text class='t4' x='375.99' y='19.33'>∈</text>
 <text class='t0' x='395.92' y='19.33'>IN<tspan x='4.98' y='31.28'>U+2209</tspan></text>
@@ -1231,7 +1238,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <h2 id="s-boolean-operators" class="nb"><span class="num">F.6</span> Boolean Operators</h2>
 <p id="p-e21b93a1" class="nb">Every operator listed in this section has lower precedence than any operator listed in <a class="xref" href="#sec-precedence-relops">Section F.5</a><!--nc-->.</p>
 <p id="p-282db0b0" class="nb">The following are the boolean conjunction operators. They are left associative.</p>
-<div class="fx nb" id="c-85847e75" data-kind="code"><div class="fx-r"><svg class="tx" data-d="46" viewBox="4.38 12.52 410.04 103.25" width="41.004em" height="10.325em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2227</text>
+<div class="fx nb" id="c-85847e75" data-kind="code"><div class="fx-r"><svg class="tx" data-d="49" viewBox="4.38 12.52 410.04 103.25" width="41.004em" height="10.325em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2227</text>
 <text class='t1' x='45.83' y='19.33'>LOGICAL<tspan x='84.08'>AND</tspan></text>
 <text class='t4' x='375.99' y='19.33'>∧</text>
 <text class='t0' x='395.92' y='19.33'>AND<tspan x='4.98' y='31.28'>U+27D1</tspan></text>
@@ -1254,7 +1261,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t0' x='4.98' y='114.97'>U+2A60</text>
 <text class='t1' x='45.83' y='114.97'>LOGICAL<tspan x='84.08'>AND</tspan><tspan x='103.21'>WITH</tspan><tspan x='127.12'>DOUBLE</tspan><tspan x='160.6'>UNDERBAR</tspan></text></svg></div></div>
 <p id="p-4b8f718a" class="nb">The following are the boolean disjunction operators. They are left associative.</p>
-<div class="fx nb" id="c-edf52b26" data-kind="code"><div class="fx-r"><svg class="tx" data-d="47" viewBox="4.38 12.52 404.07 91.30" width="40.407em" height="9.130em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2228</text>
+<div class="fx nb" id="c-edf52b26" data-kind="code"><div class="fx-r"><svg class="tx" data-d="50" viewBox="4.38 12.52 404.07 91.30" width="40.407em" height="9.130em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2228</text>
 <text class='t1' x='45.83' y='19.33'>LOGICAL<tspan x='84.08'>OR</tspan></text>
 <text class='t4' x='375.99' y='19.33'>∨</text>
 <text class='t0' x='395.92' y='19.33'>OR<tspan x='4.98' y='31.28'>U+2A52</tspan></text>
@@ -1276,7 +1283,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <text class='t1' x='45.83' y='103.01'>LOGICAL<tspan x='84.08'>OR</tspan><tspan x='98.43'>WITH</tspan><tspan x='122.34'>DOUBLE</tspan><tspan x='155.82'>UNDERBAR</tspan></text></svg></div></div>
 <p id="p-1360f3cd" class="nb">They each have lower precedence than any of the boolean conjunction operators.</p>
 <p id="p-88c6580c" class="nb">The following are miscellaneous boolean operators that are nonassociative.</p>
-<div class="fx nb" id="c-2e1813d3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="48" viewBox="4.38 12.52 450.89 43.48" width="45.089em" height="4.348em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2192</text>
+<div class="fx nb" id="c-2e1813d3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="51" viewBox="4.38 12.52 450.89 43.48" width="45.089em" height="4.348em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+2192</text>
 <text class='t1' x='45.83' y='19.33'>RIGHTWARDS<tspan x='98.43'>ARROW</tspan></text>
 <text class='t4' x='375.99' y='19.33'>→</text>
 <text class='t0' x='395.92' y='19.33'>-><tspan x='412.85'>IMPLIES</tspan><tspan x='4.98' y='31.28'>U+2194</tspan></text>
@@ -1290,7 +1297,7 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <rect x='375.99' y='48.06' height='.4' width='6.64'/>
 <text class='t4' x='375.99' y='55.19'>∨</text></svg></div></div>
 <p id="p-4429ce6d" class="nb">The following is a miscellaneous boolean operator that is left associative.</p>
-<div class="fx nb" id="c-1e96aad3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="49" viewBox="4.38 11.83 378.30 10.03" width="37.830em" height="1.003em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22BB</text>
+<div class="fx nb" id="c-1e96aad3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="52" viewBox="4.38 11.83 378.30 10.03" width="37.830em" height="1.003em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+22BB</text>
 <text class='t1' x='45.83' y='19.33'>XOR</text>
 <text class='t5' x='375.99' y='19.33'></text></svg></div></div>
 </section>
@@ -1298,11 +1305,11 @@ svg.tx text.t13{font-family:cmsy8;font-size:7.97px}
 <h2 id="s-other-operators" class="nb"><span class="num">F.7</span> Other Operators</h2>
 <p id="p-86bc7077" class="nb">All the operators listed in this section are nonassociative.</p>
 <p id="p-2d47c390" class="nb">As specified in <a class="xref" href="operators.html#sec-operator-precedence">Section 16.2</a><!--nc-->, the following operator has higher precedence than any other operator.</p>
-<div class="fx nb" id="c-0149a5a8" data-kind="code"><div class="fx-r"><svg class="tx" data-d="50" viewBox="4.38 12.13 398.09 8.00" width="39.809em" height="0.800em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+005E</text>
+<div class="fx nb" id="c-0149a5a8" data-kind="code"><div class="fx-r"><svg class="tx" data-d="53" viewBox="4.38 12.13 398.09 8.00" width="39.809em" height="0.800em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+005E</text>
 <text class='t1' x='45.83' y='19.33'>CIRCUMFLEX<tspan x='98.43'>ACCENT</tspan></text>
 <text class='t0' x='375.99' y='19.33'>ˆ<tspan x='395.92'>ˆ</tspan></text></svg></div></div>
 <p id="p-68b5cbab" class="nb">Each of the following operators has no defined precedence relationships to any of the other operators listed in this appendix.</p>
-<div class="fx nb" id="c-b10cd059" data-kind="code"><div class="fx-r"><svg class="tx" data-d="51" viewBox="4.38 12.00 504.69 6416.11" width="50.469em" height="641.611em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+0021</text>
+<div class="fx nb" id="c-b10cd059" data-kind="code"><div class="fx-r"><svg class="tx" data-d="54" viewBox="4.38 12.00 504.69 6416.11" width="50.469em" height="641.611em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>U+0021</text>
 <text class='t1' x='45.83' y='19.33'>EXCLAMATION<tspan x='103.21'>MARK</tspan></text>
 <text class='t3' x='375.99' y='19.33'>!</text>
 <text class='t0' x='395.92' y='19.33'>!<tspan x='4.98' y='31.28'>U+0024</tspan></text>

@@ -1,0 +1,14 @@
+(* A bool static parameter is an expression of type Boolean; trait-parameters.tex, section "Bool Parameters". *)
+component XXXBoolParameterAsValueCompiled
+export Executable
+
+on[\bool b\](): Boolean = b
+
+run(): () = do
+    println("REACHED")
+    assert(on[\true\](), "at true")
+    assert(NOT on[\false\](), "at false")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,4 @@
+# A call on an object that its override's overridden method and its own narrower one both take is refused as ambiguous.
+tests=XXXOverrideBesideOwnNarrower
+compile
+compile_err_contains=Ambiguous method invocation Narrow.kind

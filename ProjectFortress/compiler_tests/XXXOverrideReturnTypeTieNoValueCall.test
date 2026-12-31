@@ -1,4 +1,3 @@
 tests=OverrideReturnTypeTieNoValueCall
 compile
-compile_err_contains=Ambiguous call to function println
-compile_err_does_not_contain=the return type of the overriding declaration
+compile_err_matches=(?s).*the return type of the overriding declaration.*Ambiguous call to function println.*has 2 errors\\.\\s*

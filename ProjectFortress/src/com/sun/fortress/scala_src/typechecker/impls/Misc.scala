@@ -265,23 +265,42 @@ trait Misc { self: STypeChecker with Common with Functionals =>
   }
 
   // The type that a clause gives a value of the selector's type: the lower of
-  // the two where one lies below the other, else their intersection.  self is
-  // read with the types that its trait's comprises clause lists.
+  // the two where one type says all that both say, else their intersection.
   private def met(clause: Type, selector: Type): Type =
-    normalize(if (isSubtype(clause, analyzer.removeSelf(selector))) clause
-              else if (heldBelow(selector, clause)) selector
-              else NF.makeIntersectionType(clause, selector))
+    normalize(lower(clause, selector).getOrElse(NF.makeIntersectionType(clause, selector)))
+
+  // The one type, with a class, that says all that the clause's and the
+  // selector's say of a value: the lower of the two, the clause's above a
+  // conditional's union of no more traits (saysAll), or, of two tuple types of
+  // one size, the tuple of such a type for each element.  self is read with
+  // the types that its trait's comprises clause lists.
+  private def lower(clause: Type, selector: Type): Option[Type] =
+    if (isSubtype(clause, analyzer.removeSelf(selector))) Some(clause)
+    else if (heldBelow(selector, clause)) Some(selector)
+    else (clause, selector) match {
+      case (_, u: UnionType) if saysAll(clause, u) => Some(clause)
+      case (STupleType(_, cs, None, _), STupleType(_, ss, None, _)) if cs.length > 1 && cs.length == ss.length =>
+        val es = cs.zip(ss).map { case (c, s) => lower(c, s).getOrElse(return None) }
+        Some(NF.makeTupleType(NU.getSpan(clause), toJavaList(es)))
+      case _ => None
+    }
 
   // Whether the selector's type lies below the clause's and is one at which
   // the code generator holds the clause's name (CodeGen.clauseNameType): that
-  // of a trait, an object, a type variable or self, the clause's own, or a
-  // tuple of them.  No method is called on a union, so a conditional's keeps
-  // the intersection, which has the clause's methods.
-  private def heldBelow(selector: Type, clause: Type): Boolean = (selector, clause) match {
-    case (STupleType(_, ss, None, _), STupleType(_, cs, None, _)) =>
-      ss.length > 1 && ss.length == cs.length && ss.zip(cs).forall { case (s, c) => heldBelow(s, c) }
-    case (_: TraitType | _: VarType | _: TraitSelfType, _) => isSubtype(selector, clause)
+  // of a trait, an object, a type variable or self, or the clause's own.
+  private def heldBelow(selector: Type, clause: Type): Boolean = selector match {
+    case _: TraitType | _: VarType | _: TraitSelfType => isSubtype(selector, clause)
     case _ => isSubtype(selector, clause) && isSubtype(clause, selector)
+  }
+
+  // Whether the clause's type lies above each type of the union, on which no
+  // method is called, and below each trait that they all extend.
+  private def saysAll(clause: Type, union: UnionType): Boolean = {
+    val ts = disjuncts(union).toList
+    ts.forall(isSubtype(_, clause)) && (ts.head match {
+      case t: TraitType => analyzer.ancestors(t).forall(a => !ts.forall(isSubtype(_, a)) || isSubtype(clause, a))
+      case _ => false
+    })
   }
 
   def getBoundIdWithType(p : (PatternBinding, Type)): (Type, List[(Id, Type)]) = {
@@ -397,7 +416,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val (checkedObj, best, callType) =
         checkDottedCall(expr, obj, field, Nil, EF.makeVoidLiteralExpr(span), expected,
                         DottedKind.Getter).getOrElse(return expr)
-      SFieldRef(SExprInfo(span, parens, Some(callType)), checkedObj, field, Some(best.arrow))
+      SFieldRef(SExprInfo(span, parens, Some(callType)), checkedObj, field,
+                Some(chosenMethod(best.fnl.get.asInstanceOf[Method], field, best.arrow, None)))
     }
 
     //ToDo: Why isn't this a Decl?
@@ -737,20 +757,20 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         case _ => None
       }
       val checkedClauses = clauses.map(checkClause(_,checkedType,expected,rebound))
+      val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
       val clauseTypes =
         checkedClauses.map(c => getType(c.getBody).getOrElse(return expr))
-      val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
 
-      // Build a union type of all clauses and else.
+      // The type is the join of the types of all clauses and else.
       val allTypes = checkedElse.map(getType(_).getOrElse(return expr)) match {
         case Some(t) => Set(clauseTypes:_*) + t
         case _ => Set(clauseTypes:_*)
       }
-      val unionType = NF.makeUnionType(toJavaSet(allTypes))
+      val typecaseType = normalize(analyzer.join(allTypes))
 
       // TODO: A nonexhaustive typecase is an error.
 
-      STypecase(SExprInfo(span, paren, Some(unionType)),
+      STypecase(SExprInfo(span, paren, Some(typecaseType)),
                 checkedExpr,
                 checkedClauses,
                 checkedElse)
@@ -855,9 +875,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       // the resulting type is the join of the try block and the catches; the
       // finally block must have type () (try.tex, "Try Expressions"); the try
       // block and each catch clause have the try's expected type
-      var allTypes = List[Type]()
       val newBody = checkExpr(body, expected).asInstanceOf[Block]
-              allTypes ::= getType(newBody).getOrElse(return expr)
       val newCatch = catchC match {
         case Some(SCatch(info, name, clauses)) =>
           val newClauses =
@@ -878,16 +896,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                             val newB = newChecker.checkExpr(b, expected).asInstanceOf[Block]
                             SCatchClause(i, t, newB)
                           })
-          val newC = SCatch(info, name, newClauses)
-          // Gather all the types of the catch clauses
-          val clauseTypes =
-              newClauses.map(_ match {
-                             case SCatchClause(_,_,b) =>
-                               getType(b).getOrElse(return expr)
-                            })
-          // resulting type is the join of those types
-          allTypes ::= self.analyzer.join(clauseTypes)
-          Some(newC)
+          Some(SCatch(info, name, newClauses))
         case None => None
       }
       val newFinally = finallyC match {
@@ -896,7 +905,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           Some(newB)
         case None => None
       }
-      val newTy = Some(self.analyzer.join(allTypes))
+      // each part is checked before the first without a type ends the try's check
+      val bodyType = getType(newBody).getOrElse(return expr)
+      val catchType = newCatch.map(c => self.analyzer.join(toListFromImmutable(c.getClauses).map(cl => getType(cl.getBody).getOrElse(return expr))))
+      val newTy = Some(self.analyzer.join(catchType.toList ::: List(bodyType)))
       STry(SExprInfo(span, paren, newTy), newBody, newCatch, forbidC, newFinally)
     }
 

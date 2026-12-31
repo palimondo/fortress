@@ -1,0 +1,7 @@
+component MaybeApi
+import FortressLibrary.{...} except { Maybe }
+export MaybeApi
+trait Maybe
+    sure(): String = "sure"
+end
+end

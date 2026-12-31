@@ -1,0 +1,16 @@
+(* A function whose result type lies below the type of the value beside it. *)
+component GiveNarrower
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+
+round(x: ZZ32): Circle = Circle
+
+give[\T, U\](f: T -> U, y: U): U = y
+
+call(s: Shape): Shape = give(round, s)
+
+run(): () = println("compiled")
+
+end

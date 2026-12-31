@@ -1,0 +1,5 @@
+# A subtrait's more specific methods, which no api declares, are chosen by the argument on an object of another component.
+tests=UnexportedMethodsOfSubtrait
+link
+run
+run_out_contains=PASS

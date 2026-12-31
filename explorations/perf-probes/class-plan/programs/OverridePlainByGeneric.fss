@@ -1,0 +1,37 @@
+(* A generic method with the modifier override, over a plain one: in an object, and in a trait that an object lists second, with a plain one more specific than both beside. *)
+component OverridePlainByGeneric
+export Executable
+
+trait A
+    g(x: ZZ32): String = "A.g"
+    k(self, x: String): String = "A.k"
+    h[\U extends Object\](x: U): String = "A.h"
+end
+
+trait Other end
+
+object B extends A
+    override g[\U extends Object\](x: U): String = "B.g"
+    override k[\U extends Object\](self, x: U): String = "B.k"
+end
+
+trait C extends A
+    override g[\U extends Object\](x: U): String = "C.g"
+    override k[\U extends Object\](self, x: U): String = "C.k"
+    h(x: String): String = "C.h"
+end
+object First extends { C, Other } end
+object Second extends { Other, C } end
+
+show(a: A): String = a.g(3) || " " || k(a, "s") || " " || a.h[\Object\]("s") || " " || a.h[\ZZ32\](3)
+
+run(): () = do
+    println("REACHED")
+    assert(show(B), "B.g B.k A.h A.h", "in the object")
+    assert(show(First), "C.g C.k C.h A.h", "in a trait listed first")
+    assert(show(Second), "C.g C.k C.h A.h", "in a trait listed second")
+    assert(B.g(3) || Second.g(3) || Second.g("s"), "B.gC.gC.g", "at the objects' own types")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,12 @@
+(* Under walk, the types of a declaration are set against the Java types of its helper also where walk answers the helper with an operation of its own. *)
+component NativeHelperOwnOperationMisfitWalk
+export Executable
+
+trait Shape end
+object Dot extends Shape end
+
+same(x: Shape, y: Shape): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+
+run(): () = println(same(Dot, Dot))
+
+end

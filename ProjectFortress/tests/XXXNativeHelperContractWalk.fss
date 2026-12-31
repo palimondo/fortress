@@ -1,0 +1,9 @@
+(* Under walk, a native binding checks its contract and runs its helper. *)
+component XXXNativeHelperContractWalk
+export Executable
+
+neg(x: ZZ32): ZZ32 requires { x > 0 } = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+
+run(): () = assert(neg(5), -5, "neg(5)")
+
+end

@@ -1,0 +1,18 @@
+component SkPair32
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+tn(x: RR32): String = "RR32 " || x
+same[\S extends Any\](x: S, p: (S, String)): S = x
+swap[\S extends Any\](x: S, p: (S, String)): S = do (a, b) = p; a end
+run(): () = do
+    k: ZZ32 = 1
+    r: RR32 = 0.5
+    n: ZZ64 = 5
+    println("1 " || tn(same(r, if k = 1 then (0.1, "a") else (2, "b") end)))
+    println("2 " || tn(swap(n, if k = 1 then (1, "a") else (2, "b") end)))
+    println("3 " || tn(swap(k, if k = 1 then (1, "a") else (3000000000, "b") end)))
+    println("4 " || tn(swap(1, if k = 1 then (1, "a") else (0.5, "b") end)))
+end
+end

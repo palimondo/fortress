@@ -14,7 +14,6 @@ package com.sun.fortress.compiler;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 
 import java.io.Serializable;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -31,13 +30,8 @@ import org.objectweb.asm.Type;
 import com.sun.fortress.compiler.codegen.FnNameInfo;
 import com.sun.fortress.compiler.environments.TopLevelEnvGen;
 import com.sun.fortress.compiler.index.Functional;
-import com.sun.fortress.compiler.runtimeValues.FortressArrayStore;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedReader;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedWriter;
-import com.sun.fortress.compiler.runtimeValues.FortressRR64ArrayStore;
-import com.sun.fortress.compiler.runtimeValues.FZZ;
-import com.sun.fortress.compiler.runtimeValues.FZZ32Vector;
-import com.sun.fortress.compiler.runtimeValues.FStringVector;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.AnyType;
@@ -52,8 +46,6 @@ import com.sun.fortress.nodes.BoolUnaryOp;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.DimArg;
 import com.sun.fortress.nodes.Fixity;
-import com.sun.fortress.nodes.FnDecl;
-import com.sun.fortress.nodes.FnHeader;
 import com.sun.fortress.nodes.FunctionalRef;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
@@ -70,6 +62,7 @@ import com.sun.fortress.nodes.KindNat;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindUnit;
+import com.sun.fortress.nodes.NativeHelper;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeAbstractVisitor;
 import com.sun.fortress.nodes.Op;
@@ -94,6 +87,7 @@ import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.BATree;
@@ -114,15 +108,6 @@ public class NamingCzar {
 
     public static final String COERCION_NAME = "coerce";
     public static final String LIFTED_COERCION_PREFIX = COERCION_NAME + Naming.GENERATED;
-
-    /**
-     * The springboard's name and descriptor: the static method of an executable component's
-     * class that starts the task pool and calls the component's run, which the code generator
-     * writes (CodeGen.generateMainMethod) and MainWrapper calls.  No Fortress function has
-     * the descriptor: a compiled function answers an object, FVoid for ().
-     */
-    public static final String SPRINGBOARD_NAME = "main";
-    public static final String SPRINGBOARD_DESC = "()V";
 
     /**
      * For use in equality testing only; do not incorporate this node
@@ -146,6 +131,8 @@ public class NamingCzar {
     public static final String SINGLETON_FIELD_NAME = "ONLY";
 
     public static final String springBoard = "$DefaultTraitMethods";
+    /** Of a trait's class name, the interface with the methods that the trait's api does not declare (ClassPlan.interfaceEntries). */
+    public static final String unexportedMethods = "$UnexportedMethods";
     public static final String make = "make";
 
     public static final String cache = ProjectProperties.BYTECODE_CACHE_DIR + "/";
@@ -199,7 +186,7 @@ public class NamingCzar {
     public static final String internalSingleton  = internalObject;
     public static final String internalClass      = org.objectweb.asm.Type.getInternalName(Class.class);
 
-    // If you change these, you may also need to change items in file nativeInterface/FortressMethodAdapter.java
+    // If you change these, you may also need to change items in file NativeTypes.java
     public static final String descFloat         = org.objectweb.asm.Type.getDescriptor(float.class);
     public static final String descInt           = org.objectweb.asm.Type.getDescriptor(int.class);
     public static final String descDouble        = org.objectweb.asm.Type.getDescriptor(double.class);
@@ -306,95 +293,6 @@ public class NamingCzar {
         return fortLib;
     }
 
-    static APIName anyLib =
-        NodeFactory.makeAPIName(span, WellKnownNames.anyTypeLibrary());
-
-    public static boolean jvmTypeExtendsAny(String jvmArgType ) {
-        if (jvmArgType.startsWith("L")) {
-            String class_desc = Useful.substring(jvmArgType, 1, -1);
-            class_desc = Useful.replace(class_desc, "/", "."); // Leave $ alone for inner classes.
-            try {
-                Class cl = Class.forName(class_desc);
-                if (fortress.AnyType.Any.class.isAssignableFrom(cl)) {
-                    // If so, this is a fortress implementation type, allowed to flow through unmolested.
-                    return true;
-                }
-            } catch (ClassNotFoundException e) {
-                // Ignore error, report by other route below.
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Given an ASM Type t from foreign Java, what is the corresponding type
-     * in Fortress (expressed as an AST Type node)?
-     *
-     * If it is not defined in the current foreign interface implementation,
-     * null is returned.
-     */
-    // One reference, from ForeignJava.recurOnOpaqueClass
-    public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(Type t, String method_name, boolean isResultType) {
-        String s = t.getDescriptor();
-        com.sun.fortress.nodes.Type y = fortressTypeForForeignJavaType(t.getDescriptor(), method_name, isResultType);
-        if (y == null) {
-            if (jvmTypeExtendsAny(s)) {
-                // Special case for now, will generalize later.
-                if (s.equals("Lfortress/AnyType$Any;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, anyLib, "Any"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FZZ32Vector;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "ZZ32Vector"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FStringVector;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "StringVector"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FZZ;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "ZZ"));
-                } else throw new Error("Unhandled case in import of native method dealing in implementation types, native type is " + s);
-            }
-        }
-        return y;
-    }
-
-    /**
-     * Given a Java type String descriptor ("Ljava/lang/Object;", V, [J, etc),
-     * what is the corresponding type in Fortress
-     * (expressed as an AST Type node)?
-     *
-     * If it is not defined in the current foreign interface implementation,
-     * null is returned.
-     */
-    // Used in this class, in test, in FortressMethodAdapter.toImplFFFF,
-    // and in ForeignJava.recurOnOpaqueClass
-        public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(String s) {
-            return specialForeignJavaTranslations.get(s);
-        }
-
-
-    // The following version is needed to hack the methods "jMakeCharacter" and "jCodePoint".
-    // If other methods also need to be hacked, then this mechanism should be generalized.
-    public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(String s, String method_name, boolean isResultType) {
-	if (WellKnownNames.fortressBuiltin().equals("FortressBuiltin")) {
-	    com.sun.fortress.nodes.Type t = oneLibraryTypeForForeignJavaType(s, method_name, isResultType);
-	    if (t != null) return t;
-	}
-	if (isResultType && method_name.equals("charMakeCharacterWithSpecialCompilerHackForCharacterResultType") && s.equals("I")) {
-	    return fortressCharacterType;
-	} else if ((!isResultType) && method_name.equals("charCodePointWithSpecialCompilerHackForCharacterArgumentType") && s.equals("I")) {
-	    return fortressCharacterType;
-	} else if (isResultType && method_name.equals("makeNN32FromZZ32WithSpecialCompilerHackForNN32ResultType") && s.equals("I")) {
-	    return fortressNN32Type;
-	} else if ((!isResultType) && method_name.equals("makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType") && s.equals("I")) {
-	    return fortressNN32Type;
-	} else if (isResultType && method_name.equals("makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType") && s.equals("J")) {
-	    return fortressNN64Type;
-	} else if ((!isResultType) && method_name.equals("makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType") && s.equals("J")) {
-	    return fortressNN64Type;
-	} else if (s.equals("[I")) {
-	    return fortressZZ32VectorType;
-	} else if (s.equals("[String")) {
-	    return fortressStringVectorType;
-	} else return specialForeignJavaTranslations.get(s);
-    }
-
     // Translate among Java type names
     // (Section 2.1.3 in ASM 3.0: A Java bytecode engineering library)
 
@@ -410,112 +308,11 @@ public class NamingCzar {
     }
 
 
-    private static Map<String, com.sun.fortress.nodes.Type> specialForeignJavaTranslations =
-        new HashMap<String, com.sun.fortress.nodes.Type>();
-
-    /* Minor hackery here -- because we know these types are already loaded
-     * and not eligible for ASM-wrapping, we just go ahead and refer to the
-     * loaded class.
-     */
-    private static void s(Class cl, APIName api, String str) {
-        s(Type.getType(cl), api, str);
-    }
-
-    private static void s(Type cl, APIName api, String str) {
-        s(cl.getDescriptor(), api, str);
-    }
-
-    private static void s(String cl, APIName api, String str) {
-        specialForeignJavaTranslations.put(cl, ss(api, str));
-    }
-
-    private static TraitType ss(APIName api, String str) {
-	return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, api, str));
-    }
-
-    static {
-        s(Boolean.class, fortLib, "Boolean");
-        s(Type.BOOLEAN_TYPE, fortLib, "Boolean");
-        s(Integer.class, fortLib, "ZZ32");
-        s(Type.INT_TYPE, fortLib, "ZZ32");
-        s(Long.class, fortLib, "ZZ64");
-        s(Type.LONG_TYPE, fortLib, "ZZ64");
-        s(Float.class, fortLib, "RR32");
-        s(Type.FLOAT_TYPE, fortLib, "RR32");
-        s(Double.class, fortLib, "RR64");
-        s(Type.DOUBLE_TYPE, fortLib, "RR64");
-        s(Object.class, anyLib, "Any");
-        s(String.class, fortLib, "JavaString");
-        s(FortressBufferedReader.class, fortLib, "JavaBufferedReader");
-        s(FortressBufferedWriter.class, fortLib, "JavaBufferedWriter");
-        s(BigInteger.class, fortLib, "ZZ");
-        specialForeignJavaTranslations.put("V", NodeFactory.makeVoidType(span));
-	// You would think the following would be correct, but it's not, because
-	// we actually use Java int values to represent Fortress Character values.
-	//        s(Type.CHAR_TYPE,fortLib, "Character");
-	//        s(Character.class,fortLib, "Character");
-	// Instead, we need a specially coded hack in method fortressTypeForForeignJavaType,
-	// and it relies on the following static field definition.
-     }
-    /* The same reading in walk's world, where the checker reads a helper that a builtinPrimitive body names against
-     * the one library's types: ZZ32, ZZ64, RR64, String, ZZ, NN64, JavaBufferedReader, JavaBufferedWriter,
-     * JavaArrayStore and JavaRR64ArrayStore are FortressLibrary's, Boolean, RR32, NN32, Char, ZZ8, ZZ16, NN8 and NN16 FortressBuiltin's.  A type the one library lacks keeps the prelude's reading above, and the
-     * compiler's world keeps the prelude's names.
-     */
     private static final APIName oneLib = NodeFactory.makeAPIName(span, "FortressLibrary");
     private static final APIName oneBuiltin = NodeFactory.makeAPIName(span, "FortressBuiltin");
     /** The one library's api of the object FlatString, a payload object (payloadObjects). */
     private static final String oneFlatStringApi = "FlatString";
     private static final APIName oneFlatString = NodeFactory.makeAPIName(span, oneFlatStringApi);
-    private static final Map<String, com.sun.fortress.nodes.Type> oneLibraryForeignJavaTranslations =
-        new HashMap<String, com.sun.fortress.nodes.Type>();
-    private static void o(Type cl, APIName api, String str) {
-        oneLibraryForeignJavaTranslations.put(cl.getDescriptor(), ss(api, str));
-    }
-    static {
-        o(Type.getType(Boolean.class), oneBuiltin, "Boolean");
-        o(Type.BOOLEAN_TYPE, oneBuiltin, "Boolean");
-        o(Type.getType(Integer.class), oneLib, "ZZ32");
-        o(Type.INT_TYPE, oneLib, "ZZ32");
-        o(Type.getType(Long.class), oneLib, "ZZ64");
-        o(Type.LONG_TYPE, oneLib, "ZZ64");
-        o(Type.getType(Float.class), oneBuiltin, "RR32");
-        o(Type.FLOAT_TYPE, oneBuiltin, "RR32");
-        o(Type.getType(Double.class), oneLib, "RR64");
-        o(Type.DOUBLE_TYPE, oneLib, "RR64");
-        o(Type.getType(Object.class), anyLib, "Any");
-        o(Type.getType(String.class), oneLib, "String");
-        o(Type.getType(BigInteger.class), oneLib, "ZZ");
-        o(Type.getType(FortressBufferedReader.class), oneLib, "JavaBufferedReader");
-        o(Type.getType(FortressBufferedWriter.class), oneLib, "JavaBufferedWriter");
-        o(Type.getType(FortressArrayStore.class), oneLib, "JavaArrayStore");
-        o(Type.getType(FortressRR64ArrayStore.class), oneLib, "JavaRR64ArrayStore");
-        oneLibraryForeignJavaTranslations.put("V", NodeFactory.makeVoidType(span));
-    }
-
-    private static com.sun.fortress.nodes.Type oneLibraryTypeForForeignJavaType(String s, String method_name, boolean isResultType) {
-        if ((isResultType && method_name.equals("charMakeCharacterWithSpecialCompilerHackForCharacterResultType")
-             || !isResultType && method_name.equals("charCodePointWithSpecialCompilerHackForCharacterArgumentType")) && s.equals("I"))
-            return ss(oneBuiltin, "Char");
-        if ((isResultType && method_name.equals("makeNN32FromZZ32WithSpecialCompilerHackForNN32ResultType")
-             || !isResultType && method_name.equals("makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType")) && s.equals("I"))
-            return ss(oneBuiltin, "NN32");
-        if ((isResultType && method_name.equals("makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType")
-             || !isResultType && method_name.equals("makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType")) && s.equals("J"))
-            return ss(oneLib, "NN64");
-        for (String t : new String[] { "ZZ8", "ZZ16", "NN8", "NN16" })
-            if ((isResultType && method_name.equals("make" + t + "FromZZ32WithSpecialCompilerHackFor" + t + "ResultType")
-                 || !isResultType && method_name.equals("makeZZ32From" + t + "WithSpecialCompilerHackFor" + t + "ArgumentType")) && s.equals("I"))
-                return ss(oneBuiltin, t);
-        return oneLibraryForeignJavaTranslations.get(s);
-    }
-
-    private static TraitType fortressCharacterType = ss(fortLib, "Character");
-    private static TraitType fortressZZ32VectorType = ss(fortLib, "ZZ32Vector");
-    private static TraitType fortressStringVectorType = ss(fortLib, "StringVector");
-    private static TraitType fortressNN32Type = ss(fortLib, "NN32");
-    private static TraitType fortressNN64Type = ss(fortLib, "NN64");
-    private static TraitType fortressZZType = ss(fortLib, "ZZ");
 
     /**
      * Package prefix for runtime values
@@ -1008,8 +805,13 @@ public class NamingCzar {
      */
     // many call sites
     static public String genericMethodName(FnNameInfo x, int selfIndex, APIName ifNone) {
+        return genericMethodName(x.getName(), x, selfIndex, ifNone);
+    }
+
+    /** The same of x where a type inherits it under another name, as an operator parameter's at an instance. */
+    static public String genericMethodName(IdOrOp name, FnNameInfo x, int selfIndex, APIName ifNone) {
         ArrowType at = x.methodArrowType(selfIndex); // This looks wrong, too.
-        String possiblyDottedName = Naming.fmDottedName(idOrOpToString(x.getName()), selfIndex);
+        String possiblyDottedName = Naming.fmDottedName(idOrOpToString(name), selfIndex);
 
         String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone, Flatten.Role.CLASS);
         return genericMethodName(possiblyDottedName, generic_arrow_type);
@@ -1088,26 +890,40 @@ public class NamingCzar {
         return packageAndClassName + "$" + t;
     }
 
-    // CodeGen.generateHigherOrderCall
-    public static String jvmSignatureFor(ArrowType arrow, APIName ifNone) {
-        return jvmSignatureFor(arrow.getDomain(), arrow.getRange(), ifNone);
+    /**
+     * The descriptors of the JVM parameters that take an argument of the type domain, as a
+     * method takes them (Flatten.Role.PARAMETERS): none for (), a tuple's elements, one each,
+     * the array of a varargs part last; else the one of the type.
+     */
+    public static List<String> jvmParameters(com.sun.fortress.nodes.Type domain, APIName ifNone) {
+        if (NodeUtil.isVoidType(domain)) return Collections.<String>emptyList();
+        if (domain instanceof TupleType && ((TupleType) domain).getVarargs().isSome())
+            domain = varargsDomainAsArray((TupleType) domain);
+        if (!(domain instanceof TupleType))
+            return Collections.singletonList(jvmTypeDesc(domain, ifNone, Flatten.Role.ELEMENT));
+        List<String> result = new ArrayList<String>();
+        for (String e : Flatten.tupleElements(jvmTypeDesc(domain, ifNone, Flatten.Role.CLASS)))
+            result.add(Naming.internalToDesc(e));
+        return result;
     }
 
-    // Codegen, several methods
+    /**
+     * The signature of a method that takes domain and answers range, where no declaration gives
+     * it: a declaration's is its entry's (com.sun.fortress.compiler.codegen.Entry).
+     */
     public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
                                          com.sun.fortress.nodes.Type range,
                                          APIName ifNone) {
-        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
+        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), -1, null, ifNone);
     }
 
-    //
-    private static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
-            String rangeDesc,
-            APIName ifNone) {
-        // Changing this to do the tuple thing, seems to break "run".  Why?
-        return Naming.makeMethodDesc(
-                NodeUtil.isVoidType(domain) ? "" : jvmTypeDesc(domain, ifNone, Flatten.Role.PARAMETERS),
-                        rangeDesc);
+    /** The same, with one more parameter, of the type spliceType, at the place spliceAt, where that is not negative. */
+    public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
+            String rangeDesc, int spliceAt, com.sun.fortress.nodes.Type spliceType, APIName ifNone) {
+        List<String> parameters = new ArrayList<String>(jvmParameters(domain, ifNone));
+        if (spliceAt >= 0)
+            parameters.add(spliceAt, jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT));
+        return Naming.makeMethodDesc(String.join("", parameters), rangeDesc);
     }
 
     /*
@@ -1144,45 +960,9 @@ public class NamingCzar {
         return NodeUtil.optTypeOrPatternToType(p.getIdType()).unwrap();
     }
 
-    // CodeGen, several methods
-    public static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            String rangeDesc, APIName ifNone) {
-        // This special case handles single void argument type properly.
-        if (domain.size() == 1)
-            return jvmSignatureFor(paramType(domain.get(0)), rangeDesc, ifNone);
-        String args = "";
-        StringBuilder buf = new StringBuilder();
-        for (Param p : domain) {
-            buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
-        }
-        args = buf.toString();
-        return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    /**
-     * Ultimately used for overloaded methods with self parameters in their list.
-     * @param domain
-     * @param self_index_to_skip
-     * @param rangeDesc
-     * @param ifNone
-     * @return
-     */
-    public static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            int self_index_to_skip,
-            String rangeDesc, APIName ifNone) {
-        // This special case handles single void argument type properly.
-        if (domain.size() == 1)
-            return jvmSignatureFor(paramType(domain.get(0)), rangeDesc, ifNone);
-        String args = "";
-        StringBuilder buf = new StringBuilder();
-        int i = 0;
-        for (Param p : domain) {
-            if (i != self_index_to_skip)
-                buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
-            i++;
-        }
-        args = buf.toString();
-        return Naming.makeMethodDesc(args, rangeDesc);
+    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardToMember). */
+    public static String jvmSignatureFor(Functional f, APIName ifNone) {
+        return jvmSignatureFor(NodeUtil.getParamType(f.parameters(), f.getSpan()), f.getReturnType().unwrap(), ifNone);
     }
 
     public static String jvmSignatureForNObjects(int n,
@@ -1195,68 +975,6 @@ public class NamingCzar {
         }
         args = buf.toString();
         return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    // CodeGen.forFnDecl
-    public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
-            String rangeDesc, int spliceAt, com.sun.fortress.nodes.Type spliceType, APIName ifNone) {
-        String args = "";
-        if (spliceAt == 0)
-            args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
-
-        if (domain instanceof TupleType && ((TupleType) domain).getVarargs().isSome())
-            domain = varargsDomainAsArray((TupleType) domain);
-        if (domain instanceof com.sun.fortress.nodes.TupleType) {
-            /* The domain's types are the parameters: each element of the boxed tuple of them,
-               one JVM parameter each, as PARAMETERS spread it. */
-            List<String> elements = NodeUtil.isVoidType(domain) ? Collections.<String>emptyList() :
-                Flatten.tupleElements(jvmTypeDesc(domain, ifNone, Flatten.Role.CLASS));
-            int i = 0;
-            StringBuilder buf = new StringBuilder();
-            buf.append(args);
-            for (String e : elements) {
-                buf.append(Naming.internalToDesc(e));
-                i++;
-                if (spliceAt == i)
-                    buf.append(jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT));
-            }
-            args = buf.toString();
-        } else {
-            if (spliceAt < 0)
-                return jvmSignatureFor(domain, rangeDesc, ifNone);
-            else {
-                args += jvmTypeDesc(domain, ifNone, Flatten.Role.ELEMENT);
-                if (spliceAt == 1)
-                    args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
-            }
-        }
-
-        return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    private static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            com.sun.fortress.nodes.Type range,
-            APIName ifNone) {
-        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
-    }
-
-    // OverloadSet.jvmSignatureFor
-    public static String jvmSignatureFor(Functional f, APIName ifNone) {
-        com.sun.fortress.nodes.Type range = f.getReturnType().unwrap();
-        return jvmSignatureFor(f.parameters(), range, ifNone);
-    }
-
-    // OverloadSet.jvmSignatureFor (method case, no AP
-    public static String jvmSignatureFor(Functional f, int self_index_to_skip, APIName ifNone) {
-        com.sun.fortress.nodes.Type range = f.getReturnType().unwrap();
-        return jvmSignatureFor(f.parameters(), self_index_to_skip, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
-    }
-
-    // Codegen.dumpSigs
-    public static String jvmSignatureFor(FnDecl f, APIName ifNone) {
-        FnHeader h = f.getHeader();
-        // needs to box tuple results
-        return jvmSignatureFor(h.getParams(), h.getReturnType().unwrap(), ifNone);
     }
 
     /**
@@ -1296,12 +1014,7 @@ public class NamingCzar {
             boolean specialFortressAsInterfaces) {
         List<com.sun.fortress.nodes.Type> types = t.getElements();
 
-        String res =
-            "Tuple"+ Naming.LEFT_OXFORD +
-            makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces) +
-            Naming.RIGHT_OXFORD;
-
-        return res;
+        return CompiledName.spell(Naming.TUPLE_TAG, makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces));
 
   }
 
@@ -1339,20 +1052,12 @@ public class NamingCzar {
         return objectFooTypeForNParams(Naming.ABSTRACT_ARROW, numParams);
     }
     public static String objectFooTypeForNParams(String foo, int numParams) {
-        StringBuilder ret = new StringBuilder(foo + Naming.LEFT_OXFORD);
-        if (numParams > 1) {
-            ret.append(Naming.TUPLE_OX ); // return
-            for (int i = 0; i < numParams; i++) {
-                ret.append(NamingCzar.internalObject ); // params
-                if (i < numParams-1)
-                    ret.append(Naming.GENERIC_SEPARATOR); // sep among tuple
-            }
-            ret.append(Naming.RIGHT_OXFORD);
-            ret.append(Naming.GENERIC_SEPARATOR); // sep after tuple
-        } else
-            for (int i = 0; i < numParams; i++) ret.append(NamingCzar.internalObject + Naming.GENERIC_SEPARATOR); // params
-        ret.append(NamingCzar.internalObject + Naming.RIGHT_OXFORD); // return
-        return ret.toString();
+        List<String> parts = Collections.nCopies(numParams, NamingCzar.internalObject);
+        if (numParams > 1)
+            parts = Collections.singletonList(CompiledName.spell(Naming.TUPLE_TAG, parts));
+        parts = new ArrayList<String>(parts);
+        parts.add(NamingCzar.internalObject); // return
+        return CompiledName.spell(foo, parts);
     }
 
     // Refugee from Overloadset, DID NOT BELONG THERE
@@ -1377,23 +1082,11 @@ public class NamingCzar {
     private static String makeAnArrowDescriptor(
             List<com.sun.fortress.nodes.Type> params,
             com.sun.fortress.nodes.Type rt, APIName ifNone, String result) {
-        result += Naming.LEFT_OXFORD;
         // Always normalize to tuple types.
         if (params.size() > 1)
             params = Useful.<com.sun.fortress.nodes.Type>list(NodeFactory.makeTupleType(params));
-        if (params.size() > 0) {
-            StringBuilder buf = new StringBuilder();
-            buf.append(result);
-            for (com.sun.fortress.nodes.Type t : params) {
-                buf.append(makeBoxedTypeName(t, ifNone) + Naming.GENERIC_SEPARATOR);
-            }
-            result = buf.toString();
-        } else {
-            result = result + Naming.INTERNAL_SNOWMAN + Naming.GENERIC_SEPARATOR;
-        }
-
-        result = result + makeBoxedTypeName(rt, ifNone) + Naming.RIGHT_OXFORD;
-        return result;
+        String domain = params.size() > 0 ? makeBoxedTypeName(params.get(0), ifNone) : Naming.INTERNAL_SNOWMAN;
+        return CompiledName.spell(result, Arrays.asList(domain, makeBoxedTypeName(rt, ifNone)));
     }
 
     private static List<com.sun.fortress.nodes.Type> paramsToTypes(
@@ -1491,23 +1184,24 @@ public class NamingCzar {
         return jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
     }
 
-    private static String makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
+    /* The names of the tuple's elements, as they stand in the name of its class. */
+    private static List<String> makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
         if ( NodeUtil.isVoidType(t) )
             throw new Error("Unexpected case in unboxed tuple descriptor");
         if (t.getVarargs().isSome()) {
             com.sun.fortress.nodes.Type d = varargsDomainAsArray(t);
-            if (!(d instanceof TupleType)) return makeBoxedTypeName(d, ifNone);
+            if (!(d instanceof TupleType)) return Collections.singletonList(makeBoxedTypeName(d, ifNone));
             t = (TupleType) d;
         }
         if (!t.getKeywords().isEmpty())
             throw new CompilerError(t,"Can't compile Keyword args yet");
-        String res = "";
-        StringBuilder buf = new StringBuilder();
-        for (com.sun.fortress.nodes.Type ty : t.getElements()) {
-            buf.append(makeBoxedTypeName(ty, ifNone) +  Naming.GENERIC_SEPARATOR_CHAR);
-        }
-        res = buf.toString();
-        return Useful.substring(res, 0, -1);
+        return makeBoxedTypeNames(t.getElements(), ifNone);
+    }
+
+    private static List<String> makeBoxedTypeNames(List<com.sun.fortress.nodes.Type> types, final APIName ifNone) {
+        List<String> names = new ArrayList<String>(types.size());
+        for (com.sun.fortress.nodes.Type ty : types) names.add(makeBoxedTypeName(ty, ifNone));
+        return names;
     }
 
     public static String makeBoxedTypeName(com.sun.fortress.nodes.Type t, final APIName ifNone) {
@@ -1559,17 +1253,7 @@ public class NamingCzar {
     private static String makeBoxedThingName(String thing,
             List<com.sun.fortress.nodes.Type> lt,
             final APIName ifNone) {
-        StringBuilder buf = new StringBuilder();
-        buf.append(thing);
-        buf.append(Naming.LEFT_OXFORD);
-        String prepend = "";
-        for (com.sun.fortress.nodes.Type ty : lt) {
-            buf.append(prepend);
-            prepend = Naming.GENERIC_SEPARATOR;
-            buf.append(makeBoxedTypeName(ty, ifNone));
-        }
-        buf.append(Naming.RIGHT_OXFORD);
-        return buf.toString();
+        return CompiledName.spell(thing, makeBoxedTypeNames(lt, ifNone));
     }
 
     /**
@@ -1700,15 +1384,9 @@ public class NamingCzar {
             private String forStaticParams(List<StaticParam> sparams) {
                 if (sparams.size() == 0)
                     return "";
-                StringBuilder sparams_part = new StringBuilder();
-                String pfx = Naming.LEFT_OXFORD;
-                for (StaticParam p : sparams) {
-                    sparams_part.append(pfx);
-                    pfx = Naming.GENERIC_SEPARATOR;
-                    sparams_part.append(p.getName().accept(this));
-                }
-                sparams_part.append(Naming.RIGHT_OXFORD);
-                return sparams_part.toString();
+                List<String> names = new ArrayList<String>();
+                for (StaticParam p : sparams) names.add(p.getName().accept(this));
+                return CompiledName.spell("", names);
             }
             @Override
             public String forIdOrOp(IdOrOp that) {
@@ -1724,70 +1402,15 @@ public class NamingCzar {
 
     // CodegenMethodVisitor
     public static List<String> parseArgs(String desc) {
-        List<String> args = new ArrayList<String>();
-        if (desc.charAt(0) != '(') throw new CompilerError("Bad Type Descriptor:" + desc);
-        int i = 1;
-        int start = 0;
-        int ch = desc.charAt(i);
-
-
-        while (ch != ')') {
-            switch(ch) {
-            case 'B':
-            case 'S':
-            case 'F':
-            case 'D':
-            case 'C':
-            case 'I':
-            case 'J':
-            case 'Z':
-                args.add(Character.toString(desc.charAt(i))); ch = desc.charAt(++i); break;
-            case '[':
-            case 'L':
-                start = i;
-                while (ch != ';') {
-                    ch = desc.charAt(++i);
-                }
-                args.add(desc.substring(start, ++i));
-                ch = desc.charAt(i);
-                break;
-            default: throw new CompilerError("Bad Type Descriptor:" + desc);
-            }
-        }
-        return args;
+        List<String> types = Naming.descriptorTypes(desc);
+        return types.subList(0, types.size() - 1);
     }
 
 
     // CodeGenMethodVisitor
     public static String parseResult(String desc) {
-        int i = desc.lastIndexOf(')') + 1;
-        int ch = desc.charAt(i);
-        int start;
-        switch(ch) {
-        case 'B':
-        case 'S':
-        case 'F':
-        case 'D':
-        case 'C':
-        case 'I':
-        case 'J':
-        case 'Z':
-        case 'V':
-            return Character.toString(desc.charAt(i));
-        case '[':
-            start = i;
-            while (ch != ']') {
-                ch = desc.charAt(++i);
-            }
-            return desc.substring(start, ++i);
-        case 'L':
-            start = i;
-            while (ch != ';') {
-                ch = desc.charAt(++i);
-            }
-            return desc.substring(start, ++i);
-        default: throw new CompilerError("Bad Type Descriptor:" + desc);
-        }
+        List<String> types = Naming.descriptorTypes(desc);
+        return types.get(types.size() - 1);
     }
 
     /** Type name for class containing singleton binding of toplevel
@@ -1904,6 +1527,11 @@ public class NamingCzar {
         return id.getText();
     }
 
+    /** The class of the wrappers of a Java method's class, whose method of the same name takes and gives Fortress values. */
+    public static String nativeWrapperClass(NativeHelper helper) {
+        return (Naming.NATIVE_PREFIX_DOT + helper.getJavaClass()).replace('.', '/');
+    }
+
     // This might generalize beyond functions
     public static Pair<String, String> idToPackageClassAndName(IdOrOp fnName, APIName ifMissingApi) {
         Option<APIName> possibleApiName = fnName.getApiName();
@@ -1925,19 +1553,10 @@ public class NamingCzar {
                 calleePackageAndClass =
                     javaPackageClassForApi(apiName);
             } else {
-                // Foreign function call
-                // TODO this prefix op belongs in naming czar.
-                String n = Naming.NATIVE_PREFIX_DOT + fnName;
-                // Cheating by assuming class is everything before the dot.
-                int lastDot = n.lastIndexOf(".");
-                calleePackageAndClass = n.substring(0, lastDot).replace(".", "/");
-                method = n.substring(lastDot+2);
-                int foreign_tag = method.indexOf(Naming.FOREIGN_TAG);
-                calleePackageAndClass = calleePackageAndClass + "/" + method.substring(0, foreign_tag);
-                method = method.substring(foreign_tag+1);
-                int paren_tag = method.indexOf("(");
-                if (paren_tag != -1)
-                    method = method.substring(0, paren_tag);
+                // A Java method that an import java names.
+                NativeHelper helper = ForeignJava.only.method(fnName);
+                calleePackageAndClass = nativeWrapperClass(helper);
+                method = helper.getMethod();
             }
         }
         Pair<String, String> calleeInfo =
@@ -2151,14 +1770,12 @@ public class NamingCzar {
 
         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
 
-        String frag = Naming.LEFT_OXFORD;
-        StringBuilder buf = new StringBuilder();
-        buf.append(frag);
+        List<String> names = new ArrayList<String>();
         if (receiverType != null) {
             Triple<String,String,Integer> s = receiverType.accept(spkTagger);
             if (xldata != null)
                 xldata.addKindAndNameToStaticParams(s);
-            buf.append(s.getB() + Naming.GENERIC_SEPARATOR);
+            names.add(s.getB());
         }
         for (StaticParam sp : sparams) {
             StaticParamKind spk = sp.getKind();
@@ -2168,11 +1785,9 @@ public class NamingCzar {
             String s = spn.getText();
             if (xldata != null)
                 xldata.addKindAndNameToStaticParams(k,s);
-            buf.append(s + Naming.GENERIC_SEPARATOR);
+            names.add(s);
         }
-        frag = buf.toString();
-        // TODO Auto-generated method stub
-        return Useful.substring(frag, 0, -1) + Naming.RIGHT_OXFORD;
+        return CompiledName.spell("", names);
     }
 
     /**
@@ -2190,17 +1805,8 @@ public class NamingCzar {
 
         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
 
-        String frag = Naming.LEFT_OXFORD;
-        StringBuilder buf = new StringBuilder();
-        buf.append(frag);
-        int index = 1;
-        for (StaticArg sp : sargs) {
-            Triple<String,String,Integer> tag = sp.accept(spkTagger);
-            buf.append(tag.getB());
-            buf.append(Naming.GENERIC_SEPARATOR);
-            index++;
-        }
-        frag = buf.toString();
-        return Useful.substring(frag,0,-1) + Naming.RIGHT_OXFORD;
+        List<String> names = new ArrayList<String>();
+        for (StaticArg sp : sargs) names.add(sp.accept(spkTagger).getB());
+        return CompiledName.spell("", names);
     }
 }

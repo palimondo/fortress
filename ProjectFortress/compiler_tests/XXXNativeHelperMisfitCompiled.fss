@@ -1,4 +1,4 @@
-(* On the compiled path, the checker reads a builtinPrimitive helper binding as a call of the helper, so a helper that does not fit its declaration is a static error. *)
+(* On the compiled path, the checker sets the types of a builtinPrimitive binding against the Java types of the helper that it names, so a helper that does not fit its declaration is a static error at the string. *)
 component XXXNativeHelperMisfitCompiled
 export Executable
 

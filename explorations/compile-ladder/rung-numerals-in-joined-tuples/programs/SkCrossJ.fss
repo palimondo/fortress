@@ -1,0 +1,14 @@
+component SkCrossJ
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+cross[\S extends Any\](x: S, p: (S, ZZ64)): S = x
+left[\S extends Any\](p: (S, ZZ64)): S = do (a, b) = p; a end
+run(): () = do
+    k: ZZ32 = 1
+    println("1 " || tn(left(if k = 1 then (1, 2) else (3, 4) end)))
+    println("2 " || tn(cross(1, if k = 1 then (1, 2) else (3000000000, 4) end)))
+    println("3 " || tn(cross(k, if k = 1 then (1, 2) else (3, 4) end)))
+end
+end

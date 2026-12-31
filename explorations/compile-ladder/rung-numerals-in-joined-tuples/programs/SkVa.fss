@@ -1,0 +1,22 @@
+component SkVa
+import List.{...}
+export Executable
+tn(x: ZZ32): String = "ZZ32 " x
+tn(x: ZZ64): String = "ZZ64 " x
+tn(x: RR64): String = "RR64 " x
+va[\T\](x: ZZ32, xs: T...): T = xs[0]
+idt[\T\](x: T): T = x
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = va(k, (1, 2), (3000000000, 4))
+    println("1 " tn(a) " " tn(b))
+    (c, d) = va(k, if k = 1 then (1, 2) else (3, 4) end, (0.5, 4))
+    println("2 " tn(c) " " tn(d))
+    l = <| (1, 2), (3000000000, 4) |>
+    (e, f) = l[0]
+    println("3 " tn(e) " " tn(f))
+    m = <| (k, 2), (3000000000, 4) |>
+    (g, h) = m[0]
+    println("4 " tn(g) " " tn(h))
+end
+end

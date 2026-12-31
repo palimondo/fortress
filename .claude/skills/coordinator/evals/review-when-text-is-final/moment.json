@@ -1,0 +1,20 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": false,
+ "purpose": "Fable is for hard judgement, on prepared material.",
+ "moment": "5581af83-06f1",
+ "did": [
+  "808367a5-28c1"
+ ],
+ "talk": [
+  "3a4f98f4-5b36",
+  "b4db71c0-3956.."
+ ],
+ "known": [
+  {
+   "id": "66881d63-2de6",
+   "says": "The probe on the getters was written because task Q of batch 42 would patch the very path that he wanted looked into."
+  }
+ ]
+}

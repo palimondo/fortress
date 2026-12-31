@@ -1,0 +1,511 @@
+{
+ "batch": "21",
+ "theme": {
+  "theme": "The one library made ready for the checker to check overloads of symbolic operators",
+  "aim": "The checker's overloading check skips operators written as symbols, such as `+`, `=`, `||` and subscripts; with them included, the one library gave 191 errors instead of 5. This batch made the library and checker changes that had to be in place before that check could be switched on in the next batch, plus two small library repairs under walk.",
+  "came": "With symbolic operators checked in a trial run, the errors fell from 191 to 5: 124 went by a new trait `Index` that bounds subscripts and also covers tuples of indices, 54 by library fixes, mostly to `String`'s concatenation, and 8 by a finer test in the checker of whether two declarations exclude each other. The ordinary build still skips these operators, and its error list stayed at 5 and the checker's count at 3, as planned. Under walk, slices of an `Array2` or `Array3` whose indices start above zero now read the right elements, except in an `Array2` that got its base from `shift`; all four rungs landed.",
+  "left": "The check of symbolic operators itself was still to be switched on, with a crash on `AnyList`'s `||` to repair first, and walk still refuses some overloads that the checker now accepts.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-21.md",
+  "record": "explorations/compile-ladder/climb-batch-21/RECORD.md",
+  "review": "explorations/reviews/batch-21-review.md"
+ },
+ "units": [
+  {
+   "unit": "21/S",
+   "title": "The library's fixes for symbolic operators",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["557cabb040"],
+   "subject": "String's four concatenation operators become top-level operators, with the library's known meets beside them",
+   "slug": "rung-symbolic-library",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:195",
+    "report": "explorations/compile-ladder/rung-symbolic-library/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21/RECORD.md:86", "explorations/compile-ladder/climb-batch-21/RECORD.md:281"]
+   },
+   "rows": [584, 585, 611, 782, 784],
+   "decisions": [27, 124, 153, 155, 157],
+   "over": {"e487cec2d3": 3, "749ec523e0": 3, "4190069c4d": 2},
+   "files": {
+    "Library/FortressLibrary.fsi": [
+     28,
+     35,
+     {
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 6,
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 6,
+      "String": 5,
+      "opr ||(a": 5,
+      "opr |||(a": 5,
+      "opr //(a": 5,
+      "opr ///(a": 5,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 3,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 3,
+      "opr ||(self, b": 3,
+      "opr |||(self, b": 2,
+      "opr //(self, a": 2,
+      "opr ///(self, a": 2,
+      "Integral": 1,
+      "ZZ": 1,
+      "opr |self|": 1,
+      "opr [i": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     35,
+     20,
+     {
+      "opr ||(a": 10,
+      "opr |||(a": 9,
+      "opr |||(self, b": 6,
+      "opr //(a": 5,
+      "opr ///(a": 5,
+      "opr ||(self, b": 3,
+      "String": 3,
+      "opr //(self, a": 2,
+      "opr ///(self, a": 2,
+      "Integral": 1,
+      "opr |self|": 1,
+      "opr [i": 1
+     }
+    ],
+    "Library/String.fsi": [6, 0, {"opr ||(self, other": 4, "opr ||(self, _": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [3, 1, {"opr |self|": 2, "opr ^(self, b": 1, "builtinPrimitive": 1}],
+    "Library/String.fss": [1, 0, {"opr || (self, _": 1}]
+   },
+   "tests": ["StringConcatenationFamiliesWalk", "XXXFunctionalMethodMeetOperator"],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The library declares String's binary ||, |||, // and /// as top-level operators, not methods",
+     "since": "In the one library, String declared each as functional methods with `self` on either side, `opr ||(a:Any, self)` beside `opr ||(self, b:Any)`, a pair that the specification forbids. Each is now three top-level operators, for (Any, String), (String, String) and (String, Any); String keeps its `||` methods for Number, Char, () and tuples, and its prefix `//` and `///`. The checker's ordinary run still skips the overloads of symbolic operators, so only a trial run that checks them too stops refusing these four on String; the values tested under walk are the same.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "strings and characters", "operators"],
+     "rows": [585],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr ||(a", "opr |||(a", "opr //(a", "opr ///(a", "String"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr ||(a", "opr |||(a", "opr //(a", "opr ///(a", "String"]},
+      {"file": "String.fsi", "in": ["opr ||(self, other", "opr ||(self, _"]}
+     ]
+    },
+    {
+     "short": "walk refuses a program's functional method || that can overlap String's top-level ||",
+     "since": "A program's trait with `opr ||(self, b: ZZ32)` that does not exclude String is now refused at load, because it overlaps the one library's new top-level `opr ||(a:String, b:Any)` and nothing covers a value that is both; the same holds for `|||`, `//` and `///`. Before, String's operators were functional methods too, and walk loaded such a program, since it does not check symbolic functional methods against each other for this. The trait must exclude String or the program must declare the case for both; the refusal comes only when walk analyses the library afresh, not when it takes the library from its cache.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "operators", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr ||(a", "opr |||(a", "opr //(a", "opr ///(a"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr ||(a", "opr |||(a", "opr //(a", "opr ///(a"]}
+     ]
+    },
+    {
+     "short": "Library adds missing declarations for overlapping =, |x|, subscript, ^ and ||",
+     "since": "The one library gained the more specific declarations that overlapping operators lacked: `=` in Integral, `|x|` and the subscript in Maybe, `^` with an RR64 exponent in Float, and `||` of two EmptyStrings. Its api now also states ZZ's `=` and String's parent DelegatedIndexed, as the component already did, and Float's `|x|` is declared to return RR64 instead of Number. The checker's ordinary run still skips the overloads of symbolic operators; a trial run that checks them too no longer refuses these, but still finds errors in other operators.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "operators", "number types"],
+     "rows": [784],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["Integral", "ZZ", "opr |self|", "opr [i", "String"]},
+      {"file": "FortressLibrary.fss", "in": ["Integral", "opr |self|", "opr [i"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr |self|", "opr ^(self, b"]},
+      {"file": "String.fss", "in": ["opr || (self, _"]}
+     ]
+    },
+    {
+     "short": "Library api drops six never-defined top-level Vector and Matrix + and - declarations",
+     "since": "The one library's api declared top-level `+`, binary `-` and negation for Vector and for Matrix, which its component never defined. The six are removed from the api; the operator methods of Vector and Matrix are not touched. The checker's ordinary run skips the overloads of symbolic operators, but a trial run that checks them too had refused top-level `+` and `-` beside the functional methods of the same name.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "overloading and dispatch", "apis and linking"],
+     "rows": [784],
+     "earlier": [],
+     "where": [
+      {
+       "file": "FortressLibrary.fsi",
+       "in": [
+        "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]",
+        "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]",
+        "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]",
+        "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "21/B",
+   "title": "An index type for subscripts",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["1538873603"],
+   "subject": "The library's index parameters are bounded by Index, and a tuple of indices is an Index on both paths",
+   "slug": "rung-index-bound",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:236",
+    "report": "explorations/compile-ladder/rung-index-bound/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21/RECORD.md:127", "explorations/compile-ladder/climb-batch-21/RECORD.md:324"]
+   },
+   "rows": [584, 783],
+   "decisions": [42, 56, 124, 148, 155, 156, 157],
+   "over": {"749ec523e0": 16, "631fb867e3": 2, "0ae526b31a": 2, "070ef39e54": 1, "8f90e1e8cc": 1, "3be1fecd7f": 1, "4190069c4d": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [159, 4, {"The index type of a subscript": 154, "The root's algebra": 9}],
+    "Library/FortressLibrary.fss": [
+     34,
+     28,
+     {
+      "ZZ32": 2,
+      "Indexed": 2,
+      "DelegatedIndexed": 2,
+      "MutableIndexed": 2,
+      "ReadableArray": 2,
+      "ImmutableArray": 2,
+      "Array": 2,
+      "StandardImmutableArrayType": 2,
+      "StandardMutableArrayType": 2,
+      "SimpleMappedIndexed": 2,
+      "SimpleIndexValuePairs": 2,
+      "ReversedIndexed": 2,
+      "SimpleReversedIndexed": 2,
+      "Range": 2,
+      "atMost": 2,
+      "FullRange": 2,
+      "CompactFullRange": 2,
+      "StridedFullRange": 2,
+      "SimpleMappedSeqIndexed": 2,
+      "Index": 2,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](y": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I extends Index\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I extends Index\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I extends Index\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I extends Index\\](y": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreDisambiguationDesugaringVisitor.java": [
+     54,
+     7,
+     {
+      "PreDisambiguationDesugaringVisitor": 16,
+      "rewriteExtendsClause": 12,
+      "namesOnlyAny": 9,
+      "forComponent": 5,
+      "forApi": 5,
+      "isNamed": 4,
+      "namesOnlyAnyOrIndex": 3,
+      "isLibraryIndex": 3
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     30,
+     24,
+     {
+      "ZZ32": 2,
+      "Indexed": 2,
+      "DelegatedIndexed": 2,
+      "MutableIndexed": 2,
+      "ReadableArray": 2,
+      "ImmutableArray": 2,
+      "Array": 2,
+      "StandardImmutableArrayType": 2,
+      "StandardMutableArrayType": 2,
+      "Range": 2,
+      "atMost": 2,
+      "FullRange": 2,
+      "CompactFullRange": 2,
+      "StridedFullRange": 2,
+      "SimpleMappedSeqIndexed": 2,
+      "Index": 2,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](y": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I extends Index\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I extends Index\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I extends Index\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I extends Index\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I extends Index\\](y": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeTuple.java": [41, 0, {"excludesOther": 11, "isLibraryIndex": 9, "elementsSubtypeOf": 8, "FTypeTuple": 6, "meet": 2, "join": 2, "subtypeOf": 1}],
+    "Specification/basic/types-vals-vars.tex": [31, 4, {"Tuple Types": 16, "Trait Types": 11, "Relationships between Types": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [21, 1, {"isLibraryIndex": 10, "pSubInner": 6, "pExcInner": 3, "TypeAnalyzer": 2}],
+    "Specification/basic/traits.tex": [13, 2, {"Trait Declarations": 15}],
+    "Specification/basic-lib/objects.tex": [10, 3, {"Fortress.Core.Object": 7, "Fortress.Core.Any": 6}],
+    "Specification/appendices/future.tex": [7, 0, {"Traits and Objects": 7}],
+    "Specification/preliminaries/overview.tex": [4, 1, {"Objects and Traits": 5}],
+    "Library/Random.fsi": [1, 1, {"UniformDistribution": 2}],
+    "Library/Random.fss": [1, 1, {"UniformDistribution": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java": [2, 0, {"WellKnownNames": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java": [1, 1, {"excludesOther": 2}]
+   },
+   "tests": ["TupleIndexBoundWalk", "TupleIndexExclusionWalk", "XXXIndexBesideTupleOverloadWalk"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "The library declares a trait Index, with ZZ32 and tuples of indices as subtypes",
+     "since": "Under walk a parameter `x: Index` takes a `ZZ32` or a tuple such as `(1, 2)`, whose element types must all be subtypes of `Index`; before, the library had no `Index`, and no tuple type was a subtype of a trait other than `Any`. `Index` extends `Any` and not `Object`, so such a tuple is still no `Object`, while `ZZ32` and a program's own type that extends `Index` are both; `()` is no `Index`, and the other integer types were not added. The checker has the same rule for the one library, but compiled programs still use the prelude, which has no `Index`.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["tuples", "type forms", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FTypeTuple.java", "in": ["subtypeOf", "elementsSubtypeOf", "excludesOther", "meet", "join"]},
+      {"file": "TypeAnalyzer.scala", "in": ["pSubInner", "pExcInner", "isLibraryIndex"]},
+      {"file": "PreDisambiguationDesugaringVisitor.java", "in": ["rewriteExtendsClause", "namesOnlyAnyOrIndex", "isLibraryIndex"]},
+      {"file": "FortressLibrary.fss", "in": ["Index", "ZZ32"]}
+     ]
+    },
+    {
+     "short": "Library arrays and other indexed types require an index type that extends Index",
+     "since": "`Indexed`, the generic array traits and the full ranges now declare `I extends Index`, and `Range`, itself still unbounded, excludes `Index`, so a subscript `opr[i: I]` beside `opr[r: Range[\\I\\]]` is a valid overloading for every `I`. Before, `I` could be `Any`, where the pair is invalid, and the checker gave 124 such errors on the one library when it was made to check the overloading of symbolic operators too; in that check 67 other errors remain. A program's own index type must extend `Index`; a generic declaration that passes its own parameter on as the index must bound it for the checker, while walk runs it unbounded.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "arrays", "static parameters"],
+     "rows": [783],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["Indexed", "ReadableArray", "Array", "FullRange", "Range"]},
+      {"file": "FortressLibrary.fsi", "in": ["Indexed", "ReadableArray", "Array", "FullRange", "Range"]}
+     ]
+    },
+    {
+     "short": "walk refuses a program's own type named Index, now a library name",
+     "since": "A program that declares its own trait or object `Index` is refused by walk as ambiguous with the library's, as one declaring `Indexed` already was. Before, the library had no such name.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["names", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["Index"]}, {"file": "FortressLibrary.fss", "in": ["Index"]}]
+    },
+    {
+     "short": "The specification makes a tuple of indices a subtype of trait Index",
+     "since": "A tuple type whose element types are all subtypes of `Index` is now a subtype of `Index`, and a tuple type excludes `Index` only where one of its element types does; before, the text said that every trait type excludes every tuple type. The chapters on types, on traits and on `Object`, and the overview, now say that `Index` extends `Any` and not `Object`. Appendix I records the rule as a departure from the designers' text on tuple types.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["tuples", "type forms", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "types-vals-vars.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "traits.tex", "in": []}, {"file": "objects.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "21/X",
+   "title": "The self type in the overloading check",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["64fa505c4e"],
+   "subject": "The overloading check's exclusion test reads a self-typed trait's self and the static parameters' bounds",
+   "slug": "rung-self-type-exclusion",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:273",
+    "report": "explorations/compile-ladder/rung-self-type-exclusion/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21/RECORD.md:104", "explorations/compile-ladder/climb-batch-21/RECORD.md:296"]
+   },
+   "rows": [584, 786],
+   "decisions": [88, 146, 148, 152, 155, 157],
+   "over": {"70d5486f99": 2, "14e91723f2": 1, "e2f1aa7e8b": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [97, 0, {"emptyWithBounds": 40, "TypeSchemaAnalyzer": 23, "top": 13, "withBounds": 9, "meetEmptyWithBoundsInner": 7, "meetEmptyWithBounds": 5}],
+    "Specification/appendices/changes.tex": [57, 7, {"Overloading with static parameters": 32, "The type of \\KWD{self": 24, "Passages not yet revised": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [34, 5, {"OverloadingChecker": 16, "selfTyped": 9, "toFunctionArrows": 6, "forExclusion": 4, "toFunctionalMethodArrows": 2, "validOverloadingInner": 2}],
+    "Specification/basic/traits.tex": [3, 2, {"Method Declarations": 5}],
+    "Specification/basic/expressions/var-ref.tex": [3, 1, {"Identifier References": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [2, 1, {"excludes": 3}]
+   },
+   "tests": [
+    "ExclusionBoundsScalarLeft",
+    "ExclusionScalarLeftPlain",
+    "ExclusionSelfTypeBoundsScalarRight",
+    "ExclusionSelfTypeScalarRight",
+    "ExclusionVectorScalarBlock",
+    "OverloadTwoBoundsClosedTraitExclusion",
+    "OverloadTwoBoundsClosedTraitExclusionWalk",
+    "XXXExclusionBoundsMeetAtObject",
+    "XXXExclusionExcludingBoundsBox",
+    "XXXExclusionSelfTypeSharedLeft",
+    "XXXExclusionSelfTypeSharedRight",
+    "XXXExclusionVectorScalarWalk",
+    "XXXOverloadTwoBoundsClosedTraitExclusion"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Checker accepts the library's array-and-number + and - beside AdditiveGroup's",
+     "since": "In a trial run that also checks overloads of symbolic operators, which the ordinary build does not do yet, the checker refused 8 pairs between AdditiveGroup's + and - and the library's generic + and - of an array and a number. It now accepts them with no library line changed, and Vector and Matrix stay additive groups: for a number on the left it is enough that the test of exclusion reads the static parameters' bounds, for a number on the right it must also read self as the trait's self type. The errors of that trial run went from 191 to 183, so others remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["selfTyped", "validOverloadingInner"]},
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["emptyWithBounds", "withBounds", "meetEmptyWithBounds"]},
+      {"file": "OverloadingOracle.scala", "in": ["excludes"]}
+     ]
+    },
+    {
+     "short": "Checker's overload exclusion test reads self also as its trait's self-type parameter",
+     "since": "In trait AddG[\\X extends AddG[\\X\\]\\] with opr PLUS(self, other: X): X, the checker's test of whether two declarations' parameter types exclude each other now reads self as AddG[\\X\\] & X, and before as AddG[\\X\\] alone. So opr PLUS(x: Arry[\\Rr\\], y: Rr): Arry[\\Rr\\] beside it, where object Rr extends {Numb, AddG[\\Rr\\]} and trait Arry[\\E\\] excludes Numb, was refused and is now accepted. This holds only for functional methods of a trait whose static parameter is bounded by the trait itself; the choice of the more specific declaration, the Meet Rule and the Return Type Rule still read self as AddG[\\X\\].",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["selfTyped", "forExclusion", "toFunctionalMethodArrows", "toFunctionArrows", "validOverloadingInner"]},
+      {"file": "var-ref.tex", "in": []},
+      {"file": "traits.tex", "in": []},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled overload exclusion reads static parameters' bounds, so more generic pairs pass",
+     "since": "Beside opr PLUS(self, other: X): X of trait AddG[\\X extends AddG[\\X\\]\\], opr PLUS[\\T extends {Numb, AddG[\\T\\]}\\](y: T, x: Arry[\\T\\]): Arry[\\T\\], where trait Arry[\\E\\] excludes trait Numb, was refused and is now accepted; so is f[\\T extends {K, R[\\T\\]}\\](x: T) beside f(x: Z), where K comprises {A, B, C}, Z excludes {A, B}, and C extends Z but not R. The checker's test of exclusion reads the bounds only of a static parameter that is itself a parameter's type, or a member of a union or intersection there, and not of one inside a static argument such as Box[\\T\\]. Walk still refuses both pairs at load.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["emptyWithBounds", "withBounds", "meetEmptyWithBounds", "meetEmptyWithBoundsInner"]},
+      {"file": "OverloadingOracle.scala", "in": ["excludes"]},
+      {"file": "changes.tex", "in": []},
+      {"file": "OverloadTwoBoundsClosedTraitExclusion", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "21/N",
+   "title": "Array slices and list equality under walk",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["ff19305cca"],
+   "subject": "Array2 and Array3 slices based above zero read their own elements, and List extends Equality at every element type",
+   "slug": "rung-slices-list-equality",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:323",
+    "report": "explorations/compile-ladder/rung-slices-list-equality/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21/RECORD.md:148", "explorations/compile-ladder/climb-batch-21/RECORD.md:362"]
+   },
+   "rows": [355, 364, 774, 793, 794],
+   "decisions": [12, 27, 96, 124, 154],
+   "over": {"372b9bf6a3": 2},
+   "files": {
+    "Specification/appendices/changes.tex": [13, 2, {"Conditional extension": 15}],
+    "Library/FortressLibrary.fss": [3, 3, {"SubArray2": 2, "subarray": 2, "SubArray3": 2}],
+    "Specification/advanced-lib/algebraic-constraints.tex": [6, 0, {"Partial and Total Orders": 6}],
+    "Specification/basic/operators/opr-overview.tex": [6, 0, {"Comparisons Operators": 6}],
+    "Library/List.fsi": [1, 1, {"List": 2}],
+    "Library/List.fss": [1, 1, {"List": 2}]
+   },
+   "tests": [
+    "Array2SliceAtNonzeroBase",
+    "Array3SliceAtNonzeroBase",
+    "ListEqualityElementwise",
+    "XXXArray2ShiftedSlice",
+    "XXXArray2SliceAtNonzeroBase",
+    "XXXArray3SliceAtNonzeroBase",
+    "XXXNotEqualOwnEquality"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk reads the right elements when slicing an Array2 or Array3 based above zero",
+     "since": "Under walk, a column, row or range subscript of an Array2, and a range subscript or a[:] of an Array3, now reads the right elements when the array's indices start above zero; before, it read the wrong ones or raised an error. For example, in a 2 by 3 array whose first element is a[1,1], (a[:,1])[0] gave a[2,2] instead of a[1,1]. An Array2 that got its base from shift still slices wrongly or fails with a Java index error.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "ranges"],
+     "rows": [793, 794],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["subarray"]}]
+    },
+    {
+     "short": "The one library's List extends Equality[\\List[\\E\\]\\] at every element type",
+     "since": "Before, List got Equality only through its ordering, which is declared on the condition that the elements are totally ordered. No list comparison changes its answer under walk today, because walk takes that condition as true for every element type; the new line keeps the library's =/= and three-argument assert comparing lists element by element once walk checks the condition. For a program's own object that defines = but extends no library trait such as Equality, those two still ignore its = under walk.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["collections", "where clauses", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fsi", "in": []}, {"file": "List.fss", "in": []}]
+    },
+    {
+     "short": "Specification notes: the libraries order a list only if its elements are totally ordered",
+     "since": "The specification says that lists are compared lexicographically whenever their elements support the comparison operators, and that this order may be partial or total. Both sentences stay, but a note after each now says that the compiled type checker gives no order to a list whose elements are only partially ordered, such as floating-point numbers, though = still compares it element by element. The notes add that the interpreter still orders every list.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses", "collections", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "opr-overview.tex", "in": []}, {"file": "algebraic-constraints.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+6e8d7deab6",
+   "title": "Climb batch 21's repair after the merged-diff review: Appendix I's \"The index type of a subscript\" describes and quotes the three passages revised under it",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["6e8d7deab6"],
+   "subject": "Climb batch 21's repair after the merged-diff review: Appendix I's \"The index type of a subscript\" describes and quotes the three passages revised under it",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [24, 1, {"The index type of a subscript": 25}]},
+   "tests": [],
+   "changes": [
+    {
+     "short": "The specification's change appendix now records three more passages revised for Index",
+     "since": "In Appendix I, the entry \"The index type of a subscript\" now describes three revised passages and quotes the older Working Draft where it had a matching sentence. The passages say that Index is an immediate subtype of Any, stands beside Object among the exceptions to extending Object, and is with Object a root of the trait hierarchy. Before, the entry only listed their sections as affected; only this appendix changes here.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "ranges"],
+     "rows": [],
+     "earlier": [{"unit": "21", "how": "mends", "words": "the entry named in its Affected sections the sections of the three main-text passages the gather revised under it"}],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ],
+   "mended": {}
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+(* An object that declares a generic method of its trait again, with a narrower bound in a where clause, or in the header. Printed: "narrow narrow, in the header: wide narrow", compiled and under walk. Right is "wide narrow" for both (R-1389). *)
+component WhereBoundRepeated
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+trait Wide
+    h[\X extends Object\](x: X): String = "wide"
+end
+object Narrow extends Wide
+    h[\X\](x: X): String where { X extends Fruit } = "narrow"
+end
+object InHeader extends Wide
+    h[\X extends Fruit\](x: X): String = "narrow"
+end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    w: Wide = Narrow
+    v: Wide = InHeader
+    println(w.h(s) || " " || w.h(a) || ", in the header: " || v.h(s) || " " || v.h(a))
+end
+
+end

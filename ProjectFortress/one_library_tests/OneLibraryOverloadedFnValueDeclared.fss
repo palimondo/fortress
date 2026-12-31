@@ -1,0 +1,42 @@
+(* Under the one library's selection, an overloaded function's name that a declared arrow type receives is the declaration that the type takes, also where another declaration has static parameters or a varargs parameter: a variable, a field, an operand, an argument, a result, and the library's println (functions.tex, section "Function Applications"). *)
+component OneLibraryOverloadedFnValueDeclared
+export Executable
+
+sg(x: RR64): String = "number"
+sg[\nat n\](v: Vector[\RR64,n\]): String = "vector"
+gt(x: ZZ32): String = "one"
+gt[\T extends Object\](x: T, y: T): String = "two of a type"
+gv(x: String): String = "one"
+gv(x: ZZ32, y: ZZ32, zs: ZZ32...): String = "many"
+
+top: RR64 -> String = sg
+
+object Held
+    f: RR64 -> String = sg
+    call(): String = f(1.0)
+end
+
+opr AT(f: RR64 -> String, x: RR64): String = f(x)
+take(f: RR64 -> String, k: ZZ32): String = f(2.0)
+get(): RR64 -> String = sg
+
+run(): () = do
+    x: RR64 = 3.5
+    g: RR64 -> String = sg
+    assert(g(x), "number", "a local variable")
+    assert(top(x), "number", "a top-level variable")
+    assert(Held.call(), "number", "a field")
+    assert(sg AT x, "number", "an operand")
+    assert(take(sg, 1), "number", "an argument")
+    assert((get())(x), "number", "a result")
+    (h: RR64 -> String, k: ZZ32) = (sg, 3)
+    assert(h(x), "number", "one of two variables")
+    t: ZZ32 -> String = gt
+    assert(t(3), "one", "beside a generic declaration of two parameters")
+    v: String -> String = gv
+    assert(v("a"), "one", "beside a varargs declaration")
+    p: String -> () = println
+    p("PASS")
+  end
+
+end

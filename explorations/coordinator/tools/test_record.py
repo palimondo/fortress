@@ -703,6 +703,45 @@ class RecordTest(unittest.TestCase):
             re.escape(sub[0].section), sum(x.section == sub[0].section for x in st.files['P'].entries)))
 
 
+    def test_facts_extract_words(self):
+        """A title query whose words no title holds side by side finds the entry by them, or lists the nearest."""
+        for kind, title in (('F', 'Every zyxwing quokka is unboxed before the marmot runs.'),
+                                  ('F', 'The marmot sleeps.'), ('F', 'The marmot eats.'),
+                                  ('P', 'The marmot is fed at noon.'), ('P', 'The marmot is washed.')):
+            text = R.read(self.p.files[kind])
+            k = '%s-%d' % (kind, 9000 + sum(text.count('- %s-900%d ' % (kind, i)) for i in range(9)))
+            write(self.p.files[kind], text.rstrip('\n') + '\n- %s **%s** A wombatlike body of %s.\n' % (k, title, k))
+        # another order, another ending, little words: the one title that holds them all, whole; --check takes it
+        for q in ('marmot unboxing quokkas', 'the quokka of a marmot', 'facts:marmot quokka'):
+            p = self.fx(q)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            self.assertIn('- F-9000 **Every zyxwing', p.stdout)
+            self.assertEqual(self.fx('--check', q).returncode, 0)
+        # side by side as before: every entry whole
+        out = self.fx('the marmot').stdout
+        self.assertEqual(len(re.findall(r'(?m)^- F-900[012] ', out)), 3, out)
+        # the text alone holds every word: a list, which --check refuses
+        out = self.fx('sleeps wombatlike').stdout
+        self.assertIn('no title of FACTS.md holds the words, the text of 1 entry does', out)
+        self.assertRegex(out, r'(?m)^F-9001 \| The marmot sleeps\.$')
+        self.assertEqual(self.fx('--check', 'sleeps wombatlike').returncode, 1)
+        # no entry holds every word: the nearest, five at most, and the query counts as not found
+        p = self.fx('quokka qqqqq')
+        self.assertEqual(p.returncode, 1)
+        self.assertIn('NOT FOUND: no entry of FACTS.md holds every word; nearest: F-9000', p.stdout)
+        self.assertRegex(p.stdout, r'(?m)^F-9000 \| Every zyxwing')
+        self.assertIn('NOT FOUND', self.fx('qqqqq').stdout)
+        # several titles of POSITIONS.md: a list by number
+        out = self.fx('positions:marmot').stdout
+        self.assertRegex(out, r'(?m)^P-9000 \| The marmot is fed at noon\.\nP-9001 \| The marmot is washed\.$')
+        self.assertEqual(self.fx('--check', 'positions:marmot').returncode, 1)
+        # at most ten lines, then how many more
+        out = self.fx('compiled the walk').stdout
+        self.assertLessEqual(len(re.findall(r'(?m)^F-\d+ \| ', out)), 10)
+        # a number behind the name of its file
+        for q in ('facts:F-9000', 'positions:P-9000', 'pos:P-9000'):
+            self.assertIn('- %s **' % q.split(':')[1], self.fx(q).stdout)
+
     # ------------------------------------------------------------ split, and the citations of an entry in every file
 
     def track(self, rel, text):

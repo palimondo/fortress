@@ -39,7 +39,7 @@ const SONNET = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'low' } : { model: 'so
 // the entries the landing changed (README.md, "Landing its result"); then the skill update, its cold read, its
 // fixes, the page and the pushes (README.md, "The skill update"); then the revival page's update, its commit, its
 // push and its republish (README.md, "The revival page"). A replay lands nothing and runs no update.
-// One run does it all, as the coordinator skill's batch.md, "The landing", step 4, says: the stages from the
+// One run does it all, as the coordinator skill's batch.md, "The landing", step 5, says: the stages from the
 // orientation update on follow the land in the same run, with no step of the coordinator's between. With late, they
 // run alone, from what main holds: the record's landed commits, found by their message, and the facts list of the
 // landed diff.md. That serves a landing whose run stopped after its push, and the landings of climb batches 36b, 37
@@ -147,8 +147,8 @@ l = await agent([
   '',
   '1. The judge\'s checks (skip on a take-over past step 2). git -C ' + WT + ' log --format="%h %s" AT..' + BRANCH + ' must list the judge\'s commits, and ' + RUN + 'mech-final.md must say "Every check passes."; git -C ' + WT + ' status --porcelain must print nothing. If any fails, stop: land nothing, keep the worktree and branch, and return landed false with what failed in stopped.',
   '2. The commits onto main. git -C ' + MAIN + ' symbolic-ref --short HEAD must print main; note git rev-parse --short=9 main as mainBefore. If mainBefore is AT, git -C ' + MAIN + ' merge --ff-only ' + BRANCH + ' (how: fast-forward). Otherwise git -C ' + MAIN + ' cherry-pick AT..' + BRANCH + ' (how: cherry-pick). If git refuses, or a pick conflicts, run git cherry-pick --abort if a pick is under way, check that main is at mainBefore again, and stop as in step 1.',
-  '3. The checks on main, run from ' + MAIN + ': python3 explorations/coordinator/tools/record.py check --base mainBefore; python3 explorations/coordinator/tools/ledger.py landing-check ' + BASE + '; bash explorations/coordinator/check-index.sh. If one fails, and git log mainBefore..main lists only the run\'s commits, git -C ' + MAIN + ' reset --keep mainBefore, so that nothing of the run stays on main (if it lists another\'s commit, reset nothing and say so); then stop as in step 1, its output in stopped.',
-  '4. The pushes, as the fortress-repo skill\'s committing part says: git -C ' + MAIN + ' log --format="%h %s" origin/main..main must list only the landed commits; if it lists another agent\'s commit, run it again in a minute, and if that commit stays, push nothing and say so in stopped. Then push the three refs with the committing part\'s one command, run as its own call, exactly as written, so that the project\'s allow rule matches it: git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable (the three refs update together or not at all); a push that fails on the network you retry up to four times, 2, 4, 8 and 16 seconds apart; a push refused, you push nothing more and say so in stopped. landed is true once the commits are on main and the checks passed, pushed or not.',
+  '3. The checks on main, run from ' + MAIN + ': python3 explorations/coordinator/tools/record.py check --base mainBefore; python3 explorations/coordinator/tools/ledger.py landing-check ' + BASE + '; bash explorations/coordinator/check-index.sh. If one fails, and git log mainBefore..main lists only the run\'s commits, none of them on origin/main yet, git -C ' + MAIN + ' reset --keep mainBefore, so that nothing of the run stays on main (if it lists another\'s commit, or another agent\'s push has taken one along, reset nothing and say so); then stop as in step 1, its output in stopped.',
+  '4. The pushes, as the fortress-repo skill\'s committing part says; another agent\'s commit on main goes out with yours. Push the three refs with the committing part\'s one command, run as its own call, exactly as written, so that the project\'s allow rule matches it: git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable (the three refs update together or not at all); a push that fails on the network you retry up to four times, 2, 4, 8 and 16 seconds apart; a push refused, you push nothing more and say so in stopped. landed is true once the commits are on main and the checks passed, pushed or not.',
   '5. Only once all three pushes went through: git -C ' + MAIN + ' worktree remove ' + WT + ', without --force, then git -C ' + MAIN + ' branch -D ' + BRANCH + '. A worktree git refuses to remove you keep, with its branch, and name in cleanedUp with its git status --short.',
   '6. The facts list, from the landed diff.md on main, ' + MAIN + '/explorations/compile-ladder/climb-batch-' + N + '/record-landing/diff.md, section "Next": the orientation call\'s facts list. Return its entries in facts, as written (F-n and P-n), in their order; an empty list if the call or the list is missing.',
   '',
@@ -191,7 +191,7 @@ if (facts.length) {
   result.orientation = { skipped: 'diff.md, "Next", names no entry' }
 }
 
-// The skill update (the coordinator skill's batch.md, "The landing", step 4, and skill-rewrite.md, "The method",
+// The skill update (the coordinator skill's batch.md, "The landing", step 5, and skill-rewrite.md, "The method",
 // step 7): the skill writer, a headless Opus session through ../skill-writer.sh, installs the sections that the
 // orientation judge accepts and brings the fortress-repo skill in line with the landing, from the landing's
 // own list of the sentences it made false (skills.sh writes the task from skill-task.md and the landed files);
@@ -273,7 +273,7 @@ if (changed) {
 }
 
 // The pushes, as the Land stage's: the skill folder and the orientation's folder committed by named paths, then
-// main pushed only when every commit past the skill base is the run's own.
+// main pushed.
 phase('Push')
 const PUSH = {
   type: 'object',
@@ -292,9 +292,9 @@ const PUSHES = 'Then push the three refs with the committing part\'s one command
 const p = await agent([
   'You commit and push the end of the record-landing run of climb batch ' + N + '. You run commands and report; you judge nothing and edit no file. You work in the main tree, ' + MAIN + ', on the branch main. Another agent may commit there meanwhile: on an index.lock error, wait five seconds and retry, up to four times; leave other uncommitted edits alone.',
   '',
-  '1. The folders. Run ' + T + 'folders.sh ' + N + '. It commits the run\'s two folders by named paths and prints COMMITTED with the commit\'s hash and subject, which you return in committed, or NOTHING, and then committed is empty. If it fails, push nothing and return its output in stopped.',
-  '2. The run\'s commits. For each hash of git -C ' + MAIN + ' log --format=%h ' + SBASE + '..main, git -C ' + MAIN + ' show --name-only --format= HASH lists its paths. The commit is the run\'s if every path is under .claude/skills/, ' + CB + 'skills/ or ' + CB + 'orientation/. Return the run\'s commits in commits, as "hash subject" from git log --format="%h %s".',
-  '3. The pushes, as the fortress-repo skill\'s committing part says: git -C ' + MAIN + ' log --format="%h %s" origin/main..main must list only the run\'s commits of step 2 and the record\'s landed commits; if it lists nothing, push nothing and leave stopped empty. If it lists another agent\'s commit, run it again in a minute, and if that commit stays, push nothing and say so in stopped. ' + PUSHES,
+  '1. The folders. Run ' + T + 'folders.sh ' + N + '. It commits the run\'s two folders, the orientation quiz\'s two files and the source of the page of the skill\'s changes by named paths and prints COMMITTED with the commit\'s hash and subject, which you return in committed, or NOTHING, and then committed is empty. If it fails, push nothing and return its output in stopped.',
+  '2. The run\'s commits. For each hash of git -C ' + MAIN + ' log --format=%h ' + SBASE + '..main, git -C ' + MAIN + ' show --name-only --format= HASH lists its paths. The commit is the run\'s if every path is under .claude/skills/, ' + CB + 'skills/ or ' + CB + 'orientation/, or is one of explorations/coordinator/tools/orientation/regression/questions.md, explorations/coordinator/tools/orientation/regression/key.md and explorations/coordinator/pages/fortress-repo-changes.html. Return the run\'s commits in commits, as "hash subject" from git log --format="%h %s".',
+  '3. The pushes, as the fortress-repo skill\'s committing part says. If git -C ' + MAIN + ' log --format="%h %s" origin/main..main lists nothing, push nothing and leave stopped empty. Another agent\'s commit in that list goes out with yours. ' + PUSHES,
 ].join('\n'), { label: 'push', phase: 'Push', ...SONNET, schema: PUSH })
 result.push = p
 
@@ -348,7 +348,7 @@ const rv = await agent([
   '   Then run python3 ' + RC + 'wait.py ' + RDONE + ' 230 in the foreground, with a timeout of 270000 ms; if it exits 1, run it again at once; repeat until it exits 0.',
   '3. Its output. Read ' + RLOG + '. Return the EXIT= value of its last line in exit (on a take-over, "skipped"), and the url on its line "2. Artifact publish, url URL, ..." in url, or, if the log or the line is missing, the URL on the line PAGE_URL = of ' + MAIN + '/explorations/coordinator/tools/revival-page/update.py. If exit is neither 0 nor skipped, commit and push nothing: return the log\'s "update.py stops:" line (exit 2: a source\'s form changed), or else its last 20 lines, in message and in stopped, and end.',
   '4. The commit, as ' + T + 'folders.sh commits. The paths: those that the log\'s line "1. git add -- PATHS && git commit ..." names after git add --, and the five data files that the note under it names (series.csv, changes.csv, by-day.csv, top-additions.csv, per-batch.csv), each under explorations/coordinator/process-engineering/record-growth/. Keep each that git -C ' + MAIN + ' status --porcelain -- PATH lists; if none is left, committed is empty: go to step 5. The message, written to ' + MAIN + '/tmp/revival-msg-' + N + '.txt: the subject inside that line\'s -m "...", a blank line, "By the climb batch ' + N + ' landing workflow.", a blank line, and the footer, the two lines that grep -E "^ *(Co-Authored-By|Claude-Session): " .claude/skills/fortress-repo/references/committing.md | sed "s/^ *//" | head -2 prints in ' + MAIN + '. Then, from ' + MAIN + ': git add -- PATHS && git commit -q -F tmp/revival-msg-' + N + '.txt -- PATHS, each path named, never -a or a folder. Return the commit, "hash subject" from git log -1 --format="%h %s", in committed, and the paths in paths.',
-  '5. The pushes, as the fortress-repo skill\'s committing part says: git -C ' + MAIN + ' log --format="%h %s" origin/main..main must list only the page\'s commit of step 1 or 4; if it lists nothing, push nothing and leave stopped empty. If it lists another agent\'s commit, run it again in a minute, and if that commit stays, push nothing and say so in stopped. ' + PUSHES,
+  '5. The pushes, as the fortress-repo skill\'s committing part says. If git -C ' + MAIN + ' log --format="%h %s" origin/main..main lists nothing, push nothing and leave stopped empty. Another agent\'s commit in that list goes out with yours. ' + PUSHES,
 ].join('\n'), { label: 'revival page', phase: 'Revival page', ...SONNET, schema: REVIVAL })
 result.revival = rv
 // a stop here adds to the skill update's, if it stopped; landed and pushed either way

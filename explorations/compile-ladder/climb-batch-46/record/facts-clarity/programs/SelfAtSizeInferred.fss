@@ -1,0 +1,23 @@
+(* A default body passes `self` to a function whose type parameter the checker
+   infers, in a trait that lists a type at a size: walk answers 3, and the
+   compiled call dies. *)
+component SelfAtSizeInferred
+export Executable
+
+idy[\X\](x: X): X = x
+
+trait NatParamT comprises { Nt[\n\] } where [\nat n\]
+  size(): ZZ32
+  same(): NatParamT = idy(self)
+end
+
+object Nt[\nat n\]() extends NatParamT
+  size(): ZZ32 = n
+end
+
+run(): () = do
+  x: NatParamT = Nt[\3\]()
+  println(x.same().size())
+end
+
+end

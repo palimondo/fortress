@@ -1,0 +1,4 @@
+tests=NumeralPlaceFilledBeforeRun
+link
+run
+run_out_equals=filled\nstarted\nthree\n

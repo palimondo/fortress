@@ -1,0 +1,16 @@
+component TakesFalseCondition
+export Executable
+
+trait Shape end
+object Octet end
+object Sq extends Shape end
+object Tag[\U\](u: U) end
+value object Word(s: String)
+  coerce[\U\](x: Tag[\U\]) where { U extends Shape } = Word("a tagged shape")
+end
+
+run(): () = do
+  v: Word = Tag[\Octet\](Octet)
+  println("coerced  " v.s)
+end
+end

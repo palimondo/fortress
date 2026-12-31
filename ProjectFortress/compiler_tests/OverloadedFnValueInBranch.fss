@@ -1,0 +1,66 @@
+(* An overloaded function's name, alone and as a tuple's element, at the end of a block, of a branch and of a try, and as an exit's value, is the declaration that the declared result type chooses (functions-as-values: the declared arrow type selects it, as where the name stands alone). *)
+component OverloadedFnValueInBranch
+export Executable
+
+h(x: ZZ32): ZZ32 = x + 1
+h(x: Any): ZZ32 = 0
+
+block(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = do b = a + 1; (h, b) end
+
+branch(c: Boolean, a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = if c then (h, a) else (fn (x: ZZ32): ZZ32 => x, 7) end
+
+clause(v: Any): (ZZ32 -> ZZ32, ZZ32) = typecase v of
+    n: ZZ32 => (h, n)
+    else => (h, 9)
+  end
+
+body(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = try (h, a) catch e Exception => (h, 0) end
+
+exited(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    if a > 1 then exit out with (h, a) end
+    (h, 10)
+  end out
+
+exitedLoop(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    for i <- seq(0#9) do if i = a then exit out with (h, 10 i) end end
+    (h, 11)
+  end out
+
+(* The type wanted of the exit's value names a static parameter that the function around the exit does not name. *)
+exitedAt[\T\](a: ZZ32, constant: ZZ32 -> (Any -> ZZ32)): T -> Any = label out
+    g = fn (i: ZZ32): ZZ32 => if i > 1 then exit out with constant(i) else i end
+    b = g(a)
+    fn (x: T): Any => b
+  end out
+number(x: Any): ZZ32 = typecase x of
+    n: ZZ32 => n
+    else => 0
+  end
+
+alone(c: Boolean): ZZ32 -> ZZ32 = if c then h else (fn (x: ZZ32): ZZ32 => 5) end
+
+applied(p: (ZZ32 -> ZZ32, ZZ32)): ZZ32 = do (f, n) = p; f(n) end
+
+run(): () = do
+    println("REACHED")
+    assert(applied(block(1)), 3, "at the end of a block")
+    assert(applied(branch(true, 4)), 5, "in the first branch of an if")
+    assert(applied(branch(false, 4)), 7, "in its else clause")
+    assert(applied(clause(5)), 6, "in a typecase's clause")
+    assert(applied(clause("s")), 10, "in its else clause")
+    assert(applied(body(7)), 8, "in a try's body")
+    assert(applied(exited(2)), 3, "as an exit's value")
+    assert(applied(exited(1)), 11, "at the end of a label block")
+    assert(applied(exitedLoop(5)), 51, "as the value of an exit from a loop")
+    k = fn (n: ZZ32): (Any -> ZZ32) => (fn (x: Any): ZZ32 => 10 n)
+    assert(number(exitedAt[\String\](6, k)("s")) + number(exitedAt[\Boolean\](1, k)(true)), 61, "from a function expression, at a static parameter's type")
+    a: ZZ32 = 6
+    assert(applied(do b = a + 1; (h, b) end), 8, "at the end of a block that is an argument")
+    assert(applied(if a = 6 then (h, a) else (h, 20) end), 7, "in each branch of an argument")
+    assert(applied(if a = 7 then (h, a) else (h, 20) end), 21, "in its else clause")
+    assert(alone(true)(3), 4, "alone in a branch")
+    assert(alone(false)(3), 5, "beside a function expression")
+    println("PASS")
+end
+
+end

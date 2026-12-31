@@ -1,0 +1,10 @@
+(* A link reports a type error of one component beside a declaration of another that the code generator refuses. *)
+component RefusedCodeBesideTypeError
+import RefusedCodeLib.{...}
+export Executable
+
+name(): String = next(3)
+
+run(): () = println(name())
+
+end

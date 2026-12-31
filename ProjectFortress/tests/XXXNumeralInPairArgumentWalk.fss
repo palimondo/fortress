@@ -1,0 +1,19 @@
+(* A numeral in a written pair that is one of several arguments chooses the more specific declaration that takes the pair, as it does in a pair that is the only argument (conversions-coercions.tex, section "Coercion Resolution"). *)
+component XXXNumeralInPairArgumentWalk
+export Executable
+
+alone(p: (ZZ64, ZZ64)): String = "ZZ64s"
+alone(p: Any): String = "any"
+beside(x: ZZ32, p: (ZZ64, ZZ64)): String = "ZZ64s"
+beside(x: ZZ32, p: Any): String = "any"
+
+run(): () = do
+    k: ZZ32 = 1
+    w: ZZ64 = 2
+    assert(alone((w, 2)), "ZZ64s", "the pair as the only argument")
+    assert(beside(k, (w, w)), "ZZ64s", "a pair of typed values as the second argument")
+    assert(beside(k, (k, 2)), "any", "a pair whose typed value needs a coercion")
+    assert(beside(k, (w, 2)), "ZZ64s", "a numeral beside a ZZ64 as the second argument")
+  end
+
+end

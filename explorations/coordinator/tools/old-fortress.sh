@@ -5,8 +5,7 @@
 # base build and FORTRESS_CACHES to a private caches folder. If the folder does not exist yet, it is first
 # made as a copy of the base build's default_repository/caches (36 MB, 0.04 s), or, with FORTRESS_LIBRARY=one, of its
 # default_repository/caches-one, where the base build has compiled the one library. One folder serves one library: a call
-# with the other library is refused, since it would read entries that another library made. The paths in those caches
-# are the base build's own, so nothing is translated, and no worktree is made.
+# with the other library is refused, since a name of bytecode_cache/ means one library's code. No worktree is made.
 #
 #   old-fortress.sh <base-build> <worktree>/tmp/old-caches compile P.fss    the compiled path: compile ...
 #   old-fortress.sh <base-build> <worktree>/tmp/old-caches run P            ... then run

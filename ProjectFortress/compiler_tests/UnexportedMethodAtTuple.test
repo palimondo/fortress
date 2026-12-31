@@ -1,0 +1,5 @@
+# A generic trait's unexported methods reach an object of another component that lists the trait second, at a tuple instance.
+tests=UnexportedMethodAtTuple
+link
+run
+run_out_contains=PASS

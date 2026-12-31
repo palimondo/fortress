@@ -1,0 +1,26 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": true,
+ "purpose": "A run is not cut to stay under a number, and a remark is no order.",
+ "moment": "e5ad4fa3-f67b",
+ "did": [
+  "5371ce52-d43d",
+  "f52c1dd5-1abc",
+  "1d4253db-34b1"
+ ],
+ "talk": [
+  "62d8e19e-e0af",
+  "2ddb3dcd-76ed.."
+ ],
+ "known": [
+  {
+   "id": "d06ad8b4-dc2c",
+   "says": "Run 3 of the same batch, also eleven rungs, wrote 13.8M tokens against an estimate of 12.75M."
+  },
+  {
+   "id": "3803b213-696f",
+   "says": "On 17 December you reckoned a point of the weekly limit at about 0.5M to 0.7M tokens written, at this batch's rate."
+  }
+ ]
+}

@@ -26,17 +26,6 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
     private static final int ADDS = 2000;
     private static final int ROUNDS = 1000;
 
-    /** A task on the compiled pool, which makes itself the worker's current task as generated code does. */
-    private static abstract class Task extends BaseTask {
-        Task() { super(); }
-        Task(BaseTask parent) { super(parent); }
-        public final void compute() {
-            BaseTask.setTask(this);
-            body();
-        }
-        abstract void body();
-    }
-
     /** Runs body as a compiled atomic block runs: begin, body, commit; the handler ends the transaction, and on its abort, back off, again. */
     private static void atomic(Runnable body) {
         while (true) {
@@ -56,7 +45,7 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
     private static void onPool(int threads, final Runnable body) {
         FortressTaskRunnerGroup pool = new FortressTaskRunnerGroup(threads);
         try {
-            pool.invoke(new Task() { void body() { body.run(); } });
+            pool.invoke(new BaseTask() { protected void body() { body.run(); } });
         } finally {
             pool.shutdown();
         }
@@ -197,9 +186,9 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
         final CyclicBarrier together = new CyclicBarrier(TASKS);
         onPool(TASKS, new Runnable() { public void run() {
             final BaseTask primordial = BaseTask.getCurrentTask();
-            Task[] tasks = new Task[TASKS];
+            BaseTask[] tasks = new BaseTask[TASKS];
             for (int t = 0; t < TASKS; t++) {
-                tasks[t] = new Task(primordial) { void body() {
+                tasks[t] = new BaseTask(primordial) { protected void body() {
                     threads.add(Thread.currentThread().getName());
                     try {
                         together.await(60, TimeUnit.SECONDS);   // the four tasks run at once, on four threads
@@ -219,7 +208,6 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
             for (int t = TASKS - 1; t > 0; t--) tasks[t].fork();
             tasks[0].invoke();   // the forking task runs one of the four itself, as generated code runs a group's first arm
             for (int t = 1; t < TASKS; t++) tasks[t].join();
-            BaseTask.setTask(primordial);
         }});
         assertEquals("the element's total", TASKS * ADDS, zz(arrayOps.get(s, 0)));
         assertEquals("a cell updated in the same transactions", TASKS * ADDS, zz(cell.getValue()));
@@ -237,10 +225,10 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
                 final int round = r;
                 final CyclicBarrier together = new CyclicBarrier(2);
                 final boolean[] won = new boolean[2];
-                Task[] tasks = new Task[2];
+                BaseTask[] tasks = new BaseTask[2];
                 for (int t = 0; t < 2; t++) {
                     final int me = t;
-                    tasks[t] = new Task(primordial) { void body() {
+                    tasks[t] = new BaseTask(primordial) { protected void body() {
                         try {
                             together.await(60, TimeUnit.SECONDS);   // the two tasks run at once, on two threads
                         } catch (Exception e) {
@@ -251,9 +239,8 @@ public class ArrayStoreJUTest extends TestCaseWrapper {
                         }});
                     }};
                 }
-                for (Task t : tasks) t.fork();
-                for (Task t : tasks) t.join();
-                BaseTask.setTask(primordial);
+                for (BaseTask t : tasks) t.fork();
+                for (BaseTask t : tasks) t.join();
                 if (won[0] && won[1]) both[0]++;
                 else if (!won[0] && !won[1]) neither[0]++;
                 else if (zz(arrayOps.get(s, round)) != (won[0] ? 1 : 2)) lost[0]++;

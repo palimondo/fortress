@@ -1,0 +1,51 @@
+(* The type of a typecase is the union of its arms' types in normal form, as a conditional's is: a pair, a function or an object from a typecase with an arm that throws is taken apart, called and used, and a method is called on a typecase of an object and its trait (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseJoinOfArmsRun
+export Executable
+
+object Other extends UncheckedException end
+
+pair(x: Any) = typecase x of
+    a: ZZ32 => (a, "one")
+    else => throw Other
+  end
+
+adder(x: Any) = typecase x of
+    a: ZZ32 => fn (n: ZZ32): ZZ32 => n + a
+    else => throw Other
+  end
+
+number(x: Any) = typecase x of
+    a: ZZ32 => a
+    String => 7
+    else => throw Other
+  end
+
+trait Animal
+    name(): String
+end
+object Dog extends Animal
+    name(): String = "dog"
+end
+object Cat extends Animal
+    name(): String = "cat"
+end
+cat(): Animal = Cat
+
+animal(x: Any) = typecase x of
+    ZZ32 => Dog
+    else => cat()
+  end
+
+run(): () = do
+    (n, s) = pair(4)
+    assert(n, 4, "the first of a pair")
+    assert(s, "one", "the second of a pair")
+    f = adder(3)
+    assert(f(20), 23, "a call of a function")
+    assert(number(5) + number("five"), 12, "a number")
+    assert(animal(1).name(), "dog", "a method of the arm's object")
+    assert(animal("").name(), "cat", "a method of the other arm's")
+    println("PASS")
+  end
+
+end

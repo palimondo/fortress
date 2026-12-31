@@ -1,3 +1,3 @@
 tests=XXXNativeHelperOwnUnsignedLongCompiled
 compile
-compile_err_contains=ZZ64->ZZ64 is not applicable to an argument of type UnsignedLong
+compile_err_contains=XXXNativeHelperOwnUnsignedLongCompiled.fss:8:31-103:\n    Native helper com.sun.fortress.nativeHelpers.simpleLongArith.longNeg: no Java type carries the declared type of parameter u.

@@ -1,0 +1,8 @@
+(* A link reports the declaration that the code generator refuses in each of two components. *)
+component XXXRefusedInBothComponents
+import RefusedCodeLib.{...}
+export Executable
+
+run(): () = println(tryatomic do next(3) end)
+
+end

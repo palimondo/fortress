@@ -1,0 +1,4 @@
+# The trait's component runs the object's method in place of its own.
+tests=XXXUnexportedMethodName
+run
+run_out_contains=REACHED

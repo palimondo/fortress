@@ -1,0 +1,3 @@
+tests=XXXJavaImportArrayOneLibrary
+compile
+compile_err_contains=No Fortress type (yet) for foreign Java type descriptor '[I' of the method 

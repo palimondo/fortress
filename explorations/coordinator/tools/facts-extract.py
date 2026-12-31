@@ -17,6 +17,7 @@ an entry whole.
 
 import collections
 import difflib
+import math
 import os
 import re
 import sys
@@ -55,8 +56,9 @@ COMMON = [
 
 PAGE_BYTES = 28000   # under the 30,000 characters an agent's shell tool shows of one command's output
 INDEX_LINES = 10     # at most this many INDEX.md lines for one topic
-FIND_ROWS = 10       # at most this many ledger rows for one ledger-find: topic
-CLAIM_CHARS = 150    # of a row's claim that ledger-find: prints
+FIND_ROWS = 10       # at most this many ledger rows for one ledger-find: topic, or entries that a title query lists
+CLAIM_CHARS = 150    # of a row's claim that ledger-find: prints, and of a title in a title query's list
+NEAREST = 5          # at most this many entries when none holds every word of a title query
 # What a part costs an agent's context: 0.41 tokens a byte of tool output and
 # about 110 a call, fitted on 78 agents' transcripts (worker-context-cost.md,
 # "Tokens of a result").
@@ -94,7 +96,15 @@ QUERY is one of:
                          opening words up to the first colon, semicolon or full
                          stop; when no current title holds it, the entry one of
                          whose former titles (in FACTS-history.md) does, with a
-                         line saying it was retitled
+                         line saying it was retitled. When none does, TITLE is
+                         taken as words, in any order and with other endings
+                         (unbox finds unboxed), without words such as "a" and
+                         "of": the one entry whose title holds them all is
+                         printed whole, and so is the one whose text holds a
+                         lone word; else a list gives the numbers and titles of
+                         the nearest entries, by title and text, at most 10;
+                         when no entry holds every word, it says NOT FOUND and
+                         lists the 5 nearest. facts:TITLE is the same query
   section:HEADING        every entry of the FACTS.md section whose heading holds HEADING
   titles:, titles:HEADING
                          the index of FACTS.md: each entry's number and title,
@@ -112,8 +122,9 @@ QUERY is one of:
                          WORDS: its number, its status and the first 150 characters
                          of its claim (at most 10, then how many more matched)
   positions:TITLE        the entry of POSITIONS.md whose bold title holds TITLE, as
-                         a TITLE query does in FACTS.md, former titles included;
-                         exactly one must, else the nearest titles are named
+                         a TITLE query does in FACTS.md, former titles and words
+                         in any order included; when several titles hold TITLE,
+                         they are listed as above, not printed whole
   positions:DATE WORDS   the entry of POSITIONS.md dated DATE (YYYY-MM-DD, the first
                          date in the entry) whose head, the entry's text up to its
                          first colon and space, holds every one of WORDS; when no
@@ -140,6 +151,7 @@ QUERY is one of:
                          .fsi) through its more indented lines and its end
   code:PATH#FROM..TO     from the declaration at FROM through the end of the
                          one at the first line after it that holds TO
+F-87, P-48 and R-307 are also found behind facts:, positions:, pos:, row: or ledger:.
 WORDS match as whole words, or as the start of one when a word ends in *. A
 number matches whole in every query: F-87 is not F-878, and a TITLE or
 HEADING that ends in a number does not match a longer one.
@@ -149,7 +161,8 @@ straight ones, and takes any run of spaces as one space.
   --check             print one line per query, what it matches, where, and its
                       size in bytes, then the size of the whole output, and
                       nothing else; exit 1 unless every query matches exactly
-                      one place (an index or ledger-find topic: at least one line)
+                      one place (an index or ledger-find topic: at least one line);
+                      an entry whose text alone holds a TITLE's words is no match here
   --part N            print part N of the output (default 1)
   --page-bytes N      the size of a part (default 28000)
   --root DIR          read the record and every map: and doc: path from the
@@ -283,9 +296,138 @@ def nearest_titles(q, entries, k=3):
     return [e for size, e in scored[:k] if size >= min(12, len(q))]
 
 
+# ---------------------------------------------------------------- a title query's words, in any order
+
+LITTLE = frozenset('a an and are as at be by do does for from has have how in is it its of on or that the their this to was what when which why with'.split())
+ENDINGS = ('ing', 'ion', 'ed', 'es', 's')
+
+
+def query_words(q):
+    """The words of a title query, each once: the little ones left out unless there are no others; a
+    word with a hyphen or a dot as its parts, a citation such as F-87 whole."""
+    words = list(dict.fromkeys(re.findall(r'(?<!\w)[fpr]-\d+(?!\w)|\w+\*?', norm(q))))
+    return [w for w in words if w not in LITTLE] or words
+
+
+def loose_pattern(w):
+    """A word of a title query with any ending: the start of a word, its own ending dropped where at
+    least four letters stay (five for -ion). A number, a citation and a word with * match as in
+    word_pattern, and a word of up to three letters whole or with a plural s."""
+    if w.endswith('*') or w[-1].isdigit():
+        return word_pattern(w)
+    if len(w) <= 3:
+        return re.compile(r'(?<!\w)' + re.escape(w) + r's?(?!\w)')
+    for end in ENDINGS:
+        if w.endswith(end) and not w.endswith('ss') and len(w) - len(end) >= (5 if end == 'ion' else 4):
+            w = w[:-len(end)]
+            break
+    return re.compile(r'(?<!\w)' + re.escape(w))
+
+
+class WordSearch:
+    """The entries by the words of a title query, the best first: in_title are those whose title holds
+    every word; others are the rest that come at least half as near as the best of them; in_text
+    counts those of all the rest whose text holds every word. A word tells the more, the fewer entries
+    hold it; it counts double in a title, a little less with another ending, and a text that holds
+    every word gains the more, the closer together they stand."""
+    def __init__(self, q, entries):
+        self.words = query_words(q)
+        self.loose = [loose_pattern(w) for w in self.words]
+        self.exact = [re.compile(word_pattern(w).pattern.replace(r'(?!\w)', r's?(?!\w)')) for w in self.words]
+        self.in_title, self.others, self.in_text = [], [], 0
+        if not self.words:
+            return
+        read = []
+        for e in entries:
+            title, body = norm(e.title), norm(record_tool.body_of(e.text))
+            read.append((e, body, [self.weight(i, title) for i in range(len(self.words))],
+                         [self.weight(i, body) for i in range(len(self.words))]))
+        tells = [math.log((len(read) + 1) / (sum(b[i] > 0 for e, text, t, b in read) + 0.5)) for i in range(len(self.words))]
+        scored = []
+        for e, text, t, b in read:
+            score = sum(w * (x + y) for w, x, y in zip(tells, t, b))
+            if score:
+                if all(b):
+                    score += sum(tells) / 2 * min(1, 1.5 * len(q) / (self.spread(text) + 1))
+                scored.append((score, e, all(t), all(b)))
+        scored.sort(key=lambda x: (-x[0], x[1].line))
+        self.in_title = [e for score, e, t, b in scored if t]
+        rest = [(score, e) for score, e, t, b in scored if not t]
+        self.others = [e for score, e in rest if score >= rest[0][0] / 2]
+        self.in_text = sum(b for score, e, t, b in scored if not t)
+
+    def weight(self, i, text):
+        return 1 if self.exact[i].search(text) else 0.8 if self.loose[i].search(text) else 0
+
+    def spread(self, text):
+        """The length of the shortest stretch of text that holds every word."""
+        at = sorted((m.start(), i) for i, p in enumerate(self.loose) for m in p.finditer(text))
+        last, best = {}, len(text)
+        for pos, i in at:
+            last[i] = pos
+            if len(last) == len(self.loose):
+                best = min(best, pos - min(last.values()))
+        return best
+
+
+def entry_key(e, name):
+    m = re.match(r'- ([FP]-\d+) ', e.text)
+    return m.group(1) if m else '%s:%d' % (name, e.line)
+
+
+def keys_of(es, name, k=FIND_ROWS):
+    return ', '.join(entry_key(e, name) for e in es[:k]) + (' and %d more' % (len(es) - k) if len(es) > k else '')
+
+
+def list_lines(es, name, k=FIND_ROWS):
+    """One line for each entry, its number and title, as ledger-find: lists rows."""
+    out = ['%s | %s' % (entry_key(e, name), clip(e.title, CLAIM_CHARS)) for e in es[:k]]
+    if len(es) > k:
+        out.append('... and %d more, less near; add a word to narrow them' % (len(es) - k))
+    return out
+
+
+def find_words(rec, f, q, path, entries, former):
+    """What a title query finds when no title, present or former, holds it as it stands. former is
+    former_by_words's: the entries one of whose former titles holds every word, and the ones gone."""
+    name = os.path.basename(path)
+    s = WordSearch(q, entries)
+    retitled, gone = [e for e in former[0] if e not in s.in_title], former[1]
+    hits = s.in_title + retitled
+    hits += [e for e in s.others if e not in hits]
+    sure = len(s.in_title) or len(retitled) + len(gone) or s.in_text
+    ctx = '== %s, ' % rec.rel(path)
+    if len(s.in_title) == 1 or (hits and s.in_text == 1 and len(s.words) == 1 and not s.in_title + retitled + gone):
+        e = hits[0]
+        f.blocks.append((ctx + '## ' + e.section, '%s:%d\n%s' % (name, e.line, e.text)))
+        f.where = '%s:%d, %s; its %s' % (name, e.line, e.section, 'title holds the words' if s.in_title else 'text holds it, not its title')
+        if len(hits) > 1:
+            f.where += '; next to it: ' + keys_of(hits[1:NEAREST], name, NEAREST)
+        f.bad = not s.in_title
+        return
+    f.bad = True
+    if not hits:
+        hits = nearest_titles(norm(q), entries)
+    k = FIND_ROWS if sure else NEAREST
+    gone = gone[:k]
+    k -= len(gone)
+    keys = ', '.join([key for key, t in gone] + [entry_key(e, name) for e in hits[:k]])
+    if sure:
+        f.where = '%s; the best first: %s' % (
+            '%d titles of %s hold the words' % (len(s.in_title), name) if s.in_title else
+            'no title of %s holds the words now, %d former one%s' % (name, sure, ' does' if sure == 1 else 's do') if retitled or gone else
+            'no title of %s holds the words, the text of %d entr%s' % (name, sure, 'y does' if sure == 1 else 'ies does'), keys)
+    else:
+        f.missing = 'no entry of %s holds %s%s' % (name, 'every word' if len(s.words) > 1 else 'it', '; nearest: ' + keys if keys else '')
+    lines = ['%s, no longer an entry | %s (history:%s)' % (key, clip(t, CLAIM_CHARS), key) for key, t in gone] + list_lines(hits, name, k)
+    if lines:
+        f.blocks.append((ctx + 'the entries nearest to "%s"; print one whole by its number' % q.strip(), '\n'.join(lines)))
+
+
 # ---------------------------------------------------------------- numbered entries, through record.py
 
 NUMBER_QUERY = re.compile(r'(history:)?([FPR]-\d+)(\+?)$')
+PREFIXED_NUMBER = re.compile(r'(?:facts?|positions?|pos|rows?|ledger):\s*([FPR]-\d+\+?)\s*$')
 FILE_LINES = 1200     # a line of another file is printed whole up to this length, else cut around the citation
 
 
@@ -513,6 +655,28 @@ def former_title_hits(rec, store, kind, want):
             out.append((k, ('== %s, ### %s' % (rec.rel(h.path), k), '%s:%d\n%s, whose former title "%s" holds the words, is %s:\n%s' % (
                 os.path.basename(h.path), b.lineno, k, t, b.kind or 'gone', b.text()))))
     return out
+
+
+def former_by_words(rec, store, kind, q, entries):
+    """The entries one of whose former titles, or of an entry merged into them, holds every word of q;
+    and (key, former title) of each such entry that is gone."""
+    patterns = [loose_pattern(w) for w in query_words(q)]
+    keys, gone = set(), {}
+    for b in store.hist[kind].blocks:
+        titles = b.former_titles() + ([record_tool.title_of(b.earlier)] if b.earlier else [])
+        title = next((t for t in titles if patterns and all(p.search(norm(t)) for p in patterns)), None)
+        if title:
+            k, seen = b.key, set()
+            while k not in store.live and k not in seen:
+                seen.add(k)
+                blocks = store.hist[kind].of(k)
+                m = re.match(r'merged into ([FP]-\d+)', blocks[-1].kind if blocks else '')
+                k = m.group(1) if m else k
+            if k in store.live:
+                keys.add(k)
+            else:
+                gone[k] = title
+    return [e for e in entries if entry_key(e, '') in keys], list(gone.items())
 
 
 def title_key(q):
@@ -929,6 +1093,12 @@ def main(argv):
         found.append(f)
 
     for q in queries:
+        asked = q
+        m = PREFIXED_NUMBER.match(q)
+        if m:
+            q = m.group(1)
+        elif q.startswith('facts:'):
+            q = q[len('facts:'):].strip()
         prefix = next((p for p in TITLES if q.startswith(p)), None)
         if prefix:
             f = find_titles(rec, q, prefix)
@@ -1006,11 +1176,13 @@ def main(argv):
                     k, block = former[0]
                     f.blocks.append(block)
                     f.where = '%s, by a former title' % k
+                elif hits:
+                    f.bad = True
+                    f.where = '%d bold titles of %s hold it: %s' % (len(hits), name, keys_of(hits, name))
+                    f.blocks.append(('== %s, the entries whose title holds "%s"; print one whole by its number' % (rec.rel(rec.positions), key),
+                                     '\n'.join(list_lines(hits, name))))
                 else:
-                    near = hits[:3] or nearest_titles(want, titled)
-                    f.bad, f.missing = True, '%s of %s %s it%s' % (
-                        '%d bold titles' % len(hits) if hits else 'no bold title', name, 'hold' if hits else 'holds',
-                        ('; nearest: ' + '; '.join('"%s" (%s:%d)' % (e.title[:90], name, e.line) for e in near)) if near else '')
+                    find_words(rec, f, want, rec.positions, titled, former_by_words(rec, store(), 'P', want, titled))
             else:
                 date, words = m.group(1), norm(m.group(2)).split()
                 def match(path):
@@ -1064,18 +1236,22 @@ def main(argv):
                 f.where = '; '.join('%s, by a former title' % k for k, block in former) \
                     + ('' if len(former) == 1 else '  (%d entries, not one)' % len(former))
             elif not hits:
-                near = nearest_titles(want, entries)
-                hint = ('; nearest: ' + '; '.join('"%s" (%s:%d)' % (e.title[:90], facts_name, e.line) for e in near)) if near else ''
-                heads = [h for n, h in sections if holds(want, norm(h))]
+                find_words(rec, f, want, rec.facts, entries, former_by_words(rec, store(), 'F', want, entries))
+                heads = [h for n, h in sections if want and holds(want, norm(h))]
                 if heads:
-                    hint = '; a section heading holds it: section:%s' % heads[0] + hint
-                f.bad, f.missing = True, 'no entry\'s title holds it' + hint
+                    hint = '; a section heading holds it: section:%s' % heads[0]
+                    if f.missing:
+                        f.missing += hint
+                    else:
+                        f.where += hint
             else:
                 f.bad = len(hits) > 1
                 for e in hits:
                     f.blocks.append(('== %s, ## %s' % (rec.rel(rec.facts), e.section), '%s:%d\n%s' % (facts_name, e.line, e.text)))
                 f.where = '; '.join('%s:%d, %s' % (facts_name, e.line, e.section) for e in hits) \
                     + ('' if len(hits) == 1 else '  (%d entries, not one)' % len(hits))
+        if q != asked:
+            f.label = asked
         found.append(f)
 
     # The blocks in the order asked, each printed once.

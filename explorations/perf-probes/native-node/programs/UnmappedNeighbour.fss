@@ -1,0 +1,10 @@
+component UnmappedNeighbour
+import FlatString.{...}
+export Executable
+prop(a: FlatString, b: FlatString): String = builtinPrimitive("com.sun.fortress.nativeHelpers.systemOps.getProperty")
+flat(s: String): FlatString = typecase s of
+    f: FlatString => f
+    else => fail("not flat")
+  end
+run(): () = println(prop(flat("user.nothing"), flat("none")))
+end

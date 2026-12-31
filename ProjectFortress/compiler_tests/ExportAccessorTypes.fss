@@ -1,0 +1,41 @@
+(* A component's getter or setter that leaves out its types takes them from its api's, which a field declares too, implicitly, or an explicit getter and setter (components/type-inference.tex, section "Type Inference for Components"; traits.tex, section "Abstract Field Declarations"). *)
+component ExportAccessorTypes
+export { ExportAccessorTypes, Executable }
+
+object Read
+    getter name() = "read"
+end
+
+object Both
+    var last: String = "both"
+    getter name() = last
+    setter name(v) = do last := v || "!" end
+end
+
+trait Named
+    getter name() = "named"
+    setter name(v) = do Both.last := v end
+end
+object One extends Named end
+
+object Explicit
+    var last: String = "explicit"
+    getter name() = last
+    setter name(v) = do last := v || "?" end
+end
+
+run(): () = do
+    assert(Read.name, "read", "Read.name")
+    assert(Both.name, "both", "Both.name")
+    Both.name := "a"
+    assert(Both.name, "a!", "Both.name after Both.name := a")
+    n: Named = One
+    assert(n.name, "named", "n.name")
+    n.name := "b"
+    assert(Both.last, "b", "Both.last after n.name := b")
+    Explicit.name := "c"
+    assert(Explicit.name, "c?", "Explicit.name after Explicit.name := c")
+    println("PASS")
+  end
+
+end

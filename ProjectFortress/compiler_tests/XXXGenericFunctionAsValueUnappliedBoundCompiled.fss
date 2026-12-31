@@ -1,0 +1,13 @@
+(* A reference to a generic function that no arrow type receives, bound to a name without a type and never applied, is a static error also where the function's parameter is of a type whose static parameter has a bound (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXGenericFunctionAsValueUnappliedBoundCompiled
+export Executable
+
+object Box[\F extends Object\](v: F) end
+count[\F extends Object\](b: Box[\F\]): ZZ32 = 1
+
+run(): () = do
+    g = count
+    println("unused")
+  end
+
+end

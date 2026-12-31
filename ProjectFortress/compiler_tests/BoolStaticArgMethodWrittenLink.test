@@ -1,2 +1,2 @@
-tests=XXXBoolStaticArgMethodWritten
+tests=BoolStaticArgMethodWritten
 link

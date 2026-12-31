@@ -1,0 +1,24 @@
+(* Two functional methods of a trait that an instance makes alike in their parameters, the more specific one with the narrower result: a call runs the more specific one. *)
+component XXXFunctionalMethodMeetsNarrowerResult
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+
+trait Named[\T extends Object\]
+    name(self, x: Object): Object = "Object"
+    name(self, x: T): String = "T"
+end
+object Kind[\T extends Object\]() extends Named[\T\] end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    assert("" || name(Kind[\Fruit\](), s), "Object", "apart, a string")
+    assert("" || name(Kind[\Fruit\](), a), "T", "apart, an apple")
+    println("REACHED")
+    assert("" || name(Kind[\Object\](), s), "T", "alike")
+    println("PASS")
+end
+
+end

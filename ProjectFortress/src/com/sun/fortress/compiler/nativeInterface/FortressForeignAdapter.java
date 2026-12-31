@@ -22,6 +22,7 @@ import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.OverloadSet;
+import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.useful.Debug;
 
 public class FortressForeignAdapter extends ClassVisitor {
@@ -71,7 +72,7 @@ public class FortressForeignAdapter extends ClassVisitor {
                     // exposed naming conventions, ugh.
                     oname = oname.substring(oname.lastIndexOf(".") + 1);
                     if (oname.equals(name)) {
-                        o.generateAnOverloadDefinition(oname, cw);
+                        o.generateAnOverloadDefinition(cw);
                     }
                 }
             }

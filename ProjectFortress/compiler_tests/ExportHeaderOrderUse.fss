@@ -1,0 +1,42 @@
+(* A client of ExportHeaderOrder, which is compiled against the api's order of the types in each clause, runs the component's code, whose clauses list them in another. *)
+component ExportHeaderOrderUse
+import ExportHeaderOrder.{...}
+export Executable
+
+object Mine extends Below
+    a(): ZZ32 = 3
+    b(): ZZ32 = 4
+end
+
+object Hold(x: Leaf) extends Holds[\Leaf\]
+    held(): Leaf = x
+end
+
+isP(w: Whole): Boolean =
+    typecase w of
+        P => true
+        else => false
+    end
+
+addA(x: A): ZZ32 = x.a()
+addB(x: B): ZZ32 = x.b()
+
+run(): () = do
+    assert(sum[\Leaf\](Leaf(1)), 11, "sum(Leaf(1))")
+    assert(sum[\Below\](Mine), 7, "sum(Mine)")
+    assert(sum[\Below\](below(2)), 202, "sum(below(2))")
+    assert(addA(below(2)), 2, "addA(below(2))")
+    assert(addB(below(2)), 200, "addB(below(2))")
+    assert(addA(Mine), 3, "addA(Mine)")
+    assert(addB(Mine), 4, "addB(Mine)")
+    assert(Hold(Leaf(5)).held().b(), 50, "Hold(Leaf(5)).held().b()")
+    assert(both(Leaf(1), Mine), 7, "both(Leaf(1), Mine)")
+    assert(Add.add[\Below\](Leaf(6), Mine), 63, "Add.add(Leaf(6), Mine)")
+    adds: Adds[\Leaf\] = Add
+    assert(adds.add(Leaf(7), Leaf(8)), 78, "adds.add(Leaf(7), Leaf(8))")
+    assert(isP(whole(true)), "whole(true) is a P")
+    assert(NOT isP(whole(false)), "whole(false) is a Q")
+    println("PASS")
+  end
+
+end

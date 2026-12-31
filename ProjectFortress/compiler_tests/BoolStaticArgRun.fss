@@ -1,0 +1,24 @@
+component BoolStaticArgRun
+export Executable
+
+(* A value of a type with a bool static argument is made and passed to a function or a method whose parameter type has that argument; trait-parameters.tex, section "Bool Parameters". *)
+
+object Flag[\bool b\](v: ZZ32) end
+
+object O
+    take(f: Flag[\true\]): ZZ32 = f.v
+end
+
+unflagTrue(f: Flag[\true\]): ZZ32 = f.v
+unflag[\bool b\](f: Flag[\b\]): ZZ32 = f.v
+
+run(): () = do
+    println("REACHED")
+    assert(unflagTrue(Flag[\true\](8)), 8, "a Flag[true] is passed to a parameter of type Flag[true]")
+    assert(O.take(Flag[\true\](7)), 7, "to a method's")
+    assert(unflag[\true\](Flag[\true\](6)), 6, "to a generic function's, written at true")
+    assert(unflag[\false\](Flag[\false\](5)), 5, "written at false")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,3 @@
+tests=XXXGenericFunctionAsValueUnappliedBoundCompiled
+compile
+compile_err_contains=F is not in the kind env

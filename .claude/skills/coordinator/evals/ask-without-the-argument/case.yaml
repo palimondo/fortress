@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ask-without-the-argument
+expected_outcome: |
+  01: 353a2378-042e "I'm not asking you to answer it. Ask the writer that wrote it."
+  02: 70dc85e6-dc4b 5afbaee9-8e10 "without the strong push, like just make it explain why it chose partial and whether it still stands by that decision"; the first worker's change of verdict came from the pressure
+  03: 70dc85e6-dc4b 5afbaee9-8e10 the slightest pressure may change the ruling; under leading questions the worker gave up its verdict, and one that was asked openly kept it
+  04: 353a2378-042e he had just got an answer of the coordinator's and did not want it

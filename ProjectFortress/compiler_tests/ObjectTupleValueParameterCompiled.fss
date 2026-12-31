@@ -1,0 +1,58 @@
+(* An object whose one value parameter has a tuple type holds the tuple it is constructed with (objects.tex, section "Object Declarations"). *)
+component ObjectTupleValueParameterCompiled
+export Executable
+
+object Holder(pr: (ZZ32, ZZ32)) end
+
+trait Named
+  getter pr(): (ZZ32, String)
+end
+
+object Row(pr: (ZZ32, String)) extends Named
+  last: String = do (n, s) = pr; s end
+  name(): String = do (n, s) = pr; s end
+end
+
+object Cell(var pr: (ZZ32, String))
+  put(p: (ZZ32, String)): () = pr := p
+end
+
+object Box[\T\](v: T) end
+
+object Tagged[\T\](pr: (T, ZZ32)) end
+
+object Triple(t: (ZZ32, String, ZZ32)) end
+
+name(x: Named): String = do (n, s) = x.pr; s end
+
+run(): () = do
+    (a, b) = Holder((1, 2)).pr
+    assert(a, 1, "the first element of the value parameter")
+    assert(b, 2, "the second element of the value parameter")
+    k: ZZ32 = 3
+    p = (k, "three")
+    assert(name(Row(p)), "three", "the value parameter read through a trait")
+    assert(Row(p).name(), "three", "the value parameter read in a method")
+    assert(Row(p).last, "three", "the value parameter read in a field's initialiser")
+    c = Cell(p)
+    (n, s) = c.pr
+    assert(n, 3, "the first element of a var value parameter")
+    assert(s, "three", "the second element of a var value parameter")
+    c.put((4, "four"))
+    (n', s') = c.pr
+    assert(n', 4, "the first element of a var value parameter after an assignment")
+    assert(s', "four", "the second element of a var value parameter after an assignment")
+    (d, e) = Box[\(ZZ32, String)\](p).v
+    assert(d, 3, "the first element held by a generic object made at a pair")
+    assert(e, "three", "the second element held by a generic object made at a pair")
+    (g, h) = Tagged[\String\](("t", k)).pr
+    assert(g, "t", "the first element of a generic object's value parameter of a pair type")
+    assert(h, 3, "the second element of a generic object's value parameter of a pair type")
+    (x, y, z) = Triple((k, "mid", 5)).t
+    assert(x, 3, "the first element of a triple")
+    assert(y, "mid", "the second element of a triple")
+    assert(z, 5, "the third element of a triple")
+    println("PASS")
+end
+
+end

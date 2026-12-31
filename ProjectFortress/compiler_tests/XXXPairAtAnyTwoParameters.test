@@ -1,0 +1,4 @@
+tests=XXXPairAtAnyTwoParameters
+run
+run_out_contains=REACHED
+run_err_contains=one value =/= two values

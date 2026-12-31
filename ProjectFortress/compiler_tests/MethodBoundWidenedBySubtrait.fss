@@ -1,0 +1,29 @@
+(* A dotted method whose own type parameter has another bound in the subtrait than in the supertrait and stands in no parameter's type: declared again with a narrower result and called at the supertrait's type. *)
+component MethodBoundWidenedBySubtrait
+export Executable
+
+trait Shape extends Object end
+object Sq extends Shape end
+
+trait Wide
+    abstract pick[\T extends Shape\](x: ZZ32): Wide
+    tag(): String
+end
+trait Narrow extends Wide
+    pick[\T extends Object\](x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+through(w: Wide): String = w.pick[\Sq\](1).tag()
+
+run(): () = do
+    assert(through(First), "narrow", "the subtrait first")
+    println("REACHED")
+    assert(through(Later), "narrow", "the subtrait later")
+    println("PASS")
+end
+
+end

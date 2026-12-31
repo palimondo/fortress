@@ -33,14 +33,16 @@ To recover:
 
 1. Run `git fetch`.
 2. On each branch that you work on, `main` included, run `git rebase origin/<branch>`. With no commit after the restart, this moves the branch forward to the pushed commit.
-3. Push your own commits, as `fortress-repo`'s `references/committing.md` says.
+3. Push, as `fortress-repo`'s `references/committing.md` says.
 4. In the coordinating session, after the next turn ends, read the backup's last log line (`hooks.md`).
 
-If the source file of a published Artifact page was lost, the `coordinator` skill says how to rebuild it from the page.
+If the source file of a published Artifact page was lost, the `coordinator` skill says how to rebuild it from the page (`references/pages.md`).
 
 ## The weekly usage limit
 
 When the account's weekly limit on all models is reached, each new agent launch is refused ("You've hit your weekly limit"), and a running Workflow run ends. Later, turns and launches can be served again while the usage panel still shows the limit as reached. A launch that succeeds is the sign. If the limit ended a run, resume it as after a process stop.
+
+**Work that waits for the reset needs somebody to wake it.** The limit starts anew on Friday at 10:00 UTC, and nothing tells a session so. Without a check-in, the work stands still until the curator writes. So each session with such work arms a check-in for right after the reset. It does so before the limit is reached, since it may get no turn after that.
 
 ## What a stop kills and keeps here
 
@@ -63,4 +65,4 @@ Check-ins keep the session busy across a long run. Each wake falls inside the ma
 - A series ends with its last check-in. If the run outlasts it, have the last check-in arm a whole new series.
 - Add one check-in a few minutes after the cap's next stop, 12 h 58 min after the last start. In its message, tell the session to resume what the stop killed.
 - After a stop, or when you relaunch a run, delete or re-arm the reminders to fit the run.
-- An interrupt of any turn, one that a check-in started included, kills the run's agents. If the curator means to stop the session while agents run, ask them to wait until the turn has ended and about 10 s more, for the backup's pass.
+- An interrupt ends the turn, one that a check-in started included, and a worker in the foreground with it. Workers in the background went on in all 25 cases since 10 December (`coordinator`, `references/delegating.md`, "Interrupts and process stops"). If the curator means to stop the session itself, ask them to wait until the turn has ended and about 10 s more, for the backup's pass.

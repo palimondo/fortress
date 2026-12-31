@@ -1,20 +1,25 @@
-# Planning the road
+# The road ahead
 
-`explorations/coordinator/PLAN.md` holds the phases and the parked items. Keep every open question in the review queue, with the work that needs its answer, and none only in your context.
+This part is for the time between batches: a design question, an obstacle, an old decision that comes up again, an idle hour.
 
-**nine steps**
-: Order in which a fork is answered from the evidence: (1) what the mathematics says; (2) what each path does today, measured; (3) what the specification says under every spelling; (4) what the library does in the same family; (5) where the designers departed from Java; (6) what peer languages and their implementations do; (7) what the commits say; (8) the derivation from the curator's principles in POSITIONS; (9) the decision, yours or the curator's (`SKILL.md`, "The curator's role and decisions"). Steps 3, 5 and 7 give the team's word, step 4 the library, and step 6 the peers; the order sets no precedence. `SKILL.md` gives the peers their place.
+**A design question is answered from what there is, and the team speaks first.** The revival finishes somebody else's design. The curator wants one rule that covers the language, found in its own sources and in type theory, and not a special case on top of the last one. He says of himself that he cannot be the source of such a rule. The nine steps, which he knows by this name, keep a source from being left out. A brief for a design asks for them, and you look for them in the answer:
 
-**re-approval rows**
-: Earlier decisions put to the curator again, parked in PLAN, "Off the path, parked". When the work reaches one, it gets a review-queue item.
+1. what the mathematics says;
+2. what walk and the compiled path do today, measured;
+3. what the specification says, under every spelling of the thing;
+4. what the library does in the same family;
+5. where the designers departed from Java;
+6. what the peer languages and their implementations do;
+7. what the commits say;
+8. what follows from the curator's principles in POSITIONS;
+9. the decision, yours or his.
 
-## Procedures
+The order is one of search, not of weight. Steps 3, 5 and 7 give the team's word, step 4 the library, and step 6 the peers. What weighs more, and whose the decision is, stands in `SKILL.md`, "The curator's role and decisions". The primer that he gets is item 2 of an ask there.
 
-- Ask for the curator's answers in the order that `SKILL.md`, "The curator's role and decisions", gives, after you check each question against the three principles. Raise the re-approval rows and other parked items only when the work reaches them.
-- If a probe can answer a known fork, run it while you plan, before the batch is briefed, so that the worker gets a task with the decision made. If the fork is still the curator's to decide, put the probe's result to the curator as an ask.
-- A wall is a failure that blocks a phase's next step. A failure can come from any worker's run: a probe's, a ladder's or a rung's. Before it goes into PLAN as a wall, or into a batch's target, have a probe reduce it to its cause. The cause is a ledger row of its own, or a known row whose gap the reduced program shows. It can also be a fault of the run that named it, such as a step that its script skipped; such a fault is no wall. A message like a known row's message is not a cause.
-- Answer each fork by the nine steps. Seek one global rule from type theory, and from the peers' implementations where the peers weigh (`SKILL.md`, "The curator's role and decisions"), not a rule on a rule.
-- Put re-approval rows to the curator one theme per message, each row in detail, with the ask's short primer (`SKILL.md`, "An ask", item 2) and what makes sense in a high-performance language. The count of reversals is not the measure.
-- To make faster the commands that workers type, such as `bin/fortress`, `harness-one.sh` and `junit.sh`, make the checker faster (P-148). Plan no resident compiler, a background JVM that serves these commands as Scala 2's `fsc` did (P-150): the JVM's start-up is a small share of the workers' time (F-234).
-- Give idle time to the parked research in PLAN. It needs no go, but a new deliverable does: discuss it with the curator before you make it.
-- Park what needs the curator's machine; do not simulate it.
+**An obstacle goes into the plan by its cause, not by its message.** Two failures with the same message can have two causes, and one of them can be a slip of the script that ran the program. A script had once not compiled one component. Its message looked like a known gap, the obstacle stood in PLAN for eight days, and a batch was about to be aimed at it. So a probe first makes the program small, until the cause shows. If the cause is a gap, it is a row of the gap ledger, new or known. If it lies in the run, there is no obstacle.
+
+**The decisions of the early weeks go past the curator again, so that they are his.** Workers took them before he could follow, and he answers for them. He wants to go through each, with a refresher of the matter and what makes sense in a fast language. They are parked in PLAN, "Off the path, parked", one theme at a time, and rest until the work reaches one. Then it gets a review-queue item, and the form of any ask. Before you bring an old question, look whether the three principles settle it by now.
+
+**An idle hour goes to the parked research in PLAN.** The curator wants the machine and the week's tokens used on valuable work, and this research needs no go. He hears its purpose and its cost, as with any launch. A new thing that somebody would have to read or look after is talked over first. What only the curator's own computer can show waits for him, since a stand-in in the cloud shows the stand-in.
+
+**To make the workers faster, make the type checker faster** (P-148). Their waiting time goes into it, and not into the start of Java (F-234). So no Java process is kept in the background to serve their commands (P-150).

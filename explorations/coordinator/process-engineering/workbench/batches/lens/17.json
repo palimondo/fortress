@@ -1,0 +1,526 @@
+{
+ "batch": "17",
+ "theme": {
+  "theme": "The one library's generic `distribute` goes live, and walk infers a method's own type arguments",
+  "aim": "The batch was to cut the errors the checker finds in the one library from 49 to 35, so that the compiled path can take that library over. The original team's generic `distribute`, until then only a comment, runs under walk only if walk infers a method's type arguments, so the two changes had to land together; three smaller rungs on the checker, on `AnyList` and on walk's load check went in beside them.",
+  "came": "All five rungs landed, and the errors in the one library fell from 49 to 35 as expected, those in its main component `FortressLibrary` from 39 to 31. Walk now runs calls to generic methods that leave out the type arguments, and loads pairs of generic functions it used to refuse; `AnyList` declares `List` as the only type that may extend it directly. The code generator still cannot compile a trait or a top-level function with a where clause.",
+  "left": "For a generic method that a trait declares, walk now quietly infers other types than the compiled path, such as `Box[\\AnyIntegral\\]` where the compiled path gives `Box[\\ZZ64\\]`, and the review called this blocking, to be put to the head of the project or taken first in batch 18.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-17.md",
+  "record": "explorations/compile-ladder/climb-batch-17/RECORD.md",
+  "review": "explorations/reviews/batch-17-review.md"
+ },
+ "units": [
+  {
+   "unit": "17/W",
+   "title": "Walk infers a method's own type arguments",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["743eb52862"],
+   "subject": "Walk infers a generic dotted method's own static arguments, alone or among its receiver's overloads, and chooses it on its declared domain",
+   "slug": "rung-walk-method-sargs",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-17.md:98",
+    "report": "explorations/compile-ladder/rung-walk-method-sargs/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-17/RECORD.md:133", "explorations/compile-ladder/climb-batch-17/RECORD.md:379"]
+   },
+   "rows": [21, 307, 364, 510, 567, 697, 723, 744],
+   "decisions": [29, 45, 124],
+   "over": {"0416821881": 6, "8f7e183d49": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     79,
+     9,
+     {
+      "methodDeclaredBelow": 26,
+      "OverloadedFunction": 24,
+      "bestMatchInternal": 12,
+      "preferredDeclaration": 9,
+      "bestMatchWithCoercion": 6,
+      "genericOf": 6,
+      "inferenceEnv": 5
+     }
+    ],
+    "Specification/appendices/changes.tex": [36, 0, {"The inference of a call's static arguments": 36}],
+    "Specification/basic/inference.tex": [23, 7, {"The Static Arguments of a Call": 19, "A Numeral Whose Conversions Tie": 11}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [21, 1, {"DottedMethodApplication": 7, "instanceFor": 6, "applyInnerPossiblyGeneric": 4, "isSymbolicInstance": 4}]
+   },
+   "tests": [
+    "BoolStaticArgRunLink",
+    "MethodStaticArgCases",
+    "MethodStaticArgDeclaredDomain",
+    "MethodStaticArgInference",
+    "MethodStaticArgInheritedGeneric",
+    "MethodStaticArgOverloadedReceiver",
+    "NestedReductionFusion",
+    "XXXBoolStaticArgMethod",
+    "XXXBoolStaticArgMethodWritten",
+    "XXXBoolStaticArgRun",
+    "XXXDispatchGenericMethodBesidePlain",
+    "XXXExpectedTypeFixRungT",
+    "XXXInheritedGenericFunctionalMethodBesidePlain",
+    "XXXMethodStaticArgRungT",
+    "XXXTraitBoundGenericMethod",
+    "XXXTraitGenericMethodInference"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk infers a generic dotted method's static arguments when a call writes none",
+     "since": "With `object Box[\\T\\](v: T) end`, `object O get[\\T\\](b: Box[\\T\\]): T = b.v end` and `z: ZZ32`, the call `O.get(Box[\\ZZ32\\](z))` now runs under walk, which takes `T` from the argument's run-time type; before, it stopped with a unification error. If a trait declares the method, walk converts no argument (a ZZ32 and a ZZ64 for two parameters of type `T` make `T` `AnyIntegral`), and a bounded static parameter that nothing fixes becomes `BottomType`. walk still stops at load on an object or trait that itself declares a generic dotted method beside a plain one of the same name, or a method with a bool static argument in a parameter's type.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "static parameters", "traits and objects"],
+     "rows": [21],
+     "earlier": [],
+     "where": [{"file": "DottedMethodApplication.java", "in": ["applyInnerPossiblyGeneric", "instanceFor", "isSymbolicInstance"]}, {"file": "inference.tex", "in": []}]
+    },
+    {
+     "short": "walk chooses a generic dotted method among its receiver's overloads of that name",
+     "since": "Let Circle and Square extend Shape, and let an object inherit `describe[\\T extends Shape\\](x: T)` from a trait and declare `describe(x: Circle)` itself. Under walk, a call with a Square that writes no static argument now runs the generic method, where walk found no matching overload before; a Circle still takes the plain one, whose declared parameter type is the narrower. An object or trait that declares both methods itself still stops at load, and so does a call fail that writes static arguments to an overloaded method.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "inference", "traits and objects"],
+     "rows": [21],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["bestMatchInternal", "bestMatchWithCoercion", "preferredDeclaration", "methodDeclaredBelow", "genericOf"]},
+      {"file": "inference.tex", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "17/L",
+   "title": "The team's generic distribute live",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["2b1cd8e639"],
+   "subject": "The compiled checker reads a where clause's trait constraint as a bound, and the library's generic distribute, identities and embiggen are typed",
+   "slug": "rung-library-distribute",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-17.md:140",
+    "report": "explorations/compile-ladder/rung-library-distribute/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-17/RECORD.md:98", "explorations/compile-ladder/climb-batch-17/RECORD.md:315"]
+   },
+   "rows": [21, 433, 436, 631, 677, 701, 737, 739, 744],
+   "decisions": [27, 78, 124, 148, 151],
+   "over": {"d846e3644c": 2, "aadd02f236": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala": [26, 2, {"constraintBounds": 17, "extend": 6, "KindEnv": 5}],
+    "Library/FortressLibrary.fss": [
+     10,
+     13,
+     {
+      "distribute": 8,
+      "leftDistribute": 2,
+      "rightDistribute": 2,
+      "additiveIdentity": 2,
+      "multiplicativeIdentity": 2,
+      "embiggen": 2,
+      "Comprehension": 1,
+      "BigReduction": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [16, 1, {"makeArrowFromFunctional": 17}],
+    "Library/IntMap.fss": [4, 4, {"__bigOperatorSugar": 4, "opr BIG UNION[\\Val\\]()": 2, "opr BIG UPLUS[\\Val\\]()": 2}],
+    "Library/Map.fss": [4, 4, {"__bigOperatorSugar": 4, "opr BIG UNION[\\Key,Val\\]()": 2, "opr BIG UPLUS[\\Key,Val\\]()": 2}],
+    "Library/PrefixMap.fss": [
+     4,
+     4,
+     {
+      "__bigOperatorSugar": 4,
+      "opr BIG UNION[\\E extends StandardTotalOrder[\\E\\], F extends List[\\E\\],V\\]()": 2,
+      "opr BIG UPLUS[\\E extends StandardTotalOrder[\\E\\], F extends List[\\E\\],V\\]()": 2
+     }
+    ],
+    "Library/IntMap.fsi": [2, 2, {"opr BIG CUP[\\Val\\]()": 2, "opr BIG UPLUS[\\Val\\]()": 2}],
+    "Library/Map.fsi": [2, 2, {"opr BIG UNION[\\Key,Val\\]()": 2, "opr BIG UPLUS[\\Key,Val\\]()": 2}],
+    "Library/PrefixMap.fsi": [
+     2,
+     2,
+     {
+      "opr BIG UNION[\\E extends StandardTotalOrder[\\E\\], F extends List[\\E\\],V\\]()": 2,
+      "opr BIG UPLUS[\\E extends StandardTotalOrder[\\E\\], F extends List[\\E\\],V\\]()": 2
+     }
+    ],
+    "Library/FortressLibrary.fsi": [1, 1, {"embiggen": 2}]
+   },
+   "tests": ["WhereBoundMethodChecker", "XXXWhereBoundChecker", "XXXWhereBoundFunctionCall", "XXXWhereVariableBoundCall"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled checker treats a where clause's `X extends B` as a bound on X",
+     "since": "Inside `showIt(): String where { T extends Shows }`, the checker now finds `x.show()` for `x: T`, even when T is the enclosing object's parameter; before, it said 'No such method T.show.' A top-level function with such a clause passes the checker but still stops in the code generator ('Don't know how to compile this kind of FnDecl'), and a dotted call still does not check a method's condition on its trait's parameter.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "static parameters"],
+     "rows": [677],
+     "earlier": [],
+     "where": [{"file": "KindEnv.scala", "in": ["constraintBounds", "extend"]}, {"file": "WhereBoundMethodChecker", "in": []}, {"file": "XXXWhereBoundChecker", "in": []}]
+    },
+    {
+     "short": "Compiled checker refuses a call that breaks the called function's own where bound",
+     "since": "For `g[\\U\\](u: U): String where { U extends Shows }`, the call `g(\"s\")` is now refused as not applicable to a String; before, calls were not held to such a bound, and `g` itself was refused if its body called a method of Shows on `u`. A correct call to such a top-level function still does not compile, because the code generator stops at the function, and a dotted call is still not held to a method's condition on its trait's parameter. The checker now also refuses a call `g(O, P)` in one of the original team's tests, which expects that call to pass.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["makeArrowFromFunctional"]}, {"file": "XXXWhereBoundFunctionCall", "in": []}, {"file": "XXXWhereVariableBoundCall", "in": []}]
+    },
+    {
+     "short": "Compiled checker accepts SumReduction's distribute overloads for MaxReduction and MinReduction in the library",
+     "since": "SumReduction's `distribute(r: MaxReduction[\\T\\])` now carries `where { T extends StandardMax[\\T\\] }`, and its overload for MinReduction carries `where { T extends StandardMin[\\T\\] }`. The general `distribute` that they inherit and overload is now generic in its result type. Before, the checker reported ill-formed types in these two overloads, and return types that did not fit the general `distribute`, which took Any.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "generators and reductions", "overloading and dispatch"],
+     "rows": [433],
+     "earlier": [
+      {
+       "unit": "d846e3644",
+       "how": "mends",
+       "words": "The revival made it generic over `T extends AdditiveGroup[\\T\\]` (`d846e3644`) and typed its pairs' lift `Maybe[\\T\\]` (`aadd02f23`), so its two overloads named `MaxReduction[\\T\\]`"
+      }
+     ],
+     "where": [{"file": "FortressLibrary.fss", "in": ["distribute"]}]
+    },
+    {
+     "short": "Library's distribute, leftDistribute and rightDistribute are generic and take only ActualReduction",
+     "since": "On ActualReduction all three now have the form `distribute[\\K\\](r: ActualReduction[\\R,K\\]): PossibleReductionPair[\\K\\]`. Before, `distribute` took Any, and the other two took a `Reduction[\\R\\]`. Calls that leave out K under walk depend on walk inferring a method's static argument, a fix that had to land together with this change.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["distribute", "leftDistribute", "rightDistribute"]}]
+    },
+    {
+     "short": "embiggen takes a `(T,T)->T` join and returns BigReduction, not Comprehension",
+     "since": "`embiggen[\\T\\](j:(T,T)->T, z:T)` replaces the form whose join took `(Any,Any)` and that returned `Comprehension[\\T,T,Any,Any\\]`. The no-argument `BIG UNION` and `BIG UPLUS` of Map, IntMap and PrefixMap now declare `BigReduction[\\X,X\\]` too (IntMap's api calls its union `BIG CUP`).",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["generators and reductions", "collections"],
+     "rows": [631],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["embiggen"]}, {"file": "Map.fss", "in": []}, {"file": "IntMap.fss", "in": []}, {"file": "PrefixMap.fss", "in": []}]
+    },
+    {
+     "short": "Library's additiveIdentity and multiplicativeIdentity cast their fallback 0 and 1 to T",
+     "since": "For a type with no branch of its own, they now return `cast[\\T\\](0)` and `cast[\\T\\](1)` instead of the bare numeral, so the compiled checker no longer refuses these two lines. The underlying defect in these identities is not repaired and stays listed as a known gap.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["number types", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["additiveIdentity", "multiplicativeIdentity"]}]
+    }
+   ]
+  },
+  {
+   "unit": "17/A",
+   "title": "AnyList's comprises clause live",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["24db899faa"],
+   "subject": "AnyList's comprises clause is live: the checker opens a type where-clause variable at a call, walk binds it at load, and AnyList's other operations move where the element type is known",
+   "slug": "rung-anylist-comprises",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-17.md:187",
+    "report": "explorations/compile-ladder/rung-anylist-comprises/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-17/RECORD.md:108", "explorations/compile-ladder/climb-batch-17/RECORD.md:347"]
+   },
+   "rows": [307, 636, 682, 701],
+   "decisions": [124, 148, 151],
+   "over": {"7fd8fddc86": 7, "7ed2a83878": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [44, 12, {"TypeAnalyzer": 17, "openWhereSizes": 15, "pSubInner": 8, "opensTypes": 8, "whereSizes": 6, "comprisesClause": 2}],
+    "Specification/appendices/changes.tex": [41, 7, {"The traits that extend a closed trait": 48}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [24, 4, {"processWhereClauses": 17, "termOf": 6, "Declared": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java": [17, 5, {"forTraitDecl": 22}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala": [17, 1, {"KindEnv": 6, "lookupOpened": 4, "extractNodeBindings": 3, "EmptyKindEnv": 2, "registerOpened": 2, "lookup": 1}],
+    "Library/List.fss": [4, 10, {"emptyList": 4, "AnyList": 2, "addLeft": 2, "addRight": 2, "covariantCompr": 2, "addL": 1, "addR": 1}],
+    "Library/List.fsi": [1, 1, {"AnyList": 2}]
+   },
+   "tests": [
+    "AnyListElementTypeWalk",
+    "NatOpenThroughSubtraitChecker",
+    "OpenTypeChecker",
+    "OpenTypeWalk",
+    "XXXComprisesWhereBoundExtender",
+    "XXXOpenTypeBoundEvidenceChecker",
+    "XXXOpenTypeEscapeChecker",
+    "XXXOpenTypeOverloadChecker",
+    "XXXOpenTypeThroughSubtraitChecker",
+    "XXXOpenTypeTwoChecker",
+    "XXXWhereVariableMemberWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "A trait's comprises clause may list a generic type with a where-clause type variable",
+     "since": "`trait AnyBox comprises { Box[\\E\\] } where [\\E\\] end`, with `object Box[\\E\\](x: E) extends AnyBox end`, now loads and runs under walk and passes the checker; before, the front end refused it on both paths with \"E is undefined.\" The code generator does not compile a trait with a where clause, and both paths ignore a bound on E when they check which types may extend the trait. If a member of AnyBox names E in its declared type, walk refuses the trait at load; the checker accepts the declaration but stops with an internal error at a call of that member from outside the trait.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["where clauses", "exclusion and comprises", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "TypeDisambiguator.java", "in": ["forTraitDecl"]},
+      {"file": "BuildEnvironments.java", "in": ["processWhereClauses", "termOf", "Declared"]},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "The checker accepts a closed trait's value where its listed generic type is expected",
+     "since": "With `trait AnyBox comprises { Box[\\E\\] } where [\\E\\]`, the checker now accepts an argument of static type AnyBox for the parameter of `f[\\E\\](b: Box[\\E\\])`; before, it did this only for nat and int variables of a where clause, and a type variable there was refused as undefined. E then stands for an unknown type of that one value, so the value is refused where `Box[\\ZZ32\\]` is expected, and two such values count as having two different types. A value of a subtrait of AnyBox that the clause does not list is not accepted this way, a function that returns AnyBox is wrongly accepted where all results must share one `Box[\\E\\]`, and the code generator does not compile a trait with a where clause.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["where clauses", "inference", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "It does not yet open a type where-clause variable, as in List's commented clause (R-636)"}],
+     "where": [
+      {"file": "TypeAnalyzer.scala", "in": ["openWhereSizes", "whereSizes", "pSubInner", "opensTypes", "comprisesClause"]},
+      {"file": "KindEnv.scala", "in": ["registerOpened", "lookupOpened", "lookup"]}
+     ]
+    },
+    {
+     "short": "The library's AnyList now comprises List[\\E\\], and the checker accepts its operations",
+     "since": "The clause `comprises { List[\\E\\] } where [\\E\\]`, until now a comment on AnyList, is declared, and names List as the only type that may extend AnyList directly. The checker no longer refuses the calls in AnyList's `||`, `addLeft` and `addRight` and in the list comprehension `<|...|>`, where it had read the arguments as lists of an unknown element type; one other error in List.fss remains, a function body whose type does not fit its declared `List[\\E\\]`. `addLeft` and `addRight` are now written with `||`, and the comprehension casts its collection; walk gives lists of the same element types as before.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "exclusion and comprises", "where clauses"],
+     "rows": [636],
+     "earlier": [],
+     "where": [{"file": "List.fss", "in": ["AnyList", "addLeft", "addRight", "covariantCompr"]}, {"file": "List.fsi", "in": ["AnyList"]}]
+    }
+   ]
+  },
+  {
+   "unit": "17/C",
+   "title": "Four rows of the checker",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["091ec54dfd"],
+   "subject": "The compiled checker takes a left-out return type from the api declaration of the function's own parameter types, names an object as an object, reads a component's abstract functional methods in its top-level set, and infers a size written with a static parameter",
+   "slug": "rung-checker-four-rows",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-17.md:227",
+    "report": "explorations/compile-ladder/rung-checker-four-rows/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-17/RECORD.md:143", "explorations/compile-ladder/climb-batch-17/RECORD.md:387"]
+   },
+   "rows": [488, 681, 683, 691, 714, 727, 737, 738, 739],
+   "decisions": [26, 148, 149],
+   "over": {"3f297441c3": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ApiTypeExtractor.scala": [37, 15, {"isExported": 29, "sameParamTypes": 10, "satisfied": 5, "same": 5, "ApiTypeExtractor": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [36, 4, {"toFunctionArrows": 17, "above": 7, "implemented": 5, "getDeclaredFunctions": 4, "checkOverloading": 2, "isAbstract": 2, "declarer": 2}],
+    "Specification/appendices/changes.tex": [11, 4, {"When two sizes are the same": 15}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [9, 4, {"isNatTerm": 6, "isOpenedSize": 3, "nSimplify": 2, "un": 2}]
+   },
+   "tests": [
+    "AbstractFunctionalMethodImplementedByComprised",
+    "AbstractFunctionalMethodOfGenericTrait",
+    "NatArithInferChecker",
+    "OmittedMethodReturnTypeFromApi",
+    "OmittedReturnTypeFromApi",
+    "XXXApiFunctionalMethodOfComprisedObject",
+    "XXXDottedMethodMeetAbstractSibling",
+    "XXXExportBoolStaticArg",
+    "XXXExportSetOfDeclarations",
+    "XXXFunctionalMethodMeetInheritedFromApi",
+    "XXXFunctionalMethodMeetTopLevelAbstract",
+    "XXXFunctionalMethodMeetTopLevelConcrete",
+    "XXXNatArithInferChecker",
+    "XXXNatArithInferFromSum",
+    "XXXNatArithInferFromSumWalk",
+    "XXXOmittedReturnTypeFromApi",
+    "XXXOverrideInheritedThroughOtherSupertype"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Checker takes an omitted return type from the api declaration with matching parameters",
+     "since": "In a component, a function, dotted method or functional method that omits its return type gets it from the exported api's declaration with the same parameter types. Before, the compiled checker took any one declaration of that name, in an order that could change from run to run, so a valid overload could be refused; in the one library this hit `opr BIG LEXICO(g)`. If a parameter without a type lets several api declarations match, none is taken.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "ApiTypeExtractor.scala", "in": ["isExported", "sameParamTypes", "satisfied"]}],
+     "topics": ["apis and linking", "inference", "overloading and dispatch"],
+     "rows": [737],
+     "earlier": []
+    },
+    {
+     "short": "Checker refuses an abstract functional method clashing with a top-level function",
+     "since": "In a component, `h(self): ZZ32` left abstract in trait `S`, beside an unrelated top-level `h(x: String): ZZ32`, is now refused as an invalid overloading of `h`. Before, the compiled path accepted it, though it refused the same pair when the method had a body, and walk already refused it. An abstract method that a subtype implements with the same parameter types is left out of this check.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [739],
+     "earlier": [{"unit": "16/K", "how": "finishes", "words": "read them as rung K of climb batch 16 did for the per-provider set"}],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["toFunctionArrows", "implemented", "above", "declarer", "isAbstract"]}]
+    },
+    {
+     "short": "Checker infers a size argument such as i-1, built from static parameters",
+     "since": "With `get[\\int i\\](b: IBox[\\i\\])`, a function that has a static parameter `j` of its own can now call `get` on an argument of type `IBox[\\j-1\\]`, and the compiled checker infers `j-1`. Before, it refused the call unless `get[\\j-1\\]` was written. If the called function's own parameter type holds the operation, as in `b: IBox[\\i+1\\]`, neither path infers `i`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Formula.scala", "in": ["isNatTerm"]}, {"file": "changes.tex", "in": []}],
+     "topics": ["inference", "static parameters"],
+     "rows": [681],
+     "earlier": [{"unit": "3f297441c", "how": "finishes", "words": "`Formula.isNatTerm` is the revival's own, 3f297441c"}]
+    },
+    {
+     "short": "Checker's invalid method overloading error says \"object\" for an object",
+     "since": "An invalid overloading among the methods an object provides now reads `Invalid overloading of m in object O`. Before, the compiled checker said `in trait O` for objects too.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "overloading and dispatch"],
+     "rows": [738],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading"]}]
+    }
+   ]
+  },
+  {
+   "unit": "17/G",
+   "title": "Walk's load check reads all generic pairs",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["6d187d0697"],
+   "subject": "Walk's load check reads every pair of generic declarations on its declared domains by the checker's rules, and refuses two whose declared domains are equal",
+   "slug": "rung-walk-generic-pairs",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-17.md:268",
+    "report": "explorations/compile-ladder/rung-walk-generic-pairs/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-17/RECORD.md:118", "explorations/compile-ladder/climb-batch-17/RECORD.md:371"]
+   },
+   "rows": [159, 373, 549, 697, 740, 741, 742],
+   "decisions": [45, 124, 152],
+   "over": {"9879d43860": 11},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     139,
+     20,
+     {
+      "OverloadedFunction": 68,
+      "returnRuleAtEveryInstance": 42,
+      "sameDeclaredDomains": 18,
+      "fixedByArgument": 9,
+      "genericPairValid": 8,
+      "validOnDeclaredDomains": 5,
+      "declaredInside": 5,
+      "OverloadComparisonResult": 3,
+      "reset": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [9, 9, {"Overloading with static parameters": 18}],
+    "Specification/advanced/overloading.tex": [4, 4, {"Declarations with Static Parameters": 8}]
+   },
+   "tests": [
+    "DispatchRenamedGenericArmWalk",
+    "DispatchSwappedGenericArmWalk",
+    "GenericBesideGenericSameDomain",
+    "GenericBesidePlainSameDomain",
+    "GenericMethodBesideConditionedMethodWalk",
+    "GenericPairNestedBoundsWalk",
+    "GenericReturnRuleHoldsWalk",
+    "GenericReturnRuleInvariantWalk",
+    "GenericReturnRuleOuterParamWalk",
+    "XXXDispatchRenamedArmWalkRungG",
+    "XXXDispatchSwappedArmWalkRungG",
+    "XXXDispatchTwoCommonParentsWalk",
+    "XXXGenericBesideGenericSameDomain",
+    "XXXGenericBesidePlainSameDomain"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk loads valid pairs of generic functions though no parameter types exclude each other",
+     "since": "Walk now loads ident[\\T extends Shape\\](x: T): T beside ident[\\T extends Round\\](x: T): T, where Round extends Shape, and runs the more specific one that applies; before, it refused this pair at load, as it did others where no pair of parameter types excludes each other. The more specific function's return type must fit the other's at every instance of the other, and where neither function is more specific, walk recognizes a third one that covers their overlap only if the parameter types are, position by position, static parameters or instances of one generic type. The compiled code generator still fails on the ident pair.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "genericPairValid", "returnRuleAtEveryInstance", "fixedByArgument"]},
+      {"file": "overloading.tex", "in": []},
+      {"file": "changes.tex", "in": []}
+     ],
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [159],
+     "earlier": [
+      {
+       "unit": "16/W",
+       "how": "finishes",
+       "words": "Climb batch 16's rung W built that reading for one case, two own generics whose exclusion is withdrawn, each read over its own instances"
+      }
+     ]
+    },
+    {
+     "short": "walk refuses at load a generic function applicable to the same arguments as another",
+     "since": "Walk now refuses tie[\\T extends Wide\\](a: T, b: T) beside tie(a: Wide, b: Wide), saying that their parameter lists have the same types, since with T = Wide the first takes every call that the second takes; before, it loaded both and ran one of them. The second may also be generic, with parameter types that mention none of its static parameters. Pairs with a varargs parameter are not checked this way.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["sameDeclaredDomains", "declaredInside", "OverloadComparisonResult"]}, {"file": "changes.tex", "in": []}],
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [742, 549],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+3b4578c2cb",
+   "title": "Climb batch 17's repair after the merged-diff review: the opening's bound without a where clause's constraint recorded, and the box of The Static Arguments of a Call corrected",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-17",
+   "commits": ["3b4578c2cb"],
+   "subject": "Climb batch 17's repair after the merged-diff review: the opening's bound without a where clause's constraint recorded, and the box of The Static Arguments of a Call corrected",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/basic/inference.tex": [14, 7, {"The Static Arguments of a Call": 21}],
+    "Specification/appendices/changes.tex": [12, 2, {"The inference of a call's static arguments": 9, "The traits that extend a closed trait": 5}]
+   },
+   "tests": ["XXXOpenTypeWhereConstraintChecker"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Specification records that at calls the checker ignores a closed trait's where-clause trait constraint",
+     "since": "Take `trait AnyBox comprises { Box[\\E\\] } where [\\E\\] { E extends Foo }` and a function that takes a `Box[\\E\\]` and asks `E extends Foo`. The checker refuses to pass it a value of type `AnyBox`, though walk runs the call; with the bound in the binding, `where [\\E extends Foo\\]`, the checker accepts it too. The specification named only the bound of the binding before and now states this gap; the checker itself is unchanged.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses", "exclusion and comprises", "inference"],
+     "rows": [],
+     "earlier": [{"unit": "17", "how": "mends", "words": "Climb batch 17's repair after the merged-diff review: the opening's bound without a where clause's constraint recorded"}],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "XXXOpenTypeWhereConstraintChecker", "in": []}]
+    },
+    {
+     "short": "Specification corrects how walk compares generic methods when choosing an overload",
+     "since": "The text said that walk compares all declarations with static parameters, generic dotted methods among them, on the parameter types they declare. It now names two exceptions: a functional method of a generic trait or object is compared with the call's static arguments filled in, and so is a generic dotted method, unless exactly one of the two declarations' declared parameter types lies inside the other's. It also states a gap: where an object has a plain functional method beside a generic one of the same name inherited from a trait, a call that only the generic one fits finds no overload; walk itself is unchanged.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "17",
+       "how": "mends",
+       "words": "Climb batch 17's repair after the merged-diff review: the opening's bound without a where clause's constraint recorded, and the box of The Static Arguments of a Call corrected"
+      }
+     ],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

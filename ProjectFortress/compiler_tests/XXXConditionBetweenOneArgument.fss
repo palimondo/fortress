@@ -1,0 +1,20 @@
+(* A condition between two static parameters of a trait, below which a type gives one argument for both: the condition holds, and the type's method is chosen beside the conditional parent's. *)
+component XXXConditionBetweenOneArgument
+export Executable
+
+trait Top
+    kind(x: Object): String = "Top"
+end
+trait Low[\T extends Object, S extends Object\] extends { Top where { S extends T } } end
+object Both[\T extends Object\]() extends Low[\T, T\]
+    kind(x: T): String = "Both"
+end
+
+run(): () = do
+    s: Object = "s"
+    t: Object = 1
+    assert(Both[\String\]().kind(s) || " " || Both[\String\]().kind(t), "Both Top", "a string, a number")
+    println("PASS")
+end
+
+end

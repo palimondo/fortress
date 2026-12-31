@@ -1,0 +1,75 @@
+(* The methods of a type below a trait with an operator parameter: one that the parameter names, dispatched and inherited under the operator of the instance, and a generic one beside another, which gets that operator. *)
+component OperatorParameterMethods
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+trait Other end
+
+trait Mag[\opr ODOT\]
+    opr ODOT(self, x: Object): String = "Mag"
+    kind[\X extends Object\](x: X): String = "Mag"
+end
+trait Mid[\opr OPLUS\] extends Mag[\OPLUS\]
+    opr OPLUS(self, x: Fruit): String = "Mid"
+    kind[\X extends Fruit\](x: X): String = "Mid"
+end
+object First extends Mag[\BOXPLUS\]
+    opr BOXPLUS(self, x: Fruit): String = "First"
+    kind(x: Fruit): String = "First"
+end
+object Later extends { Other, Mag[\BOXMINUS\] }
+    opr BOXMINUS(self, x: Fruit): String = "Later"
+    kind[\X extends Fruit\](x: X): String = "Later"
+end
+object Below extends { Other, Mid[\BOXTIMES\] } end
+object Generic[\opr OTIMES\]() extends { Other, Mid[\OTIMES\] } end
+
+(* The generic operator that the parameter names. *)
+trait Wide[\opr ODOT\]
+    opr ODOT[\X extends Object\](self, x: X): String = "Wide"
+end
+object Narrow extends { Other, Wide[\BOXDOT\] }
+    opr BOXDOT[\X extends Fruit\](self, x: X): String = "Narrow"
+end
+
+(* An operator parameter of the method's own, which no parameter's type names. *)
+trait Own
+    show[\X extends Object, opr ODOT\](x: X): String = "Own"
+end
+object Shown extends { Other, Own }
+    show[\X extends Fruit, opr ODOT\](x: X): String = "Shown"
+end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    first: Mag[\BOXPLUS\] = First
+    assert(first BOXPLUS a, "First", "the first supertrait's, a fruit")
+    assert(first BOXPLUS s, "Mag", "the first supertrait's, a string")
+    assert(first.kind(a), "First", "generic, the first supertrait's, a fruit")
+    assert(first.kind(s), "Mag", "generic, the first supertrait's, a string")
+    later: Mag[\BOXMINUS\] = Later
+    assert(later BOXMINUS a, "Later", "a later supertrait's, a fruit")
+    assert(later BOXMINUS s, "Mag", "a later supertrait's, a string")
+    assert(later.kind(a), "Later", "generic, a later supertrait's, a fruit")
+    assert(later.kind(s), "Mag", "generic, a later supertrait's, a string")
+    below: Mag[\BOXTIMES\] = Below
+    assert(below BOXTIMES a, "Mid", "two traits above, a fruit")
+    assert(below BOXTIMES s, "Mag", "two traits above, a string")
+    assert(below.kind(a), "Mid", "generic, two traits above, a fruit")
+    assert(below.kind(s), "Mag", "generic, two traits above, a string")
+    generic: Mag[\BOXTIMES\] = Generic[\BOXTIMES\]()
+    assert(generic BOXTIMES a, "Mid", "the object's own operator parameter, a fruit")
+    assert(generic.kind(a), "Mid", "generic, the object's own operator parameter, a fruit")
+    assert(generic.kind(s), "Mag", "generic, the object's own operator parameter, a string")
+    pointed: Wide[\BOXDOT\] = Narrow
+    assert(pointed BOXDOT a, "Narrow", "a generic operator, a fruit")
+    assert(pointed BOXDOT s, "Wide", "a generic operator, a string")
+    shown: Own = Shown
+    assert(shown.show[\Object, +\](a), "Shown", "an operator parameter of its own, a fruit")
+    assert(shown.show[\Object, MAX\](s), "Own", "an operator parameter of its own, a string")
+    println("PASS")
+end
+
+end

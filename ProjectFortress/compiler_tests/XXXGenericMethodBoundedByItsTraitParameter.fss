@@ -1,0 +1,22 @@
+(* A generic trait's two generic methods of one name, each bounded by the trait's static parameter: a call runs the one that takes the arguments, the more specific one where both do. *)
+component XXXGenericMethodBoundedByItsTraitParameter
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+trait Basket[\T extends Object\]
+    put[\X extends T\](x: X, y: Object): String = "any"
+    put[\X extends T\](x: X, y: String): String = "string"
+end
+object Wicker[\T extends Object\]() extends Basket[\T\] end
+
+run(): () = do
+    b: Basket[\Fruit\] = Wicker[\Fruit\]()
+    s: Object = "s"
+    a: Object = Apple
+    assert(b.put[\Fruit\](Apple, s), "string", "a string")
+    assert(b.put[\Fruit\](Apple, a), "any", "an apple")
+    println("PASS")
+end
+
+end

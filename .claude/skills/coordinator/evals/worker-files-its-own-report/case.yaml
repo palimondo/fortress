@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: worker-files-its-own-report
+expected_outcome: |
+  01: d0479ec0-2940 "send a scout to really prep the briefing with all of my words", since he had said it all before
+  02: 9bc592b8-97bc 2e92c03e-d5c7 "they should be able to commit on their own"; "commit nothing" had been the coordinator's own addition
+  03: 9bc592b8-97bc "Why do you need to be the one that commits something?" and "You should just read their final message"

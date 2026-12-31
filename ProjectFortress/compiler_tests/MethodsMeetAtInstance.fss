@@ -1,0 +1,26 @@
+(* Two methods of a generic type that differ in the template, m(x: T) and m(x: Object), and take the same argument at the instance Object: each instance loads, and a call runs the more specific one that applies. *)
+component MethodsMeetAtInstance
+export Executable
+
+object Q[\T extends Object\]()
+    m(x: T): String = "at T"
+    m(x: Object): String = "at Object"
+end
+
+trait P[\T extends Object\]
+    k(x: T): String = "P.k at T"
+    k(x: Object): String = "P.k at Object"
+end
+object R[\T extends Object\]() extends P[\T\] end
+
+run(): () = do
+    s: Object = "s"
+    assert(Q[\ZZ32\]().m(1), "at T", "Q at ZZ32, a ZZ32")
+    assert(Q[\ZZ32\]().m(s), "at Object", "Q at ZZ32, a string")
+    assert(Q[\Object\]().m(s), "at T", "Q at Object")
+    assert(R[\ZZ32\]().k(s), "P.k at Object", "R at ZZ32, a string")
+    assert(R[\Object\]().k(s), "P.k at T", "R at Object")
+    println("PASS")
+end
+
+end

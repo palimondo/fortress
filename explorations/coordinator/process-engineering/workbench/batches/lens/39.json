@@ -1,0 +1,499 @@
+{
+ "batch": "39",
+ "theme": {
+  "theme": "Vector and matrix operations of the one library made to run on the compiled path",
+  "aim": "It was to remove the first failures that small programs shaped like microGPT meet when compiled with the one library, taking sizes on the small case first. Faults in the library and the checker that a third microGPT program had met were added, because no other rung touched their files.",
+  "came": "Compiled with the one library, SUM of a vector, adding two vectors, and loading a matrix and asking its sizes now run; the checker accepts several forms it refused, and strToFloat reads exponents. All four rungs landed, and the open known defects fell from 638 to 629. A vector plus a number still loses its size in the checker, and many matrix programs still stop, mostly at reading m[i,j].",
+  "left": "Reading m[i,j] on a library matrix and making an array whose size is known only at run time still failed when compiled, and went to the next batch, 39b.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-39.md",
+  "record": "explorations/compile-ladder/climb-batch-39/RECORD.md",
+  "review": "explorations/reviews/batch-39-review.md"
+ },
+ "units": [
+  {
+   "unit": "39/G",
+   "title": "Generic methods and inherited bridges compiled",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["6798813cd3"],
+   "subject": "The code generator passes a nullary big operator's value as an argument, names an inherited generic method's finder as the declaration does, and forwards a later supertrait's narrowing finders, tuple-joining bridges and override bridges",
+   "slug": "rung-compiled-generic-bridges",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:906",
+    "report": "explorations/compile-ladder/rung-compiled-generic-bridges/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39/RECORD.md:152", "explorations/compile-ladder/climb-batch-39/RECORD.md:346"]
+   },
+   "rows": [643, 1140, 1169, 1170, 1171, 1234, 1280, 1281, 1357, 1358],
+   "decisions": [37, 45, 180],
+   "over": {"06cd094706": 2, "d56eb8a882": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     190,
+     29,
+     {
+      "CodeGen": 47,
+      "laterSupertraitBridges": 46,
+      "genericMethodFinderName": 25,
+      "parameterTypesAtInstance": 23,
+      "dumpOverloadedMethodChaining": 21,
+      "genericNarrowingFinder": 16,
+      "overrideBridges": 14,
+      "dumpMethodChaining": 9,
+      "forOpExpr": 8,
+      "genericMethodName": 5,
+      "forMethodInvocation": 5
+     }
+    ]
+   },
+   "tests": [
+    "GenericNarrowThroughLaterSupertrait",
+    "InheritedGenericMethodCalledByName",
+    "InheritedGenericMethodCalledByNameLink",
+    "NullaryBigOperatorArgument",
+    "OneLibraryRunArrayMapThroughArray",
+    "OneLibraryRunAssertMessage",
+    "OneLibraryRunAssertMessageLink",
+    "OneLibraryRunRangeEveryLink",
+    "OneLibraryRunReductionOverArray",
+    "OneLibraryRunStringIndicesThroughIndexedLink",
+    "OneLibraryRunVectorSum",
+    "OverrideBridgeInheritedTarget",
+    "OverrideBridgeInheritedTargetLink",
+    "TupleBridgeThroughLaterSupertrait",
+    "XXXGenericMethodWrittenBoundsWalk",
+    "XXXInheritedGenericMethodCalledByName",
+    "XXXOneLibraryRunAssertMessage",
+    "XXXOneLibraryRunRangeEvery",
+    "XXXOneLibraryRunStringIndicesThroughIndexed",
+    "XXXOverrideBridgeInheritedTarget"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "Compiled, `map` and `ivmap` run on a vector held as an `Array`",
+     "since": "Compiled with the one library, `a.map[\\RR64\\](f)` and `ivmap` now run where `a: Array[\\RR64,ZZ32\\]` holds a vector; they died with AbstractMethodError. The same holds in a program's own traits where a supertrait that is not the first in `extends` redeclares a generic method with the same parameter types and a narrower result type. It reaches only methods whose own static parameters are types, with the same bounds in both declarations.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "JVM classes"],
+     "rows": [1170],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["laterSupertraitBridges", "genericNarrowingFinder", "parameterTypesAtInstance", "dumpMethodChaining"]}]
+    },
+    {
+     "short": "Compiled, a trait's body can call a generic method inherited from a generic supertrait",
+     "since": "Compiled, where `trait Twice[\\H\\] extends Gen[\\H\\]` and `Gen[\\E\\]` declares a generic method `mp[\\G\\]`, a method of `Twice` can now call `mp` on `self`. It died with NoSuchMethodError where the subtrait writes the supertrait's static arguments otherwise than the supertrait names its parameters, as `H` for `E`. With the one library this makes `a + b`, `a - b` and `-a` run on `Vector[\\RR64,4\\]`, whose bodies call the inherited `ivmap`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "arrays"],
+     "rows": [643],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["genericMethodFinderName", "forMethodInvocation"]}]
+    },
+    {
+     "short": "Compiled with the one library, `SUM a` and `BIG MAX a` over an array run",
+     "since": "Compiled with the one library, `SUM a` and `BIG MAX a` now run for `a: Vector[\\RR64,4\\]`; they died with IncompatibleClassChangeError. The library declares both by passing a big operator applied to nothing, `BIG OPLUS[\\T\\]()`, as an argument to another call. That form now works in a program's own code too.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["generators and reductions", "operators", "arrays"],
+     "rows": [1169],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forOpExpr"]}]
+    },
+    {
+     "short": "Compiled, a pair reaches a two-parameter method of a second or later supertrait",
+     "since": "Compiled, a trait may declare a method with one parameter of its type parameter `I`, as `offset(i: I)`, and another trait may implement it for `I` = `(ZZ32,ZZ32)` with two parameters. A call through the first trait now runs also where the implementing trait is not the first in the `extends` clause of the type below it; it died with AbstractMethodError. The one library's matrix write `m[i,j] := v` needs this, but this change alone does not make that write run: it still stops when the program loads.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["tuples", "traits and objects", "arrays"],
+     "rows": [1234],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["laterSupertraitBridges"]}]
+    },
+    {
+     "short": "Compiled, `map` through type `Generator` runs on an immutable array of the one library",
+     "since": "Compiled with the one library, `map` called through the type `Generator` on an immutable array now runs the array's own `map`; it died with AbstractMethodError. The cause was that `Indexed`, a trait between the two and not the first in `extends`, redeclares `map`; a program's own traits of this shape run too. `assert` with message values died of this, since it joins them with `BIG ||`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "generators and reductions"],
+     "rows": [1140],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["laterSupertraitBridges"]}]
+    },
+    {
+     "short": "Compiled calls reach an `override` from a generic second or later supertrait",
+     "since": "Compiled, take `object Wx extends { X, W[\\ZZ32\\] }`, where `W[\\U\\]` overrides a method `k` of its generic supertrait `S` with `override k(x: Number): W[\\U\\]`. A call `s.k(n)` on a `Wx` held as an `S` now runs; it died with NoSuchMethodError. This concerns overrides whose types name the static parameters of their trait; the code generator already handled overrides from a later supertrait otherwise.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "overloading and dispatch", "static parameters"],
+     "rows": [1281],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["overrideBridges"]}]
+    }
+   ]
+  },
+  {
+   "unit": "39/P",
+   "title": "An object's method overloaded at a pair",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["85e55f6722"],
+   "subject": "A compiled dispatch method's arm for a pair tests and passes the pair as the dispatch method takes it, and a generic arm's answer is cast to the dispatcher's range",
+   "slug": "rung-compiled-pair-dispatch",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:933",
+    "report": "explorations/compile-ladder/rung-compiled-pair-dispatch/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39/RECORD.md:140", "explorations/compile-ladder/climb-batch-39/RECORD.md:322"]
+   },
+   "rows": [495, 496, 538, 699, 1054, 1171, 1234, 1278, 1351, 1354],
+   "decisions": [12, 37, 48, 180],
+   "over": {"1ce04203c5": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [73, 10, {"generateCall": 35, "pushTupleElements": 13, "namesStaticParameter": 9, "armResultIsCastToRange": 4, "forIntRef": 4, "forVarType": 3}],
+    "Specification/basic/overloading.tex": [1, 2, {"Overloading Resolution": 3}],
+    "Specification/appendices/changes.tex": [0, 2, {"The instance at which a dispatched declaration runs": 2}]
+   },
+   "tests": [
+    "DispatchGenericTupleArmLink",
+    "DispatchMethodArmRungG",
+    "DispatchMethodArmRungGLink",
+    "GenericBesidePlainStatic",
+    "GenericBesidePlainStaticLink",
+    "InheritedGenericBesidePlainMethodLink",
+    "OneLibraryListComprehensionLink",
+    "OneLibraryRangeTwoDimensionSubscriptLink",
+    "OneLibraryRunCovariantAppend",
+    "OneLibraryRunMatrixSizes",
+    "OneLibraryRunRankThreeArray",
+    "OverloadedMethodTupleParameterCompiled",
+    "OverloadedMethodTupleParameterCompiledLink",
+    "XXXDispatchGenericTupleArm",
+    "XXXDispatchMethodArmRungG",
+    "XXXGenericBesidePlainStatic",
+    "XXXGenericInstanceReturnOnly",
+    "XXXInheritedGenericBesidePlainMethod",
+    "XXXOneLibraryListComprehension",
+    "XXXOneLibraryRangeTwoDimensionSubscript",
+    "XXXOverloadedMethodTupleParameterCompiled"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled methods overloaded at a pair and a non-pair type pass JVM verification",
+     "since": "In compiled code, an object with `get(t: (ZZ32, ZZ32))` beside `get(s: String)` now runs; before, it linked, but the run died with a VerifyError when the class was loaded. The one library's matrices and rank-3 arrays failed the same way, and now a compiled program can ask a `Matrix[\\RR64,3,4\\]` for its sizes, or write and read a rank-3 array. Many matrix programs still stop at other gaps: a pair subscript that is dispatched at run time on a library matrix finds no method to call (R-1171).",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "tuples", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadSet.java", "in": ["generateCall", "pushTupleElements"]},
+      {"file": "OverloadedMethodTupleParameterCompiled", "in": []},
+      {"file": "OneLibraryRunMatrixSizes", "in": []},
+      {"file": "OneLibraryRunRankThreeArray", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled calls run generic overloads whose return type names their own static parameters",
+     "since": "When a compiled call picks a generic declaration at run time, and that declaration's return type names its own static parameters, the result is now cast to the return type of the overloaded set's most general declaration. Before, it was cast to a class named after the unreplaced parameter, so the one library's `APPCOV`, which returns `CovariantCollection[\\T\\]` beside a non-generic declaration that returns `AnyCovColl`, died with a ClassCastException. A generic function that a call reaches only at run time, beside a plain one, now runs too (R-496); a related case (R-699) gets further but still fails.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "JVM classes"],
+     "rows": [1278, 495, 496],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadSet.java", "in": ["armResultIsCastToRange", "namesStaticParameter"]},
+      {"file": "OneLibraryRunCovariantAppend", "in": []},
+      {"file": "GenericBesidePlainStatic", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled calls reach an object's method at (ZZ32, ZZ32) beside one at (Any, Any)",
+     "since": "In compiled code, an object may declare a method with one pair parameter, `t: (ZZ32, ZZ32)`, beside one of the same name with `t: (Any, Any)`. A call that is dispatched at run time with two ZZ32 values now runs the first; before, the type test looked at the object itself instead of the first element, so the first never ran and the call gave the answer of the second. This is about a single parameter of a tuple type, not about methods with two separate parameters.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "tuples", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["generateCall"]}, {"file": "OverloadedMethodTupleParameterCompiled", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "39/L",
+   "title": "A sized array and a number, and the float reader",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["87057ad27f"],
+   "subject": "The library reads strToFloat's exponent, keeps a matrix's size beside a number, declares String's || at four to six in its api, and the checker's exclusion test reads a fixed-point meet as empty",
+   "slug": "rung-library-scalar-float",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:958",
+    "report": "explorations/compile-ladder/rung-library-scalar-float/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39/RECORD.md:146", "explorations/compile-ladder/climb-batch-39/RECORD.md:326"]
+   },
+   "rows": [52, 1152, 1263, 1264, 1342, 1343, 1355, 1356],
+   "decisions": [27, 45, 88, 148, 151, 157, 172, 180],
+   "over": {"c94f7cefc4": 4, "64fa505c4e": 1},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     43,
+     6,
+     {
+      "strToFloat": 17,
+      "cast": 16,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr MIN[\\ T extends { Number, MultiplicativeRing[\\T\\], StandardMin[\\T\\] }, nat n, nat m \\]": 4,
+      "opr MAX[\\ T extends { Number, MultiplicativeRing[\\T\\], StandardMax[\\T\\] }, nat n, nat m \\]": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [34, 4, {"TypeSchemaAnalyzer": 13, "forcesCycle": 12, "next": 8, "emptyWithBounds": 2, "cyclic": 2, "isVar": 1}],
+    "Library/FortressLibrary.fsi": [
+     16,
+     6,
+     {
+      "opr ||(self, b": 3,
+      "opr +[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m\\](me": 1,
+      "opr +[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m\\](other": 1,
+      "opr -[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m\\](me": 1,
+      "opr -[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m\\](other": 1,
+      "opr MIN[\\T extends { Number, MultiplicativeRing[\\T\\], StandardMin[\\T\\] }, nat n, nat m\\](me": 1,
+      "opr MIN[\\T extends { Number, MultiplicativeRing[\\T\\], StandardMin[\\T\\] }, nat n, nat m\\](other": 1,
+      "opr MAX[\\T extends { Number, MultiplicativeRing[\\T\\], StandardMax[\\T\\] }, nat n, nat m\\](me": 1,
+      "opr MAX[\\T extends { Number, MultiplicativeRing[\\T\\], StandardMax[\\T\\] }, nat n, nat m\\](other": 1
+     }
+    ]
+   },
+   "tests": [
+    "ExclusionSizedVectorScalar",
+    "OneLibraryRunPrintTupleFour",
+    "OneLibraryRunStrToFloatExponent",
+    "SizedScalarExtensionChecked",
+    "SizedScalarExtensionWalk",
+    "StrToFloatWalk",
+    "XXXMatrixScalarOwnNumberType",
+    "XXXSizedScalarExtensionVectorChecked"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "strToFloat reads an exponent written with E or e",
+     "since": "The one library's `strToFloat`, which turns a string into an RR64, now reads `\"4.760494799422893E-5\"` as that small number. Before, it took `E`, `-` and the exponent for more digits and gave 4.760494799422895 with no error, on walk and in code compiled with the one library. The result is not always the nearest RR64: it can be rounded twice when the digits or the power of ten are too large to be held exactly.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["strings and characters", "number types", "model program"],
+     "rows": [1343],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["strToFloat"]}]
+    },
+    {
+     "short": "The checker keeps a Matrix's size through +, -, MIN and MAX with a number",
+     "since": "With the one library, and with `m: Matrix[\\RR64,2,2\\]` and `one: RR64`, the binding `z: Matrix[\\RR64,2,2\\] = m + one` now passes the checker. Before, the checker gave `m + one` the unsized type Array and refused the binding, though the value at run time was already a Matrix. This holds for `+`, `-`, `MIN` and `MAX` with a number of the matrix's element type on either side, but not for a Vector: a Vector and a number still have the unsized type Array.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["arrays", "operators", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {
+       "file": "FortressLibrary.fss",
+       "in": [
+        "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]",
+        "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]",
+        "opr MIN[\\ T extends { Number, MultiplicativeRing[\\T\\], StandardMin[\\T\\] }, nat n, nat m \\]",
+        "opr MAX[\\ T extends { Number, MultiplicativeRing[\\T\\], StandardMax[\\T\\] }, nat n, nat m \\]"
+       ]
+      },
+      {"file": "FortressLibrary.fsi", "in": []}
+     ]
+    },
+    {
+     "short": "The checker accepts overloads that both fit only a type that contains itself",
+     "since": "Take a trait `AddG[\\T\\]` with `opr PLUS(self, other: T): T`, and a type `Vec[\\T, nat s\\]` that extends `AddG[\\Vec[\\T,s\\]\\]`. A top-level `PLUS` on a `Vec[\\T,s\\]` and a `T`, where `T` is a number type that extends `AddG[\\T\\]`, was refused beside the trait's own as an invalid overloading. The checker now accepts the pair, because a call that fits both would need a `T` equal to `Vec[\\T,s\\]`, and no such type exists. The one library's `+` on a Matrix and a number needed this; the same declaration for its Vector is still refused, by another rule.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [1355],
+     "earlier": [],
+     "where": [{"file": "TypeSchemaAnalyzer.scala", "in": ["forcesCycle", "emptyWithBounds"]}]
+    },
+    {
+     "short": "Compiled println of a tuple of four to six elements prints it",
+     "since": "With the one library, `t: Any = (1, 2, 3, 4)` followed by `println(t)` died in compiled code with AbstractMethodError, and so did tuples of five and six. The library's api for String now declares `||` at these three sizes, as its component already did.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["tuples", "strings and characters", "apis and linking"],
+     "rows": [1263],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["opr ||(self, b"]}]
+    }
+   ]
+  },
+  {
+   "unit": "39/K",
+   "title": "The checker's forms that the third program met",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["412121e44a"],
+   "subject": "The compiled checker types an untyped field, a pair subscript assignment, an exported varargs function and a generic function beside a generic call, and reads the cover's return clause at a generic declaration",
+   "slug": "rung-checker-c5-forms",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:985",
+    "report": "explorations/compile-ladder/rung-checker-c5-forms/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39/RECORD.md:134", "explorations/compile-ladder/climb-batch-39/RECORD.md:308"]
+   },
+   "rows": [837, 1173, 1174, 1332, 1333, 1339, 1341, 1349, 1350],
+   "decisions": [51, 148, 156, 180, 182],
+   "over": {"aa07efb310": 4, "e2f1aa7e8b": 3, "0856f3e6a9": 2, "53a6074ed7": 2, "aa0f065bd9": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     88,
+     43,
+     {"checkExprFunctionals": 40, "checkMethodInvocation": 40, "Functionals": 22, "subscriptAssignmentAtOneIndex": 17, "retypedApplication": 6, "counted": 3, "checks": 3}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala": [35, 10, {"walk": 17, "typedFields": 16, "Thunker": 8, "typed": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [27, 3, {"returnBelowAtInstance": 16, "ExportChecker": 8, "returnBelow": 2, "renamed": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ApiTypeExtractor.scala": [13, 7, {"forParams": 13, "ApiTypeExtractor": 4, "forParam": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [10, 7, {"checkDecls": 17}],
+    "Specification/appendices/changes.tex": [7, 3, {"A wider declaration that satisfies an exported function": 6, "The contexts that give a call an expected type": 4}],
+    "Specification/basic/inference.tex": [3, 1, {"The Static Arguments of a Call": 4}]
+   },
+   "tests": [
+    "ExportCoverGenericSameReturn",
+    "FieldInitializerReadsEarlierFieldLink",
+    "GenericReferenceBesideGenericCall",
+    "ObjectFieldWithoutType",
+    "UnsizedRankTwoSubscriptAssign",
+    "VarargsReturnFromApi",
+    "XXXExportCoverGenericWiderReturn",
+    "XXXFieldInitializerReadsEarlierField",
+    "XXXObjectExpressionFieldWithoutType",
+    "XXXObjectFieldWithoutType",
+    "XXXSubscriptAssignTupleIndexWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled checker types an object's field declared without a type from its initializer",
+     "since": "In a compiled `object`, a field such as `sz = 3` now takes its initializer's type for methods, later fields and `p.sz`; before, the object was refused with 'Must provide type for initializer', though walk ran it. Fields of object expressions are still refused without a type, and a field initializer that reads an earlier field still dies when run compiled.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "inference"],
+     "rows": [837],
+     "earlier": [],
+     "where": [{"file": "Thunker.scala", "in": ["typedFields", "walk"]}, {"file": "Decls.scala", "in": ["checkDecls"]}]
+    },
+    {
+     "short": "Compiled checker accepts a generic function passed beside a generic call",
+     "since": "`app(half, same(v))`, where `app`, `half` and `same` are all generic, now type checks: `half` takes its static arguments from the type of `same(v)`. Before, the call was refused as not applicable, though walk ran it and the same call with a variable in place of `same(v)` type checked. The checker does this only where no declaration of `app` applies otherwise, and it takes the added types only from arguments that are themselves calls.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters", "functions and closures"],
+     "rows": [1339],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["retypedApplication", "counted"]},
+      {"file": "inference.tex", "in": []},
+      {"file": "GenericReferenceBesideGenericCall", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled checker accepts `a[p,q] := v` where the declaration takes one tuple index",
+     "since": "Where `a[p,q] := v` does not check with `p` and `q` as separate subscripts, the checker now passes `(p,q)` as one index to a declaration such as `opr[i:I]:=(v:E)`, as reading `a[p,q]` already did. Before, such an assignment on the one library's `Array` without static sizes was refused as not applicable. The change is shown only to compile: running it on `array[\\ZZ32\\](3, 4)` still waits for another gap, and walk is not changed.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["arrays", "operators", "tuples"],
+     "rows": [1174],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["subscriptAssignmentAtOneIndex", "checkMethodInvocation", "checkExprFunctionals"]},
+      {"file": "UnsizedRankTwoSubscriptAssign", "in": []}
+     ]
+    },
+    {
+     "short": "Checker refuses a component whose generic function returns wider types than its api declares",
+     "since": "If an api declares `f[\\T\\](x: T): Object` and `f(x: ZZ32): ZZ32`, a component that defines only the generic one is now refused with 'does not define all declarations'; before, it compiled and an importer's `f(3)` died with `NoSuchMethodError`. A generic `f[\\T\\](x: T): T` still stands for `f(x: ZZ32): ZZ32`. The return types are still not compared where the checker finds no static arguments that fit the generic declaration to the other one, or where one of them stays open in the return type.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "overloading and dispatch", "static parameters"],
+     "rows": [1332],
+     "earlier": [{"unit": "", "how": "finishes", "words": "F-282 (its limit on the generic cover, \"read in the code ... and no run shows it\", R-1332)"}],
+     "where": [{"file": "ExportChecker.scala", "in": ["returnBelowAtInstance", "returnBelow"]}, {"file": "XXXExportCoverGenericWiderReturn", "in": []}]
+    },
+    {
+     "short": "Compiled checker lets an exported varargs function take its return type from the api",
+     "since": "A component's function with a varargs parameter may now leave out the return type that its api declares. Before, the checker refused the component with 'does not define all declarations' or, where the function was generic, reported the varargs parameter as not found in the body; walk ran it. A body that reads the varargs parameter type checks only with the one library, not with the compiler's prelude.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "functions and closures", "inference"],
+     "rows": [1341],
+     "earlier": [],
+     "where": [{"file": "ApiTypeExtractor.scala", "in": ["forParams"]}, {"file": "VarargsReturnFromApi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+0b248f94dd",
+   "title": "Close the rows climb batch 39 fixed",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["0b248f94dd"],
+   "subject": "Close the rows climb batch 39 fixed",
+   "slug": null,
+   "sources": {},
+   "rows": [495, 496, 643, 837, 1054, 1140, 1169, 1170, 1174, 1234, 1263, 1278, 1281, 1332, 1339, 1341, 1343, 1351, 1355],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["OneLibraryRangeTwoDimensionSubscript", "OneLibraryRangeTwoDimensionSubscriptLink", "XXXOneLibraryRangeTwoDimensionSubscript"],
+   "changes": null
+  },
+  {
+   "unit": "+aaa9992e9c",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["aaa9992e9c"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [1054, 1171, 1280, 1339, 1342, 1351, 1356],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [19, 1, {"The contexts that give a call an expected type": 20}],
+    "Specification/basic/inference.tex": [6, 1, {"The Static Arguments of a Call": 7}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification's change notes cover inferring a passed generic function's types from a call",
+     "since": "In app(half, same(b)), a generic function half is passed at a parameter of arrow type, beside an argument that is itself a call. The rule that half then takes its static arguments from the type of same(b), if no declaration is applicable otherwise, already stood in the specification's text. New are its history note in the inference chapter and its rationale and effect in the changes appendix, which also says that the compiled checker refused this call until 9 December 2026.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "functions and closures"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "39",
+       "how": "finishes",
+       "words": "gained a clause in the gather's correction (R-1339, fork K1 at its default) with no sentence in its box, its Rationale or its Effect"
+      }
+     ],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "inference.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

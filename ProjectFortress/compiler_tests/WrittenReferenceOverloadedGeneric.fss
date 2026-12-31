@@ -1,0 +1,16 @@
+(* A reference with written static arguments to a name of several generic declarations, passed at a parameter of an arrow type, is the declaration that the arrow type takes (functions.tex, section "Function Applications"). *)
+component WrittenReferenceOverloadedGeneric
+export Executable
+
+pick[\nat n\](): ZZ32 = n
+pick[\nat n\](x: ZZ32): ZZ32 = x + n
+at0(f: () -> ZZ32): ZZ32 = f()
+at5(f: ZZ32 -> ZZ32): ZZ32 = f(5)
+
+run(): () = do
+  assert(at5(pick[\2\]), 7, "the declaration of one parameter")
+  assert(at0(pick[\2\]), 2, "the declaration of no parameter")
+  println("PASS")
+end
+
+end

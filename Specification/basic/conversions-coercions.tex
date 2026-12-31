@@ -96,13 +96,9 @@ The examples of this paragraph convert numerals and are unchanged.
 \Library\ give an integer numeral a type
 \EXP{\TYP{NaturalNumeral}\llbracket{}n,r,v\rrbracket}, from which
 \EXP{\mathbb{R}64} coerces by a coercion generic over the numeral's four
-numbers, with one rounding; the compiled type checker,
-against \library, and the interpreter convert an integer numeral where
+numbers, with one rounding, so an integer numeral is converted where
 \EXP{\mathbb{R}64} is declared, whatever its value (\secref{literals},
-\secref{revival-numerals}).
-The compiled path's own library declares the coercion into \EXP{\mathbb{R}64}
-from \TYP{NaturalNumeral} and none from an integer type; there \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32}
-convert to \EXP{\mathbb{R}64} only explicitly, and the other integer types not at all.}
+\secref{revival-numerals}).}
 
 One way to think about coercion is that if type \VAR{T} can be coerced
 to type \VAR{U}, then a value of type \VAR{T} can be used to ``stand
@@ -787,17 +783,12 @@ the call to \EXP{f(C)} resolves to the declaration
 %dynamically directly
 applicable to the dynamic call \EXP{f(D)} and does not require
 coercion.
-\revision{revival-coercion-walk}{The compiled path of the revival resolves the
-example as this section says and runs \EXP{f(A)}.
-The interpreter has no static types, so it chooses a coercion on the value:
+\revision{revival-coercion-walk}{The interpreter has no static types, so it
+chooses a coercion on the value:
 for \EXP{f(c)} it finds \EXP{f(B)} applicable to the value without coercion and
 runs it, and it answers the same way wherever an argument's static type needs a
 coercion and the argument's value is of a type that another declaration already
 fits.
-The two cases are gated as expected failures of the interpreter
-(\nolinkurl{ProjectFortress/tests/XXXCoercionStaticRungC.fss} and
-\nolinkurl{XXXCoercionStaticNarrowRungC.fss}, row~19 of the revival's gap
-ledger).
 The interpreter is to follow this section once the compiled type checker checks
 the programs it runs and it takes the coercions that the checker inserts.}
 

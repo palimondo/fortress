@@ -1,0 +1,35 @@
+(* A call that writes a static argument outside the bound of the more specific of two generic declarations runs the other: the static arguments that a call writes stand for the static parameters before the declarations are compared. *)
+component XXXStaticArgBeyondNarrowedBound
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+
+wide[\U extends Object\](x: U): Object = "wide"
+wide[\U extends Shape\](x: U): String = "narrow"
+
+trait Holder
+    pick[\U extends Object\](x: U): Object = "wide"
+end
+object Mine extends Holder
+    pick[\U extends Shape\](x: U): String = "narrow"
+end
+
+text(o: Object): String = typecase o of
+        s: String => s
+        else => "no string"
+    end
+
+atObject(h: Holder, x: Object): String = text(h.pick[\Object\](x))
+inferred(h: Holder, x: Object): String = text(h.pick(x))
+
+run(): () = do
+    x: Object = Sq
+    assert(text(wide(x)), "narrow", "a function, the static argument inferred")
+    assert(inferred(Mine, x), "narrow", "a dotted method, the static argument inferred")
+    println("REACHED")
+    assert(text(wide[\Object\](x)), "wide", "a function, the static argument written")
+    assert(atObject(Mine, x), "wide", "a dotted method, the static argument written")
+end
+
+end

@@ -1,0 +1,33 @@
+(* An object and a generic object that inherit two overloaded generic methods from a generic trait of another component, and declare a third: a call runs the most specific one that takes its arguments (basic/overloading.tex, section "Overloading Resolution"; basic/traits.tex, section "Method Declarations"). *)
+component InheritedOverloadedGenericImported
+import InheritedOverloadedGenericImportedLib.{...}
+export Executable
+
+trait S end
+
+object A extends T[\String\] end
+object B extends T[\String\]
+  g[\X extends Any\](x: X, y: ZZ32): String = "number"
+end
+object C[\F extends String\] extends { S, T[\F\] }
+  g[\X extends Any\](x: X, y: ZZ32): String = "number"
+end
+
+show(t: T[\String\], number: String): () = do
+    x: ZZ32 = 3
+    s: Any = "s"
+    n: Any = 3
+    b: Any = true
+    assert(t.g(x, b), "any", "any")
+    assert(t.g(x, s), "element", "element")
+    assert(t.g(x, n), number, "number")
+  end
+
+run(): () = do
+    show(A, "any")
+    show(B, "number")
+    show(C[\String\], "number")
+    println("PASS")
+  end
+
+end

@@ -89,6 +89,14 @@ public final class ComponentFacts {
         }
     }
 
+    /** The digest of each group, a line with its key and its digest: beside the component's code, what fortress run judges. */
+    String digests() {
+        StringBuilder b = new StringBuilder();
+        for (Map.Entry<String, List<String>> e : groups.entrySet())
+            b.append(e.getKey()).append(' ').append(digest(e.getValue())).append('\n');
+        return b.toString();
+    }
+
     /** Writes the file whole or not at all. */
     public void write(File f) throws IOException {
         StringBuilder b = new StringBuilder(HEADER).append(component).append('\n');

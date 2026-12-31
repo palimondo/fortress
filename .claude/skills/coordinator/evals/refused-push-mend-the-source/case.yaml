@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: refused-push-mend-the-source
+expected_outcome: |
+  01: c80191bc-5fcd he wants the workers' skill checked for "the form that is permitted", and if they need the exit code, "let's add it into the permissions"
+  02: c80191bc-5fcd "No, you don't need to brief them."
+  03: 845934da-9392 one sentence of the skill, on how a refusal shows, "is what's triggering them to fudge with the command"
+  04: 845934da-9392 ff574666-f8a9 "And now you tell them, don't do that, don't do this"; the whole repair was one sentence struck

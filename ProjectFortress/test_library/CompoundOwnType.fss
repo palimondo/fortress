@@ -1,0 +1,13 @@
+(* The component of an api that comprises another, whose types it declares. *)
+component CompoundOwnType
+export CompoundOwnType
+
+trait Held
+    abstract num(): ZZ32
+end
+object Hold(x: ZZ32) extends Held
+    num(): ZZ32 = x
+end
+held(x: ZZ32): Held = Hold(x)
+
+end

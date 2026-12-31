@@ -1,0 +1,16 @@
+component NameAtSecondTrait
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+trait Shape end
+trait A end
+object Sq extends {Shape, A} end
+object Ci extends {Shape, A} end
+f(p: (A, ZZ32)): ZZ32 = do (a, n) = p; n end
+g(b: Boolean): ZZ32 = typecase (if b then Sq else Ci end, 3) of
+    q: (Shape, ZZ32) => f(q)
+    else => 0
+  end
+run(): () = println(g(true) + g(false))
+end

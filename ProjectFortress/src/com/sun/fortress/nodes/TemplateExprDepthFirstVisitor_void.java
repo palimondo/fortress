@@ -242,6 +242,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         forPrimaryDoFirst(that);
     }
 
+    public void forNativeOperationDoFirst(NativeOperation that) {
+        forPrimaryDoFirst(that);
+    }
+
     public void forOpExprDoFirst(OpExpr that) {
         forPrimaryDoFirst(that);
     }
@@ -496,6 +500,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
 
     public void for_SyntaxTransformation_RewriteFnAppDoFirst(_SyntaxTransformation_RewriteFnApp that) {
         for_RewriteFnAppDoFirst(that);
+    }
+
+    public void for_SyntaxTransformationNativeOperationDoFirst(_SyntaxTransformationNativeOperation that) {
+        forNativeOperationDoFirst(that);
     }
 
     public void for_SyntaxTransformationOpExprDoFirst(_SyntaxTransformationOpExpr that) {
@@ -754,6 +762,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for_RewriteFnAppDoFirst(that);
     }
 
+    public void for_EllipsesNativeOperationDoFirst(_EllipsesNativeOperation that) {
+        forNativeOperationDoFirst(that);
+    }
+
     public void for_EllipsesOpExprDoFirst(_EllipsesOpExpr that) {
         forOpExprDoFirst(that);
     }
@@ -1008,6 +1020,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
 
     public void forTemplateGap_RewriteFnAppDoFirst(TemplateGap_RewriteFnApp that) {
         for_RewriteFnAppDoFirst(that);
+    }
+
+    public void forTemplateGapNativeOperationDoFirst(TemplateGapNativeOperation that) {
+        forNativeOperationDoFirst(that);
     }
 
     public void forTemplateGapOpExprDoFirst(TemplateGapOpExpr that) {
@@ -1267,6 +1283,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         forPrimaryOnly(that);
     }
 
+    public void forNativeOperationOnly(NativeOperation that) {
+        forPrimaryOnly(that);
+    }
+
     public void forOpExprOnly(OpExpr that) {
         forPrimaryOnly(that);
     }
@@ -1521,6 +1541,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
 
     public void for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that) {
         for_RewriteFnAppOnly(that);
+    }
+
+    public void for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that) {
+        forNativeOperationOnly(that);
     }
 
     public void for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that) {
@@ -1779,6 +1803,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for_RewriteFnAppOnly(that);
     }
 
+    public void for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
+        forNativeOperationOnly(that);
+    }
+
     public void for_EllipsesOpExprOnly(_EllipsesOpExpr that) {
         forOpExprOnly(that);
     }
@@ -2033,6 +2061,10 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
 
     public void forTemplateGap_RewriteFnAppOnly(TemplateGap_RewriteFnApp that) {
         for_RewriteFnAppOnly(that);
+    }
+
+    public void forTemplateGapNativeOperationOnly(TemplateGapNativeOperation that) {
+        forNativeOperationOnly(that);
     }
 
     public void forTemplateGapOpExprOnly(TemplateGapOpExpr that) {
@@ -2361,7 +2393,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recurOnId(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         forFieldRefOnly(that);
     }
 
@@ -2421,6 +2453,14 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recur(that.getFunction());
         recur(that.getArgument());
         for_RewriteFnAppOnly(that);
+    }
+
+    public void forNativeOperation(NativeOperation that) {
+        forNativeOperationDoFirst(that);
+        recurOnExprInfo(that.getInfo());
+        recurOnListOfExpr(that.getArgs());
+        recurOnOptionOfNativeHelper(that.getHelper());
+        forNativeOperationOnly(that);
     }
 
     public void forOpExpr(OpExpr that) {
@@ -2494,8 +2534,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnIdOrOp(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         forMethodInvocationOnly(that);
     }
 
@@ -2856,7 +2895,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recurOnId(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -2930,6 +2969,14 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recur(that.getArgument());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformation_RewriteFnAppOnly(that);
+    }
+
+    public void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        for_SyntaxTransformationNativeOperationDoFirst(that);
+        recurOnListOfExpr(that.getArgs());
+        recurOnOptionOfNativeHelper(that.getHelper());
+        recurOnExprInfo(that.getInfo());
+        for_SyntaxTransformationNativeOperationOnly(that);
     }
 
     public void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
@@ -3010,8 +3057,7 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnIdOrOp(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationMethodInvocationOnly(that);
     }
@@ -3302,6 +3348,11 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
     public void for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that) {
         for_Ellipses_RewriteFnAppDoFirst(that);
         for_Ellipses_RewriteFnAppOnly(that);
+    }
+
+    public void for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        for_EllipsesNativeOperationDoFirst(that);
+        for_EllipsesNativeOperationOnly(that);
     }
 
     public void for_EllipsesOpExpr(_EllipsesOpExpr that) {
@@ -3777,6 +3828,14 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         forTemplateGap_RewriteFnAppOnly(that);
     }
 
+    public void forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        forTemplateGapNativeOperationDoFirst(that);
+        recurOnExprInfo(that.getInfo());
+        recurOnId(that.getGapId());
+        recurOnListOfId(that.getTemplateParams());
+        forTemplateGapNativeOperationOnly(that);
+    }
+
     public void forTemplateGapOpExpr(TemplateGapOpExpr that) {
         forTemplateGapOpExprDoFirst(that);
         recurOnExprInfo(that.getInfo());
@@ -4058,8 +4117,11 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         if (!that.isNone()) recurOnOp(that.unwrap());
     }
 
-    public void recurOnOptionOfType(Option<Type> that) {
-        if (!that.isNone()) recurOnType(that.unwrap());
+    public void recurOnOverloading(Overloading that) {
+    }
+
+    public void recurOnOptionOfOverloading(Option<Overloading> that) {
+        if (!that.isNone()) recurOnOverloading(that.unwrap());
     }
 
     public void recurOnIdOrOp(IdOrOp that) {
@@ -4071,13 +4133,21 @@ public class TemplateExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         }
     }
 
-    public void recurOnOverloading(Overloading that) {
-    }
-
     public void recurOnListOfOverloading(List<Overloading> that) {
         for (Overloading elt : that) {
             recurOnOverloading(elt);
         }
+    }
+
+    public void recurOnOptionOfType(Option<Type> that) {
+        if (!that.isNone()) recurOnType(that.unwrap());
+    }
+
+    public void recurOnNativeHelper(NativeHelper that) {
+    }
+
+    public void recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (!that.isNone()) recurOnNativeHelper(that.unwrap());
     }
 
     public void recurOnLink(Link that) {

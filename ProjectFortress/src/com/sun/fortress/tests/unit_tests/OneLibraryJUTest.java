@@ -2,6 +2,7 @@ package com.sun.fortress.tests.unit_tests;
 
 import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.WellKnownNames;
+import com.sun.fortress.repository.ProgramPartsJUTest;
 import com.sun.fortress.repository.ProjectProperties;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -42,6 +43,7 @@ public class OneLibraryJUTest {
                 "Test all .test files in 'ProjectFortress/one_library_tests' against the one library");
         // The one library's components compile first, before any other test's compile in this JVM.
         suite.addTest(FileTests.compilerSuite(testDir, true, failsOnly, false, "OneLibraryComponents.test"));
+        suite.addTest(new TestSuite(ProgramPartsJUTest.class));
         return suite;
     }
 }

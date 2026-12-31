@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Print the curator's message(s) at a UTC timestamp or its prefix, verbatim.
 
+For a new study, use .claude/skills/coordinator/scripts/workbench.py: it also gives the
+coordinator's texts, the work and the numbers, and tells the curator's messages from the harness's.
+
     python3 -I show.py 2026-10-12T15:53          # every message of his in that minute
     python3 -I show.py 2026-10-12T15:53:07.5     # a finer prefix
     python3 -I show.py --list 2026-10-12         # one line per message (timestamp, source, length, start)
@@ -58,14 +61,11 @@ def _human(d):
 
 def _skip(line):
     """True for a line that cannot hold a message of his, tested on the raw text so that the
-    large assistant and tool-result lines are never parsed. Anything unclear is parsed."""
+    large assistant and tool-result lines are never parsed. Anything unclear is parsed. The test
+    must not rest on the order of a record's keys: the harness changed it on 2026-12-15."""
     if '"operation":"enqueue"' in line or 'queued_command' in line:
         return False
-    if '"role":"user"' not in line:
-        return True
-    return not ('"role":"user","content":"' in line
-                or '"role":"user","content":[{"type":"text"' in line
-                or '"role":"user","content":[{"type":"image"' in line)
+    return '"role":"user"' not in line or '"type":"tool_result"' in line
 
 
 def _lines_main():

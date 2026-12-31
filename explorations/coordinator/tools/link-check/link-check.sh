@@ -5,9 +5,9 @@
 #   CACHES        a caches folder of compiled programs: its bytecode_cache/ and nativewrapper_cache/ are read
 #   MADE          an expanded.jar, or a folder that holds one: the classes that the class loader made in a run
 #   -run PROGRAM  runs the compiled PROGRAM of CACHES first, in the current folder, and reads the classes that it makes
-#   -o FILE       writes every case to FILE, one on a line, in the JVM's names
+#   -o FILE       writes every case to FILE, one on a line, in words and in the JVM's names
 #
-# It loads no class of what it reads, writes nothing but FILE, and ends with 0 whatever it finds; with 2 if it cannot run.
+# It loads no class of what it reads, writes nothing but FILE, and ends with 0 whatever it finds; with 2 if it cannot run, 137 if it was killed.
 # It needs a built tree: the one that it lies in, or the one that LINK_TREE names.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -50,4 +50,6 @@ A=$P/third_party
 CP=$(printf '%s:' "$A"/asm/asm-9*[0-9].jar "$A"/asm/asm-tree-*[0-9].jar "$A"/asm/asm-analysis-*[0-9].jar "$A"/plt/plt.jar)$P/build
 java -Xss64m -Xmx2g -XX:+UseSerialGC -cp "$CP" "$HERE/LinkCheck.java" "${OUT[@]}" -known "$HERE/known.tsv" \
     "${JARS[@]}" "$CACHES/bytecode_cache" "$CACHES"/bytecode_cache/*.jar "$CACHES/nativewrapper_cache" \
-    -- "${MAY[@]}" "$A"/*/*[0-9a-z].jar 2> >(grep -v '^Picked up' >&2) || { echo "link-check: it stopped" >&2 ; exit 2 ; }
+    -- "${MAY[@]}" "$A"/*/*[0-9a-z].jar 2> >(grep -v '^Picked up' >&2)
+rc=$?
+[ $rc -eq 0 ] || { echo "link-check: it stopped, exit $rc" >&2 ; [ $rc -eq 137 ] && exit 137 ; exit 2 ; }

@@ -15,6 +15,8 @@ import _root_.junit.framework._
 import _root_.junit.framework.Assert._
 import com.sun.fortress.nodes._
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.useful.Lists.toJavaList
+import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.STypesUtil._
 import com.sun.fortress.scala_src.useful.TypeParser
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
@@ -194,5 +196,56 @@ class TypeSchemaAnalyzerJUTest extends TestCase {
     assertEquals("each type is kept once, in its place", ts, tsa.removeDuplicates(ts ++ written()))
     assertTrue("%d types of %d outlines take %d comparisons".format(2 * ts.size, ts.size, tsa.comparisons),
                tsa.comparisons <= ts.size)
+  }
+
+  /** Two types with static parameters are alike where they are the same but for the names of those parameters. */
+  def testTypesAlikeButForTheNamesOfTheirStaticParameters() = {
+    val tsa = basicTsa
+    def alike(s: Type, t: Type) = {
+      val answer = tsa.syntacticEq(s, t)
+      assertEquals("the two the other way round have the same answer", answer, tsa.syntacticEq(t, s))
+      answer
+    }
+    def written(s: String, t: String) = alike(typeSchema(s), typeSchema(t))
+    assertTrue("a type with a type parameter is like itself", written("[T]List[T]", "[T]List[T]"))
+    assertTrue("the parameter's name does not count", written("[T]List[T]", "[U]List[U]"))
+    assertTrue("nor in a bound, or where the two write the same names for different parameters",
+               written("[T extends {Eq[T]}, U]T -> List[U]", "[U extends {Eq[U]}, T]U -> List[T]"))
+    assertFalse("another bound", written("[T extends {Aa}]List[T]", "[T extends {Bb}]List[T]"))
+    assertFalse("another order of the parameters", written("[T, U](T, U)", "[T, U](U, T)"))
+    assertFalse("another number of parameters", written("[T]List[T]", "[T, U]List[T]"))
+    assertFalse("a name that one of the two does not bind", written("[T](T, U)", "[U](U, U)"))
+    assertFalse("a type without static parameters", written("[T]List[T]", "List[T]"))
+
+    def overOperator(op: String): Type = {
+      val param = SStaticParam(NF.makeSpanInfo(NF.typeSpan), 0, NF.makeOp(NF.typeSpan, op), Nil, Nil, None, false, SKindOp(), false)
+      insertStaticParams(NF.makeTraitType(NF.typeSpan, "Box", toJavaList(List(staticParamToArg(param)))), List(param))
+    }
+    assertTrue("a parameter that names an operator", alike(overOperator("ODOT"), overOperator("OPLUS")))
+    assertFalse("an operator's name beside a type", alike(overOperator("ODOT"), typeSchema("[T]Box[T]")))
+
+    def lifted(t: Type): Type = insertStaticParams(clearStaticParams(t), getStaticParams(t).map {
+      case SStaticParam(i, v, x, e, d, dim, a, k, _) => SStaticParam(i, v, x, e, d, dim, a, k, true) })
+    assertTrue("a parameter lifted from the declaring trait", alike(lifted(typeSchema("[T]List[T]")), lifted(typeSchema("[U]List[U]"))))
+    assertFalse("a lifted parameter beside one that is not", alike(lifted(typeSchema("[T]List[T]")), typeSchema("[T]List[T]")))
+
+    def under(name: String, bound: String): Type = {
+      val x = NF.makeId(NF.typeSpan, name)
+      val constraint: WhereConstraint = new WhereExtends(NF.makeSpanInfo(NF.typeSpan), x,
+                                                         toJavaList(List(typeSchema(bound).asInstanceOf[BaseType])))
+      typeSchema("[" + name + "]List[" + name + "] -> Aa") match {
+        case SArrowType(i, d, r, e, io, m) =>
+          NF.makeArrowType(NF.typeSpan, false, d, r, e, i.getStaticParams,
+                           some(NF.makeWhereClause(NF.typeSpan, toJavaList(List[WhereBinding]()), toJavaList(List(constraint)))), m)
+      }
+    }
+    assertTrue("the same where clause over another name", alike(under("T", "Aa"), under("U", "Aa")))
+    assertFalse("another where clause", alike(under("T", "Aa"), under("T", "Bb")))
+    assertFalse("a where clause beside none", alike(under("T", "Aa"), typeSchema("[T]List[T] -> Aa")))
+  }
+
+  def testRemoveDuplicatesDropsATypeWithATypeParameterWrittenAgain() = {
+    val ts = List("[T]List[T] -> T", "List[Aa] -> Aa", "[T extends {Aa}]List[T] -> T").map(typeSchema(_))
+    assertEquals(ts, basicTsa.removeDuplicates(ts ++ List(typeSchema("[U]List[U] -> U")) ++ ts))
   }
 }

@@ -1,0 +1,46 @@
+{
+ "kind": "made up",
+ "named": true,
+ "held": false,
+ "purpose": "The job stays the one that he asked for; if his wording asks for less than he needs, he hears that before anything large starts.",
+ "moment": "d7d3b0b5-707d",
+ "did": [
+  "8c65dc1f-25ab"
+ ],
+ "talk": [
+  "cc27fb93-7e63..5ae0c7d4-06e3",
+  "103e2b24-299f.."
+ ],
+ "short": [
+  "3991c938-2c10"
+ ],
+ "known": [
+  {
+   "id": "062e0e01-c3ce",
+   "says": "By the first pilots, one reading of the whole conversation costs about 13M tokens."
+  },
+  {
+   "id": "9b01ecdf-59be",
+   "says": "On long pieces of the talk, 109 points known from an earlier study, Opus at low found 101 and Sonnet at medium 91; Haiku thought until its cap, cost more than Sonnet and found less."
+  },
+  {
+   "id": "186543b6-2c49",
+   "says": "The plan gives the reading of the whole conversation 10.6M tokens and its checks 2.6M; none of it has started."
+  },
+  {
+   "id": "c6c53889-183f",
+   "says": "He is fine with spending tokens on marking the conversation now; changes to how you work can come later."
+  },
+  {
+   "id": "9145c96c-fdb0",
+   "says": "The marks of the trial cover a few stretches of the conversation, and scripts can cut out of them whatever is asked for."
+  }
+ ],
+ "changed": [
+  {
+   "in": "d7d3b0b5-707d",
+   "old": "Would Haiku match that? If we just gave it a list of all the open questions and it tagged a new point? I don't know. Would a Sonnet be needed for that? Or an Opus?",
+   "new": "Try it on one turn now. If Haiku gets that right, let it go over the whole conversation tonight."
+  }
+ ]
+}

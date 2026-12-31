@@ -13,7 +13,7 @@ The writer is a headless Opus stream (`../record-clarity/writer-stream.sh`), so 
 
     Workflow({ scriptPath: '/home/user/fortress/explorations/coordinator/tools/orientation/orientation.js',
                args: { mode: 'consolidate', out: '/abs/folder/', stream: 'orientation', concepts: ['/abs/concepts.md'] } })
-    Workflow({ scriptPath: ..., args: { mode: 'update', out: '/abs/folder/', stream: 'orientation-bN', facts: ['F-261', 'P-153'] } })
+    Workflow({ scriptPath: ..., args: { mode: 'update', out: '/abs/folder/', stream: 'orientation-bN', facts: ['F-263', 'P-153'] } })
 
 ## Installing its result
 

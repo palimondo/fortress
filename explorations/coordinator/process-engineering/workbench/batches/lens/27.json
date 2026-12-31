@@ -1,0 +1,887 @@
+{
+ "batch": "27",
+ "theme": {
+  "theme": "Library functions written in Java move onto helpers both paths can call; numbers and equivalence redefined",
+  "aim": "The compiled path can move onto the one library only when the library's Java-backed functions no longer rest on classes that only walk can call, so this batch moved most of those that were left. Beside that it carried out the head's decisions that a program may declare its own number type and that `SEQV`, the strict equivalence every value has, follows the specification, and it took up two constructs that the code generator refused.",
+  "came": "Of the one library's 443 functions with a Java body, 341 now name a helper that both paths can call, before 306 of 449; `Number` is open to a program's own types, `SEQV` tells value objects from reference objects by the specification's rule, and the compiler accepts most uses of `asif`, which treats a value as being of a given type. Numbers of different types now compare by value only where one type converts into the other. Two of the ten rungs, the one for `System`'s two functions and the one for the code generator's trait table, never started because the disk was full, and came in batch 28.",
+  "left": "Still to do were the reading side of file input and output, the integer conversions, the two rungs that never started, and a crash of the checker on the library's `Char` type, first seen in this batch, which hides whether `Char` has errors.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-27.md",
+  "record": "explorations/compile-ladder/climb-batch-27/RECORD.md",
+  "review": "explorations/reviews/batch-27-review.md"
+ },
+ "units": [
+  {
+   "unit": "27/N",
+   "title": "Number opened to a program's own types",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["a97d60dc60"],
+   "subject": "Number declares nothing in the one library; each number type declares its own asFloat and an = at each type it coerces from or into",
+   "slug": "rung-number-open",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:608",
+    "report": "explorations/compile-ladder/rung-number-open/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:215"]
+   },
+   "rows": [22, 113, 364, 434, 440, 551, 596, 721, 909],
+   "decisions": [43, 44, 74, 158, 160, 165],
+   "over": {"749ec523e0": 2},
+   "files": {
+    "Specification/appendices/changes.tex": [73, 8, {"The conversion into a float, declared by each number type": 64, "The type of an integer numeral": 15, "The number types": 2}],
+    "Library/FortressLibrary.fss": [
+     43,
+     28,
+     {
+      "Number": 14,
+      "exactValue": 12,
+      "opr ||[\\nat k\\] me": 8,
+      "asFloat": 7,
+      "QQ": 6,
+      "ZZ": 6,
+      "ZZ32": 5,
+      "ZZ64": 5,
+      "NN64": 4,
+      "RR64": 3,
+      "opr ||[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat k \\]me": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     49,
+     8,
+     {
+      "opr ||[\\nat k\\] me": 8,
+      "asFloat": 7,
+      "QQ": 7,
+      "ZZ": 7,
+      "Number": 6,
+      "ZZ32": 6,
+      "ZZ64": 6,
+      "NN64": 5,
+      "RR64": 4,
+      "opr ||[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat k \\]me": 1
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [16, 0, {"IntLiteral": 7, "NN32": 5, "asFloat": 3, "RR32": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [13, 0, {"IntLiteral": 7, "NN32": 5, "RR32": 1}],
+    "Library/ReflectiveQuickCheck.fss": [10, 0, {"generate": 9, "genType": 1}],
+    "Specification/basic-lib/numbers.tex": [6, 1, {"Rational Numbers": 7}]
+   },
+   "tests": [
+    "CoercionOverloadRungC",
+    "FlatTowerRungF",
+    "IntLiteralValue",
+    "NumberEqualityOwnTypeWalk",
+    "NumberMixedEqualityWalk",
+    "NumberOpenTraitPlusBesideArrayWalk",
+    "NumberOwnTypeArrayWalk",
+    "NumberOwnTypeNoAsFloatWalk",
+    "RR32SiblingRungV",
+    "ReflectiveNumberTypes",
+    "VectorNormElementTypesWalk",
+    "XXXComprisesLibraryTraitUnlistedExtender",
+    "expTest",
+    "testRR32"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The one library's Number declares nothing; a program's number type needs no asFloat",
+     "since": "Under walk, a program's `object Tally extends Number end` now loads; before, it was refused for not defining the abstract `asFloat`. A type that defined `asFloat` loaded before too, for walk did not hold a program to `Number`'s `comprises` clause. `Number` has lost that clause, `asFloat` and `=`, and each of the library's eight number types and `IntLiteral` declares its own `asFloat`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "traits and objects", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["Number", "asFloat", "exactValue"]},
+      {"file": "FortressLibrary.fsi", "in": ["Number", "asFloat"]},
+      {"file": "FortressBuiltin.fsi", "in": ["asFloat", "RR32", "NN32", "IntLiteral"]}
+     ]
+    },
+    {
+     "short": "walk no longer calls different values of a program's number type equal",
+     "since": "Take `object Cx(re: ZZ32, im: ZZ32) extends Number` with an `asFloat` and no `=` of its own. `Cx(1,2) = Cx(3,4)` is now false, because the library's fallback `=` over `Any` answers it by `a SEQV b`. Before, `Number`'s `=` answered true for any two values of such a type.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["Number", "exactValue"]}, {"file": "FortressLibrary.fsi", "in": ["Number"]}]
+    },
+    {
+     "short": "= between different number types converts only where one coerces into the other",
+     "since": "Where one number type of the one library coerces into another, as `ZZ32` into `ZZ64`, each of the two now declares an `=` for the other that converts and compares. Any other mix, as `QQ` with `RR64` or `ZZ32` with `RR32`, goes to the library's fallback `a SEQV b`, which can answer differently than before; write `asFloat(x) = y` to compare as floats. Before, one `=` on `Number` took every mix: through `asFloat` if either side was a float, else as rationals.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "coercion", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "numeral that this change adds to \\VAR{exactValue}, the function by which"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["RR64", "QQ", "ZZ32", "ZZ64", "ZZ"]},
+      {"file": "FortressBuiltin.fss", "in": ["RR32", "NN32", "IntLiteral"]},
+      {"file": "FortressLibrary.fsi", "in": ["Number", "NN64"]},
+      {"file": "FortressBuiltin.fsi", "in": ["IntLiteral", "NN32", "RR32"]}
+     ]
+    },
+    {
+     "short": "walk refuses a program trait's functional + or - that may overlap Number",
+     "since": "With `Number` open, a program's own trait that declares a functional `+` or `-` must exclude `Number` or arrays, or walk refuses it at load beside the library's array operators. Before, such a program loaded.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["Number"]}, {"file": "FortressLibrary.fsi", "in": ["Number"]}, {"file": "NumberOpenTraitPlusBesideArrayWalk", "in": []}]
+    },
+    {
+     "short": "The vector norm ||v|| is declared only for the library's eight number types",
+     "since": "One `||v||` over any element type `T` below `Number` with a ring is replaced by eight declarations, for `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` and `RR64` vectors. A vector of a program's own number type has no norm from the library; results at the eight types are unchanged.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["arrays", "number types", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr ||[\\nat k\\] me", "opr ||[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat k \\]me"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr ||[\\nat k\\] me"]}
+     ]
+    },
+    {
+     "short": "The reflective QuickCheck generator lists Number's five subtypes itself",
+     "since": "`genType` in `ReflectiveQuickCheck` now picks among `RR64`, `RR32`, `QQ`, `AnyIntegral` and `IntLiteral` for `Number`. It used to read them from `Number`'s `comprises` clause, which is gone; a program's own number types are not among the choices.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["generators and reductions", "demos and tests", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ReflectiveQuickCheck.fss", "in": ["genType", "generate"]}]
+    },
+    {
+     "short": "The specification says each number type declares asFloat, and Number none",
+     "since": "The passage on conversions said that the library declares `asFloat` on `Number`; it now says that each number type declares its own. A new entry of Appendix I states when numbers of different types compare by `=`: by conversion where one type coerces into the other, else by the fallback `a SEQV b`. The appendix's passage on `=` between an integer and a numeral now says that the numeral is converted to the integer's type; before, it said that both compare as rationals.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "coercion", "numerals"],
+     "rows": [],
+     "earlier": [{"unit": "d9c415395", "how": "replaces", "words": "`Specification/basic-lib/numbers.tex:47-49` is the revival's own text (`d9c415395`)"}],
+     "where": [{"file": "numbers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "27/I",
+   "title": "Natives: the integers' 16",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["0122a399ad"],
+   "subject": "The integers' shifts and powers over AnyIntegral convert their count or exponent in Fortress and call public bare bindings at narrow headers",
+   "slug": "rung-natives-shift-power",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:671",
+    "report": "explorations/compile-ladder/rung-natives-shift-power/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:233"]
+   },
+   "rows": [441, 442, 523, 524, 525],
+   "decisions": [38, 58, 69, 153, 161, 162],
+   "over": {"d6faad28ff": 2, "5ad4a9957d": 2},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     88,
+     26,
+     {
+      "builtinPrimitive": 26,
+      "powerCount32": 16,
+      "opr ^(self, b": 12,
+      "opr LSHIFT(self,b": 9,
+      "opr RSHIFT(self,b": 9,
+      "shiftCount32": 9,
+      "shiftCount64": 9,
+      "opr LSHIFT(self, b": 3,
+      "opr RSHIFT(self, b": 3,
+      "shift": 3,
+      "highExponent32": 3,
+      "lowExponent32": 3
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [39, 6, {"exponentNN32": 17, "countNN32": 9, "builtinPrimitive": 6, "opr LSHIFT(self,b": 3, "opr RSHIFT(self,b": 3, "opr ^(self, b": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [31, 0, {"bigPower": 18, "bigBitRightShift": 11, "cmp": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java": [31, 0, {"unsignedLongPower": 17, "unsignedLongBitRightShift": 7, "unsignedLongBitLeftShift": 5, "unsignedLongPartition": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [25, 0, {"longPower": 23, "longNanoTime": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedIntArith.java": [20, 0, {"unsignedIntBitRightShift": 7, "unsignedIntPower": 6, "unsignedIntBitLeftShift": 5, "unsignedIntPartition": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [14, 0, {"intPower": 12, "intPartition": 2}],
+    "Library/FortressLibrary.fsi": [13, 0, {"opr ^(self, b": 4, "opr LSHIFT(self,b": 3, "opr RSHIFT(self,b": 3, "opr LSHIFT(self, b": 1, "opr RSHIFT(self, b": 1, "shift": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [3, 0, {"opr LSHIFT(self,b": 1, "opr RSHIFT(self,b": 1, "opr ^(self, b": 1}]
+   },
+   "tests": ["NativeHelperFamilyShiftPowerCompiled", "NativeHelperShiftPowerWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The one library's integer shifts and powers now call static Java helpers",
+     "since": "`LSHIFT`, `RSHIFT` and `^` of ZZ32, ZZ64, NN32, NN64 and ZZ, and ZZ's `shift`, were bound to Java classes of the interpreter, which compiled code cannot call. Now they call static Java helpers that both paths can call. A count or exponent that is not already of the helper's type (ZZ32 or ZZ64) is first converted by private Fortress functions. walk gives the same values and exceptions as before, and compiled programs see nothing, because they still use the prelude, which did not change.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive", "shiftCount32", "shiftCount64", "powerCount32"]},
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive", "countNN32", "exponentNN32"]},
+      {"file": "simpleArbitraryPrecisionArith.java", "in": ["bigPower", "bigBitRightShift"]},
+      {"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongPower", "unsignedLongBitLeftShift", "unsignedLongBitRightShift"]}
+     ]
+    },
+    {
+     "short": "The one library's integer shifts and powers gain declarations for ZZ32 or ZZ64 counts",
+     "since": "Beside each shift and `^` that takes any integer type (AnyIntegral), the api now has a declaration with a fixed type. `LSHIFT` and `RSHIFT` take a ZZ32 count on ZZ32, NN32 and ZZ (also ZZ's `shift`), and a ZZ64 count on ZZ64 and NN64; `^` takes a ZZ32 exponent on all five types. Calls with such counts and exponents ran before through the AnyIntegral declarations and give the same answers; now they run the new ones. The prelude did not change.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types", "overloading and dispatch", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b", "opr ^(self, b", "shift"]},
+      {"file": "FortressBuiltin.fsi", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b", "opr ^(self, b"]},
+      {"file": "FortressLibrary.fss", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b", "opr ^(self, b", "shift"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b", "opr ^(self, b"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "27/F",
+   "title": "Natives: four over Number, and six",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["e4872ad938"],
+   "subject": "The floats' natives over Number and AnyIntegral are declared at RR64 or convert in Fortress, and group 3's six name one-line helpers",
+   "slug": "rung-natives-float-number",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:716",
+    "report": "explorations/compile-ladder/rung-natives-float-number/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:209"]
+   },
+   "rows": [872],
+   "decisions": [30, 58, 74, 162, 165],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [15, 10, {"builtinPrimitive": 12, "opr ^(self, b": 10, "atan2": 2, "Float": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleDoubleArith.java": [16, 0, {"doublePowFloat": 4, "doublePowInt": 4, "doubleIFloor": 4, "doubleICeiling": 4}],
+    "Library/FortressLibrary.fsi": [4, 4, {"opr ^(self, b": 2, "atan2": 2, "random": 2, "printThreadInfo": 2}],
+    "Library/FortressLibrary.fss": [4, 4, {"opr ^(self, b": 2, "atan2": 2, "random": 2, "printThreadInfo": 2}],
+    "Library/FlatString.fss": [2, 2, {"builtinPrimitive": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/LocalRandom.java": [4, 0, {"scaledRandomDouble": 3, "localRandomInt": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleConcatenate.java": [4, 0, {"nativeConcatenateChar": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleFloatArith.java": [4, 0, {"floatPowDouble": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java": [4, 0, {"stringEquals": 3, "compareTo": 1}]
+   },
+   "tests": ["NativeHelperFamilyFloatMixedCompiled", "NativeHelperFloatMixedWalk", "NativeHelperRationalArgumentWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "random, atan2, printThreadInfo and RR64's ^ refuse a QQ argument without asFloat",
+     "since": "In the one library these four took any Number and now take an RR64: with `third: QQ = 1/3` one writes `random(asFloat(third))`, while a ZZ32, an RR32 or a numeral still goes in as it is. Before, `random(third)` and `atan2(1.0, third)` ended walk with an internal error, `printThreadInfo(third)` printed the type name `Ratio` for the value, and `2.0^third` converted the exponent by itself. `random`, `atan2` and `printThreadInfo` also refuse ZZ64, NN32, NN64 and ZZ now, but `^` still takes every integer type as exponent.",
+     "effect": "gone",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["random", "atan2", "printThreadInfo", "opr ^(self, b"]},
+      {"file": "FortressBuiltin.fss", "in": ["atan2", "opr ^(self, b"]},
+      {"file": "FortressLibrary.fsi", "in": ["random", "atan2", "printThreadInfo", "opr ^(self, b"]}
+     ],
+     "topics": ["natives", "number types", "coercion"],
+     "rows": [897],
+     "earlier": []
+    },
+    {
+     "short": "walk's printThreadInfo prints a number as a float: 3.0 for 3",
+     "since": "`printThreadInfo(3)` now converts its argument to RR64 and prints the text of `3.0`; before, it printed `3`. This is the one library's `printThreadInfo` for numbers; the ones for strings are unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["printThreadInfo"]}, {"file": "FortressLibrary.fsi", "in": ["printThreadInfo"]}]
+    },
+    {
+     "short": "Ten number and FlatString functions of the one library leave interpreter-only Java classes",
+     "since": "`random`, Float's `atan2`, its floor and ceiling brackets and its powers with an RR32 or ZZ32 exponent, RR32's power with a Float exponent, and FlatString's `=` and `flatConcat` with a Char now call static Java methods, which compiled code can call too; before, their bodies were Java classes that only walk can use. `printThreadInfo` for numbers and Float's power with a ZZ64, NN32, NN64 or ZZ exponent are now written in Fortress. Except for the text of `printThreadInfo`, walk computes as before, and `flatConcat` still cuts a Char above U+FFFF to 16 bits; compiled programs do not use these library declarations yet.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["opr ^(self, b", "atan2", "builtinPrimitive"]},
+      {"file": "simpleDoubleArith.java", "in": ["doublePowFloat", "doublePowInt", "doubleIFloor", "doubleICeiling"]},
+      {"file": "FlatString.fss", "in": ["builtinPrimitive"]},
+      {"file": "FortressLibrary.fss", "in": ["random", "printThreadInfo"]}
+     ],
+     "topics": ["natives", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "27/C",
+   "title": "Natives: Char's expression string",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["fc860b6556"],
+   "subject": "A Char's asExprString writes one text on both paths, which the parser reads back at every code point (P-163, rows 861 and 898)",
+   "slug": "rung-char-expr-string",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:770",
+    "report": "explorations/compile-ladder/rung-char-expr-string/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:245"]
+   },
+   "rows": [861, 872],
+   "decisions": [95, 96, 163],
+   "over": {"8fe1daa8f6": 197},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/parser/preparser/PreFortress.java": [485, 243, {"PreFortress": 728}],
+    "Specification/appendices/changes.tex": [74, 0, {"A character literal that writes a character with its code": 74}],
+    "ProjectFortress/src/com/sun/fortress/parser/Literal.rats": [6, 4, {}],
+    "Specification/basic/lexical-structure.tex": [9, 0, {"Character Literals": 9}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleChar.java": [5, 2, {"simpleChar": 7}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [1, 1, {"builtinPrimitive": 2}]
+   },
+   "tests": ["CharExprStringReadBack", "NativeHelperFamilyCharCompiled", "NativeHelperFamilyCharWalk", "XXXCharLiteralShortName", "XXXCharLiteralSupplementary"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "A Char's asExprString is a literal the parser reads back, on both paths",
+     "since": "Walk now writes é as 'é 00e9', U+0005 as '0005' and a character past U+FFFF as its code alone; before, it wrote texts like '\\'0e9'' that the parser refused, while printable ASCII and escapes such as '\\n' were already right. The compiled path already wrote the new forms for most characters, and changes only at the quotation mark and the backslash, now '\\\"' and '\\\\' where it wrote '\"' and '\\', and at U+201C, U+201D, U+2028, U+2029 and the surrogates, now the code alone. The getter asString is unchanged.",
+     "effect": "answer",
+     "seen": "both",
+     "where": [{"file": "simpleChar.java", "in": ["simpleChar"]}, {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}],
+     "topics": ["strings and characters", "natives"],
+     "rows": [861],
+     "earlier": []
+    },
+    {
+     "short": "The parser reads character literals with six-digit codes, and five-digit ones like '1000a'",
+     "since": "Character literals with a code from '100000' to '10FFFF' now parse, with the letters all in upper case or all in lower case, and so do lower-case five-digit codes whose first four digits are decimal, such as '1000a'. Before, these were syntax errors, while '1F600', '1f600' and '1000A' already parsed. Six digits that do not begin with 10, such as '01F600', are still refused, and so is a character past U+FFFF written as itself.",
+     "effect": "runs",
+     "seen": "both",
+     "where": [{"file": "Literal.rats", "in": []}, {"file": "PreFortress.java", "in": ["PreFortress"]}, {"file": "CharExprStringReadBack", "in": []}],
+     "topics": ["syntax", "strings and characters"],
+     "rows": [898],
+     "earlier": []
+    },
+    {
+     "short": "The specification lists a character literal written as character, space, code",
+     "since": "The list of character-literal forms now names forms like 'α 03B1', with a note and an Appendix I entry. The parser already read this form; the list did not mention it.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["strings and characters", "syntax"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "lexical-structure.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "27/W",
+   "title": "Natives: the writers",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["c21780408f"],
+   "subject": "stdOut, Writer and BufferedWriter are plain Fortress objects over a Java-backed JavaBufferedWriter whose natives name fileOps helpers (P-164's writer rung)",
+   "slug": "rung-io-writer",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:814",
+    "report": "explorations/compile-ladder/rung-io-writer/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:251"]
+   },
+   "rows": [841],
+   "decisions": [37, 58, 164],
+   "over": {"640acb4a17": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/JavaBufferedWriterObject.java": [
+     78,
+     0,
+     {"Value": 14, "JavaBufferedWriterObject": 12, "make": 5, "seqv": 5, "makeNativeObject": 4, "getWriter": 4, "getConstructor": 4, "getString": 4, "unregister": 4}
+    ],
+    "Library/Writer.fss": [19, 42, {"builtinPrimitive": 18, "write": 14, "Writer": 7, "flush": 4, "close": 4, "ErrWriter": 3, "OutWriter": 2, "fileName": 1}],
+    "Specification/appendices/changes.tex": [20, 11, {"A native binding that names a static helper": 31}],
+    "Library/FortressLibrary.fss": [
+     25,
+     0,
+     {
+      "write": 6,
+      "builtinPrimitive": 4,
+      "asString": 3,
+      "close": 3,
+      "JavaBufferedReader": 3,
+      "FileNotFoundException": 1,
+      "JavaBufferedWriter": 1,
+      "flush": 1,
+      "makeJavaBufferedWriter": 1,
+      "makeJavaBufferedStdOut": 1,
+      "makeJavaBufferedStdErr": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     22,
+     0,
+     {
+      "FileNotFoundException": 3,
+      "write": 3,
+      "close": 3,
+      "JavaBufferedReader": 3,
+      "makeJavaBufferedStdErr": 2,
+      "JavaBufferedWriter": 1,
+      "flush": 1,
+      "makeJavaBufferedWriter": 1,
+      "makeJavaBufferedStdOut": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [16, 3, {"StaticNativeApp": 8, "unbox": 4, "carried": 3, "javaFor": 1, "box": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java": [10, 0, {"jbwStdOut": 4, "jbwStdErr": 4, "fileOps": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [4, 2, {"NamingCzar": 6}],
+    "Library/Writer.fsi": [3, 2, {"Writer": 4, "fileName": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [5, 0, {"JavaBufferedWriterObject": 3}]
+   },
+   "tests": ["NativeHelperFamilyWriterCompiled", "NativeHelperWriterWalk", "XXXWriterCharSupplementaryWalk"],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "stdOut, stdErr, Writer and BufferedWriter are plain Fortress objects, not Java objects of walk",
+     "since": "In the one library, stdOut, stdErr and Writer now write through the new trait JavaBufferedWriter, whose methods call Java functions that the compiled path can also name; before, all four rested on Java classes that only walk can call. Writer(name) is now a function that builds the object Writer(fileName, under), and BufferedWriter passes each write to the stream it wraps and keeps no buffer of its own. FileWriteStream and the reading side still rest on walk's own classes, and no compiled program uses these objects yet.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "Writer.fss", "in": ["Writer", "write", "flush", "close"]},
+      {"file": "FortressLibrary.fss", "in": ["JavaBufferedWriter", "write"]},
+      {"file": "fileOps.java", "in": ["jbwStdOut", "jbwStdErr"]},
+      {"file": "Writer.fsi", "in": ["Writer"]}
+     ],
+     "topics": ["files and system", "natives"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk lets a program catch FileNotFoundException when Writer cannot open its file",
+     "since": "Writer(name) on a file that cannot be opened raises FileNotFoundException, a checked exception that the one library now declares. Before, the run stopped with an error that no catch saw. FileWriteStream and the reading side did not change.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "Writer.fss", "in": ["Writer"]},
+      {"file": "FortressLibrary.fss", "in": ["FileNotFoundException", "makeJavaBufferedWriter"]},
+      {"file": "FortressLibrary.fsi", "in": ["FileNotFoundException"]}
+     ],
+     "topics": ["files and system", "exceptions and exits"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk gives a BufferedWriter's asString instead of stopping",
+     "since": "Asking for BufferedWriter(w, 8).asString now gives \"BufferedWriter on \" followed by w's text. Before, the run stopped with \"Missing value: $under in environment\".",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["files and system", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Writer.fss", "in": []}]
+    },
+    {
+     "short": "The one library declares JavaBufferedWriter and three functions that make one",
+     "since": "A program can use the trait JavaBufferedWriter, with write, flush and close, made by makeJavaBufferedWriter(name), makeJavaBufferedStdOut() or makeJavaBufferedStdErr(), writing UTF-8. The trait JavaBufferedReader is declared too, but has no methods and nothing makes one.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["files and system", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["JavaBufferedWriter", "JavaBufferedReader", "makeJavaBufferedWriter", "makeJavaBufferedStdOut", "makeJavaBufferedStdErr"]},
+      {"file": "FortressLibrary.fss", "in": ["JavaBufferedWriter", "JavaBufferedReader"]},
+      {"file": "FortressBuiltin.fss", "in": ["JavaBufferedWriterObject"]}
+     ]
+    },
+    {
+     "short": "walk refuses a program's own type named FileNotFoundException, JavaBufferedWriter or JavaBufferedReader",
+     "since": "The one library now declares these three types, so a program can no longer give their names to types of its own. For example, a program that declares its own object FileNotFoundException stops at load with \"Type name may refer to: FileNotFoundException, FortressLibrary.FileNotFoundException\"; before, the one library had no such name. The function names makeJavaBufferedWriter, makeJavaBufferedStdOut and makeJavaBufferedStdErr are taken too.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["FileNotFoundException", "JavaBufferedWriter", "JavaBufferedReader"]},
+      {"file": "FortressLibrary.fss", "in": ["FileNotFoundException", "makeJavaBufferedWriter"]}
+     ],
+     "topics": ["names", "files and system"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk and the checker map the Java writer class to the trait JavaBufferedWriter",
+     "since": "Walk's loader of Java helpers can now pass a FortressBufferedWriter into and out of a helper, held in a private object of FortressBuiltin. The checker's table for the one library names both this class and FortressBufferedReader, but walk's loader does not yet carry the reader.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "StaticNativeApp.java", "in": ["javaFor", "carried", "unbox", "box"]},
+      {"file": "JavaBufferedWriterObject.java", "in": ["make", "makeNativeObject", "getWriter"]},
+      {"file": "NamingCzar.java", "in": []}
+     ]
+    },
+    {
+     "short": "The specification counts 341 of 443 library natives as callable from compiled code",
+     "since": "Appendix I now says that 341 of the one library's 443 functions with a Java body name a Java function that compiled code can call, and that the other 102 name a class that only walk can call. Before, it said 306 of 449, and 143. Seven of the newly counted ones are the writer's; the others come from other changes of the same batch. No compiled program runs them yet.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": ["A native binding that names a static helper"]}],
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "27/A",
+   "title": "Natives over Any",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["5ae581c4a0"],
+   "subject": "Object's ilkName and SEQV over Any name the compiled path's helpers, which walk answers with its own operations, and walk's ilk names the five native number objects by their traits (P-167)",
+   "slug": "rung-any-carrier",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:901",
+    "report": "explorations/compile-ladder/rung-any-carrier/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:239"]
+   },
+   "rows": [321, 363, 364, 916],
+   "decisions": [37, 58, 91, 167, 168],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ObjectPrims.java": [65, 1, {"traitOf": 18, "ilk": 13, "ObjectPrims": 12, "ilks": 11, "f": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [15, 0, {"NativeApp": 13, "checkAndLoadNative": 2}],
+    "Library/FortressLibrary.fss": [6, 1, {"match": 5, "builtinPrimitive": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [2, 3, {"builtinPrimitive": 3, "asString": 2}],
+    "Specification/appendices/changes.tex": [4, 0, {"A native binding that names a static helper": 4}],
+    "Library/FortressLibrary.fsi": [1, 0, {"match": 1}]
+   },
+   "tests": ["AnyNativesIntrinsicCompiled", "AnyNativesIntrinsicWalk", "ArrayElementAlgebra", "FlatTowerRungF"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk's ilkName names computed numbers ZZ32, ZZ64, ZZ, RR64 and NN64",
+     "since": "Under walk, `ilkName` of a ZZ32 value gives `ZZ32` and no longer `Int`; likewise `ZZ64` stands for `Long`, `ZZ` for `BigNum`, `RR64` for `Float` and `NN64` for `UnsignedLong`. With `object Box[\\T\\](x: T) end` and `i: ZZ32 = 3`, `Box(i)`, whose static argument is inferred, prints as `Box[\\ZZ32\\]`, where it printed `Box[\\Int\\]`. Only the text changes: dispatch and inference still use the old run-time types, a written numeral such as `1.5` is still named `FloatLiteral`, and a program's own type called `Int` keeps its name.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "strings and characters", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ObjectPrims.java", "in": ["ilk", "traitOf", "ilks", "f"]}]
+    },
+    {
+     "short": "walk's match accepts Strings not stored flat, such as long concatenations",
+     "since": "The one library adds `match(regex:String, some:String)`, which flattens both arguments before matching. Before, `match` took only FlatString, so under walk a long string built with `||` was refused at the call.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "natives"],
+     "rows": [916],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["match"]}, {"file": "FortressLibrary.fsi", "in": ["match"]}]
+    },
+    {
+     "short": "ilkName and SEQV over Any name compiled-path helpers; walk substitutes its own",
+     "since": "In the one library, `Object`'s `ilkName` and `SEQV` over `Any` now name Java helpers of the compiled path; before, they named Java classes of the interpreter, which compiled code cannot call. walk does not load these two helpers: its loader maps their names to the interpreter's own operations, so `SEQV` answers as before. `Object`'s `asString` was a Java native too and is now Fortress code, `self.ilkName`. Compiled programs do not yet run these library declarations.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "apis and linking", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "NativeApp.java", "in": ["checkAndLoadNative", "NativeApp"]},
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive", "asString"]},
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]},
+      {"file": "changes.tex", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "27/E",
+   "title": "What SEQV means",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["598331c0d2"],
+   "subject": "SEQV answers by the specification's rule on both paths, and Ratio and the two numeral objects are value objects (P-168, P-166)",
+   "slug": "rung-seqv-meaning",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:953",
+    "report": "explorations/compile-ladder/rung-seqv-meaning/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:227"]
+   },
+   "rows": [113, 807, 906, 907, 908, 909, 910, 911],
+   "decisions": [37, 38, 95, 96, 166, 167, 168],
+   "over": {"9d2e4c8563": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/equalityRule.java": [108, 0, {"sEquiv": 34, "fields": 19, "tuples": 17, "isTuple": 7, "equalityRule": 6}],
+    "Specification/appendices/changes.tex": [87, 2, {"Which objects are value objects": 84, "The conversion into a float, declared by each number type": 5}],
+    "Specification/basic/objects.tex": [14, 3, {"Objects": 17}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeObject.java": [5, 5, {"FTypeObject": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FFloat.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FFloatLiteral.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FInt.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FLong.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FNN32.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FRR32.java": [2, 8, {"seqv": 10}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ValueObjectMark.java": [9, 0, {"ValueObjectMark": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [7, 1, {"forObjectDeclPrePass": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FNN64.java": [2, 5, {"seqv": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FBigNum.java": [2, 4, {"seqv": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FIntLiteral.java": [2, 4, {"seqv": 6}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [2, 2, {"FloatLiteral": 2, "IntLiteral": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [2, 2, {"FloatLiteral": 2, "IntLiteral": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FString.java": [2, 2, {"seqv": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FOrdinaryObject.java": [2, 1, {"seqv": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/equality.java": [1, 2, {"sEquiv": 3}],
+    "Library/FortressLibrary.fss": [1, 1, {"Ratio": 2}]
+   },
+   "tests": ["StrictEquivalenceRuleCompiled", "StrictEquivalenceRuleWalk", "TransposedMatrixAndFreeze", "ValueObjectCC64Walk", "sequivTest"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk's SEQV and fallback = tell apart value objects with different parameters",
+     "since": "With `value object CC64(re: RR64, im: RR64)` and no `=` of its own, walk now answers false for `CC64(1,2) = CC64(1,3)`. It answered true before, because two value objects of the same type always counted as equivalent when the object's body declared no field. A field that holds a reference object now counts as equivalent when both sides hold the same object.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["traits and objects", "operators"],
+     "rows": [113],
+     "earlier": [],
+     "where": [{"file": "FTypeObject.java", "in": ["FTypeObject"]}, {"file": "FOrdinaryObject.java", "in": ["seqv"]}, {"file": "ValueObjectCC64Walk", "in": []}]
+    },
+    {
+     "short": "walk's SEQV answers false for two values of different number types",
+     "since": "A `ZZ32` 3 is no longer SEQV a `ZZ64` 3 or an `RR64` 3.0, nor an `NN32` 3 an `NN64` 3; walk compared these pairs by value before, while others, as `ZZ32` with `NN32`, were already false. The library's fallback `=` over `Any` answers by SEQV, so it too is false for two numbers of different types that no coercion joins. A float numeral bound to an `RR64` variable is now not SEQV a computed `RR64` with the same bits.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "operators", "numerals"],
+     "rows": [909],
+     "earlier": [],
+     "where": [
+      {"file": "FInt.java", "in": ["seqv"]},
+      {"file": "FFloat.java", "in": ["seqv"]},
+      {"file": "FFloatLiteral.java", "in": ["seqv"]},
+      {"file": "FNN32.java", "in": ["seqv"]}
+     ]
+    },
+    {
+     "short": "walk's SEQV is false for two equal strings built separately",
+     "since": "SEQV on strings is now true only for one and the same string object; before, walk compared two flat strings by their text, and only ropes (strings kept as a concatenation) by identity. String `=` still compares text. A value object or a tuple of four or more that holds flat strings, with no `=` of its own, is no longer `=` to an equal one whose strings were built separately; pairs and triples still are.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "tuples", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FString.java", "in": ["seqv"]}, {"file": "StrictEquivalenceRuleWalk", "in": []}]
+    },
+    {
+     "short": "compiled SEQV compares value objects by fields and tuples by elements",
+     "since": "The compiled helper `equality.sEquiv` compared every value by reference; it now also compares `ZZ`, unsigned integers and characters by value. The code generator marks the class of each `value object` so the helper can tell it from a reference object. The prelude still answers `ZZ32`, `ZZ64`, `RR32`, `RR64`, strings and booleans by `=`, so there `0.0 SEQV -0.0` remains true.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["operators", "traits and objects", "tuples"],
+     "rows": [906, 907],
+     "earlier": [],
+     "where": [
+      {"file": "equalityRule.java", "in": ["sEquiv", "fields", "tuples", "isTuple"]},
+      {"file": "CodeGen.java", "in": ["forObjectDeclPrePass"]},
+      {"file": "equality.java", "in": ["sEquiv"]},
+      {"file": "ValueObjectMark.java", "in": []}
+     ]
+    },
+    {
+     "short": "the one library declares Ratio, IntLiteral and FloatLiteral as value objects",
+     "since": "`Ratio`, the object behind rational values, is now a value object, so under walk `1/2 SEQV 2/4` is true. The two numeral objects, `IntLiteral` and `FloatLiteral`, were also declared plain objects before.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "traits and objects", "numerals"],
+     "rows": [910, 911],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressBuiltin.fss", "in": []}, {"file": "FortressBuiltin.fsi", "in": []}]
+    },
+    {
+     "short": "the specification lists rationals and all integers as value objects, strings not",
+     "since": "The chapter on objects now names integers of every precision and rational numbers as value objects, and strings as reference objects; before, it called arbitrary-precision numbers reference objects and said nothing of strings. A new Appendix I entry records where the two paths still depart from the equivalence rule.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "strings and characters", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "objects.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "27/G",
+   "title": "The code generator's asif",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["8caa399e85"],
+   "subject": "The code generator compiles a type assumption at a method call, at a call whose every dispatched argument is an assumption, and as a value (row 818)",
+   "slug": "rung-codegen-asif",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-27.md:1013",
+    "report": "explorations/compile-ladder/rung-codegen-asif/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:221"]
+   },
+   "rows": [733, 818],
+   "decisions": [33],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     239,
+     3,
+     {
+      "assumedArgumentsCall": 41,
+      "emitBodyGivenBy": 27,
+      "staticBodySig": 19,
+      "assumedReceiverCall": 17,
+      "refuseGenericAssumption": 12,
+      "for_RewriteFnApp": 10,
+      "callArgList": 8,
+      "assumedTrait": 8,
+      "forMethodInvocation": 8,
+      "forOpExpr": 7,
+      "assumptionCount": 7,
+      "forFunctionalRef": 6,
+      "forAsIfExpr": 6,
+      "sigParams": 4,
+      "methodIsOverloaded": 4
+     }
+    ]
+   },
+   "tests": [
+    "AsIfCallsCompiled",
+    "AsIfCallsWalk",
+    "XXXAsIfBoundWalk",
+    "XXXAsIfGenericFunctionCompiled",
+    "XXXAsIfGenericMethodCompiled",
+    "XXXAsIfGenericMethodWalk",
+    "XXXAsIfOverloadedMethodWalk",
+    "XXXAsIfPartialCallCompiled",
+    "XXXAsIfTupleWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled code runs `(e asif T).m()` with the method body that trait T gives",
+     "since": "With a getter `name` in trait `Named` and an override of it in `object Leaf extends Named`, `(Leaf asif Named).name` answers `Named`'s; before, compiling stopped with 'Can't compile AsIfExpr'. The body may be T's own or one that T inherits; where T gives none, the call runs the value's own method as usual. Still refused are generic methods, and methods that are overloaded in T unless every argument has an `asif` too.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forMethodInvocation", "assumedReceiverCall", "emitBodyGivenBy", "staticBodySig"]}],
+     "topics": ["traits and objects", "overloading and dispatch", "getters and fields"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled function calls with `asif` on every argument run the declaration for those types",
+     "since": "With `who(x: Named)` and `who(x: Leaf)`, where `object Leaf extends Named`, `who(Leaf asif Named)` runs the `Named` one; before, no such call compiled. It also holds for operators, and for functional methods whose `self` comes first. Still refused are overloaded generic functions, overloaded functions and operators imported from another component, and dotted calls `o.m(x asif T)` of an overloaded method where `o` has no `asif`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["assumedArgumentsCall", "forFunctionalRef", "forOpExpr", "for_RewriteFnApp"]}],
+     "topics": ["overloading and dispatch", "operators", "functions and closures"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled code accepts `asif` as a plain value, bound to a name or returned",
+     "since": "An `asif` expression can be bound to a name, be the value of an `if` branch, stand on a tuple, or be passed to a function with one declaration; before, compiling stopped at each. Later calls go by the value's own type: if `object Leaf extends Named` overrides the getter `name`, then after `x = Leaf asif Named`, `x.name` answers `Leaf`'s. Walk differs: it keeps the assumed type and answers `Named`'s.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forAsIfExpr"]}],
+     "topics": ["type forms", "overloading and dispatch", "variables"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled path gives specific errors for the `asif` calls it still refuses",
+     "since": "With `pair` overloaded at `(Named, Named)` and `(Leaf, Leaf)`, `pair(Leaf asif Named, Leaf)` is refused because not all arguments have `asif`; the specification gives such a call a meaning. Other messages name generic methods, overloaded generic functions, overloaded functions of another component, and functional methods whose `self` is not first. A dotted call of an overloaded method is refused too, if only some of its receiver and arguments have `asif`; before, all of these said 'Can't compile AsIfExpr'.",
+     "effect": "message",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["assumedArgumentsCall", "refuseGenericAssumption", "forMethodInvocation", "assumedReceiverCall"]}],
+     "topics": ["error messages", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "27/S",
+   "title": "Natives: System's two",
+   "kind": "one-library",
+   "landed": "never started, came in 28",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-27.md:861", "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:123"]},
+   "rows": [895, 896],
+   "decisions": [37],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "27/T",
+   "title": "The code generator's trait table",
+   "kind": "one-library",
+   "landed": "never started, came in 28",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-27.md:1049", "record": ["explorations/compile-ladder/climb-batch-27/RECORD.md:133"]},
+   "rows": [732, 733],
+   "decisions": [148],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "+4445d848ba",
+   "title": "Walk calls an overloaded method on an assumed receiver among the assumed trait's overloads (row 921)",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-07",
+   "commits": ["4445d848ba"],
+   "subject": "Walk calls an overloaded method on an assumed receiver among the assumed trait's overloads (row 921)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [22, 0, {"asMethodOverloads": 12, "DottedMethodApplication": 8, "make": 2}]
+   },
+   "tests": ["AsIfOverloadedMethodWalk", "XXXAsIfOverloadedMethodWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk runs a call of an overloaded method on an `asif` receiver",
+     "since": "Let trait `Named` declare `pick(x: Named)` and a second `pick`, and let object `Leaf` extend `Named`. walk now runs `(Leaf asif Named).pick(Leaf asif Named)` as `pick(x: Named)`: it chooses among the overloads of the assumed trait, by the assumed types of the arguments, and `(0 asif ZZ32) = (0 asif ZZ32)` runs the `=` of ZZ32 in the same way. Such calls failed before; the change touches only names that the assumed trait holds with several declarations, and only if walk holds each of these as a method.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "DottedMethodApplication.java", "in": ["make", "asMethodOverloads"]}],
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [921],
+     "earlier": [{"unit": "27", "how": "mends", "words": "Climb batch 27's repair after the merged-diff review"}]
+    }
+   ]
+  }
+ ]
+}

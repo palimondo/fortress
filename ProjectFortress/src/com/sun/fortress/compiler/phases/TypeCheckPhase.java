@@ -14,7 +14,6 @@ package com.sun.fortress.compiler.phases;
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.compiler.StaticChecker;
-import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.useful.Debug;
@@ -43,19 +42,11 @@ public class TypeCheckPhase extends Phase {
 
         StaticChecker.ApiResult apiSR = StaticChecker.checkApis(apiIndex.apis(), apiEnv);
 
-        if (!apiSR.isSuccessful()) {
-            throw new MultipleStaticError(apiSR.errors());
-        }
-
         StaticChecker.ComponentResult componentSR = StaticChecker.checkComponents(componentIndex.components(), env);
-
-        if (!componentSR.isSuccessful()) {
-            throw new MultipleStaticError(componentSR.errors());
-        }
 
         return new AnalyzeResult(apiSR.apis(),
                                  componentSR.components(),
-                                 IterUtil.<StaticError>empty(),componentSR.typeCheckers());
+                                 IterUtil.compose(apiSR.errors(), componentSR.errors()), componentSR.typeCheckers());
     }
 
 }

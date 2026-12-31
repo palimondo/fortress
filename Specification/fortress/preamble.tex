@@ -62,8 +62,7 @@ taken for the implementation it is completing would otherwise leave the
 text and the implementation in disagreement.
 The first such revision states the type group's rule that no type is a
 subtype of two different instantiations of one parameterized trait, which
-the compiled type checker enforces for type arguments and numerals, with the exceptions \appref{spec-changes} names, and this draft had
-not stated, and
+their compiled type checker enforces and this draft had not stated, and
 rewrites the examples that the rule refuses.
 Each revised passage carries a box headed ``Revised by the 2026 revival'';
 \appref{spec-changes} lists every change with its reason, the original
@@ -84,8 +83,9 @@ the interpreter
 \item keyword parameters; varargs parameters in compiled code and in the
 parameters of an object
 \item varargs expressions
-\item some modifiers (\KWD{override} in compiled code where a static
-parameter is involved, \KWD{io}, \KWD{atomic} on a function, ...)
+\item some modifiers (\KWD{override} in compiled code where one of the two
+methods has a varargs parameter and the other not the same one, \KWD{io},
+\KWD{atomic} on a function, ...)
 \item qualified names
 \item identifiers in which a digit follows an underscore
 \item ASCII conversion other than of names

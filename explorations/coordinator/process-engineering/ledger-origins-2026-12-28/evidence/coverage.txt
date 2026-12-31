@@ -1,0 +1,22 @@
+the line as filed, with its commit                                  1457 of 1457, 100 %
+cites a line of code                                                1135 of 1457, 78 %
+  the lines themselves found                                        1130 of 1457, 78 %
+  all of them the team's by blame                                    505 of 1457, 35 %
+  all of them the revival's                                          255 of 1457, 18 %
+fixed, and the fix took code out                                     780 of 1457, 54 %
+  by a commit that closed at most three rows                         240 of 1457, 16 %
+source lines or such a fix                                          1165 of 1457, 80 %
+  by a file and line                                                1024 of 1457, 70 %
+  by a method's name                                                 106 of 1457, 7 %
+a report, a skeptic's or judge's text or a review that names it     1429 of 1457, 98 %
+  one of them holds the claim's own words                            299 of 1457, 21 %
+reproducer: tree                                                    1230 of 1457, 84 %
+reproducer: git                                                        9 of 1457, 1 %
+reproducer: inline                                                   172 of 1457, 12 %
+reproducer: None                                                      46 of 1457, 3 %
+transcript in which the row got its number                          1021 of 1457, 70 %
+a transcript that held the claim before the filing                  1437 of 1457, 99 %
+  a worker's, not the coordinator's                                 1409 of 1457, 97 %
+one or the other                                                    1446 of 1457, 99 %
+says how the code before the change did                              208 of 1457, 14 %
+source or fix, report, transcript and a program, all four           1085 of 1457, 74 %

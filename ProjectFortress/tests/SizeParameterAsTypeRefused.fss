@@ -1,0 +1,29 @@
+(* A size or bool parameter written where a type stands is refused, as it names a size or a truth value: it may instantiate another parameter of its kind, or stand where a variable can (trait-parameters.tex, sections "Nat and Int Parameters" and "Bool Parameters"). The places are an object's and a method's parameter, a method's result, an element of a tuple type, an arrow type's domain, a type parameter's static argument and bound, a local variable's type and a typecase clause's. *)
+component SizeParameterAsTypeRefused
+export Executable
+
+object Box[\T extends Any\] end
+
+object Held[\nat q\](x: q) end
+
+trait A[\nat m\]
+  parameter(x: m): ()
+  result(): m
+end
+
+inTuple[\int i\](x: (ZZ32, i)): () = ()
+inArrow[\nat a\](x: a -> ZZ32): () = ()
+inArgument[\nat s\](x: Box[\s\]): () = ()
+inBound[\nat e, T extends e\](x: T): () = ()
+ofBool[\bool b\](x: b): () = ()
+inBody[\nat c, nat d\](x: Any): () = do
+    y: c = x
+    typecase x of
+        z: d => ()
+        else => ()
+      end
+  end
+
+run(): () = println("a size parameter as a type accepted")
+
+end

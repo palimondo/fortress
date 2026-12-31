@@ -1,0 +1,3 @@
+tests=XXXJavaImportBesideOtherPackage
+compile
+compile_err_contains=Attempt to import an API not in the repository: java.lang

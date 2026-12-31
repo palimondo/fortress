@@ -1,0 +1,13 @@
+(* A captured variable of a union type: compiled, it dies with NoSuchMethodError at the closure's constructor; walk and the patch print 1. *)
+component UnCap
+export Executable
+pr(x: ZZ32): () = println(x)
+pr(x: String): () = println(x)
+pr(x: Any): () = println("any")
+run(): () = do
+    b = true
+    u = if b then 1 else "a" end
+    c = fn (y: ZZ32): () => pr(u)
+    c(3)
+  end
+end

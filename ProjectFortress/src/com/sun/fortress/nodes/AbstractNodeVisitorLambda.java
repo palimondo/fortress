@@ -219,6 +219,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
     /** Process an instance of _RewriteFnApp. */
     public abstract RetType for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public abstract RetType forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public abstract RetType forOpExpr(OpExpr that);
 
@@ -491,6 +494,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
 
     /** Process an instance of Overloading. */
     public abstract RetType forOverloading(Overloading that);
+
+    /** Process an instance of NativeHelper. */
+    public abstract RetType forNativeHelper(NativeHelper that);
 
     /** Process an instance of NonterminalHeader. */
     public abstract RetType forNonterminalHeader(NonterminalHeader that);
@@ -849,6 +855,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public abstract RetType for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
 
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public abstract RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
+
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public abstract RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
 
@@ -1196,6 +1205,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
 
     /** Process an instance of _SyntaxTransformationOverloading. */
     public abstract RetType for_SyntaxTransformationOverloading(_SyntaxTransformationOverloading that);
+
+    /** Process an instance of _SyntaxTransformationNativeHelper. */
+    public abstract RetType for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that);
 
     /** Process an instance of _SyntaxTransformationNonterminalHeader. */
     public abstract RetType for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that);
@@ -1572,6 +1584,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public abstract RetType for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public abstract RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public abstract RetType for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -1919,6 +1934,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
 
     /** Process an instance of _EllipsesOverloading. */
     public abstract RetType for_EllipsesOverloading(_EllipsesOverloading that);
+
+    /** Process an instance of _EllipsesNativeHelper. */
+    public abstract RetType for_EllipsesNativeHelper(_EllipsesNativeHelper that);
 
     /** Process an instance of _EllipsesNonterminalHeader. */
     public abstract RetType for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that);
@@ -2295,6 +2313,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public abstract RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
 
+    /** Process an instance of TemplateGapNativeOperation. */
+    public abstract RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that);
+
     /** Process an instance of TemplateGapOpExpr. */
     public abstract RetType forTemplateGapOpExpr(TemplateGapOpExpr that);
 
@@ -2642,6 +2663,9 @@ public abstract class AbstractNodeVisitorLambda<RetType> implements edu.rice.cs.
 
     /** Process an instance of TemplateGapOverloading. */
     public abstract RetType forTemplateGapOverloading(TemplateGapOverloading that);
+
+    /** Process an instance of TemplateGapNativeHelper. */
+    public abstract RetType forTemplateGapNativeHelper(TemplateGapNativeHelper that);
 
     /** Process an instance of TemplateGapNonterminalHeader. */
     public abstract RetType forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that);

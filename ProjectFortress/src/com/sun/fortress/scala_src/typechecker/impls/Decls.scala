@@ -79,7 +79,7 @@ trait Decls { self: STypeChecker with Common =>
 
     case SComponent(info, name, imports, decls, comprises, isNative, exports) =>
       val checked = SComponent(info, name, imports,
-                               decls.map((n:Decl) => check(n).asInstanceOf[Decl]), comprises,
+                               decls.map(checkAlone), comprises,
                                isNative, exports)
       // A numeral coercion's number that does not fit where its body converts
       // it is refused at the numeral's place, once every body is checked.
@@ -119,13 +119,13 @@ trait Decls { self: STypeChecker with Common =>
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // methods see extra variables in scope
-                                          method_checker.check(d).asInstanceOf[Decl]
+                                          method_checker.checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // fields see other fields
-                                          val newD = field_checker.check(d).asInstanceOf[Decl]
+                                          val newD = field_checker.checkDecl(d)
                                           field_checker = field_checker.extend(lhs)
                                           newD
-                                        case _ => checkerWSparams.check(d).asInstanceOf[Decl] } )
+                                        case _ => checkerWSparams.checkDecl(d) } )
               STraitDecl(info,
                          STraitTypeHeader(sparams, mods, name, where,
                                           throwsC, contract, extendsC, params, newDecls),
@@ -172,17 +172,17 @@ trait Decls { self: STypeChecker with Common =>
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // Methods get some extra vars in their declarations
-                                          method_checker.check(d).asInstanceOf[Decl]
+                                          method_checker.checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // Fields get to see earlier fields, each with
                                           // the type that its check gives it
-                                          val newD = field_checker.check(d).asInstanceOf[Decl]
+                                          val newD = field_checker.checkDecl(d)
                                           field_checker = field_checker.extend(newD match {
                                             case SVarDecl(_, checked, _) =>
                                               checked.filter(_.getIdType.isSome)
                                             case _ => lhs.filter(_.getIdType.isSome) })
                                           newD
-                                        case _ => checkerWSparams.check(d).asInstanceOf[Decl] } )
+                                        case _ => checkerWSparams.checkDecl(d) } )
               SObjectDecl(info,
                           STraitTypeHeader(sparams, mods, name, where,
                                            throwsC, newContract, extendsC, params, newDecls),
@@ -476,9 +476,10 @@ trait Decls { self: STypeChecker with Common =>
       // Prime functionals to infer return types.
       Thunker.primeFunctionals(fnIndices, STypeCheckerFactory.makeTryChecker(newChecker))
 
-      // Check the contained body and FnDecls.
-      val (newBody, newType) = checkLetBody(newChecker, body, expected).getOrElse(return expr)
+      // Check the contained body and FnDecls, these also where the body has no type: an error of one of them can be why.
+      val letBody = checkLetBody(newChecker, body, expected)
       val newFns = fns.map(newChecker.check(_).asInstanceOf[FnDecl])
+      val (newBody, newType) = letBody.getOrElse(return expr)
 
       SLetFn(SExprInfo(span, paren, newType), newBody, newFns)
     }

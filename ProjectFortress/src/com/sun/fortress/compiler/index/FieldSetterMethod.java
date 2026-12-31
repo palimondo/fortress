@@ -29,8 +29,8 @@ public class FieldSetterMethod extends FieldGetterOrSetterMethod {
 
     private final Param _param;
 
-    public FieldSetterMethod(Binding b, TraitObjectDecl traitDecl) {
-        super(b, traitDecl);
+    public FieldSetterMethod(Binding b, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
+        super(b, traitDecl, declaringApi);
         _param = NodeFactory.makeParam(
             NodeUtil.getSpan(b),
             Modifiers.None,
@@ -42,8 +42,8 @@ public class FieldSetterMethod extends FieldGetterOrSetterMethod {
     }
 
     /** Create an implicit setter from a variable binding. */
-    public FieldSetterMethod(FnDecl f, TraitObjectDecl traitDecl) {
-        super(f, makeBinding(f), traitDecl);
+    public FieldSetterMethod(FnDecl f, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
+        super(f, makeBinding(f), traitDecl, declaringApi);
         _param = NodeUtil.getParams(f).get(0);
 
         // Return type is always VOID.
@@ -58,6 +58,11 @@ public class FieldSetterMethod extends FieldGetterOrSetterMethod {
         _param = (Param) that._param.accept(visitor);
     }
     
+    @Override
+    protected Id implicitUnambiguousName() {
+        return NodeFactory.setterUnambiguousName(_ast);
+    }
+
     /** Make a Binding for this setter from the given function. */
     private static Binding makeBinding(FnDecl f) {
         Param p = NodeUtil.getParams(f).get(0);

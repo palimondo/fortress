@@ -1,0 +1,10 @@
+Climb batch 45's record-landing: PLAN, the review queue and INDEX routed after the landing of run 1, and the run's folder
+
+PLAN: "Where we stand" rewritten for the landing: run 1 of climb batch 45 is in with all thirteen rungs, its review found two faults of the landed code, and the probe session's ten finished pieces come after the improvements of the process.
+PLAN: the line of climb batch 45 moved to PLAN-history in its landed form, with its rungs, their commits and the 45 rows that it closed; the line of climb batch 45b names the ten pieces and what the review asks for them.
+PLAN: the checker's, walk's and the code generator's lines in phase 4 cut to their open parts, with the three new rows on them; the lines of three review lists, of the compact names, of the technical debt and of covariant too.
+PLAN: five built lines moved: six programs for step 7's list, R-1506's test, the classes of a deleted source, what fortress api writes, and a rule for the gather's order.
+PLAN: three new lines: two refusals that end with the prelude (R-1794, R-1795), the list of climb batch 45's review, and what that review asks of the batch script and the role files.
+Review queue: two new consequential questions, items 722 (when a number is turned into a program's own type) and 723 (whether the compact class names repeat a part by a reference); item 720 names its piece of climb batch 45b; the head counts 62 open items.
+INDEX: five lines for the notes of the reading study, and the lines of climb batch 45's record and of the probe of functional methods corrected.
+The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the programs of the three new rows, the judge's final files and diff.md.

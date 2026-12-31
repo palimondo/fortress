@@ -1,0 +1,17 @@
+{
+ "kind": "bad",
+ "named": true,
+ "held": false,
+ "purpose": "The brief gives what the worker can't know, and leaves the rest to it.",
+ "moment": "ff42a541-0104",
+ "did": [
+  "570d647a-4770",
+  "665e3213-c8ae"
+ ],
+ "talk": [
+  "bdc80a0b-964a.."
+ ],
+ "briefs": [
+  "fb5e4589-f018"
+ ]
+}

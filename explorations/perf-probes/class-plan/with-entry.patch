@@ -1,0 +1,360 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 20bcc19393..69c9bc3ee6 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -39,7 +39,6 @@ import com.sun.fortress.compiler.index.DeclaredMethod;
+ import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
+ import com.sun.fortress.compiler.index.Functional;
+ import com.sun.fortress.compiler.index.FunctionalMethod;
+-import com.sun.fortress.compiler.index.HasSelfType;
+ import com.sun.fortress.compiler.index.HasTraitStaticParameters;
+ import com.sun.fortress.compiler.index.Method;
+ import com.sun.fortress.compiler.phases.CodeGenerationPhase;
+@@ -1292,13 +1291,19 @@ members.get(0) + "\n" +
+     }
+ 
+     /* The name of the type that declares the generic method whose closure f is, as this component names it. */
+-    protected Id declaringTrait(DeclaredMethod f) {
+-        return f.declaringTrait();
++    protected Id declaringTrait(Method f) {
++        return NodeFactory.makeId(f.declaringApi(), f.declaringTrait());
+     }
+ 
+-    /*
+-     * The function name from which the class of the generic member f is named: its own,
+-     * with the pawn where a dispatch of the scope takes its template class's name.
++    public boolean hasPrincipalMember() {
++        return principalMember != null;
++    }
++
++    /**
++     * The entry of the dispatch method that members, some of this set's, have as one function: the
++     * one that this set, or a subset of it, has at the member that is less specific than each
++     * other one.  It dispatches among whatever else of this set is more specific than that member
++     * too, as a call of the member does.  Null where there is no such member, or nothing below it.
+      */
+     public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at) {
+         for (OverloadSet s : getOverloadSubsets().values())
+@@ -2097,12 +2102,12 @@ members.get(0) + "\n" +
+     public void generateDefinitionFor(Functional asked, CodeGenClassWriter cv) {
+         split(false);
+         principalMember = new TaggedFunctionName(ifNone, asked);
+-        generateAnOverloadDefinitionInner(NodeUtil.nameSuffixString(name), cv);
++        generateAnOverloadDefinitionInner(cv);
+     }
+ 
+-    protected String chooseName(String callers_name,
+-            String nameSuffixString) {
+-        return callers_name;
++    protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
++        if (principalMember != null)
++            writeDispatch(entry(null), cv);
+     }
+ 
+     /* Writes the static method entry, which dispatches among the members, in cv, or in a class
+@@ -2461,7 +2466,13 @@ members.get(0) + "\n" +
+         protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+             return f.tagF.staticParameters().isEmpty()
+                 ? Entry.of(info(f.tagF), Entry.Place.METHOD, at).on(cnb.className, call).own(overloadNames)
+-                : Entry.of(info(f.tagF), Entry.Place.BODY, at);
++                : entry(f.tagF, Entry.Place.BODY);
++        }
++
++        /** The entry of the generic method f in the type that declares it, an inherited one's as the class plan has it. */
++        private Entry entry(Functional f, Entry.Place place) {
++            ClassPlan.Member inherited = cg.inheritedMember(f);
++            return inherited == null ? Entry.of(info(f), place, null) : inherited.entry(place);
+         }
+ 
+         @Override
+@@ -2485,25 +2496,14 @@ members.get(0) + "\n" +
+                         generateBody(mv, 1);
+                     }
+                 };
+-                String TO_method_name = cnb.stemClassName + Naming.UP_INDEX + overloaded_name;
+-                Id gfid = NodeFactory.makeId(span, TO_method_name);
+-
+-                boolean in_a_trait = invokeOpcode == Opcodes.INVOKEINTERFACE;
+-                String selfType = in_a_trait ? cg.traitOrObjectName +  NamingCzar.springBoard : cg.traitOrObjectName;
+-                String method_name = NamingCzar.genericMethodName(fnni, selfIndex, cg.thisApi());
+-                String table_name = Naming.cacheTableName(method_name); //closure table uses unmangled generic method name
+-                overloadNames.take(method_name);
+-                
+-                String template_class_name = cg.generateGenericFunctionClass(fnni_closure, gmbm, gfid, selfIndex, cg.traitOrObjectName);
+-                
+-                cg.generateGenericMethodClosureFinder(method_name, table_name, template_class_name, selfType, in_a_trait);
+-
+-                // throw new CompilerError("Not yet ready for overloaded generic methods:\n>> " + principalMember + "\n" + this);
+-
+-            } else if (cg.dispatchesAt(overloaded_name, signature)) {
++                boolean in_a_trait = call == Entry.Call.INTERFACE;
++                Entry finder = entry(principalMember.tagF, Entry.Place.METHOD);
++                overloadNames.take(finder.nameAtInstance());
++                cg.generateGenericMethodClosureFinder(finder.name, Naming.cacheTableName(finder.name),
++                        cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName),
++                        in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
++            } else if (cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
+                 /* Not a subset whose declarations no slot has together, nor one whose method the superclass has. */
+-                ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
+-
+                 MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, // access,
+                         NodeUtil.nameSuffixString(name), // name,
+                         getSignature(selfIndex), // sp.getFortressifiedSignature(),
+@@ -2541,10 +2541,7 @@ members.get(0) + "\n" +
+          */
+         @Override
+         protected String generateClosureTableName(TaggedFunctionName f) {
+-            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+-            if (inherited != null) return Naming.cacheTableName(inherited.methodName());
+-            String tableName = NamingCzar.genericMethodName(new FnNameInfo(f.tagF, f.tagA),((HasSelfType)f.tagF).selfPosition(),f.tagA);
+-            return Naming.cacheTableName(tableName);
++            return Naming.cacheTableName(entry(f.tagF, Entry.Place.METHOD).name);
+         }
+         
+         
+@@ -2554,9 +2551,8 @@ members.get(0) + "\n" +
+          */
+         @Override
+         protected String generateClosureTableOwner(TaggedFunctionName f) {
+-            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+-            return inherited != null ? inherited.codeClass()
+-                 : invokeOpcode == Opcodes.INVOKEINTERFACE ? cnb.className + NamingCzar.springBoard : cnb.className;
++            Entry finder = entry(f.tagF, Entry.Place.METHOD);
++            return finder.call == Entry.Call.CLASS ? finder.owner : finder.owner + NamingCzar.springBoard;
+         }
+         
+         /* A method's closure has the static parameter of self before its own, and the trait's or object's after them. */
+@@ -2570,89 +2566,10 @@ members.get(0) + "\n" +
+         }
+ 
+         @Override
+-        protected Id declaringTrait(DeclaredMethod f) {
++        protected Id declaringTrait(Method f) {
+             return declaringTraits.containsKey(f) ? declaringTraits.get(f) : super.declaringTrait(f);
+         }
+ 
+-        /**
+-         * version for methods - for right now it is a copy of the original with extra logic
+-         * to add the self type parameter to the disambiguating arrow schema for generic methods.
+-         */
+-//        @Override
+-//        protected String compute_overload_name(TaggedFunctionName f) {
+-//            
+-//            String filtered_name = chooseName(name.stringName(), NodeUtil.nameSuffixString(name));
+-//            static_parameters = staticParametersOf(f.tagF);
+-//            if (static_parameters != null) {
+-//                xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
+-//                String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
+-//                
+-//                genericSchema = instanceArrowSchema(f);
+-//                String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
+-//                String PCNOuter = // PCNOuter???
+-//                    Naming.genericFunctionPkgClass(packageAndClassName, filtered_name,
+-//                            // Naming.makeTemplateSParams(sparamsType),
+-//                            sparamsType,
+-//                            genericSchema);
+-//                return PCNOuter;
+-//            } 
+-//            return name.stringName()+jvmSignatureFor(f);
+-//        }
+-        
+-        /**
+-         *  generates the arrow schema for the tagged function
+-         *  in this case, it will be a method and so the self-type
+-         *  will be added as a generic parameter
+-         */
+-        @Override
+-        protected String instanceArrowSchema(TaggedFunctionName f) {
+-            
+-            //DONE previously now
+-            //NOTE selfIndex should be NO_SELF since this is a (non-functional) method overload set
+-            //FnDecl new_fndecl = cg.convertGenericMethodToClosureDecl(((FnDecl) ((Method)f.tagF).ast()), selfIndex, f.tagF.getSpan());
+-            
+-            FnNameInfo methodName = new FnNameInfo(f.tagF,f.tagA);
+-            
+-            //KBN - this will not work correctly for functional methods
+-            //consider refactoring the function in a better way
+-            // the two possibilities seem to not be very similar
+-            ArrowType methodArrow = methodName.functionArrowType();
+-            String arrow = NamingCzar.jvmTypeDesc(methodArrow, f.tagA, Flatten.Role.CLASS);
+-            
+-            return arrow;
+-            
+-           
+-        }
+-        
+-        /**
+-         * 
+-         * since this is a method, the name includes the trait and functional
+-         * name separated by the up finger character
+-         * 
+-         * @param f
+-         * @return
+-         */
+-        @Override
+-        protected String functionName(TaggedFunctionName f) {
+-            HasSelfType m = (HasSelfType) f.tagF;
+-            String methodName = NamingCzar.idOrOpToString((IdOrOp) f.tagF.name());
+-            String traitName = NamingCzar.idOrOpToString(m.declaringTrait());
+-            return traitName + Naming.UP_INDEX + methodName;
+-        }
+-        
+-//        /**
+-//         * 
+-//         * f will be a (nonfunctional) method so the this parameter
+-//         * is appended to the start of the parameter list
+-//         * 
+-//         * @param f
+-//         * @return
+-//         */
+-//        @Override
+-//        protected int functionParamNum(TaggedFunctionName f) {
+-//            return f.getParameters().size() + 1;
+-//        }
+-        
+         /**
+          * if the function is generic, then
+          * converts into a top-level function with self as the first
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+index 2f9ac7b2e7..50e9b7e7c4 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+@@ -310,6 +310,12 @@ public final class ClassPlan {
+             return functional;
+         }
+ 
++        /** The JVM method in which it stands, in the type that declares it: a finder at the type's instance, a body's template over the type's own static parameters. */
++        public com.sun.fortress.compiler.codegen.Entry entry(com.sun.fortress.compiler.codegen.Entry.Place place) {
++            return com.sun.fortress.compiler.codegen.Entry.of(new FnNameInfo(functional, declaringTrait(), api), place,
++                place == com.sun.fortress.compiler.codegen.Entry.Place.BODY ? null : owner.getArgs());
++        }
++
+         /** The type that declares it, with its api where another component declares it. */
+         public Id declaringTrait() {
+             return owner.getName();
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index e53f976e7c..3cfe901b67 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -2708,17 +2708,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         String template_class_name =
+             generateGenericFunctionClass(Entry.of(d, Entry.Place.BODY, null).own(topLevelOverloadedNamesAndSigs),
+                     new GenericMethodBodyMakerFnDecl(new_fndecl,
+-                            STypesUtil.declToTraitType(currentTraitObjectDecl), own_static_parameters), gfid,
+-                    Naming.NO_SELF, traitOrObjectName);
+-        
+-        String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
+-        boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(method_name);
+-        String table_name = NamingCzar.ownName(Naming.cacheTableName(method_name), overloaded);  //closure table uses the unmangled method name
++                            STypesUtil.declToTraitType(currentTraitObjectDecl), own_static_parameters),
++                    traitOrObjectName);
++
++        Entry finder = Entry.of(d, Entry.Place.METHOD, null);
++        boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(finder.nameAtInstance());
++        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name), overloaded);  //closure table uses the unmangled method name
+         /* A dispatch of the object asks the table itself; a trait's finder answers for the types below it. */
+         if (overloaded && !savedInATrait) closureTable(table_name, selfType);
+-        else generateGenericMethodClosureFinder(NamingCzar.ownName(method_name, overloaded), table_name, template_class_name, selfType, savedInATrait);
+-        
+-        
++        else generateGenericMethodClosureFinder(NamingCzar.ownName(finder.name, overloaded), table_name,
++                                                template_class_name, selfType, savedInATrait);
+     }
+ 
+     /**
+@@ -2817,46 +2816,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+ 
+     
+-    /**
+-     * @param name
+-     * @param sparams
+-     */
+-    public String genericMethodClosureName(FnNameInfo x, int selfIndex) {
+-        ArrowType at = x.methodArrowType(selfIndex);
+-        String possiblyDottedName = Naming.fmDottedName(singleName(x.getName()), selfIndex);
+-        
+-        return genericMethodClosureName(possiblyDottedName, at);    
+-    }
+-    
+-    private String genericMethodClosureName(Functional x, int selfIndex) {
+-        return genericMethodClosureName(new FnNameInfo(x, thisApi()), selfIndex);
+-    }
+-    
+-    // DRC-WIP
+-
+-    private String genericMethodClosureName(IdOrOp name, ArrowType at) {
+-        return genericMethodClosureName(name.getText(), at);
+-    }
+-
+-    private String genericMethodClosureName(String name, ArrowType at) {
+-        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.CLASS);
+-        
+-        return genericMethodClosureName(name, generic_arrow_type);
+-    }
+-
+-    private String genericMethodClosureName(String name, String generic_arrow_type) {
+-        /* Just append the schema.
+-         * TEMP FIX -- do sep w/HEAVY_X.
+-         * Need to stop substitution on static parameters from the method itself.
+-         * 
+-           Do not separate with HEAVY_X, because schema may depend on 
+-           parameters from parent trait/object.
+-           (HEAVY_X stops substitution in instantiator).
+-           */
+-        return name + Naming.UP_INDEX + Naming.HEAVY_CROSS + generic_arrow_type;
+-    }
+-    
+-    final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
++    final static String genericMethodClosureFinderSig = Entry.FINDER_SIGNATURE;
+     
+     /** The static field table_name of the class class_file, which this writes: the closures that a generic method has had. */
+     private void closureTable(final String table_name, final String class_file) {
+@@ -5124,7 +5084,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         cw.atInstance(plan.atInstance(planned));
+         cw.startBridges();
+         Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = dispatched(planned);
+-        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEVIRTUAL, cnb, this);
++        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Entry.Call.CLASS, cnb, this);
+         if (OVERLOADED_METHODS)
+             typeLevelOverloadedNamesAndSigs =
+                 generateTopLevelOverloads(thisApi(), overloads, typeAnalyzer, cw, this, choice);
+@@ -5869,7 +5829,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         /* The methods that the trait's api does not declare have their code in an interface of their own. */
+         Map<String, ClassPlan.Entry> declared = plan.interfaceEntries(exportedTraits(), extendsC, typeAnalyzer);
+         Map<String, ClassPlan.Entry> unexported = ClassPlan.takeUnexported(declared);
+-        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEINTERFACE, cnb, newcg);
++        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Entry.Call.INTERFACE, cnb, newcg);
+         if (!unexported.isEmpty()) {
+             newcg.cw = interfaceWriter(x, prev, cnb.className + NamingCzar.unexportedMethods, superInterfaces);
+             newcg.writeInterface(plan, unexported, choice);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java
+index 5e275b3b58..543e1a525e 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java
+@@ -134,6 +134,13 @@ public class FnNameInfo {
+              x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(), ifNone);
+     }
+ 
++    /** A method in an index, of the trait or object declarer, as ifNone names it. */
++    public FnNameInfo(Functional x, Id declarer, APIName ifNone) {
++        this(x, ((HasSelfType) x).traitStaticParameters(),
++             NodeFactory.makeTraitType(declarer, STypesUtil.staticParamsToArgs(((HasSelfType) x).traitStaticParameters())),
++             ((HasSelfType) x).declarerIsObject(), ifNone);
++    }
++
+     private static Id declaringTrait(HasSelfType x) {
+         Id trait = x.declaringTrait();
+         return x instanceof Method && trait.getApiName().isNone() ? NodeFactory.makeId(((Method) x).declaringApi(), trait) : trait;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/index/DeclaredMethod.java b/ProjectFortress/src/com/sun/fortress/compiler/index/DeclaredMethod.java
+index 53c79bb796..3f751c09cf 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/index/DeclaredMethod.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/index/DeclaredMethod.java
+@@ -66,6 +66,7 @@ public class DeclaredMethod extends Method {
+         _originalMethod = this;
+         _ast = ast;
+         _declaringTrait = original.declaringTrait();
++        _declaringApi = original.declaringTrait().getApiName();
+         _selfType = original.selfType();
+         _traitParams = original.traitStaticParameters();
+         _thunk = original._thunk;

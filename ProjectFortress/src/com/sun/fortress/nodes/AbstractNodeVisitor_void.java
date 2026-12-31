@@ -213,6 +213,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
     /** Process an instance of _RewriteFnApp. */
     public void for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public void forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public void forOpExpr(OpExpr that);
 
@@ -485,6 +488,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
 
     /** Process an instance of Overloading. */
     public void forOverloading(Overloading that);
+
+    /** Process an instance of NativeHelper. */
+    public void forNativeHelper(NativeHelper that);
 
     /** Process an instance of NonterminalHeader. */
     public void forNonterminalHeader(NonterminalHeader that);
@@ -843,6 +849,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public void for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
 
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
+
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
 
@@ -1190,6 +1199,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
 
     /** Process an instance of _SyntaxTransformationOverloading. */
     public void for_SyntaxTransformationOverloading(_SyntaxTransformationOverloading that);
+
+    /** Process an instance of _SyntaxTransformationNativeHelper. */
+    public void for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that);
 
     /** Process an instance of _SyntaxTransformationNonterminalHeader. */
     public void for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that);
@@ -1566,6 +1578,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public void for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public void for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public void for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -1913,6 +1928,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
 
     /** Process an instance of _EllipsesOverloading. */
     public void for_EllipsesOverloading(_EllipsesOverloading that);
+
+    /** Process an instance of _EllipsesNativeHelper. */
+    public void for_EllipsesNativeHelper(_EllipsesNativeHelper that);
 
     /** Process an instance of _EllipsesNonterminalHeader. */
     public void for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that);
@@ -2289,6 +2307,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public void forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
 
+    /** Process an instance of TemplateGapNativeOperation. */
+    public void forTemplateGapNativeOperation(TemplateGapNativeOperation that);
+
     /** Process an instance of TemplateGapOpExpr. */
     public void forTemplateGapOpExpr(TemplateGapOpExpr that);
 
@@ -2636,6 +2657,9 @@ public interface AbstractNodeVisitor_void extends ExprVisitor_void, TypeVisitor_
 
     /** Process an instance of TemplateGapOverloading. */
     public void forTemplateGapOverloading(TemplateGapOverloading that);
+
+    /** Process an instance of TemplateGapNativeHelper. */
+    public void forTemplateGapNativeHelper(TemplateGapNativeHelper that);
 
     /** Process an instance of TemplateGapNonterminalHeader. */
     public void forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that);

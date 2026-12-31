@@ -1,0 +1,59 @@
+episode: >-
+  Two rewrites of one night lost rules in force, since they were approved from
+  a summary
+when: 2026-09-27
+matter: >-
+  In the night of 27 September two texts that steer the coordinator were
+  shortened. A worker removed from POSITIONS the entries that only gave a go,
+  and Fable rewrote the protocol as six principles. What was in force had to
+  survive.
+wrong: >-
+  The clean-up took 20 entries or parts of them out of POSITIONS, kept nowhere
+  but in git. Two also held how a batch's plan is reviewed: Fable edits it, and
+  the coordinator reads the difference. Ninety minutes later the coordinator
+  described that review wrongly, and only the curator noticed. The new protocol
+  lacked eleven rules, among them the oldest, that a brief points to earlier
+  research so that nothing is worked out twice.
+why: >-
+  The coordinator had read the old texts, but approved both changes from a
+  summary: the clean-up by the titles in the worker's report, the protocol by
+  Fable's list of what becomes of each dropped rule. By the audit that list was
+  wrong in places, and eight items were missing from it. Both briefs asked for
+  less text, neither for an account of each old line.
+done: >-
+  The 20 entries went word for word into POSITIONS-history, checked by a
+  script. A worker held the old protocol and README against the new texts, rule
+  by rule, and the eleven rules came back as clauses.
+worked: >-
+  For the files, yes. The script lay in a scratch folder until the curator
+  asked for it on 29 September. With it FACTS and POSITIONS were consolidated
+  that night, and a Fable review found no real loss. Today `record.py check`
+  does this before each commit. The habit came back: on 24 November the
+  coordinator wrote briefs for a consolidation from its own summary of the
+  earlier ones, and lost their rule to remove no entry.
+open: >-
+  There is no general rule. The curator found the first wording, a check line
+  by line for each rewrite of a boot file, too narrow, and its withdrawal a
+  platitude. The second, that a worker's change is reviewed by reading it and
+  not its report, got no answer. On 10 October it was filed as settled, since
+  the brief of a batch's skeptic says so. Since 25 December a worker lists what
+  must survive before a skill is rewritten. For other changes that the
+  coordinator accepts from a worker nothing says it.
+from:
+  matter: 3e0c5131-33b3.1 3e0c5131-33b3.4
+  wrong: >-
+    b2534822-7688.2 392028fd-8442.2 74a30b18-a8d4.4 57847b28-ddb9.3
+    0626b6e2-839b.5
+  why: >-
+    58b220ad-9cd4.4 45c1c35c-5598.3 af4dc5e5-ad44.1 af4dc5e5-ad44.2
+    3051cf56-2d6c.4
+  done: d6c46762-ac1c.1 57847b28-ddb9.2
+  worked: e56cdcd5-a24b.4 45abbf89-326d.1 2ce384e0-0165.1 34815701-5999.4
+  open: >-
+    3051cf56-2d6c.5 6f04d211-13e1.2 71df646e-b709.3 3fcdddec-8bc3.2
+    2b00fdfb-0b5d.3
+commits: >-
+  9e7d12c753 892687076f losses, cda7d86a6f 0635b5b07e repair, 9355a1d79a
+  script, 2b9c451657 filed as settled, 91fccf8516 step for skills
+phases: 26, 34
+kind: rule lost in a rewrite, a change approved from its summary

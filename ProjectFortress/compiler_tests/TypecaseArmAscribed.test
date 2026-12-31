@@ -1,0 +1,4 @@
+tests=TypecaseArmAscribed
+link
+run
+run_out_contains=PASS

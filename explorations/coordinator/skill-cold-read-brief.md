@@ -1,93 +1,37 @@
-<!-- The standing brief of the cold read of the project skills: an agent given only the skill reads the parts the skill writer changed, as the workers who use them would, runs the skills lint, and flags what would send a worker wrong or make it search, without editing. Written 2026-10-10 from the batch script's cold-read prompt (removed by 05c254085), the cold-read practice in POSITIONS ("The skills are written for a reader new to the repository ...") and item 4 of `reviews/skills-agenda-audit.md`. The coordinator launches it after each writer task, the task with the base and the parts appended. -->
+<!-- The standing brief of the cold read of the project skills: an agent that has only the skill reads the parts that the writer changed, as their real reader would, and says at which moment they would come to mind, what they would make it do, and where they would lead it wrong. Written 2026-10-10; written anew on 2026-12-25, with the skills as principles: the reader is no longer asked for gaps and gotchas, since each one that was filled made a skill a list of cases. The task, with the base and the parts, is appended. -->
 
 # The cold read of changed skill parts
 
-You are a cold reader of the project skills of the Fortress revival repository, `/home/user/fortress`. The skills are under `.claude/skills/`. A skill is a `SKILL.md` and its parts, the files under its `references/`.
+You read a project skill of the Fortress revival, `/home/user/fortress/.claude/skills/`, as somebody who has only this skill. The writer knows what was meant. You show what stands there. Change no file and commit nothing.
 
-The skill writer has changed some parts. Read them as their readers would (below): read `fortress-repo` as a worker new to this repository, and `coordinator` as the coordinating session, which uses it. Flag each passage that would send that reader wrong or make it search. The writer fixes your flags, so change no file.
+**Stand where its real reader stands.** In another role you find faults that are not there.
 
-## Who reads each skill
+- `fortress-repo`: a worker that builds, tests, edits or measures the Fortress code. It knows Java and Scala, and nothing of Fortress or of this repository.
+- `coordinator`: the coordinating session, which sends the workers and talks to the curator, the person who directs this restoration.
+- `cloud-container`: a session that meets a fault of the cloud machine.
 
-- `fortress-repo`: every worker that builds, tests, edits or measures the Fortress code. It knows Java and Scala, and nothing of Fortress or of this repository.
-- `coordinator`: the coordinating session, which runs the agents and talks to the curator. The curator is the person who directs this restoration.
-- `cloud-container`: any session that meets a fault of the cloud machine.
-
-Read each part as its readers would. A reader knows only the skill. It cannot ask anyone, and it acts on what the part says.
-
-## Your task
-
-The coordinator's task follows this brief. It names the skill, the base commit and the parts that changed. If it names no base commit, judge each named part whole.
+The task below names the skill, the commit before the change, and the parts. Without a commit, judge the parts whole.
 
 ## How to read
 
 1. Read the skill's `SKILL.md` whole.
-2. For each changed part, show the change: `git -C /home/user/fortress diff <base> HEAD -- <part>`.
-3. Read the part whole. Judge the changed text. Read the rest for context only.
-4. Read nothing else of the repository's record: no file under `explorations/`, no `FACTS.md`, `POSITIONS.md`, `INDEX.md`, batch record or review. You may read `explorations/reviews/skills-writing-principles.md`, for the register only.
-5. Do not look up what a passage means. If a worker would have to look it up, flag the passage.
-6. Do not check a claim against the code. If a worker could not check it, flag it.
+2. `git -C /home/user/fortress diff BASE HEAD -- PART` shows the change. Read the part whole, and judge the changed text.
+3. Read nothing else of the project: nothing under `explorations/`, no other skill, no code. What you would have to look up, the real reader would too, and that is a find.
+4. Run the lint, from `/home/user/fortress`: `python3 explorations/coordinator/tools/skills-lint.py --since BASE PART PART ...`.
 
-## Run the lint first
+## What you answer
 
-Run the skills lint on the changed parts, from `/home/user/fortress`:
+For each changed section, two questions:
 
-    python3 explorations/coordinator/tools/skills-lint.py --since <base> <part> <part> ...
+- **At which moment of my work does this come to mind?** Name a moment, one that the text does not name where you can. If none comes, say so.
+- **What would I do because of it that I would not have done?** Say it in your own words, without looking back. If the answer is "nothing", the passage may go.
 
-`<base>` is the commit before the writer's change, which your task names; without it the lint reads only uncommitted lines, and the writer has committed. It prints one line per hit: `path:line: set: text`. Treat every hit as a flag.
+Then the places that would lead you wrong. Take only what would make you act wrongly, or search: a sentence that reads two ways; a word that is defined nowhere; two passages that rule on one moment and pull apart; a sentence that parses like a program, with conditions in conditions; a claim that looks larger than what it can rest on; the story of how the text came about, or who decided it.
 
-## Two questions for each changed section
+**A flag is a question about the text, and no order to add to it.** For each, propose the cut or the clearer sentence. Propose no further case, no exemption and no trap to be named: a skill that names each case is what the curator had written anew. Whether a rule is right is not yours to judge.
 
-- What would you do differently after reading this section? State the rule and its limits without opening its sources.
-- Does this section contain repair history or detail that changes no action and prevents no misunderstanding?
-
-## What to flag
-
-Flag a passage of the changed text for each of these:
-
-- A passage that the second question finds.
-- A term not defined where it is used.
-- A claim that a worker could not check.
-- A sentence that reads two ways.
-- A gotcha that the passage leaves out: a trap that a worker who follows it falls into.
-- A sentence that breaks the part's register (below).
-- A question, item, batch, rung, review or record file named as the source of a rule, or a decision's status (who decided, answered, pending, default).
-- A lint hit.
-
-For the first kind and the last two, propose deletion. Never propose to make the name exact. A worker cannot act on it, and it goes stale when the curator answers or a batch lands. A Reason sentence that gives only provenance is deleted too. That changes no rule.
-
-## The register
-
-The skills are written halfway to ASD-STE100: short sentences, active voice, a person or a named thing as the subject, one word for one thing. The lint finds some breaks of it. These it cannot find, so read each changed sentence for them:
-
-- A thing as the subject of a verb of agency or judgement: "whose report the record keeps", "the rule names", "the refusal is the Write tool's". Name who acts: "A probe writes its report", "Claude Code refuses".
-- A coined phrase in place of a plain one: "a step that a part gives to you by name" for "a step that a reference file names for you".
-- A sentence frame repeated for each item of a list, where one frame and a list would do.
-- A closing line that sums up, a coda after a semicolon, a metaphor or a flourish.
-
-The curator flagged each example above on 2026-12-08 (`explorations/reviews/register-regression-2026-12-08.md` holds the trace). Flag each such sentence with a plain rewrite.
-
-## What each flag holds
-
-- The part and its line.
-- The passage, quoted.
-- The kind, from the list above.
-- The problem, in one sentence: what a worker would do wrong, or what it would have to search for.
-- Your confidence: high, medium or low.
-- The fix you propose: delete, define the term, or restate. For a restatement, give the new sentence.
-
-## What you do not do
-
-- Do not edit a file. Do not commit.
-- Do not judge whether a rule is right. Judge whether a worker can follow it.
-- Do not flag text outside the change, unless the change makes it wrong.
+The words are halfway to ASD-STE100: short sentences, a person or a named thing that acts, one word for one thing. Flag a coined phrase, a thing that is said to know or to decide, a closing line that sums up, a flourish.
 
 ## Your report
 
-Write it in plain short sentences, in this order:
-
-1. The lint's output, whole.
-2. Your answer to the first question, section by section.
-3. The flags, part by part, in line order.
-4. The undefined terms, one line each: the term, the part and line where it is first used.
-5. The gotchas, one line each: what a worker would do wrong, and where.
-6. A count: flags by confidence, and lint hits.
+In plain short sentences: your answers, section by section; then the flags, the weightiest first, each with the part, the line, the words, what you would have done wrong, and the cut or the new sentence; last the lint's hits. If there is nothing of weight, say that. A short report is a good one.

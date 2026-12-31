@@ -1,0 +1,396 @@
+{
+ "batch": "6.5b",
+ "theme": {
+  "theme": "Integers and sizes beyond their type's range, and `RR32` made a sibling of `RR64`",
+  "aim": "It was the second half of a repair batch: defects that the conformance reviews of earlier batches had found were to be fixed before the compiled path moves onto the one library. Sizes and integer results that do not fit were to be refused or raise an error instead of giving wrong numbers, and `RR32` was to stop being a subtype of `RR64`, as the specification has it.",
+  "came": "Both paths now refuse a size beyond `NN32`; under walk, `^`, `CHOOSE` and the unsigned `LCM` raise `IntegerOverflow` when the result does not fit, and ranges at the integer bounds mostly work. `RR32` is a sibling that converts to `RR64`, so mixed arithmetic runs under walk instead of crashing. The compiled path's `^` is still unchecked, and some strided ranges with very distant bounds can still overflow.",
+  "left": "On the compiled path, comparing two `RR32` values with `=` compiles and then dies, because the prelude's `RR32` has no `=`; the review expects this to wait for the move to the one library.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md",
+  "record": "explorations/compile-ladder/climb-batch-6.5b/RECORD.md",
+  "review": "explorations/reviews/batch-6.5b-review.md"
+ },
+ "units": [
+  {
+   "unit": "6.5b/E",
+   "title": "Sizes and integers beyond their type's range",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["413f36ac05"],
+   "subject": "Both paths refuse a size beyond NN32 or ZZ32, walk reads sizes exactly, walk's powers, binomials and unsigned LCM raise IntegerOverflow, and the range bodies no longer wrap at the bounds",
+   "slug": "rung-size-range",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md:70",
+    "report": "explorations/compile-ladder/rung-size-range/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-6.5b/RECORD.md:54"]
+   },
+   "rows": [307, 325, 334, 347, 379, 418, 438, 441, 447, 450, 451, 453, 485, 486, 503, 505, 517],
+   "decisions": [],
+   "over": {"3be1fecd7f": 5},
+   "files": {
+    "Library/RangeInternals.fss": [
+     48,
+     30,
+     {
+      "generate": 30,
+      "loop": 15,
+      "size": 11,
+      "body": 6,
+      "sized2Range": 3,
+      "CompactFullRange2D": 3,
+      "sized3Range": 3,
+      "CompactFullRange3D": 3,
+      "sized1Range": 3,
+      "CompactFullParScalarRange": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [50, 2, {"sizeOutOfRange": 20, "walk": 11, "walkStaticArgs": 10, "TypeWellFormedChecker": 6, "kindsAt": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java": [30, 6, {"choose": 16, "powExact": 15, "applyMethod": 2, "rc": 2, "Int": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [24, 4, {"powExact": 10, "choose": 6, "multiplyExact": 6, "f": 2, "applyMethod": 2, "UnsignedLong": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java": [21, 5, {"EvalType": 26}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [6, 5, {"f": 7, "applyMethod": 2, "rc": 2}],
+    "Library/FortressLibrary.fss": [3, 3, {"opr |self|": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BaseEnv.java": [1, 1, {"putNat": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/IntNat.java": [1, 1, {"unifyStaticArg": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Long.java": [1, 1, {"applyMethod": 2}]
+   },
+   "tests": [
+    "ChooseTableCompiledRungELink",
+    "InferResultOnlyAnyLink",
+    "InferResultOnlyCoercedLink",
+    "NatBigSizeWalk",
+    "NatRtBigSize",
+    "PowChooseLcmRungE",
+    "PowNN32CompiledRungELink",
+    "PowNN64CompiledRungELink",
+    "PowZZ32CompiledRungELink",
+    "RangeBoundsRungO",
+    "RangeEmptyHashRungO",
+    "SeqRangeTopRungO",
+    "TryOperandRungELink",
+    "XXXChooseTableCompiledRungE",
+    "XXXInferResultOnlyAny",
+    "XXXInferResultOnlyCoerced",
+    "XXXIntBelowZZ32Walk",
+    "XXXIntBeyondZZ32Walk",
+    "XXXNatArithProductWalk",
+    "XXXNatArithSumWalk",
+    "XXXNatBeyondNN32Walk",
+    "XXXNatBigSizeWalk",
+    "XXXNatRangeChecker",
+    "XXXPowNN32CompiledRungE",
+    "XXXPowNN64CompiledRungE",
+    "XXXPowZZ32CompiledRungE",
+    "XXXRangeBoundsRungO",
+    "XXXRangeEmptyHashRungO",
+    "XXXRangeTupleShiftWalk",
+    "XXXSeqRangeTopRungO",
+    "XXXStridedSpanWalk",
+    "XXXTryCompareCoerceRungE",
+    "XXXTryOperandRungE"
+   ],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "Both paths refuse a written size beyond NN32, or ZZ32 for int parameters",
+     "since": "`Box[\\4294967296\\]` for `object Box[\\nat n\\]` is now refused; before, the checker accepted sizes of any magnitude and walk silently read this one as 0. Walk also refuses size arithmetic that leaves ZZ64 or the parameter's range, while the checker still refuses all arithmetic in a size.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["static parameters", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["sizeOutOfRange", "walkStaticArgs", "kindsAt", "walk"]}, {"file": "EvalType.java", "in": ["EvalType"]}]
+    },
+    {
+     "short": "walk's ^, CHOOSE and unsigned LCM raise catchable IntegerOverflow when results don't fit",
+     "since": "On ZZ32, ZZ64, NN32 and NN64, `^` and CHOOSE, and on NN32 and NN64 LCM, now raise IntegerOverflow; before, they wrapped, gave wrong values or ended the run uncatchably (`2^31` on ZZ32). This is walk only: the compiled path's `^` is still unchecked, and its CHOOSE can still die with a Java array error on large arguments.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [347, 519, 520],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "finishes",
+       "words": "Rung O made walk's arithmetic natives raise the catchable `IntegerOverflow` and listed, by reading, the ten natives of the same four files that still do not"
+      }
+     ],
+     "where": [
+      {"file": "Int.java", "in": ["powExact", "choose", "rc"]},
+      {"file": "UnsignedLong.java", "in": ["multiplyExact", "powExact", "choose"]},
+      {"file": "NN32.java", "in": ["f", "rc", "applyMethod"]},
+      {"file": "Long.java", "in": ["applyMethod"]}
+     ]
+    },
+    {
+     "short": "walk runs ZZ32 ranges at the integer bounds that raised IntegerOverflow",
+     "since": "With MAX and MIN the bounds of ZZ32, `MAX # 1`, `MIN # 0`, `(1:MIN).size` and `|1:MIN|` now answer under walk; before, an intermediate sum or difference raised IntegerOverflow. `MIN # 0` gives the empty range `0:-1`, so its lower bound is 0 and not MIN. `#` and `|r|` in two and three dimensions and the `size` of a strided range avoid the same overflow, but some strided ranges with very distant bounds can still raise it.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges", "number types"],
+     "rows": [450],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "mends",
+       "words": "Since rung O, three bodies of the one library that answered right at the bounds only because an intermediate wrapped raise `IntegerOverflow`"
+      }
+     ],
+     "where": [{"file": "RangeInternals.fss", "in": ["sized1Range", "size", "sized2Range", "sized3Range"]}, {"file": "FortressLibrary.fss", "in": ["opr |self|"]}]
+    },
+    {
+     "short": "walk runs sequential ZZ32 ranges that end at the largest or smallest integer",
+     "since": "`seq((MAX-2):MAX)`, with MAX the largest ZZ32, now visits its three elements and stops; before, stepping past the last element raised IntegerOverflow. This holds for loops and reductions, with or without a stride, in either direction.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges", "generators and reductions"],
+     "rows": [451],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["generate", "loop"]}]
+    },
+    {
+     "short": "walk reads sizes up to 4294967295 exactly, instead of keeping 32 signed bits",
+     "since": "`Box[\\3000000000\\]`, for `object Box[\\nat n\\]`, now runs and reads back as 3000000000; before, walk refused it as a negative nat. A nat size used as a value is now a numeral, not a ZZ32; some array constructions with a size above 2147483647 die with a raw Java NegativeArraySizeException.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "number types", "numerals"],
+     "rows": [418],
+     "earlier": [],
+     "where": [{"file": "EvalType.java", "in": ["EvalType"]}, {"file": "BaseEnv.java", "in": ["putNat"]}, {"file": "IntNat.java", "in": ["unifyStaticArg"]}]
+    },
+    {
+     "short": "walk's CHOOSE answers 0 when k is negative or greater than n",
+     "since": "`3 CHOOSE 5` is now 0 under walk; before, walk gave a nonzero number for such arguments. The compiled path's helper already answered 0 there.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [337],
+     "earlier": [],
+     "where": [{"file": "Int.java", "in": ["choose"]}, {"file": "UnsignedLong.java", "in": ["choose"]}]
+    },
+    {
+     "short": "walk's 64-bit CHOOSE answers right where only an intermediate product overflowed",
+     "since": "`62 CHOOSE 31` on ZZ64 fits its type and is now right under walk; before, walk multiplied before it divided, the product wrapped, and the answer was a wrong number. The same holds on NN64, for example for `64 CHOOSE 32`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Int.java", "in": ["choose"]}, {"file": "UnsignedLong.java", "in": ["choose", "multiplyExact"]}]
+    }
+   ]
+  },
+  {
+   "unit": "6.5b/V",
+   "title": "RR32 a sibling of RR64",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["e455ccd98f"],
+   "subject": "RR32 is a sibling of RR64 under Number, RR64 converts from it, and RR32's natives take the RR32 they read",
+   "slug": "rung-rr32-sibling",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md:219",
+    "report": "explorations/compile-ladder/rung-rr32-sibling/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-6.5b/RECORD.md:20"]
+   },
+   "rows": [430, 435, 484],
+   "decisions": [],
+   "over": {"d846e3644c": 38},
+   "files": {
+    "Specification/appendices/changes.tex": [81, 2, {"The single-precision floating-point type": 78, "The number types": 5}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [
+     38,
+     40,
+     {
+      "RR32": 8,
+      "opr ^(self, b": 3,
+      "zero": 2,
+      "one": 2,
+      "opr |self|": 2,
+      "opr <(self, b": 2,
+      "opr <": 2,
+      "opr >(self, b": 2,
+      "opr >": 2,
+      "opr CMP(self, b": 2,
+      "opr MIN(self, b": 2,
+      "opr MAX(self, b": 2,
+      "opr MINMAX(self, b": 2,
+      "opr +(self,b": 2,
+      "opr -(self,b": 2,
+      "opr DOT(self,b": 2,
+      "opr TIMES(self,b": 2,
+      "opr juxtaposition": 2,
+      "opr /(self,b": 2,
+      "opr PLUS_UP(self,b": 2,
+      "opr MINUS_UP(self,b": 2,
+      "opr DOT_UP(self,b": 2,
+      "opr SLASH_UP(self,b": 2,
+      "opr PLUS_DOWN(self,b": 2,
+      "opr MINUS_DOWN(self,b": 2,
+      "opr DOT_DOWN(self,b": 2,
+      "opr SLASH_DOWN(self,b": 2,
+      "opr IEEE_PLUS_UP(self,b": 2,
+      "opr IEEE_MINUS_UP(self,b": 2,
+      "opr IEEE_DOT_UP(self,b": 2,
+      "opr IEEE_SLASH_UP(self,b": 2,
+      "opr IEEE_PLUS_DOWN(self,b": 2,
+      "opr IEEE_MINUS_DOWN(self,b": 2,
+      "opr IEEE_DOT_DOWN(self,b": 2,
+      "opr IEEE_SLASH_DOWN(self,b": 2,
+      "builtinPrimitive": 1
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [
+     50,
+     1,
+     {
+      "RR32": 7,
+      "opr juxtaposition": 2,
+      "opr ^(self, b": 2,
+      "opr |self|": 1,
+      "opr <(self, b": 1,
+      "opr <": 1,
+      "opr >(self, b": 1,
+      "opr >": 1,
+      "opr CMP(self, b": 1,
+      "opr MIN(self, b": 1,
+      "opr MAX(self, b": 1,
+      "opr MINMAX(self, b": 1,
+      "opr -(self)": 1,
+      "opr +(self,b": 1,
+      "opr -(self,b": 1,
+      "opr DOT(self,b": 1,
+      "opr TIMES(self,b": 1,
+      "opr /(self,b": 1,
+      "opr SQRT(self)": 1,
+      "opr PLUS_UP(self,b": 1,
+      "opr MINUS_UP(self,b": 1,
+      "opr DOT_UP(self,b": 1,
+      "opr SLASH_UP(self,b": 1,
+      "opr SQRT_UP(self)": 1,
+      "opr PLUS_DOWN(self,b": 1,
+      "opr MINUS_DOWN(self,b": 1,
+      "opr DOT_DOWN(self,b": 1,
+      "opr SLASH_DOWN(self,b": 1,
+      "opr SQRT_DOWN(self)": 1,
+      "opr IEEE_PLUS_UP(self,b": 1,
+      "opr IEEE_MINUS_UP(self,b": 1,
+      "opr IEEE_DOT_UP(self,b": 1,
+      "opr IEEE_SLASH_UP(self,b": 1,
+      "opr IEEE_PLUS_DOWN(self,b": 1,
+      "opr IEEE_MINUS_DOWN(self,b": 1,
+      "opr IEEE_DOT_DOWN(self,b": 1,
+      "opr IEEE_SLASH_DOWN(self,b": 1,
+      "floor": 1,
+      "opr |\\self/|": 1,
+      "ceiling": 1
+     }
+    ],
+    "Specification/basic-lib/numbers.tex": [9, 2, {"Rational Numbers": 11}],
+    "Library/FortressLibrary.fss": [6, 3, {"Number": 4, "RR64": 4, "coerce": 1}],
+    "Library/FortressLibrary.fsi": [4, 3, {"RR64": 4, "Number": 2, "coerce": 1}]
+   },
+   "tests": [
+    "FlatTowerRungF",
+    "RR32EqualityRungVLink",
+    "RR32MixedRungF",
+    "RR32SiblingRungV",
+    "RoundHalfEvenRungR",
+    "XXXQQPowerExponent",
+    "XXXRR32EqualityRungV",
+    "XXXRR32MixedRungF",
+    "XXXRadixTenPointNumeral",
+    "XXXRationalUnorderedRungP",
+    "XXXRoundNearTieNumeral",
+    "XXXStringAvFlatRungV"
+   ],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "RR32 is no longer a subtype of RR64 but its sibling under Number",
+     "since": "In the one library, a typecase arm for RR64 no longer takes an RR32 value, and RR32 has its own algebraic traits. RR64 converts from it by coercion, so `x: RR64 = narrow(1.5)` holds an RR64; walk does not make this conversion at a declared return type.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exclusion and comprises", "coercion"],
+     "rows": [],
+     "earlier": [{"unit": "6", "how": "finishes", "words": "`RR32` is the one number type of the one library still below another"}],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["RR32"]},
+      {"file": "FortressLibrary.fss", "in": ["RR64", "coerce", "Number"]},
+      {"file": "FortressBuiltin.fsi", "in": ["RR32"]},
+      {"file": "FortressLibrary.fsi", "in": ["RR64", "coerce", "Number"]}
+     ]
+    },
+    {
+     "short": "walk runs RR32 operators beside an RR64, ZZ32 or float numeral",
+     "since": "`narrow(1.5) + 2.5` converts the RR32 and answers an RR64; before, the run ended with an InterpreterBug. Comparisons such as `<` and `CMP` convert in the same way. Arithmetic on RR32 values alone, such as `/` of two or `SQRT` of one, still gives an RR32.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "coercion", "natives"],
+     "rows": [435],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["opr +(self,b", "opr -(self,b", "opr DOT(self,b", "opr /(self,b", "opr CMP(self, b"]},
+      {"file": "FortressBuiltin.fsi", "in": ["RR32"]},
+      {"file": "FortressLibrary.fss", "in": ["coerce"]}
+     ]
+    },
+    {
+     "short": "walk answers RR32, not RR64, for an RR32 to a ZZ32 power",
+     "since": "For `a = narrow(1.5)`, `a^2` is now an RR32. With a ZZ64 exponent or a float numeral such as `a^2.5`, the run used to end; the first now answers an RR32 and the second an RR64.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["opr ^(self, b"]}, {"file": "FortressBuiltin.fsi", "in": ["opr ^(self, b"]}]
+    },
+    {
+     "short": "The specification's number chapter names RR32 as a floating-point type beside RR64",
+     "since": "The chapter says that RR32 and RR64 are siblings under Number and that RR64 coerces from RR32; before, it named RR64 as the only floating-point type. Appendix I has a new entry, \"The single-precision floating-point type\".",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "numbers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The one library's api declares RR32's own operators, with RR32 operands",
+     "since": "`FortressBuiltin.fsi` now lists RR32's arithmetic, comparisons, `MIN`, `MAX`, `MINMAX`, `SQRT`, directed-rounding operators, `floor`, `ceiling`, `truncate` and `round`. Before, it listed only the getters, `^` with an RR32 exponent, `MINNUM` and `MAXNUM`, and a program had the other operators through RR64's api. The declared results of `MIN`, `MAX` and `|x|` are now RR32; the library's component had RR64 for the first two and Number for the last.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types", "apis and linking", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fsi", "in": ["RR32", "opr +(self,b", "opr /(self,b", "opr SQRT(self)", "opr MIN(self, b"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr |self|", "opr MIN(self, b", "opr MAX(self, b", "opr MINMAX(self, b"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "+b6ee84f708",
+   "title": "Climb batch 6.5b: the review's repair, the RR32 equality run test's key set to REACHED",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["b6ee84f708"],
+   "subject": "Climb batch 6.5b: the review's repair, the RR32 equality run test's key set to REACHED",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXRR32EqualityRungV"],
+   "changes": null
+  }
+ ]
+}

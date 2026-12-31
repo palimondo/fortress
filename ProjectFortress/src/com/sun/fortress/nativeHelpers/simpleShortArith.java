@@ -11,7 +11,7 @@ public final class simpleShortArith {
 
     private static final int MIN = -32768, MAX = 32767, BITS = 16;
 
-    /* The transfer helpers, which the checker reads at ZZ16 (NamingCzar); each returns its argument. */
+    /* The transfer helpers, which the compiler reads at ZZ16 (NativeTypes); each returns its argument. */
     public static int makeZZ16FromZZ32WithSpecialCompilerHackForZZ16ResultType(int x) { return x; }
     public static int makeZZ32FromZZ16WithSpecialCompilerHackForZZ16ArgumentType(int x) { return x; }
 

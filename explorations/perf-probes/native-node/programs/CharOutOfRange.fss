@@ -1,0 +1,7 @@
+component CharOutOfRange
+import FlatString.{...}
+export Executable
+c1(x: ZZ32): Char = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+cp(c: Char): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+run(): () = do println(cp(c1(-5))); println(try println(cp(c1(5))); "no error" catch e IntegerOverflow => "overflow" end) end
+end

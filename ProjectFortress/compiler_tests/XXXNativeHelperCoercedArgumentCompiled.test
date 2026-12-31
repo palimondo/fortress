@@ -1,0 +1,3 @@
+tests=XXXNativeHelperCoercedArgumentCompiled
+compile
+compile_err_contains=XXXNativeHelperCoercedArgumentCompiled.fss:5:26-98:\n    Native helper com.sun.fortress.nativeHelpers.simpleLongArith.longNeg has no overload that fits the declaration's types, ZZ32->ZZ64: it has longNeg(long): long.

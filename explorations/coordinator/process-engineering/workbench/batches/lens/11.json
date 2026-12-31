@@ -1,0 +1,564 @@
+{
+ "batch": "11",
+ "theme": {
+  "theme": "Untyped sums run again under walk; checker and range-type fixes cut library errors",
+  "aim": "The checker's errors in the one library must reach zero before the compiled path can move onto it, and most of those left were waiting on a decision, not on work. This batch took the errors that needed no decision and those opened by the head's answers on `typecase` and on the ranges of two and three dimensions, and it made walk run sums with no written type again.",
+  "came": "All four rungs landed: walk runs `SUM[j <- 0#4] j` without a written type, and the checker's errors in the one library fell from 253 to 207, where the plan had hoped for near 200. Eight of the 36 range errors remain. The compiled path still refuses sums written that way, and still cannot compile a program that writes `override`, though the checker now treats overridden methods correctly.",
+  "left": "Still open were the remaining range errors, the 13 errors in the library's reductions (sums and the like), which had to wait for this batch's walk change, and the 30 in bodies of self-typed traits, which needed a decision first; the arrays, about 95 errors, wait until after the move to the one library.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-11.md",
+  "record": "explorations/compile-ladder/climb-batch-11/RECORD.md",
+  "review": "explorations/reviews/batch-11-review.md"
+ },
+ "units": [
+  {
+   "unit": "11/W",
+   "title": "SUM without a written type runs again under walk",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["369982d850"],
+   "subject": "Walk leaves open an F-bounded type parameter that nothing at a call fixes, drops a declaration a trait's override overrides, and checks object expressions under the Meet Rule",
+   "slug": "rung-walk-open-param",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-11.md:176",
+    "report": "explorations/compile-ladder/rung-walk-open-param/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-11/RECORD.md:92"]
+   },
+   "rows": [424, 555, 570, 591, 592, 612, 614, 615, 616, 618, 628],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [
+     102,
+     3,
+     {"overriddenBy": 19, "providedByTrait": 18, "Constructor": 16, "declaredBy": 16, "overriddenInTraits": 15, "finishInitializing": 11, "accumulateEnvMethods": 9}
+    ],
+    "Specification/appendices/changes.tex": [69, 11, {"The inference of a call's static arguments": 46, "Reductions whose element type nothing fixes": 34}],
+    "Specification/basic/inference.tex": [19, 9, {"A Numeral Whose Conversions Tie": 28}],
+    "Specification/basic/expressions/reductions.tex": [15, 11, {"Summations and Other Reduction Expressions": 26}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [24, 1, {"instanceOf": 11, "EvaluatorBase": 8, "mentionsItself": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/BottomType.java": [18, 0, {"BottomType": 9, "toString": 5, "typeMatch": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [10, 2, {"finishObjectTrait": 6, "ComprisesCheck": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [4, 3, {"forAsExpr": 2, "forAsIfExpr": 2, "forTypecase": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [2, 1, {"forLValue": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java": [1, 1, {"subtypeOf": 2}]
+   },
+   "tests": [
+    "FunctionalMethodMeetObjectExpressionWalk",
+    "InferUnfixedFBoundedWalk",
+    "OverrideInTraitWalk",
+    "UnwrittenReductionWalk",
+    "XXXAbstractMethodUndefinedWalk",
+    "XXXComprehensionTypedBindingWalk",
+    "XXXFunctionalMethodMeetGenericProviderWalk",
+    "XXXFunctionalMethodMeetObjectExpressionWalk",
+    "XXXObjectExpressionTopLevelVariableWalk",
+    "XXXOverrideInTraitWalk",
+    "XXXUnwrittenBigMinMaxWalk",
+    "XXXUnwrittenEmptyFloatSumWalk",
+    "XXXUnwrittenSumRungF"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk runs SUM, PROD, BIG MIN and BIG MAX over generators without static arguments",
+     "since": "Under walk `SUM[j <- 0#4] j` now gives 6 and `SUM[j <- 0#4] (j / 2.0)` gives 3.0; before, such a reduction stopped at its first element unless the program wrote the type, as in `SUM[\\ZZ32\\][j <- 0#4] j`. The cause was a type parameter whose bound mentions itself, as in `T extends Cmp[\\T\\]`: where nothing at a call of a function or a big operator fixes it, walk now lets it admit every value, and before it admitted none. An empty sum still gives the zero of `ZZ32` even where `RR64` is meant, `BIG MINMAX` still stops, and the compiled checker still refuses reductions written this way.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["instanceOf", "mentionsItself"]},
+      {"file": "BottomType.java", "in": ["typeMatch"]},
+      {"file": "Evaluator.java", "in": ["forTypecase", "forAsExpr", "forAsIfExpr"]},
+      {"file": "LHSEvaluator.java", "in": ["forLValue"]}
+     ]
+    },
+    {
+     "short": "walk no longer runs a method that a supertrait's `override` declaration overrides",
+     "since": "Let trait `S` declare `tag(self, n: ZZ32)`, let `trait W extends S` declare `override tag(self, n: Number)`, and let `object Wo extends W end` inherit from `W`: `tag(Wo, 3)` now runs `W`'s declaration, where walk ran `S`'s before because `ZZ32` is more specific. The same holds for methods called with a dot, but generic methods are left as they were. An object that extends both `W` and `S` still inherits `S`'s declaration directly from `S`, and for a functional method such as `tag` walk still refuses that object at load.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [614],
+     "earlier": [],
+     "where": [{"file": "Constructor.java", "in": ["overriddenInTraits", "providedByTrait", "overriddenBy", "finishInitializing", "accumulateEnvMethods"]}]
+    },
+    {
+     "short": "walk refuses at load an object expression that breaks the functional-method Meet Rule",
+     "since": "If traits `A` and `B`, neither extending the other, each declare the functional method `pick(self)`, walk now refuses the expression `object extends { A, B } end` at load with \"Invalid overloading of pick\"; before, it ran one of the two. Declared traits and objects without static parameters were checked already. An object expression that takes static parameters from the generic declaration around it is still not checked, and the compiled checker still accepts the example.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [618],
+     "earlier": [{"unit": "10", "how": "finishes", "words": "Batch 10's load check runs `FunctionalMethodMeets` over the traits and objects that components declare"}],
+     "where": [{"file": "BuildEnvironments.java", "in": ["finishObjectTrait"]}]
+    }
+   ]
+  },
+  {
+   "unit": "11/C",
+   "title": "The checker's overloading and export defects",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["2d22d3a35d"],
+   "subject": "The compiled checker reads what a type provides by the traits chapter and checks an override's return type, reports an undeclared type in a typecase arm, and refuses a local function's untyped parameter instead of crashing",
+   "slug": "rung-checker-overloading",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-11.md:210",
+    "report": "explorations/compile-ladder/rung-checker-overloading/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-11/RECORD.md:102"]
+   },
+   "rows": [405, 463, 610, 617, 619, 620, 621, 622, 625, 626, 627, 637],
+   "decisions": [],
+   "over": {"aa07efb310": 5, "70d5486f99": 5, "e2f1aa7e8b": 3},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     81,
+     11,
+     {
+      "checkOverridingReturnType": 24,
+      "coverageRule": 15,
+      "OverloadingChecker": 13,
+      "ownStaticParamsApart": 12,
+      "paramsWithoutSelf": 11,
+      "checkOverloading": 10,
+      "arrow": 3,
+      "own": 2,
+      "apart": 1,
+      "bounds": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [74, 0, {"providedAndOverridden": 21, "STypesUtil": 16, "providedBy": 14, "excludes": 9, "providedMethods": 7, "supers": 4, "selfAt": 2, "key": 1}],
+    "Specification/appendices/changes.tex": [58, 0, {"The type of a parameter that a declaration leaves out": 58}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala": [15, 7, {"domainApart": 13, "checkObjectDeclaration": 8, "bounds": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala": [8, 1, {"extendWithBindingsFromFnList": 6, "STypeEnv": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java": [5, 2, {"handleTypeName": 4, "forTypecaseClause": 3}],
+    "Specification/basic/components/type-inference.tex": [7, 0, {"Type Inference for Components": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [2, 1, {"allAbstractsMadePublic": 2, "ExportChecker": 1}]
+   },
+   "tests": [
+    "ExportPrivateAbstractMember",
+    "ExportPrivateAbstractMemberApi",
+    "FunctionalMethodMeetCoverWithoutSelf",
+    "InheritedAbstractMethodBoundSameName",
+    "OverloadDottedSingleParamBoundAnyLink",
+    "OverrideAbstractMethodWiden",
+    "OverrideFunctionalMethodWiden",
+    "XXXExportPrivateAbstractMember",
+    "XXXExportPrivateAbstractMemberApi",
+    "XXXFunctionalMethodMeetCoverWithoutSelf",
+    "XXXIfGeneratorClause",
+    "XXXInheritedAbstractMethodBoundSameName",
+    "XXXKeywordParamOmitted",
+    "XXXLocalFunctionUntypedParam",
+    "XXXLocalFunctionUntypedParamAndReturn",
+    "XXXLocalFunctionUntypedParamInLoop",
+    "XXXMethodStaticArgsBoundNamesOther",
+    "XXXOverloadDottedSingleParamBoundAny",
+    "XXXOverrideFunctionalMethodWiden",
+    "XXXOverrideGenericReturnTypeNotSubtype",
+    "XXXOverrideInheritedThroughOtherSupertype",
+    "XXXOverrideModifierCodeGeneration",
+    "XXXOverrideReturnTypeNotSubtype",
+    "XXXReabstractedMethodNotImplemented",
+    "XXXTypecaseBodyUndeclaredType",
+    "XXXTypecaseUndeclaredType",
+    "XXXWhileGeneratorClause"
+   ],
+   "changes": [
+    {
+     "short": "The compiled checker accepts an `override` method that widens a parameter type",
+     "since": "A trait or object no longer inherits, for the checker, a method that its own `override` declaration overrides, or whose parameter types, `self` apart, it declares again. Before, the checker kept such methods and refused, for example, `override f(self, x: Any)` over an inherited `f(self, x: ZZ32)`; now it accepts this if the return type is a subtype of the overridden one's. A program that writes `override` still does not compile to the end, because the code generator refuses the modifier; walk already read inheritance this way, but checks no return type.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [610],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["providedAndOverridden", "providedBy", "excludes", "providedMethods"]},
+      {"file": "OverloadingChecker.scala", "in": ["checkOverloading", "paramsWithoutSelf", "checkOverridingReturnType"]},
+      {"file": "AbstractMethodChecker.scala", "in": ["checkObjectDeclaration"]}
+     ]
+    },
+    {
+     "short": "The compiled checker refuses an object that leaves a redeclared abstract method unimplemented",
+     "since": "If trait B extends A and declares again, without a body, a method that A defines with a body and the same parameter types, an object extending B must now implement it. Before, the compiled checker let A's body count as the implementation.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "AbstractMethodChecker.scala", "in": ["checkObjectDeclaration"]},
+      {"file": "STypesUtil.scala", "in": ["providedAndOverridden", "providedMethods"]},
+      {"file": "XXXReabstractedMethodNotImplemented", "in": []}
+     ]
+    },
+    {
+     "short": "The compiled checker refuses, instead of crashing on, untyped parameters of local functions",
+     "since": "A local function such as `f(i) = i + 1` inside a block now gets \"Missing parameter type for i\", as a top-level function already did; before, the compiled checker stopped with an internal error. The type is still not inferred, although the specification asks for it (now noted there and in Appendix I). Walk runs such a function.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["functions and closures", "inference", "error messages"],
+     "rows": [620, 621, 622],
+     "earlier": [],
+     "where": [{"file": "STypeEnv.scala", "in": ["extendWithBindingsFromFnList"]}, {"file": "changes.tex", "in": []}, {"file": "type-inference.tex", "in": []}]
+    },
+    {
+     "short": "The compiled checker refuses overloading a dotted method whose one parameter's type is bounded by `Any`",
+     "since": "A method called as `x.m(y)` can no longer be overloaded if the type of its single parameter is a static parameter with the written bound `Any`, such as `m[\\T extends Any\\](y: T)` beside `m(y: ZZ32)`. It gets the message that top-level functions already got. Before, the checker accepted it and the run died with `ClassCastException`.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [619],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading"]}]
+    },
+    {
+     "short": "The compiled checker accepts more overloaded functional methods whose overlap closed traits cover",
+     "since": "Two overloaded declarations that fit the same arguments are valid if more specific declarations take all of these arguments, which `comprises` clauses can show. For the functional methods of a trait or object the checker now makes this test without the `self` parameter. Before, it counted `self` too, so a set could be refused only because its declarations, coming from different types, have different `self` types; the test for a single more specific declaration already left `self` out.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises"],
+     "rows": [617],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["coverageRule"]}]
+    },
+    {
+     "short": "The compiled checker reads `U extends T` by the method's `T`, not the object's",
+     "since": "This concerns a generic method with a static parameter named like one of the object's, where another parameter of the method is bounded by it: an abstract `m[\\T, U extends T\\](x: U): ()` that `object O[\\T\\]` inherits and implements as `m[\\S, U extends S\\](x: U): ()`. The bound of `U` now means the method's `T`. Before, the checker took it for the object's `T` when it compared declarations, so valid ones could be refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "names"],
+     "rows": [625],
+     "earlier": [],
+     "where": [{"file": "AbstractMethodChecker.scala", "in": ["domainApart"]}, {"file": "OverloadingChecker.scala", "in": ["ownStaticParamsApart"]}]
+    },
+    {
+     "short": "A private abstract method in a component no longer needs an api declaration",
+     "since": "The compiled path's export check now skips a trait's `private` abstract methods. Before, it refused the component unless the api declared them, although no private declaration can satisfy an api; this removes one such refusal in the one library's `List.fss`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects"],
+     "rows": [637],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["allAbstractsMadePublic"]}]
+    },
+    {
+     "short": "An undeclared generic type in a typecase arm is reported, not a crash",
+     "since": "A `typecase` arm naming an undeclared type with static arguments, such as `Nonesuch[\\ZZ32\\]`, now gets \"... is undefined.\" from the front end, which walk shares. Before, the front end let the name pass and the compiled checker crashed with \"Not in the trait table\". A bare unknown name in that place still binds the value, as before.",
+     "effect": "message",
+     "seen": "both",
+     "topics": ["typecase", "error messages", "names"],
+     "rows": [626],
+     "earlier": [],
+     "where": [{"file": "TypeDisambiguator.java", "in": ["handleTypeName"]}]
+    },
+    {
+     "short": "An undeclared type name inside a typecase arm's body is now refused",
+     "since": "In the body of a `typecase` arm, a type name that names no type now gets \"... is undefined.\". Before, the front end treated the body like the arm's type, where such a bare name is read as a binding, and reported nothing there.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["typecase", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeDisambiguator.java", "in": ["forTypecaseClause"]}]
+    }
+   ],
+   "mended": {"mended": 5}
+  },
+  {
+   "unit": "11/E",
+   "title": "The expected type passed into if, block and typecase",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["27cb9e93bb"],
+   "subject": "The compiled checker passes the expected type into an if without else, a block after local declarations, a loose juxtaposition and a typecase clause, and renames an inherited method's own static parameters apart at a method call",
+   "slug": "rung-checker-expected-type",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-11.md:242",
+    "report": "explorations/compile-ladder/rung-checker-expected-type/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-11/RECORD.md:82"]
+   },
+   "rows": [455, 560, 561, 563, 599, 627],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [99, 0, {"The contexts that give a call an expected type": 99}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [48, 1, {"instantiateMethodApart": 23, "walk": 9, "forStaticParam": 9, "STypesUtil": 4, "commonInheritedMethods": 3, "collect": 1}],
+    "Specification/basic/inference.tex": [24, 9, {"The Static Arguments of a Call": 22, "A Numeral Whose Conversions Tie": 11}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [15, 9, {"checkExprOperators": 24}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [8, 7, {"checkExprDecls": 8, "checkLetBody": 5, "Decls": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [8, 5, {"checkExprMisc": 9, "checkClause": 4}]
+   },
+   "tests": [
+    "InferLooseJuxtContext",
+    "InferResultOnlyAfterLocalDecl",
+    "InferResultOnlyIfWithoutElse",
+    "InferResultOnlyTypecaseBranch",
+    "InheritedGenericMethodCalledByNameLink",
+    "InheritedMethodByNameStaticParamSameName",
+    "MethodStaticArgReceiverSameName",
+    "XXXInferContextDrops",
+    "XXXInferRepeatedOperatorContext",
+    "XXXInferResultOnlyLabelBody",
+    "XXXInferResultOnlyNoContext",
+    "XXXInheritedGenericMethodCalledByName",
+    "XXXLooseJuxtMultifixExpectedType",
+    "XXXMethodStaticArgReceiverSameName",
+    "XXXMethodStaticArgsBoundNamesOtherSameName"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled checker keeps a method's own static parameter apart from a caller's of equal name",
+     "since": "With `trait Gen[\\E\\]` declaring `mp[\\G\\](f: E->G)`, a call `g.mp[\\(ZZ32,G)\\](...)` on `g: Gen[\\G\\]`, inside a function with its own `G`, now checks. It was refused, because the caller's `G` was taken for the method's; with the caller's parameter named `H` it checked already. The same holds for a call by name inside a trait that inherits the method, but written static arguments of the same name can still fail where the bound of one of the method's static parameters names another.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "STypesUtil.scala", "in": ["instantiateMethodApart", "commonInheritedMethods", "forStaticParam", "collect"]}],
+     "topics": ["static parameters", "inference", "traits and objects"],
+     "rows": [627],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker gives calls ending an if without else the expected type ()",
+     "since": "With `fail[\\T\\](s: String): T`, `if bad then fail(\"no\") end` now checks, with `T` taken as `()`. Each clause of such an `if` had to have type `()` before too, but the call was not told so: `T` became `Any`, and the checker refused the clause.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}, {"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["inference", "control"],
+     "rows": [560],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker gives a block's last expression its expected type after local declarations",
+     "since": "In a function declared to return `ZZ32`, a block that declares a local variable or function and then ends in `fail(\"no\")` (declared `fail[\\T\\](s: String): T`) now checks. Before, the last call got no expected type after a local declaration, and was typed `Any` and refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "variables", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkLetBody", "checkExprDecls"]}, {"file": "inference.tex", "in": []}]
+    },
+    {
+     "short": "Compiled checker passes a typecase's expected type into its clauses and else",
+     "since": "With `fail[\\T\\](s: String): T`, a clause or the `else` of a `typecase` may now end in `fail(\"no\")` where the `typecase` has an expected type, for example as the body of a function that declares its return type. Before, `T` became `Any` there, and the `typecase` was refused because its type did not fit. A `typecase` that ends the body of a `label` still gets no expected type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc", "checkClause"]}, {"file": "inference.tex", "in": []}],
+     "topics": ["typecase", "inference"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker gives a call by loose juxtaposition, `f x`, its expected type",
+     "since": "With `fail[\\T\\](s: String): T`, the call `fail s` now checks where its context gives it an expected type, for example as the body of a function that returns `ZZ32`; `fail(s)` already did. Before, `T` became `Any` in `fail s`. A call passed as an argument of another call still gets no expected type, nor does an operator repeated between three or more operands without a multifix declaration, as in `p OPLUS q OPLUS r`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Operators.scala", "in": ["checkExprOperators"]}, {"file": "inference.tex", "in": []}],
+     "topics": ["inference", "operators"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "11/L",
+   "title": "The ranges of rank 2 and 3",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["b872d65a16"],
+   "subject": "The ranges of rank 2 and 3 get bounded kinds, their comparisons move to the ZZ32 kinds and #(0,n) is empty in order; three getters are called without () and five throws get their argument",
+   "slug": "rung-range-types",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-11.md:273",
+    "report": "explorations/compile-ladder/rung-range-types/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-11/RECORD.md:112"]
+   },
+   "rows": [577, 599, 600, 601, 628, 633, 638],
+   "decisions": [],
+   "over": {"3be1fecd7f": 26, "631fb867e3": 17, "413f36ac05": 3},
+   "files": {
+    "Library/RangeInternals.fss": [
+     233,
+     66,
+     {
+      "opr FORWARD_CMP(self, other": 120,
+      "opr INTERSECTION(self, other": 28,
+      "combine3D": 18,
+      "cast": 15,
+      "opr |self|": 14,
+      "truncL": 13,
+      "forward": 12,
+      "fail": 12,
+      "combine2D": 11,
+      "imposeStride": 9,
+      "opr CMP(self, other": 9,
+      "every": 8,
+      "truncR": 5,
+      "LeftRange2D": 2,
+      "LeftRange3D": 2,
+      "RightRange2D": 2,
+      "RightRange3D": 2,
+      "FullRange2D": 2,
+      "FullRange3D": 2,
+      "extent1Range": 2,
+      "extent2Range": 2,
+      "CompactFullRange2D": 2,
+      "extent3Range": 2,
+      "CompactFullRange3D": 2,
+      "flip": 1,
+      "BoundedRange2D": 1,
+      "BoundedRange3D": 1
+     }
+    ],
+    "Library/RangeInternals.fsi": [
+     72,
+     34,
+     {
+      "opr CAP(self, other": 32,
+      "opr FORWARD_CMP(self, other": 12,
+      "forward": 8,
+      "truncL": 7,
+      "truncR": 5,
+      "imposeStride": 5,
+      "every": 4,
+      "opr CMP(self, other": 3,
+      "opr | self |": 3,
+      "LeftRange2D": 2,
+      "LeftRange3D": 2,
+      "RightRange2D": 2,
+      "RightRange3D": 2,
+      "FullRange2D": 2,
+      "FullRange3D": 2,
+      "extent1Range": 2,
+      "extent2Range": 2,
+      "extent3Range": 2,
+      "combine2D": 2,
+      "BoundedRange2D": 2,
+      "combine3D": 2,
+      "BoundedRange3D": 2,
+      "flip": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     13,
+     56,
+     {"opr FORWARD_CMP(self, other": 44, "opr |self|": 9, "opr CMP(self, other": 5, "truncL": 2, "truncR": 2, "opr #(x": 2, "opr #(xy": 2, "opr #(xyz": 2, "flip": 1}
+    ],
+    "Library/FortressLibrary.fsi": [
+     13,
+     11,
+     {"opr FORWARD_CMP(self, other": 8, "opr CMP(self, other": 3, "truncL": 2, "truncR": 2, "opr |self|": 2, "opr #(x": 2, "opr #(xy": 2, "opr #(xyz": 2, "flip": 1}
+    ],
+    "Library/CaseInsensitiveString.fss": [2, 2, {"indices": 2, "generator": 2}],
+    "Library/QuickCheck.fss": [2, 2, {"gen0": 4}],
+    "Library/Reflect.fss": [2, 2, {}],
+    "Library/PrefixSet.fss": [1, 1, {"indices": 2}],
+    "Library/ReflectiveQuickCheck.fss": [1, 1, {"gen": 2}],
+    "Library/Set.fss": [1, 1, {"indices": 2}]
+   },
+   "tests": ["IndicesGetterCalls", "InferUnfixedBoundWalk", "RangeBoundedEveryForward", "RangeDeclarations", "RangeKindBodies", "XXXInferSeveralBoundsWalk"],
+   "mended": {"mended": 5, "added": 1},
+   "changes": [
+    {
+     "short": "walk makes #(0,3) an empty range: |#(0,3)| is 0, not 1",
+     "since": "When one of its two sizes is 0, #(x,y) now has its lower and upper bounds in order and is empty; before, |#(0,3)| was 1 and the range held the index (0,-1). #(x,y,z) with a 0 among its sizes had size 0 already, and only its bounds change. The three prefix # operators are now declared to return RangeWithExtent, not ExtentRange, because the empty range they can return is no ExtentRange.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [601],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["extent2Range", "extent3Range", "extent1Range"]},
+      {"file": "FortressLibrary.fss", "in": ["opr #(x", "opr #(xy", "opr #(xyz"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr #(x", "opr #(xy", "opr #(xyz"]},
+      {"file": "RangeDeclarations", "in": []}
+     ]
+    },
+    {
+     "short": "walk runs every(-1,-1) and flip().forward() on one-ended ranges of rank 2 and 3",
+     "since": "((0,0)#).every(-1,-1) and ((5,5)#).flip().forward() now give a range, as do their counterparts of rank 3 and those with only an upper end. Before, the program stopped, because the result has its end on the other side than the range it came from. every(1,-1) on such a range, which turns only one of the two dimensions, still stops.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [599],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["every", "forward", "imposeStride", "combine2D", "combine3D"]},
+      {"file": "RangeInternals.fsi", "in": ["every", "forward", "imposeStride", "combine2D", "combine3D"]},
+      {"file": "RangeBoundedEveryForward", "in": []}
+     ]
+    },
+    {
+     "short": "walk answers (:) CMP (:), comparing the range open at both ends with itself",
+     "since": "The range written (:) now has its own CMP declaration in the library, so (:) CMP (:) gives an answer under walk; before, it gave none. Comparisons of other ranges give the values they gave before, except where the empty range #(0,n) takes part, whose bounds changed.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr CMP(self, other"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr CMP(self, other"]},
+      {"file": "RangeDeclarations", "in": []}
+     ]
+    },
+    {
+     "short": "The checker accepts 28 of 36 refused places in the one library's range declarations",
+     "since": "The bodies of CMP and FORWARD_CMP, and of the size |r| of a full range with stride 1, now stand in the ZZ32 ranges of rank 1 to 3; before, most were written once in the generic traits, for any index type, and those now declare them abstract. Intersections of rank 2 and 3 ranges with at least one end no longer use cast. Eight places are still refused, in checkSelection, the range (:) and one narrowToRange declaration of FullRange.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["ranges", "traits and objects"],
+     "rows": [599, 600],
+     "earlier": [{"unit": "9/R", "how": "replaces", "words": "the six `CAP` meets of rung R lose their `cast` and answer the bounded kind"}],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["opr CMP(self, other", "opr FORWARD_CMP(self, other", "opr |self|", "opr INTERSECTION(self, other"]},
+      {"file": "FortressLibrary.fss", "in": ["opr CMP(self, other", "opr FORWARD_CMP(self, other", "opr |self|"]},
+      {"file": "RangeInternals.fsi", "in": ["opr CMP(self, other", "opr FORWARD_CMP(self, other", "opr | self |", "opr CAP(self, other"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr CMP(self, other", "opr FORWARD_CMP(self, other", "opr |self|"]}
+     ]
+    },
+    {
+     "short": "Library code calls four getters without () and throws exception values, not bare constructors",
+     "since": "Set, PrefixSet and CaseInsensitiveString now write s.indices, and CaseInsensitiveString also s.generator; before, they wrote these getter calls with (), against the specification. Five throws in QuickCheck, Reflect and ReflectiveQuickCheck now write ForbiddenException(CallerViolation), where the bare name ForbiddenException stood. Tested programs give the same values as before; indices on a prefix set still stops walk.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["getters and fields", "exceptions and exits"],
+     "rows": [633],
+     "earlier": [],
+     "where": [
+      {"file": "CaseInsensitiveString.fss", "in": ["indices", "generator"]},
+      {"file": "Set.fss", "in": ["indices"]},
+      {"file": "QuickCheck.fss", "in": ["gen0"]},
+      {"file": "Reflect.fss", "in": []}
+     ]
+    },
+    {
+     "short": "The one library has new traits BoundedRange2D and BoundedRange3D",
+     "since": "Ranges of rank 2 and 3 with a lower end, an upper end or both now extend BoundedRange2D or BoundedRange3D, declared in the api RangeInternals; rank 1 already had BoundedScalarRange. truncL and truncR of rank 2 and 3 ranges are declared to return them, where RangeWithLeft and RangeWithRight stood, and so are the intersections of ranges with an end. For any range, truncL and truncR now promise only a BoundedRange; the values they give under walk stay the same.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["ranges", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fsi", "in": ["BoundedRange2D", "BoundedRange3D", "truncL", "truncR", "opr CAP(self, other"]},
+      {"file": "RangeInternals.fss", "in": ["truncL", "truncR", "forward", "opr INTERSECTION(self, other"]},
+      {"file": "FortressLibrary.fss", "in": ["truncL", "truncR", "flip"]},
+      {"file": "FortressLibrary.fsi", "in": ["truncL", "truncR", "flip"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

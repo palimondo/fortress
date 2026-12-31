@@ -1,0 +1,33 @@
+(* Of two generic functions, or methods, that have the same parameter type at the static arguments that a call writes, the one whose declared domain is the narrower runs: of no parameter beside one of its type parameter, at T = (); of two beside one, at a pair type (overloading.tex, section "Overloading Resolution"). *)
+component GenericNullaryBesideOneAtVoid
+export Executable
+
+mk[\T\](): String = "no parameter"
+mk[\T\](x: T): String = "one parameter"
+
+pr[\T\](x: T): String = "one parameter"
+pr[\T\](a: ZZ32, b: ZZ32): String = "two parameters"
+
+object O
+  mt[\T\](): String = "no parameter"
+  mt[\T\](x: T): String = "one parameter"
+end
+
+run(): () = do
+    z: ZZ32 = 5
+    assert(mk[\ZZ32\](z), "one parameter", "mk at ZZ32 of an argument")
+    assert(mk[\ZZ32\](), "no parameter", "mk at ZZ32 of none")
+    assert(mk[\()\](), "no parameter", "mk at () of none")
+    assert(pr[\(ZZ32, ZZ32)\](z, z), "two parameters", "pr at a pair type of two arguments")
+    assert(pr[\ZZ32\](z, z), "two parameters", "pr at ZZ32 of two arguments")
+    assert(pr[\ZZ32\](z), "one parameter", "pr at ZZ32 of one")
+    assert(O.mt[\()\](), "no parameter", "the method mt at () of none")
+    assert(O.mt[\ZZ32\](z), "one parameter", "the method mt at ZZ32 of an argument")
+    a = array1[\(), 2\]()
+    assert(|a|, 2, "the library's array1 at () of none")
+    b = array[\()\](2)
+    assert(|b|, 2, "the library's array at ()")
+    println("PASS")
+end
+
+end

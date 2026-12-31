@@ -1,0 +1,18 @@
+(* A forbid clause throws the one library's ForbiddenException, chained to the exception that it takes (try.tex, section "Try Expressions"). *)
+component OneLibraryForbidClause
+export Executable
+
+object Boom(code: ZZ32) extends CheckedException end
+
+guarded(k: ZZ32): ZZ32 = try
+    if k > 0 then throw Boom(k) else k end
+  forbid Boom
+  end
+
+run(): () = do
+    assert(guarded(0), 0, "a try block that throws nothing")
+    assert(1 + (try guarded(3) catch e ForbiddenException => 40 end), 41, "a forbidden exception, caught beside a value")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,16 @@
+(* A call whose one argument has the static type Any and holds a pair runs the declaration of two parameters, which is applicable to the dynamic call and more specific than the one of one parameter (overloading.tex, section "Overloading Resolution"). *)
+component XXXPairAtAnyTwoParameters
+export Executable
+
+taken(x: Any): String = "one value"
+taken(x: Any, y: Any): String = "two values"
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    p: Any = (n, "s")
+    assert(taken(p), "two values", "a pair at Any")
+    println("PASS")
+  end
+
+end

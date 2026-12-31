@@ -1,0 +1,17 @@
+(* A method of a trait that the trait's api does not declare, beside one of its name that the api does declare, runs on an object of another component. *)
+component XXXUnexportedMethodBesideExported
+import UnexportedMethodBesideExportedLib.{...}
+export Executable
+
+trait Mine end
+object Listed extends { Mine, Zero }
+    pick(r: Reach): Zero = self
+end
+
+run(): () = do
+    println("REACHED")
+    x: Zero = use(Listed)
+    println("PASS")
+end
+
+end

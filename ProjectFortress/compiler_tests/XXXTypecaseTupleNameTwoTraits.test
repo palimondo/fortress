@@ -1,0 +1,3 @@
+tests=XXXTypecaseTupleNameTwoTraits
+compile
+compile_err_WImatches=(?s).*XXXTypecaseTupleNameTwoTraits\\.fss:25:[0-9:-]* Right-hand side has type .*XXXTypecaseTupleNameTwoTraits\\.fss:34:[0-9:-]* Right-hand side has type .*XXXTypecaseTupleNameTwoTraits\\.fss:50:[0-9:-]* Right-hand side has type .*but left-hand side is a tuple of 2 variables\\. File XXXTypecaseTupleNameTwoTraits\\.fss has 3 errors\\..*

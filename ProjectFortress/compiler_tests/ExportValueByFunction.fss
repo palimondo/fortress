@@ -1,0 +1,11 @@
+(* A function satisfies an api's variable only where that has an arrow type, and a method that is no getter satisfies no field (source-code.tex, subsection "Export Statements"). *)
+component ExportValueByFunction
+export ExportValueByFunction
+
+size() = 3
+
+object O
+    size() = 4
+end
+
+end

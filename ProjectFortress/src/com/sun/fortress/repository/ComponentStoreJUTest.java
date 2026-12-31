@@ -38,13 +38,13 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     private static int folders = 0;
 
     /** A new folder for a test's sources. */
-    private static File folder(String name) {
+    static File folder(String name) {
         File f = new File(new File(TMP, "ComponentStoreJUTest-" + System.nanoTime() + "-" + folders++), name);
         assertTrue("a scratch folder", f.mkdirs());
         return f;
     }
 
-    private static File write(File dir, String name, String... lines) throws Exception {
+    static File write(File dir, String name, String... lines) throws Exception {
         File f = new File(dir, name);
         Files.write(f.toPath(), Arrays.asList(lines), StandardCharsets.UTF_8);
         return f;
@@ -55,17 +55,24 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     /** The exit code of the command, run in this JVM. */
-    private static int fortress(String command, File src) throws Throwable {
+    static int fortress(String command, File src) throws Throwable {
         Shell.useCompilerLibraries();
         return Shell.subMain(new String[] { command, src.getPath() });
     }
 
-    private static void compiles(String when, File src) throws Throwable {
+    static void compiles(String when, File src) throws Throwable {
         assertEquals("the exit code of the compile " + when, 0, fortress("compile", src));
     }
 
-    private static File jar(String component) {
+    static File jar(String component) {
         return new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar");
+    }
+
+    /** Removes what an earlier run of these tests left of the component, in a caches folder that is not new. */
+    static void forget(String component) throws Exception {
+        Files.deleteIfExists(jar(component).toPath());
+        for (File f : new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles((dir, name) -> name.startsWith(component + "-")))
+            assertTrue("" + f, f.delete());
     }
 
     /** The strings that the component's classes load, and the owners of the methods that they call. */
@@ -123,7 +130,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     /** What a command prints that is run in a JVM of its own, or a script, over this JVM's caches, and its exit code. */
-    private static String[] run(File dir, List<String> command, String... environment) throws Exception {
+    static String[] run(File dir, List<String> command, String... environment) throws Exception {
         ProcessBuilder b = new ProcessBuilder(command).directory(dir).redirectErrorStream(true);
         Map<String, String> env = b.environment();
         env.remove("JAVA_TOOL_OPTIONS");
@@ -144,7 +151,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         return new String[] { String.valueOf(p.waitFor()), out.toString("UTF-8").replaceAll("(?m)^Picked up .*\\R", "").trim() };
     }
 
-    private static String bin(String script) {
+    static String bin(String script) {
         return ProjectProperties.FORTRESS_AUTOHOME + "/bin/" + script;
     }
 
@@ -258,6 +265,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     public void testAnEntryIsNamedByWhatItWasMadeFromAndNeverChanges() throws Throwable {
+        forget("CacheNamed");
         File src = program(folder("named"), "CacheNamed", "one");
         compiles("of the first text", src);
         Map<File, byte[]> first = store("CacheNamed");
@@ -311,6 +319,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     public void testATypecheckIsKeptAndNeverTakenForACompile() throws Throwable {
+        forget("CacheChecked");
         File src = program(folder("checked"), "CacheChecked", "checked");
         assertEquals("the exit code of a typecheck", 0, fortress("typecheck", src));
         File tree = tree(ProjectProperties.ANALYZED_CACHE_DIR, src);
@@ -328,6 +337,56 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         assertEquals("the trees after it", 1, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs").size());
         write(src.getParentFile(), "CacheChecked.fss", "component CacheChecked", "export Executable", "run(): () = println(nobody)", "end");
         assertFalse("a typecheck of another text, with an undefined name, exits 0", fortress("typecheck", src) == 0);
+    }
+
+    /** The exit code of the command with this switch off, where one is named. */
+    private static int without(String property, String command, File src) throws Throwable {
+        if (property == null) return fortress(command, src);
+        System.setProperty(property, "false");
+        try {
+            return fortress(command, src);
+        } finally {
+            System.clearProperty(property);
+        }
+    }
+
+    public void testACheckWithASwitchTurnedDoesItsWork() throws Throwable {
+        forget("CacheSwitched");
+        File src = program(folder("switched"), "CacheSwitched", "switched");
+        String[] switches = { null, "fortress.analyzer.answers.cache", "fortress.analyzer.overload.cache", "fortress.disable.contravariance" };
+        for (int round = 0; round < 2; round++)
+            for (int i = 0; i < switches.length; i++) {
+                String when = switches[i] == null ? "as it is" : "without " + switches[i];
+                assertEquals("the exit code of a typecheck " + when, 0, without(switches[i], "typecheck", src));
+                assertEquals("the trees after a typecheck " + when + ", round " + round, round == 0 ? i + 1 : switches.length,
+                             entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheSwitched", "tfs").size());
+            }
+    }
+
+    /* The code generator does not infer T over the domain of an arrow type once contravariance counts. */
+    public void testACompileWithASwitchTurnedGivesItsOwnAnswer() throws Throwable {
+        File src = write(folder("arrows"), "CacheArrows.fss", "component CacheArrows", "export Executable",
+            "trait Shape end",
+            "which[\\T extends Shape\\](f: T -> ZZ32): String = \"of a shape\"", "which(f: Any): String = \"any\"",
+            "ofShape(s: Shape): ZZ32 = 1",
+            "run(): () = do", "  g: Shape -> ZZ32 = ofShape", "  x: Any = g", "  println(which(x))", "end", "end");
+        List<String> compile = Arrays.asList(bin("fortress"), "compile", src.getPath());
+        String turned = "JAVA_FLAGS=-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP + " -Dfortress.disable.contravariance=false";
+        compiles("of the program", src);
+        String[] after = run(src.getParentFile(), compile, turned);
+        for (File f : store("CacheArrows").keySet()) assertTrue(f.delete());
+        String[] alone = run(src.getParentFile(), compile, turned);
+        assertEquals("the exit code and messages of a compile with contravariance after one without", String.join(" ", alone), String.join(" ", after));
+    }
+
+    public void testASwitchThatNoListHoldsIsRefused() {
+        try {
+            ProjectProperties.getBoolean("fortress.analyzer.unlisted.cache", true);
+        } catch (Error e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("fortress.analyzer.unlisted.cache"));
+            return;
+        }
+        fail("a switch that no list of ProjectProperties holds is read");
     }
 
     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {

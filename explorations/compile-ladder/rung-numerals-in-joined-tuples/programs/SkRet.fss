@@ -1,0 +1,65 @@
+component SkRet
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: ZZ): String = "ZZ " || x
+tn(x: RR64): String = "RR64 " || x
+
+undeclared(k: ZZ32) = if k = 1 then (1, 2) else (3000000000, 4) end
+single(k: ZZ32) = if k = 1 then 1 else 3000000000 end
+(ta, tb) = if undeclared2() = 1 then (1, 2) else (3000000000, 4) end
+undeclared2(): ZZ32 = 1
+
+viaClosure(k: ZZ32): String = do
+    f = fn (): (ZZ64, ZZ32) => if k = 1 then (1, 2) else (3000000000, 4) end
+    (a, b) = f()
+    tn(a) || " " || tn(b)
+  end
+viaLocal(k: ZZ32): String = do
+    f() = if k = 1 then (1, 2) else (3000000000, 4) end
+    (a, b) = f()
+    tn(a) || " " || tn(b)
+  end
+viaName(k: ZZ32): String = do
+    p = if k = 1 then (1, 2) else (3000000000, 4) end
+    (a, b) = p
+    tn(a) || " " || tn(b)
+  end
+viaBlock(k: ZZ32): String = do
+    (a, b) = do
+        z: ZZ32 = k + 1
+        if z = 2 then (1, 2) else (3000000000, 4) end
+      end
+    tn(a) || " " || tn(b)
+  end
+viaTry(k: ZZ32): String = do
+    (a, b) = try if k = 1 then (1, 2) else (3000000000, 4) end catch e NotFound => (0.5, 3000000000) end
+    tn(a) || " " || tn(b)
+  end
+viaCase(k: ZZ32): String = do
+    (a, b) = case k of
+        1 => (1, 2)
+        2 => (3000000000, 4)
+        else => (0.5, 7)
+      end
+    tn(a) || " " || tn(b)
+  end
+viaAtomic(k: ZZ32): String = do
+    (a, b) = atomic if k = 1 then (1, 2) else (3000000000, 4) end
+    tn(a) || " " || tn(b)
+  end
+
+run(): () = do
+    println(tn(single(1)))
+    (a, b) = undeclared(1)
+    println("undeclared " || tn(a) || " " || tn(b))
+    println("top " || tn(ta) || " " || tn(tb))
+    println("closure " || viaClosure(1))
+    println("local " || viaLocal(1))
+    println("name " || viaName(1))
+    println("block " || viaBlock(1))
+    println("try " || viaTry(1))
+    println("case " || viaCase(1))
+    println("atomic " || viaAtomic(1))
+end
+end

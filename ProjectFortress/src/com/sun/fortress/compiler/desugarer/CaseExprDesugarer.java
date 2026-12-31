@@ -94,7 +94,8 @@ public class CaseExprDesugarer extends NodeUpdateVisitor {
     	NameOracle naming = new NameOracle(this);
     	Id fresh = naming.makeId();
 	    	    	//x.getParam().unwrap().getInfo().getExprType().unwrap()
-    	Block cascade = forCaseClauses(ExprFactory.makeVarRef(NodeFactory.desugarerSpan,fresh),x.getClauses(),x.getElseClause());
+    	// A copy of the clauses, since forCaseClauses empties its list: the coercion of a union holds the node several times.
+    	Block cascade = forCaseClauses(ExprFactory.makeVarRef(NodeFactory.desugarerSpan,fresh),new ArrayList<CaseClause>(x.getClauses()),x.getElseClause());
 	
     	Expr flat_case = ExprFactory.makeLocalVarDecl(fresh ,x.getParam().unwrap(), cascade);
 		

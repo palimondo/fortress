@@ -25,14 +25,13 @@ public class MethodInvocation extends Primary {
     private final IdOrOp _method;
     private final List<StaticArg> _staticArgs;
     private final Expr _arg;
-    private final Option<Type> _overloadingType;
-    private final Option<Type> _overloadingSchema;
+    private final Option<Overloading> _overloading;
 
     /**
      * Constructs a MethodInvocation.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema) {
+    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading) {
         super(in_info);
         if (in_obj == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'obj' to the MethodInvocation constructor was null");
@@ -50,36 +49,24 @@ public class MethodInvocation extends Primary {
             throw new java.lang.IllegalArgumentException("Parameter 'arg' to the MethodInvocation constructor was null");
         }
         _arg = in_arg;
-        if (in_overloadingType == null) {
-            throw new java.lang.IllegalArgumentException("Parameter 'overloadingType' to the MethodInvocation constructor was null");
+        if (in_overloading == null) {
+            throw new java.lang.IllegalArgumentException("Parameter 'overloading' to the MethodInvocation constructor was null");
         }
-        _overloadingType = in_overloadingType;
-        if (in_overloadingSchema == null) {
-            throw new java.lang.IllegalArgumentException("Parameter 'overloadingSchema' to the MethodInvocation constructor was null");
-        }
-        _overloadingSchema = in_overloadingSchema;
-    }
-
-    /**
-     * A constructor with some fields provided by default values.
-     */
-    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Type> in_overloadingType) {
-        this(in_info, in_obj, in_method, in_staticArgs, in_arg, in_overloadingType, Option.<Type>none());
+        _overloading = in_overloading;
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg) {
-        this(in_info, in_obj, in_method, in_staticArgs, in_arg, Option.<Type>none(), Option.<Type>none());
+        this(in_info, in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none());
     }
 
     final public Expr getObj() { return _obj; }
     final public IdOrOp getMethod() { return _method; }
     final public List<StaticArg> getStaticArgs() { return _staticArgs; }
     final public Expr getArg() { return _arg; }
-    final public Option<Type> getOverloadingType() { return _overloadingType; }
-    final public Option<Type> getOverloadingSchema() { return _overloadingSchema; }
+    final public Option<Overloading> getOverloading() { return _overloading; }
 
     public <RetType> RetType accept(ExprVisitor<RetType> visitor) {
         return visitor.forMethodInvocation(this);
@@ -131,12 +118,9 @@ public class MethodInvocation extends Primary {
             Expr temp_arg = getArg();
             Expr casted_arg = casted.getArg();
             if (!(temp_arg == casted_arg || temp_arg.equals(casted_arg))) return false;
-            Option<Type> temp_overloadingType = getOverloadingType();
-            Option<Type> casted_overloadingType = casted.getOverloadingType();
-            if (!(temp_overloadingType == casted_overloadingType || temp_overloadingType.equals(casted_overloadingType))) return false;
-            Option<Type> temp_overloadingSchema = getOverloadingSchema();
-            Option<Type> casted_overloadingSchema = casted.getOverloadingSchema();
-            if (!(temp_overloadingSchema == casted_overloadingSchema || temp_overloadingSchema.equals(casted_overloadingSchema))) return false;
+            Option<Overloading> temp_overloading = getOverloading();
+            Option<Overloading> casted_overloading = casted.getOverloading();
+            if (!(temp_overloading == casted_overloading || temp_overloading.equals(casted_overloading))) return false;
             return true;
         }
     }
@@ -159,10 +143,8 @@ public class MethodInvocation extends Primary {
         code ^= temp_staticArgs.hashCode();
         Expr temp_arg = getArg();
         code ^= temp_arg.hashCode();
-        Option<Type> temp_overloadingType = getOverloadingType();
-        code ^= NodeHash.of(temp_overloadingType);
-        Option<Type> temp_overloadingSchema = getOverloadingSchema();
-        code ^= NodeHash.of(temp_overloadingSchema);
+        Option<Overloading> temp_overloading = getOverloading();
+        code ^= NodeHash.of(temp_overloading);
         return code;
     }
 
@@ -175,8 +157,7 @@ public class MethodInvocation extends Primary {
         _method = null;
         _staticArgs = null;
         _arg = null;
-        _overloadingType = null;
-        _overloadingSchema = null;
+        _overloading = null;
     }
 
     /**
@@ -190,12 +171,11 @@ public class MethodInvocation extends Primary {
         _method = null;
         _staticArgs = null;
         _arg = null;
-        _overloadingType = null;
-        _overloadingSchema = null;
+        _overloading = null;
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "MethodInvocation", 7)) {
+        if (w.visitNode(this, "MethodInvocation", 6)) {
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
                 temp_info.walk(w);
@@ -233,37 +213,22 @@ public class MethodInvocation extends Primary {
                 temp_arg.walk(w);
                 w.endNodeField("arg", temp_arg);
             }
-            Option<Type> temp_overloadingType = getOverloadingType();
-            if (w.visitNodeField("overloadingType", temp_overloadingType)) {
-                if (temp_overloadingType.isNone()) {
-                    w.visitEmptyOption(temp_overloadingType);
+            Option<Overloading> temp_overloading = getOverloading();
+            if (w.visitNodeField("overloading", temp_overloading)) {
+                if (temp_overloading.isNone()) {
+                    w.visitEmptyOption(temp_overloading);
                 }
-                else if (w.visitNonEmptyOption(temp_overloadingType)) {
-                    Type elt_temp_overloadingType = temp_overloadingType.unwrap();
-                    if (elt_temp_overloadingType == null) w.visitNull();
+                else if (w.visitNonEmptyOption(temp_overloading)) {
+                    Overloading elt_temp_overloading = temp_overloading.unwrap();
+                    if (elt_temp_overloading == null) w.visitNull();
                     else {
-                        elt_temp_overloadingType.walk(w);
+                        elt_temp_overloading.walk(w);
                     }
-                    w.endNonEmptyOption(temp_overloadingType);
+                    w.endNonEmptyOption(temp_overloading);
                 }
-                w.endNodeField("overloadingType", temp_overloadingType);
+                w.endNodeField("overloading", temp_overloading);
             }
-            Option<Type> temp_overloadingSchema = getOverloadingSchema();
-            if (w.visitNodeField("overloadingSchema", temp_overloadingSchema)) {
-                if (temp_overloadingSchema.isNone()) {
-                    w.visitEmptyOption(temp_overloadingSchema);
-                }
-                else if (w.visitNonEmptyOption(temp_overloadingSchema)) {
-                    Type elt_temp_overloadingSchema = temp_overloadingSchema.unwrap();
-                    if (elt_temp_overloadingSchema == null) w.visitNull();
-                    else {
-                        elt_temp_overloadingSchema.walk(w);
-                    }
-                    w.endNonEmptyOption(temp_overloadingSchema);
-                }
-                w.endNodeField("overloadingSchema", temp_overloadingSchema);
-            }
-            w.endNode(this, "MethodInvocation", 7);
+            w.endNode(this, "MethodInvocation", 6);
         }
     }
 

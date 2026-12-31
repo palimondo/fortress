@@ -1,0 +1,47 @@
+(* The value of a clause that is of two types at once, a name that a typecase narrows or an overloaded function, is one of the types of the whole typecase, try or label (typecase.tex, section "Typecase Expressions"; types-vals-vars.tex, "Intersection and Union Types"). *)
+component TypecaseNameOfTwoTypesInUnion
+export Executable
+
+trait Named
+  name(): String
+end
+trait Counted
+  count(): ZZ32
+end
+object Both extends { Named, Counted }
+  name(): String = "both"
+  count(): ZZ32 = 2
+end
+object OnlyNamed extends Named
+  name(): String = "named"
+end
+object OnlyCounted extends Counted
+  count(): ZZ32 = 22
+end
+
+counted(x: Named): Counted = typecase x of
+    c: Counted => c
+    else => OnlyCounted
+  end
+
+text(x: ZZ32): (ZZ32, String) = (x, "n")
+text(x: Any): (Any, Any) = ("any", x)
+
+chosen(): ZZ32 -> (Any, Any) = try
+    text
+  catch e
+    FailCalled => fn (z: ZZ32): (ZZ32, ZZ32) => (z, z)
+  end
+
+run(): () = do
+    assert(counted(Both).count(), 2, "the narrowed name")
+    assert(counted(OnlyNamed).count(), 22, "the else clause")
+    (a, b) = (chosen())(3)
+    assert(typecase b of
+        s: String => s
+        else => "?"
+      end, "n", "an overloaded function beside a function expression")
+    println("PASS")
+  end
+
+end

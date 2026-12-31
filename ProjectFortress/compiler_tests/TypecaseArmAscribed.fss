@@ -1,0 +1,108 @@
+(* A clause of a typecase whose value is ascribed a wider type leaves it at that type, wherever the ascription stands in the clause, so a pair can be taken apart and a function called (type-annotation.tex, section "Type Ascription"; typecase.tex, section "Typecase Expressions"). *)
+component TypecaseArmAscribed
+export Executable
+
+trait Shape
+    name(): String
+end
+object Disc extends Shape
+    name(): String = "disc"
+end
+
+plain(o: Any): (Shape, Any) = typecase o of
+    String => (Disc, 1) typed (Shape, Any)
+    else => throw FailCalled("no string")
+  end
+
+pairOf(k: ZZ32): (Disc, ZZ32) = (Disc, k)
+adder(k: ZZ32): Any -> ZZ32 = fn (x: Any): ZZ32 => k + 1
+
+ofCall(o: Any): (Shape, Any) = typecase o of
+    String => (pairOf typed (ZZ32 -> (Shape, Any)))(6)
+    else => throw FailCalled("no string")
+  end
+
+ofCallInBlock(o: Any): ZZ32 -> Any = typecase o of
+    String => do
+        ignore(1)
+        (adder typed (ZZ32 -> (ZZ32 -> Any)))(7)
+      end
+    else => throw FailCalled("no string")
+  end
+
+nested(o: Any, way: ZZ32): (Shape, Any) = typecase o of
+    String => do
+        first(): ZZ32 = 1
+        k = way
+        if way = 1 then
+          (Disc, k) typed (Shape, Any)
+        elif way = 2 then
+          atomic do
+            ignore(k)
+            (Disc, k) typed (Shape, Any)
+          end
+        elif way = 3 then
+          try (Disc, k) typed (Shape, Any)
+          catch e
+            FailCalled => (Disc, first()) typed (Shape, Any)
+          end
+        elif way = 4 then
+          label out
+            if k = 4 then exit out with ((Disc, k) typed (Shape, Any)) end
+            (Disc, first()) typed (Shape, Any)
+          end out
+        else
+          case k of
+            5 => (Disc, k) typed (Shape, Any)
+            else => (Disc, first()) typed (Shape, Any)
+          end
+        end
+      end
+    else => throw FailCalled("no string")
+  end
+
+one(x: Any): ZZ32 = 1
+
+trait Low[\T extends Low[\T\]\]
+    below(other: T): Boolean
+    lower(other: T): T = typecase other.below(self) of
+        b: Boolean => if b then other else (self typed T) end
+        else => self typed T
+      end
+end
+object Num(k: ZZ32) extends Low[\Num\]
+    below(other: Num): Boolean = self.k < other.k
+end
+
+taken(p: (Shape, Any)): String = do
+    (s, n) = p
+    s.name() || (typecase n of
+        k: ZZ32 => k.asString
+        else => "?"
+      end)
+  end
+
+run(): () = do
+    assert(taken(plain("a")), "disc1", "a clause of the ascription alone")
+    assert(taken(ofCall("a")), "disc6", "a call of a function ascribed a wider result")
+    assert(typecase (ofCallInBlock("a"))(3) of
+        k: ZZ32 => k
+        else => 0
+      end, 8, "a function that such a call at the end of a block answers")
+    for way <- seq(1:5) do
+      assert(taken(nested("a", way)), "disc" || way.asString, "an ascription inside the clause")
+    end
+    o: Any = "a"
+    called = (typecase o of
+        String => one typed (ZZ32 -> Any)
+        else => throw FailCalled("no string")
+      end)(3)
+    assert(typecase called of
+        k: ZZ32 => k
+        else => 0
+      end, 1, "a function that the typecase answers")
+    assert(Num(3).lower(Num(4)).k, 3, "self at its own type parameter")
+    println("PASS")
+  end
+
+end

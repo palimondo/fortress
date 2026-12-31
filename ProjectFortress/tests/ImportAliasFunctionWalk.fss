@@ -1,0 +1,13 @@
+(* The alias that an import statement gives a function, or an object with parameters, is applied as what it stands for (components/source-code.tex, section "Import Statements"). *)
+component ImportAliasFunctionWalk
+import LibraryNamesOwnApi.{ Lone, said => told, Counted => Numbered }
+export Executable
+
+run(): () = do
+    n: ZZ32 = 3
+    m: Numbered = Numbered(n)
+    assert(told(Lone), "lone", "a function by its alias")
+    assert(m.n, 3, "an object with parameters by its alias")
+end
+
+end

@@ -1,0 +1,10 @@
+component MethodTwoNumerals
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+object O
+  m[\U extends Any\](x: U): String = "U"
+end
+run(): () = println(O.m(1, 2))
+end

@@ -1,0 +1,10 @@
+(* An object expression's method calls another method that the expression alone declares. Walk prints 'v: 3'; the compiled checker refuses the call, and with the result type of foo left out it stops in the check of the tree. *)
+component ObjectExpressionOwnMethod
+export Executable
+trait Tw callFoo(): String end
+mk(): Tw = object extends Tw
+    foo(x: ZZ32): ZZ32 = 3
+    callFoo(): String = "v: " foo(3)
+  end
+run(): () = println(mk().callFoo())
+end

@@ -184,7 +184,7 @@ So under a covariant parameter, `C[\ZZ32\]` has one instance below it: itself. A
 - **Elsewhere:** the general entry on the stem's interface. The result is cast to the call's static type by `generalizedCastTo`, which already makes a tuple again and wraps an arrow.
 - **The general entry's descriptor** is the method's own with each varying parameter read as `Any`, flattened as any other. A position that names no varying parameter keeps its slots, so `get(i: ZZ32): S` takes a bare `int`, and a method that names none has its ordinary entries on the stem's interface. That is the case of the sign-refined numbers (P-80): in the probe `Q3Phantom`, no method names a flag, so nothing there would box because of variance.
 - **A trait with an invariant parameter beside,** as `M[\K, covariant V\]`, has one such interface for each `K`.
-- **The body stands in each object's class,** as every inherited method does (F-372). It is a bridge from a wider declared result to a narrower one. The code generator writes such bridges today (F-455), but only between two trait types, never to the class's own static parameter: a generic object whose `item(): S` defines an inherited `item(): Any` dies at the call, `AbstractMethodError`, where a plain object at `ZZ32` runs (`NarrowAtParameter`; R-1623; `narrowsReturnType`, `CodeGen.java:1534-1545`). That gap is a defect without variance too, and the general entry is the same bridge. `StemByHand` goes round it by a getter of another name.
+- **The body stands in each object's class,** as every inherited method does (F-455). It is a bridge from a wider declared result to a narrower one. The code generator writes such bridges today: by the plan of its methods, a class answers at the wider result too, also where the narrower one is the class's own static parameter (F-455; `compiler_tests/ResultNarrowedToStaticParameter`). The general entry is the same bridge. `StemByHand` was written before that and goes round it by a getter of another name.
 - **It is no default method of the interface.** Document 1 gives none (Q11), and variance adds a reason: an object below two instances would inherit two defaults, and the JVM refuses the call: "Conflicting default methods: CDog.itemV Stem.itemV CAnimal.itemV" (`JvmShapes`).
 - **Functional methods and generic methods** reach the body through a forwarder and a finder of their own, which make the same choice (by reading).
 - **In a template,** `c.item` for `c: C[\T\]` is exact at `T := ZZ32` and general at `T := Animal`. The loader chooses as it stamps, at the place where it already reads the owner's translation data (section 2.3).
@@ -212,11 +212,11 @@ P-62 stands: future work. No rung of `00-rungs.md` waits for it. All sizes are e
 | piece | content | after | size |
 |---|---|---|---|
 | V1, the checker | exclusion by variance (R-850); the modifier refused on anything but a trait's type parameter (R-1620); the `extends` clause's places (R-1621); the error list that leaks into the next component (R-1607) | nothing. R-1620 alone goes before C2a | 1; R-1620 alone 0.25 |
-| V2, the run time | the mark in the translation data; the stem's interface and the general entries, with R-1623's bridge; the tests, casts and calls, R-1622 among them | NC; L3a, whose entries it stands beside | 1.5 |
+| V2, the run time | the mark in the translation data; the stem's interface and the general entries, each a bridge as the plan of a class's methods writes it (F-455); the tests, casts and calls, R-1622 among them | NC; L3a, whose entries it stands beside | 1.5 |
 | V3, dispatch | the marks in the arms; the instance under the call's static type, which closes R-538 | C3 | 1 |
 | V4, walk | the subtype test and the instance | V1 | 1 |
 
-R-538, R-1622 and R-1623 are owed without variance too. R-538 is V3's larger half and can go right after C3.
+R-538 and R-1622 are owed without variance too. R-538 is V3's larger half and can go right after C3.
 
 ## 7. What each coming rung must do, or leave open
 
@@ -278,5 +278,5 @@ These sentences are now in documents 00 to 03, fitted to their text. Document 04
 ## Sources
 
 - **The team's:** `Documentation/Specification/Prose/Language/types.tick`; `Papers/Variance/` (`lang.tex`, `motiv.tex`, `resolve.tex`) and `research/extracts/ParkPOPL2019-extract.md`; `Papers/Implementation/TypeMapping.tex`, `MethodMapping.tex`; `Papers/RuntimeInstantiation/`, the notes of 2012-6-15 and 2012-7-12; `Papers/Welterweight/dispatch.tick`; `Papers/Types/journal/justificationOfRTR.tex:499-566`; `Specification/appendices/future.tex:28-44`.
-- **POSITIONS:** P-25, P-26, P-48, P-60, P-62, P-80, P-168, P-190 to P-193, P-198, P-199. **FACTS:** F-18, F-45, F-136, F-372, F-376, F-455, F-521, F-537. **Rows:** R-404, R-538, R-850, R-851, R-1422, R-1607, R-1620, R-1621, R-1622, R-1623.
+- **POSITIONS:** P-25, P-26, P-48, P-60, P-62, P-80, P-168, P-190 to P-193, P-198, P-199. **FACTS:** F-18, F-45, F-136, F-376, F-455, F-521, F-537. **Rows:** R-404, R-538, R-850, R-851, R-1422, R-1607, R-1620, R-1621, R-1622, R-1623.
 - **Reviews:** `reviews/items-685-689-690-2026-12-20.md`, section 4, and its Fable read, section 3; `reviews/representation-design-types-2026-12-22.md`, section 6; `reviews/architecture-debt-2026-12-22/RANKED.md`; `reviews/popl2019-rules-map.md`; the probe `Q3Phantom` (`reviews/flattening-questions-ways/`, in the history before `84aef6a4f`).

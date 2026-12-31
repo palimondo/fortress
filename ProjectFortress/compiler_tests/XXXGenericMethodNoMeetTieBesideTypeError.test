@@ -1,3 +1,4 @@
 tests=GenericMethodNoMeetTieBesideTypeError
 compile
-compile_err_contains=Ambiguous method invocation Both.tb
+compile_err_contains=Invalid overloading of tb in object Both
+compile_err_does_not_contain=Ambiguous method invocation Both.tb

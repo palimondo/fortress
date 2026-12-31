@@ -1,0 +1,24 @@
+(* Atomic blocks, exits and tries beside waiting values in a parallel loop. The compiled path prints what walk prints. *)
+component SkAtom
+export Executable
+object Boom(code: ZZ32) extends CheckedException end
+two(a: ZZ32, b: ZZ32): ZZ32 = a + b
+var cnt: ZZ32 = 0
+var par: (ZZ32, ZZ32) = (0, 0)
+object Acc(var n: ZZ32)
+  bump(k: ZZ32): ZZ32 = two(k, atomic do n := n + 1; self.n end)
+end
+run(): () = do
+    acc = Acc(0)
+    var loc: ZZ32 = 0
+    for i <- 0#400 do
+        x = two(i, atomic do cnt := cnt + 1; cnt end)
+        y = two(i, try atomic do cnt := cnt + 1; if (i REM 7) = 0 then throw Boom(1) end; cnt end catch e Boom => 0 end)
+        z = two(acc.bump(i), label out atomic do if (i REM 2) = 0 then loc := loc + 1; exit out with 5 end; loc := loc + 2; 3 end end out)
+        atomic do (a, b) = par; par := (a + 1, two(b, try (if i > 200 then throw Boom(1) else 1 end) catch e Boom => e.code + 1 end)) end
+    end
+    (a, b) = par
+    println("" || cnt || " " || acc.n || " " || loc || " " || a || " " || b)
+    println("PASS")
+  end
+end

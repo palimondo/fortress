@@ -1,4 +1,4 @@
-(* On the compiled path, a program's own trait named Char is read by its simple name as the library's character type: a declaration over it bound to an int helper is refused through the character transfer, whose type the message names. *)
+(* On the compiled path, a program's own trait named Char is no character of the library: a declaration over it bound to an int helper is refused at the declaration, naming the parameter. *)
 component XXXNativeHelperOwnCharCompiled
 export Executable
 

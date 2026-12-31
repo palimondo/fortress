@@ -1,0 +1,18 @@
+(* A call's numerals reach, by their own conversions, a varargs declaration whose expansion is more specific than the declaration that their defaults fit (conversions-coercions.tex, section "Applicability with Coercion"). *)
+component NumeralReachesVarargsWalk
+export Executable
+
+f(xs: NN32...): String = "nn32s"
+f(a: Any, b: Any): String = "anys"
+
+run(): () = do
+    z: ZZ32 = 1
+    assert(f(1, 2), "nn32s", "two numerals")
+    assert(f(1), "nn32s", "one numeral")
+    assert(f(1, 2, 3), "nn32s", "three numerals")
+    assert(f(1, 4294967296), "anys", "a numeral beyond NN32 beside one within it")
+    assert(f(z, z), "anys", "two ZZ32 values do not convert to reach it")
+    assert(f(z, 2), "anys", "nor does a ZZ32 value beside a numeral")
+end
+
+end

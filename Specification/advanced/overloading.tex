@@ -334,7 +334,7 @@ Where a trait with static parameters stands between two traits with
 not equal to a named type (\secref{internal-types}), and only declarations that
 together cover it can disambiguate them.
 The coverage is a judgement of the overloading rules alone: it makes no type a
-subtype of another (row~492 of the revival's gap ledger).}
+subtype of another.}
 
 Recall that $\Ps \inter \Qs$ is the intersection of types $\Ps$ and $\Qs$
 as defined in \secref{internal-types}.
@@ -635,15 +635,7 @@ Kilpatrick, Luchangco, Ryu, Chase, and Steele, ``Type Checking Modular Multiple
 Dispatch with Parametric Polymorphism and Multiple Inheritance'', OOPSLA 2011),
 which the compiled type checker applies, with its Return Type Rule checked over
 every instance of the less specific declaration; the pair refused above has the
-shape of that paper's own example, which the compiled path used to accept and
-then fail to verify.
-The interpreter runs the pair allowed above, reading two declarations with
-static parameters on their declared domains, each over its own instances, where
-no pair of their parameter types excludes each other; the compiled code
-generator fails on it, since its two static parameters share a name (row~1212 of
-the revival's gap ledger), runs it where they do not, and fails on declarations
-with static parameters none of which is less specific than every other
-(row~537).
+shape of that paper's own example.
 The compiled implementation adds one restriction that is not a rule of the
 language.
 When one declaration with static parameters is more specific than another that
@@ -651,8 +643,7 @@ declares as many static parameters of its own, the two must declare them of the
 same kinds, position by position, and the return type of the more specific one
 must be a subtype of the other's when their static parameters are identified
 position by position; for its code generator hands the static arguments that a call writes,
-by position, to whichever declaration the call dispatches to (row~398 of the
-revival's gap ledger).
+by position, to whichever declaration the call dispatches to.
 So it refuses this override, whose return type names its static parameters in
 the other order, where \TYP{Pr} is an object with two type parameters:
 %trait Maker
@@ -730,7 +721,4 @@ them, and the call's type is the intersection of their return types, which the
 Return Type Rule makes sound for declarations without static parameters.
 For declarations with static parameters one instance would have to meet every
 one of those return types at once, and the type of such a call is not yet
-given.
-The compiled type checker does not yet enforce across components that every
-value of a trait with a \KWD{comprises} clause is a value of one of its listed
-types (row~487 of the revival's gap ledger), which the proof assumes.}
+given.}

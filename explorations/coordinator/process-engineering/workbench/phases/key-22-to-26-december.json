@@ -1,0 +1,14 @@
+{
+ "about": "What the lens phases has to find in the talk of 22 to 26 December 2026, written on 31 December before any reader had read. The rounds are those of process-engineering/kaizen-timeline-2026-12-31/evidence/phases.md, 15 and 16, by a worker that did not know of this lens. The turns of the building work are the coordinator's, from HELD.md, PLAN.md and POSITIONS (P-207), each with the message of the curator's in which it was said.",
+ "way": [
+  {"name": "the batch rebuilt, the talk marked, the skills rewritten", "from": "2026-12-22", "to": "2026-12-25", "triggers": ["48d18d5b-455e", "f3407786-bef9", "266258b7-a8b0", "c787ed5c-5b78", "557e683b-e01a"], "measures": ["e26f6a9bd4", "91fccf8516"], "came back": ["cabfc859-0949"]},
+  {"name": "why the record grows", "from": "2026-12-25", "triggers": ["767c4f86-a7a9"], "came back": []}
+ ],
+ "work": [
+  {"turn": "climb batch 42 closes after run 4, and what is left is a list for the next planning", "message": "48d18d5b-455e"},
+  {"turn": "the next batch is trimmed to a small one of obvious fixes, over night", "message": "ee96fb5e-f278"},
+  {"turn": "climb batch 44's content is approved: the clean-up of the compiler before the unboxing", "message": "ae92940e-b602"},
+  {"turn": "the improvements of the process come before the next climb batch", "message": "4c0282d9-c0be"},
+  {"turn": "the next run is the probe session's finished pieces, alone", "message": "11376f5b-c1ef"}
+ ]
+}

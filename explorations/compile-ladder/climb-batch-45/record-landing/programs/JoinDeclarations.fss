@@ -1,0 +1,22 @@
+(* An `if` of numerals as the argument of an overloaded function: one declaration within the numerals' reach (one, p), or one below the other (f, h). *)
+component JoinDeclarations
+export Executable
+
+one(x: ZZ32): String = "ZZ32"
+one(x: String): String = "String"
+p(x: (ZZ32, ZZ32)): String = "pair of ZZ32"
+p(x: String): String = "String"
+f(x: ZZ32): String = "ZZ32"
+f(x: Any): String = "Any"
+h(x: NN32): String = "NN32"
+h(x: Any): String = "Any"
+
+run(): () = do
+    k: ZZ32 = 1
+    println("one " one(if k = 1 then 1 else 3 end))
+    println("p " p(if k = 1 then (1, 2) else (3, 4) end))
+    println("f " f(if k = 1 then 1 else 3 end))
+    println("h " h(if k = 1 then 1 else 3 end))
+end
+
+end

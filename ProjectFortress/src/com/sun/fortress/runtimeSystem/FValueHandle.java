@@ -11,13 +11,13 @@
 
 package com.sun.fortress.runtimeSystem;
 
-import com.sun.fortress.compiler.codegen.CodeGenMethodVisitor;
 import com.sun.fortress.compiler.runtimeValues.FValue;
 
+import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 public abstract class FValueHandle {
-    CodeGenMethodVisitor mv;
+    MethodVisitor mv;
     public void checkValue(FValue val) {
         mv.visitLdcInsn(val);
         mv.visitMethodInsn(Opcodes.INVOKESTATIC,
@@ -26,7 +26,7 @@ public abstract class FValueHandle {
                            "(Lcom.sun.fortress.compiler.runtimeValues.FValue;Lcom.sun.fortress.compiler.runtimeValues.FValue;)()");
     }
 
-    public FValueHandle(CodeGenMethodVisitor mv) {
+    public FValueHandle(MethodVisitor mv) {
         this.mv = mv;
     }
 
@@ -38,7 +38,7 @@ public abstract class FValueHandle {
             super.checkValue(val);
         }
 
-        LocalFValueHandle(CodeGenMethodVisitor mv, int offset) {
+        LocalFValueHandle(MethodVisitor mv, int offset) {
             super(mv);
             this.offset = offset;
         }
@@ -57,7 +57,7 @@ public abstract class FValueHandle {
             super.checkValue(val);
         }
         
-        FieldFValueHandle(CodeGenMethodVisitor mv, Object obj, 
+        FieldFValueHandle(MethodVisitor mv, Object obj, 
                           String packageAndClassName, String objectFieldName, 
                           String classDesc) {
             super(mv);

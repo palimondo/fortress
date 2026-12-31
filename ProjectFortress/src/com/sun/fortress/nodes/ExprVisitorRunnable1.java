@@ -147,6 +147,9 @@ public abstract class ExprVisitorRunnable1 implements edu.rice.cs.plt.lambda.Run
     /** Process an instance of _RewriteFnApp. */
     public abstract void for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public abstract void forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public abstract void forOpExpr(OpExpr that);
 
@@ -332,6 +335,9 @@ public abstract class ExprVisitorRunnable1 implements edu.rice.cs.plt.lambda.Run
 
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public abstract void for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
+
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public abstract void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
 
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public abstract void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
@@ -525,6 +531,9 @@ public abstract class ExprVisitorRunnable1 implements edu.rice.cs.plt.lambda.Run
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public abstract void for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public abstract void for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public abstract void for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -716,6 +725,9 @@ public abstract class ExprVisitorRunnable1 implements edu.rice.cs.plt.lambda.Run
 
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public abstract void forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
+
+    /** Process an instance of TemplateGapNativeOperation. */
+    public abstract void forTemplateGapNativeOperation(TemplateGapNativeOperation that);
 
     /** Process an instance of TemplateGapOpExpr. */
     public abstract void forTemplateGapOpExpr(TemplateGapOpExpr that);

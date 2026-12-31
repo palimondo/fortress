@@ -304,7 +304,7 @@ object IndexBuilder {
 
     for (decl <- NU.getDecls(ast)) {
       decl match {
-        case d:VarDecl => buildTraitFields(d, ast, getters, setters)
+        case d:VarDecl => buildTraitFields(d, ast, apiName, getters, setters)
         case d:PropertyDecl => NI.nyi; ()
         case _ =>
       }
@@ -351,7 +351,7 @@ object IndexBuilder {
     for (decl <- NU.getDecls(ast)) {
       decl match {
         case d:VarDecl =>
-          buildFields(d, ast, fields, getters, setters)
+          buildFields(d, ast, apiName, fields, getters, setters)
           if (d.getInit.isSome) initializers.add(d)
         case d:PropertyDecl => NI.nyi; ()
         case _ =>
@@ -363,9 +363,9 @@ object IndexBuilder {
           val paramName = p.getName
           fields.put(paramName, new JavaParamVariable(p))
           if (NU.declaresGetter(p))
-              getters.putIfAbsent(paramName, new JavaFieldGetterMethod(p, ast))
+              getters.putIfAbsent(paramName, new JavaFieldGetterMethod(p, ast, apiName))
           if (NU.declaresSetter(p))
-              setters.putIfAbsent(paramName, new JavaFieldSetterMethod(p, ast))
+              setters.putIfAbsent(paramName, new JavaFieldSetterMethod(p, ast, apiName))
         }
         val c = new JavaConstructor(name, NU.getStaticParams(ast),
                                     NU.getParams(ast), NU.getThrowsClause(ast),
@@ -396,14 +396,15 @@ object IndexBuilder {
    * its place (traits.tex, "Abstract Field Declarations").
    */
   private def buildTraitFields(ast: VarDecl, traitDecl: TraitObjectDecl,
+                               apiName: Option[APIName],
                                getters: JavaMap[Id, JavaFieldGetterMethod],
                                setters: JavaMap[Id, JavaFieldSetterMethod]) =
     for (b <- ast.getLhs) {
       val name = b.getName
       if (NU.declaresGetter(b))
-        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl, apiName))
       if (NU.declaresSetter(b))
-        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl, apiName))
     }
 
   /**
@@ -411,6 +412,7 @@ object IndexBuilder {
    * getters and setters, as buildTraitFields does.
    */
   private def buildFields(ast: VarDecl, traitDecl: TraitObjectDecl,
+                          apiName: Option[APIName],
                           fields: JavaMap[Id, Variable],
                           getters: JavaMap[Id, JavaFieldGetterMethod],
                           setters: JavaMap[Id, JavaFieldSetterMethod]) =
@@ -418,9 +420,9 @@ object IndexBuilder {
       val name = b.getName
       fields.put(name, new JavaDeclaredVariable(b, ast))
       if (NU.declaresGetter(b))
-        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl, apiName))
       if (NU.declaresSetter(b))
-        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl, apiName))
     }
 
   /**
@@ -485,14 +487,14 @@ object IndexBuilder {
       name match {
         case id:Id =>
           if ( !getters.keySet.contains(id) )
-            getters.put(id, new JavaFieldGetterMethod(ast, traitDecl))
+            getters.put(id, new JavaFieldGetterMethod(ast, traitDecl, apiName))
         case _ => // Checked by ExprDisambiguator.
       }
     } else if (mods.isSetter) {
       name match {
         case id:Id =>
           if ( !setters.keySet.contains(id) )
-            setters.put(id, new JavaFieldSetterMethod(ast, traitDecl))
+            setters.put(id, new JavaFieldSetterMethod(ast, traitDecl, apiName))
         case _ => // Checked by ExprDisambiguator.
       }
     } else {
@@ -541,9 +543,9 @@ object IndexBuilder {
         // In this case, we must have a subscripting operator method declaration
         // or a subscripted assignment operator method declaration. See F 1.0 beta Section 34.
         // TODO: Check that we are handling this case correctly!
-        dottedMethods.add(name, new JavaDeclaredMethod(ast, traitDecl))
+        dottedMethods.add(name, new JavaDeclaredMethod(ast, traitDecl, apiName))
       } else { // ! functional && ! operator
-        dottedMethods.add(name, new JavaDeclaredMethod(ast, traitDecl))
+        dottedMethods.add(name, new JavaDeclaredMethod(ast, traitDecl, apiName))
       }
     }
   }

@@ -1,0 +1,5 @@
+# A method inherited through the conditional parent of a later supertrait runs.
+tests=LaterSupertraitConditionalParent
+link
+run
+run_out_contains=PASS

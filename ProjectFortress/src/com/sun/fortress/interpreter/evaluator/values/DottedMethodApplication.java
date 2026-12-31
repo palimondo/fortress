@@ -284,6 +284,11 @@ public final class DottedMethodApplication extends Fcn {
         // Do nothing.
     }
 
+    @Override
+    protected List<FValue> conditionallyUnwrapTupledArgs(List<FValue> args) {
+        return ((Fcn) cl).conditionallyUnwrapTupledArgs(args);
+    }
+
     public FValue applyInnerPossiblyGeneric(List<FValue> args) {
         return instanceFor(cl, args).applyMethod(self, args);
     }

@@ -26,18 +26,21 @@
 #
 # Each program's output goes to <work-dir>/<name>.txt: the machine line (machine.sh), then each command's output under a line
 # "== <step>", then one line in mg-run.sh's form, which the script also prints as each program ends:
-#   rc=0 secs=48 MicroGptFlatQuick link=0 total=31 step2=59ms threads=1 load=4.10 jvms-beside=0 | <host> | <last landing>
+#   rc=0 secs=48 MicroGptFlatQuick link=0 total=31 threads=1 load=4.10 jvms-beside=0 | <host> | <last landing>
 # rc is the run's exit, or the build's where the build failed and nothing ran; link is the build's exit (C5's three compiles, then
-# the link; the first that fails stops it); secs from the build's start to the run's end; total and step2 the program's own total
-# and the ms of its second timed step; then the 1-minute load and the JVMs already running at the program's start, the host
-# (model name, MHz, family, model, boot, as mg-run.sh writes it) and the last landing's line for the program.  Where the program
+# the link; the first that fails stops it); secs from the build's start to the run's end; total the program's own; then the
+# 1-minute load and the JVMs already running at the program's start, the host (model name, MHz, family, model, boot, as mg-run.sh
+# writes it) and the last landing's line for the program.  Where the program
 # does not pass, a last segment "| wall: <text>" gives the failing step's first message line: for a failed build, the checker's
 # or the code generator's first line, with the line after it where that first line is only a place; for a run, its first line
 # that holds FAIL, Exception or Error; or that a step timed out.  So a wall reads by its first error.
+# The time of one training step is not in the line, as it is in mg-run.sh's.  It is some 0.2 s, in a JVM that still warms up
+# (FACTS, F-488).  At the lowest share of the processors, beside the suites, it shows only when the program had its turn: the two
+# gates of climb batch 45 ran the same class files, and C4's second step took 933 and 203 ms.
 # The last landing's line is read from the last landed gate's summary.txt (last_landed_summary, gate-functions.sh; MG_LAST=<file>
 # names another, and a name of no file means none), from its "# microgpt-compiled rc=" lines, which the commit stage appends from
-# these files; at the first landing that has none, the line says "no line for <program>".  The ratio of the secs (and of step2)
-# is printed only on the same CPU model name, family and model number and the same threads; "SLOWER" marks a program whose secs
+# these files; at the first landing that has none, the line says "no line for <program>".  The ratio of the secs is
+# printed only on the same CPU model name, family and model number and the same threads; "SLOWER" marks a program whose secs
 # are twice its last or more there.  Both report, and change no exit.  No text of the line but its first field writes "rc=", since
 # the batch script reads "rc=" and a digit other than 0 as a failed program.
 # MG_TREE=<a built tree> runs that tree's bin/fortress on that tree's programs, and reads its landed summaries, in place of the tree
@@ -75,24 +78,23 @@ last_line () {
     }' "$LAST"
 }
 
-# compare <program> <secs> <step2>: the last landing's line for the program, and the ratio where the host and threads match.
+# compare <program> <secs>: the last landing's line for the program, and the ratio where the host and threads match.
 compare () {
-  local l f h was ws wst wth wrc
+  local l f h was ws wth wrc
   [ -f "$LAST" ] || { echo "last landing: no landed gate summary to read${LAST:+ ($LAST)} | no ratio"; return; }
   l=$(last_line "$1")
   [ -n "$l" ] || { echo "last landing ($LANDING): no line for $1 | no ratio"; return; }
-  f=${l%% | *}; ws=$(kv "$f" secs); wst=$(kv "$f" step2); wth=$(kv "$f" threads); wrc=$(kv "$f" rc)
+  f=${l%% | *}; ws=$(kv "$f" secs); wth=$(kv "$f" threads); wrc=$(kv "$f" rc)
   case $l in *' | '*) h=${l#* | }; h=${h%% | *} ;; *) h= ;; esac
-  was="last landing ($LANDING): secs=$ws${wst:+ step2=$wst}${wth:+ threads=$wth}"
+  was="last landing ($LANDING): secs=$ws${wth:+ threads=$wth}"
   [ "$wrc" = 0 ] || { echo "$was, failed there (exit $wrc) | no ratio"; return; }
   [ -n "$h" ] || { echo "$was, its line names no host | no ratio"; return; }
   was="$was on $h"
   [ -n "$(hostkey "$h")" ] && [ "$(hostkey "$h")" = "$(hostkey "$HOST")" ] || { echo "$was | host differs: no ratio"; return; }
   [ "$wth" = "$FORTRESS_THREADS" ] || { echo "$was | threads differ: no ratio"; return; }
-  awk -v was="$was" -v s="$2" -v ws="$ws" -v st="$3" -v wst="$wst" 'BEGIN {
+  awk -v was="$was" -v s="$2" -v ws="$ws" 'BEGIN {
     if (ws + 0 <= 0) { print was " | same host: no ratio"; exit }
     r = "same host: x" sprintf("%.2f", s / ws) " secs"
-    if (st + 0 > 0 && wst + 0 > 0) r = r ", x" sprintf("%.2f", st / wst) " step2"
     if (s + 0 >= 2 * ws) r = r " | SLOWER: twice its last time or more"
     print was " | " r }'
 }
@@ -121,7 +123,7 @@ fi
 
 # prog <program> <layout: c4|apl|c5> <compiles...>: one program laid out, built and run, and its line.
 prog () {
-  local t=$1 k=$2 R C T S o load jv start lrc=0 rc fail= secs total step2 ms wall line s g
+  local t=$1 k=$2 R C T S o load jv start lrc=0 rc fail= secs total wall line s g
   shift 2
   o="$W/$t.txt"; O+=("$o")
   R=$(mktemp -d "$W/run-$t-XXXX"); C="$R/caches"; T="$R/tmp"; mkdir -p "$T"   # a fresh folder per run; nothing is deleted
@@ -153,7 +155,6 @@ prog () {
   secs=$(( $(date +%s) - start ))
   rm -rf "$T"/fortress*rats 2>/dev/null
   total=$(sed -n 's/^total \([0-9]*\) s$/\1/p' "$o" | tail -1)
-  step2=$(sed -n 's/^batch 1 step 2 loss .*(\([0-9]*\) ms): .*/\1/p' "$o" | head -1); ms=${step2:+${step2}ms}
   wall=
   if [ "$rc" = 0 ] && grep -q -- '-- ALL PASS' "$o"; then PASSED=$((PASSED + 1))
   elif [ -n "$fail" ]; then
@@ -162,7 +163,7 @@ prog () {
   elif [ "$rc" = 124 ] || [ "$rc" = 137 ]; then wall="run timed out after $LIMIT s"
   else wall="run: $(clean "$(run_error "$R/run.log")")"; [ "$wall" = "run: " ] && wall="run: exit $rc, no -- ALL PASS"
   fi
-  line="rc=$rc secs=$secs $t link=$lrc total=${total:--} step2=${ms:--} threads=$FORTRESS_THREADS load=$load jvms-beside=$jv | $HOST | $(compare "$t" "$secs" "$step2")${wall:+ | wall: $wall}"
+  line="rc=$rc secs=$secs $t link=$lrc total=${total:--} threads=$FORTRESS_THREADS load=$load jvms-beside=$jv | $HOST | $(compare "$t" "$secs")${wall:+ | wall: $wall}"
   echo "$line" >> "$o"; echo "$line"
 }
 

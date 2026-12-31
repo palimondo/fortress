@@ -1,0 +1,5 @@
+# A functional method narrowed at its result by a trait of another component than the one that declares and calls it.
+tests=FunctionalNarrowedOfImported
+link
+run
+run_out_contains=PASS

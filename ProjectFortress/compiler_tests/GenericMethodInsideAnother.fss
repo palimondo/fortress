@@ -1,0 +1,44 @@
+(* Two generic methods with as many static parameters, m[\X\](x: X) and m[\E\](x: Box[\E\]): a call that both take runs the one that takes boxes alone where the argument is a box, whatever its static type. *)
+component GenericMethodInsideAnother
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Box[\E extends Object\](v: E) end
+
+object Own
+    m[\X extends Object\](x: X): String = "any"
+    m[\E extends Object\](x: Box[\E\]): String = "a box"
+end
+
+trait Any1
+    m[\X extends Object\](x: X): String = "any"
+end
+trait Boxed extends Any1
+    m[\E extends Object\](x: Box[\E\]): String = "a box"
+end
+trait BoxedShape extends Boxed
+    m[\E extends Shape\](x: Box[\E\]): String = "a box of a shape"
+end
+object Listed extends Boxed end
+trait Other end
+object Later extends { Other, BoxedShape } end
+
+run(): () = do
+    s: Object = "s"
+    b: Object = Box[\ZZ32\](1)
+    c: Object = Box[\Shape\](Circle)
+    assert(Own.m(s), "any", "own, a string")
+    assert(Own.m(b), "a box", "own, a box")
+    assert(Own.m(Box[\ZZ32\](1)), "a box", "own, a box by its type")
+    l: Any1 = Listed
+    assert(l.m(s), "any", "inherited, a string")
+    assert(l.m(b), "a box", "inherited, a box")
+    k: Any1 = Later
+    assert(k.m(s), "any", "of three, a string")
+    assert(k.m(b), "a box", "of three, a box of a number")
+    assert(k.m(c), "a box of a shape", "of three, a box of a shape")
+    println("PASS")
+end
+
+end

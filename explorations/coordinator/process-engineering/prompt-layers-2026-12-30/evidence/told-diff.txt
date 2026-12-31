@@ -1,0 +1,229 @@
+# What told-diff.py printed on 30 December 2026: 58 runs, climb batches 9 to 46, 304 rung workers. Each line: a run against the run before it.
+# Three runs are kept only as the short message of a restart (29 October, 7 and 15 November) and one had a single rung (20 November). There 160 to 220 sentences seem to go and come back with the next run: no change of the text.
+10-02 21:38 wf_f747fd3e  4 rungs | lost 103 (15865 characters), new 116 (15873) | short list: lost 15, new 22,  7036 characters
+10-03 05:27 wf_d5ec6194  4 rungs | lost  42 ( 7865 characters), new  82 (13394) | short list: lost 12, new 15,  5123 characters
+10-08 23:42 wf_88561d30  4 rungs | lost 421 (51461 characters), new 127 (14546) | short list: lost 66, new 19, 11343 characters
+10-09 10:04 wf_7814a5bc  5 rungs | lost  32 ( 4078 characters), new  40 ( 5336) | short list: lost  3, new  2,   695 characters
+10-09 16:40 wf_33c4de68  5 rungs | lost  36 ( 4824 characters), new  37 ( 5143) | short list: lost  2, new  3,   695 characters
+10-14 00:52 wf_b9a8001b  5 rungs | lost  38 ( 4974 characters), new  45 ( 5241) | short list: lost  2, new  7,  1668 characters
+10-14 10:53 wf_34063069  4 rungs | lost  37 ( 4569 characters), new  34 ( 4798) | short list: lost  7, new  6,  2960 characters
+10-16 10:02 wf_46ebb338  6 rungs | lost  32 ( 4298 characters), new  33 ( 4663) | short list: lost  5, new  3,  1925 characters
+10-17 13:29 wf_3d858dc3  5 rungs | lost  29 ( 3836 characters), new  34 ( 4198) | short list: lost  3, new  7,  1487 characters
+10-18 00:46 wf_f345f475  3 rungs | lost  26 ( 3540 characters), new  27 ( 3454) | short list: lost  7, new  8,  1901 characters
+10-20 00:37 wf_2408885e  4 rungs | lost  32 ( 4012 characters), new  17 ( 2570) | short list: lost  7, new  3,  1760 characters
+10-20 07:07 wf_4cf8e3cb  2 rungs | lost  29 ( 3911 characters), new  25 ( 2863) | short list: lost  6, new  4,  1536 characters
+10-23 13:31 wf_225c8ddd  4 rungs | lost  27 ( 3066 characters), new  42 ( 5659) | short list: lost  5, new 14,  2367 characters
+10-23 20:05 wf_db1dda0a  3 rungs | lost  31 ( 3920 characters), new  19 ( 2344) | short list: lost  9, new  3,  1804 characters
+10-24 02:00 wf_5e692c7a  3 rungs | lost  27 ( 3516 characters), new  44 ( 4114) | short list: lost  7, new  2,  1327 characters
+10-29 22:13 wf_1a894dd6  4 rungs | lost 161 (17454 characters), new   4 (  364) | short list: lost 19, new  1,  2331 characters
+10-30 04:00 wf_a81f810e  4 rungs | lost   4 (  364 characters), new 162 (18224) | short list: lost  1, new 23,  3097 characters
+10-31 11:10 wf_fe6a0ece  7 rungs | lost  25 ( 2671 characters), new  40 ( 4555) | short list: lost  2, new  2,   274 characters
+11-02 23:03 wf_3d220d41  8 rungs | lost  31 ( 3403 characters), new  53 ( 4780) | short list: lost  0, new  2,   227 characters
+11-05 20:16 wf_d59166e9  4 rungs | lost  59 ( 4895 characters), new  31 ( 4246) | short list: lost  2, new  4,   909 characters
+11-07 06:35 wf_72601264  9 rungs | lost 171 (20915 characters), new   5 (  473) | short list: lost 27, new  1,  3760 characters
+11-08 02:32 wf_e14c1b80  7 rungs | lost   1 (  109 characters), new   0 (    0) | short list: lost  0, new  0,     0 characters
+11-09 01:23 wf_110667e0  6 rungs | lost   4 (  364 characters), new 217 (25872) | short list: lost  1, new 42,  5464 characters
+11-09 20:45 wf_ab289a6d  2 rungs | lost  68 ( 7399 characters), new  37 ( 4544) | short list: lost 12, new  4,  1961 characters
+11-10 08:40 wf_94bad6da  3 rungs | lost  35 ( 4375 characters), new  47 ( 4941) | short list: lost  4, new  5,  1551 characters
+11-15 23:25 wf_16f35394  9 rungs | lost 198 (23648 characters), new   0 (    0) | short list: lost 35, new  0,  5005 characters
+11-17 00:05 wf_dbc6b8c2  6 rungs | lost   0 (    0 characters), new 196 (23801) | short list: lost  0, new 35,  4824 characters
+11-17 06:54 wf_8ca4b98b  3 rungs | lost  40 ( 4652 characters), new  27 ( 2898) | short list: lost  4, new  1,   587 characters
+11-17 17:42 wf_6339efde  6 rungs | lost  25 ( 2744 characters), new  37 ( 4209) | short list: lost  1, new  3,   435 characters
+11-18 02:10 wf_1413c43f  5 rungs | lost  35 ( 4022 characters), new  34 ( 3541) | short list: lost  3, new  0,   287 characters
+11-20 14:49 wf_b2847bd4  5 rungs | lost  33 ( 3746 characters), new  45 ( 5060) | short list: lost  0, new  2,   428 characters
+11-20 22:04 wf_c13d405d  1 rungs | lost 206 (24359 characters), new   0 (    0) | short list: lost 33, new  0,  4817 characters
+11-23 09:59 wf_363d0bfa  5 rungs | lost   0 (    0 characters), new 196 (23716) | short list: lost  0, new 33,  4841 characters
+11-23 17:50 wf_63ab85b2  3 rungs | lost  30 ( 3129 characters), new  17 ( 1836) | short list: lost  2, new  0,   412 characters
+11-24 01:57 wf_5ccaf405  4 rungs | lost  19 ( 2119 characters), new  39 ( 4950) | short list: lost  1, new  7,  1666 characters
+11-29 17:58 wf_9048e092  4 rungs | lost  28 ( 3185 characters), new  21 ( 2473) | short list: lost  4, new  1,   661 characters
+11-29 23:15 wf_0d87741a  4 rungs | lost  26 ( 2510 characters), new  56 ( 5319) | short list: lost  1, new  3,   433 characters
+11-30 04:32 wf_aefc0d66  4 rungs | lost  36 ( 2980 characters), new  39 ( 3418) | short list: lost  2, new  2,   331 characters
+12-07 02:22 wf_69fd75ae  4 rungs | lost  39 ( 3491 characters), new  37 ( 3608) | short list: lost  1, new  5,   767 characters
+12-07 17:33 wf_cee35a67  4 rungs | lost  36 ( 3487 characters), new  33 ( 3449) | short list: lost  6, new  4,  1352 characters
+12-08 05:13 wf_5a58cec1  3 rungs | lost  32 ( 3389 characters), new  42 ( 5733) | short list: lost  4, new  9,  2122 characters
+12-08 23:04 wf_97c3708e  4 rungs | lost  47 ( 5819 characters), new  46 ( 4974) | short list: lost  8, new  3,  1661 characters
+12-09 08:07 wf_ae83d63a  4 rungs | lost  30 ( 3204 characters), new  29 ( 3633) | short list: lost  0, new  2,   412 characters
+12-09 18:21 wf_019fe180  4 rungs | lost  27 ( 3461 characters), new  20 ( 2673) | short list: lost  2, new  1,   648 characters
+12-10 02:47 wf_69e81c23  4 rungs | lost  21 ( 2860 characters), new  22 ( 3319) | short list: lost  1, new  1,   652 characters
+12-10 10:59 wf_41b156a4  4 rungs | lost  26 ( 3615 characters), new  31 ( 3706) | short list: lost  1, new  0,   416 characters
+12-10 21:58 wf_f91f033a  6 rungs | lost  34 ( 3929 characters), new  66 ( 9965) | short list: lost  0, new  7,  1801 characters
+12-12 01:21 wf_d5f7e44f  6 rungs | lost  72 (10336 characters), new  55 ( 6603) | short list: lost  7, new  6,  2901 characters
+12-18 14:21 wf_01a86230 11 rungs | lost  60 ( 6999 characters), new 111 (12679) | short list: lost  8, new 10,  2640 characters
+12-19 06:35 wf_e708c9eb  9 rungs | lost 102 (11906 characters), new  99 (11505) | short list: lost  7, new  9,  2122 characters
+12-19 21:26 wf_386b48df 11 rungs | lost  85 ( 9903 characters), new  89 (10383) | short list: lost  7, new  6,  1607 characters
+12-20 22:33 wf_89ba8236 11 rungs | lost  80 ( 9545 characters), new  74 ( 9630) | short list: lost  4, new  2,  1031 characters
+12-23 04:04 wf_e7c5453b  6 rungs | lost 111 (13304 characters), new  40 ( 3873) | short list: lost 11, new  6,  1839 characters
+12-23 21:30 wf_74279671  3 rungs | lost 216 (27723 characters), new 167 (14587) | short list: lost 40, new 16,  7370 characters
+12-24 03:08 wf_3cc86150 10 rungs | lost  45 ( 4203 characters), new  94 ( 9663) | short list: lost  2, new 10,  1508 characters
+12-24 16:14 wf_07d73956 13 rungs | lost  60 ( 6548 characters), new  71 ( 7930) | short list: lost  6, new  7,  1655 characters
+12-25 15:43 wf_8fd67083  9 rungs | lost 107 (11265 characters), new  98 ( 9295) | short list: lost 11, new  7,  1917 characters
+
+## The short list of wf_88561d30
+LOST
+- W makes walk refuse at load what the overloading chapter and the compiled checker refuse and walk loads today, a type that provides two overlapping functional methods with no declaration on their meet or covering it (row 544) and a single parameter written bounded by Any beside an overload (row 534), and give a type parameter that an argument bounds only from above that bound, never Bottom (row 588, Pavol's decision on the POPL 2019 paper's instance rule);
+- under P1's answer only, it also builds the F-bounded parameter nothing fixes as the judgement decides, the walk smoke test among it, and reads R10's demos.
+- Text a section marks with an answer applies only while that answer is written in the line.
+- for G, a team test line changed, a checker or walk edit, a site whose only repair is a checker change, a device that states an exclusion false of some library type, a repair that changes a value walk prints, a team declaration removed, and a declaration of N's sections;
+- for N, a team test line changed, a checker or walk edit, a site whose only repair is a checker change, a device that states an exclusion false of some library type, a repair that changes a value walk prints other than rows 590's and 602's, a team declaration removed, a declaration of G's sections, isLeftZero or the strings' symbolic families, and a self-typed body of class S1 changed;
+- Standing stops lifted by his decisions and by nothing else, none of them deleting a test:
+- W makes walk refuse at load sets the text and the checker refuse, changes the instance of a parameter bounded only from above, promotes expected failures, and revises the inference chapter's box on walk, the reductions callout and their Appendix I entries, normative text in the S1 form;
+- Every stop reserved for Pavol in this run is reversible (POSITIONS.md, Reversible stops do not hold a batch):
+- a rung runs a whole suite only as the shared prefix allows a checker or walk rung, once per code state.
+- An output difference that the untouched tree already shows from run to run, with the test's verdict unchanged, is a ledger row and not a stop (POSITIONS.md, Reversible stops do not hold a batch).
+- rung W's run of the team demos, under P1's answer only, is the read Pavol's decision on the demos names, verdicts and first error lines, no timing.
+- rows close only where their tests pass on the merged tree.
+- A new test cites the specification by file and section or entry, never by line;
+- Read the record's sections 1 and 2 only where your brief points you there, and never the whole file.
+- a type parameter an argument bounds only from above takes that bound (row 588);
+- W edits values/OverloadedFunction.java, BuildEnvironments.java and a load-time file it names, EvaluatorBase.java, and types/FType.java and types/TypeLatticeOps.java only where row 588 or P1's half needs them, all under interpreter/evaluator/;
+- C edits AbstractMethodChecker.scala, OverloadingChecker.scala (row 574's message only), impls/Functionals.scala, TypeHierarchyChecker.scala and another typechecker file it names under scala_src/typechecker/, compiler/Types.java and nodes_util/NodeUtil.java, and a crash's file it names;
+- the merge is the coordinator's, not yours.
+- Work ONLY in the worktree your tail names, and in the rung's private copy of the base beside it, WORKTREE-base ("The old code beside the new", below).
+- Never touch /home/user/fortress, which is the main tree.
+- source it once per shell and never mid-run, because the other agent's Rats!
+- Never symlink another tree's build into your worktree:
+- Fortress notices an edit only when you compile what you edited:
+- compiling your own program never recompiles the library under it, and a step skipped runs the old code with no warning or dies with NoSuchMethodError.
+- A fortress compile of a library component that failed or was killed wrote nothing, or only its jar:
+- A run on the base's code once your worktree holds an edit (a test, or a program of your own run old against new) never reverts and rebuilds your worktree.
+- Never compile or run anything in /home/user/fortress-base10 itself, from which every worktree of the batch is seeded and which must stay clean, nor in another rung's worktree or copy.
+- run them in the background and poll, and never pipe ant through tail
+- Never pipe ant (or any long command) through tail:
+- Stop or kill only processes that run under your own worktree's path (readlink /proc/<pid>/cwd, or the path in their arguments), never by a script's name across the box:
+- It is never committed, on your branch or anywhere.
+- You were not trained on Fortress, and the language was never finished:
+- ## The territory map - read the parts your task needs, do not go looking
+- "Do not enable these until coercion is implemented;
+- The repair batch's only two unopened citations came from a grep piped through head, and the sentence that settled the question (basic-integers.tex:569) was one line below the citation and contained none of the grep's words.
+- The static type checker runs only on the compile path and walk turns it off, so the interpreter accepts programs the language does not and reports what would be type errors as run-time dispatch failures;
+- a new file is only needed when the defect is in another area.
+- A specification rule is cited by its file and its section or entry by name (conversions-coercions.tex, section "Principles of Coercion"), never by a line, as every test of the corpora has cited it since the one-time strip of line numbers (dc0eee2fe):
+- so a program that compiles and then dies at run time is two .test files over one component, a plain link test and an XXX run test whose key names output the failing run does print before it dies, run_out_contains=REACHED with REACHED printed before the failing call, or run_out_does_not_contain=REACHED where it dies before any output, never run_out_contains=PASS (FACTS.md, "The XXX expected-failure mechanism in compiler_tests/ and library_tests/ can express a compile-stage failure only, and a run-time defect needs two .test files", and "Two constraints of the test and native machinery, measured by rung S";
+- expect_failure is not treated consistently" - so the first XXX file a rung adds is shown through the harness itself, not only by a direct compile and run of its program:
+- A test file is named by its topic, as the team's tests are, with no rung letter or batch name, and carries at most ONE comment line saying what the program checks, which may name the ledger row it reproduces and nothing else from the record (protocol.md, principle 1;
+- ## What you write, and what you must not touch
+- the detail stays in your REPORT.md, which the entry cites, so do not restate the report), the ledger note (which row, and exactly what to append - rows are never renumbered or moved, they are cited from thirty-five reports), and the handover state line.
+- Nothing else under explorations/, but the decision record your tail asks for if it asks for one:
+- your scratch is under tmp/SLUG/ in your worktree, which .gitignore ignores, and it is never committed.
+- Do NOT edit explorations/coordinator/FACTS.md, the gap ledger, PLAN.md, POSITIONS.md, INDEX.md, the handover document, CLAUDE.md, explorations/protocol.md, the tools under explorations/coordinator/tools/ (a rung runs them, it does not change them), or anything under .claude/.
+- Do NOT run ant testFast or ant testSystem.
+- a code state is a commit of the branch, and only a commit that changes code starts a new one.
+- ## Commit and push as you go - on your own branch only
+- this is the insurance against that, and nothing else.
+- Never commit to main, never push to any branch but your own, never force-push, and never put a model identifier in a commit message.
+- The boot that CLAUDE.md asks for after a compaction (explorations/coordinator/README.md, the protocol, FACTS.md and POSITIONS.md read whole) is the coordinator's and not yours, and so is the coordinator's own session transcript:
+- You are working in Fortress, a language you were not trained on, whose design was never finished.
+- "positions:A type parameter the arguments do not fix" \
+- "positions:Reversible stops do not hold a batch" \
+- "The checker-count and distance stages read only the compiler's phases" \
+- Rung 1 lost a full cycle to library_tests/MaybeTest9.fss declaring its own trait Equality, which only a full run revealed;
+- Run the ladder subset for the files your names were blocking, after the edit only.
+- run a file on the base only when neither covers it or the tree changed under it, and say which.
+- the copy is scratch and is never committed.
+- Never run the full-corpus driver with its default root:
+- It is the whole of what the record asks of this rung, so you need not open the record:
+- - positions:A type parameter the arguments do not fix:
+- The count and the distance are reported and never red;
+- - positions:Reversible stops do not hold a batch:
+- - The checker-count and distance stages read only the compiler's phases:
+NEW
++ Where the brief and the skill differ, the brief holds, and it says so where it does.
++ it is reversible, and neither the push nor the next batch waits for it (POSITIONS.md, "Reversible stops do not hold a batch.").
++ The boot that CLAUDE.md asks of the coordinating session is not yours.
++ It opens with the answers on record that it follows, and it is the whole of what the record asks of this rung, followed by your briefing's entries, each with why it is there.
++ Work only in /home/user/fortress-ranges, with your scratch under its tmp/rung-range-types/;
++ never in the main tree, the base build or another rung's worktree.
++ Fortress is a language you were not trained on, whose design was never finished;
++ Your skeptic reads this order in your transcript and runs nothing again, so the failing run goes through the harness, never only by hand.
++ A rung that edits only prose has no test;
++ Whole suites, only as the skill's tests-running.md says ("When to run a whole suite"):
++ run only the suite that part names for your edit (ant testQuick for the checker, ant testSystem for walk, both for a shared phase), once, and never the gate's whole set.
++ When every path your edit adds or changes (git diff --name-only 83b1cae784df32aac95d9b2c518466583423b092 and git status --short) is under explorations/, Specification/, Documentation/, ProjectFortress/tests/, ProjectFortress/*_tests/, ProjectFortress/src/com/sun/fortress/tests/, ProjectFortress/src/com/sun/fortress/interpreter/evaluator/ or ProjectFortress/src/com/sun/fortress/interpreter/glue/, neither stage can move:
++ never run a stage on your unchanged base, and never run a stage's driver on part of the library on code the full stage then measures (POSITIONS.md, "No re-measuring what the record holds.").
++ Never run explorations/coordinator/tools/ledger.py add or note yourself.
++ Your change's own ladder subset, after your edit only, as the end of the skill's gate.md, "The ladder regression", says, the drivers copied under tmp/rung-range-types/ladder/, compared with the newest landed ladder.tsv.
++ Do not edit explorations/coordinator/FACTS.md, the gap ledger, PLAN.md, POSITIONS.md, INDEX.md, the handover, the tools under explorations/coordinator/tools/, or anything under .claude/:
++ Commit and push your own files as you go, on your branch only, as the skill's committing.md says;
++ never main, never another branch, never a force-push.
++ Set stopped only for a step you could not take because it cannot be undone or acts against a decision on record, and say which in stopReason.
+
+## The short list of wf_e7c5453b
+LOST
+- A request that stands before your brief and does not name your rung is not yours to act on, and it goes into no result of yours.
+- ask nothing beyond it but what the fortress-repo skill asks.
+- A new case goes into the file of its family where one is, and one case into one file only.
+- where none can, no test is made up for it, and your report says what shows the goal met (P-102).
+- I2, N, Z4, C6, D4, W4, G3 and A3 take the checker's smoke timing that P-148 asks, and nothing more.
+- P-75 withdrawn and P-74 read anew, so ZZ8, ZZ16, NN8 and NN16 coerce into RR64 and none into RR32, with = both ways (R-1565).
+- at a compiled call whose chosen declaration takes inferred static arguments the checker keeps the generic alone, so the call runs neither the caller's own (R-1492) nor a third component's (R-1306) more specific plain declaration, where walk does, as the specification, P-181 and P-46 say.
+- Whole suites, only as the skill's tests-running.md says ("When to run a whole suite"):
+- run only the suite that part names for your edit (ant testQuick for the checker, ant testSystem for walk, both for a shared phase), once, and never the gate's whole set.
+- - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180;
+- **The stages** once on your final tree, with the checker's timing (P-148;
+NEW
++ Each rung applies patches or a list that are on file and builds nothing beyond them.
++ no rung repairs a patch's design, and none takes an open row beyond its section's, whatever file it edits.
++ Every wait is under 240 s, and the call that waits is the only call of its message.
++ For the gate's agent alone, and only where its role is the whole gate, steps 1 to 9:
++ It moves only what is older than your mark, so a resumed launch can run it again without harm.
++ A gate that runs again only the stages that a repair's files touch moves nothing:
+
+## The short list of wf_74279671
+LOST
+- Each rung applies patches or a list that are on file and builds nothing beyond them.
+- no rung repairs a patch's design, and none takes an open row beyond its section's, whatever file it edits.
+- Every wait is under 240 s, and the call that waits is the only call of its message.
+- For the gate's agent alone, and only where its role is the whole gate, steps 1 to 9:
+- It moves only what is older than your mark, so a resumed launch can run it again without harm.
+- A gate that runs again only the stages that a repair's files touch moves nothing:
+- Where the brief and the skill differ, the brief holds, and it says so where it does.
+- Open each part of the skill in a call of its own, never several in one cat:
+- it is reversible, and neither the push nor the next batch waits for it (POSITIONS.md, "Reversible stops do not hold a batch.").
+- a repair on the merged tree that settles one of the second kind lifts its hold, and only the curator lifts one of the first.
+- An item goes in forCurator, with its evidence, only after this test, which every role that lists or files one applies:
+- work, done now where your role may do it, else for the batch after (POSITIONS.md, P-180);
+- Only a fork or an ask goes to the curator:
+- Never write one in the session's scratchpad directory, though your system prompt names it;
+- this brief holds over it, since every agent of this run shares that folder, and in climb batch 24 two skeptics wrote one file name there.
+- The boot that CLAUDE.md asks of the coordinating session is not yours.
+- It opens with the answers on record that it follows, and it is the whole of what the record asks of this rung, followed by your briefing's entries, each with why it is there.
+- Compare no output with an earlier run (POSITIONS.md, P-103), and keep every wait under 240 s, a long command started in the background with a log, as the skill's session.md, "Long commands", gives it.
+- Work only in /home/user/fortress-loader-ten-slow-lines, with your scratch under its tmp/rung-loader-ten-slow-lines/;
+- never in the main tree, the base build or another rung's worktree.
+- read it with jq, never whole, and put any extract of it under tmp/rung-loader-ten-slow-lines/.
+- Fortress is a language you were not trained on, whose design was never finished;
+- two parts in one call pass the 30,000 characters past which the tool saves the output to a file, and climb batch 26's rung S, which printed its parts 2 and 3 together, then read them only by grep.
+- Your skeptic reads this order in your transcript and runs nothing again, so the failing run goes through the harness, never only by hand.
+- A rung that edits only prose has no test;
+- where these lines do not fit your change, judge what the practice asks of it, and say why in REPORT.md.
+- When every path your edit adds or changes (git diff --name-only a45ec22dede17b4e365a38f7948c479ab2399a53 and git status --short) is under explorations/, Specification/, Documentation/, ProjectFortress/tests/, ProjectFortress/*_tests/, ProjectFortress/src/com/sun/fortress/tests/, ProjectFortress/src/com/sun/fortress/interpreter/evaluator/ or ProjectFortress/src/com/sun/fortress/interpreter/glue/, neither stage can move:
+- Both stages can run past the Bash tool's 300 s limit, so start each in the background with nohup, in the form of the skill's session.md, "Long commands", never in the foreground:
+- never run a stage on your unchanged base, and never run a stage's driver on part of the library on code the full stage then measures (POSITIONS.md, "No re-measuring what the record holds.").
+- it is your before, and you run that probe on your code only, never on the base again for a comparison in one session, since a count of refusals or errors is not a timing and the machine's load does not move it (the skill's SKILL.md, "Rules for every task").
+- where a change of code followed a stage's start, say so, and do not call its table your final tree's (climb batch 26's rung T did, its count one code commit before its last).
+- Never run explorations/coordinator/tools/ledger.py add, note, rewrite or close yourself.
+- explorations/compile-ladder/gate/suite-compiled.tsv lists the programs of ProjectFortress/tests/ that the gate's step 7 runs compiled, each judged by its own verdict and never against an earlier run (POSITIONS.md, P-103).
+- After your edit only, write a list in its form under tmp/rung-loader-ten-slow-lines/ of the programs it does not hold that your change can make pass (explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv gives where each stopped), each on two lines, once under each library, and run explorations/coordinator/tools/suite-compiled/run.sh <that list> - tmp/rung-loader-ten-slow-lines/suite tmp/rung-loader-ten-slow-lines/suite-out, detached as the stages above are (its header says what it needs:
+- a note that adds a fact (the row, and the text to add), only where the row with it stays within the limits of explorations/coordinator/tools/ledger.py's header (notes 700 characters, the row 1,200), else the row's whole new line, its notes cut back to what holds now;
+- it writes nothing, and a NEW- number fails only its number rule (in climb batch 26 six row writes were refused for length at the gather).
+- Do not edit explorations/coordinator/FACTS.md, the gap ledger, PLAN.md, POSITIONS.md, INDEX.md, the handover, the tools under explorations/coordinator/tools/, or anything under .claude/:
+- Commit and push your own files as you go, on your branch only, as the skill's committing.md says;
+- never main, never another branch, never a force-push.
+- Set stopped only for a step you could not take because it cannot be undone or acts against a decision on record, and say which in stopReason.
+NEW
++ It returns within four minutes, because your prompt cache lives for five and only a new message renews it:
++ a finished component never changes and is named by the hash of all that it was made from, so no old program, constant or half-written result is taken for a good one (R-757, R-1611 to R-1619, R-1576, R-1667);
++ Where they differ from the `fortress-repo` skill, they hold.
++ - **An item for the curator**, the person who directs the project, goes in `forCurator` only if two defensible answers remain after all these sources (a *fork*), or if the answer would reverse or reread one of their decisions (an *ask*).
++ A call that prints more than 30,000 characters shows you only its beginning.
++ - Stop only programs that you started, by their process number.
++ - Cite code as `file:line`, a result by its command and the few lines that show it, and never a file under `tmp/`.
++ **If a call of yours says that it was interrupted, do not send it again as it was.** It may have run in part or whole, and what it started may still run.
++ They may have been corrected during the stop, and nothing else tells you.
++ Work only in `$WORKTREE`, and keep your scratch in its `tmp/$SLUG/`.
++ a machine that is lost takes only what was not pushed.
++ Never push `main` or another branch, and never force a push.
++ You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor `explorations/coordinator/tools/` or `.claude/`, since every rung would collide there.
++ Check each line with `ledger.py check --rows <file>`, and never run its `add`, `note`, `rewrite` or `close`.
++ Set `stopped` only for a step that is not yours to take ("What you may decide"), and name it.
++ **Only the checks under "Checks left" in your section,** and the tests that meet another change on which this code now stands.

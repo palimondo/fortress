@@ -1,4 +1,4 @@
-(* An override whose return type is not a subtype of the overridden one's, called where the tie of the two declarations has no value, reports the call's error and not the override's refusal. *)
+(* An override whose return type is not a subtype of the overridden one's, called where the tie of the two declarations has no value, reports the override's refusal beside the call's error. *)
 component OverrideReturnTypeTieNoValueCall
 export Executable
 

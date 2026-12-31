@@ -1,0 +1,15 @@
+component SkQ2
+export Executable
+kind(x: Any): String = typecase x of
+    q: ZZ32 => "ZZ32"
+    q: ZZ64 => "ZZ64"
+    q: RR64 => "RR64"
+    q: QQ => "QQ"
+    else => "else"
+  end
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = if k = 1 then (1/3, 2) else (0.5, 4) end
+    println(kind(a) || " " || kind(b))
+end
+end

@@ -1,0 +1,3 @@
+tests=XXXNativeHelperCoercionCompiled
+compile
+compile_err_contains=XXXNativeHelperCoercionCompiled.fss:6:21-91:\n    Native helper com.sun.fortress.nativeHelpers.simpleIntArith.intNeg: no Java type carries the declared result type.

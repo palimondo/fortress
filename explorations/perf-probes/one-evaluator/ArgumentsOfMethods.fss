@@ -1,0 +1,28 @@
+(* An overloaded function's name as an argument of each kind of method, and () at a generic operator. *)
+component ArgumentsOfMethods
+export Executable
+opr KEEP[\T\](x: T): T = x
+opr (x: T)!![\T\] : ZZ32 = 7
+opr NONE(): ZZ32 = 4
+nothing(): () = ()
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+object Holder(k: ZZ32)
+  app(f: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = f(x) + k
+  app1(f: ZZ32 -> ZZ32): ZZ32 = f(k)
+  gen[\T\](f: ZZ32 -> T, x: ZZ32): T = f(x)
+  opr @(self, f: ZZ32 -> ZZ32): ZZ32 = f(k)
+end
+run(): () = do
+    n: ZZ32 = 3
+    println("REACHED")
+    h = Holder(2)
+    assert(h.app(g, n), 6, "method, several")
+    assert(h.app1(g), 3, "method, one")
+    assert(h.gen[\ZZ32\](g, n), 4, "generic method")
+    assert(h @ g, 3, "functional method")
+    assert((nothing())!!, 7, "postfix on ()")
+    KEEP nothing()
+    println("PASS")
+end
+end

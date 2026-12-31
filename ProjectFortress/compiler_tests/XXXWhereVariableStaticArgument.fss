@@ -1,0 +1,18 @@
+(* A call in an object's method, whose static argument is the variable that the object's where clause introduces, runs compiled at the size that the object's static argument fixes. *)
+component XXXWhereVariableStaticArgument
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+size[\nat m\](x: X[\m\]): ZZ32 = m
+object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}
+  held(): ZZ32 = size(u)
+end
+
+run(): () = do
+  println("REACHED")
+  assert(W[\O\](O).held(), 1, "trait-parameters.tex, section \"Where Clauses\": an object's where clause introduces a where-clause variable")
+  println("PASS")
+end
+
+end

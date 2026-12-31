@@ -1,0 +1,21 @@
+(* A getter or a method called in a generic function keeps its name where a static parameter of the function, a size or a type, has the same name (trait-parameters.tex, section "Static Parameters"). *)
+component FieldNamedAsStaticParameter
+export Executable
+
+object Sized(n: ZZ32) end
+object Named(T: ZZ32) end
+object Teller
+  k(x: ZZ32): ZZ32 = x + 1
+end
+
+sizeBeside[\nat n\](x: Sized): ZZ32 = x.n + n
+typeBeside[\T extends Object\](x: Named, y: T): ZZ32 = x.T
+methodBeside[\nat k\](x: Teller): ZZ32 = x.k(k)
+
+run(): () = do
+  assert(methodBeside[\3\](Teller), 4, "the method k beside the size k")
+  assert(sizeBeside[\3\](Sized(7)), 10, "the field n beside the size n")
+  assert(typeBeside[\String\](Named(8), "a"), 8, "the field T beside the type T")
+  println("PASS")
+end
+end

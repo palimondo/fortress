@@ -1,0 +1,14 @@
+(* A try expression is an operand after another value (expressions/try.tex, section "Try Expressions"). *)
+component TryOperandRungE
+export Executable
+
+f(): String = throw InvalidRange
+
+run(): () = do
+    println("REACHED")
+    s = "a" || (try f() catch e InvalidRange => "c" end)
+    assert(s, "ac", "a try expression's value is its catch clause's")
+    println("PASS")
+  end
+
+end

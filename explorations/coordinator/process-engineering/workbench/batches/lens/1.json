@@ -1,0 +1,204 @@
+{
+ "batch": "1",
+ "theme": {
+  "theme": "The compiler's prelude gains integer operators, real-number functions, Maybe and timing calls microGPT needs",
+  "aim": "To take the next missing library names, ranked by how often the two microGPT target programs use them rather than by how many test files need them. It came right after a repair batch, because none of the ten defects that batch had recorded touched those programs; Maybe was added because later collection work depends on it, and the timing calls because they should make further test files pass.",
+  "came": "Compiled programs can now use MOD, REM, GCD, LCM and shifts on ZZ32 and ZZ64, thirteen RR64 functions such as exp, log and round, Maybe with Just and Nothing, and recordTime and printTime. All four rungs changed the compiled path only, and it differs from walk in places: round(2.5) gives 2 compiled and 3 in walk, LCM with a negative number has the other sign, and walk's spelling Nothing[\\ZZ32\\] is an error when compiled. Some components that declare their own Maybe, Just or Nothing now fail to compile with ambiguity errors.",
+  "left": "A top-level variable exported through an api still does not link in compiled code, which both target programs need, and it was put first in line for the next batch's code generator work.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-1.md"},
+ "units": [
+  {
+   "unit": "1/F",
+   "title": "exp, log, sin and ten more functions of RR64",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["b70ed45903"],
+   "subject": "Rung F: the thirteen functional methods of trait RR64 in the compiler prelude",
+   "slug": "rung-rr64-functions",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-1.md:15", "report": "explorations/compile-ladder/rung-rr64-functions/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleDoubleArith.java": [
+     44,
+     0,
+     {
+      "doubleSin": 4,
+      "doubleCos": 4,
+      "doubleTan": 4,
+      "doubleASin": 4,
+      "doubleACos": 4,
+      "doubleATan": 4,
+      "doubleATan2": 4,
+      "doubleLog": 4,
+      "doubleExp": 4,
+      "doubleTruncate": 4,
+      "doubleRound": 4
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [25, 1, {"sin": 1, "cos": 1, "tan": 1, "asin": 1, "acos": 1, "atan": 1, "atan2": 1, "log": 1, "exp": 1, "floor": 1, "ceiling": 1, "truncate": 1, "round": 1}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [13, 2, {"floor": 2, "sin": 1, "cos": 1, "tan": 1, "asin": 1, "acos": 1, "atan": 1, "atan2": 1, "log": 1, "exp": 1, "ceiling": 1, "truncate": 1, "round": 1}]
+   },
+   "tests": ["RR64FunctionsRungF"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The compiled path has exp, log, trigonometry, floor, ceiling, round, truncate on RR64",
+     "since": "A compiled program can call `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `log`, `exp`, `floor`, `ceiling`, `truncate` and `round` on an `RR64`, as in `exp(x)`; before, the prelude declared none of them. `truncate` and `round` give `ZZ64`, the others `RR64`, and `atan2` takes only an `RR64` as second argument. Compiled `round` sends an exact half to the even integer (`round(2.5)` is 2), but walk still gives 3.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["number types", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CompilerBuiltin.fss", "in": ["exp", "log", "round", "truncate", "floor"]},
+      {"file": "CompilerBuiltin.fsi", "in": ["exp", "log", "round", "truncate", "floor"]},
+      {"file": "simpleDoubleArith.java", "in": ["doubleExp", "doubleLog", "doubleRound", "doubleTruncate", "doubleATan2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "1/M",
+   "title": "Maybe, Just and Nothing for the compiler's library",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["6823d52b68"],
+   "subject": "Rung M: Maybe, Just, NothingObject and Nothing in the compiler prelude",
+   "slug": "rung-maybe",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-1.md:27", "report": "explorations/compile-ladder/rung-maybe/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/CompilerLibrary.fss": [
+     61,
+     0,
+     {
+      "cross": 6,
+      "cond": 6,
+      "filter": 5,
+      "nest": 4,
+      "reduce": 4,
+      "Nothing": 3,
+      "Maybe": 2,
+      "asString": 2,
+      "size": 2,
+      "get": 2,
+      "holds": 2,
+      "getDefault": 2,
+      "generate": 2,
+      "map": 2,
+      "mapReduce": 2,
+      "loop": 2,
+      "coerce": 1,
+      "isEmpty": 1,
+      "nonEmpty": 1,
+      "isNothing": 1,
+      "reverse": 1,
+      "seq": 1,
+      "Just": 1,
+      "NothingObject": 1
+     }
+    ],
+    "Library/CompilerLibrary.fsi": [15, 10, {"Maybe": 2, "filter": 2, "coerce": 1, "isNothing": 1, "seq": 1, "Just": 1, "NothingObject": 1, "Nothing": 1}]
+   },
+   "tests": ["MaybeRungM"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs get Maybe, Just and a non-generic Nothing in the prelude",
+     "since": "A compiled program can write `m: Maybe[\\ZZ32\\] = Nothing` or `Just[\\ZZ32\\](3)` and use `get`, `getDefault` and `isNothing` on the value; before, Maybe, Just and Nothing were undefined there, and the prelude offered such optional values only as Option, Some and None, which stay. The spelling that walk uses, `Nothing[\\ZZ32\\]`, is a static error when compiled, because the generic empty object is called `NothingObject` there; walk itself is unchanged. Some components that declare Maybe, Just or Nothing themselves now get ambiguity errors when compiled.",
+     "effect": "new",
+     "seen": "compiled",
+     "where": [
+      {"file": "CompilerLibrary.fss", "in": ["Maybe", "Just", "NothingObject", "Nothing", "coerce"]},
+      {"file": "CompilerLibrary.fsi", "in": ["Maybe", "Just", "NothingObject", "Nothing", "coerce"]},
+      {"file": "MaybeRungM", "in": []}
+     ],
+     "topics": ["collections", "coercion", "apis and linking"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "1/N",
+   "title": "MOD, REM, GCD, LCM and the shifts on ZZ32 and ZZ64",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["d928b9a54e"],
+   "subject": "Rung N: MOD, REM, GCD, LCM, LSHIFT and RSHIFT on ZZ32 and ZZ64",
+   "slug": "rung-integral-ops",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-1.md:39", "report": "explorations/compile-ladder/rung-integral-ops/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [
+     50,
+     0,
+     {"opr GCD(self, other": 22, "opr MOD(self, other": 14, "opr LCM(self, other": 8, "opr REM(self, other": 2, "opr LSHIFT(self, other": 2, "opr RSHIFT(self, other": 2}
+    ],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [
+     12,
+     0,
+     {"opr REM(self, other": 2, "opr MOD(self, other": 2, "opr GCD(self, other": 2, "opr LCM(self, other": 2, "opr LSHIFT(self, other": 2, "opr RSHIFT(self, other": 2}
+    ]
+   },
+   "tests": ["IntegralOpsRungN"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can use MOD, REM, GCD, LCM, LSHIFT, RSHIFT on ZZ32/ZZ64",
+     "since": "The compiler's own prelude now declares these six operators on ZZ32 and ZZ64, but not on NN32 or NN64: with `x: ZZ32 = -7`, `x MOD 3` gives 2 and `x REM 3` gives -1, where the compiled path before refused each of the six as not defined. MOD and REM by zero throw DivisionByZero. Walk had the operators already and differs in places: with `a: ZZ32 = -4`, `a LCM 6` is 12 compiled and -12 in walk, and a compiled ZZ32 shift by 33 shifts by 1, as `<<` and `>>` do, while walk does not wrap the count.",
+     "effect": "new",
+     "seen": "compiled",
+     "where": [
+      {"file": "CompilerBuiltin.fss", "in": ["opr REM(self, other", "opr MOD(self, other", "opr GCD(self, other", "opr LCM(self, other", "opr LSHIFT(self, other"]},
+      {"file": "CompilerBuiltin.fsi", "in": ["opr REM(self, other", "opr MOD(self, other", "opr GCD(self, other", "opr LCM(self, other", "opr LSHIFT(self, other"]}
+     ],
+     "topics": ["number types", "operators"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "1/T",
+   "title": "recordTime and printTime",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["45cad71c3e"],
+   "subject": "Rung T: recordTime and printTime in the compiler world's prelude",
+   "slug": "rung-timing",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-1.md:49", "report": "explorations/compile-ladder/rung-timing/REPORT.md"},
+   "rows": [320],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/CompilerLibrary.fss": [15, 0, {"printTime": 4, "println": 3, "recordTime": 2}], "Library/CompilerLibrary.fsi": [7, 0, {"printTime": 2, "recordTime": 1}]},
+   "tests": ["TimingRungT"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can call recordTime and printTime, which only walk had",
+     "since": "A compiled program can call `recordTime(0)` and later `printTime(0)`, which prints the milliseconds in between and starts the measurement anew; the arguments are ignored. Before, the compiled path refused both names as not defined, and a compiled program had only the clock `nanoTime()`. Compiled `printTime` prints a real number of milliseconds, where walk prints a whole number.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CompilerLibrary.fss", "in": ["recordTime", "printTime"]}, {"file": "CompilerLibrary.fsi", "in": ["recordTime", "printTime"]}],
+     "topics": ["files and system"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

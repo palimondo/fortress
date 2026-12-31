@@ -1,0 +1,21 @@
+(* The value of a do block that ends in an ascribed pair, as a call's argument. *)
+component AscribedArgument
+export Executable
+
+trait Shape end
+object Disc extends Shape end
+
+second(p: (Shape, Any)): Any = do
+    (s, n) = p
+    n
+  end
+
+run(): () = do
+    ignore(second(do
+        ignore(1)
+        (Disc, 1) typed (Shape, Any)
+      end))
+    println("PASS")
+  end
+
+end

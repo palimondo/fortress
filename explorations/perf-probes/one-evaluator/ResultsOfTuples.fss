@@ -1,0 +1,47 @@
+(* A tuple as the result, at the declared type and below it, from each branch, generic and nested. *)
+component ResultsOfTuples
+export Executable
+trait Shape nm(): String end
+object Sq extends Shape nm(): String = "sq" end
+object Di extends Shape nm(): String = "di" end
+object Stop extends UncheckedException end
+wide(x: Any): ZZ32 = 8
+h(x: ZZ32): ZZ32 = 1
+h(x: Any): ZZ32 = 2
+same(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = if a <= b then (a, b) else (b, a) end
+wider(a: ZZ32): (Shape, ZZ32) = if a = 1 then (Sq, a) else (Di, a) end
+oneWider(a: ZZ32, s: Shape): (Shape, ZZ32) = if a = 1 then (Sq, a) else (s, a) end
+inDo(a: ZZ32): (ZZ32, ZZ32) = do
+    b = a + 1
+    c: ZZ32 = b + 1
+    (b, c)
+  end
+nested(a: ZZ32): ((Shape, ZZ32), ZZ32) = do ((Sq, a), a) end
+thrown(a: ZZ32): (ZZ32, ZZ32) = if a = 1 then (throw Stop, a) else (a, a) end
+gen[\T extends Any\](x: T): (T, T) = (x, x)
+any(a: ZZ32): Any = (a, a)
+els(a: ZZ32): (Any, ZZ32) = if a = 1 then ("s", a) elif a = 2 then (Sq, a) else (a, a) end
+take(p: (Shape, ZZ32)): String = do (s, n) = p; s.nm() end
+run(): () = do
+    (a, b) = same(4, 3); println(a); println(b)
+    (s, n) = wider(1); println(s.nm())
+    (s2, n2) = wider(2); println(s2.nm())
+    (s3, n3) = oneWider(1, Di); println(s3.nm())
+    (s4, n4) = oneWider(2, Di); println(s4.nm())
+    (c, d) = inDo(1); println(c + d)
+    (q, r) = nested(5); (q1, q2) = q; println(q1.nm()); println(q2 + r)
+    try do (x, y) = thrown(1); println(x) end catch ex Stop => println("stopped") end
+    (x2, y2) = thrown(2); println(x2)
+    (g1, g2) = gen[\ZZ32\](3); println(g1 + g2)
+    (g3, g4) = gen[\String\]("t"); println(g3)
+    (g5, g6) = gen[\(ZZ32, String)\]((3, "u")); (g7, g8) = g5; println(g8)
+    typecase any(3) of
+      p: (ZZ32, ZZ32) => println("pair")
+      else => println("other")
+    end
+    (i1, i2) = els(2); println(i2)
+    println(take(wider(2)))
+    println(take(oneWider(1, Di)))
+    println("PASS")
+end
+end

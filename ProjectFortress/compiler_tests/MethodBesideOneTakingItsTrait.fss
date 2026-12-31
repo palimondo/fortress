@@ -1,0 +1,37 @@
+(* A trait's method without parameters beside one of its name that takes a value of the trait: an object runs each, whether it lists the trait first or later, or a trait between narrows one of them. *)
+component MethodBesideOneTakingItsTrait
+export Executable
+
+trait Other end
+trait Node
+    join(): String = "Node, none"
+    join(x: Node): String = "Node"
+    size(self): String = "Node, none"
+    size(self, x: Node): String = "Node"
+end
+trait Leaf extends Node
+    join(x: Leaf): String = "Leaf"
+end
+object First extends Node end
+object Later extends { Other, Node } end
+object FirstLeaf extends Leaf end
+object LaterLeaf extends { Other, Leaf } end
+trait Pair[\T extends Object\]
+    swap(): String = "Pair, none"
+    swap(x: Pair[\T\]): String = "Pair"
+end
+object Both[\T extends Object\]() extends Pair[\T\] end
+
+all(n: Node): String = n.join() || "; " || n.join(First) || "; " || n.join(FirstLeaf) || "; " || size(n) || "; " || size(n, n)
+
+run(): () = do
+    assert(all(First), "Node, none; Node; Node; Node, none; Node", "the trait first")
+    assert(all(Later), "Node, none; Node; Node; Node, none; Node", "the trait later")
+    assert(all(FirstLeaf), "Node, none; Node; Leaf; Node, none; Node", "the trait between first")
+    assert(all(LaterLeaf), "Node, none; Node; Leaf; Node, none; Node", "the trait between later")
+    p: Pair[\String\] = Both[\String\]()
+    assert(p.swap() || "; " || p.swap(p), "Pair, none; Pair", "a generic trait")
+    println("PASS")
+end
+
+end

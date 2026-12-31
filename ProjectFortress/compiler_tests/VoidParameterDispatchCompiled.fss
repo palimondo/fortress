@@ -1,0 +1,44 @@
+(* A declaration whose one parameter has the type () runs for the void value alone where the call chooses among overloads by the value, compiled (overloading.tex, section "Applicability to Named Functional Calls"; types-vals-vars.tex, section "Special Types"). *)
+component VoidParameterDispatchCompiled
+export Executable
+
+isVoid(x: Any): Boolean =
+  typecase x of
+    () => true
+    else => false
+  end
+
+kind(x: Any): String = "a value"
+kind(x: ()): String = "the void value"
+kind(x: (ZZ32, ZZ32)): String = "a pair"
+kind(x: ZZ32): String = "a ZZ32"
+
+same(x: Any): Any = x
+same(x: ()): Any = x
+
+trait Teller
+  tell(x: Any): String = "a value"
+end
+
+object Plain extends Teller
+  tell(x: ()): String = "the void value"
+end
+
+kindOf(x: Any): String = kind(x)
+
+run(): () = do
+  n: ZZ32 = 3
+  assert(kindOf(()), "the void value", "a function at the void value")
+  assert(kindOf("s"), "a value", "a function at a string")
+  assert(kindOf(n), "a ZZ32", "a function at a number")
+  assert(kindOf((n, n)), "a pair", "a function at a pair")
+  assert(NOT isVoid(same(n)), "a number that a function beside one over () answers")
+  assert(isVoid(same(())), "the void value that a function over () answers")
+  t: Teller = Plain
+  assert(t.tell(()), "the void value", "a method at the void value")
+  assert(t.tell(n), "a value", "an inherited method at a number, through its trait")
+  assert(Plain.tell(n), "a value", "an inherited method at a number")
+  println("PASS")
+end
+
+end

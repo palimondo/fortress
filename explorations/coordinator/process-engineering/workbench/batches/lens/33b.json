@@ -1,0 +1,470 @@
+{
+ "batch": "33b",
+ "theme": {
+  "theme": "The compiler's number types become value objects, and three code-generator stops before the one library go",
+  "aim": "The compiled path is to move onto the one library, and each place where the compiler stops on that library is first fixed as its own small change. These four changes came second because their tests or tables needed the setting from batch 33 that lets the compile command read the one library.",
+  "came": "All four rungs landed: the prelude's seven number types are value objects that nothing can extend, and with the setting on, functions with a variable number of arguments, small array programs and the form of the library's list equality now compile. The declarations of the one library that the code generator refuses fell from 13 to 1. No program runs compiled against the one library yet, and some forms with a variable number of arguments still fail.",
+  "left": "The last refused declaration, and the one library's own versions of the basic types such as Boolean, Char and strings, have to be done before a first program can run on it.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-33.md",
+  "record": "explorations/compile-ladder/climb-batch-33b/RECORD.md",
+  "review": "explorations/reviews/batch-33b-review.md"
+ },
+ "units": [
+  {
+   "unit": "33b/N",
+   "title": "The prelude's seven number types as value objects",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["75f9f2fbf4"],
+   "subject": "The compiler's prelude declares its seven number types as value objects, each written by the code generator over a hand-written payload class",
+   "slug": "rung-number-payload-objects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:729",
+    "report": "explorations/compile-ladder/rung-number-payload-objects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33b/RECORD.md:120", "explorations/compile-ladder/climb-batch-33b/RECORD.md:337"]
+   },
+   "rows": [566, 698, 866, 995, 1003],
+   "decisions": [33, 37, 178],
+   "over": {"e501de7a15": 5, "a26e74f5c8": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     85,
+     14,
+     {
+      "forObjectDeclPrePass": 42,
+      "RttiClassAndInterface": 10,
+      "castReceiver": 9,
+      "payloadLoadOpcode": 9,
+      "methodCall": 6,
+      "CodeGen": 5,
+      "forVarRef": 5,
+      "dumpMethodChaining": 4,
+      "forMethodInvocation": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [70, 0, {"NamingCzar": 36, "payloadObjectClass": 10, "payloadObjectRow": 7, "payloadObjectClassOfPayload": 7, "payloadFor": 5, "inSelectedLibrary": 4}],
+    "ProjectFortress/src/fortress/CompilerBuiltin.java": [0, 70, {"RTTIc": 42, "DefaultTraitMethods": 21, "ZZ": 1, "ZZ32": 1, "NN32": 1, "ZZ64": 1, "NN64": 1, "RR32": 1, "RR64": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/LibraryNames.java": [65, 0, {"LibraryNames": 18, "objectClass": 12, "factory": 9, "rtti": 8, "numberObjectClass": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN64.java": [33, 12, {"FNN64": 16, "make": 10, "RTTIc": 5, "Make": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java": [33, 12, {"FZZ": 19, "make": 9, "RTTIc": 5, "Make": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN32.java": [32, 12, {"FNN32": 17, "make": 8, "RTTIc": 7, "Make": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FRR64.java": [33, 11, {"FRR64": 17, "make": 10, "RTTIc": 5, "Make": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FRR32.java": [32, 11, {"FRR32": 10, "make": 10, "RTTIc": 6, "Make": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ64.java": [33, 10, {"FZZ64": 16, "make": 10, "RTTIc": 5, "Make": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32.java": [30, 11, {"FZZ32": 16, "make": 8, "RTTIc": 5, "Make": 4}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [7, 7, {"ZZ": 2, "ZZ64": 2, "ZZ32": 2, "NN32": 2, "NN64": 2, "RR64": 2, "RR32": 2}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [7, 7, {"ZZ": 2, "ZZ64": 2, "ZZ32": 2, "NN32": 2, "NN64": 2, "RR64": 2, "RR32": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [3, 1, {"emitInstanceOfNG": 4}]
+   },
+   "tests": [
+    "ArrayStoreJUTest",
+    "ComprisesMeetGenericTrait",
+    "ComprisesMeetGenericTraitLink",
+    "GenericBesidePlainZZ32",
+    "GenericBesidePlainZZ32Link",
+    "NumberObjectsCompiled",
+    "NumberTypeExtendRefusedCompiled",
+    "ObjectExtendsZZ32CompiledLink",
+    "OverloadZZ32BesideUserTraitCompiled",
+    "TypecaseArmExcludedRefused",
+    "XXX6bx",
+    "XXXComprisesMeetGenericTrait",
+    "XXXGenericBesidePlainZZ32",
+    "XXXNumberTypeAsValueCompiled",
+    "XXXNumberTypeExtendRefusedCompiled",
+    "XXXObjectExtendsZZ32Compiled",
+    "XXXOverloadZZ32BesideUserTrait",
+    "XXXTupleArgumentAtAnyCompiled",
+    "XXXTypecaseArmExcludedRefused"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The compiled path refuses a program's object that extends a built-in number type",
+     "since": "`object MyNum extends ZZ32 end` is now refused at compile time, 'Invalid type in extends clause: ZZ32'; before, it compiled and died when its class loaded. The prelude now declares `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32` and `RR64` as value objects instead of traits.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["number types", "traits and objects", "exclusion and comprises"],
+     "rows": [866, 1003],
+     "earlier": [{"unit": "31b", "how": "finishes", "words": "The one library has that form since climb batch 31b."}],
+     "where": [{"file": "CompilerBuiltin.fsi", "in": []}, {"file": "CompilerBuiltin.fss", "in": []}]
+    },
+    {
+     "short": "Compiled code accepts overloading on ZZ32 beside overloading on a program's trait",
+     "since": "With `trait T end`, the declarations `f(x: ZZ32): ZZ32 = 1` and `f(x: T): ZZ32 = 2` are now a valid overloading; before, the checker refused them as invalid. The prelude's `ZZ32` is now an object type, so it excludes every type that is not its supertype. One tested pair of a generic declaration and a plain one on `ZZ32` passes now too, but the gap for such pairs is only narrowed, not closed.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "number types"],
+     "rows": [698],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fsi", "in": []}, {"file": "CompilerBuiltin.fss", "in": []}]
+    },
+    {
+     "short": "Compiled generic dispatch that infers ZZ32 at run time no longer fails a cast",
+     "since": "Let `V[\\T\\]` be a generic type of the program, and let a call choose a generic declaration and take its type argument from a value of type `V[\\ZZ32\\]` as the program runs. Such a call could die with a failed cast, because the run time gave `ZZ32` another class name than compiled code did. Now each of the prelude's seven number types has one name in both places.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "JVM classes", "inference"],
+     "rows": [566],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["RttiClassAndInterface"]},
+      {"file": "OverloadSet.java", "in": ["emitInstanceOfNG"]},
+      {"file": "LibraryNames.java", "in": ["rtti"]},
+      {"file": "FZZ32.java", "in": ["RTTIc"]}
+     ]
+    },
+    {
+     "short": "The checker refuses a typecase clause for a program's trait on a ZZ32 expression",
+     "since": "When the expression tested by `typecase` has the static type `ZZ32`, a clause for a program's trait, such as `T` from `trait T end`, is now refused as unreachable, because the two types exclude each other. Before, the prelude's `ZZ32` was a trait that did not exclude `T`, so the clause was allowed. An expression of a wider static type, such as `Object`, is not concerned.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["typecase", "exclusion and comprises", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fsi", "in": []}, {"file": "CompilerBuiltin.fss", "in": []}]
+    },
+    {
+     "short": "Using a number type's name as a value gets a new compile error",
+     "since": "`x: Object = ZZ32` is still refused on the compiled path, now by the code generator with 'Can't compile the number type ZZ32 as a value yet'. Before, the checker said \"Variable 'ZZ32' not found.\"",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "number types", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forVarRef"]}]
+    },
+    {
+     "short": "The code generator writes the prelude's seven number classes over hand-written value holders",
+     "since": "`FZZ32` and its six siblings are now abstract classes that hold the JVM value and a few helpers such as `make`; the class generated for the number object extends them. Before, each was a concrete class that implemented the number trait, through stub interfaces in `CompilerBuiltin.java` that are now deleted. This is set up for the prelude only: if the compiled path is switched to the one library, making a number value through these classes raises an error.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "number types", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forObjectDeclPrePass", "dumpMethodChaining", "methodCall", "castReceiver"]},
+      {"file": "NamingCzar.java", "in": ["payloadFor", "payloadObjectClass"]},
+      {"file": "LibraryNames.java", "in": ["numberObjectClass", "factory"]},
+      {"file": "FZZ32.java", "in": ["make"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "33b/W",
+   "title": "Two hidden functions of one class name",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["5af98dbca4"],
+   "subject": "Each function expression of a component gets a class name of its own: a later one at a span already named takes the name with an ordinal",
+   "slug": "rung-closure-name-once",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:757",
+    "report": "explorations/compile-ladder/rung-closure-name-once/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33b/RECORD.md:138", "explorations/compile-ladder/climb-batch-33b/RECORD.md:343"]
+   },
+   "rows": [315],
+   "decisions": [],
+   "over": {"d96242f0af": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [15, 2, {"gensymArrowClassName": 8, "NamingCzar": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [11, 2, {"forFnExpr": 3, "localFunctionClosure": 3, "CodeGen": 2}]
+   },
+   "tests": [
+    "ArrowCoercionFnExprCompiled",
+    "ArrowCoercionThunkLink",
+    "ConditionalReductionCompiled",
+    "OneLibraryConditionalReduction",
+    "XXXArrowCoercionFnArgument",
+    "XXXArrowCoercionThunk",
+    "XXXOneLibraryRunConditionalReduction"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "A conditional operator (`AND:`) with a reduction as right operand compiles to bytecode",
+     "since": "With `flag: Boolean` and `n: ZZ32`, `flag AND: (BIG AND [i <- 0#n] i < n)` now compiles; before, the compiler died with 'ZipException: duplicate entry', because it named the class of a function expression by its place in the source alone and itself makes two at one place here (the second now gets `#2` after its name). The same is mended for a reduction as the else part of an `if` that binds a variable, and for a function expression passed as an argument where its arrow type must be coerced to another. With the one library, the operator and the `if` are shown to compile only, as such a program does not yet run there; with the prelude, a program's own conditional operator over `SUM` also runs.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "NamingCzar.java", "in": ["gensymArrowClassName"]}, {"file": "CodeGen.java", "in": ["forFnExpr", "localFunctionClosure", "CodeGen"]}],
+     "topics": ["JVM classes", "functions and closures", "generators and reductions"],
+     "rows": [315],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "33b/G",
+   "title": "Functions with a variable number of arguments",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["e9bc2ed3e3"],
+   "subject": "A varargs parameter is compiled as one immutable array of the arguments that no plain parameter takes, under the selector",
+   "slug": "rung-varargs",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:781",
+    "report": "explorations/compile-ladder/rung-varargs/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33b/RECORD.md:155", "explorations/compile-ladder/climb-batch-33b/RECORD.md:347"]
+   },
+   "rows": [624, 1076],
+   "decisions": [37],
+   "over": {"d96242f0af": 9, "fd5cb48648": 1, "8caa399e85": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     195,
+     17,
+     {
+      "evalVarargsArgs": 57,
+      "emitVarargsArray": 38,
+      "varargsCallDispatches": 24,
+      "partitionByArgCount": 20,
+      "localFunctionArrowType": 8,
+      "forFunctionalRef": 8,
+      "evaluateSubExprsAppropriately": 4,
+      "evalArg": 4,
+      "generateFunctionalBody": 3,
+      "forLetFn": 3,
+      "addParam": 2,
+      "addParams": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [
+     87,
+     3,
+     {
+      "VarargsExpansion": 21,
+      "expandedAt": 16,
+      "armCallsVarargsDeclaration": 11,
+      "OverloadSet": 9,
+      "generateCall": 8,
+      "generateLeafCall": 7,
+      "expands": 7,
+      "elementType": 5
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [
+     49,
+     10,
+     {
+      "NamingCzar": 11,
+      "jvmSignatureFor": 10,
+      "varargsDomainAsArray": 10,
+      "varargsParamType": 8,
+      "makeUnboxedTupleDescriptor": 7,
+      "paramType": 5,
+      "forTupleType": 4,
+      "paramsToTypes": 2,
+      "makeBoxedTupleName": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [16, 2, {"The type of a varargs parameter": 18}],
+    "Specification/basic/functions.tex": [7, 2, {"Function Declarations": 9}]
+   },
+   "tests": [
+    "OneLibraryVarargsCount",
+    "OneLibraryVarargsLocalFunction",
+    "OneLibraryVarargsMethod",
+    "OneLibraryVarargsOperator",
+    "OneLibraryVarargsOverloaded",
+    "XXXOneLibraryRunVarargs",
+    "XXXOneLibraryVarargsGenericOverloaded",
+    "XXXOneLibraryVarargsMethodOverloaded",
+    "XXXVarargsMethodCodeGeneration",
+    "XXXVarargsSpreadArgument"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Code generator compiles varargs parameters against the one library; such programs don't run yet",
+     "since": "A declaration such as `count(xs: ZZ32...)` and its calls now compile, the further arguments passed as one `ImmutableArray[\\T, ZZ32\\]`; before, the code generator refused or crashed on them. This reaches functions, local functions, operators and methods, but no program compiled against the one library runs yet, spread arguments (`f(1, xs...)`) are not passed, and some overloaded forms still crash the code generator: a varargs method, or a generic varargs function, beside a same-named declaration with as many parameters.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["functions and closures", "arrays", "JVM classes"],
+     "rows": [624],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["evalVarargsArgs", "emitVarargsArray", "evalArg", "evaluateSubExprsAppropriately", "forLetFn"]},
+      {"file": "NamingCzar.java", "in": ["varargsParamType", "varargsDomainAsArray", "paramType", "jvmSignatureFor"]},
+      {"file": "functions.tex", "in": []},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "Code generator dispatches between a top-level varargs function and others of its name",
+     "since": "Against the one library, `check(x: Any, y: Any, rest: Any...)` now compiles beside `check(b: Boolean, m: String)`: for a call with two arguments, the generated method that picks a declaration by the arguments' run-time types can pick the varargs one, and then passes it an empty array. Before, the code generator refused every varargs function, so such a set did not compile. Varargs functions with static parameters and varargs methods are not included, and no program compiled against the one library runs yet.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadSet.java", "in": ["VarargsExpansion", "expandedAt", "expands", "armCallsVarargsDeclaration", "generateCall"]},
+      {"file": "CodeGen.java", "in": ["partitionByArgCount", "varargsCallDispatches", "forFunctionalRef"]}
+     ]
+    },
+    {
+     "short": "Against the prelude, the code generator's varargs refusal names the missing ImmutableArray",
+     "since": "Varargs declarations stay refused with the compiler's own library, but the code generator now says that this library declares no `ImmutableArray`. Before, it said only 'Can't compile VarArgs yet' or, in cases such as a method's varargs parameter, died with an internal exception.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "NamingCzar.java", "in": ["varargsParamType", "paramType"]}, {"file": "XXXVarargsMethodCodeGeneration", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "33b/R",
+   "title": "A method found by its interface",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["90ee716db0"],
+   "subject": "A method of an imported api's trait is found by its api on the compiled path",
+   "slug": "rung-api-method-index",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:807",
+    "report": "explorations/compile-ladder/rung-api-method-index/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33b/RECORD.md:173", "explorations/compile-ladder/climb-batch-33b/RECORD.md:353"]
+   },
+   "rows": [812, 940, 942, 1061],
+   "decisions": [148],
+   "over": {"8caa399e85": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [16, 2, {"STypesUtil": 7, "nameBySelfType": 6, "makeSpecialArrowFromFunctionalMethod": 3, "gatherMethods": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [2, 2, {"emitBodyGivenBy": 2, "assumedReceiverCall": 2}]
+   },
+   "tests": [
+    "ApiTraitOverloadApi",
+    "ApiTraitOverloadCompiled",
+    "ApiTraitShadowedNameApi",
+    "ApiTraitShadowedNameCompiled",
+    "AsIfApiTraitApi",
+    "AsIfApiTraitCompiled",
+    "AsIfApiTraitOverrideApi",
+    "AsIfApiTraitOverrideCompiled",
+    "AsIfNumberOrderCompiled",
+    "IntersectionApiTraitApi",
+    "IntersectionApiTraitCompiled",
+    "OneLibraryArray1",
+    "XXXApiTraitOverloadCompiled",
+    "XXXAsIfApiTraitCompiled",
+    "XXXAsIfGenericTraitParamCompiled"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled: objects may overload a functional method inherited from an imported trait",
+     "since": "An object can declare its own `tag` beside a functional method `tag` (one that takes `self` in its parameter list) that it inherits from a trait of an imported api. Before, the code generator stopped with 'Not in the trait table'. Traits of the prelude did not show this fault.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "apis and linking", "traits and objects"],
+     "rows": [942],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["makeSpecialArrowFromFunctionalMethod", "nameBySelfType"]}, {"file": "ApiTraitOverloadCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled: `(x asif S).m()` works where an imported trait `S` declares `m` twice",
+     "since": "A call `(x asif S).m()`, where trait `S` comes from an imported api and declares two overloads of `m`, now compiles and runs. Before, the code generator stopped with 'Not in the trait table'. Traits of the prelude did not show this fault.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "overloading and dispatch", "traits and objects"],
+     "rows": [940],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["gatherMethods"]}, {"file": "AsIfApiTraitCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled: `(x asif S).m()` runs the body of imported trait `S`, not an override",
+     "since": "If an object overrides `m` of an imported trait `S` that gives `m` a body, `(x asif S).m()` now runs the body from `S`, as walk does; before, compiled code ran the object's override. If `S` is generic and `m` has a parameter typed by a type parameter of `S`, such a call now stops the code generator with 'Can't find the body that', as it already did for a generic trait of the program itself.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["traits and objects", "apis and linking", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "8caa399e85", "how": "mends", "words": "the file the team's; the two lines the revival's, `8caa399e85`"}],
+     "where": [
+      {"file": "CodeGen.java", "in": ["emitBodyGivenBy", "assumedReceiverCall"]},
+      {"file": "AsIfApiTraitOverrideCompiled", "in": []},
+      {"file": "XXXAsIfGenericTraitParamCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled: an imported trait's functional method works beside a same-named local trait",
+     "since": "A component may declare its own trait with the same simple name as a trait of an imported api, and a call to an overloaded functional method of the imported trait now runs. Before, the code generator took the local trait for the imported one when it compared the overloads, and the program died with StackOverflowError.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "names", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["makeSpecialArrowFromFunctionalMethod", "nameBySelfType"]}, {"file": "ApiTraitShadowedNameCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled: intersection-typed values can call an imported trait's overloaded method",
+     "since": "A method call on a value typed as an intersection, where one member is a trait of an imported api that declares the method twice, now compiles and runs. Before, the code generator stopped with 'Not in the trait table'.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["type forms", "apis and linking", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["gatherMethods"]}, {"file": "IntersectionApiTraitCompiled", "in": []}]
+    },
+    {
+     "short": "Compiling against the one library, a program using `Array1` now compiles",
+     "since": "With the compile command switched to the one library, a program that creates an array with `array1[\\ZZ32, 8\\]()`, writes it and reads it now compiles; before, it stopped with 'Not in the trait table: Array1'. The test only compiles it: it does not link or run it.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "apis and linking"],
+     "rows": [1061],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["gatherMethods"]}, {"file": "OneLibraryArray1", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+50a0aac2e0",
+   "title": "Climb batch 33b's repair after the merged-diff review: the specification no longer says that the code generator refuses every varargs parameter",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["50a0aac2e0"],
+   "subject": "Climb batch 33b's repair after the merged-diff review: the specification no longer says that the code generator refuses every varargs parameter",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [6, 3, {"The features not yet supported, in the preface and the introduction": 9}],
+    "Specification/preliminaries/intro/nutshell.tex": [2, 2, {"Fortress in a Nutshell": 4}]
+   },
+   "tests": [],
+   "changes": [
+    {
+     "short": "The specification no longer says the code generator refuses every varargs parameter",
+     "since": "The specification now says the code generator refuses a varargs parameter only under the prelude; against the one library it compiles one, though not every form, and such a program does not run yet. Before, it said the code generator refuses varargs parameters. Only the text changes: still no program with a variable size argument list runs on the compiled path.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["functions and closures", "apis and linking"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "33b/G",
+       "how": "finishes",
+       "words": "Rung G (e9bc2ed3e3) closed row 624 under the selection, but the Effect of Appendix I's revival-supported entry still said"
+      }
+     ],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "nutshell.tex", "in": []}]
+    }
+   ],
+   "mended": {}
+  }
+ ]
+}

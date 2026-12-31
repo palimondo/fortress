@@ -74,6 +74,8 @@ svg.tx text.t6{font-family:msbm10;font-size:9.96px}
 <h2 id="sec-threads-parallelism" class="nb"><span class="num">5.4</span> Threads and Parallelism</h2>
 <aside class="draft"><p class="label">Draft note</p>
 <p id="p-5ede56c1" class="nb">Reduction variables and deferred exceptions are not yet supported.</p></aside>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.58</a><!--nc--></span></p>
+<p id="p-5f5de182" class="nb">The interpreter supports deferred exceptions: a spawned thread that completes abruptly is ready, its <span class="m"><i>wait</i></span> returns, and its <span class="m"><i>val</i></span> throws the deferred exception (<code>ProjectFortress/tests/SpawnAbruptCompletionWalk.fss</code>). Reduction variables are not supported.</p></aside>
 <aside class="draft"><p class="label">Draft note</p>
 <p id="p-e25da780" class="nb">Thread fairness guarantee (Jan’s email titled “Re: Clarifying fairness guarantees” sent on 14 Mar 2007)</p></aside>
 <aside class="draft"><p class="label">Draft note</p>

@@ -1,0 +1,14 @@
+Climb batch 44b's record-landing: FACTS, POSITIONS and one row brought in line with the landings of climb batches 43, 44 and 44b, at 8e093244db
+
+FACTS: three entries merged into the entries that own their subjects: F-17 (a compile that leaves no jar) into F-589, F-583 (what a small program's compile reads) into F-630, and F-620 (the calls whose set holds another component's declaration) into F-444, its count left to the history.
+FACTS: entries that the landings made false rewritten: F-131 and F-280 (two numbers compare by exact value), F-390 (which of two varargs functions a compiled call runs), F-366 (two numerals beside a parameter of type Any, on both paths), F-602 and F-118 (one function decides a numeral's default type), F-610 (the checked shift runs on both paths), F-97 (step 7's list and its time).
+FACTS: F-443 lists the five further rows by which a compiled program runs the wrong method without an error.
+FACTS: limits added from the rows: F-71, F-158, F-173, F-181, F-229, F-339, F-473 and F-589.
+FACTS: F-240 gains the times of the count and distance stages away from the suites' load; F-129, F-151 and F-283 name their present evidence; F-449 loses a run that showed another defect; F-599 marks the choice on varargs arguments as a worker's.
+FACTS: F-354 and F-522 bounded to their measurements and shortened; openings cut to one claim, and status, history and rows' symptoms cut, in the other entries that the batches changed.
+FACTS: held, F-334's new text, whose count of candidates was taken before the library lost its mixed declarations of `=`; the entry keeps its earlier line.
+POSITIONS: P-46 and P-49 lose the sentences that climb batch 43 made false; P-39, P-79 and P-165 lose a false clause and status words; two sentences of P-209 change places. The decisions are unchanged.
+POSITIONS: P-173 gains the curator's answer to review-queue item 715: a value counts as beside a numeral only where the declaration takes both at one type.
+POSITIONS: held, P-210 and P-211, each with a question for the curator in the run's diff.md.
+Gap ledger: R-1079 gives the present cost of an array's new length, 39 classes and about 40 ms.
+The checks of the run (mech-final.md) pass: record.py check, ledger.py check and landing-check, check-index.sh, plan-moves.py, queue-check.py.

@@ -1,0 +1,22 @@
+(* A generic trait's component calls its methods that its api does not declare on an object of another component at a tuple instance, with the tuple and with its elements. *)
+component UnexportedMethodAtTuple
+import UnexportedMethodAtTupleLib.{...}
+export Executable
+
+trait Other end
+object First[\T\] extends { Holder[\T\], Other } end
+object Second[\T\] extends { Other, Holder[\T\] } end
+object AtPair extends { Other, Holder[\(ZZ32, ZZ32)\] } end
+
+run(): () = do
+    assert(viaBox[\(ZZ32, ZZ32)\](First[\(ZZ32, ZZ32)\], (1, 2)), "one, two", "listed first, the tuple")
+    assert(viaElements(First[\(ZZ32, ZZ32)\]), "one, two", "listed first, its elements")
+    println("REACHED")
+    assert(viaBox[\ZZ32\](Second[\ZZ32\], 1), "one, two", "listed second, at a number")
+    assert(viaBox[\(ZZ32, ZZ32)\](Second[\(ZZ32, ZZ32)\], (1, 2)), "one, two", "listed second, the tuple")
+    assert(viaElements(Second[\(ZZ32, ZZ32)\]), "one, two", "listed second, its elements")
+    assert(viaElements(AtPair), "one, two", "an object that is not generic, the elements")
+    println("PASS")
+end
+
+end

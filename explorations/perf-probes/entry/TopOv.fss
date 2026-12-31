@@ -1,0 +1,21 @@
+(* Overloaded functions in top-level variables, and one that a function expression captures; walk and the patch print 1 2 1 2 3. *)
+component TopOv
+export Executable
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+gg(x: ZZ32): ZZ32 = 1
+gg(x: ZZ32, y: ZZ32): ZZ32 = 2
+ff = hh
+fg = gg
+getH(): ZZ32 -> ZZ32 = hh
+run(): () = do
+    z: ZZ32 = 5
+    println(ff(z))
+    println(ff("a"))
+    println(fg(z))
+    println(fg(z, z))
+    f = gg
+    c = fn (y: ZZ32): ZZ32 => f(y) + f(y, y)
+    println(c(z))
+  end
+end

@@ -1,0 +1,4 @@
+tests=XXXNumeralJoinBesideGenericCompiled
+run
+run_out_contains=REACHED
+run_err_contains=an if of numerals at a bounded static parameter

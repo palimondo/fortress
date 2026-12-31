@@ -1,0 +1,6 @@
+component RefusedCodeLib
+export RefusedCodeLib
+
+next(n: ZZ32): ZZ32 = tryatomic do n + 1 end
+
+end

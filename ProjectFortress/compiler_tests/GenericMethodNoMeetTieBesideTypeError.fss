@@ -1,7 +1,7 @@
 component GenericMethodNoMeetTieBesideTypeError
 export Executable
 
-(* A call of the tie that two inherited generic methods with no declaration at their meet leave, in a component that has another type error, is reported as ambiguous beside that error, and the set's refusal is not reported (overloading.tex, section "Meet Rule"). *)
+(* A call of the tie that two inherited generic methods with no declaration at their meet leave, in a component that has another type error, is not reported: the set's refusal is, beside the type error (overloading.tex, section "Meet Rule"). *)
 
 trait Ta
     tb[\U extends Number\](y: U): ZZ32 = 2

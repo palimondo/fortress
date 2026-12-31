@@ -1,0 +1,15 @@
+(* An imported Java method over int[] or String[] takes and gives the prelude's ZZ32Vector or StringVector. *)
+component JavaImportArrayCompiled
+import java com.sun.fortress.nativeHelpers.{arrayHelperOps.squares => jSquares, arrayHelperOps.sum => jSum, arrayHelperOps.names => jNames, arrayHelperOps.last => jLast}
+export Executable
+
+run(): () = do
+  squares: ZZ32Vector = jSquares(5)
+  assert(squares.getValue(4), 16, "squares(5)")
+  assert(jSum(squares), 30, "sum(squares(5))")
+  names: StringVector = jNames(3)
+  assert(jLast(names), "n2", "last(names(3))")
+  println("PASS")
+end
+
+end

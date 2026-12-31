@@ -1,0 +1,24 @@
+# The api's five errors and the component's call.
+tests=ErrorsBesideUnseenApi
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/ErrorsBesideUnseenApi.fss:8:21-31:\n\
+\    Could not check call to function check\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:8:10-22:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:10:27-39:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:11:13-25:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:13:19-32:\n\
+\    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:17:17-30:\n\
+\    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+File ErrorsBesideUnseenApi.fss has 6 errors.\n

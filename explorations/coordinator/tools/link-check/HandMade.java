@@ -8,6 +8,7 @@ import org.objectweb.asm.*;
  */
 public class HandMade implements Opcodes {
     static ZipOutputStream jar;
+    static final String UNION = "Union\u27e6T,X\u27e7";
 
     static ClassWriter open(int access, String name, String sup, String... itf) {
         ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
@@ -36,7 +37,8 @@ public class HandMade implements Opcodes {
         File folder = new File(a[0], "bytecode_cache");
         folder.mkdirs();
         new File(a[0], "nativewrapper_cache").mkdirs();
-        String fault = a[1];
+        boolean beside = a[1].equals("BESIDE A KNOWN ONE");                 // T's fault is NO METHOD, and an expected failure has it too
+        String fault = beside ? "NO METHOD" : a[1];
         boolean mended = a.length > 2;
         jar = new ZipOutputStream(new FileOutputStream(new File(folder, "T.jar")));
         final int INSTANCE = ACC_PUBLIC, STATIC = ACC_PUBLIC | ACC_STATIC, ABSTRACT = ACC_PUBLIC | ACC_ABSTRACT;
@@ -46,6 +48,8 @@ public class HandMade implements Opcodes {
         if (mended || !fault.equals("NO METHOD"))
             method(h, fault.equals("NOT ALLOWED") && !mended ? ACC_PRIVATE | ACC_STATIC : fault.equals("WRONG CALL") && !mended ? INSTANCE : STATIC, "help", "()V", m -> m.visitInsn(RETURN));
         if (mended || !fault.equals("NO FIELD")) h.visitField(STATIC, "count", "I", null, null).visitEnd();
+        method(h, ACC_PUBLIC, "<init>", "(Ljava/lang/Object;)V", m -> { m.visitVarInsn(ALOAD, 0); m.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false); m.visitInsn(RETURN); });
+        if (mended || !fault.equals("UNION")) method(h, STATIC, "\\=take" + UNION + "-\\_", "(Ljava/lang/Object;)Ljava/lang/Object;", m -> { m.visitVarInsn(ALOAD, 0); m.visitInsn(ARETURN); });
         if (fault.equals("CLASS FILE") && !mended) h.visitField(STATIC, "count", "I", null, null).visitEnd();
         close(h, "T$Helper");
         ClassWriter i = open(ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE, "T$Shape", "java/lang/Object");
@@ -61,8 +65,35 @@ public class HandMade implements Opcodes {
             m.visitTypeInsn(CHECKCAST, "X");                                // the parameter, no class
             m.visitInsn(ARETURN);
         });
+        // A union stands in a template as it is; stamping makes it Object, with its text in the member's name, and -> after the parameters.
+        method(b, STATIC, "either", "(LX;L" + UNION + ";)L" + UNION + ";", m -> {
+            Label other = new Label();
+            m.visitVarInsn(ALOAD, 0);
+            m.visitMethodInsn(INVOKESTATIC, "T$Helper", "take", "(L" + UNION + ";)Ljava/lang/Object;", false);
+            m.visitInsn(POP);
+            m.visitTypeInsn(NEW, "T$Helper");
+            m.visitInsn(DUP);
+            m.visitVarInsn(ALOAD, 1);
+            m.visitMethodInsn(INVOKESPECIAL, "T$Helper", "<init>", "(L" + UNION + ";)V", false);     // a constructor keeps its name
+            m.visitInsn(POP);
+            m.visitVarInsn(ALOAD, 0);
+            m.visitJumpInsn(IFNULL, other);
+            m.visitVarInsn(ALOAD, 0);
+            m.visitInsn(ARETURN);
+            m.visitLabel(other);
+            m.visitFrame(F_SAME, 0, null, 0, null);
+            m.visitLdcInsn("none");
+            m.visitVarInsn(ASTORE, 1);
+            m.visitVarInsn(ALOAD, 1);
+            m.visitInsn(ARETURN);
+        });
         close(b, "T$Box\u27e6\u27e7");
 
+        if (beside) {
+            ClassWriter x = open(ACC_PUBLIC, "XXXT", "java/lang/Object");
+            method(x, STATIC, "run", "()V", m -> { m.visitMethodInsn(INVOKESTATIC, "T$Helper", "help", "()V", false); m.visitInsn(RETURN); });
+            close(x, "XXXT");
+        }
         ClassWriter t = open(ACC_PUBLIC, "T", "java/lang/Object");
         method(t, STATIC, "run", "()V", m -> {
             m.visitMethodInsn(INVOKESTATIC, "T$Helper", "help", "()V", false);

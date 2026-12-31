@@ -1,0 +1,5 @@
+# Each trait's component writes its choice as a default method, and the object of another component, which gets both, writes none: the JVM finds two.
+tests=XXXUnexportedMethodsOfTwoTraits
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.IncompatibleClassChangeError

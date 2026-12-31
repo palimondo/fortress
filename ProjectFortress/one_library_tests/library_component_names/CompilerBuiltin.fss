@@ -1,0 +1,15 @@
+(* A component that has the name of a component of the prelude, which a compile against the one library does not
+   read: its own object JavaString, as the prelude has one, as a static argument.  It lies in a folder of its
+   own, where no other program's import finds it. *)
+component CompilerBuiltin
+export Executable
+
+object JavaString
+    word(): String = "PASS"
+end
+object Box[\T extends Object\](x: T) end
+
+held[\T extends Object\](b: Box[\T\]): T = b.x
+
+run(): () = println(held[\JavaString\](Box[\JavaString\](JavaString)).word())
+end

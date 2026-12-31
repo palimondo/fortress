@@ -1,0 +1,10 @@
+component TakesTooMany
+export Executable
+
+three[\T\](a: T, b: T, c: T): String = "three values"
+
+run(): () = do
+  n: ZZ32 = 3
+  println("three(n,n,n,n)  " three(n, n, n, n))
+end
+end

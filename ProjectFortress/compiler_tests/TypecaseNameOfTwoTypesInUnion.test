@@ -1,0 +1,4 @@
+tests=TypecaseNameOfTwoTypesInUnion
+link
+run
+run_out_contains=PASS

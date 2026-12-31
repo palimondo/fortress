@@ -1,0 +1,11 @@
+component TakesPairOrMany
+export Executable
+
+take(xs: ZZ64...): String = "numbers"
+take(a: ZZ64, b: Any): String = "a number and anything"
+
+run(): () = do
+  n: ZZ32 = 3
+  println("take(n,n)  " take(n, n))
+end
+end

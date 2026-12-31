@@ -1,0 +1,12 @@
+(* A typecase clause with a name of its own before a tuple pattern whose elements have names. *)
+component ClauseNameBeforeTuple
+export Executable
+
+pick(v: Any): String = typecase v of
+    p: (n: ZZ32, s: String) => s
+    else => "other"
+  end
+
+run(): () = println(pick((3, "three")))
+
+end

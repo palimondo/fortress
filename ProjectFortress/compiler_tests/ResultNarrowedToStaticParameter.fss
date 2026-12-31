@@ -1,0 +1,34 @@
+(* A generic object whose getter answers its own static parameter, below a trait that declares the getter at Any: at the instance Any the getter and the bridge to it are one method. *)
+component ResultNarrowedToStaticParameter
+export Executable
+
+trait AnyC
+    getter item(): Any
+    take(x: Any): Any
+end
+
+object Generic[\S\](item: S) extends AnyC
+    take(x: Any): S = item
+end
+
+read(c: AnyC): String = typecase c.item of
+    z: ZZ32 => "a ZZ32"
+    s: String => "a string"
+    else => "another"
+end
+take(c: AnyC): String = typecase c.take(1) of
+    z: ZZ32 => "a ZZ32"
+    s: String => "a string"
+    else => "another"
+end
+
+run(): () = do
+    println("REACHED")
+    assert(read(Generic[\Any\]("s")), "a string", "at Any")
+    assert(take(Generic[\Any\]("s")), "a string", "at Any, a method with a parameter")
+    assert(read(Generic[\ZZ32\](2)), "a ZZ32", "at ZZ32")
+    assert(take(Generic[\ZZ32\](2)), "a ZZ32", "at ZZ32, a method with a parameter")
+    println("PASS")
+end
+
+end

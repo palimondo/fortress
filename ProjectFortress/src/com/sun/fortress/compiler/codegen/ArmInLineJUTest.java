@@ -18,7 +18,7 @@ import org.objectweb.asm.Opcodes;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.TestCaseWrapper;
 
-/** A group's later arm asks BaseTask.armInLine before it makes the arm's task, and has a path that runs the arm in line under its stand-in, unless the arm holds a try, which keeps its task and asks nothing. */
+/** A group's later arm asks BaseTask.armInLine before it makes the arm's task, and has a path that runs the arm in line under its stand-in, also where the arm holds a try. */
 public class ArmInLineJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "ArmInLine";
@@ -107,29 +107,26 @@ public class ArmInLineJUTest extends TestCaseWrapper {
     }
 
     public void testTheArmAsksBeforeItsTaskIsMade() throws Throwable {
-        List<String> s = stepsIn("both");
-        int asked = s.indexOf("armInLine");
-        int made = s.indexOf("new task");
-        assertTrue("both asks armInLine: " + s, asked >= 0);
-        assertTrue("both still makes the arm's task where it can fork: " + s, made >= 0);
-        assertTrue("armInLine is asked before the arm's task is made: " + s, asked < made);
+        for (String method : new String[] { "both", "guarded" }) {
+            List<String> s = stepsIn(method);
+            int asked = s.indexOf("armInLine");
+            int made = s.indexOf("new task");
+            assertTrue(method + " asks armInLine: " + s, asked >= 0);
+            assertTrue(method + " still makes the arm's task where it can fork: " + s, made >= 0);
+            assertTrue("armInLine is asked before the arm's task is made: " + s, asked < made);
+        }
     }
 
     public void testTheArmHasItsInLinePath() throws Throwable {
-        List<String> s = stepsIn("both");
-        int taken = s.indexOf("childGamma");
-        int entered = s.indexOf("enterArmInLine");
-        int left = s.lastIndexOf("leaveArmInLine");
-        assertTrue("the arm's place in the pedigree is taken at the group's start, before its task would be made: " + s,
-                   taken >= 0 && taken < s.indexOf("new task"));
-        assertTrue("the arm in line runs under its stand-in, entered and then left: " + s,
-                   entered > taken && left > entered);
-    }
-
-    public void testAnArmWithATryKeepsItsTask() throws Throwable {
-        List<String> s = stepsIn("guarded");
-        assertTrue("guarded makes the arm's task: " + s, s.contains("new task"));
-        assertFalse("guarded asks nothing for an arm that holds a try: " + s, s.contains("armInLine"));
-        assertFalse("guarded has no in-line path for an arm that holds a try: " + s, s.contains("enterArmInLine"));
+        for (String method : new String[] { "both", "guarded" }) {
+            List<String> s = stepsIn(method);
+            int taken = s.indexOf("childGamma");
+            int entered = s.indexOf("enterArmInLine");
+            int left = s.lastIndexOf("leaveArmInLine");
+            assertTrue("the arm's place in the pedigree is taken at the group's start, before its task would be made: " + s,
+                       taken >= 0 && taken < s.indexOf("new task"));
+            assertTrue("the arm in line runs under its stand-in, entered and then left: " + s,
+                       entered > taken && left > entered);
+        }
     }
 }

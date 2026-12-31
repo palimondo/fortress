@@ -311,7 +311,8 @@ it is possible to automatically generate a source file
 for the API $A$ from $C$
 by issuing the shell command \shellcommand{fortress api} on the file
 containing the definition of $C$.
-This API contains declarations for all definitions in $C$ that do not include
+This API contains declarations for all definitions in $C$ that are not
+declared in other APIs exported by $C$, and that do not include
 the modifier \KWD{private}.
 If a source file with the name of $A$ already exists in the
 same directory as the source file of $C$, no error is signaled,

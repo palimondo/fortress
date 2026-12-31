@@ -1,0 +1,6 @@
+# Under the one library, a helper's Java Object carries a declaration's type variable as well as Any.
+tests=NativeHelperElementTypeCompiled
+compile
+link
+run
+run_out_contains=PASS

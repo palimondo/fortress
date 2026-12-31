@@ -2,10 +2,12 @@
 
 # How the record grew, commit by commit
 
-Four files are measured at every first-parent commit of `main`, from the first commit under `explorations/` (`446836590`, 2026-08-19) to `HEAD` when `measure.py` runs: in the data here, to `de6e51170` (2026-11-05), 3,462 commits:
+Four files are measured at every commit of `main`'s line, from the first commit under `explorations/` (`446836590`, 2026-08-19) to `HEAD` when `measure.py` runs: in the data here, to `de6e51170` (2026-11-05), 3,462 commits:
 
 - the gap ledger, `explorations/fortress-gap-ledger.md`: characters and rows;
 - `explorations/coordinator/FACTS.md`, `POSITIONS.md` and `INDEX.md`: characters.
+
+The line is the first-parent line, except that at a merge whose other parent holds a newer landing it goes on at that one (`main_line` in `measure.py`). Since 2026-12-24 `main` has been moved forward onto branches that had taken `main` in, and the first-parent line alone then runs through the branch and past the landings.
 
 A row of the ledger is a table line that starts `| N |` above the heading `## Revival worklist`. Characters are Unicode code points. Bytes are in the CSV beside them.
 
@@ -26,7 +28,7 @@ A row of the ledger is a table line that starts `| N |` above the heading `## Re
 
 Scripts, run from the repository root:
 
-- `measure.py`: reads the four files at every first-parent commit with `git cat-file`, writes `series.csv`, `changes.csv`, `by-day.csv`, `top-additions.csv` and `per-batch.csv`, all five at each run. About 11 seconds at 3,462 commits. Needs `git` and Python 3.
+- `measure.py`: reads the four files at every commit of the line with `git cat-file`, writes `series.csv`, `changes.csv`, `by-day.csv`, `top-additions.csv` and `per-batch.csv`, all five at each run. About 11 seconds at 3,462 commits, and a minute at 7,409. Needs `git` and Python 3.
 - `classify.py`: who made a commit (coordinator, a worker, a batch's gather, a consolidation), by subject, paths and time, for `measure.py`.
 - `chart.py`: draws `record-growth.png` (1800 by 2640 pixels, 300 dpi, 6 inches wide, its smallest text 14 pt) from `series.csv` and `landings.csv`; it reads no git. About 1.5 seconds. Needs `matplotlib`.
 
@@ -39,7 +41,7 @@ Data (input, kept by hand):
 
 Data (output of `measure.py`):
 
-- `series.csv`: one row for each of the 3,462 first-parent commits (to `de6e51170`): time, commit, the ledger's rows and characters, the characters and bytes of the four files, the batch whose landing it is.
+- `series.csv`: one row for each commit of the line: time, commit, the ledger's rows and characters, the characters and bytes of the four files, the batch whose landing it is.
 - `changes.csv`: one row for each commit and file that changed the file (1,422 rows, 9 of them side-branch commits). Size, change in characters and bytes, class, batch, how many entries it added or lengthened and the three largest. A merge keeps its net change; the four side-branch commits it brought in have kind `branch_commit`.
 - `by-day.csv`: characters added and removed for each file, UTC day and class.
 - `top-additions.csv`: the ten largest single-commit additions of each file.
@@ -51,8 +53,8 @@ The earlier measure, carried over because the new chart does not hold it:
 
 ## Method and limits
 
-- Every git read is bounded by a range or a count. `measure.py` runs `git log --first-parent` twice over `446836590^..HEAD` (the commits, then their paths with `-m --name-only`), one `git cat-file --batch-check` and one `git cat-file --batch` for all the blobs, a `git log` over each merge's side branch (its first parent to its second) for each file, `git log -1` and `git diff-tree` of each side-branch commit that changed one, and `git rev-parse` and `git log -1` for each landing; no read walks the history before `446836590`. Keep any new read so bounded.
-- The line is `git log --first-parent` of `main`. A merge's net change is one step. The ledger's first commits were made on side branches, so on the line it first appears at 09-09 00:30 with 83 rows.
+- Every git read is bounded by a range or a count. `measure.py` runs `git rev-list --parents` once over `446836590^..HEAD`, `git log --no-walk` and `git diff-tree` over the commits of the line that it finds there, one `git cat-file --batch-check` and one `git cat-file --batch` for all the blobs, a `git log` over each merge's side branch (its first parent to its second) for each file, `git log -1` and `git diff-tree` of each side-branch commit that changed one, and `git rev-parse` and `git log -1` for each landing; no read walks the history before `446836590`. Keep any new read so bounded.
+- The line is `main_line`'s, above. A merge's net change is one step. The ledger's first commits were made on side branches, so on the line it first appears at 09-09 00:30 with 83 rows.
 - Landing marks are the 37 commits of `landings.csv`; batches 13b and 15b, which landed outside a batch run, have none. A batch's run window is its start to its landing. Starts are to the minute, so a commit in the launch minute but before the launch counts inside the window (`12ce5b201`, 20 seconds before batch 13's launch: +1.7K of INDEX; without it INDEX's share of the windows is 16%, not 17%).
 - The share of the ledger's characters in the windows counts the characters it gained: the sum of the commits' positive steps. To batch 10 that equals its net change (88.4% either way). After the rewrite the net change says nothing of the batches, so only this sum is used. For INDEX and POSITIONS the shares are of the net change, as before.
 - A class after 10-02 comes from `classify.py`'s regexes with no hand check, so it can be wrong. Sizes and rows are exact.

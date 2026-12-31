@@ -39,6 +39,13 @@ final class Fingerprint {
         return this;
     }
 
+    /** What the entry was made from, to be added to. */
+    static Fingerprint readBeside(File entry) throws IOException {
+        List<String> lines = new ArrayList<String>(Files.readAllLines(beside(entry).toPath()));
+        lines.removeIf(line -> line.startsWith(CONTENT));
+        return new Fingerprint(lines);
+    }
+
     /** The same lines, to be added to. */
     Fingerprint copy() {
         return new Fingerprint(new ArrayList<String>(lines));

@@ -1,0 +1,3 @@
+# A call that writes a static argument beyond the bound of the narrower of two generic declarations links.
+tests=XXXStaticArgBeyondNarrowedBound
+link

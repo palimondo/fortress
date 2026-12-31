@@ -1,0 +1,5 @@
+{
+ "out": "/home/user/fortress-across-run",
+ "to": "2026-12-25T00:00", "lanes": 8, "points": 700, "dollars": 0.36, "limit": 50,
+ "readings": {"across": {"reader": "large", "effort": "low", "sees": "gloss"}}
+}

@@ -1,0 +1,3 @@
+tests=ExportValueByFunction
+compile
+compile_err_matches=(?s)(?=.*Missing declarations: \\{size)(?=.*ObjectDecl O at [^,]*,\\s+due to different field size).*

@@ -1,0 +1,5 @@
+# The dispatch method among generic methods of one tuple parameter takes the tuple as one value, as its callers pass it.
+tests=OverloadedGenericMethodTuple
+link
+run
+run_out_contains=PASS

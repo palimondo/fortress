@@ -1,0 +1,12 @@
+component BareGenericBound
+export Executable
+
+trait Slot[\T\] end
+object Empty[\T\] extends Slot[\T\] end
+
+run(): () = do
+    s: Slot[\ZZ32\] = Empty
+    println("PASS")
+  end
+
+end

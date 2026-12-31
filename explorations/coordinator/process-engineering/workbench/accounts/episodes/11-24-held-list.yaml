@@ -1,0 +1,53 @@
+episode: The held list, from which no line left
+when: 2026-11-24 to 2026-12-25
+matter: >-
+  The held list keeps points of the curator's that have to wait, so that they
+  survive a compaction and are worked through later. It began on 20 September,
+  when the curator was answering long messages while still reading them, and
+  each answer brought the next long message. Its points were to be brought back
+  to the curator and settled.
+wrong: >-
+  On 24 November it had 84K characters. Of its 119 points 88 were settled. Of
+  the others 12 waited for the curator's word, 12 were ordered work that had
+  not been done, 4 were rules that no skill held, and 3 were kept for an
+  analysis.
+why: >-
+  No rule said when a line leaves. Lines had left only in three large
+  clean-ups. Nothing scheduled the work on the points either: a batch or a new
+  problem always came first, as the coordinator said in December.
+done: >-
+  Three workers checked each line against the transcript and the commits. The
+  settled lines went, the questions moved to the review queue, and 13K
+  characters stayed. The coordinator had proposed that each line name the event
+  that ends it, and that it may drop a line itself after two landings. The
+  curator refused both. The skill now lets a line go only when its point is
+  addressed, with the evidence checked, and lets a question move to the queue.
+  Since 25 December it also says that the list is no store for what can be done
+  now: a correction holds at once, and its wording goes to the skill writer
+  before the next compaction.
+worked: >-
+  The clean-ups worked, the rule did not keep the list short. It stood at 40K
+  characters on 5 December, 18K after a second clean-up on 7 December, 87K on
+  25 December, 20K after a third, 48K on 31 December. A study of 16 December
+  found that most corrections put on it never reached the text by which the
+  coordinator acts.
+open: >-
+  For what is neither a rule nor a question the skill names no moment at which
+  it is worked through.
+from:
+  matter: 8a37dcd0-43e7.4,11 6add8570-19f7.2
+  wrong: 720a4b36-cc4f.11 b624d798-d8b8.2
+  why: 6add8570-19f7.3 614f4579-5c5d.1
+  done: >-
+    b624d798-d8b8.2 720a4b36-cc4f.3 b734ea38-9e79.2,4 53241b1c-ee3f.2,3
+    3d8a85ee-2c77.3,6 d16dda40-2c69.1
+  worked: abddb888-cfbd.1
+commits: >-
+  9a6d8e5807 second clean-up, 7a4a04440f third, 91fccf8516 the skill of 25
+  December
+docs: >-
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-list-origin.md,
+  coordinator/evidence/held-audit-2026-12-07.md,
+  coordinator/process-engineering/held-list-loop-2026-12-16.md
+phases: 77, 80, 91
+kind: a store that only fills

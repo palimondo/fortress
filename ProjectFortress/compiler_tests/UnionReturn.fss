@@ -1,0 +1,19 @@
+(* A function with no declared return type whose body is an if of two object types answers the value of the branch that runs (Specification/basic/functions.tex, section "Function Declarations"; Specification/basic/expressions/if.tex, section "If Expressions"). *)
+component UnionReturn
+export Executable
+
+object Box(n: ZZ32) end
+value object Pt(x: ZZ32) end
+
+pick(b: Boolean) = if b then Box(1) else Pt(2) end
+
+run(): () = do
+    println("REACHED")
+    x: Object = pick(true)
+    y: Object = pick(false)
+    assert(x.asString, "Box", "the first branch's value")
+    assert(y.asString, "Pt", "the second branch's value")
+    println("PASS")
+  end
+
+end

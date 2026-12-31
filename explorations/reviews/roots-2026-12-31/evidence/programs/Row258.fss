@@ -1,0 +1,5 @@
+component Row258
+export Executable
+f(): Object = (1, 2)
+run(): () = do (a, b) = f(); println("got " a) end
+end

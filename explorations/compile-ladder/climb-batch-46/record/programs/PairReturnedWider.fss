@@ -1,0 +1,11 @@
+(* The elements of a returned pair convert into the declared element types. Compiled it prints ZZ64; walk prints ZZ32. *)
+component PairReturnedWider
+export Executable
+wide(k: ZZ32): (ZZ64, ZZ64) = (k, k)
+kind(x: ZZ32): String = "ZZ32"
+kind(x: ZZ64): String = "ZZ64"
+run(): () = do
+    (a, b) = wide(3)
+    println(kind(a))
+  end
+end

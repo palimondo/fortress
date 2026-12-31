@@ -1,0 +1,426 @@
+{
+ "batch": "33",
+ "theme": {
+  "theme": "The compile command can read the one library, and compiler failures met there are repaired",
+  "aim": "The compiled path is to move onto the one library, beginning with the parts that microGPT needs. For that, the compile command first had to be able to read that library beside the prelude, and each failure that then shows is repaired as its own small change with its own test.",
+  "came": "With `FORTRESS_LIBRARY=one` a small program now compiles against the one library, but it does not run, because that library is not yet compiled to JVM classes. All six rungs landed: generic forms, `self` returned from an arm or a closure, method calls on a value of two types and four checker gaps now work compiled, and a `typecase` arm at an undefined name is refused on both paths. The declarations of the one library that the code generator refuses fell from 17 to 13.",
+  "left": "The 13 refused declarations, most of them functions with a variable number of arguments, still keep the one library from being compiled to bytecode, and a program that names an array type still does not compile against it.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-33.md",
+  "record": "explorations/compile-ladder/climb-batch-33/RECORD.md",
+  "review": "explorations/reviews/batch-33-review.md"
+ },
+ "units": [
+  {
+   "unit": "33/S",
+   "title": "The compile command chooses the one library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["c7ba100d14"],
+   "subject": "The compile command reads the one library where FORTRESS_LIBRARY=one selects it",
+   "slug": "rung-library-selector",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:581",
+    "report": "explorations/compile-ladder/rung-library-selector/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:132", "explorations/compile-ladder/climb-batch-33/RECORD.md:372"]
+   },
+   "rows": [315, 624, 874, 1061],
+   "decisions": [33, 37],
+   "over": {"e0f550094e": 2, "840368f922": 1},
+   "files": {
+    "build.xml": [46, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java": [20, 1, {"ProjectProperties": 21}],
+    "ProjectFortress/src/com/sun/fortress/Shell.java": [11, 2, {"Shell": 13}],
+    "ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java": [8, 0, {"WellKnownNames": 8}],
+    "bin/fortress_classpath": [7, 1, {}],
+    "bin/run_classpath": [7, 1, {}]
+   },
+   "tests": ["OneLibraryHalf", "OneLibraryJUTest", "OneLibraryPrintBig", "XXXOneLibraryRunHalf"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "With FORTRESS_LIBRARY=one, compile and typecheck read the one library instead of the prelude",
+     "since": "With `FORTRESS_LIBRARY=one` in the environment, or the Java property `-Dfortress.library=one`, compile, typecheck, link and the other commands that read the prelude read the one library instead. A program with `q: QQ = 1/2` then compiles; with the prelude, still the default, it is refused with 'QQ is undefined.'. A program compiled this way does not run yet, because the one library itself is not compiled to JVM classes.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["apis and linking", "caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Shell.java", "in": []}, {"file": "ProjectProperties.java", "in": []}]
+    },
+    {
+     "short": "FORTRESS_LIBRARY=one has a caches folder of its own and a test target",
+     "since": "`FORTRESS_LIBRARY=one` makes the compiled path read the one library instead of the prelude. The caches, walk's too, then go to `default_repository/caches-one` instead of `default_repository/caches`, unless `FORTRESS_CACHES` or the property `fortress.caches` names a folder; the build empties the new folder when the implementation has changed, and so does `ant cleanCache`. The scripts that set the class path follow only the environment variable, not the property `-Dfortress.library=one`. The new `ant testOneLibrary`, whose tests `ant testFast` runs too, compiles the programs in `one_library_tests` against the one library; running one of them is still expected to fail.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}, {"file": "ProjectProperties.java", "in": []}, {"file": "run_classpath", "in": []}, {"file": "fortress_classpath", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "33/D",
+   "title": "A typecase arm at an unknown name refused",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["18240c9d85"],
+   "subject": "A typecase arm at a name that no declaration defines is refused on both paths",
+   "slug": "rung-typecase-unbound-arm",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:607",
+    "report": "explorations/compile-ladder/rung-typecase-unbound-arm/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:146", "explorations/compile-ladder/climb-batch-33/RECORD.md:378"]
+   },
+   "rows": [959],
+   "decisions": [167, 178],
+   "over": {"2d22d3a35d": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java": [22, 11, {"forTypecaseClause": 9, "addTupleElementNames": 7, "handleTypeName": 6, "tupleElementNames": 6, "TypeDisambiguator": 5}]
+   },
+   "tests": [
+    "Compiled7.PatternMatching.b",
+    "FileTests",
+    "TypecaseTupleArmMixedBinderWalk",
+    "TypecaseTupleArmUndefinedNameBindsWalk",
+    "TypecaseTypeParamArmCompiled",
+    "TypecaseTypeParamArmWalk",
+    "TypecaseUndefinedArmWalk",
+    "TypecaseUndefinedNameInArmTypeWalk",
+    "XXXTypecaseUndefinedArmCompiled",
+    "XXXTypecaseUndefinedArmWalk",
+    "XXXTypecaseUndefinedNameInArmTypeCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Walk and compiled refuse a typecase arm that is one undefined name",
+     "since": "An arm such as `Int => ...`, where `Int` names no type, now gives 'Int is undefined.'; before, it silently matched every value. This also refuses `x => ...` as a catch-all binder (write `x: Any =>`), but names in a tuple arm such as `(x, y) =>` still bind.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["typecase", "names"],
+     "rows": [959],
+     "earlier": [
+      {
+       "unit": "2d22d3a35d",
+       "how": "finishes",
+       "words": "which the revival's `2d22d3a35d` narrowed to a bare name, so that a name applied to static arguments was refused there (R-626)"
+      }
+     ],
+     "where": [{"file": "TypeDisambiguator.java", "in": ["forTypecaseClause", "handleTypeName"]}]
+    },
+    {
+     "short": "Undefined names inside a typecase arm's type are refused as undefined",
+     "since": "`x: NoSuch =>`, or `NoSuch` in an arm's arrow type or static argument as in `Maybe[\\NoSuch\\]`, now gives 'NoSuch is undefined.' on both paths. Before, walk failed only when the arm ran, and compiled gave another error or, for a static argument, none. Undefined names that are elements of a tuple arm still bind.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["typecase", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeDisambiguator.java", "in": ["handleTypeName", "forTypecaseClause", "tupleElementNames", "addTupleElementNames"]}]
+    }
+   ]
+  },
+  {
+   "unit": "33/V",
+   "title": "Two generic forms that the code generator refuses",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["5073eb2aaf"],
+   "subject": "The code generator keeps the static parameters in scope, and binds a typecase tuple pattern's names",
+   "slug": "rung-kind-env-generic",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:632",
+    "report": "explorations/compile-ladder/rung-kind-env-generic/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:163", "explorations/compile-ladder/climb-batch-33/RECORD.md:384"]
+   },
+   "rows": [812, 822],
+   "decisions": [60],
+   "over": {"6df780a7d0": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [46, 5, {"bindElementsAndGenerateClauseBody": 24, "generateGenericMethodBody": 11, "namesTupleElements": 8, "CodeGen": 6, "forTypecase": 2}]
+   },
+   "tests": [
+    "ComprisesWhereMemberCompiled",
+    "TypecaseClauseNameAboveSelectorLink",
+    "TypecaseGenericArmsCompiled",
+    "TypecaseTupleNamesCompiled",
+    "XXXTypecaseClauseNameAboveSelector",
+    "XXXTypecaseTypeOnlyElementWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled code binds the names in a typecase clause's tuple pattern",
+     "since": "In a typecase clause such as `(a: A, b: B) => ...`, the clause's body can now read `a` and `b` when compiled. Before, reading such a name stopped the compiler where its type named a type parameter of the enclosing function ('T is not in the kind env'); outside generic functions the program compiled and died at run with NoClassDefFoundError. A method call on such a name can still fail: where the name's type is an intersection, or a trait above the matched value's object type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["typecase", "tuples", "static parameters"],
+     "rows": [822, 1066],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "finishes",
+       "words": "The code generator bound a clause's own name (`x: T =>`, R-351's repair) but left unbound the names of a clause's tuple pattern"
+      }
+     ],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forTypecase", "bindElementsAndGenerateClauseBody", "namesTupleElements"]},
+      {"file": "TypecaseTupleNamesCompiled", "in": []},
+      {"file": "TypecaseGenericArmsCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Generic types compile that define members of a trait whose `comprises` uses a `where`-clause variable",
+     "since": "A trait's `comprises` clause may list a type whose argument is a variable that the trait's `where` clause introduces. A generic trait or object that extends such a trait and defines one of its members now gets through the code generator, which stopped before with an error such as 'E is not in the kind env', although the checker passed the program. The one library's `ArrayList` gets past this crash, which does not mean that it now compiles.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["where clauses", "exclusion and comprises", "static parameters"],
+     "rows": [812],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["CodeGen"]}, {"file": "ComprisesWhereMemberCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled generic functions can call methods of types under a `comprises` with `where`-clause variables",
+     "since": "In a generic function such as `f[\\T\\](c: C[\\T\\])`, a dotted method call on `c` now compiles where `C` extends a trait whose `comprises` clause lists a type at a variable from its `where` clause. Before, the code generator stopped with a 'not in the kind env' error, because it compiled the body without the function's own static parameters in scope; bodies of generic methods are now compiled with theirs too. A function that has no static parameters, but whose `where` clause introduces a variable, is not covered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "where clauses", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateGenericMethodBody"]}, {"file": "ComprisesWhereMemberCompiled", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "33/Q",
+   "title": "self returned from an arm or a closure",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["1f6c166b0d"],
+   "subject": "The compiled code casts self at a conditional's arm and a closure's result, and loads no class to choose an opcode",
+   "slug": "rung-self-arm-closure",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:658",
+    "report": "explorations/compile-ladder/rung-self-arm-closure/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:181", "explorations/compile-ladder/climb-batch-33/RECORD.md:388"]
+   },
+   "rows": [1050, 1051, 1052],
+   "decisions": [60, 146],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [28, 1, {"interfaceByClassFile": 15, "MethodInstantiater": 9, "visitMethodInsn": 5}],
+    "Specification/appendices/changes.tex": [5, 7, {"The type of \\KWD{self": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [8, 0, {"forIf": 6, "forFnExpr": 1, "localFunctionClosure": 1}]
+   },
+   "tests": [
+    "ComprisesValueAtConditionalArmRun",
+    "ComprisesValueAtConditionalArmRunLink",
+    "ComprisesValueAtTypecaseArmRunLink",
+    "ComprisesValueFromClosureRun",
+    "ComprisesValueFromClosureRunLink",
+    "SelfTypeArmRun",
+    "SelfTypeArmRunLink",
+    "SelfTypeFromClosureRun",
+    "SelfTypeParameterReceiverRun",
+    "SelfTypeParameterReceiverRunLink",
+    "XXXComprisesSelfGetterCompiled",
+    "XXXComprisesValueAtConditionalArmRun",
+    "XXXComprisesValueAtTypecaseArmRun",
+    "XXXComprisesValueFromClosureRun",
+    "XXXSelfTypeParameterReceiverRun"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled conditionals can yield self in one arm as the trait's implementing type",
+     "since": "With `trait Q comprises { R }` and `object R extends Q`, a method of `Q` such as `pick(c: Boolean, r: R): R = if c then self else r end` now runs compiled; before, loading its class died with VerifyError, though the same method with `self` in both arms ran. The same now holds for the clauses of a `case`, and in a trait such as `Tord[\\T extends Tord[\\T\\]\\]` where the result type is its own parameter `T`. A `typecase` with `self` in one arm and another value in the other still fails this way.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "control", "JVM classes"],
+     "rows": [1051],
+     "earlier": [
+      {
+       "unit": "31/K",
+       "how": "finishes",
+       "words": "Rung K made the code generator cast such a `self` at a call's single argument, a typed binding, an assignment and a method's returned value. Three shapes were left"
+      }
+     ],
+     "where": [{"file": "CodeGen.java", "in": ["forIf"]}]
+    },
+    {
+     "short": "Compiled function expressions and local functions can return self as the trait's implementing type",
+     "since": "In a method of `trait Q comprises { R }`, the function expression `fn (): R => self` now runs compiled, and so does a local function with the result type `R` that returns `self`. The same holds in a trait such as `Shape[\\S extends Shape[\\S\\]\\]` where the declared result is its own parameter `S`. Before, the program died with VerifyError when the class made for the function was loaded.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["functions and closures", "traits and objects", "JVM classes"],
+     "rows": [1050],
+     "earlier": [
+      {
+       "unit": "31/K",
+       "how": "finishes",
+       "words": "Rung K made the code generator cast such a `self` at a call's single argument, a typed binding, an assignment and a method's returned value. Three shapes were left"
+      }
+     ],
+     "where": [{"file": "CodeGen.java", "in": ["forFnExpr", "localFunctionClosure"]}]
+    },
+    {
+     "short": "Compiled default methods can call methods on a value of the trait's self-type parameter",
+     "since": "Let `trait Shape[\\S extends Shape[\\S\\]\\]` declare `getter tag(): ZZ32` and the default method `tagOf(other: S): ZZ32 = other.tag`. An object `Pt` that lists `Shape[\\Pt\\]` first among the traits it extends now runs compiled; before, it died with ClassCircularityError, because the run time loaded `Pt` while still defining it, only to learn whether it is an interface. The run time now reads that from the class file, but still loads the class where it finds no such file, as for a class that it generates itself.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["JVM classes", "traits and objects", "static parameters"],
+     "rows": [1052],
+     "earlier": [],
+     "where": [{"file": "MethodInstantiater.java", "in": ["visitMethodInsn", "interfaceByClassFile"]}]
+    }
+   ]
+  },
+  {
+   "unit": "33/I",
+   "title": "A method call on a value of two types",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["e501de7a15"],
+   "subject": "A method call on a value typed by an intersection is a call on the conjunct that declares the method",
+   "slug": "rung-intersection-receiver",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:683",
+    "report": "explorations/compile-ladder/rung-intersection-receiver/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:197", "explorations/compile-ladder/climb-batch-33/RECORD.md:394"]
+   },
+   "rows": [540],
+   "decisions": [60],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [85, 0, {"intersectionMethodOwner": 32, "forMethodInvocation": 9, "traitConjuncts": 8, "takesArgumentOf": 7, "sameTraitName": 6, "castReceiver": 5}],
+    "Specification/appendices/changes.tex": [2, 3, {"The Meet Rule for traits with comprises clauses": 5}]
+   },
+   "tests": [
+    "CoverageReturnMethodCall",
+    "IntersectionClosureResultLink",
+    "TypecaseBinderMethodCall",
+    "XXXCoverageReturnMethodCall",
+    "XXXIntersectionClosureResult",
+    "XXXTypecaseBinderParameterBound"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled method calls on intersection-typed values run instead of crashing the compiler",
+     "since": "In `typecase s of s': Marked => s'.name() end`, with `s: Shape`, `name` declared in `Shape` and neither trait extending the other, `s'` has the intersection of both types, and the call now compiles and runs. Before, a call of a method, generic method or getter on such a value stopped the compiler with a ClassCastException, also where the value came from an overloaded call typed by the intersection of its candidates' return types, and in the one library's `__filter`. Two cases still fail: a function expression whose result has such a type dies when the program runs, and the checker refuses `x'.name()` in an arm `x': Marked` over `x: X`, where only the bound of the type parameter `X` declares `name`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["intersectionMethodOwner", "forMethodInvocation", "castReceiver", "takesArgumentOf", "sameTraitName"]}],
+     "topics": ["type forms", "typecase", "overloading and dispatch"],
+     "rows": [540],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "33/C",
+   "title": "Four small gaps of the checker",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["8979406af2"],
+   "subject": "Four of the compiled checker's smaller gaps repaired",
+   "slug": "rung-checker-small-gaps",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-33.md:706",
+    "report": "explorations/compile-ladder/rung-checker-small-gaps/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-33/RECORD.md:216", "explorations/compile-ladder/climb-batch-33/RECORD.md:398"]
+   },
+   "rows": [1005, 1028, 1029, 1060],
+   "decisions": [148, 165, 173, 174],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [13, 1, {"checkExprDecls": 14}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [11, 3, {"reassociateMathItems": 11, "checkExprOperators": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [7, 0, {"tupleJoin": 5, "joinNumerals": 2}],
+    "Specification/appendices/changes.tex": [5, 1, {"The numeral types, their conversion and their default": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [4, 1, {"checkExports": 5}]
+   },
+   "tests": [
+    "LocalTupleBindingMixedRefused",
+    "LocalTupleBindingMixedTypes",
+    "LocalTupleBindingMixedTypesLink",
+    "NumeralEndsUntypedBlockCompiled",
+    "NumeralEndsUntypedBlockCompiledLink",
+    "SubscriptThenSuperscriptCompiled",
+    "TopLevelVarByAssignExport",
+    "TopLevelVarByAssignImport",
+    "XXXLocalTupleBindingMixedRefused",
+    "XXXLocalTupleBindingMixedTypes",
+    "XXXNumeralEndsUntypedBlockCompiled",
+    "XXXNumeralEndsUntypedTryCompiled",
+    "XXXNumeralTupleBranchesUntypedCompiled",
+    "XXXSubscriptThenSuperscriptCompiled",
+    "XXXTopLevelVarByAssignExport"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled path compiles x[5]^2 and g[1][2]; walk still fails on them",
+     "since": "For an array `x` and an array of arrays `g`, a subscript followed by a superscript or by another subscript, as in `x[5]^2` or `g[1][2]`, now compiles. So does a factor written without a space after a subscript, as in `x[5]k`. Before, the compile stopped with an internal error; walk is unchanged, and on `x[5]^2` and `g[1][2]` it still fails or takes the wrong element.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["operators", "arrays", "syntax"],
+     "rows": [1005],
+     "earlier": [],
+     "where": [{"file": "Operators.scala", "in": ["reassociateMathItems", "checkExprOperators"]}]
+    },
+    {
+     "short": "Compiled path defaults a block's last numeral after local declarations, at untyped bindings",
+     "since": "In `x = do k: ZZ32 = 3; 4 end`, where `x` has no declared type, `x` now gets the ordinary default number type. The same holds after a local function, and where the block ends in a tuple of numerals. Before, `x` kept the numeral's own type and a later `y: ZZ32 = x` died at run time. Still refused at a binding without a declared type: a `try` that ends in numerals, and a tuple binding from a `case` or `try` whose branches are tuples of numerals.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "inference", "variables"],
+     "rows": [1060],
+     "earlier": [{"unit": "d3095ca77", "how": "finishes", "words": "it repaired two, and this rung the other two"}],
+     "where": [{"file": "Functionals.scala", "in": ["joinNumerals", "tupleJoin"]}]
+    },
+    {
+     "short": "Compiled path checks declared types in partly typed local tuple bindings",
+     "since": "In a local binding like `(a: ZZ64, b) = t`, where only some names have types and the right side is not written out as a tuple, the declared names are now checked. A `ZZ32` element is converted to `ZZ64`, and a type that does not fit is refused. Before, such a mismatch compiled, and a needed conversion was skipped.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["tuples", "variables", "coercion"],
+     "rows": [1029],
+     "earlier": [{"unit": "060f3ec096", "how": "finishes", "words": "the precedent repaired the first, and this rung the second"}],
+     "where": [{"file": "Decls.scala", "in": ["checkExprDecls"]}]
+    },
+    {
+     "short": "Compiled path lets a top-level `:=` variable satisfy an api's `var`",
+     "since": "A component's `tally: ZZ32 := 0` now matches its api's `var tally: ZZ32`; before, the export check refused it for different modifiers. An immutable variable under an api's `var` is still refused, but the message now names only the different mutability.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "variables"],
+     "rows": [1028],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["checkExports"]}]
+    },
+    {
+     "short": "Specification appendix lists two compiled-path gaps with numerals in untyped bindings",
+     "since": "The appendix entry on numeral types now says that the compiled path refuses a binding without a declared type where a `try` ends in numerals. It also says that a tuple binding from a `case` or `try` with tuple branches of numerals is refused. Neither gap is repaired.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

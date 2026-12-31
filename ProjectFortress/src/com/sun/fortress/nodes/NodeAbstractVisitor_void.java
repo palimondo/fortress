@@ -385,6 +385,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
         forPrimary(that);
     }
 
+    public void forNativeOperation(NativeOperation that) {
+        forPrimary(that);
+    }
+
     public void forOpExpr(OpExpr that) {
         forPrimary(that);
     }
@@ -846,6 +850,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
     }
 
     public void forOverloading(Overloading that) {
+        forAbstractNode(that);
+    }
+
+    public void forNativeHelper(NativeHelper that) {
         forAbstractNode(that);
     }
 
@@ -1517,6 +1525,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnApp(that);
     }
 
+    public void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        forNativeOperation(that);
+    }
+
     public void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         forOpExpr(that);
     }
@@ -1979,6 +1991,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_SyntaxTransformationOverloading(_SyntaxTransformationOverloading that) {
         forOverloading(that);
+    }
+
+    public void for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        forNativeHelper(that);
     }
 
     public void for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
@@ -2481,6 +2497,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnApp(that);
     }
 
+    public void for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        forNativeOperation(that);
+    }
+
     public void for_EllipsesOpExpr(_EllipsesOpExpr that) {
         forOpExpr(that);
     }
@@ -2943,6 +2963,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_EllipsesOverloading(_EllipsesOverloading that) {
         forOverloading(that);
+    }
+
+    public void for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
+        forNativeHelper(that);
     }
 
     public void for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that) {
@@ -3445,6 +3469,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnApp(that);
     }
 
+    public void forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        forNativeOperation(that);
+    }
+
     public void forTemplateGapOpExpr(TemplateGapOpExpr that) {
         forOpExpr(that);
     }
@@ -3907,6 +3935,10 @@ public class NodeAbstractVisitor_void extends NodeVisitorRunnable1 {
 
     public void forTemplateGapOverloading(TemplateGapOverloading that) {
         forOverloading(that);
+    }
+
+    public void forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        forNativeHelper(that);
     }
 
     public void forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {

@@ -1,0 +1,31 @@
+(* Unlike pairs out of an if and a label block, at a pair type into which some elements convert. *)
+component PairsThroughConversions
+export Executable
+trait Sh area(): ZZ32 end
+object Sq(n: ZZ32) extends Sh area(): ZZ32 = n n end
+object Dot extends Sh area(): ZZ32 = 0 end
+deep(p: ((ZZ64, Sh), (RR64, Any))): RR64 = do (q, r) = p; (a, s) = q; (b, t) = r; b + (if a = 1 then 1.0 else 2.0 end) + (if s.area() = 0 then 0.0 else 0.5 end) end
+fl(f: ZZ32 -> (ZZ64, Any), k: ZZ32): ZZ64 = do (a, b) = f(k); a end
+trip(p: (ZZ64, ZZ64, Sh)): ZZ64 = do (a, b, c) = p; a + 10 b + 100 widen(c.area()) end
+gen[\T extends Any\](t: T, k: ZZ32): (ZZ64, Any) = if k = 1 then (k, t) else (7, "g") end
+object Hold(var p: (ZZ64, Sh))
+  set(k: ZZ32): () = p := (if k = 1 then (k, Dot) else (2, Sq(k)) end)
+  get(): ZZ64 = do (a, b) = p; a + widen(b.area()) end
+  mk(k: ZZ32): (ZZ64, Sh) = if k = 1 then (k, Dot) else if k = 2 then (5, Sq(1)) else exitless(k) end end
+end
+exitless(k: ZZ32): (ZZ64, Sh) = label l do if k = 3 then exit l with (k, Dot) end; if k = 4 then exit l with (9, Sq(2)) end; (0, Dot) end end l
+run(): () = do
+  println("REACHED")
+  h = Hold((1, Dot))
+  for k <- seq(1#4) do
+    println(deep(if k = 1 then ((1, Dot), (2.5, "x")) else ((k, Sq(k)), (3, k)) end))
+    println(deep((if k = 1 then (1, Dot) else (k, Sq(2)) end, if k = 2 then (1, 2) else (1.5, "s") end)))
+    println(fl(fn (i: ZZ32): (ZZ64, Any) => if i = 1 then (i, "a") else (4, i) end, k))
+    println(trip(if k = 1 then (1, k, Dot) else if k = 2 then (k, 3, Sq(2)) else (5, 6, Sq(1)) end end))
+    (g, x) = gen[\String\]("t", k); println(g)
+    h.set(k); println(h.get()); (m, n) = h.mk(k); println(m)
+    var v: (ZZ64, Sh) := (0, Dot); v := (if k = 1 then (3, Dot) else (k, Sq(1)) end); (v1, v2) = v; println(v1)
+  end
+  println("PASS")
+end
+end

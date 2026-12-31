@@ -1,0 +1,69 @@
+(* A try, a label and an atomic block after a value that waits for them: in a comparison chain, a string concatenation, an assignment to a field, a subscript, the bounds of a generator, a receiver, a tuple at Any. The compiled path prints what walk prints. *)
+component WaitingValues
+export Executable
+
+object Boom(code: ZZ32) extends CheckedException end
+boomVal(k: ZZ32): ZZ32 = if k > 0 then throw Boom(k) else k end
+t(k: ZZ32): ZZ32 = try boomVal(k) catch e Boom => e.code end
+log(k: ZZ32): ZZ32 = k
+
+object Cell(var v: ZZ32, var p: (ZZ32, Any), var f: Any -> Any)
+  bump(k: ZZ32): ZZ32 = do
+      v := v + (try boomVal(k) catch e Boom => e.code end)
+      self.v
+    end
+end
+object Vec(n: ZZ32)
+  opr[i: ZZ32]: ZZ32 = 10 n + i
+  opr[i: ZZ32, j: ZZ32]: ZZ32 = 100 n + 10 i + j
+end
+trait Tree comprises {Leaf, Node}
+  get(k: ZZ32): Leaf
+end
+object Leaf(m: ZZ32) extends Tree
+  get(k: ZZ32): Leaf = self
+end
+object Node(l: Tree) extends Tree
+  get(k: ZZ32): Leaf = l.get(try boomVal(k) catch e Boom => e.code end)
+end
+
+run(): () = do
+    k: ZZ32 = 3
+    println(log(1) < (try boomVal(k) catch e Boom => e.code end) < (label out exit out with 9 end out))
+    println("a" || (try boomVal(k) catch e Boom => e.code end) || "b" || (atomic do k + 1 end))
+    c = Cell(1, (1, 2), fn (x0: Any): Any => x0)
+    c.v := try boomVal(k) catch e Boom => e.code + 1 end
+    println(c.v)
+    c.p := (k, try boomVal(k) catch e Boom => "c" end)
+    (x, y) = c.p
+    println(x)
+    println(typecase y of
+        s: String => s
+        else => "?"
+      end)
+    println(c.bump(5))
+    v = Vec(2)
+    println(v[try boomVal(k) catch e Boom => e.code end])
+    println(v[label out exit out with 4 end out, try boomVal(k) catch e Boom => e.code end])
+    println(Node(Node(Leaf(8))).get(2).m)
+    var s: ZZ32 = 0
+    for i <- seq((try boomVal(k) catch e Boom => e.code end) : (try boomVal(5) catch e Boom => e.code end)) do
+        s := s + i
+    end
+    println(s)
+    (a, b, d) = (try boomVal(1) catch e Boom => e.code end, atomic do 2 end, label q exit q with 3 end q)
+    println(100 a + 10 b + d)
+    println(if (try (boomVal(1) = 7) catch e Boom => true end) then "yes" else "no" end)
+    w: Any = (1, label q exit q with (2, "u") end q)
+    println(typecase w of
+        (m: ZZ32, oz: (ZZ32, String)) => do (o, z) = oz; "" || m || o || z end
+        else => "?"
+      end)
+    r: ZZ64 = widen(k) + (try widen(boomVal(k)) catch e Boom => 40 end)
+    println(r)
+    g = fn (x1: ZZ32, y1: ZZ32): ZZ32 => 10 x1 + y1
+    println(try (if k = 3 then g else (fn (x2: ZZ32, y2: ZZ32): ZZ32 => 0) end)(try boomVal(k) catch e Boom => e.code end, try boomVal(4) finally s := 1 end) catch e Boom => 77 end)
+    println(s)
+    println("PASS")
+  end
+end

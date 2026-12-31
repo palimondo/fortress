@@ -1,0 +1,30 @@
+component OprArmOfOwner
+export Executable
+
+trait Shape
+  tag(): ZZ32
+end
+object Marked[\T extends Shape, opr OP\](held: T) extends Shape
+  tag(): ZZ32 = 1 + held.tag()
+end
+object Plain extends Shape
+  tag(): ZZ32 = 7
+end
+
+object Finder[\opr OP\]()
+  find(x: Shape): ZZ32 = 0
+  find[\T extends Shape\](x: Marked[\T, OP\]): ZZ32 = 10 + x.held.tag()
+end
+
+shape(x: Shape): Shape = x
+
+run(): () = do
+  println("REACHED")
+  f = Finder[\+\]()
+  assert(f.find(shape(Marked[\Plain, +\](Plain))), 17, "at its operator")
+  assert(f.find(shape(Marked[\Plain, *\](Plain))), 0, "at another")
+  assert(f.find(shape(Plain)), 0, "plain")
+  println("PASS")
+end
+
+end

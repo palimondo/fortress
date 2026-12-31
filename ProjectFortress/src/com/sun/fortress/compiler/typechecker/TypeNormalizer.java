@@ -11,6 +11,7 @@
 package com.sun.fortress.compiler.typechecker;
 
 import java.util.List;
+import java.util.function.Supplier;
 import edu.rice.cs.plt.tuple.Option;
 
 import com.sun.fortress.compiler.WellKnownNames;
@@ -32,12 +33,38 @@ import static com.sun.fortress.exceptions.ProgramError.error;
  *   = 2-dimensional MatrixType is desugared to FortressLibrary.Matrix.
  *   = Other MatrixType throws an exception.
  *  - IntersectionType of a single type is desugared to the single type.
+ *  - IntersectionType of a type and Any is desugared to the type, but in the
+ *    type of a declaration that a call chose.
  *  - UnionType of a single type is desugared to the single type.
  */
 public class TypeNormalizer extends NodeUpdateVisitor {
 	public static Type normalize(Type ty) {
 		return (Type)ty.accept(new TypeNormalizer());
 	}
+
+    /* Whether the type is that of a declaration that a call chose, with its static arguments in it.  The code
+     * generator names the JVM's method by it, so an intersection there stays as the declaration has it. */
+    private boolean declared = false;
+
+    private <T> T visiting(boolean declared, Supplier<T> visit) {
+	boolean outer = this.declared;
+	this.declared = declared;
+	try { return visit.get(); } finally { this.declared = outer; }
+    }
+
+    @Override
+    public Node forOverloading(Overloading that) { return visiting(true, () -> super.forOverloading(that)); }
+
+    @Override
+    public Node forFnRef(FnRef that) { return visiting(true, () -> super.forFnRef(that)); }
+
+    @Override
+    public Node forOpRef(OpRef that) { return visiting(true, () -> super.forOpRef(that)); }
+
+    @Override
+    public List<StaticArg> recurOnListOfStaticArg(List<StaticArg> that) {
+	return visiting(false, () -> super.recurOnListOfStaticArg(that));
+    }
 
     /**
      *    ArrayType ::= Type [ ExtentRange(, ExtentRange)* ]
@@ -165,7 +192,7 @@ public class TypeNormalizer extends NodeUpdateVisitor {
 					List<Type> elements_result) {
 	if (elements_result.size() == 1)
 	    return elements_result.get(0);
-	else if (elements_result.size() == 2) {
+	else if (elements_result.size() == 2 && !declared) {
 		Type a = elements_result.get(0);
 		Type b = elements_result.get(1);
 		if (a instanceof AnyType) return b;

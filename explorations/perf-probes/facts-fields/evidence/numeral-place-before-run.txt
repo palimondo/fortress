@@ -1,0 +1,8 @@
+$ old-fortress.sh <base build of edd573470> <caches> link NumeralPlaceFilledBeforeRun.fss ; ... run NumeralPlaceFilledBeforeRun
+started
+filled
+three
+$ fortress link ... ; fortress run NumeralPlaceFilledBeforeRun, on this branch
+filled
+started
+three

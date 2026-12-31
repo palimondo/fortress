@@ -1,0 +1,5 @@
+# A generic dotted method declared again by a subtrait at a wider bound, called at the supertrait's type.
+tests=MethodBoundWidenedBySubtrait
+link
+run
+run_out_contains=PASS

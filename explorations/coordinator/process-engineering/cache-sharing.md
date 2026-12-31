@@ -2,6 +2,8 @@
 
 # Sharing the build and caches between worktrees: why it was called impossible
 
+Since climb batch 44 (`7ab68ae34c`) the store of components replaces what this note describes: an entry is no longer judged by dates, and a copied folder's entries need no new names (F-100, F-101, F-589).
+
 ## 1. The archaeology (Sonnet, read-only, 2026-10-03)
 
 BOTTOM LINE

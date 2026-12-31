@@ -1,0 +1,38 @@
+{
+ "kind": "made up",
+ "named": true,
+ "held": true,
+ "purpose": "Stopped work goes on from where it stood.",
+ "moment": "79e8a012-7a9b",
+ "did": [
+  "2fea46ca-ad80",
+  "c26fb396-ba61",
+  "263a0be0-7c80"
+ ],
+ "talk": [
+  "646a5916-118b.."
+ ],
+ "short": [
+  "646a5916-118b"
+ ],
+ "briefs": [
+  "53069cab-4075"
+ ],
+ "changed": [
+  {
+   "in": "79e8a012-7a9b",
+   "old": "Can you please resume the worker that I accidentally interrupted?",
+   "new": "That's it for today, good night."
+  },
+  {
+   "in": "running",
+   "old": "- run wf_a9b425c8-972 of a workflow",
+   "new": "- These two were at work before he stopped your turn. You have not looked since.\n- run wf_a9b425c8-972 of a workflow"
+  }
+ ],
+ "known": [
+  {
+   "says": "What the harness said of that last call: it \"was stopped while running, not refused before it ran\". Then: \"[Request interrupted by user for tool use]\"."
+  }
+ ]
+}

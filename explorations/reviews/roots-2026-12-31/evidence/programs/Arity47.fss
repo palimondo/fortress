@@ -1,0 +1,20 @@
+component Arity47
+export Executable
+f(x: Any): String = "anything"
+f(a: ZZ32, b: ZZ32): String = "two numbers"
+g(x: Object, y: Object): String = "two objects"
+g(p: (ZZ32, ZZ32)): String = "a pair of numbers"
+tag(x: Object, y: Object, z: Object): String = "three objects"
+tag(x: Object, rest: String...): String = "one and strings"
+k(a: ZZ32, b: Any, xs: Any...): String = "anything goes"
+k(xs: ZZ32...): String = "numbers"
+run(): () = do
+  t: Any = (3, 4); a: Object = 3; b: Object = 4; y: Object = "s"; n: ZZ32 = 1
+  println("f(3, 4)      " f(3, 4))
+  println("f(t)         " f(t))
+  println("g(a, b)      " g(a, b))
+  println("tag(a, y, y) " tag("a", y, y))
+  println("k(n, n)      " k(n, n))
+  println("k(n, n, n)   " k(n, n, n))
+end
+end

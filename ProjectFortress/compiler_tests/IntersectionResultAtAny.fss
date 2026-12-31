@@ -1,0 +1,46 @@
+(* A function or method whose undeclared result is a typecase clause's name: the result is of the clause's type, also where the selector's type is Any, as that of a type parameter without a bound is. *)
+component IntersectionResultAtAny
+export Executable
+
+trait Shape
+  sides(): ZZ32
+end
+object Square extends Shape
+  sides(): ZZ32 = 4
+end
+object Odd extends UncheckedException end
+
+trait Shaper[\T extends Any\]
+  shape(x: T) = typecase x of
+      s: Shape => s
+      else => throw Odd
+    end
+end
+object AtAny extends Shaper[\Any\] end
+
+object Holder[\T extends Any\](x: T)
+  shape() = typecase x of
+      s: Shape => s
+      else => throw Odd
+    end
+end
+
+plain(x: Any) = typecase x of
+    s: Shape => s
+    else => throw Odd
+  end
+opr NARROW(x: Any) = typecase x of
+    s: Shape => s
+    else => throw Odd
+  end
+
+run(): () = do
+    println("REACHED")
+    assert(AtAny.shape(Square).sides(), 4, "a method inherited at Any")
+    assert(Holder[\Any\](Square).shape().sides(), 4, "an object's own method at Any")
+    assert(plain(Square).sides(), 4, "a function of an Any")
+    assert((NARROW Square).sides(), 4, "an operator of an Any")
+    println("PASS")
+  end
+
+end

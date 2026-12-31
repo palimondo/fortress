@@ -1,0 +1,5 @@
+# An inherited generic method of a trait with two static parameters, at one argument for both, runs beside the object's own plain one.
+tests=InheritedGenericTwoStaticParameters
+link
+run
+run_out_contains=PASS

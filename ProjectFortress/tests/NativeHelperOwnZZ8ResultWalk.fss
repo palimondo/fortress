@@ -1,0 +1,12 @@
+(* Under walk, a type that a program declares in the place of a library type that it does not import is no type of the library: a binding with a result of that type is refused when it loads. *)
+component NativeHelperOwnZZ8ResultWalk
+import FortressBuiltin.{...} except { ZZ8 }
+export Executable
+
+object ZZ8(x: ZZ32) end
+
+made(n: ZZ32): ZZ8 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+
+run(): () = println(made(5))
+
+end

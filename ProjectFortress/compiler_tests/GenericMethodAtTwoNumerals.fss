@@ -1,0 +1,26 @@
+(* A generic dotted method with one parameter takes two numerals as a pair of numbers (R-1546). *)
+component GenericMethodAtTwoNumerals
+export Executable
+
+object Maker
+    kind[\T\](x: T): String = typecase x of
+        (a: ZZ32, b: ZZ32) => if a + b = 3 then "two ZZ32s" else "others" end
+        else => "no pair"
+      end
+    isOwn[\T\](x: T): Boolean = typecase x of
+        y: T => true
+        else => false
+      end
+    same[\T\](x: T): T = x
+end
+
+run(): () = do
+    assert(Maker.kind(1, 2), "two ZZ32s", "two numerals")
+    assert(Maker.kind((1, 2)), "two ZZ32s", "a pair of numerals")
+    assert(Maker.isOwn(1, 2))
+    (a, b) = Maker.same(4, 5)
+    assert(a + b, 9, "the pair taken apart")
+    println("PASS")
+  end
+
+end

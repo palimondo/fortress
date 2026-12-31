@@ -1,0 +1,5 @@
+# A trait's component calls the trait's methods that its api does not declare, on objects of another component that list the trait first and second.
+tests=UnexportedTraitMethods
+link
+run
+run_out_contains=PASS

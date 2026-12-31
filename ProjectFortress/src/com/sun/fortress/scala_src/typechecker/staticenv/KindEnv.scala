@@ -17,6 +17,7 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.typechecker.Formula
+import com.sun.fortress.scala_src.typechecker.TraitTable
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SNodeUtil
@@ -35,13 +36,25 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
   /** My binding type. */
   type EnvBinding = KindBinding
 
+  /** The environment that an extension of me extends: me, or the one whose reads I count (countedBy). */
+  protected def extended: KindEnv = this
+
+  /**
+   * Me, each read of a binding or of the conditions counted as a read of the
+   * trait table's context: what an analyzer over the table hands out, so
+   * that a rule which reads the environment need not say so
+   * (TypeAnalyzer.kept). An extension of it is not counted, until the
+   * analyzer that takes it does so.
+   */
+  def countedBy(traits: TraitTable): KindEnv = new CountedKindEnv(extended, traits)
+
   /** Extend me with the immediate bindings of the given node. */
   def extend(node: Node): KindEnv =
-    new NestedKindEnv(this, KindEnv.extractNodeBindings(node))
+    new NestedKindEnv(extended, KindEnv.extractNodeBindings(node))
 
   /** Extend me with the immediate bindings of the given nodes. */
   def extend[T <: Node](nodes: Iterable[T]): KindEnv =
-    new NestedKindEnv(this, nodes.flatMap(KindEnv.extractNodeBindings))
+    new NestedKindEnv(extended, nodes.flatMap(KindEnv.extractNodeBindings))
 
   /** Extend me with the immediate bindings of the given node. */
   def extend(node: Node, where: Option[WhereClause]): KindEnv = {
@@ -49,7 +62,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodeBindings = KindEnv.extractNodeBindings(node)
     val declared = whereBindings ++ nodeBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+    new NestedKindEnv(extended, declared ++ KindEnv.constraintBounds(extended, declared, where), KindEnv.sizeConditions(where))
   }
 
   /** Extend me with the immediate bindings of the given nodes. */
@@ -58,7 +71,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodesBindings = nodes.flatMap(KindEnv.extractNodeBindings)
     val declared = whereBindings ++ nodesBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+    new NestedKindEnv(extended, declared ++ KindEnv.constraintBounds(extended, declared, where), KindEnv.sizeConditions(where))
   }
 
   /**
@@ -86,6 +99,9 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
     })
 
   def staticParam(x: Name): Option[StaticParam] = lookup(x).map(_.sparam)
+
+  /** Whether x is a where-clause variable here, not a declaration's own static parameter. */
+  def isWhereVariable(x: Name): Boolean = lookup(x).exists(_.whereVariable)
 }
 
 /** The single empty kind environment. */
@@ -112,6 +128,16 @@ class NestedKindEnv (protected val parent: KindEnv,
   /** Internal representation of `bindings` is a map. */
   val bindings: Map[Name, KindBinding] =
     Map(_bindings.map(b => (b.name, b)).toSeq:_*)
+}
+
+/** The kind environment `scope`, its reads counted by the trait table `traits` (KindEnv.countedBy). */
+private class CountedKindEnv(scope: KindEnv, traits: TraitTable) extends KindEnv {
+  private def read: KindEnv = { traits.readContext(); scope }
+  override protected def extended: KindEnv = scope
+  override def lookup(x: Name): Option[KindBinding] = read.lookup(x)
+  override def conditions: List[WhereConstraint] = read.conditions
+  override def isEmpty: Boolean = read.isEmpty
+  override def toString: String = scope.toString
 }
 
 /** Companion module for KindEnv; contains "static" members. */
@@ -173,10 +199,10 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
       val names = byName.map(_._1).foldLeft(List[Id]())((acc, n) =>
         if (acc.exists(_.getText == n.getText)) acc else acc :+ n)
       names.flatMap(n => scope.lookup(n) match {
-        case Some(KindBinding(bn, sp)) if sp.getKind.isInstanceOf[KindType] =>
+        case Some(KindBinding(bn, sp, isWhere)) if sp.getKind.isInstanceOf[KindType] =>
           val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2)
           val supers = toListFromImmutable(sp.getExtendsClause) ++ extra
-          List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers))))
+          List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers)), isWhere))
         case _ => Nil
       })
     case _ => Nil
@@ -199,7 +225,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
         // If a type binding, create a new TypeParam.
         case b:WhereBinding if b.getKind.isInstanceOf[KindType] =>
           val sp = NF.makeTypeParam(info.getSpan, b.getName, b.getSupers, none[Type], false)
-          KindBinding(b.getName, sp)
+          KindBinding(b.getName, sp, true)
 
         // A nat or int binding is a size, as a nat or int static parameter is.
         case b:WhereBinding if b.getKind.isInstanceOf[KindNat] || b.getKind.isInstanceOf[KindInt] =>
@@ -207,7 +233,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
                                       java.util.Collections.emptyList[BaseType],
                                       java.util.Collections.emptyList[BaseType],
                                       none[Type], false, b.getKind)
-          KindBinding(b.getName, sp)
+          KindBinding(b.getName, sp, true)
 
         // Other kinds not supported yet.
         case _ => NI.nyi("non-type where clause bindings")
@@ -244,7 +270,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
 
   def lookupOpened(x: Name): Option[KindBinding] = x match {
-    case i: Id if i.getApiName.isNone && i.getText.contains("#") => Option(opened.get(i.getText))
+    case i: Id if Formula.isOpenedName(i) => Option(opened.get(i.getText))
     case _ => None
   }
 
@@ -279,6 +305,9 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
  *
  * @param name The variable name for the binding.
  * @param sparam The static parameter that this name is binding.
+ * @param whereVariable Whether a where clause introduces the name.  Such a variable is no
+ *   static parameter of the declaration: a template of the compiled code has no place for it.
  */
 case class KindBinding(name: Name,
-                       sparam: StaticParam)
+                       sparam: StaticParam,
+                       whereVariable: Boolean = false)

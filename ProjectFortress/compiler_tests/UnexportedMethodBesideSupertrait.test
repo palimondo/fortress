@@ -1,0 +1,5 @@
+# An object of another component runs the more specific of two methods that no api declares, whichever trait it lists first.
+tests=UnexportedMethodBesideSupertrait
+link
+run
+run_out_contains=PASS

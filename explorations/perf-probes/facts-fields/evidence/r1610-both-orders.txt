@@ -1,0 +1,18 @@
+#### BASE=/home/user/fortress-base-main
+UseShapes, then Shapes:
+9 4 42 [exit 0] 
+          stack = [ class java/lang/Object ]
+Shapes, then UseShapes:
+9 4 42 [exit 0] 
+          stack = [ class Shapes$Shape$DefaultTraitMethods ]
+DIFFER UseShapes.jar: 1 entries (1 classes), 1 differ, 0 in one only
+   differs: UseShapes.class
+TOTAL jars 7, entries 595, classes 488, jars differing 1
+#### BASE=/home/user/fortress-facts-fields
+UseShapes, then Shapes:
+9 4 42 [exit 0] 
+          stack = [ class Shapes$Shape$DefaultTraitMethods ]
+Shapes, then UseShapes:
+9 4 42 [exit 0] 
+          stack = [ class Shapes$Shape$DefaultTraitMethods ]
+TOTAL jars 57, entries 727, classes 607, jars differing 0

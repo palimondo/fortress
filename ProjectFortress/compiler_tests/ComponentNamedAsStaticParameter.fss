@@ -1,0 +1,22 @@
+(* A generic function whose static parameter has the name of its component calls the component's other functions: a component's name and a static parameter's do not conflict (declarations.tex, section "Namespaces"). *)
+component ComponentNamedAsStaticParameter
+export Executable
+
+object Tag[\X extends Object\]() end
+object Box[\X extends Object\](v: X) end
+
+five(): ZZ32 = 5
+beside[\nat ComponentNamedAsStaticParameter\](): ZZ32 = five() + ComponentNamedAsStaticParameter
+
+grab[\ComponentNamedAsStaticParameter extends Object\](t: Tag[\ComponentNamedAsStaticParameter\], x: Object): String = "any"
+grab[\ComponentNamedAsStaticParameter extends Object, U extends Object\](t: Tag[\ComponentNamedAsStaticParameter\], x: Box[\U\]): String = "box"
+
+run(): () = do
+  s: Object = "s"
+  b: Object = Box[\String\]("a")
+  assert(beside[\3\](), 8, "five() beside a size of the component's name")
+  assert(grab(Tag[\String\](), s), "any", "an overloaded call, the declaration at Object")
+  assert(grab(Tag[\String\](), b), "box", "an overloaded call, the declaration at a box, whose instances the component keeps")
+  println("PASS")
+end
+end

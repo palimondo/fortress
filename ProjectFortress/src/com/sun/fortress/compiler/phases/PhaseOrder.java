@@ -98,6 +98,12 @@ public enum PhaseOrder {
 //        }
 //    }
 
+    /** The phases of the order as far as this one, or all where it is not among them. */
+    static public PhaseOrder[] asFarAs(PhaseOrder last, PhaseOrder[] order) {
+        int at = java.util.Arrays.asList(order).indexOf(last);
+        return at < 0 ? order : java.util.Arrays.copyOf(order, at + 1);
+    }
+
     static public final PhaseOrder[] disambiguatePhaseOrder = {
         PREDISAMBIGUATEDESUGAR,
         DISAMBIGUATE

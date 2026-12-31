@@ -1,0 +1,8 @@
+(* The command fortress disambiguate reads a component that imports a DSL grammar, as fortress grammar does. *)
+component XXXGrammarImportDisambiguate
+import GrammarParenGap.{...}
+export Executable
+
+run(): () = println(bindv n gets 3 inv n + n endv)
+
+end

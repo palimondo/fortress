@@ -1,0 +1,28 @@
+component RefusedFields
+export Executable
+object A
+  p: ZZ32 = 1
+  q: ZZ32 = tryatomic do 2 end
+  r: ZZ64 = 12345678901
+  s: ZZ32 = tryatomic do p + 1 end
+end
+object B(v: ZZ32)
+  (c, d): (ZZ32, ZZ32) = (v, tryatomic do v end)
+  m(): ZZ32 = c + d
+end
+trait T
+  abstract k(self): ZZ32
+  j(self): ZZ32 = tryatomic do k(self) end
+end
+object C extends T
+  k(self): ZZ32 = tryatomic do 1 end
+  l(x: ZZ32): ZZ32 = x
+  l(x: String): ZZ32 = tryatomic do 3 end
+  z(): ZZ64 = 12345678901
+end
+useA(): ZZ32 = A.p + k(C)
+bad(): ZZ32 = tryatomic do A.p end
+(e, f): (ZZ32, ZZ32) = (1, tryatomic do 2 end)
+var g: ZZ32 := tryatomic do e end
+run(): () = println(useA() + B(3).m() + f + g)
+end

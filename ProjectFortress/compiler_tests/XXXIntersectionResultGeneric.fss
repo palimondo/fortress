@@ -1,0 +1,26 @@
+(* A generic function or method whose undeclared result is a typecase clause's name: the result is of the clause's type and the selector's. *)
+component XXXIntersectionResultGeneric
+export Executable
+
+trait Shape
+  sides(): ZZ32
+end
+object Square extends Shape
+  sides(): ZZ32 = 4
+end
+object Odd extends UncheckedException end
+
+object Finder
+  either[\Y extends Any\](y: Y) = typecase y of
+      s: Shape => s
+      else => throw Odd
+    end
+end
+
+run(): () = do
+    println("REACHED")
+    assert(Finder.either[\Square\](Square).sides(), 4, "a generic method")
+    println("PASS")
+  end
+
+end

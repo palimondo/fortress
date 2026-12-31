@@ -1,0 +1,15 @@
+# The three wrong calls of next: two in local functions, one in the block around the second.
+tests=LocalFunctionErrorReported
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/LocalFunctionErrorReported.fss:8:21-30:\n\
+\    Could not check call to function next\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/LocalFunctionErrorReported.fss:13:27-35:\n\
+\    Could not check call to function next\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/LocalFunctionErrorReported.fss:14:5-13:\n\
+\    Could not check call to function next\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+File LocalFunctionErrorReported.fss has 3 errors.\n

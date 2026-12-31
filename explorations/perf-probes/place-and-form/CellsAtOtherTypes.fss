@@ -1,0 +1,86 @@
+(* Mutable variables of every kind (local, captured, field, generic field, top-level) read and assigned at a type that is not the value's own. *)
+component CellsAtOtherTypes
+export Executable
+trait Shape
+  area(): ZZ32
+  name(k: ZZ32): String
+end
+object Sq(n: ZZ32) extends Shape
+  area(): ZZ32 = n n
+  name(k: ZZ32): String = "sq"
+end
+object Ci extends Shape
+  area(): ZZ32 = 3
+  name(k: ZZ32): String = if k > 1 then "circle" else "ci" end
+end
+object Holder(var s: Shape, var n: ZZ32, var p: (ZZ32, String), var f: ZZ32 -> ZZ32)
+  grow(): () = do n := n + 1; s := Sq(n) end
+  apply(k: ZZ32): ZZ32 = f(k) + s.area()
+  second(): String = do (a, b) = p; b end
+end
+object GCell[\T extends Any\](var x: T)
+  swap(y: T): T = do old = x; x := y; old end
+  get(): T = x
+end
+trait Speaks
+  speak(k: ZZ32): String
+end
+object Dog extends Speaks speak(k: ZZ32): String = "woof" end
+object Cat extends Speaks speak(k: ZZ32): String = "miaow" end
+talk[\T extends Speaks\](a: T, b: T): String = do
+  var x: T := a
+  s = x.speak(1)
+  x := b
+  s || x.speak(2)
+end
+var topS: Shape = Ci
+var topN: ZZ32 = 1
+var topA: Any = 2
+which(x: ZZ32): String = "int"
+which(x: String): String = "str"
+which(x: Any): String = "any"
+takesAny(x: Any): String = which(x)
+run(): () = do
+  println("REACHED")
+  var s: Shape := Sq(4)
+  println(s.area()); println(s.name(2))
+  s := Ci
+  println(s.area()); println(s.name(2))
+  println(topS.area()); topS := Sq(5); println(topS.area()); println(topS.name(1))
+  topN := topN + 1; println(topN + 1); println(-topN)
+  println(which(topN)); println(takesAny(topN)); println(takesAny(topS))
+  println(takesAny(topA)); topA := "z"; println(takesAny(topA))
+  h = Holder(Ci, 1, (2, "two"), fn (x: ZZ32): ZZ32 => x + 1)
+  println(h.apply(1)); h.grow(); println(h.apply(1)); println(h.second())
+  h.f := fn (x: ZZ32): ZZ32 => x 10
+  println(h.apply(1)); println((h.f)(7)); h.p := (3, "three"); println(h.second()); println(h.n + h.s.area())
+  g = GCell[\ZZ32\](3); was = g.swap(4); println(was + g.get())
+  gt = GCell[\(ZZ32, String)\]((3, "t")); (a, b) = gt.swap((4, "u")); println(b); (c, d) = gt.get(); println(d); println(c)
+  gf = GCell[\ZZ32 -> ZZ32\](fn (x: ZZ32): ZZ32 => x + 2); println((gf.get())(1)); println((gf.swap(fn (x: ZZ32): ZZ32 => 9))(1)); println((gf.get())(1))
+  println(talk[\Dog\](Dog, Dog)); println(talk[\Speaks\](Dog, Cat))
+  var n: ZZ32 := 0
+  inc = fn (k: ZZ32): () => n := n + k
+  inc(2); inc(3); println(n)
+  var t: (Shape, ZZ32) := (Ci, 1)
+  (x1, y1) = t; println(x1.area() + y1)
+  t := (Sq(3), 2)
+  (x2, y2) = t; println(x2.area() + y2)
+  var f: Shape -> ZZ32 := fn (q: Shape): ZZ32 => q.area()
+  println(f(s)); f := fn (q: Shape): ZZ32 => 100; println(f(s))
+  var u: Any := s
+  println(typecase u of q: Sq => q.area(); q: Ci => q.area() + 1000; else => 0 end)
+  var best: ZZ32 := 0
+  for i <- 0#50 do atomic do best := if i > best then i else best end end end
+  println(best)
+  var ts: Shape := Ci
+  (r1, r2) = (do ts.area() end, do ts.name(5) end)
+  println(r1); println(r2)
+  do n := s.area() also do ts := Sq(n) end
+  println(ts.name(1))
+  var w: ZZ32 := 3
+  while w > 0 do w := w - 1 end
+  println(w)
+  println((try s finally () end).name(3))
+  println("PASS")
+end
+end

@@ -1,0 +1,22 @@
+(* Under the one library a helper's Java String is a flat string: a declaration bound to the helper can give its result as String or as FlatString, and one that gives a FlatString passes it on to a helper. *)
+component NativeHelperFlatStringResultCompiled
+import FlatString.{...}
+export Executable
+
+quoted(s: FlatString): FlatString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
+quotedAsString(s: FlatString): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
+length(s: FlatString): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
+
+flat(s: String): FlatString = typecase s of
+    f: FlatString => f
+    else => fail("no flat string: " s)
+  end
+
+run(): () = do
+  assert(quotedAsString(flat("ab")), "\"ab\"", "the quoted string as String")
+  assert(quoted(flat("ab")) || "!", "\"ab\"!", "the quoted string as FlatString")
+  assert(length(quoted(flat("ab"))), 4, "the length of the quoted string")
+  println("PASS")
+end
+
+end

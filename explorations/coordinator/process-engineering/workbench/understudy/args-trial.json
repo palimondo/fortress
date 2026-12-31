@@ -1,0 +1,20 @@
+{
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/args-trial.json"
+ ],
+ "fill_in": "nothing",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-understudy",
+  "today": [
+   "explorations/coordinator/curator-profile/PROFILE.md",
+   ".claude/skills/coordinator/SKILL.md#The curator's role and decisions",
+   ".claude/skills/coordinator/SKILL.md#Talking to the curator",
+   ".claude/skills/coordinator/references/road.md"
+  ],
+  "a": 10,
+  "b": 10,
+  "open": 20
+ }
+}

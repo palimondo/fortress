@@ -1,0 +1,24 @@
+(* A client of an api that comprises another calls the component's functions, whose types the comprised api declares. *)
+component ExportWholeOwnTypeUse
+import ExportWholeOwnType.{...}
+export Executable
+
+object Mine extends Held
+    num(): ZZ32 = 20
+    next(): Held = held(21)
+end
+
+run(): () = do
+    assert(held(3).num(), 3, "held(3).num()")
+    assert(held(3).next().num(), 4, "held(3).next().num()")
+    assert(boxed(Hold(5)).kept.num(), 5, "boxed(Hold(5)).kept.num()")
+    assert(apply(fn (h: Held): ZZ32 => h.num(), Mine), 20, "apply(value, Mine)")
+    (h: Held, n: ZZ32) = pair(Hold(6))
+    assert(h.num() + n, 12, "pair(Hold(6))")
+    assert(bounded[\Mine\](Mine), 20, "bounded(Mine)")
+    assert(Mine.next().num(), 21, "Mine.next().num()")
+    assert(start.num(), 0, "start.num()")
+    println("PASS")
+  end
+
+end

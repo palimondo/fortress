@@ -1,0 +1,742 @@
+{
+ "batch": "28",
+ "theme": {
+  "theme": "The one library's natives move onto Java helpers both paths can call; two compiler crashes fixed",
+  "aim": "The compiled path is to move onto the one library, and a library function bound to a Java class that only walk can call would fail there, so these bindings had to go first. The batch took the integer conversions, file reading and writing, the arrays' storage, threads and the program arguments, and beside them repaired a crash in the checker and one in the code generator.",
+  "came": "All seven rungs landed: 372 of the library's 424 native bindings now call helpers that both paths can call, against 341 of 443 before, and 52 still do not, down from 102. The checker again reads the library's `Char` type to its end, and the error list stays at 0. The new array store and file objects have not yet run in a compiled Fortress program, and `spawn` still does not compile.",
+  "left": "52 bindings still call classes that only walk can run: 28 for reflection, which wait for an answer from the head of the project, and 24 for number literals, which are left to a later batch.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-28.md",
+  "record": "explorations/compile-ladder/climb-batch-28/RECORD.md",
+  "review": "explorations/reviews/batch-28-review.md"
+ },
+ "units": [
+  {
+   "unit": "28/V",
+   "title": "Natives: the integer conversions",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["45868b1137"],
+   "subject": "The integer types convert by checked getters that raise IntegerOverflow, bitsAs getters keep the bits, the low-bits names are declared on every type, and ZZ's narrow and widen are gone (P-161, P-169's numerals)",
+   "slug": "rung-integer-conversions",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:462",
+    "report": "explorations/compile-ladder/rung-integer-conversions/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:175"]
+   },
+   "rows": [349, 502, 578, 797, 858, 859],
+   "decisions": [37, 72, 73, 74, 76, 96, 161, 162, 169],
+   "over": {"9d2e4c8563": 8, "0122a399ad": 2, "d846e3644c": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [79, 4, {"The conversions between the integer types": 73, "Shifts and narrowing on the integer types": 10}],
+    "Library/FortressLibrary.fss": [
+     43,
+     8,
+     {
+      "builtinPrimitive": 9,
+      "asZZ32": 7,
+      "asZZ64": 7,
+      "asNN32": 4,
+      "asNN64": 4,
+      "asZZ": 4,
+      "shiftCount32": 2,
+      "powerCount32": 2,
+      "widen": 2,
+      "signed": 2,
+      "big": 2,
+      "narrow": 1,
+      "ZZ": 1,
+      "bitsAsNN32": 1,
+      "bitsAsNN64": 1,
+      "bitsAsZZ64": 1,
+      "unsigned": 1
+     }
+    ],
+    "Specification/basic-lib/basic-integers.tex": [41, 9, {"Integers": 50}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [
+     26,
+     18,
+     {
+      "builtinPrimitive": 8,
+      "asZZ32": 6,
+      "cmp": 6,
+      "asZZ64": 3,
+      "asNN32": 3,
+      "asNN64": 3,
+      "countNN32": 2,
+      "exponentNN32": 2,
+      "asString": 2,
+      "asExprString": 2,
+      "IntLiteral": 2,
+      "asZZ": 1,
+      "bitsAsZZ32": 1,
+      "narrow": 1,
+      "unsigned": 1,
+      "big": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     29,
+     2,
+     {
+      "asZZ32": 4,
+      "asZZ64": 4,
+      "asNN32": 4,
+      "asNN64": 4,
+      "asZZ": 4,
+      "widen": 2,
+      "big": 2,
+      "signed": 2,
+      "narrow": 1,
+      "bitsAsZZ64": 1,
+      "unsigned": 1,
+      "bitsAsNN32": 1,
+      "bitsAsNN64": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [12, 0, {"simpleArbitraryPrecisionArith": 10, "bigOverflowingToLong": 1, "bigOverflowingToUnsignedLong": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [9, 0, {"asZZ32": 1, "asZZ64": 1, "asNN32": 1, "asNN64": 1, "asZZ": 1, "bitsAsZZ32": 1, "narrow": 1, "unsigned": 1, "big": 1}],
+    "Library/QuickCheck.fss": [4, 4, {"perturb": 8}],
+    "Library/Format.fss": [3, 3, {"radixHelper": 2, "digitSeparator": 2, "digitSeparatorRight": 2}]
+   },
+   "tests": ["IntLiteralTextWalk", "IntegerConversionHelpersCompiled", "IntegerConversionsWalk", "SignedAboveSignedRangeWalk", "XXXZZNarrowRungP", "sudoku"],
+   "mended": {"mended": 3, "added": 1},
+   "changes": [
+    {
+     "short": "The one library declares narrow, widen, signed, unsigned, big on each applicable integer type",
+     "since": "Under walk, `widen` of the NN64 2^64-1 returns it unchanged; before, NN64 had no `widen`, and the call went by coercion to that of ZZ and gave the ZZ64 -1. `narrow` of the NN32 2^32-1 returns it, where it stopped with 'Ambiguous coercion'. New are `narrow`, `unsigned`, `big` on NN32; `widen`, `unsigned`, `big` on NN64; `signed` on ZZ32 and ZZ64; `big` on ZZ, which has no `narrow` or `widen`; the compiled path's prelude is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "coercion", "overloading and dispatch"],
+     "rows": [858, 859],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["narrow", "unsigned", "big"]},
+      {"file": "FortressLibrary.fss", "in": ["widen", "unsigned", "signed", "big"]},
+      {"file": "FortressBuiltin.fsi", "in": ["narrow", "unsigned", "big"]},
+      {"file": "FortressLibrary.fsi", "in": ["widen", "unsigned", "signed", "big"]}
+     ]
+    },
+    {
+     "short": "ZZ loses its methods narrow and widen; walk fails at such a call",
+     "since": "Under walk, `narrow(z)` or `widen(z)` of a ZZ stops at the call with 'Failed to find any matching overload'; a program writes `z.asZZ32` or `z.asZZ64` instead, which raises IntegerOverflow if the value does not fit. Before, the two kept the low 32 or 64 bits, so `widen` of the ZZ 2^63 gave a negative number. `narrow` of a ZZ64 or an NN64 stays and still keeps the low 32 bits.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["number types"],
+     "rows": [502],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["narrow", "widen"]}, {"file": "FortressLibrary.fsi", "in": ["narrow", "widen"]}]
+    },
+    {
+     "short": "ZZ32, ZZ64, NN32, NN64 and ZZ gain conversion getters that check overflow",
+     "since": "Under walk each of these five types has `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, which keep the value or raise IntegerOverflow; for example, `asNN32` of the ZZ32 -1 raises. The compiled path's prelude is unchanged and has only some of them, none on ZZ.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["asZZ32", "asZZ64", "asNN32", "asNN64", "asZZ"]},
+      {"file": "FortressBuiltin.fss", "in": ["asZZ32", "asZZ64", "asNN32", "asNN64", "asZZ"]},
+      {"file": "simpleArbitraryPrecisionArith.java", "in": ["bigOverflowingToLong", "bigOverflowingToUnsignedLong"]},
+      {"file": "FortressLibrary.fsi", "in": ["asZZ32", "asZZ64", "asNN32", "asNN64", "asZZ"]}
+     ]
+    },
+    {
+     "short": "Fixed-width integers gain bitsAs getters that reread the bits with the other sign",
+     "since": "Under walk, `bitsAsNN32` of a ZZ32, `bitsAsZZ32` of an NN32, `bitsAsNN64` of a ZZ64 and `bitsAsZZ64` of an NN64 keep the bit pattern and never raise; the ZZ32 -1 reads as the NN32 2^32-1. The compiled path's prelude already had these four.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["bitsAsNN32", "bitsAsNN64", "bitsAsZZ64"]},
+      {"file": "FortressBuiltin.fss", "in": ["bitsAsZZ32"]},
+      {"file": "FortressLibrary.fsi", "in": ["bitsAsNN32", "bitsAsNN64", "bitsAsZZ64"]},
+      {"file": "FortressBuiltin.fsi", "in": ["bitsAsZZ32"]}
+     ]
+    },
+    {
+     "short": "Eight IntLiteral methods are Fortress code; ZZ32's big calls another Java helper",
+     "since": "In the one library, IntLiteral's `asZZ32`, `asZZ64`, `asNN32`, `asNN64`, `asString`, `asExprString`, `=` between two IntLiterals and `cmp` are written in Fortress over its `asZZ`; before, each called a Java class of the interpreter (`interpreter.glue.prim`), as `asZZ` and its other natives still do. ZZ32's `big` moved from such a class to a static Java method in `nativeHelpers`. Programs under walk see no difference: a numeral there is not an IntLiteral.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["IntLiteral", "cmp", "asString", "asZZ32", "asExprString"]}, {"file": "FortressLibrary.fss", "in": ["big"]}]
+    },
+    {
+     "short": "The specification states the conversions between the integer types, checked and unchecked",
+     "since": "The chapter on integers now states the getters `asZZ32` to `asZZ`, which throw IntegerOverflow where the value does not fit, the four `bitsAs` getters, and the methods `narrow`, `widen`, `signed`, `unsigned` and `big`, which never throw it. Before, it stated only `narrow` among them, and also for ZZ, which now has neither `narrow` nor `widen`. An entry in the appendix of changes gives the reasons and lists which of these the compiled path's prelude has.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "28/R",
+   "title": "Natives: the readers",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["71d1018d1b"],
+   "subject": "FileReadStream, Reader, stdIn and FileWriteStream are plain Fortress objects over JavaBufferedReader and JavaBufferedWriter, and File and Reader plain components (P-164's reader rung)",
+   "slug": "rung-io-reader",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:509",
+    "report": "explorations/compile-ladder/rung-io-reader/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:181"]
+   },
+   "rows": [1, 2, 841, 900, 901, 902, 926, 928],
+   "decisions": [58, 164],
+   "over": {"c21780408f": 1},
+   "files": {
+    "Library/File.fss": [
+     40,
+     63,
+     {
+      "builtinPrimitive": 38,
+      "FileWriteStream": 10,
+      "FileReadStream": 9,
+      "uncheckedReadChar": 6,
+      "write": 6,
+      "asString": 5,
+      "close": 4,
+      "eof": 3,
+      "ready": 3,
+      "consume": 3,
+      "uncheckedReadLine": 3,
+      "uncheckedRead": 3,
+      "fileName": 2,
+      "whenUnconsumed": 2,
+      "flush": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/JavaBufferedReaderObject.java": [
+     78,
+     0,
+     {"Value": 14, "JavaBufferedReaderObject": 12, "make": 5, "seqv": 5, "makeNativeObject": 4, "getReader": 4, "getConstructor": 4, "getString": 4, "unregister": 4}
+    ],
+    "Library/Reader.fss": [
+     26,
+     42,
+     {
+      "builtinPrimitive": 25,
+      "Reader": 7,
+      "uncheckedReadChar": 6,
+      "InReader": 3,
+      "eof": 3,
+      "isReady": 3,
+      "consume": 3,
+      "uncheckedReadLine": 3,
+      "uncheckedRead": 3,
+      "whenUnconsumed": 2,
+      "close": 2,
+      "fileName": 1,
+      "asString": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [13, 4, {"StaticNativeApp": 7, "unbox": 4, "carried": 2, "javaFor": 1, "box": 1}],
+    "Library/FortressLibrary.fsi": [
+     15,
+     1,
+     {"read": 1, "readLine": 1, "readk": 1, "eof": 1, "ready": 1, "close": 1, "whenUnconsumed": 1, "consume": 1, "makeJavaBufferedReader": 1, "makeJavaBufferedStdIn": 1}
+    ],
+    "Library/FortressLibrary.fss": [
+     12,
+     0,
+     {
+      "builtinPrimitive": 2,
+      "read": 1,
+      "readLine": 1,
+      "readk": 1,
+      "eof": 1,
+      "ready": 1,
+      "close": 1,
+      "whenUnconsumed": 1,
+      "consume": 1,
+      "makeJavaBufferedReader": 1,
+      "makeJavaBufferedStdIn": 1
+     }
+    ],
+    "Library/File.fsi": [3, 6, {"fileName": 4, "FileReadStream": 2, "FileWriteStream": 2}],
+    "Library/Reader.fsi": [3, 2, {"Reader": 4, "fileName": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [5, 0, {"JavaBufferedReaderObject": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java": [5, 0, {"jbrStdIn": 4, "fileOps": 1}]
+   },
+   "tests": [
+    "FileOpsRaiseCaughtCompiledLink",
+    "FileWriteStreamParallelWalk",
+    "NativeHelperFamilyReaderCompiled",
+    "NativeHelperReaderWalk",
+    "XXXFileOpsRaiseCaughtCompiled",
+    "XXXReaderCharSupplementaryWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk lets catch handle a missing file and a FileReadStream read after consume",
+     "since": "Under walk, `FileReadStream(name)` and `Reader(name)` raise `FileNotFoundException` for a missing file, and so does `FileWriteStream(name)` where it cannot create the file, as in a missing directory. A `readLine` on a `FileReadStream` after `consume()` raises `IOFailure`, as an I/O error does; on a `Reader` only `whenUnconsumed` and a second `consume` check for this. A `catch` sees these exceptions, which carry no message; before, the run stopped. In compiled code a `catch` still misses what the same Java helper raises after `consume`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["files and system", "exceptions and exits"],
+     "rows": [902],
+     "earlier": [],
+     "where": [
+      {"file": "File.fss", "in": ["FileReadStream", "FileWriteStream", "whenUnconsumed", "consume"]},
+      {"file": "Reader.fss", "in": ["Reader", "whenUnconsumed", "consume"]},
+      {"file": "FortressLibrary.fss", "in": ["makeJavaBufferedReader", "whenUnconsumed", "consume"]}
+     ]
+    },
+    {
+     "short": "walk's FileWriteStream is a WriteStream: it flushes and writes long concatenated strings",
+     "since": "Under walk, `FileWriteStream(name)` now extends `WriteStream`, so it can be passed where one is expected. `flush()`, which the api declared and the component lacked, now works, and so does writing a long concatenated string that is not stored as one flat piece; before, both stopped the run. Such a string is written in one call, so lines written by parallel tasks stay whole.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["files and system", "strings and characters"],
+     "rows": [900, 901],
+     "earlier": [],
+     "where": [{"file": "File.fss", "in": ["FileWriteStream", "write", "flush"]}, {"file": "File.fsi", "in": ["FileWriteStream"]}]
+    },
+    {
+     "short": "walk answers end-of-file values for reads after close",
+     "since": "Under walk, after `close()` on a `FileReadStream` or a `Reader`, `uncheckedReadLine` and `uncheckedRead(k)` answer `\"\"` and `uncheckedReadChar` answers -1; `readLine` and `read(k)`, which only `FileReadStream` has, answer `\"\"` too. Before, a read after `close` stopped the run with an error that no `catch` saw. Asking a closed stream whether input is ready (`ready` on a `FileReadStream`, `isReady` on a `Reader`) raises `IOFailure`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["files and system", "exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "File.fss", "in": ["close", "uncheckedReadChar", "uncheckedReadLine", "uncheckedRead", "ready"]},
+      {"file": "Reader.fss", "in": ["close", "uncheckedReadChar", "uncheckedReadLine", "uncheckedRead", "isReady"]}
+     ]
+    },
+    {
+     "short": "The one library's JavaBufferedReader has reading methods and two constructors",
+     "since": "The trait `JavaBufferedReader` now has `read`, `readLine`, `readk`, `eof`, `ready`, `close`, `whenUnconsumed` and `consume`. `makeJavaBufferedReader(name)` opens a file and `makeJavaBufferedStdIn()` reads standard input, both in UTF-8; `read` answers `char(0)` at the end. Before, the trait was empty; this is shown under walk.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["files and system", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["read", "readLine", "makeJavaBufferedReader", "makeJavaBufferedStdIn"]},
+      {"file": "FortressLibrary.fsi", "in": ["read", "eof", "makeJavaBufferedReader", "makeJavaBufferedStdIn"]},
+      {"file": "fileOps.java", "in": ["jbrStdIn"]},
+      {"file": "FortressBuiltin.fss", "in": ["JavaBufferedReaderObject"]}
+     ]
+    },
+    {
+     "short": "File streams, Reader and stdIn are Fortress objects over shared Java helpers",
+     "since": "The methods of `FileReadStream`, `FileWriteStream`, `Reader` and `stdIn` were bound to Java classes that only walk can call. Now `File` and `Reader` are ordinary components: each object holds a Java-backed reader or writer in a field and calls it, through helpers written for the compiled run time. Walk's loader now passes `JavaBufferedReader` values to and from such helpers. The old Java classes stay in the tree, unused; the sources show the new objects running only under walk.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "files and system"],
+     "rows": [926],
+     "earlier": [{"unit": "27", "how": "finishes", "words": "`FileWriteStream`'s 5 stayed on glue in climb batch 27"}],
+     "where": [
+      {"file": "File.fss", "in": ["FileReadStream", "FileWriteStream"]},
+      {"file": "Reader.fss", "in": ["Reader"]},
+      {"file": "StaticNativeApp.java", "in": ["javaFor", "carried", "unbox", "box"]},
+      {"file": "JavaBufferedReaderObject.java", "in": ["Value", "make", "makeNativeObject", "getReader"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "28/A",
+   "title": "Natives: the arrays' store",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["a6c884cd80"],
+   "subject": "The one library's arrays hold their elements in a Java-backed store in a field: PrimitiveArray and PrimImmutableArray over a compiled Object[] store that the compiled transaction tracks by slot, which walk answers with its AtomicArray (P-169, shape (ii))",
+   "slug": "rung-array-store",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:550",
+    "report": "explorations/compile-ladder/rung-array-store/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:187"]
+   },
+   "rows": [466],
+   "decisions": [30, 84, 85, 164, 167, 169],
+   "over": {"42d51c474f": 11},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java": [
+     90,
+     22,
+     {
+      "Transaction": 20,
+      "TXCommit": 14,
+      "Slot": 12,
+      "TXValidateHelperTopLevelTransaction": 6,
+      "TXValidateHelperNestedTransaction": 6,
+      "toString": 5,
+      "committedValue": 5,
+      "commitValue": 5,
+      "TXReadLocation": 5,
+      "TXWriteSlot": 5,
+      "TXRead": 4,
+      "getValue": 4,
+      "setValue": 4,
+      "equals": 4,
+      "hashCode": 4,
+      "TXReadSlot": 4,
+      "AncestrialWrite": 2,
+      "TXWrite": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ArrayOps.java": [74, 0, {"applyMethod": 33, "applyToArgs": 10, "ArrayOps": 2, "make": 1, "get": 1, "put": 1, "init": 1, "makeRR64": 1, "getRR64": 1, "initRR64": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java": [72, 0, {"FortressArrayStore": 12, "init": 9, "get": 7, "put": 7, "checkIndex": 5, "size": 4, "transaction": 4, "toString": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/JavaRR64ArrayStoreObject.java": [64, 0, {"JavaRR64ArrayStoreObject": 12, "Value": 12, "make": 5, "seqv": 5, "makeNativeObject": 4, "getConstructor": 4, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/JavaArrayStoreObject.java": [44, 0, {"JavaArrayStoreObject": 11, "make": 5, "makeNativeObject": 4, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/arrayOps.java": [42, 0, {"make": 4, "get": 4, "put": 4, "init": 4, "makeRR64": 4, "getRR64": 4, "initRR64": 4, "arrayOps": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java": [32, 0, {"FortressRR64ArrayStore": 7, "init": 5, "size": 4, "get": 4, "toString": 4}],
+    "ProjectFortress/LibraryBuiltin/NativeArray.fss": [11, 18, {"builtinPrimitive": 7, "get": 6, "init00": 6, "put": 2, "PrimitiveArray": 1, "PrimImmutableArray": 1, "PrimImmutableRR64Array": 1}],
+    "Library/FortressLibrary.fsi": [19, 0, {"init": 6, "get": 2, "JavaRR64ArrayStore": 2, "makeJavaRR64ArrayStore": 2, "JavaArrayStore": 1, "put": 1, "makeJavaArrayStore": 1}],
+    "Library/FortressLibrary.fss": [17, 0, {"init": 6, "builtinPrimitive": 3, "get": 2, "JavaRR64ArrayStore": 2, "JavaArrayStore": 1, "put": 1, "makeJavaArrayStore": 1, "makeJavaRR64ArrayStore": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [10, 0, {"NativeApp": 9, "checkAndLoadNative": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [8, 0, {"JavaArrayStoreObject": 3, "JavaRR64ArrayStoreObject": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [6, 2, {"NamingCzar": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/StringPrim.java": [3, 5, {"grindProgramArgs": 7}],
+    "ProjectFortress/LibraryBuiltin/NativeArray.fsi": [2, 0, {"PrimImmutableRR64Array": 2}]
+   },
+   "tests": ["ArrayInitOnceWalk", "ArrayOpsMisspeltWalk", "ArrayStoreJUTest", "ArrayStoreRR64Walk", "ArrayStoreWalk"],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "The one library's arrays keep their elements in a Java-backed store field",
+     "since": "`PrimitiveArray` and `PrimImmutableArray`, and `PrimImmutableRR64Array`, now hold a `JavaArrayStore` or `JavaRR64ArrayStore` from `FortressLibrary`; `NativeArray` is no longer a native component, and before they were walk's own objects with no compiled implementation. The stores' operations now have compiled Java helpers, while walk still uses its own stores; the compiled store was tested directly from Java, not by compiling a program that uses arrays.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["arrays", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "NativeArray.fss", "in": ["get", "put", "init00"]},
+      {"file": "FortressLibrary.fss", "in": ["get", "put", "init", "makeJavaArrayStore"]},
+      {"file": "arrayOps.java", "in": ["make", "get", "put", "init"]},
+      {"file": "ArrayOps.java", "in": ["make", "get", "put", "init"]}
+     ]
+    },
+    {
+     "short": "The compiled run time's transactions can track single elements of a Java array",
+     "since": "`FortressArrayStore`, the new Java class meant to hold the elements of the one library's arrays on the compiled path, now sends each read and write inside `atomic` through the transaction, which knows an element by its array and index. Before, compiled transactions tracked only the cells of mutable variables. Only a unit test in Java has run this, not a compiled program with arrays; the separate class for `RR64` elements, `FortressRR64ArrayStore`, takes no part in transactions.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["atomic and tasks", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Transaction.java", "in": ["TXReadSlot", "TXWriteSlot", "TXReadLocation", "TXCommit"]}, {"file": "FortressArrayStore.java", "in": ["get", "put", "init"]}]
+    },
+    {
+     "short": "A second initialisation of an immutable array's element is now ignored",
+     "since": "`immutableArray[\\ZZ32\\](2).fill(3).fill(4)` now holds `3 3`; before, the second fill overwrote the elements, although mutable arrays already ignored it. No error is raised, although the library's api asks for one, and `PrimImmutableRR64Array` still overwrites.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ArrayOps.java", "in": ["init"]}, {"file": "NativeArray.fss", "in": ["init00"]}, {"file": "FortressArrayStore.java", "in": ["init"]}]
+    },
+    {
+     "short": "A program can now construct a `PrimImmutableRR64Array`, an immutable array of `RR64`",
+     "since": "`NativeArray`'s api now declares `PrimImmutableRR64Array[\\nat s0\\]`, so a program can make one through its own constructor. Before, the object stood only in the component, and walk answered that the function was not defined. No array factory of the library chooses it.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["arrays", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "NativeArray.fsi", "in": ["PrimImmutableRR64Array"]}]
+    },
+    {
+     "short": "walk's loader replaces the Java helpers of `arrayOps` with its own array operations",
+     "since": "When a library body names a helper of the Java class `nativeHelpers.arrayOps`, walk now loads the operation of the same name from its own class `ArrayOps`, so one library text serves both paths and walk keeps its own array storage. A name that `ArrayOps` lacks is refused at load. Before, the loader replaced helpers only one by one, from a table of full names; that table still serves the other helpers.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "NativeApp.java", "in": ["checkAndLoadNative"]}, {"file": "ArrayOps.java", "in": ["make", "get", "put", "init", "getRR64"]}],
+     "topics": ["natives", "arrays"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "28/K",
+   "title": "The checker's crash at 32 declarations",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["a3eba5067f"],
+   "subject": "The checker sorts a call's and a coercion's candidates and a trait's ancestors by a partial order, read once a pair, so no call stops it at 32 candidates or more (row 929)",
+   "slug": "rung-checker-partial-order",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:596",
+    "report": "explorations/compile-ladder/rung-checker-partial-order/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:198"]
+   },
+   "rows": [929],
+   "decisions": [148],
+   "over": {"e2f1aa7e8b": 4, "8dc1a74d97": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/PartialOrder.scala": [85, 0, {"PartialOrder": 36, "precedes": 13, "blocked": 10, "hasPredecessor": 9}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [13, 6, {"typedApplicationOfChecked": 8, "callType": 6, "minimal": 2, "tieType": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [7, 5, {"checkCoercionTrait": 11}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [2, 1, {"slv": 2}]
+   },
+   "tests": ["PartialOrderCandidatesCompiled", "PartialOrderJUTest", "TieAmongMostSpecificCompiled", "XXXComprisesCoverNestedWalk"],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled checker no longer crashes ordering 32 or more candidate declarations",
+     "since": "Compiling a call could stop with 'Comparison method violates its general contract!', depending on the candidates' order; for example, 64 overloads f(x: Ti, y: Uj) over two chains of eight traits. The same ordering code for coercion candidates and trait ancestors is replaced too, and checking the one library's `value object Char` now completes instead of crashing.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "coercion", "traits and objects"],
+     "rows": [929],
+     "earlier": [],
+     "where": [
+      {"file": "PartialOrder.scala", "in": ["precedes", "hasPredecessor"]},
+      {"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "callType", "minimal"]},
+      {"file": "CoercionOracle.scala", "in": ["checkCoercionTrait"]},
+      {"file": "Formula.scala", "in": ["slv"]}
+     ]
+    },
+    {
+     "short": "Where several declarations are most specific, the compiled path's checker picks one of them",
+     "since": "A call can have several applicable declarations of which none is more specific than all the others. The checker's sort could then put a declaration first although another one was more specific than it, and a program where this happened died when it ran compiled; it runs now. The checker takes the first candidate that no other is more specific than. The specification does not say which of several such candidates the checker must take.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "callType"]}, {"file": "PartialOrder.scala", "in": ["blocked", "hasPredecessor"]}]
+    },
+    {
+     "short": "One class, PartialOrder, orders the checker's call candidates, coercion candidates and trait ancestors",
+     "since": "The checker's code now takes these orders from the new class PartialOrder. It gives the elements that no other precedes (minimal), and a list in which each element stands after those that precede it (linear), and it asks for each ordered pair at most once. Before, these places called Scala's sortWith, which needs an order where any two elements can be ranked, and the most specific candidates of a call were found by a separate filter. The checker's results on the one library are the same.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "PartialOrder.scala", "in": ["precedes", "blocked", "hasPredecessor"]},
+      {"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "minimal", "callType"]},
+      {"file": "CoercionOracle.scala", "in": ["checkCoercionTrait"]},
+      {"file": "Formula.scala", "in": ["slv"]}
+     ],
+     "topics": ["overloading and dispatch", "coercion"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "28/H",
+   "title": "Natives: threads",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["70c26e3fd5"],
+   "subject": "Thread's four, abort and printTaskTrace name helpers of nativeHelpers/runtime, which walk answers with its glue, and a compiled helper's raise with a message reaches a catch (P-169's threads)",
+   "slug": "rung-runtime-threads",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:642",
+    "report": "explorations/compile-ladder/rung-runtime-threads/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:202"]
+   },
+   "rows": [82],
+   "decisions": [58, 162, 167, 169],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java": [
+     74,
+     0,
+     {"runtime": 13, "parentField": 10, "printTaskTrace": 9, "of": 8, "abort": 5, "threadVal": 4, "threadWait": 4, "threadReady": 4, "threadStop": 4, "TaskParent": 3}
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [7, 6, {"builtinPrimitive": 8, "val": 2, "abort": 2, "valAny": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [13, 0, {"NativeApp": 13}],
+    "Library/FortressLibrary.fss": [1, 1, {"printTaskTrace": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/Utility.java": [1, 1, {"Utility": 2}]
+   },
+   "tests": [
+    "FileOpsRaiseCaughtCompiled",
+    "FileOpsRaiseCaughtCompiledLink",
+    "HelperRaiseMessageCompiled",
+    "NestedAtomicAbortCompiledLink",
+    "RuntimeOwnOperationsCompiled",
+    "RuntimeOwnOperationsWalk",
+    "XXXFileOpsRaiseCaughtCompiled",
+    "XXXNestedAtomicAbortCompiled"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "A compiled `catch` now receives library exceptions that Java code raises with a message",
+     "since": "In compiled programs, when a library function written in Java raises an exception with a message, a `catch` now receives it. This concerns the functions that open, read and write files, with exceptions such as FileNotFoundException and IOFailure. Before, such a raise ended in FortressImplementationError, which no `catch` sees; walk already raised the library's exception.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "natives", "files and system"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Utility.java", "in": ["Utility"]}]
+    },
+    {
+     "short": "The one library's `abort` now has a compiled version",
+     "since": "Compiled, `abort()` inside `atomic` discards that try's writes and runs the block again, and outside `atomic` it does nothing; before, the one library's declaration named a class that only walk can run. In a nested `atomic`, the outer block is rerun instead, and a write from its first try stays. The change adds no `abort` to the prelude: the compiled test declares it itself, over the same Java method. Walk behaves as before.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "runtime.java", "in": ["abort"]}, {"file": "FortressBuiltin.fss", "in": ["abort"]}, {"file": "NativeApp.java", "in": ["NativeApp"]}]
+    },
+    {
+     "short": "Compiled `Thread` methods `val`, `wait`, `ready`, `stop` raise FailCalled",
+     "since": "The one library's four `Thread` methods now name compiled Java helpers, which only raise FailCalled \"spawn is not compiled yet\": `spawn` still does not compile. Before, they named classes that only walk can run. Under walk, `spawn` and these methods behave as before.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "runtime.java", "in": ["threadVal", "threadWait", "threadReady", "threadStop"]},
+      {"file": "FortressBuiltin.fss", "in": ["val", "valAny"]},
+      {"file": "NativeApp.java", "in": ["NativeApp"]}
+     ]
+    },
+    {
+     "short": "The one library's `printTaskTrace` now has a compiled version",
+     "since": "Compiled, `printTaskTrace()` prints one line `Task: <JVM class name>` for each task, from the current one up to the program's first task; before, the one library's declaration named a class that only walk can run. The change adds no `printTaskTrace` to the prelude: the compiled test declares it itself, over the same Java method. Walk prints its own trace as before.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "runtime.java", "in": ["printTaskTrace", "TaskParent", "of"]},
+      {"file": "FortressLibrary.fss", "in": ["printTaskTrace"]},
+      {"file": "NativeApp.java", "in": ["NativeApp"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "28/S",
+   "title": "Natives: System's two and the arguments",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["8ff5cb7ffd"],
+   "subject": "System's getEnvironment and getProperty name stringOps, and args is built in Fortress over two scalar helpers, so no binding of the one library names systemOps (item 355, option 1; P-170)",
+   "slug": "rung-system-natives",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:679",
+    "report": "explorations/compile-ladder/rung-system-natives/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:208"]
+   },
+   "rows": [895, 896],
+   "decisions": [37, 58, 170],
+   "over": {"93884be8d3": 5, "f3b62bc83a": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [25, 11, {"A native binding that names a static helper": 36}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/programArgs.java": [19, 0, {"count": 5, "at": 5, "programArgs": 4}],
+    "Library/System.fss": [6, 8, {"getProgramArgsPrim": 2, "getProgramArgs": 2, "getEnvironment": 2, "getProperty": 2, "immutableArray": 1, "programArgCount": 1, "programArg": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java": [11, 0, {"getProperty": 4, "getEnvironment": 4, "stringOps": 2, "lineSeparator": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/systemOps.java": [0, 5, {"getEnvironment": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/StringPrim.java": [1, 0, {"registerProgramArgs": 1}]
+   },
+   "tests": ["NativeHelperFamilyStringCompiled", "NativeHelperProgramArgsCompiled", "NativeHelperProgramArgsPassedCompiled", "SystemArgsWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The checker accepts all of the one library's System component",
+     "since": "Checked against the one library, System.fss now has no error; before, the check stopped with 'FortressBuiltin.StringVector is undefined.' The checker reads every method of a Java class that a binding names, and the class systemOps, named by getEnvironment and getProperty, has a method whose type the one library does not declare; both now name the class stringOps, and args reads the program's arguments through a new class, programArgs. Compiled programs do not run these declarations of the one library yet, and under walk they answer as before.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["natives", "files and system"],
+     "rows": [895],
+     "earlier": [],
+     "where": [
+      {"file": "System.fss", "in": ["getEnvironment", "getProperty", "programArgCount", "programArg"]},
+      {"file": "stringOps.java", "in": ["getProperty", "getEnvironment"]},
+      {"file": "programArgs.java", "in": ["count", "at"]}
+     ]
+    },
+    {
+     "short": "System's args is built in Fortress from an argument count and lookup",
+     "since": "The one library's args keeps its type, ImmutableArray[\\String,ZZ32\\], but Fortress code now fills it through two private functions, one for the number of arguments and one for the argument at an index, both in the new Java class programArgs. Before, a Java class that only walk can call supplied the whole array, and a Fortress function converted it; these two declarations, getProgramArgsPrim and getProgramArgs, which System's api never exported, are gone. Programs under walk get the same args as before, and compiled programs do not run this declaration yet.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "files and system", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "System.fss", "in": ["getProgramArgsPrim", "getProgramArgs", "programArgCount", "programArg"]},
+      {"file": "programArgs.java", "in": ["count", "at"]},
+      {"file": "StringPrim.java", "in": ["registerProgramArgs"]}
+     ]
+    },
+    {
+     "short": "The specification's appendix recounts which library natives name a Java helper",
+     "since": "The appendix on changes now says that 372 of the one library's 424 native bindings name a helper that compiled code can call, and 52 do not; it said 341 of 443. The new list includes moves made by other work in the same batch, such as the file reader and the array stores.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "28/T",
+   "title": "The code generator's trait table",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-08",
+   "commits": ["d839b74217"],
+   "subject": "The code generator compiles an object or trait whose first supertrait is an imported api's trait, also where a later supertrait gives a same-named method (row 733)",
+   "slug": "rung-codegen-trait-table",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-28.md:733",
+    "report": "explorations/compile-ladder/rung-codegen-trait-table/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-28/RECORD.md:212"]
+   },
+   "rows": [732, 733],
+   "decisions": [148],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [38, 1, {"CodeGen": 37, "dumpMethodChaining": 2}]},
+   "tests": [
+    "ApiTraitOverloadApi",
+    "AsIfApiTraitApi",
+    "TraitTableApiTraitApi",
+    "TraitTableApiTraitCompiled",
+    "TraitTableApiTraitWalk",
+    "TraitTableApiTraitWalkApi",
+    "XXXApiTraitOverloadCompiled",
+    "XXXAsIfApiTraitCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Code generator compiles same-named methods from an imported api's trait and a later supertrait",
+     "since": "An object or trait compiles when its first supertrait comes from an imported api and a later supertrait has a method body of the same name: with `trait C abstract tag(self, n: ZZ32): String end` in the api and `trait D tag(self, s: String): String = s end` in the program, `object O extends { C, D } tag(self, n: ZZ32): String = \"c\" end` compiles and runs. Before, the code generator stopped with 'Not in the trait table: C', unless the trait came from one of four prelude apis such as `CompilerLibrary`; walk already ran such a program. Eight 2-D and 3-D range declarations of the one library's `RangeInternals` now get through the code generator too, but were not run, and one declaration of the library's `String` still stops with that message.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["dumpMethodChaining"]}],
+     "topics": ["traits and objects", "apis and linking", "JVM classes"],
+     "rows": [733],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

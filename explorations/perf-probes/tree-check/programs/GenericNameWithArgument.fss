@@ -1,0 +1,12 @@
+(* A name of two generic declarations, named with a static argument and bound to a variable. *)
+component GenericNameWithArgument
+export Executable
+
+gg[\T extends Object\](x: T): T = x
+gg[\T extends Object\](x: T, y: T): T = x
+run(): () = do
+  f = gg[\ZZ32\]
+  println("bound")
+end
+
+end

@@ -1,0 +1,4 @@
+tests=ExportAccessorTypes
+link
+run
+run_out_contains=PASS

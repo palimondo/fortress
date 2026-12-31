@@ -34,9 +34,11 @@ public class DeclaredMethod extends Method {
     private final List<StaticParam> _traitParams;
     private final Method _originalMethod;
     private final boolean _declarerIsObject;
+    private final Option<APIName> _declaringApi;
     
-    public DeclaredMethod(FnDecl ast, TraitObjectDecl traitDecl) {
+    public DeclaredMethod(FnDecl ast, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
         _originalMethod = this;
+        _declaringApi = declaringApi;
         _ast = ast;
         _declaringTrait = NodeUtil.getName(traitDecl);
         _selfType = traitDecl.getSelfType();
@@ -50,6 +52,7 @@ public class DeclaredMethod extends Method {
     // like done in CodeGen.convertGenericMethodToClosureDecl
     public DeclaredMethod(FnDecl ast, DeclaredMethod original) {
         _originalMethod = this;
+        _declaringApi = original._declaringApi;
         _ast = ast;
         _declaringTrait = original._declaringTrait;
         _selfType = original._selfType;
@@ -58,11 +61,24 @@ public class DeclaredMethod extends Method {
         _declarerIsObject = original._declarerIsObject;
     }
 
+    /** The same of the part of a functional method that a dotted one is. */
+    public DeclaredMethod(FnDecl ast, FunctionalMethod original) {
+        _originalMethod = this;
+        _ast = ast;
+        _declaringTrait = original.declaringTrait();
+        _declaringApi = original.declaringTrait().getApiName();
+        _selfType = original.selfType();
+        _traitParams = original.traitStaticParameters();
+        _thunk = original._thunk;
+        _declarerIsObject = original.declarerIsObject();
+    }
+
     /**
      * Copy another DeclaredMethod, performing a substitution with the visitor.
      */
     private DeclaredMethod(DeclaredMethod that, List<StaticParam> params, StaticTypeReplacer visitor) {
         _originalMethod = that.originalMethod();
+        _declaringApi = that._declaringApi;
         _ast = (FnDecl) that._ast.accept(visitor);
         _declaringTrait = that._declaringTrait;
         _selfType = visitor.recurOnOptionOfSelfType(that._selfType);
@@ -133,6 +149,11 @@ public class DeclaredMethod extends Method {
 
     public Id declaringTrait() {
         return this._declaringTrait;
+    }
+
+    @Override
+    public Option<APIName> declaringApi() {
+        return _declaringApi;
     }
 
     public Option<SelfType> selfType() {

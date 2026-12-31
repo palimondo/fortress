@@ -1,0 +1,28 @@
+(* A generic functional method whose self parameter is not the first runs on the compiled path. *)
+component GenericFunctionalMethodSelfSecond
+export Executable
+
+trait Shape
+    tag[\R extends Any\](x: R, self): R = x
+end
+
+object Ci extends Shape end
+
+trait Holder[\T extends Object\]
+    put[\R extends Any\](x: R, k: ZZ32, self): R = x
+    held(self): T
+end
+
+object Hol[\T extends Object\](v: T) extends Holder[\T\]
+    held(self): T = v
+end
+
+run(): () = do
+    assert(tag("t", Ci), "t", "a functional method declares its self parameter at an arbitrary position, here the second, and this generic one runs and answers its first argument (traits.tex, section \"Method Declarations\")")
+    h: Holder[\ZZ32\] = Hol[\ZZ32\](5)
+    assert(put("u", 3, h), "u", "a generic functional method of a generic trait, self third")
+    assert(put[\ZZ32\](7, 3, h) + held(h), 12, "the same method at a written static argument, beside one without static parameters")
+    println("PASS")
+  end
+
+end

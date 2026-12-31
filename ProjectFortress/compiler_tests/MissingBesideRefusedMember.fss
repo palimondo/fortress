@@ -1,0 +1,11 @@
+(* A missing exported function is reported beside the error of a method of its name: no method can satisfy the api's declaration. *)
+component MissingBesideRefusedMember
+export MissingBesideRefusedMember
+
+object Crate()
+    size() = next("three")
+end
+
+next(n: ZZ32): ZZ32 = n
+
+end

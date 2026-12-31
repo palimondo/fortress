@@ -665,6 +665,27 @@ public class NodeUtil {
         else { return Option.none(); }
     }
 
+    /**
+     * The string of a body builtinPrimitive("..."), by which a declaration names the Java that runs in its
+     * place: a helper, or under walk a glue class.  None for any other body.
+     */
+    public static Option<String> builtinPrimitiveString(Expr body) {
+        Expr fn;
+        Expr arg;
+        if (body instanceof Juxt && ((Juxt) body).isTight() && ((Juxt) body).getExprs().size() == 2) {
+            fn = ((Juxt) body).getExprs().get(0);
+            arg = ((Juxt) body).getExprs().get(1);
+        } else if (body instanceof MathPrimary && ((MathPrimary) body).getRest().size() == 1 &&
+                   ((MathPrimary) body).getRest().get(0) instanceof ExprMI) {
+            fn = ((MathPrimary) body).getFront();
+            arg = ((ExprMI) ((MathPrimary) body).getRest().get(0)).getExpr();
+        } else {
+            return Option.none();
+        }
+        return fn instanceof VarRef && ((VarRef) fn).getVarId().getText().equals("builtinPrimitive") && arg instanceof StringLiteralExpr
+            ? Option.some(((StringLiteralExpr) arg).getText()) : Option.<String>none();
+    }
+
     public static boolean hasVarargs(Type t) {
         if ( isTupleType(t) )
             return hasVarargs((TupleType)t);

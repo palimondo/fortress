@@ -1,0 +1,18 @@
+(* An if whose results are numerals, or pairs of numerals, stands at an overloaded function's parameter as such a numeral does: of the declarations that take it only with coercion, the one that takes the narrowest default of its numerals runs (inference.tex, "A Numeral Whose Conversions Tie"). *)
+component XXXNumeralJoinAtOverloadedFunction
+export Executable
+
+one(x: ZZ32): String = "ZZ32"
+one(x: RR64): String = "RR64"
+ofPair(p: (ZZ32, ZZ32)): String = "ZZ32, ZZ32"
+ofPair(p: (RR64, ZZ32)): String = "RR64, ZZ32"
+
+run(): () = do
+    k: ZZ32 = 1
+    assert(one(1) || " " || ofPair((1, 2)), "ZZ32 ZZ32, ZZ32", "a numeral, and a pair of numerals")
+    assert(one(if k = 1 then 1 else 3 end), "ZZ32", "an if of two numerals")
+    assert(ofPair(if k = 1 then (1, 2) else (3, 4) end), "ZZ32, ZZ32", "an if of two pairs of numerals")
+    println("PASS")
+end
+
+end

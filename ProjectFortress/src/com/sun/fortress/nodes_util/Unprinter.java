@@ -465,63 +465,6 @@ public class Unprinter extends NodeReflection {
         }
     }
 
-    public static String enQuote(CharSequence s) {
-        StringBuilder sb = new StringBuilder(s.length() + 2);
-        int l = s.length();
-        for (int i = 0; i < l; i++) {
-            char c = s.charAt(i);
-            if (needsBackslash(c)) {
-                sb.append('\\');
-                sb.append(afterBackslash(c).charValue());
-            } else if (needsUnicoding(c)) {
-                // At least two characters following \',
-                // and also beginning with 0-9.
-                sb.append('\\');
-                sb.append('\'');
-                String hex = Integer.toHexString(c);
-                if (hex.length() < 2 || hex.charAt(0) > '9') {
-                    sb.append('0');
-                }
-                sb.append(hex);
-                sb.append('\'');
-            } else {
-                sb.append(c);
-            }
-
-        }
-        return sb.toString();
-    }
-
-    private static boolean needsUnicoding(char c) {
-        return c < ' ' || c > '~';
-    }
-
-    private static boolean needsBackslash(char c) {
-        return c == '\b' || c == '\t' || c == '\n' || c == '\f' || c == '\r'
-                || c == '\"' || c == '\\';
-    }
-
-    private static Character afterBackslash(char c) {
-        switch (c) {
-        case '\b':
-            return Character.valueOf('b');
-        case '\t':
-            return Character.valueOf('t');
-        case '\n':
-            return Character.valueOf('n');
-        case '\f':
-            return Character.valueOf('f');
-        case '\r':
-            return Character.valueOf('r');
-        case '\"':
-            return Character.valueOf('\"');
-        case '\\':
-            return Character.valueOf('\\');
-        default:
-            return bug("Invalid input, character value 0x" + Integer.toHexString(c));
-        }
-    }
-
     private Pair<Object, Object> readPair() throws IOException {
         Object x, y;
 //        if ("(".equals(a)) {

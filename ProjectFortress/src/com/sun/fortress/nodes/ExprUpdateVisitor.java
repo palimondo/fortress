@@ -201,9 +201,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
     }
 
-    public Expr forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
-        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+    public Expr forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloading() == overloading_result) return that;
+        else return new FieldRef(info_result, obj_result, field_result, overloading_result);
     }
 
     public Expr forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
@@ -234,6 +234,11 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     public Expr for_RewriteFnAppOnly(_RewriteFnApp that, ExprInfo info_result, Expr function_result, Expr argument_result) {
         if (that.getInfo() == info_result && that.getFunction() == function_result && that.getArgument() == argument_result) return that;
         else return new _RewriteFnApp(info_result, function_result, argument_result);
+    }
+
+    public Expr forNativeOperationOnly(NativeOperation that, ExprInfo info_result, List<Expr> args_result, Option<NativeHelper> helper_result) {
+        if (that.getInfo() == info_result && that.getArgs() == args_result && that.getHelper() == helper_result) return that;
+        else return new NativeOperation(info_result, that.getText(), args_result, helper_result);
     }
 
     public Expr forOpExprOnly(OpExpr that, ExprInfo info_result, FunctionalRef op_result, List<Expr> args_result) {
@@ -271,9 +276,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         else return new UnionCoercionInvocation(info_result, toType_result, arg_result, fromTypes_result, fromCoercions_result);
     }
 
-    public Expr forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result) return that;
-        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+    public Expr forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result) return that;
+        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public Expr forMathPrimaryOnly(MathPrimary that, ExprInfo info_result, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result) {
@@ -506,9 +511,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
-    public Expr for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
-        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    public Expr for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Overloading> overloading_result, ExprInfo info_result) {
+        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloading() == overloading_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloading_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Expr for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
@@ -544,6 +549,11 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     public Expr for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, Expr function_result, Expr argument_result, ExprInfo info_result) {
         if (that.getFunction() == function_result && that.getArgument() == argument_result && that.getInfo() == info_result) return that;
         else return new _SyntaxTransformation_RewriteFnApp(function_result, argument_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    }
+
+    public Expr for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<Expr> args_result, Option<NativeHelper> helper_result, ExprInfo info_result) {
+        if (that.getArgs() == args_result && that.getHelper() == helper_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationNativeOperation(that.getText(), args_result, helper_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Expr for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, FunctionalRef op_result, List<Expr> args_result, ExprInfo info_result) {
@@ -586,9 +596,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         else return new _SyntaxTransformationUnionCoercionInvocation(toType_result, arg_result, fromTypes_result, fromCoercions_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
-    public Expr for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
-        if (that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result && that.getInfo() == info_result) return that;
-        else return new _SyntaxTransformationMethodInvocation(obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    public Expr for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result, ExprInfo info_result) {
+        if (that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationMethodInvocation(obj_result, method_result, staticArgs_result, arg_result, overloading_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Expr for_SyntaxTransformationMathPrimaryOnly(_SyntaxTransformationMathPrimary that, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result, ExprInfo info_result) {
@@ -812,6 +822,10 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     }
 
     public Expr for_Ellipses_RewriteFnAppOnly(_Ellipses_RewriteFnApp that) {
+        return that;
+    }
+
+    public Expr for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
         return that;
     }
 
@@ -1120,6 +1134,11 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     public Expr forTemplateGap_RewriteFnAppOnly(TemplateGap_RewriteFnApp that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
         if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
         else return new TemplateGap_RewriteFnApp(info_result, gapId_result, templateParams_result);
+    }
+
+    public Expr forTemplateGapNativeOperationOnly(TemplateGapNativeOperation that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
+        if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
+        else return new TemplateGapNativeOperation(info_result, gapId_result, templateParams_result);
     }
 
     public Expr forTemplateGapOpExprOnly(TemplateGapOpExpr that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
@@ -1461,8 +1480,8 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         ExprInfo info_result = recurOnExprInfo(that.getInfo());
         Expr obj_result = recur(that.getObj());
         Id field_result = recurOnId(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forFieldRefOnly(that, info_result, obj_result, field_result, overloading_result);
     }
 
 
@@ -1521,6 +1540,14 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         Expr function_result = recur(that.getFunction());
         Expr argument_result = recur(that.getArgument());
         return for_RewriteFnAppOnly(that, info_result, function_result, argument_result);
+    }
+
+
+    public Expr forNativeOperation(NativeOperation that) {
+        ExprInfo info_result = recurOnExprInfo(that.getInfo());
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        return forNativeOperationOnly(that, info_result, args_result, helper_result);
     }
 
 
@@ -1594,9 +1621,8 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         IdOrOp method_result = recurOnIdOrOp(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
-        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
 
@@ -1956,9 +1982,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     public Expr for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         Expr obj_result = recur(that.getObj());
         Id field_result = recurOnId(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = recurOnExprInfo(that.getInfo());
-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloading_result, info_result);
     }
 
 
@@ -2030,6 +2056,14 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         Expr argument_result = recur(that.getArgument());
         ExprInfo info_result = recurOnExprInfo(that.getInfo());
         return for_SyntaxTransformation_RewriteFnAppOnly(that, function_result, argument_result, info_result);
+    }
+
+
+    public Expr for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        ExprInfo info_result = recurOnExprInfo(that.getInfo());
+        return for_SyntaxTransformationNativeOperationOnly(that, args_result, helper_result, info_result);
     }
 
 
@@ -2110,10 +2144,9 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         IdOrOp method_result = recurOnIdOrOp(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = recurOnExprInfo(that.getInfo());
-        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result, info_result);
+        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloading_result, info_result);
     }
 
 
@@ -2402,6 +2435,11 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
 
     public Expr for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that) {
         return for_Ellipses_RewriteFnAppOnly(that);
+    }
+
+
+    public Expr for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return for_EllipsesNativeOperationOnly(that);
     }
 
 
@@ -2878,6 +2916,14 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
     }
 
 
+    public Expr forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        ExprInfo info_result = recurOnExprInfo(that.getInfo());
+        Id gapId_result = recurOnId(that.getGapId());
+        List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
+        return forTemplateGapNativeOperationOnly(that, info_result, gapId_result, templateParams_result);
+    }
+
+
     public Expr forTemplateGapOpExpr(TemplateGapOpExpr that) {
         ExprInfo info_result = recurOnExprInfo(that.getInfo());
         Id gapId_result = recurOnId(that.getGapId());
@@ -3283,12 +3329,16 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         }
     }
 
-    public Option<Type> recurOnOptionOfType(Option<Type> that) {
+    public Overloading recurOnOverloading(Overloading that) {
+        return that;
+    }
+
+    public Option<Overloading> recurOnOptionOfOverloading(Option<Overloading> that) {
         if (that.isNone()) { return that; }
         else {
-            Type original = that.unwrap();
-            Type updated = recurOnType(original);
-            return (original == updated) ? that : Option.<Type>some(updated);
+            Overloading original = that.unwrap();
+            Overloading updated = recurOnOverloading(original);
+            return (original == updated) ? that : Option.<Overloading>some(updated);
         }
     }
 
@@ -3307,10 +3357,6 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
         return unchanged ? that : accum;
     }
 
-    public Overloading recurOnOverloading(Overloading that) {
-        return that;
-    }
-
     public List<Overloading> recurOnListOfOverloading(List<Overloading> that) {
         java.util.ArrayList<Overloading> accum = new java.util.ArrayList<Overloading>();
         boolean unchanged = true;
@@ -3320,6 +3366,28 @@ public abstract class ExprUpdateVisitor extends ExprVisitorLambda<Expr> {
             accum.add(update_elt);
         }
         return unchanged ? that : accum;
+    }
+
+    public Option<Type> recurOnOptionOfType(Option<Type> that) {
+        if (that.isNone()) { return that; }
+        else {
+            Type original = that.unwrap();
+            Type updated = recurOnType(original);
+            return (original == updated) ? that : Option.<Type>some(updated);
+        }
+    }
+
+    public NativeHelper recurOnNativeHelper(NativeHelper that) {
+        return that;
+    }
+
+    public Option<NativeHelper> recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (that.isNone()) { return that; }
+        else {
+            NativeHelper original = that.unwrap();
+            NativeHelper updated = recurOnNativeHelper(original);
+            return (original == updated) ? that : Option.<NativeHelper>some(updated);
+        }
     }
 
     public Link recurOnLink(Link that) {

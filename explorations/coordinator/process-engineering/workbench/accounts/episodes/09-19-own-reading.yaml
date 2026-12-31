@@ -1,0 +1,48 @@
+episode: The coordinator fills its context with its own searches and listings
+when: 2026-09-19 to 2026-09-20
+matter: >-
+  The coordinator decides with the curator, who holds that the model works
+  worse as its context fills. What may it read itself, what goes to a worker,
+  and can it be compacted while a batch runs?
+wrong: >-
+  On 19 September it prepared the first climb batch. In 20 minutes it read the
+  plan, the gap ledger and FACTS and searched the tree for the transactional
+  memory, and its context went from 74K to 334K tokens. At a boot that
+  afternoon it listed the harness's task folder and its scratch folder to see
+  whether two workers had finished.
+why: >-
+  That workers do such searching was the curator's wish since August and stood
+  in the protocol. That morning the README had got the rule that at a boot the
+  coordinator reads nothing beyond the listed files. It named reports,
+  transcripts and source, but no folders. The curator took the listings for the
+  reason why the coordinator could hardly be understood in the next hour. The
+  measurement of the next day does not bear that out: they were 6.5K tokens,
+  four percent of the context, while the whole boot had added 72K, 33K of it
+  FACTS. Whether they did harm was not shown.
+done: >-
+  The protocol got the rules that exploration of the repository goes to a
+  worker that returns a summary, and that a boot reads FACTS whole, lists no
+  folder and limits the output of each command. A worker also found that the
+  eight-rung run of 17 September had survived two compactions made between
+  turns. Since then the coordinator is compacted while batches run.
+worked: >-
+  For the boot and the compaction. The next boot listed nothing, and a run
+  outlasts a compaction to this day. That run's own transcripts were missing,
+  so its survival was read from its commits. The coordinator's own searching
+  came back. In December copies of the coordinator, later called clones, were
+  to take it over. In the first two days 46 of them took in 2.2M tokens and
+  returned 0.11M. But more was looked up for each question than before, the
+  coordinator's own reading went up as well, and its context grew as fast as in
+  the week before.
+from:
+  matter: be40d9ec-41a1.1 39adc1a3-5802.2 97206c31-9eb8.1
+  wrong: 7352f70c-5e7e.3 39adc1a3-5802.2 36abc42f-f9cb.2
+  why: 78a34778-6120.7 bdae94ab-f609.4 7352f70c-5e7e.4 7352f70c-5e7e.5
+  done: 39adc1a3-5802.1 9f3f9f0f-df24.3 8a980272-b864.1 5e00ff73-1a6e.2
+  worked: f0f84d59-4bba.1 887a3ea4-fbe8.3 5e00ff73-1a6e.4
+commits: >-
+  8a00ca6e64 exploration to workers, 9d053586b7 what a boot reads, 3e8061c04e
+  no listings, 02d0833662 compaction during a run
+docs: reviews/copy-practice-2026-12-24.md
+phases: 19
+kind: context of the coordinator, work that belongs to a worker

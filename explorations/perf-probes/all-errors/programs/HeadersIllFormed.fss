@@ -1,0 +1,17 @@
+component HeadersIllFormed
+export Executable
+trait Shown end
+object Frame[\T extends Shown\] end
+(* the header is ill-formed, and the calls of it are checked against it *)
+mk(): Frame[\String\] = Frame[\String\]
+use(f: Frame[\String\]): ZZ32 = 1
+use(f: Frame[\ZZ32\]): String = "x"
+trait P[\T\]
+  p(self): T
+end
+object Q extends P[\ZZ32\]
+  p(self): String = "q"
+end
+object R extends P[\ZZ32\] end
+run(): () = println(use(mk()))
+end

@@ -1,0 +1,48 @@
+episode: One defect a row in the gap ledger, and rows cited as R-307
+when: 2026-11-30 to 2026-12-28
+matter: >-
+  The gap ledger has a numbered row for each thing that is broken, and FACTS,
+  the worker skill and the tests point to it by that number. If a row holds two
+  defects, a pointer does not say which one is meant, and the repair of one can
+  neither close the row nor show which sentences it made false.
+wrong: >-
+  R-307 held two unrelated defects. A sample let one row in seven be expected
+  to hold several; the full reading then found 50 of the 650 open rows. 117 of
+  the 650 told of something that works. Rows were cited as "row 307" or "rows
+  306 and 307", and no search found all of these.
+why: >-
+  No rule asked for one defect a row. The pass over the ledger of 6 November
+  could keep, rewrite, close or merge a row, but not split one. Nearly all rows
+  on working things were older than FACTS, when no other place for them
+  existed.
+done: >-
+  The coordinator had advised to split rows only when a batch takes them. The
+  curator set the order: first the ledger, then FACTS, then the openings of the
+  entries, since each rests on the one before. In the night of 2 December
+  workers built a command that splits a row and repoints every citation,
+  rewrote about 78K citations into the form R-307, put back 12K places where
+  "row" meant something else, and judged all 650 rows. 179 were candidates, 51
+  were split, and one split was undone. The night took 14.5M tokens against an
+  estimate of 6M. The rule of one gap a row stands in the worker skill.
+worked: >-
+  Yes. No wrong citation was found in a sample of 200, and the form is in use
+  since. A check on 4 December read 200 of the 723 open rows, found 7 that
+  still held several defects, and estimated 2 percent for the whole. One of
+  them came from the tool that sorts FACTS, whose instructions lacked the rule,
+  and there it was added. The rows on working things stayed until 28 December.
+  Then the curator had them closed, and the status for them was removed.
+from:
+  matter: bf13257e-5606.4 da2fc9f3-6b51.5
+  wrong: 4a507dfd-e89e.5 f968c3f5-4976.2 da2fc9f3-6b51.5 cfcaecfd-7cb2.2
+  why: 4a507dfd-e89e.8
+  done: f968c3f5-4976.6 db1993b9-c261.30 bbb92ba4-1a72.1 b8f191d0-d3f4.2,3,17
+  worked: 1b43fb27-0490.1,2,3 ab4a8238-fffd.3 94df3e10-4eee.1
+commits: >-
+  3f67b6e21e the commands, a02c7396a4 citations, 38a6ea0d13 last split,
+  34dca5443f and bdc9ec3713 rows on working things
+docs: >-
+  coordinator/process-engineering/ledger-splits-coverage-2026-12-04.md,
+  coordinator/process-engineering/positive-rows-2026-12-02.md,
+  coordinator/process-engineering/row-citations
+phases: 73, 79, 81
+kind: one thing in one place, pointers that can be searched

@@ -1,0 +1,4 @@
+tests=XXXThrowInFunctionResultTuple
+run
+run_out_contains=REACHED
+run_err_contains=NoClassDefFoundError: java/lang/Object

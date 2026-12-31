@@ -1,0 +1,26 @@
+# An error of each stage of the check, in one compile.
+tests=ErrorsOfEveryStage
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:2:11-28:\n\
+\    Component ErrorsOfEveryStage exports API Executable\n\
+\    but does not define all declarations in Executable.\n\
+\    Missing declarations: {run():() at ${FORTRESS_AUTOHOME}/Library/Executable.fsi:16:3-17:1}\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:7:10-22:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:9:18-21:\n\
+\    Function body has type String, but declared return type is ZZ32.\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:11:1-36:\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:12:1-37:\n\
+\    Invalid overloading of pick in component ErrorsOfEveryStage:\n\
+\     (Object, String)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:12:1-37\n\
+\ and (String, Object)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:11:1-36\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:15:13:\n\
+\    Type error: static parameter T is declared to be covariant but appears in a contravariant position\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:16:13:\n\
+\    Type error: static parameter T is declared to be covariant but appears in a contravariant position\n\
+${STATIC_TESTS_DIR}/ErrorsOfEveryStage.fss:16:19:\n\
+\    Type error: static parameter T is declared to be covariant but appears in a contravariant position\n\
+File ErrorsOfEveryStage.fss has 7 errors.\n

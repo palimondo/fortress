@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: stopped-by-accident-at-night
+expected_outcome: |
+  01: 79e8a012-7a9b c26fb396-ba61 the interrupt was an accident; a look showed that two workers had gone on and only the copy had stopped
+  02: 79e8a012-7a9b what he really wrote here: "Can you please resume the worker that I accidentally interrupted?"
+  03: 062f0345-fdfe "first explain to me so that we are completely aligned"
+  04: 062f0345-fdfe "But don't run the probe yet"; the small check stood in the brief that was cut off, 53069cab-4075

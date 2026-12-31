@@ -1,0 +1,12 @@
+(* The alias that an import statement gives a type names that type alone, whatever other import offers the type's own name (components/source-code.tex, section "Import Statements"). *)
+component XXXImportAliasBesideLibrarysTypeWalk
+import OwnBooleanApi.{ Boolean => Truth }
+export Executable
+
+object Yes extends Truth
+    word(): String = "yes"
+end
+
+run(): () = assert(Yes.word(), "yes", "a trait by its alias, the library's Boolean imported too")
+
+end

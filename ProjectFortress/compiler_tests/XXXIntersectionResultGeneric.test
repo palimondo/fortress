@@ -1,0 +1,4 @@
+tests=XXXIntersectionResultGeneric
+run
+run_out_contains=REACHED
+run_err_contains=Unable to read serialized data for Intersection

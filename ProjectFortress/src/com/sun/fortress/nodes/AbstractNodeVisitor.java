@@ -213,6 +213,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
     /** Process an instance of _RewriteFnApp. */
     public RetType for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public RetType forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public RetType forOpExpr(OpExpr that);
 
@@ -485,6 +488,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
 
     /** Process an instance of Overloading. */
     public RetType forOverloading(Overloading that);
+
+    /** Process an instance of NativeHelper. */
+    public RetType forNativeHelper(NativeHelper that);
 
     /** Process an instance of NonterminalHeader. */
     public RetType forNonterminalHeader(NonterminalHeader that);
@@ -843,6 +849,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public RetType for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
 
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
+
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
 
@@ -1190,6 +1199,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
 
     /** Process an instance of _SyntaxTransformationOverloading. */
     public RetType for_SyntaxTransformationOverloading(_SyntaxTransformationOverloading that);
+
+    /** Process an instance of _SyntaxTransformationNativeHelper. */
+    public RetType for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that);
 
     /** Process an instance of _SyntaxTransformationNonterminalHeader. */
     public RetType for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that);
@@ -1566,6 +1578,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public RetType for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -1913,6 +1928,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
 
     /** Process an instance of _EllipsesOverloading. */
     public RetType for_EllipsesOverloading(_EllipsesOverloading that);
+
+    /** Process an instance of _EllipsesNativeHelper. */
+    public RetType for_EllipsesNativeHelper(_EllipsesNativeHelper that);
 
     /** Process an instance of _EllipsesNonterminalHeader. */
     public RetType for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that);
@@ -2289,6 +2307,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
 
+    /** Process an instance of TemplateGapNativeOperation. */
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that);
+
     /** Process an instance of TemplateGapOpExpr. */
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that);
 
@@ -2636,6 +2657,9 @@ public interface AbstractNodeVisitor<RetType> extends ExprVisitor<RetType>, Type
 
     /** Process an instance of TemplateGapOverloading. */
     public RetType forTemplateGapOverloading(TemplateGapOverloading that);
+
+    /** Process an instance of TemplateGapNativeHelper. */
+    public RetType forTemplateGapNativeHelper(TemplateGapNativeHelper that);
 
     /** Process an instance of TemplateGapNonterminalHeader. */
     public RetType forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that);

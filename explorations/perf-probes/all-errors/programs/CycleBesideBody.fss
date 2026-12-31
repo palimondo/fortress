@@ -1,0 +1,7 @@
+component CycleBesideBody
+export Executable
+trait A extends B end
+trait B extends A end
+f(): ZZ32 = "x"
+run(): () = println(f())
+end

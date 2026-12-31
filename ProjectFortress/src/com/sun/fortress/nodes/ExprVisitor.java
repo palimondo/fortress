@@ -141,6 +141,9 @@ public interface ExprVisitor<RetType> {
     /** Process an instance of _RewriteFnApp. */
     public RetType for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public RetType forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public RetType forOpExpr(OpExpr that);
 
@@ -326,6 +329,9 @@ public interface ExprVisitor<RetType> {
 
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public RetType for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
+
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
 
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
@@ -519,6 +525,9 @@ public interface ExprVisitor<RetType> {
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public RetType for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -710,6 +719,9 @@ public interface ExprVisitor<RetType> {
 
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
+
+    /** Process an instance of TemplateGapNativeOperation. */
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that);
 
     /** Process an instance of TemplateGapOpExpr. */
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that);

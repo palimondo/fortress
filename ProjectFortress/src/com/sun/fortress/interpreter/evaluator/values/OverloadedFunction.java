@@ -4335,14 +4335,16 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     /**
      * The declared domain of f lies strictly inside that of g, each an own
      * generic, whose declared domain is read over its own instances, or a
-     * declaration without static parameters (declaredInside).
+     * declaration without static parameters (declaredInside).  Each domain
+     * is one type, the tuple of the parameter types, so the two may have
+     * different numbers of parameters: () lies inside Any.
      */
     static private boolean declaredStrictlyInside(SingleFcn f, SingleFcn g) {
         if (!(ownGeneric(f) || !(f instanceof GenericFunctionOrMethod))
             || !(ownGeneric(g) || !(g instanceof GenericFunctionOrMethod))) return false;
         List<FType> df = f.getNormalizedDomain();
         List<FType> dg = g.getNormalizedDomain();
-        if (hasRest(df) || hasRest(dg) || df.size() != dg.size()) return false;
+        if (hasRest(df) || hasRest(dg)) return false;
         try {
             return declaredInside(df, g, dg) && !declaredInside(dg, f, df);
         }

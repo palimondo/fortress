@@ -28,9 +28,14 @@ import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.OverloadSet.TaggedFunctionName;
 import com.sun.fortress.compiler.codegen.ClassNameBundle;
+import com.sun.fortress.compiler.codegen.ClassPlan;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
+import com.sun.fortress.compiler.codegen.Conversion;
+import com.sun.fortress.compiler.codegen.Entry;
 import com.sun.fortress.compiler.codegen.FnNameInfo;
+import com.sun.fortress.compiler.codegen.Left;
+import com.sun.fortress.compiler.codegen.Wanted;
 import com.sun.fortress.compiler.index.Constructor;
 import com.sun.fortress.compiler.index.DeclaredFunction;
 import com.sun.fortress.compiler.index.DeclaredMethod;
@@ -59,6 +64,7 @@ import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.IntersectionType;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindInt;
+import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.KindNat;
 import com.sun.fortress.nodes.NamedType;
 import com.sun.fortress.nodes.Op;
@@ -79,6 +85,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
@@ -273,7 +280,6 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      * null.
      */
     TaggedFunctionName principalMember;
-    public String genericSchema = ""; /* Need to stash this for generic-tagged overloads. */
 
     /**
      * Every function in the set of overloads is a principal member of a smaller
@@ -332,8 +338,6 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
     boolean splitDone;
     
     /* in the event that the overloaded function is generic, these will be non-null after "split" */
-    List<StaticParam> static_parameters = null;
-    Naming.XlationData xldata = null; 
     // String PCN = null;
 
     protected OverloadSet(APIName ifNone, IdOrOpOrAnonymousName name, TypeAnalyzer ta, OverloadingOracle oa,
@@ -380,8 +384,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
         }
     }
 
-    abstract protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f,
-                                                   String sig);
+    /** Writes the call of f, a member of this set, with the arguments on the stack. */
+    protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f) {
+        entry(f, null).call(mv);
+    }
 
     /**
      * Creates a subset overload set; one that can be named independently as an overloaded function.
@@ -399,10 +405,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      * order: TaggedFunctionName.compareTo, which reads the name, the api and the parameter
      * types as they print; where it finds two arms alike, as two generic declarations that
      * differ only in their static parameters' bounds, their static parameters with their
-     * bounds, their return types, then their declarations' line and column, and the name of
-     * the declaring file without its folder.  It reads no identity hash and no absolute path.
-     * It must tell every two arms apart, since TopSort.prioritized keeps the waiting arms in
-     * a set ordered by it, which holds one of two items that compare alike.
+     * bounds, their return types, then their declarations' places (Span.comparePlaces).  It
+     * reads no identity hash and no absolute path.  It must tell every two arms apart, since
+     * TopSort.prioritized keeps the waiting arms in a set ordered by it, which holds one of
+     * two items that compare alike.
      */
     private static final Comparator<TopSortItemImpl<TaggedFunctionName>> ARM_ORDER =
         new Comparator<TopSortItemImpl<TaggedFunctionName>>() {
@@ -416,13 +422,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                 if (c != 0) return c;
                 c = String.valueOf(a.tagF.getReturnType()).compareTo(String.valueOf(b.tagF.getReturnType()));
                 if (c != 0) return c;
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c != 0) return c;
-                c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
-                if (c != 0) return c;
-                c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
+                c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c != 0) return c;
                 throw new CompilerError("Two arms of a dispatch method that their order cannot tell apart: " + a + " and " + b);
             }
@@ -535,11 +535,7 @@ members.get(0) + "\n" +
                         }
                         OverloadSet subset = makeSubset(subLSTSF, f, this);
                         subset.overloadSubsets = overloadSubsets;
-                        String overload_name = subset.compute_overload_name(f);
-                            // I don't think this key is right for generics.
-                        overloadSubsets.put(overload_name , subset);
-                        overloadNames.take(overload_name);
-                        subset.addExtraKeys(f, overloadNames);
+                        subset.takeItsName();
                     }
                 }
             }
@@ -555,13 +551,8 @@ members.get(0) + "\n" +
             }
         }
 
-        // I don't think this key is right for generics.
-        if (principalMember != null) {
-            String overload_name = compute_overload_name(principalMember);
-            overloadSubsets.put(overload_name, this);
-            overloadNames.take(overload_name);
-            addExtraKeys(principalMember, overloadNames);
-        }
+        if (principalMember != null)
+            takeItsName();
 
         /* Split set into dispatch tree. */
         splitInternal(specificFirst);
@@ -569,53 +560,21 @@ members.get(0) + "\n" +
     }
 
 
-    protected String compute_overload_name(TaggedFunctionName f) {
-        // Think that the name needs to be different for generic methods (?)
-        String filtered_name = chooseName(name.stringName(), NodeUtil.nameSuffixString(name));
-        static_parameters = staticParametersOf(f.tagF);
-        if (static_parameters != null) {
-            xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
-            String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
-            
-            //KBN - testing - test this later - is temp the same as genericSchema? - fnNameInfo not ready for functions yet
-            //FnNameInfo methodName = new FnNameInfo(f.tagF,ifNone);
-            //ArrowType methodArrow = methodName.methodArrowType(Naming.NO_SELF);
-            //String temp = NamingCzar.jvmTypeDesc(methodArrow, ifNone, false);
-            
-            genericSchema = //KBN - think that this is wrong for generic methods - need to add the self type to the arrow descriptor
-                            // see CodeGen.nonCollidingClosureName - DRC: need a version for the ForTraitOrObject Overload set
-                instanceArrowSchema(f);
-            String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
-            String PCNOuter = // PCNOuter???
-                Naming.genericFunctionPkgClass(packageAndClassName, filtered_name,
-                        // Naming.makeTemplateSParams(sparamsType),
-                        sparamsType,
-                        genericSchema);
-            return PCNOuter;
-        } 
-        return name.stringName()+jvmSignatureFor(f);
+    /* Lists this set, which has a principal member, among its scope's under its name at its
+       instance, which its dispatch method or class takes. */
+    private void takeItsName() {
+        String taken = entry(null).nameAtInstance();
+        OverloadSet narrower = overloadSubsets.put(taken, this);
+        if (narrower != null && lessSpecificThanSoFar.contains(narrower.principalMember)) {
+            dispatchedToo.addAll(narrower.dispatchedToo);
+            dispatchedToo.add(narrower.principalMember);
+        }
+        overloadNames.take(taken);
     }
-    
-    private void addExtraKeys(TaggedFunctionName f, NamingCzar.OverloadNames s) {
-        String filtered_name = chooseName(name.stringName(), NodeUtil.nameSuffixString(name));
-        static_parameters = staticParametersOf(f.tagF);
-        if (static_parameters != null) {
-            xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
-            String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
-            genericSchema = templateSchema();
-            String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
-            // Believe that this will matter for the closures (generic functions)
-            // that are generated for generic methods, hence okay to treat
-            // as a generic function (instead of as a method).
-            String PCNOuter = // PCNOuter???
-                Naming.genericFunctionPkgClass(packageAndClassName, filtered_name,
-                        Naming.makeTemplateSParams(sparamsType),
-                        // sparamsType,
-                        genericSchema);
-            s.take(PCNOuter);
-        } 
-        
-    }
+
+    /* The principal members of the sets below this one whose name this one took.  The members of
+       each are among this one's, so this one's dispatch chooses for a call of them too. */
+    protected final List<TaggedFunctionName> dispatchedToo = new ArrayList<TaggedFunctionName>();
 
     private void splitInternal(List<TopSortItemImpl<TaggedFunctionName>> funsInSpecificOrder) {
         if (splitDone)
@@ -695,7 +654,7 @@ members.get(0) + "\n" +
 
     public String getSignature(int param_to_skip) {
         if (principalMember != null)
-            return jvmSignatureFor(principalMember);
+            return entry(null).signature();
         return overloadedDomainSig(param_to_skip) + NamingCzar.jvmTypeDesc(getRange(), ifNone, Flatten.Role.RESULT);
     }
 
@@ -737,211 +696,6 @@ members.get(0) + "\n" +
     }
 
     /**
-     * Given an intersection of arrow types (what we get for at least some
-     * overloaded functions) and an indication of how many parameters actually
-     * appeared, create the signature for the overloaded function that will be
-     * called.
-     * 
-     * Also needs an appropriate  TypeAnalyzer
-     * <p/>
-     * There's some fiddliness with varargs that has to be sorted out.
-     *
-     * @param t
-     * @param paramCount
-     * @param ta
-     * @return
-     */
-    public static String getSignature(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-
-        String s = overloadedDomainSig(t, paramCount, ta);
-
-        Type r = getRange(t, paramCount, ta);
-
-        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
-        s += NamingCzar.jvmTypeDesc(r, null, Flatten.Role.PARAMETERS);
-
-        return s;
-    }
-
-    /**
-     * The arrow type of the overloaded function that getSignature describes: each
-     * parameter type and the range joined over the members of t that take paramCount
-     * arguments.  A reference to an overloaded name that no arrow type receives makes its
-     * closure at this type (CodeGen.forFnRef).
-     */
-    public static ArrowType getArrow(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        Span span = NodeUtil.getSpan(t);
-        Type domain;
-        if (paramCount == 0) {
-            domain = NodeFactory.makeVoidType(span);
-        } else if (paramCount == 1) {
-            domain = getParamType(t, 0, 1, ta);
-        } else {
-            List<Type> elements = new ArrayList<Type>(paramCount);
-            for (int i = 0; i < paramCount; i++)
-                elements.add(getParamType(t, i, paramCount, ta));
-            domain = NodeFactory.makeTupleType(span, elements);
-        }
-        return NodeFactory.makeArrowType(span, domain, getRange(t, paramCount, ta));
-    }
-
-    /**
-     * Checks the parameter count against the intersection type to see if
-     * this is a real overloading, or one that can trivially be disambiguated
-     * by counting parameters.
-     *
-     * @param t
-     * @param paramCount
-     * @return
-     */
-    public static boolean actuallyOverloaded(IntersectionType t, int paramCount) {
-        return matchingCount(t, paramCount) > 1;
-    }
-
-    /**
-     * Returns the number of types in the intersection t whose domain have
-     * paramCount args, except if paramCount is zero, in which case, it returns
-     * zero, even if the true answer is one.
-     * 
-     * @param t
-     * @param paramCount
-     * @return
-     */
-    private static int matchingCount(IntersectionType t, int paramCount) {
-        int sum = 0;
-        List<Type> types = t.getElements();
-
-        Type r = null;
-
-        for (Type type : types) {
-            Type r0;
-
-            if (type instanceof ArrowType) {
-                ArrowType at = (ArrowType) type;
-                r0 = at.getDomain();
-                if (r0 instanceof TupleType) {
-                    TupleType tt = (TupleType) r0;
-                    if (paramCount == tt.getElements().size())
-                        sum++;
-                } else if (paramCount == 1) {
-                    // not a tuple means singleton
-                    sum++;
-                }
-            } else if (type instanceof IntersectionType) {
-                sum += matchingCount((IntersectionType) type, paramCount);
-            } else {
-                throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-            }
-        }
-        return sum;
-    }
-
-    /**
-     * Returns the range derived from the an intersection type.
-     * 
-     * Note the implicit assumption that the paramCount is not zero;
-     * that this is called for principal members of overload subsets, and
-     * f() can never be a principal member of such a subset because it would
-     * be a singleton.
-     * 
-     * 
-     * @param t
-     * @param paramCount GREATER THAN ZERO.
-     * @param ta
-     * @return
-     */
-    private static Type getRange(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        List<Type> types = t.getElements();
-        List<Type> typesToJoin = new ArrayList(types.size());
-
-        for (Type type : types) {
-            Type r0;
-
-            if (type instanceof ArrowType) {
-                ArrowType at = (ArrowType) type;
-
-                // Ensure that the domain count matches the paramCount
-                r0 = at.getDomain();
-                if (r0 instanceof TupleType) {
-                    TupleType tt = (TupleType) r0;
-                    if (paramCount != tt.getElements().size())
-                        continue;
-                } else if (paramCount != 1) {
-                    continue;
-                }
-
-                r0 = at.getRange();
-            } else if (type instanceof IntersectionType) {
-                r0 = getRange((IntersectionType) type, paramCount, ta);
-            } else {
-                throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-            }
-            typesToJoin.add(r0);
-        }
-        return join(ta,typesToJoin);
-    }
-
-    /**
-     * Gets the type of parameter i from the type derived for those members of the intersection
-     * type with paramCount parameters, with help from the TypeAnalyzer ta.
-     * 
-     * @param t
-     * @param i
-     * @param paramCount
-     * @param ta
-     * @return
-     */
-    private static Type getParamType(IntersectionType t, int i, int paramCount, TypeAnalyzer ta) {
-        List<Type> types = t.getElements();
-        List<Type> typesToJoin = new ArrayList(types.size());
-
-        for (Type type : types) {
-            Type r0;
-
-            r0 = getParamType(type, i, paramCount, ta);
-            if (r0==null) continue;
-
-            typesToJoin.add(normalizeSelfType(r0));
-        }
-        return join(ta,typesToJoin);
-    }
-
-    /**
-     * Gets the type of parameter i from the type derived for those members of  
-     * the type with paramCount parameters, with help from the TypeAnalyzer ta.
-     * 
-     * @param type
-     * @param i  0 <= i < paramCount
-     * @param paramCount > 0
-     * @param ta
-     * @return
-     */
-    public static Type getParamType(Type type, int i, int paramCount,
-                                    TypeAnalyzer ta) {
-        Type r0;
-        if (type instanceof ArrowType) {
-            ArrowType at = (ArrowType) type;
-            r0 = at.getDomain();
-
-            // Ensure that the domain count matches the paramCount
-            if (r0 instanceof TupleType) {
-                TupleType tt = (TupleType) r0;
-                if (paramCount != tt.getElements().size())
-                    r0 = null;
-                else
-                    r0 = tt.getElements().get(i);
-            } else if (paramCount != 1) {
-                r0 = null;
-            }
-        } else if (type instanceof IntersectionType) {
-            r0 = getParamType((IntersectionType) type, i, paramCount, ta);
-        } else {
-            throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-        }
-        return r0;
-    }
-
-    /**
      * @param ti
      * @return
      */
@@ -956,20 +710,6 @@ members.get(0) + "\n" +
         super_type = normalizeSelfType(super_type);
         TypeSchemaAnalyzer tsa = new TypeSchemaAnalyzer(ta);
         return tsa.subtypeED(sub_type, super_type);
-    }
-
-    /**
-     * @param paramCount
-     * @return
-     */
-    private static String overloadedDomainSig(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        StringBuilder buf = new StringBuilder();
-        buf.append("(");
-        for (int i = 0; i < paramCount; i++) {
-            buf.append(NamingCzar.jvmTypeDesc(getParamType(t, i, paramCount, ta), null, Flatten.Role.PARAMETERS));
-        }
-        buf.append(")");
-        return buf.toString();
     }
 
     private String overloadedDomainSig(int param_to_skip) {
@@ -1059,46 +799,6 @@ members.get(0) + "\n" +
         return NamingCzar.javaPackageClassForApi(f.tagA);
     }
     
-    /**
-     * 
-     * may want to refactor this and version for methods in ForTraitOrObject subtype
-     * 
-     * @param f - not used 
-     * @return
-     */
-    protected String instanceArrowSchema(TaggedFunctionName f) {
-        return NamingCzar.makeArrowDescriptor( f.getParameters(), f.getReturnType(), ifNone);
-    }
-    
-    /**
-     * 
-     * just the function name for normal functions
-     * 
-     * @param f
-     * @return
-     */
-    protected String functionName(TaggedFunctionName f) {
-        return NamingCzar.idOrOpToString(f.tagF.name());
-    }
-    
-//    /**
-//     * 
-//     * For a normal function, we just use the number of parameters provided
-//     * 
-//     * @param f
-//     * @return
-//     */
-//    protected int functionParamNum(TaggedFunctionName f) {
-//        return f.getParameters().size();
-//    }
-    
-    /**
-     * 
-     * for normal functions, return the given TFN 
-     * 
-     * @param f
-     * @return
-     */
     protected TaggedFunctionName getFunctionToCall(TaggedFunctionName f) {
         return f;
     }
@@ -1179,6 +879,7 @@ members.get(0) + "\n" +
 
             } else { // has generic type variable
                 
+                boolean elementsTested = value_cast && emitPlainElementsInstanceOf(mv, if_fail);
                 if (value_cast) {
                     // convert value to its type.
                     // invokeinterface Any.getRTTI()
@@ -1214,6 +915,10 @@ members.get(0) + "\n" +
                     //recursive check on static parameters
                     int i = Naming.STATIC_PARAMETER_ORIGIN;
                     for (TypeStructure p : staticParameters) {
+                        if (elementsTested && !p.containsTypeVariables) {
+                            i++;
+                            continue;
+                        }
                         mv.visitVarInsn(Opcodes.ALOAD, localIndex);
                         String method_name =
                             Naming.staticParameterGetterName(rttiStem, i);
@@ -1227,6 +932,34 @@ members.get(0) + "\n" +
                     }
                 }
             }
+        }
+
+        /*
+         * Where this is a tuple type with elements that name no type variable, tests each of
+         * them on the element of the value on the stack, which it leaves there.  The tuple's
+         * class, which tells the other elements' types, names the types at which the tuple was
+         * made, and an element's run-time type can lie below.  False where it tests nothing.
+         */
+        private boolean emitPlainElementsInstanceOf(MethodVisitor mv, Label if_fail) {
+            boolean plain = false;
+            if (fullname.startsWith(Naming.TUPLE_OX))
+                for (TypeStructure p : staticParameters) plain = plain || !p.containsTypeVariables;
+            if (!plain) return false;
+            String tuple = InstantiatingClassloader.anyTupleName(staticParameters.length);
+            mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+            mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+            mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple);
+            mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+            for (int i = 0; i < staticParameters.length; i++) {
+                if (staticParameters[i].containsTypeVariables) continue;
+                mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+                mv.visitTypeInsn(Opcodes.CHECKCAST, tuple);
+                mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, tuple, InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
+                                   "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
+                staticParameters[i].emitInstanceOf(mv, if_fail, true);
+            }
+            mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+            return true;
         }
 
         /**
@@ -1453,9 +1186,9 @@ members.get(0) + "\n" +
              */
             if (fullname.equals(Naming.UP_INDEX)) {
                 // has to be a declared method
-                DeclaredMethod dm = (DeclaredMethod) eff;
+                Method dm = (Method) eff;
                 if (dm.traitStaticParameters().size() > 0) {
-                    TraitType tt = NodeFactory.makeTraitTypeFromParams(dm.declaringTrait(), dm.traitStaticParameters());
+                    TraitType tt = atItsOperators(dm, NodeFactory.makeTraitTypeFromParams(declaringTrait(dm), dm.traitStaticParameters()));
                     x = makeTypeStructure(tt, spmap,
                                           variance, storeAtIndex,
                                           staticParams,
@@ -1494,36 +1227,6 @@ members.get(0) + "\n" +
     
     protected List<StaticParam> templateStaticParams() {
         return principalMember == null ? null : staticParametersOf(principalMember.tagF);
-    }
-
-    /*
-     * The schema at which this set's template class is named, where its principal member is
-     * generic: the principal member's parameter types and return type over its static
-     * parameters.  The template is written at it (generateAnOverloadDefinitionInner), and a
-     * call or a reference that names the set names it at it (CodeGen.genericTemplate).  Null
-     * where the set is written as no template.
-     */
-    public String templateSchema() {
-        if (templateStaticParams() == null) return null;
-        return NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
-    }
-
-    /*
-     * The descriptor of the closure field of this set's template at the static arguments
-     * sargs: the principal member's arrow with each of its static parameters replaced by its
-     * argument, as the class loader instantiates the template's schema.  Null where the set
-     * is written as no template.
-     */
-    public String templateFieldDesc(List<StaticArg> sargs) {
-        List<StaticParam> sps = templateStaticParams();
-        if (sps == null || sps.size() != sargs.size()) return null;
-        StaticTypeReplacer atArgs = new StaticTypeReplacer(sps, sargs);
-        List<Param> params = principalMember.getParameters();
-        List<Type> domain = new ArrayList<Type>(paramCount);
-        for (int i = 0; i < paramCount; i++)
-            domain.add(atArgs.replaceIn(normalizeSelfType((Type) params.get(i).getIdType().unwrap())));
-        Type range = atArgs.replaceIn(normalizeSelfType(principalMember.getReturnType()));
-        return Naming.internalToDesc(NamingCzar.makeArrowDescriptor(ifNone, domain, range));
     }
 
     protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
@@ -1565,26 +1268,70 @@ members.get(0) + "\n" +
         return false;
     }
 
-    private void invokeArmAtTemplateParams(MethodVisitor mv, TaggedFunctionName f, StaticTypeReplacer atT) {
-        List<Param> ps = new ArrayList<Param>();
-        for (Param p : f.getParameters()) ps.add((Param) p.accept(atT));
-        String sig = NamingCzar.jvmSignatureFor(ps,
-                NamingCzar.jvmTypeDesc(atT.replaceIn(f.getReturnType()), f.tagA, Flatten.Role.RESULT), f.tagA);
-        String armClass = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(f.tagA),
-                ownGenericFunctionName(f), NamingCzar.genericDecoration(templateStaticParams(), null, ifNone),
-                instanceArrowSchema(f));
-        mv.visitMethodInsn(Opcodes.INVOKESTATIC, armClass, Naming.APPLIED_METHOD, sig);
+    /**
+     * What an arm of this set calls for its member f: f's own method, at the static arguments
+     * at, or at its own static parameters, where at is null.
+     */
+    protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+        return Entry.of(new FnNameInfo(f.tagF, f.tagA), Entry.Place.FUNCTION, at).own(overloadNames);
     }
 
     /*
-     * The function name from which the class of the generic member f is named: its own,
-     * with the pawn where a dispatch of the scope takes its template class's name.
+     * The static argument that a call of this set's template gives the static parameter sp of
+     * the arm f, the one at its place, where f has as many static parameters of its own as the
+     * principal member; else null.  An arm takes it where none of its parameters' types names
+     * sp, so that no argument tells it.
      */
-    private String ownGenericFunctionName(TaggedFunctionName f) {
-        String fname = functionName(f);
-        return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
-                NamingCzar.javaPackageClassForApi(f.tagA), fname,
-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
+    protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+        List<StaticParam> called = templateStaticParams();
+        int own = ownStaticParams(f), place = f.tagF.staticParameters().indexOf(sp) - firstOwnStaticParam();
+        return called != null && called.size() == own && 0 <= place && place < own && sp.getKind().equals(called.get(place).getKind())
+            ? STypesUtil.staticParamToArg(called.get(place)) : null;
+    }
+
+    /* How many of the static parameters of the closure f, from firstOwnStaticParam on, its declaration has. */
+    protected int ownStaticParams(TaggedFunctionName f) {
+        return f.tagF.staticParameters().size();
+    }
+    protected int firstOwnStaticParam() {
+        return 0;
+    }
+
+    /* The name of the type that declares the generic method whose closure f is, as this component names it. */
+    protected Id declaringTrait(Method f) {
+        return NodeFactory.makeId(f.declaringApi(), f.declaringTrait());
+    }
+
+    /* The type tt, which declares the generic method whose closure f is, with its operator arguments as this component's type has them. */
+    protected TraitType atItsOperators(Method f, TraitType tt) {
+        return tt;
+    }
+
+    public boolean hasPrincipalMember() {
+        return principalMember != null;
+    }
+
+    /**
+     * The entry of the dispatch method that members, some of this set's, have as one function: the
+     * one that this set, or a subset of it, has at the member that is less specific than each
+     * other one.  It dispatches among whatever else of this set is more specific than that member
+     * too, as a call of the member does.  Null where there is no such member, or nothing below it.
+     */
+    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at) {
+        for (OverloadSet s : getOverloadSubsets().values())
+            if (s.principalMember != null && members.contains(s.principalMember)
+                && s.lessSpecificThanSoFar.containsAll(members))
+                return s.entry(at);
+        return null;
+    }
+
+    /**
+     * The entry of this set, which has a principal member: its dispatch method takes the
+     * place of the principal member's, under the set's name, in the component that writes it.
+     */
+    public Entry entry(List<StaticArg> at) {
+        return Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
+            .named(NamingCzar.javaPackageClassForApi(ifNone), name.stringName());
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1622,18 +1369,20 @@ members.get(0) + "\n" +
 
             Type rt = oa.getRangeType(eff);
             if (atT != null) rt = atT.replaceIn(rt);
-            return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
+            // Nothing reads a result's structure yet, and a union or an intersection has none.
+            if (!STypesUtil.holdsJoinOrMeet(rt))
+                return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
 
             // skip parameters -- no 'this' for ordinary functions
 
             Type domain = oa.getDomainType(eff);
-            if (parameters.size() == 1 && NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS)
-                    && dispatchArgCount == 1) {
-                /* The member's one parameter is a tuple.  Its own method takes the
-                 * tuple's elements, one JVM parameter each, but this dispatch
-                 * method takes the tuple as one value: the arm tests that value as
-                 * the tuple, and the call below passes its elements
-                 * (CodeGen.pushTupleElements). */
+            if (parameters.size() == 1 && dispatchArgCount == 1 &&
+                    (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
+                /* The member's one parameter is a tuple, or ().  Its own method takes
+                 * the tuple's elements, one JVM parameter each, and none for (), but
+                 * this dispatch method takes one value: the arm tests that value as
+                 * the tuple, or as (), and the call below passes its elements
+                 * (CodeGen.pushTupleElements), or nothing. */
                 TupleType tt = (TupleType) domain;
                 if (atT != null) tt = (TupleType) atT.replaceIn(tt);
                 tuple_arms[i] = tt;
@@ -1642,7 +1391,8 @@ members.get(0) + "\n" +
             } else if (parameters.size() == 1 && domain instanceof TupleType) {
                 /* This dispatch method takes the tuple's elements: the arm tests
                  * each at its argument's local, as the call below loads it.  A lone
-                 * () or varargs parameter, which no role spreads, comes here too. */
+                 * varargs parameter, which no role spreads, comes here too, and a lone
+                 * () where this dispatch method takes no argument. */
                 element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
@@ -1666,8 +1416,9 @@ members.get(0) + "\n" +
                 TypeStructure[] f_type_structures = new TypeStructure[parameters.size()];
                 type_structures[i] = f_type_structures;
     
+                int self = f != specificDispatchOrder[i] ? Naming.NO_SELF : selfIndex();
                 for (int j = 0; j < parameters.size(); j++) {
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         Type t = oa.getParamType(eff,j);
                         if (atT != null) t = atT.replaceIn(t);
                         TypeStructure type_structure = makeTypeStructure(t, spmap, 1, storeAtIndex, staticParams, eff);
@@ -1701,11 +1452,13 @@ members.get(0) + "\n" +
             // in the inference even if the firstArgIndex is 1 so that we can include it in inference
             // and dispatch
             //KBN-WIP is there a cleaner way to do this?
-            int offset = (element_arms[i] || f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ?
-                    firstArgIndex : 0; 
+            /* A generic method's closure takes self first and then the other arguments, wherever its declaration has self. */
+            boolean closure = f != specificDispatchOrder[i];
+            int self = closure ? Naming.NO_SELF : selfIndex();
+            int offset = (element_arms[i] || !closure) ? firstArgIndex : 0; 
 
             for (int j = 0; j < f_type_structures.length; j++) {
-                if (j != selfIndex()) {
+                if (j != self) {
                     //inference needed if the type structure contains generics TODO: do generics not appearing in the parameters make sense?  probably not, but might need to deal with them.
                     if (f_type_structures[j].containsTypeVariables)
                         infer = true;
@@ -1715,8 +1468,8 @@ members.get(0) + "\n" +
             if (infer || !last_case)
                 for (int j = 0; j < f_type_structures.length; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
-                        mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, offset));
+                    if (j != self) {
+                        mv.visitVarInsn(Opcodes.ALOAD, closure ? j : argumentLocal(j, offset));
                         f_type_structures[j].emitInstanceOf(mv, lookahead, true);
                     }
                 }
@@ -1888,7 +1641,13 @@ members.get(0) + "\n" +
                     } else if (contravariantInstances.size() == 0) { //we can do inference for covariant-only occurrences
                          
                         boolean started = false;
-                        if (covariantInstances.size() > 0) {
+                        StaticArg called = instances == null || instances.isEmpty() ? calledWith(functionsToCall[i], sp) : null;
+                        if (called != null) {
+                            started = true;
+                            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.magicInterpClass,
+                                    Naming.opForString(MethodInstantiater.RTTI_METHOD, NamingCzar.instantiatedGenericDecoration(Useful.list(called), ifNone)),
+                                    "()" + Naming.RTTI_CONTAINER_DESC);
+                        } else if (covariantInstances.size() > 0) {
                             started = true;
                             mv.visitVarInsn(Opcodes.ALOAD, covariantInstances.get(0));
                            
@@ -1960,15 +1719,11 @@ members.get(0) + "\n" +
                 
                 //load instance cache table to avoid classloader when possible
                 String tableName = this.generateClosureTableName(specificDispatchOrder[i]); //use original function for table name
-                String tableOwner = this.generateClosureTableOwner(f);
+                String tableOwner = this.generateClosureTableOwner(specificDispatchOrder[i]);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, tableOwner, tableName, Naming.CACHE_TABLE_DESC);
                 
                 //load template class name
-                String arrow = this.instanceArrowSchema(f); //NamingCzar.makeArrowDescriptor(f.getParameters(), f.getReturnType(),f.tagA);
-                String templateClass = Naming.genericFunctionPkgClass(
-                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
-                
-                mv.visitLdcInsn(templateClass);
+                mv.visitLdcInsn(entry(specificDispatchOrder[i], null).templateClass());
                 
                 String ic_sig;
                 if (staticParams.size() > 6) { //use an array
@@ -2029,7 +1784,7 @@ members.get(0) + "\n" +
                 //load parameters
                 for (int j = 0; j < f_type_structures.length; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         mv.visitVarInsn(Opcodes.ALOAD, j ); // DRC back this out+ one_if_method_closure); // + firstArgIndex); KBN if a method, parameters already converted
                         //no cast needed here - done by apply method
                         if (tuple_arms[i] != null)
@@ -2042,26 +1797,18 @@ members.get(0) + "\n" +
                 String applySig = InstantiatingClassloader.jvmSignatureForNTypes(numParams, NamingCzar.internalObject, Naming.internalToDesc(NamingCzar.internalObject));
                 mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, objectArrow, Naming.APPLY_METHOD, applySig);
                 
-                //cast to correct return type
-                Type f_return = f.getReturnType();
-                if (f_return instanceof BottomType) {
-                    CodeGen.castToBottom(mv);
-                } else if (!armResultIsCastToRange(f)) {
-                    // otherwise the cast to this dispatcher's range, below, serves: the
-                    // arm's declared return type names the arm's own static parameters
-                    String returnType = NamingCzar.makeBoxedTypeName(f_return,f.tagA);
-                    InstantiatingClassloader.generalizedCastTo(mv, returnType);
-                }
+                armAnswers(mv, f, null);
             } else {
             
                 //no inferences needed
                 loadThisForMethods(mv);
     
                 int loaded = f.tagF instanceof VarargsExpansion ?
-                    ((VarargsExpansion) f.tagF).plainCount() : f_type_structures.length;
+                    ((VarargsExpansion) f.tagF).plainCount() :
+                    tuple_arms[i] != null && tuple_arms[i].getElements().isEmpty() ? 0 : f_type_structures.length;
                 for (int j = 0; j < loaded; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
                         InstantiatingClassloader.generalizedCastTo(mv, f_type_structures[j].fullname);
                         if (tuple_arms[i] != null)
@@ -2073,17 +1820,11 @@ members.get(0) + "\n" +
                 if (f.tagF instanceof VarargsExpansion)
                     armCallsVarargsDeclaration(mv, f, firstArgIndex);
                 else if (atT != null)
-                    invokeArmAtTemplateParams(mv, f, atT);
+                    entry(f, STypesUtil.staticParamsToArgs(templateStaticParams())).call(mv);
                 else
-                    invokeParticularMethod(mv, f, jvmSignatureFor(f));
-                Type f_return = f.getReturnType();
-                if (f_return instanceof BottomType) {
-                    CodeGen.castToBottom(mv);
-                }
+                    invokeParticularMethod(mv, f);
+                armAnswers(mv, f, armResult(f, atT));
             }
-            
-            castArmResultToRange(mv, f);
-            mv.visitInsn(Opcodes.ARETURN);
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
@@ -2093,7 +1834,7 @@ members.get(0) + "\n" +
     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
      * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
     private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
-        String owner = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        String owner = InstantiatingClassloader.anyTupleName(n);
         InstantiatingClassloader.generalizedCastTo(mv, owner);
         for (int k = 0; k < n; k++) {
             String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
@@ -2197,8 +1938,6 @@ members.get(0) + "\n" +
      */
     private void generateLeafCall(MethodVisitor mv, int firstArgIndex,
             TaggedFunctionName f) {
-        String sig = jvmSignatureFor(f);
-
         int i = firstArgIndex;
         List<Param> params = f.getParameters();
         if (f.tagF instanceof VarargsExpansion)
@@ -2215,14 +1954,13 @@ members.get(0) + "\n" +
             i++;
         }
         if (CodeGenerationPhase.debugOverloading >= 3)
-            System.err.println("Emitting call " + f.tagF + sig);
+            System.err.println("Emitting call " + f.tagF + " " + entry(f, null));
 
         if (f.tagF instanceof VarargsExpansion)
             armCallsVarargsDeclaration(mv, f, firstArgIndex);
         else
-            invokeParticularMethod(mv, f, sig);
-        castArmResultToRange(mv, f);
-        mv.visitInsn(Opcodes.ARETURN);
+            invokeParticularMethod(mv, f);
+        armAnswers(mv, f, armResult(f, null));
     }
 
     /*
@@ -2238,34 +1976,33 @@ members.get(0) + "\n" +
         for (int j = 0; j < slots.length; j++)
             slots[j] = firstArgIndex + p + j;
         CodeGen.emitVarargsArray(mv, ve.elementType(), slots, f.tagA);
-        TaggedFunctionName declared = new TaggedFunctionName(f.tagA, ve.declared());
-        invokeParticularMethod(mv, declared, jvmSignatureFor(declared));
+        invokeParticularMethod(mv, new TaggedFunctionName(f.tagA, ve.declared()));
     }
 
-    /**
-     * Where this dispatcher's declared range is one of its static parameters and the
-     * arm f declares another return type, or where f's declared return type names f's
-     * own static parameters or, for a functional method, those of its trait, which no
-     * class of this dispatcher names, casts the arm's
-     * result to the range.  The Return Type Rule makes the result a value of the range
-     * at every instance at which the arm is reached; the JVM's verifier, which reads
-     * the arm's declared return type, is told so.
+    /*
+     * The end of the arm f, whose call has left its value on the stack at the type held, null
+     * where nothing is known of it: this dispatch method answers it at its own range.  The
+     * Return Type Rule makes it a value of the range at every instance at which the arm is
+     * reached.
      */
-    private void castArmResultToRange(MethodVisitor mv, TaggedFunctionName f) {
-        if (armResultIsCastToRange(f))
-            InstantiatingClassloader.generalizedCastTo(mv,
-                    NamingCzar.jvmTypeDesc(principalMember.getReturnType(), principalMember.tagA, Flatten.Role.CAST_TARGET));
+    private void armAnswers(MethodVisitor mv, TaggedFunctionName f, Type held) {
+        if (f.getReturnType() instanceof BottomType)
+            CodeGen.castToBottom(mv);
+        else
+            Conversion.convert(mv, ta, principalMember == null ? ifNone : principalMember.tagA, Left.at(held),
+                               Wanted.at(principalMember == null ? getRange() : principalMember.getReturnType()));
+        mv.visitInsn(Opcodes.ARETURN);
     }
 
-    private boolean armResultIsCastToRange(TaggedFunctionName f) {
-        if (principalMember == null || f == principalMember) return false;
-        Type range = principalMember.getReturnType();
-        Type f_return = f.getReturnType();
-        if (f_return instanceof BottomType) return false;
-        if (!(range instanceof VarType))
-            return namesStaticParameter(f_return, armStaticParameters(f.getF()));
-        return !(f_return instanceof VarType
-                 && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
+    /*
+     * The type at which the method that the arm f calls answers, the template's static parameters
+     * in the place of f's own where atT is not null.  Null where the type names static parameters
+     * of f, which no class of this dispatch method names.
+     */
+    private Type armResult(TaggedFunctionName f, StaticTypeReplacer atT) {
+        Type declared = f.getReturnType();
+        if (atT != null) return atT.replaceIn(declared);
+        return f != principalMember && namesStaticParameter(declared, armStaticParameters(f.getF())) ? null : declared;
     }
 
     /* The static parameters that the arm's declared return type can name: its own and,
@@ -2292,14 +2029,6 @@ members.get(0) + "\n" +
             }
         });
         return found[0];
-    }
-
-    /**
-     * @param f
-     * @return
-     */
-    String jvmSignatureFor(TaggedFunctionName f) {
-        return NamingCzar.jvmSignatureFor(f.tagF, f.tagA); 
     }
 
     /**
@@ -2355,53 +2084,41 @@ members.get(0) + "\n" +
         }
     }
 
-    /**
-     * Overloaded functions get a slightly mangled name.
-     *
-     * @param name
-     * @return
-     */
-    public static String oMangle(String name) {
-        return name; // no mangling after all.
-    }
-
-    public void generateAnOverloadDefinition(String _name, CodeGenClassWriter cv) {
+    /** Writes the dispatch methods of this set and of each of its subsets that has a principal member. */
+    public void generateAnOverloadDefinition(CodeGenClassWriter cv) {
         // System.err.println("Generating "+ name + "\n" +
         //                    "    principalMember "+ principalMember + "\n" + this.toStringR("   "));
-        String filtered_name = chooseName(_name, NodeUtil.nameSuffixString(name));
-        generateAnOverloadDefinitionInner(filtered_name, cv);
+        generateAnOverloadDefinitionInner(cv);
 
-        for (Map.Entry<String, OverloadSet> o_entry : getOverloadSubsets().entrySet()) {
-            String ss = o_entry.getKey();
-            OverloadSet sos = o_entry.getValue();
-            if (sos != this) {
-                sos.generateAnOverloadDefinitionInner(filtered_name, cv);
-            }
-        }
+        for (OverloadSet sos : getOverloadSubsets().values())
+            if (sos != this)
+                sos.generateAnOverloadDefinitionInner(cv);
     }
 
-    protected String chooseName(String callers_name,
-            String nameSuffixString) {
-        return callers_name;
+    /**
+     * Writes the method by which a caller reaches the declaration asked, which is none of this
+     * set's members, and which chooses among them as a dispatch method does.
+     */
+    public void generateDefinitionFor(Functional asked, CodeGenClassWriter cv) {
+        split(false);
+        principalMember = new TaggedFunctionName(ifNone, asked);
+        generateAnOverloadDefinitionInner(cv);
     }
 
-    protected void generateAnOverloadDefinitionInner(String _name, CodeGenClassWriter cv) {
+    protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
+        if (principalMember != null)
+            writeDispatch(entry(null), cv);
+    }
 
-        if (principalMember == null)
-            return;
-        
-        // "(" anOverloadedArg^N ")" returnType
-        // Not sure what to do with return type.
-        String signature = getSignature();
-        String[] exceptions = getExceptions();
-
+    /* Writes the static method entry, which dispatches among the members, in cv, or in a class
+       of its own beside cv's, where the principal member has static parameters. */
+    private void writeDispatch(Entry entry, CodeGenClassWriter cv) {
         // Right now we extract any necessary static arguments from
         // the principalMember.  This may turn out to be wrong, but it
         // ought to be the case that principalMember is always set to
         // the statically most applicable method for the given set of
         // overloadings under consideration.  [At present this does
         // not always appear to be the case in practice.]
-        List<StaticParam> sargs = null;
         /* Some overloads have static args, but even if they are supplied,
          * runtime inference is still necessary (so I think) -- drc 2010-02-24
          * 
@@ -2413,76 +2130,38 @@ members.get(0) + "\n" +
          * If no-less and no-more precise information are equal, then
          * again, dynamic inference is not needed.
          */
-        if (principalMember != null) {
-            sargs = staticParametersOf(principalMember.tagF);
-        }
-
         if (CodeGenerationPhase.debugOverloading >= 2)
-            System.err.println("Emitting overload " + _name + signature);
+            System.err.println("Emitting overload " + entry);
 
-        String PCNOuter = null;
-        Naming.XlationData xldata = null; 
-        String overloaded_name = oMangle(_name);
-        
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
         
-        if (sargs != null) {
-            // Map<String, String> xlation = new HashMap<String, String>();
-            xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
-                        
-            String sparamsType = NamingCzar.genericDecoration(sargs, xldata, ifNone);
-            // TODO: which signature is which?  One needs to not have generics info in it.
-            genericSchema = templateSchema();
-            
-            /* Save this for later, to forestall collisions with
-             * single functions that hit the generic type.
-             * 
-             * Question: is this a problem with references to single
-             * types within the overload itself?  I think it might be, if we
-             * do not use exactly the same handshake.
-             */
-            // temporary fix to problems with type analysis.  Check to make sure
-            // that we don't generate a generic function class that was already
-            // generated by our parent
-            // A more complete fix would delve into the type checker
-            // see bug PROJECTFORTRESS-19 (not_working_library_tests/MaybeTest2.fss)
-            if (parent != null && parent.genericSchema.equals(genericSchema))
-                return; //prevent duplication
-            
-            String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
+        if (entry.isTemplate()) {
+            for (TaggedFunctionName f : lessSpecificThanSoFar) {
+                List<Param> ps = f.getParameters();
+                if (!ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1)))
+                    throw new CompilerError(f.getF().getSpan(), "Can't compile a varargs declaration with static parameters yet " +
+                                            "beside another declaration of its name of as many parameters");
+            }
             // If we have static arguments, then our caller must be
             // invoking us by instantiating a closure class and then
             // calling its apply method.  Thus we need to make sure
             // that we generate the expected closure class rather than
             // a top-level method.
-            String PCN =
-                Naming.genericFunctionPkgClass(packageAndClassName, _name,
-                                                   sparamsType, genericSchema);
-            PCNOuter =
-                Naming.genericFunctionPkgClass(packageAndClassName, _name,
-                                                   Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD,
-                                                   genericSchema);
-            // System.err.println("Looks generic.\n    signature " + signature +
-            //                    "\n    gArrType " + genericArrowType +
-            //                    "\n    sparamsType " + sparamsType +
-            //                    "\n    PCN " + PCN +
-            //                    "\n    PCNOuter " + PCNOuter);
             cv = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cv);
-            
-            overloaded_name = InstantiatingClassloader.closureClassPrefix(PCN, cv, PCN, signature, null, isf_list);
+            InstantiatingClassloader.closureClassPrefix(entry.owner, cv, entry.owner, entry.closureSignature(), null, isf_list);
         }
         MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC
                     + Opcodes.ACC_STATIC, // access,
-                    overloaded_name, // name,
-                    signature, // sp.getFortressifiedSignature(),
+                    entry.name,
+                    entry.signature(), // sp.getFortressifiedSignature(),
                     null, // signature, // depends on generics, I think
-                    exceptions); // exceptions);
+                    getExceptions()); // exceptions);
         
         generateBody(mv, 0);
         
-        if (PCNOuter != null) {
+        if (entry.isTemplate()) {
             InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cv);
-            cv.dumpClass(PCNOuter, xldata);
+            cv.dumpClass(entry.templateClass(), entry.templateData());
         }
     }
 
@@ -2514,7 +2193,7 @@ members.get(0) + "\n" +
     /** The member of this set whose JVM signature is sig, or null where none is. */
     public TaggedFunctionName memberWithSignature(String sig) {
         for (TaggedFunctionName f : lessSpecificThanSoFar)
-            if (jvmSignatureFor(f).equals(sig)) return f;
+            if (entry(f, null).signature().equals(sig)) return f;
         return null;
     }
 
@@ -2525,6 +2204,17 @@ members.get(0) + "\n" +
         for (TaggedFunctionName g : lessSpecificThanSoFar)
             if (g != f && fLessSpecThanG(f, g)) result.add(g);
         return result;
+    }
+
+    /** The one of members, some of this set's, that is at least as specific as each; null where none is. */
+    public TaggedFunctionName mostSpecific(java.util.Collection<TaggedFunctionName> members) {
+        for (TaggedFunctionName f : members) {
+            boolean below = true;
+            for (TaggedFunctionName g : members)
+                below = below && (g == f || fLessSpecThanG(g, f));
+            if (below) return f;
+        }
+        return null;
     }
 
     /**
@@ -2577,7 +2267,8 @@ members.get(0) + "\n" +
         for (TaggedFunctionName f : specificDispatchOrder)
             order.add(new POTFN(f));
         among.splitInternal(order);
-        among.generateAnOverloadDefinitionInner(methodName, cv);
+        Entry entry = among.entry(null);
+        among.writeDispatch(entry.named(entry.owner, methodName), cv);
     }
 
     protected int firstArg() {
@@ -2621,30 +2312,25 @@ members.get(0) + "\n" +
     
     static public class  TraitOrObjectFactory extends Factory {
         
-        final int invokeOpcode;
+        final Entry.Call call;
         final ClassNameBundle cnb;
         final CodeGen cg;
         
-        public TraitOrObjectFactory(int invoke_opcode, ClassNameBundle cnb, CodeGen cg) {
-            this.invokeOpcode = invoke_opcode;
+        public TraitOrObjectFactory(Entry.Call call, ClassNameBundle cnb, CodeGen cg) {
+            this.call = call;
             this.cnb = cnb;
             this.cg = cg;
         }
 
         /*
          * The order by which make takes the member that names the set and places self: by the
-         * declaration's place, the name of its file without the folder, then its line and
-         * column, then by the declaration as it prints at its instance, then by the api.  It
-         * reads no identity hash and no absolute path, and, unlike ARM_ORDER, no parameter's
-         * type, so that it stops at no member.
+         * declaration's place (Span.comparePlaces), then by the declaration as it prints at its
+         * instance, then by the api.  It reads no identity hash and no absolute path, and,
+         * unlike ARM_ORDER, no parameter's type, so that it stops at no member.
          */
         private static final Comparator<TaggedFunctionName> MEMBER_ORDER = new Comparator<TaggedFunctionName>() {
             public int compare(TaggedFunctionName a, TaggedFunctionName b) {
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                int c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
-                if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+                int c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c == 0) c = a.tagF.toString().compareTo(b.tagF.toString());
                 if (c == 0) c = a.tagA.toString().compareTo(b.tagA.toString());
                 return c;
@@ -2676,7 +2362,7 @@ members.get(0) + "\n" +
 
             }
             
-            return new ForTraitOrObject(apiname, name, ta, defs, null, n, self_index, cnb, invokeOpcode, cg);
+            return new ForTraitOrObject(apiname, name, ta, defs, null, n, self_index, cnb, call, cg);
         }
         
     };
@@ -2688,15 +2374,17 @@ members.get(0) + "\n" +
          * which parameter will not be present.
          */
         final int selfIndex;
-        final int invokeOpcode;
+        final Entry.Call call;
         final ClassNameBundle cnb;
         final CodeGen cg;
+        /* The inherited methods that generateCall calls as closures (getFunctionToCall). */
+        private final Map<Functional, ClassPlan.Member> inheritedClosures = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
         
         ForTraitOrObject(
                 final APIName apiname, IdOrOpOrAnonymousName name,
                 TypeAnalyzer ta, Set<Functional> defs, OverloadSet parent, int n,
-                int self_index, ClassNameBundle cnb, int invoke_opcode, CodeGen cg) {
-            super(apiname, name, ta, new MemberOracle(ta), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
+                int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
+            super(apiname, name, ta, new MemberOracle(cg.amongMembers()), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
 
                 @Override
                 public TaggedFunctionName apply(Functional f) {
@@ -2706,7 +2394,7 @@ members.get(0) + "\n" +
             
             selfIndex = self_index;
             this.cnb = cnb;
-            this.invokeOpcode = invoke_opcode;
+            this.call = call;
             this.cg = cg;
         }
         
@@ -2716,16 +2404,16 @@ members.get(0) + "\n" +
                 Set<TaggedFunctionName> childLSTSF,
                 OverloadSet parent, int paramCount,
                 boolean this_disambiguates_the_erasure,
-                int self_index, ClassNameBundle cnb, int invoke_opcode, CodeGen cg) {
-            super(ifNone, name, ta, new MemberOracle(ta), childLSTSF, null, paramCount);
+                int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
+            super(ifNone, name, ta, new MemberOracle(cg.amongMembers()), childLSTSF, null, paramCount);
             selfIndex = self_index;
             this.cnb = cnb;
-            this.invokeOpcode = invoke_opcode;
+            this.call = call;
             this.cg = cg;
         }
 
         protected OverloadSet makeSubset(Set<TaggedFunctionName> childLSTSF, TaggedFunctionName _principalMember, OverloadSet parent) {
-            OverloadSet subset = new ForTraitOrObject(ifNone, name, ta, childLSTSF, parent, paramCount, true, selfIndex, cnb, invokeOpcode, cg);
+            OverloadSet subset = new ForTraitOrObject(ifNone, name, ta, childLSTSF, parent, paramCount, true, selfIndex, cnb, call, cg);
             subset.principalMember = _principalMember;
             subset.overloadNames = parent.overloadNames;
             return subset;
@@ -2738,11 +2426,6 @@ members.get(0) + "\n" +
         protected void loadThisForMethods(MethodVisitor mv) {
             //if (selfIndex == Naming.NO_SELF)
                 mv.visitVarInsn(Opcodes.ALOAD, 0);
-        }
-
-        protected String chooseName(String callers_name,
-                String nameSuffixString) {
-            return nameSuffixString;
         }
 
         protected int firstArg() {
@@ -2769,125 +2452,75 @@ members.get(0) + "\n" +
             return this.selfIndex;
         }
 
-        /**
-         * Emit the invocation for a particular type of overloaded functions.
-         *
-         * @param mv
-         * @param f
-         * @param sig
-         */
-        protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f,
-                                              String sig) {
-            List<StaticParam> sargs = staticParametersOf(f.tagF);
-            String sparamsType = "";
-            String genericArrowType = "";
-            //String ownerName = NamingCzar.apiAndMethodToMethodOwner(f.tagA, f.tagF);
-            String mname = NodeUtil.nameSuffixString(name);
-            // NamingCzar.apiAndMethodToMethod(f.tagA, f.tagF);
-            mname = NamingCzar.ownName(mname, overloadNames.takes(NamingCzar.OverloadNames.method(mname, sig)));
-            
-            if (sargs != null) {
-                 genericArrowType =
-                    NamingCzar.makeArrowDescriptor(ifNone, oa.getDomainType(f.tagF), oa.getRangeType(f.tagF));
-                 sparamsType = NamingCzar.genericDecoration(sargs, null, ifNone);
-//                ownerName =
-//                    Naming.genericFunctionPkgClass(ownerName, mname,
-//                                                       sparamsType, genericArrowType);
-                 mname = Naming.APPLIED_METHOD;
-            }
-            mv.visitMethodInsn(invokeOpcode, cnb.className, mname, sig);
+        private FnNameInfo info(Functional f) {
+            return new FnNameInfo(f, cg.thisApi());
         }
-        
-        String jvmSignatureFor(TaggedFunctionName f) {
-            // TODO need to skip selfIndex in f.
-            return NamingCzar.jvmSignatureFor(f.tagF, selfIndex, f.tagA); 
+
+        /** A method of this set's class, or the method that holds the body of one with static parameters. */
+        @Override
+        protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+            return f.tagF.staticParameters().isEmpty()
+                ? Entry.of(info(f.tagF), Entry.Place.METHOD, at).on(cnb.className, call).own(overloadNames)
+                : entry(f.tagF, Entry.Place.BODY);
         }
-        
-       /*
-         * See super implementation for comparison and comments.
-         * 
-         * @param _name
-         * @param cv
-         */
-        
-        protected void generateAnOverloadDefinitionInner(String _name, CodeGenClassWriter cv) {
 
-            // "(" anOverloadedArg^N ")" returnType
-            // Not sure what to do with return type.
-            String signature = getSignature(selfIndex);
-            String[] exceptions = getExceptions();
+        /** The entry of the generic method f in the type that declares it, an inherited one's as the class plan has it. */
+        private Entry entry(Functional f, Entry.Place place) {
+            ClassPlan.Member inherited = cg.inheritedMember(f);
+            return inherited == null ? Entry.of(info(f), place, null) : inherited.entry(place);
+        }
 
+        @Override
+        public Entry entry(List<StaticArg> at) {
+            Functional f = principalMember.tagF;
+            return f.staticParameters().isEmpty()
+                ? Entry.of(info(f), Entry.Place.METHOD, at).on(cnb.className, call)
+                : Entry.of(new FnNameInfo(f, cg.currentTraitObjectDecl, cg.thisApi()), Entry.Place.BODY, at)
+                    .named(NamingCzar.javaPackageClassForApi(ifNone),
+                           cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name));
+        }
 
-            List<StaticParam> sargs = null;
-            String PCNOuter = null;
-            Naming.XlationData xldata = null; 
-            String overloaded_name = oMangle(_name);
+        /** The name of the finder of the generic method f in this trait or object. */
+        private String slot(TaggedFunctionName f) {
+            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+            return inherited == null ? entry(f.tagF, Entry.Place.METHOD).name : inherited.methodName();
+        }
 
-            if (principalMember != null) {
-                sargs = staticParametersOf(principalMember.tagF);
-            }
-            
-            if (CodeGenerationPhase.debugOverloading >= 2)
-                System.err.println("Emitting overloaded method " + _name + signature);
-
-            if (sargs != null) {
-                // Not yet prepared for overloaded GENERIC methods!
-                Span span = NodeUtil.getSpan(name);
-                List<Type> t1 = overloadedDomain();
-                Type domain = t1.size() == 1 ? t1.get(0) : NodeFactory.makeTupleType(t1);
-                // DRC why not fnni = new FnNameInfo(principalMember.tagF, cg.thisApi())?
-                // could be a name problem
-                Functional eff = principalMember.tagF;
-                Functional eff_original = principalMember.tagF;
-                if (eff instanceof Method)
-                    eff_original =  ((Method) eff).originalMethod();
-                FnNameInfo fnni = new FnNameInfo(eff_original, cg.thisApi());
-                FnNameInfo fnni_closure = new FnNameInfo(eff, cg.thisApi());
-//                FnNameInfo fnni = new FnNameInfo(sargs,
-//                        ((HasTraitStaticParameters)(principalMember.tagF)).traitStaticParameters(),
-//                        getRange(), domain, cg.thisApi(), (IdOrOp) name, span );
-                 fnni_closure = fnni_closure.convertGenericMethodToClosureDecl(selfIndex,
-                        cg.currentTraitObjectDecl.getHeader().getStaticParams());
+        /** A dispatch method for a set without a principal member too, at the join of its members' signatures. */
+        @Override
+        protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
+            if (principalMember != null && !principalMember.tagF.staticParameters().isEmpty()) {
                 CodeGen.GenericMethodBodyMaker gmbm = new CodeGen.GenericMethodBodyMaker () {
-
                     @Override
-                    public void generateGenericMethodBody(CodeGen cg, int selfIndex,
-                            String applied_method, String modified_sig) {
-                        // TODO Auto-generated method stub
-                        MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, applied_method, modified_sig, null, null);
+                    public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
+                        MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
                         generateBody(mv, 1);
                     }
                 };
-                String TO_method_name = cnb.stemClassName + Naming.UP_INDEX + overloaded_name;
-                Id gfid = NodeFactory.makeId(span, TO_method_name);
-
-                boolean in_a_trait = invokeOpcode == Opcodes.INVOKEINTERFACE;
-                String selfType = in_a_trait ? cg.traitOrObjectName +  NamingCzar.springBoard : cg.traitOrObjectName;
-                String method_name = NamingCzar.genericMethodName(fnni, selfIndex, cg.thisApi());
-                String table_name = Naming.cacheTableName(method_name); //closure table uses unmangled generic method name
-                overloadNames.take(method_name);
-                
-                String template_class_name = cg.generateGenericFunctionClass(fnni_closure, gmbm, gfid, selfIndex, cg.traitOrObjectName);
-                
-                cg.generateGenericMethodClosureFinder(method_name, table_name, template_class_name, selfType, in_a_trait);
-
-                // throw new CompilerError("Not yet ready for overloaded generic methods:\n>> " + principalMember + "\n" + this);
-
-            } else {
-                ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
-
+                boolean in_a_trait = call == Entry.Call.INTERFACE;
+                /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
+                List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
+                found.add(principalMember);
+                /* The class beside a trait's interface holds the finders, and the interface none. */
+                boolean planned = !in_a_trait;
+                for (TaggedFunctionName f : found)
+                    planned |= cg.dispatchesAt(slot(f) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, Entry.FINDER_SIGNATURE);
+                if (!planned) return;
+                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
+                for (TaggedFunctionName f : found) {
+                    overloadNames.take(entry(f.tagF, Entry.Place.METHOD).nameAtInstance());
+                    cg.generateGenericMethodClosureFinder(slot(f), Naming.cacheTableName(slot(f)), template,
+                            in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
+                }
+            } else if (cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
+                /* Not a subset whose declarations no slot has together, nor one whose method the superclass has. */
                 MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, // access,
-                        overloaded_name, // name,
-                        signature, // sp.getFortressifiedSignature(),
+                        NodeUtil.nameSuffixString(name), // name,
+                        getSignature(selfIndex), // sp.getFortressifiedSignature(),
                         null, // signature, // depends on generics, I think
-                        exceptions); // exceptions);
+                        getExceptions()); // exceptions);
 
                 generateBody(mv, 0);
-
-                if (PCNOuter != null) {
-                    InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cv);
-                    cv.dumpClass(PCNOuter, xldata);
-                }
             }
         }
         
@@ -2918,8 +2551,7 @@ members.get(0) + "\n" +
          */
         @Override
         protected String generateClosureTableName(TaggedFunctionName f) {
-            String tableName = NamingCzar.genericMethodName(new FnNameInfo(f.tagF, f.tagA),((Method)f.tagF).selfPosition(),f.tagA);
-            return Naming.cacheTableName(tableName);
+            return Naming.cacheTableName(entry(f.tagF, Entry.Place.METHOD).name);
         }
         
         
@@ -2929,95 +2561,52 @@ members.get(0) + "\n" +
          */
         @Override
         protected String generateClosureTableOwner(TaggedFunctionName f) {
-            FnNameInfo info = new FnNameInfo(f.tagF, f.tagA);
-            Method m = (Method) f.tagF;
-            Id declaringTO = m.declaringTrait();
-            
-            ClassNameBundle cnb = this.cg.new_ClassNameBundle(declaringTO, 
-                                                              info.getTrait_static_params(), 
-                                                              null);
-            return  m.declarerIsObject() ? cnb.className : (cnb.className + NamingCzar.springBoard);
+            Entry finder = entry(f.tagF, Entry.Place.METHOD);
+            return finder.call == Entry.Call.CLASS ? finder.owner : finder.owner + NamingCzar.springBoard;
         }
         
-        /**
-         * version for methods - for right now it is a copy of the original with extra logic
-         * to add the self type parameter to the disambiguating arrow schema for generic methods.
-         */
-//        @Override
-//        protected String compute_overload_name(TaggedFunctionName f) {
-//            
-//            String filtered_name = chooseName(name.stringName(), NodeUtil.nameSuffixString(name));
-//            static_parameters = staticParametersOf(f.tagF);
-//            if (static_parameters != null) {
-//                xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
-//                String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
-//                
-//                genericSchema = instanceArrowSchema(f);
-//                String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
-//                String PCNOuter = // PCNOuter???
-//                    Naming.genericFunctionPkgClass(packageAndClassName, filtered_name,
-//                            // Naming.makeTemplateSParams(sparamsType),
-//                            sparamsType,
-//                            genericSchema);
-//                return PCNOuter;
-//            } 
-//            return name.stringName()+jvmSignatureFor(f);
-//        }
-        
-        /**
-         *  generates the arrow schema for the tagged function
-         *  in this case, it will be a method and so the self-type
-         *  will be added as a generic parameter
-         */
+        /* A method's closure has the static parameter of self before its own, and the trait's or object's after them. */
         @Override
-        protected String instanceArrowSchema(TaggedFunctionName f) {
-            
-            //DONE previously now
-            //NOTE selfIndex should be NO_SELF since this is a (non-functional) method overload set
-            //FnDecl new_fndecl = cg.convertGenericMethodToClosureDecl(((FnDecl) ((Method)f.tagF).ast()), selfIndex, f.tagF.getSpan());
-            
-            FnNameInfo methodName = new FnNameInfo(f.tagF,f.tagA);
-            
-            //KBN - this will not work correctly for functional methods
-            //consider refactoring the function in a better way
-            // the two possibilities seem to not be very similar
-            ArrowType methodArrow = methodName.functionArrowType();
-            String arrow = NamingCzar.jvmTypeDesc(methodArrow, f.tagA, Flatten.Role.CLASS);
-            
-            return arrow;
-            
-           
+        protected int ownStaticParams(TaggedFunctionName f) {
+            return f.tagF.staticParameters().size() - 1 - ((HasTraitStaticParameters) f.tagF).traitStaticParameters().size();
         }
-        
-        /**
-         * 
-         * since this is a method, the name includes the trait and functional
-         * name separated by the up finger character
-         * 
-         * @param f
-         * @return
-         */
         @Override
-        protected String functionName(TaggedFunctionName f) {
-            Method m = (Method)f.tagF;
-            String methodName = NamingCzar.idOrOpToString(m.name());
-            String traitName = NamingCzar.idOrOpToString(m.declaringTrait());
-            return traitName + Naming.UP_INDEX + methodName;
+        protected int firstOwnStaticParam() {
+            return 1;
         }
-        
-//        /**
-//         * 
-//         * f will be a (nonfunctional) method so the this parameter
-//         * is appended to the start of the parameter list
-//         * 
-//         * @param f
-//         * @return
-//         */
-//        @Override
-//        protected int functionParamNum(TaggedFunctionName f) {
-//            return f.getParameters().size() + 1;
-//        }
-        
+
+        @Override
+        protected Id declaringTrait(Method f) {
+            return inheritedClosures.containsKey(f) ? inheritedClosures.get(f).declaringTrait() : super.declaringTrait(f);
+        }
+
+        /*
+         * The operator that the declaring type's parameter sp is in this trait or object, else
+         * null.  No run-time descriptor of the receiver holds it, but the class knows it.
+         */
+        private StaticArg operator(Functional closure, StaticParam sp) {
+            int place = ((HasTraitStaticParameters) closure).traitStaticParameters().indexOf(sp);
+            if (place < 0 || !(sp.getKind() instanceof KindOp)) return null;
+            ClassPlan.Member inherited = inheritedClosures.get(closure);
+            return inherited == null ? STypesUtil.staticParamToArg(sp) : inherited.declaringArgs().get(place);
+        }
+
+        @Override
+        protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+            StaticArg operator = operator(f.tagF, sp);
+            return operator != null ? operator : super.calledWith(f, sp);
+        }
+
+        @Override
+        protected TraitType atItsOperators(Method f, TraitType tt) {
+            List<StaticArg> args = new ArrayList<StaticArg>();
+            for (StaticParam sp : f.traitStaticParameters()) {
+                StaticArg operator = operator(f, sp);
+                args.add(operator != null ? operator : tt.getArgs().get(args.size()));
+            }
+            return NodeFactory.makeTraitType(tt.getName(), args);
+        }
+
         /**
          * if the function is generic, then
          * converts into a top-level function with self as the first
@@ -3029,27 +2618,31 @@ members.get(0) + "\n" +
         @Override
         protected TaggedFunctionName getFunctionToCall(TaggedFunctionName f) {
             if (f.tagF.staticParameters().size() > 0) {
-                //NOTE selfIndex should be NO_SELF since this is a (non-functional) method overload set
-                //  Also know that f.tagF will be a DeclaredMethod
-                FnDecl new_fndecl = cg.convertGenericMethodToClosureDecl(((FnDecl) ((Method)f.tagF).ast()), selfIndex, f.tagF.getSpan());
-                Functional new_functional = new DeclaredMethod(new_fndecl, (DeclaredMethod)f.tagF);
-                
-                return new TaggedFunctionName(f.tagA, new_functional);
+                /* An inherited one as its own trait declares it: its template is over the trait's static
+                 * parameters, whose arguments the receiver's run-time type gives. */
+                ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+                Functional declared = inherited == null ? f.tagF : inherited.functional();
+                FnDecl d = CodeGen.convertGenericMethodToClosureDecl(
+                    declared instanceof FunctionalMethod ? ((FunctionalMethod) declared).ast() : (FnDecl) ((DeclaredMethod) declared).ast(),
+                    selfIndex, declared.getSpan(), inherited == null ? cg.currentTraitObjectDecl.getHeader().getStaticParams()
+                                                                     : ((HasTraitStaticParameters) declared).traitStaticParameters());
+                Functional closure = declared instanceof FunctionalMethod ? new DeclaredMethod(d, (FunctionalMethod) declared)
+                                                                          : new DeclaredMethod(d, (DeclaredMethod) declared);
+                if (inherited == null) return new TaggedFunctionName(f.tagA, closure);
+                inheritedClosures.put(closure, inherited);
+                return new TaggedFunctionName(inherited.declaringApi(), closure);
             } else
                 return f;
         }
     }
 
     /**
-     * For a caller's overload method: where the arm f names an api declaration that the
-     * api's cover drops, the api's uncovered plain declaration above it, whose method the arm
-     * calls, else null; and where the one above it is generic, writes the arm's call of that
-     * declaration, at the instance that f's parameter types give it, in place of a method of
-     * signature sig, and answers whether it did.
+     * For a caller's overload method: where the arm f names an api declaration that the api's
+     * cover drops, the entry of the api's uncovered declaration above it, which the arm calls;
+     * else null.
      */
     public interface CallTargets {
-        Functional above(APIName api, Functional f);
-        boolean callsGenericAbove(MethodVisitor mv, TaggedFunctionName f, String sig);
+        Entry above(TaggedFunctionName f);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -3104,68 +2697,24 @@ members.get(0) + "\n" +
             return names;
         }
 
-        /**
-         * Emit the invocation for a particular type of overloaded functions.
-         *
-         * @param mv
-         * @param f
-         * @param sig
+        /*
+         * A component's own overload set takes the member's name at the member's signature for
+         * its dispatch method, so the arm calls the member's own method (Entry.own).  A caller's
+         * overload set has a name of its own, and each arm calls the member's plain method: its
+         * component's dispatch method there, or its one body.
          */
-        protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f,
-                                              String sig) {
-            List<StaticParam> sargs = staticParametersOf(f.tagF);
-            String ownerName = NamingCzar.apiAndMethodToMethodOwner(f.tagA, f.tagF);
-            String mname = NamingCzar.apiAndMethodToMethod(f.tagA, f.tagF);
-
-            // this ought to work better here.
-            
-            Functional above = callTargets == null ? null : callTargets.above(f.tagA, f.tagF);
-            if (above != null) {
-                /* The api's declaration above f, at its own header: the exporting
-                   component's dispatch method there; the result cast back to f's type. */
-                String aboveSig = NamingCzar.jvmSignatureFor(above, f.tagA);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, aboveSig);
-                if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
+        @Override
+        protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f) {
+            Entry entry = entry(f, null);
+            Entry above = callTargets == null ? null : callTargets.above(f);
+            if (above == null) {
+                entry.call(mv);
+            } else {
+                above.call(mv);
+                if (!entry.result.desc.equals(above.result.desc))
                     InstantiatingClassloader.generalizedCastTo(mv,
                             NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
-            } else if (callTargets != null && callTargets.callsGenericAbove(mv, f, sig)) {
-                // the call is written
-            } else if (sargs != null) {
-                String armName = NamingCzar.ownName(mname, overloadNames.takes(
-                        closureClassNameForGenericOverloadArm(f, sargs, ownerName, mname)));
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                        closureClassNameForGenericOverloadArm(f, sargs, ownerName, armName),
-                        Naming.APPLIED_METHOD, sig);
-            } else {
-                /* A component's own overload set takes the member's name at the member's
-                   signature for its dispatch method, so the arm calls the member's body,
-                   renamed.  A caller's overload method (callTargets set) is written under
-                   a name of its own, and each arm calls the member's plain method: its
-                   component's dispatch method there, or its one body. */
-                mname = NamingCzar.ownName(mname, callTargets == null &&
-                        overloadNames.takes(NamingCzar.OverloadNames.method(name.stringName(), sig)));
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, ownerName, mname, sig);
-                
             }
-        }
-
-        /**
-         * @param f
-         * @param sargs
-         * @param ownerName
-         * @param mname
-         * @return
-         */
-        public String closureClassNameForGenericOverloadArm(
-                TaggedFunctionName f, List<StaticParam> sargs,
-                String ownerName, String mname) {
-            String genericArrowType = 
-                NamingCzar.makeArrowDescriptor(ifNone, oa.getDomainType(f.tagF), oa.getRangeType(f.tagF));
-            String sparamsType = NamingCzar.genericDecoration(sargs, null, ifNone);
-            ownerName =
-                Naming.genericFunctionPkgClass(ownerName, mname,
-                                                   sparamsType, genericArrowType);
-            return ownerName;
         }
 
         /* Boilerplate follows, because this is a subtype. */

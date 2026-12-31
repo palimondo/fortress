@@ -1,0 +1,23 @@
+(* Two bodies whose pair parameters together cover an inherited abstract method's, through a comprises clause, define it (basic/traits.tex, section "Method Declarations"). *)
+component XXXAbstractPairCoveredByPartsWalk
+export Executable
+
+trait Aa comprises { A1, A2 } end
+object A1 extends Aa end
+object A2 extends Aa end
+
+trait T
+    m(self, p: (Aa, ZZ32)): String
+end
+
+object O extends T
+    m(self, p: (A1, ZZ32)): String = "first"
+    m(self, p: (A2, ZZ32)): String = "second"
+end
+
+run(): () = do
+    assert(m(O, (A1, 3)), "first", "a pair that holds an A1")
+    assert(m(O, (A2, 3)), "second", "a pair that holds an A2")
+end
+
+end

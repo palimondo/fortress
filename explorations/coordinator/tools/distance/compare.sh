@@ -5,14 +5,13 @@
 #
 # Prints one verdict line, then every #kind and #class row whose count moved, with the
 # change, and every #crash row that went or came. It is REPORTED and never red: it always
-# exits 0, whatever moved, a stale shadow and a run that produced no table included (Pavol,
+# exits 0, whatever moved, a run that produced no table included (Pavol,
 # answer 11, POSITIONS.md 2026-09-26: a report-only stage, whose job is driving the distance
 # down). The verdicts:
 #   DISTANCE DOWN|UP|SAME   <last> -> <now>
 #   DISTANCE FIRST          no landed table to compare with
 #   DISTANCE NO TABLE       this run produced no count, with the table's own reason
 #   SETTING CHANGED         the two tables ran different settings: the counts are not like for like
-#   SHADOW STALE            a shadow edit no longer matches the tracked sources
 # A move of 2 to 4 errors in the components' type errors or in which pair of LEXICO, SQCAP or
 # INVERSE declarations an overloading error names is the checker's run-to-run variation
 # (switch-over-distance-flat.md section 5), not a change; a crash row whose line numbers
@@ -22,8 +21,6 @@ OLD=${1:-}; NEW=${2:?usage: compare.sh <last-landed-table> <this-table>}
 field () { awk -F'\t' -v t="$1" '$1 == t { sub("^[^\t]*\t", ""); print; exit }' "$2" ; }
 
 now=$(field '#total' "$NEW")
-sh=$(field '#shadow' "$NEW")
-case "$sh" in STALE*) echo "SHADOW STALE   ${sh#STALE: }" ;; esac
 case "$now" in
   ''|none*) echo "DISTANCE NO TABLE   ${now:-no #total row}" ; exit 0 ;;
 esac

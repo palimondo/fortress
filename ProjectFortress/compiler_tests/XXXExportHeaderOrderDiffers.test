@@ -1,0 +1,3 @@
+tests=ExportHeaderOrderDiffers
+compile
+compile_err_matches=(?s)(?=.*Missing declarations: \\{pick)(?=.*TraitDecl Fewer at [^,]*,\\s+due to different extends clauses)(?=.*TraitDecl More at [^,]*,\\s+due to different extends clauses)(?=.*TraitDecl Other at [^,]*,\\s+due to different extends clauses)(?=.*TraitDecl TwiceOther at [^,]*,\\s+due to different extends clauses)(?=.*TraitDecl Clause at [^,]*,\\s+due to different extends clauses)(?=.*TraitDecl Apart at [^,]*,\\s+due to different excludes clauses)(?=.*TraitDecl Whole at [^,]*,\\s+due to different comprises clauses)(?=.*TraitDecl Pair at [^,]*,\\s+due to different method swap).*

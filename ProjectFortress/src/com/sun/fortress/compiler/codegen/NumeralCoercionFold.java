@@ -22,8 +22,8 @@ import edu.rice.cs.plt.tuple.Option;
  * publishes and evaluated at compile time with the four numbers bound to their exact
  * values. The fold evaluates a closed fragment: an integer, float or boolean
  * constant; one of the four numbers or another bound name; and a call of a
- * native over the built-in number types (a generated import java of a helper
- * of nativeHelpers/, run through its Java method on constant arguments) or
+ * native over the built-in number types (a helper of nativeHelpers/, which a
+ * native operation or an import java names, run on constant arguments) or
  * of a function or method, getter included, whose body is itself in the
  * fragment, to a depth of a few calls; a number that the checker typed at a
  * built-in type where it stands converts there. What it knows of the built-in types is

@@ -1,0 +1,328 @@
+{
+ "batch": "3",
+ "theme": {
+  "theme": "First repairs so the checker accepts the one library, beside small fixes to both paths",
+  "aim": "It had just been decided that the interpreter's library becomes the one library, so the compiler's checker must first accept it; the batch was to cut the checker's count from 93 to 23. Four small rungs carried out other recent decisions: library comments, rounding of exact halves, printing of objects without asString, and a faster checker.",
+  "came": "The count rose from 93 to 103 instead of falling: the library's declarations were repaired, but that let the checker reach later checks and report 39 new errors, and the rung relaxing its rule on when two types exclude each other was stopped because it let a program pass the checker and then crash. Walk now rounds an exact half to the even integer, and a compiled object without asString prints its type's name instead of overflowing the stack. Checking the one library takes about 10 s instead of 22 s.",
+  "left": "The head of the project had to decide how the checker should treat a type that inherits two instances of one generic trait, since simply relaxing the exclusion rule is unsafe, and the newly visible overloading and return type errors remained to be repaired.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-3.md", "record": "explorations/compile-ladder/climb-batch-3/RECORD.md"},
+ "units": [
+  {
+   "unit": "3/P",
+   "title": "The checker's exclusion rule relaxed",
+   "kind": "one-library",
+   "landed": "stopped, no source landed",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-3.md:75", "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:84"]},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "3/L",
+   "title": "Five plain defects of the library's apis",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-22",
+   "commits": ["a7ced6764e"],
+   "subject": "The five plain api defects of the interpreter library repaired",
+   "slug": "rung-library-defects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.md:89",
+    "report": "explorations/compile-ladder/rung-library-defects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:9"]
+   },
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/RangeInternals.fsi": [
+     11,
+     11,
+     {
+      "openRangeHelper": 6,
+      "RightScalarRange": 2,
+      "emptyScalarRange": 2,
+      "sized1Range": 2,
+      "sized2Range": 2,
+      "sized3Range": 2,
+      "bounded1Range": 2,
+      "bounded2Range": 2,
+      "bounded3Range": 2
+     }
+    ],
+    "Library/FortressLibrary.fsi": [4, 8, {"split": 5, "splitWithOffsets": 3, "QQ": 2, "map": 2}],
+    "Library/List.fsi": [0, 1, {"zip": 1}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Eleven RangeInternals api declarations now have the Integral bounds their types require",
+     "since": "In `RangeInternals.fsi`, `RightScalarRange`, `emptyScalarRange` and the `sized`, `bounded` and `openRangeHelper` functions now write `I extends Integral[\\I\\]` for their static parameters, where the checker refused the former missing or `AnyIntegral` bounds. The component `RangeInternals.fss` keeps the old bounds, as do the api's `left`, `right` and `open` range functions, and walk checks no bounds. With these errors gone, the checker now reaches this api's overloading and return type checks and reports 39 new errors, so the library's total error count rose from 93 to 103.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "ranges", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fsi", "in": ["RightScalarRange", "emptyScalarRange", "sized1Range", "bounded1Range", "openRangeHelper"]}]
+    },
+    {
+     "short": "The library's String api declares split() and splitWithOffsets() only once",
+     "since": "`trait String` in `FortressLibrary.fsi` declared each of these methods twice, once as abstract, and the checker refused the duplicates. One abstract declaration of each remains; the separate wrong return types of `split` in `FlatString` and `EmptyString` are not repaired.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["strings and characters", "apis and linking", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["split", "splitWithOffsets"]}]
+    },
+    {
+     "short": "The List api no longer redeclares zip with a wider return type",
+     "since": "`List.fsi` declared `zip[\\F\\](other: List[\\F\\]): Generator[\\(E,F)\\]`, which had no body in the component and which the checker refused beside the inherited `zip`. `List` now has only the inherited `zip`, which takes a `ZeroIndexed[\\F\\]` and returns a `ZeroIndexed[\\(E,F)\\]`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "apis and linking", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fsi", "in": ["zip"]}]
+    },
+    {
+     "short": "The library api says that map on a Condition returns a Condition",
+     "since": "`Condition[\\E\\].map[\\G\\]` in `FortressLibrary.fsi` now returns `Condition[\\G\\]`, as the component already did. The api said `Generator[\\G\\]`, which is wider than the `SequentialGenerator[\\G\\]` of the `map` it overrides, and the specification forbids that. The checker did not report the old type, because it wrongly takes some types to exclude each other and this hides the error; so its error count is the same with or without the edit, and no test holds it. `ivmap`, `nest` and `cross` still return `Generator` in the api.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["generators and reductions", "apis and linking", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["map"]}]
+    },
+    {
+     "short": "The library api lists AnyIntegral in QQ's comprises clause, keeping the ellipsis",
+     "since": "`trait QQ` in `FortressLibrary.fsi` now says `comprises { AnyIntegral, ... }` instead of `comprises { ... }`; the `...` stands for `Ratio`, which is private to the component. The checker still refuses `AnyIntegral` extending `QQ`, because it refuses any api trait that extends a trait whose `comprises` clause has `...`, even a listed one.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "apis and linking", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["QQ"]}]
+    }
+   ]
+  },
+  {
+   "unit": "3/C",
+   "title": "Four comments in the library",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["c2b4e2c959"],
+   "subject": "Four comments in the interpreter library: the closure, Array3's exclusion, the scalar block",
+   "slug": "rung-library-comments",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.md:105",
+    "report": "explorations/compile-ladder/rung-library-comments/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:24"]
+   },
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/FortressLibrary.fsi": [16, 0, {"Array3": 6, "AnyIntegral": 1}], "Library/FortressLibrary.fss": [15, 0, {"Array3": 6, "AnyIntegral": 1}]},
+   "tests": ["TryAtomicRungB", "XXXArrayLiteralArgRungC"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Library comments explain AnyIntegral's comprises, Array3's exclusion and array-number operators",
+     "since": "Only comments are new, and programs behave as before. They note that `AnyIntegral` can't yet have the clause `comprises Integral[\\I\\] where [\\I\\]`, and that `Array3` excludes `AnyAdditiveGroup` so that an operator between an `Array3` and a matrix can be declared, at the price that no `Array3` can be an additive group. Of `+`, `-`, `MIN` and `MAX` between an array and a number they say that the declared result is `Array[\\T,I\\]` without its size, though a Matrix plus `1.0` is still a Matrix at run time, and that `3 - [1 2]` is `[2 1]`.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["arrays", "exclusion and comprises", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressLibrary.fsi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "3/R",
+   "title": "round sends an exact half to the even integer",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["9782955b16"],
+   "subject": "round on a float sends an exact half to the even integer in the interpreter",
+   "slug": "rung-round-half-even",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.md:116",
+    "report": "explorations/compile-ladder/rung-round-half-even/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:37"]
+   },
+   "rows": [329, 330],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Float.java": [1, 1, {"f": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/RR32.java": [1, 1, {"f": 2}]
+   },
+   "tests": ["RoundHalfEvenRungR", "XXXRadixTenPointNumeral", "XXXRoundNearTieNumeral"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "walk's round on RR64 and RR32 sends exact halves to the even integer",
+     "since": "Under walk, round(2.5) is now 2 and round(-3.5) is -4, where they were 3 and -3; the compiled path already rounded halves this way, and floor, ceiling and truncate are unchanged. A numeral very close to a half is still rounded as its nearest double on both paths, against the specification, so walk's round(2.50000000000000001) now gives 2 instead of 3.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "natives", "numerals"],
+     "rows": [329],
+     "earlier": [],
+     "where": [{"file": "Float.java", "in": ["f"]}, {"file": "RR32.java", "in": ["f"]}, {"file": "RoundHalfEvenRungR", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "3/S",
+   "title": "A compiled object without asString prints its type's name",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["6bec1b0045"],
+   "subject": "A compiled object with no asString prints its bare Fortress type name",
+   "slug": "rung-default-rendering",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.md:128",
+    "report": "explorations/compile-ladder/rung-default-rendering/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:50"]
+   },
+   "rows": [27, 321],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java": [45, 0, {"fortressTypeName": 21, "hasOwnToString": 9, "typeName": 4, "defaultAsString": 4, "stringOps": 2}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [3, 2, {"asString": 2}]
+   },
+   "tests": [
+    "DefaultRenderRungS",
+    "FortToStringRungSLink",
+    "JuxtConcatRungSLink",
+    "NatArgRungSLink",
+    "OprParamRungSLink",
+    "UnionReturnRungSLink",
+    "XXXFortToStringRungS",
+    "XXXInferredStaticArgRungS",
+    "XXXJuxtConcatRungS",
+    "XXXNatArgRungS",
+    "XXXOprParamRungS",
+    "XXXUnionMethodRungS",
+    "XXXUnionReturnRungS"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled objects with no asString print their type name, not overflowing the stack",
+     "since": "With `object Box(n: ZZ32) end`, compiled `println(Box(1))` now prints `Box`, and an instance of a generic object prints like `Cell[\\ZZ32\\]`, where both died in a StackOverflowError. `asDebugString` gives the same text, where walk gives `a Box: Box`; RR32 and StringVector values print their contents as before. An object with no asString still overflows if it has a method, getter or field named `toString` that takes no arguments.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "stringOps.java", "in": ["defaultAsString", "typeName", "fortressTypeName", "hasOwnToString"]}, {"file": "CompilerBuiltin.fss", "in": ["asString"]}],
+     "topics": ["strings and characters", "traits and objects", "natives"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "3/M",
+   "title": "The checker remembers parents and exclusions",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["d28cf74d09"],
+   "subject": "The checker memoizes TypeAnalyzer.parents and excludesClause per trait table",
+   "slug": "rung-analyzer-memo",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.md:144",
+    "report": "explorations/compile-ladder/rung-analyzer-memo/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3/RECORD.md:67"]
+   },
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [20, 0, {"memo": 10, "TraitTable": 4, "memoExcludesClause": 2, "compilationUnit": 1, "memoParents": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [2, 2, {"parents": 2, "excludesClause": 2}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker stores what a trait type's extends and excludes clauses give",
+     "since": "While it checks one component or api, the static checker now stores the direct supertypes of each trait type and the types that its own and inherited `excludes` clauses name. Before, it worked them out anew each time it needed them. Checking the one library takes about 10 s instead of 22 s and reports the same 93 errors; setting the property `fortress.analyzer.clauses.cache` to false turns the storing off.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [{"file": "TraitTable.scala", "in": ["memo", "memoParents", "memoExcludesClause"]}, {"file": "TypeAnalyzer.scala", "in": ["parents", "excludesClause"]}],
+     "topics": ["speed", "exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+763ba87bcc",
+   "title": "Climb batch 3: expected-failure tests for rows 356 and 369 on the judge's ruling",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["763ba87bcc"],
+   "subject": "Climb batch 3: expected-failure tests for rows 356 and 369 on the judge's ruling",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXFlatStringSplitRungL", "XXXTupleSeparatorRungS", "XXXTupleSevenRungS"],
+   "changes": null
+  },
+  {
+   "unit": "+94325f0d52",
+   "title": "Climb batch 3: row 362 gets home 2, an expected-failure pair for the numeral's null rendering",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["94325f0d52"],
+   "subject": "Climb batch 3: row 362 gets home 2, an expected-failure pair for the numeral's null rendering",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["NumeralPrintRungRLink", "XXXNumeralPrintRungR"],
+   "changes": null
+  },
+  {
+   "unit": "+5c1f44b829",
+   "title": "Climb batch 3: homes for the four failures rung S's skeptics measured, and the gate records corrected",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-23",
+   "commits": ["5c1f44b829"],
+   "subject": "Climb batch 3: homes for the four failures rung S's skeptics measured, and the gate records corrected",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXFnRenderRungS", "XXXObjExprRungS"],
+   "changes": null
+  }
+ ]
+}

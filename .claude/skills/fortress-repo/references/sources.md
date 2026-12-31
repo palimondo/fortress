@@ -1,5 +1,167 @@
 # Sources of this skill (for maintaining it only)
 
+Not for a task: an agent doing work never loads this file.
+
+The rules of this skill were written anew on 2026-12-25, as principles, from their purposes, by a writer who had not seen the old rules. The facts were carried over word for word (`explorations/coordinator/process-engineering/skill-principles/PLAN.md`, section 8). `revival-changes.md` was not touched. The text before is that of commit `8ba00e9c91`. Its sources stand below whole, under "The text up to `8ba00e9c91`", and hold for every fact that was carried over.
+
+# The text since 2026-12-25
+
+A purpose is named by its file in `explorations/coordinator/process-engineering/skill-principles/evidence/purposes/fortress-repo/` and its number, such as "core 4". There stand the curator's words with their IDs. The IDs below are the ones that a sentence hangs on. "Facts" means that the section's facts come word for word from the old text, so that their old sources hold. "Added" marks what the old skill did not say, as far as the purposes tell. The two paths `evidence/...` below are in `skill-principles/`.
+
+## SKILL.md
+
+- **The terms:** facts. The paths of the model program and its vocabulary moved to `interpreter.md`, "The model program". The entry **switch-over** took its sentence out of "The phases". The entry **probe** joins the two definitions that stood in `committing.md` and `tests-running.md`. The entry **climb batch** came from `tests-running.md`, since `session.md` and `records.md` use the word too.
+- **The record:** facts. Added: `$T` stands for `facts-extract.sh` in all parts, and what the numbers P-N, F-N and R-N are, since the core uses them before `records.md` is read.
+- **When to explore:** core 1 and 2. `fc804827-0111`, `85534e94-d2d7`, `f7b8e2a5-9afa`, `6bb0f79b-a25a` (the switch of the mode stands here, the way in a part of its own), `bdebe40e-5a6f` (the way back is short). The three signs: facts. Added: evidence against a fact of the record counts too (the fact stood in `records.md`).
+- **Rules for every task, opening:** `949c3c53-bc1b` and `b87c8dd4-7feb` (weigh the case). The old heading stands again, since `explorations/protocol.md` and the orientation's `key.md` cite it. Added: a reviewer holds a change against the same rules.
+- **Ask the record before you search the tree:** core 4, record 6. `85534e94-d2d7`, `71e1948e-7063`, `94389008-f490`. The example: core 4, batch 7. That the parts come before the first query: core 19, `571c3e84-297d`.
+- **Say what will be true after your change:** core 8 and 9, tests 1 and 3. P-102, P-103. `ada22f19-5d31`, `aa30ea50-4c78`, `b5a979b5-8df8`, `850e7deb-f2d7`, `365a7f70-0a65`.
+- **Build for the whole language:** core 13, library 1. P-190, P-198. `b4f6690e-eb06`, `45411327-df03`. The list of the structures: fact. That the model's text stays: interpreter 10, P-87. Its home is `interpreter.md`. It stands here in short, since the check that refuses a line of the model is mostly met by a worker on the checker or the library.
+- **Take a change to every place:** compiler 2, core 14, library 11. `161718e8-09b4`, P-210 (what may go with a consolidation). The passage that states a changed rule: P-95, `259802e5-3263`. The callers: facts. `src-one`: F-396 (its classes are no copies that the switch-over deletes, as the old text said). That the passage changes in the revision form: P-96.
+- **Keep the team's work:** core 15 and 16. P-210 (its condition is a fact). `e7440cba-d036`, `1bb85f68-c80b`, `4afafc84-adb0`, `97bac674-7434`. A list of dead code says where each idea lives: P-210. Added: the curator sees both before a solution of the revival's takes the place of one of the team's (P-210 says it, the old skill did not).
+- **Run what your change can have broken:** core 10 and the second half of core 4, tests 10. `e04ad373-3622`, `7b3fd593-7221`, `65aa661e-3886`, `ed318f36-c5bb`, `de918828-5c79`. That the next gate looks at the starting tree whole: `tests-running.md`, "When to run a whole suite".
+- **Repair a fault where it arises:** core 7, record 24, library 3, tests 11. P-211. `6c56cab5-65fe`, `db1993b9-c261`. That cleaning is right only where the skill gives it: fact. A known limit may be gone round: compiler 3 beside library 3, as `core.md`, "One purpose, several files", sets them side by side.
+- **Write how you know it:** core 5 and 6, record 4. `949c3c53-bc1b`, `94389008-f490`, `fd681e6e-d667` (the eight days), `a640137c-43c5` (a small program first).
+- **What stays only with you is lost:** core 18, record 1, 2 and 14. `f8677d2d-b2a7`, `03a47434-31ae`, `c95d99f3-2ca1`, `5d1b24e8-b2b5`.
+- **Touch only what you made:** record 15. `f8677d2d-b2a7`. The example: 12-23.
+- **What the tools ask of every task:** facts.
+- **How a program runs, Both paths have to give the same answer:** core 11. P-209. `062f0345-fdfe`, `caf57d79-d642` (in both directions). That the compiled run is one on the one library: `revival-changes.md`, its fifth paragraph (the rules hold for the one library), and compiler 1. The one difference that the curator accepts: P-59, P-209, a fact that stood in `interpreter.md` alone. The rest of the section: facts. The state of the one library moved to `compiler.md`. The paragraph on what the compiled code tracks in an `atomic` block went, since `compiler.md`, "The runtime", has it whole.
+- **Fortress as a language:** facts. In "Numbers", the order in which a numeral takes its type went, since `revival-changes.md` has it. How walk types a reduction without static arguments moved to `library.md`.
+- **The parts:** facts, and `94389008-f490` for `revival-changes.md`. Which part comes when: added after a cold reading (principle 7 of `skills-writing-principles.md`).
+
+## references/build-and-caches.md
+
+- **Know which code ran:** record 23. `fbc4de1e-9197`.
+- **A wrong result out of the caches is a finding:** record 24, core 7. P-211. `6c56cab5-65fe`, `fbee70bd-2f80`, `0e873926-501f`. That `fortress run` compares nothing: fact.
+- The line of a batch after the setup lines: record 21, a pointer. The row on a generated source: interpreter 12, a pointer.
+- **After an edit:** facts of three old lists ("Two layers of code", "The library order", "After an edit of the library"), joined into one table. That the program's own folder comes first in the lookup: `Shell.java`, `sourcePath`.
+- **The look at the disk before a very long run:** record 20.
+- The rest: facts.
+
+## references/session.md
+
+- **End each wait before your cache does:** record 19. `fb4dcde9-99e2`, `b3bad176-f6d2`.
+- **Wait inside your turn:** added after a cold reading; a fact of the harness.
+- **The scratchpad:** record 15.
+- **A long command outlives the call:** record 20.
+- **Beside a batch:** record 21. The limit of 30 minutes comes from there. The heading is new, the text stood under "Long commands". That a timed run is a plain run: `39762a49-53ee`.
+- **Stopping processes:** record 15. **Go on from what the disk holds:** record 22. `fbc4de1e-9197`. The term "interrupt" is gone: it said that an interrupt kills the agents in the background, against the 25 cases of `delegating.md`.
+- **A refusal is an answer:** record 16. `c80191bc-5fcd`, `1745dab7-c99e`, `845934da-9392`.
+
+## references/worktrees.md
+
+- **Work in a tree of your own:** library 13. A brief without a tree: fact. **Ask the base build:** library 14.
+- The base commit in the report, and the script that exits 2: library 12, core 18.
+- The rest: facts.
+
+## references/toolchain.md
+
+- The step of the plan before a new version: interpreter 11. Generated files are changed through their input: interpreter 12. The template parser: `modify` in `parser/templateparser/*.rats`, F-424. This replaces interpreter 13 and the audit's A7, which rest on two copies that are not there. That the build keeps an edit of a generated file: `build.xml`, `checkNodesUptodate`, `checkParserUptodate`. **A generated file that changed by itself:** interpreter 14, core 7.
+
+## references/interpreter.md
+
+- "How walk evaluates a program", the departures in "Numbers": facts. That a test asserts the answer of the rules: interpreter 1, tests 4. The answer for a size of 2^31 or more: ledger R-387. Walk's choice of coercions until the switch-over: P-59, P-12.
+- "What walk checks": facts, in a new order: a table of the messages, the checks, what walk loads and refuses against the rules, the rest.
+- **Mend the code that runs:** interpreter 2, core 7. **The key of its cache:** interpreter 3, compiler 7.
+- The order in walk's message on ambiguous overloads: interpreter 4.
+- **Walk's speed decides nothing:** interpreter 7. P-29, P-30. `6620d095-7f3f`, `6a2d0b58-fc9a`, `594a796e-9a80`.
+- **What passes in your shell can die for a user:** interpreter 6. The heap of `bin/fortress run`: `bin/run`, `JAVA_FLAGS="-Xmx1536m"`. Added, since the sentence on `bin/fortress` was false for a compiled run.
+- **The model's text stays:** interpreter 10. P-87, and `14427d30-30fc` (first whether the refusal is right). `9540c681-87a1`, `a9ed8f2a-9398`, `594a796e-9a80`. The names of the two loaders come from P-87.
+- **Whoever lands the work checks the model:** interpreter 8 and 9. P-30, P-103. `367df0ef-ab18`, `d0e6fb45-efe2`. That the checks run detached, and no longer in a call of 300 s: record 19 and 20.
+- Joined with their like elsewhere: walk does not check static types (`SKILL.md`), the search for imports (`build-and-caches.md`), what a `comprises` clause says and an `override` at the same types (`revival-changes.md`).
+
+## references/compiler.md
+
+- The search by message, and the order of the sections: added after a cold reading. The command of the distance stage: the script's header.
+- **Mend what will last:** compiler 1. P-37, P-38. `6311a6f2-dd6e`, `74aafbfb-2529`, `e433947e-e5d3`.
+- **A limit of today's compiled path:** compiler 3.
+- P-200 before the common supertype, the decisions on storage, the two rows on class loading: compiler 4. Added: P-193 (no part of the old skill named it).
+- The role in `Flatten`: compiler 6, F-561.
+- That a feature's places stand in `records.md` now: compiler 5.
+- "The count stage" is a section of its own, out of "The checker's time", since an edit of the library needs it too. Its facts are as they were. The distance is 0: the summary of batch 44b's gate, and F-53.
+- **Choose the run that can show the fault:** compiler 8. **A change that is meant to change nothing:** compiler 9, with both outputs for the checker (`rung-checker-choice-of-declaration/REPORT.md`, 3.1). **An answer that is kept:** compiler 7, now in "Before an edit". Which library a helper's `String` is read for: the two lists of rows in `compiler/NativeTypes.java`.
+- **Correct first, and then fast:** compiler 11. P-148. `25d6da7e-8db1`, `51b630e7-2c41`, `00fc395b-1c03`. The timing as a smoke test: compiler 12, `39762a49-53ee`, `d31310e8-d782`, `9ae06bfb-b7ae`.
+- What the report gives: compiler 14. The reviewer's own run: compiler 13, `51b630e7-2c41`.
+- The rest: facts.
+
+## references/library.md
+
+- **Look how the library does this kind of thing:** library 2, core 12. P-27, P-26 (its limit), P-88 (the example). The fourteen components: F-53. `c1d3d4ac-e099`, `6c2d6300-c228`, `4c1e5d6b-5ba9`.
+- **Put into the library what the next program will need too:** library 1. P-27. `9657e246-bbdf`, `6411525a-bc70`, `c350722a-a155`.
+- **This library is to serve both paths:** core 11, from the list of the nearest tests (`OneLibraryComponents.test`). **An api is what others read:** the reason behind the three old cases, worded anew.
+- Where the paths fall short: facts that stood among the decisions.
+- What no running program reaches: library 2 and 4.
+- What a native is for: P-190, `1b71bdad-b719`. Added (the old text gave only the other half of P-190).
+- The rest: facts.
+
+## references/specification.md
+
+- **When the language changes:** P-95, `259802e5-3263`.
+- **The text says what the language is:** library 6. `db1993b9-c261`, `9b67a38f-1e86`.
+- **Everybody can see what the revival changed:** library 7. P-95, P-96, P-97. `259802e5-3263`, `74b56693-fc36`, `72779ec0-0730`. The preface and chapters 1 and 2: P-179, `dccd6e82-5c0d`. Added: what each of the four parts is for.
+- **A test runs a program, and not your sentence:** library 8. `dccd6e82-5c0d`, `143808dd-eac4`.
+- The notes before a missing feature is recorded: library 5. What a listing can show: library 4. The published pages when a brief asks: library 10. The two sides: library 9. The published pages run detached: record 20. The citations of a section: library 11.
+
+## references/exploring.md
+
+- The opening: core 1, `bdebe40e-5a6f`. The three sections stand in a new order: first the procedure, then the weighing, then the choices.
+- **The team's intent comes first:** core 3. P-26, which decides where the team made its later word the rule. `232e471e-416e`, `57135116-8254`, `9fa3bf4f-77ac`.
+- **The work does not stop for a question:** core 2, record 2. `fc804827-0111`, `bdebe40e-5a6f`, `3d3e669d-b254`, `5eb04423-9728`, `5d1b24e8-b2b5`. What a worker builds on while a question waits stays unsaid, by `bdebe40e-5a6f`. The four conditions and the form: facts. What the reason behind the first condition says ("nobody who works in another has to follow it") is the purpose of core 2, a choice that binds others.
+
+## references/tests-writing.md
+
+- "Where a test goes": tests 3, `850e7deb-f2d7`, `059f97db-2d07`.
+- **A defect that you have seen:** tests 4. P-180. `bdebe40e-5a6f`, `10c1b14a-8cc2`. The three ways: facts.
+- "The order": tests 1, P-102, `ada22f19-5d31`. **Test the defect itself:** tests 2, `6bb5eee1-d028`. The first run through the harness: tests 1. The runs in the report: tests 12.
+- "How `XXX` works", the table, and that no key names a failure under walk: `FileTests.java`. The key for the run's error output: `compiler_tests/XXXThrowInFunctionResultTuple.test`.
+- **An `XXX` test fails because of its defect:** tests 5.
+- **A red `XXX` test:** tests 6, `bdebe40e-5a6f`. The refusal that a red test can show: tests 6, in "Promoting". That the test itself tells the two kinds apart, and a missing row doesn't: the tree has tests that wait for a repair and have no row, such as `tests/XXXGenericNestedPairConvertsWalk.fss` and `tests/XXXImportAliasOperatorWalk.fss`. The old sentence and tests 6 took the row for the sign.
+- **A test is read by somebody whose change has just turned it red:** tests 7. `c803c56a-5f9a`, `1ee1fcee-998f`.
+- **A test of the team's:** tests 8. **What runs in parallel:** tests 9, P-125, `291b1375-3111`. Both have a heading of their own now, out of "Names, comments, citations". A new case under walk alone: tests 12, and the gate's step 7.
+
+## references/tests-running.md
+
+- **Ask what your own change can have broken:** tests 10. `e04ad373-3622`, `329c9103-c8f5`, `65aa661e-3886`. The brief that names a suite: tests 10, the coordinator's word.
+- The demos: tests 13 (whoever lands a tree without a gate runs the driver; a worker runs a demo that it edited or that tries its change), P-79, `batch-roles/gate.md` (which changes), `4f8c05e6-ae76`, `6aa66f7d-4ba7`. A test that fails only among others: tests 11. What no suite checks: tests 12. The folders that nothing runs: tests 3.
+
+## references/gate.md
+
+- **A gate says what is true of this tree, whole:** tests 14. Where a note goes: `gate_compare` in `gate-functions.sh`. Under which library a listed program runs: `suite-compiled/README.md`. A program whose compile gives something else in step 7: tests 11. That the folders to delete are those of the tree's own `tmp/`: record 15. The rest: facts.
+
+## references/committing.md
+
+- **Commit what `main` is to keep,** **Look at what you name:** record 13, core 17. The 85 MB: `f62a5bb0-2994` and commit `85a1454d2`. `df0ea447-86ad`, `73c26132-d5a8`, `212a090c-b062`.
+- **The history is public:** record 18 and 7. P-19. `b6ce56f6-9e0b`.
+- The record's gain with its piece: record 14. Footers and old branches: record 17, `aa4a6f1a-ebc3`, `856c865d-461c`, `4c754391-09d4`. The push of `main` and a refused ref: record 15 and 16.
+
+## references/records.md
+
+- **The report is a file in the tree:** record 14, `5e1a945b-af39`, `19d7a7c6-fc6d`. The place under a silent brief, and that the message names the branch and the commit: added, from record 14. How a defect is recorded stands in `tests-writing.md` alone (tests 4).
+- **Write down what you would have wanted to know:** record 1. `c2153d52-dd70`, `838c1e78-504f`. A question that seems too small: record 2, `c95d99f3-2ca1`.
+- **A point to report is no reason to stop:** record 3. `17627a62-fffb`, `8f71dd45-0043`.
+- **A time holds for one machine and one boot:** record 5. `39762a49-53ee`, `37f357f7-7408`. The bound of the one pair is the checker (P-148) and walk (P-30). For the rest P-206, `ec90392a-74dc`. Added: the skill did not name P-206. How a result is quoted: record 4.
+- **An entry says how things are now:** record 7, `71e1948e-7063`. **One entry holds one subject:** record 8, `c3372759-b594`, `bea83b07-20f1`. **Each thing has one home:** record 9, `cfcaecfd-7cb2`, `41d5414f-5012`.
+- "Reading the record", a query for each moment: record 6, `159c1bc4-590e`, `94389008-f490`. The query for what a brief names, and the ledger and INDEX before a claim of absence: record 6, `85534e94-d2d7`. The open rows of a file, in a climb batch: P-180. **See the whole way of a feature:** compiler 5, moved here from `compiler.md`, since a fix of walk or of the library needs it as much.
+- **FACTS holds what is true of Fortress:** record 10, `0466d550-9bcc`. **Say how far a fact reaches:** record 11, `41d5414f-5012`, P-190.
+- The line in INDEX: record 12, `c8373f02-533a`. The reproducer first, and the draft row: record 4, `f2eb1485-bce2`, `a640137c-43c5`, `fd681e6e-d667`.
+- The rest: facts.
+
+## What round 1 of the test changed here
+
+`evidence/round-1.md` was read before the last pass. Taken from it: facts are used more surely than principles, so each fact stays beside the principle that needs it. A principle that is too sure of itself does harm, so those that add work name their bound: one query, a small report for a small task, the run on the other path and no reading of its code, one run for a time. The push command stands without the list of what must not be added to it, since such a sentence led workers to add something (`refused-push-mend-the-source`). Its other findings are about sending workers, and don't reach this skill.
+
+## The last pass, after the reader of the whole
+
+`evidence/whole-fortress-repo.md` has 23 findings. All are met. In three the way is another than the one proposed:
+
+- 4, the model's text: two sentences in `SKILL.md`, and no file of its own, since the file names stay.
+- 9, the choices that are yours: the condition stays, since it is recorded as a decision of the curator's. Its reason stands beside it.
+- 16, the places of a feature: a heading of their own in `records.md`.
+
+In 23, the long lists, nothing was cut: they were broken at their cases, with the example or the message first.
+
+# The text up to `8ba00e9c91`
+
 Not for a task: an agent doing work never loads this file. It says where each fact in the parts came from, so that the skill can be re-checked when the tree changes. FACTS entries are named by their bold title (print one with `explorations/coordinator/tools/facts-extract.sh 'TITLE WORDS'`). "Exploration" is `explorations/coordinator/build-cache-exploration.md`; "the script" is `explorations/coordinator/climb-batch-workflow.js`; "the manual" is `explorations/coordinator/climb-batch-workflow.md`; "brief-machine" is `explorations/coordinator/process-engineering/evidence/batch-10-designs/blind-brief/machine.md`; "the gate summary" is `explorations/compile-ladder/climb-batch-10/gate/summary.txt`; "the old `CLAUDE.md`" is that file before it was cut to what every session needs, `git show 9cd56be21^:CLAUDE.md`, whose facts now live in these parts and nowhere else in the tree; "the pending edit" is `explorations/coordinator/pending-script-edit.md`. "The reader-new entry" is POSITIONS "The skills are written for a reader new to the repository, and checked against what the workers did."; "the structure comment" is the curator's comment of 2026-10-07, relayed by the coordinator, that each part defines its terms first, describes before it instructs, and keeps each topic in one place.
 
 ## SKILL.md
@@ -44,7 +206,7 @@ Not for a task: an agent doing work never loads this file. It says where each fa
 - Only build file: `explorations/repo-internals.md:21-22`.
 - compileAll times: brief-machine:14 (57 s, 82 s fresh, 25-40 s small edit); exploration § 1 (82 s), § 2 (25.8 s); gate summary (48 s); the old `CLAUDE.md` (~80 s).
 - compileAll deletes caches and global.map, which is untracked and ignored and which the linker writes afresh, so nothing restores it: FACTS "`ant compileAll` deletes a tracked file"; `build.xml:539, :715, :356-360`; `.gitignore` (the `global.map` line, `clean-ladder`'s); `ProjectFortress/src/com/sun/fortress/linker/RepoState.java:366-385`.
-- After compileAll the library order before compiled runs; failed compileAll: exploration § 2 "The rules for a worker"; FACTS F-17, "The library order's five compiles can all report exit 0 and leave the bytecode cache with no jar".
+- After compileAll the library order before compiled runs; failed compileAll: exploration § 2 "The rules for a worker"; FACTS F-589, a compile that leaves no jar.
 - Test targets do not compile: `explorations/coordinator/map/test-coverage.md` D.1; map README § 6. Stated in `tests-running.md` only.
 - Cache anatomy: `explorations/repo-internals.md:147-157`; path keys: exploration § 1; staleness by date and api dependence: exploration § 2, `GraphRepository.java:243-244, :282-283, :614`. `default_repository/caches` at the tree's root: `build.xml:42` (`cache0`, a location relative to the root build file). The api, a component's interface in its `.fsi`: `explorations/repo-internals.md` ("The two worlds"); the specification's components and apis chapter.
 - The five components the library order builds, AnyType shared by both libraries (the cold read, finding 1.6): `compiler/WellKnownNames.java:113-138` (both default-library lists end in `anyTypeLibrary()`); `explorations/coordinator/two-libraries.md:21` ("`AnyType.fss` (17 lines) is shared"); map README § 7, row `LibraryBuiltin/AnyType.fss` ("both"). CompilerSystem as the compiled path's `System`: `explorations/repo-internals.md:106`; `Library/CompilerSystem.fsi`.
@@ -55,7 +217,7 @@ Not for a task: an agent doing work never loads this file. It says where each fa
 - Interpreter-library edit needs nothing; compiled path does not link it: exploration § 2 (walk); map README § 7 row "Library/FortressLibrary.fss".
 - nativewrapper stale class, unchanged-source compile writes nothing: the script `:945` (rung 7's traps).
 - Library order commands and times: `explorations/repo-internals.md:175-182`; exploration § 1 (17, 63, 27, 2, 2).
-- Symptoms: `explorations/repo-internals.md:160-173`; exploration § 2; FACTS F-17, "The library order's five compiles can all report exit 0 and leave the bytecode cache with no jar", and R-1242 (`explorations/perf-probes/boxing/REPORT.md:46-51`, which records no cause; the check of the five jars after the library order follows from it).
+- Symptoms: `explorations/repo-internals.md:160-173`; exploration § 2; FACTS F-589, a compile that leaves no jar, and R-1242 (`explorations/perf-probes/boxing/REPORT.md:46-51`, which records no cause; the check of the five jars after the library order follows from it).
 - Keeping caches flag: exploration § 6 "Keeping the caches through a rebuild". `cache0` and `cache1` named: `build.xml:42`, `:46` and `cleanCache` (`:356-360`).
 - The safe list for kept caches (the cold read, finding 1.7): the exploration's safe list says "code that no compile or run uses (the test harness, `Shell`'s options)"; map README § 7, row "`Shell.java` flags and phase orders" (both paths; which desugarings and checks run per path) and row `compiler/` phases 1-4 (which desugarers run is a `Shell` switch, `Shell.java:268-286`, `:371-386`). So `Shell.java` moved to the plain build, the test harness named by its package, and every path the list does not name, `interpreter/env/` among them, takes the plain build.
 - Name resolution: `explorations/repo-internals.md:133-145, :24-28, :118-123, :61`.
@@ -137,7 +299,7 @@ Moved on 2026-10-05 from the session skill's `long-commands.md`, `agents.md`, `i
 - Gate contents: `explorations/protocol.md` hard rule "The gate"; the script's gate steps `:1786-1880`; red conditions `:1977`.
 - Gate time ~30 min: ~25 min from exploration § 4 gate row (1,467 s) and "For Pavol" (25-minute gate), less the ladder regression's ~235 s and plus step 7's 8 min 19 s from 2026-11-24 (`explorations/coordinator/tools/suite-compiled/README.md`, "The gate's minutes").
 - Atomic runs: the script `:1775-1776, :1839-1869`; fourteen programs, 42 lines: the gate summary.
-- The suite on the compiled path, step 7 from 2026-11-24: POSITIONS P-103, "The suite's verdict is the check."; FACTS F-97; `explorations/coordinator/tools/suite-compiled/README.md`; `run.sh`'s header (its arguments; the prelude's copies at `<work-dir>/prelude/root/ladder-caches` and `pristine`); `judge.py`'s docstring (FAIL and MISSING red; LEAVES, GONE, JOINS); the batch script's gate role, steps 3 and 7, and the rung's step 10 (`climb-batch-workflow.js`, `suiteCommand`).
+- The suite on the compiled path, step 7 from 2026-11-24: POSITIONS P-103, "The suite's verdict is the check."; FACTS F-97; `explorations/coordinator/tools/suite-compiled/README.md`; `run.sh`'s header (its arguments; the prelude's copies at `<work-dir>/prelude/root/ladder-caches` and `pristine`); `judge.py`'s docstring (FAIL and MISSING red; GONE, JOINS); the batch script's gate role, steps 3 and 7, and the rung's step 10 (`climb-batch-workflow.js`, `suiteCommand`).
 - Ladder regression, step 7 until 2026-11-24: the script `:1870-1900`; FACTS "The ladder-regression stage's baseline is ..."; never the full-corpus driver: the script `:1137`; ladder subset rule: the script `:1137`. `microgpt-phase.md` located: `explorations/compile-ladder/baseline-2026-09-19/microgpt-phase.md` (the script `:1870`). The whole-corpus driver named: the script `:1874` ("baseline-2026-09-19/ has only the whole-corpus run-ladder.sh"); its default root and `OUT`: `baseline-2026-09-19/run-ladder.sh:24`, `:31` and `explorations/compile-ladder/run-ladder.sh:22`, `:29` (a session's scratchpad, a tracked folder); `run-subset.sh:26`, `:33` (its `OUT` is also tracked). Declared moves: the manual "Gate" (`expectedMoves`, given to the gate in its brief). The compile ladder: `explorations/compile-ladder/CLIMB.md`, `REPORT.md`.
 - microGPT never in the gate: POSITIONS "Interpreter performance is irrelevant."
 - What it writes and when to run it before the steps: the structure comment.
@@ -237,7 +399,7 @@ The part `checker-measurements.md` and its lines in the other parts were removed
 - Weighing: POSITIONS "The type group's late positions outweigh the early text."; `explorations/protocol.md` principle 1. The type group and the late positions named (the cold read's terms): the same entry ("the type group went in and tried to make it run"; the exclusion rule, specialization kept, the tower flattened in 2011, the 2012 write-up, the POPL 2019 paper); `explorations/repo-internals.md` ("The two worlds": the compiler, 2010-2012, the team's final push); `explorations/coordinator/map/design-intent-sources.md:21` (`Papers/Types/journal`, "The Return Type Rule and Generics"); `research/extracts/ParkPOPL2019-extract.md`; POSITIONS "The exclusion rule stays and the tower is flat (route A)." (specialisation kept by the POPL paper).
 - apis/*.tex circular: `Specification/library/structure.tex`, "Structure of the Fortress Libraries" (the library part "is largely automatically generated from the API code"); `Specification/library/default-libraries.tex:27,39` (the listings it inputs); `Specification/fortress/build.xml` (`library.api.home` and `library.builtin.home` name the `.fsi` folders, `library.api` the listings' folder); `Specification/library/apis/` is not in the tree.
 - Revision form: POSITIONS "Every change to the specification is recorded with its reason.", "The S1 form", "The refused examples (S2)."; macro `Specification/fortress/fortress.tex:87-92`; entry layout `Specification/appendices/changes.tex:64-70`. Located (the cold read, finding 2.6): the decision an entry follows, `changes.tex:48-57` ("Each change below follows a decision of the revival ... An entry whose change does not follow from route A ... names the decision it follows or gives its reason"); the front matter's paragraph, `Specification/fortress/preamble.tex:54-64`; the decision records, `ls explorations/compile-ladder/*/decision-record.md`, `changes.tex:41-46` naming `rung-spec-route-a/decision-record.md`. No failing test for prose: `tests-writing.md`'s sources (the cold read, finding 1.12).
-- Disagreement handling in three points (a decision settles it; else a conflict, for exploring; the row named among an Appendix I entry's departures): the reader-new entry; the departures from the manual "Rules weighed", item 4.
+- Disagreement handling in two points (a decision settles it; else a conflict, for exploring): the reader-new entry.
 - Citing: commit `dc0eee2fe`, the one-time strip of `.tex` line numbers; the manual "Shared prefix".
 - The opening: no worker chooses the later source alone; "Weighing the sources" kept as the curator's weighing, used to describe sources in a report: the reader-new entry.
 - Appendix I defined at the top, the no-gate line moved there: the structure comment.
@@ -402,10 +564,9 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 - The no-gate line cut: `gate.md`, "When to run it" (a gate's tables stay valid until the tree changes under `ProjectFortress/`, `Library/` or `build.xml`), and `tests-running.md`, "When to run a whole suite" ("After every other change, run only your own tests"), cover it (principle 6), settled by the writer, 2026-10-08. Its source line, "Blind: FACTS 'The checker-count and distance stages read only ...'", was removed from `specification.md`'s lines above with it.
 - Weighing: the opening sentence about the section cut (principle 3); "gives the late positions more weight" for "outweigh": POSITIONS "The type group's late positions outweigh the early text."; its use bound to a report that describes the team's sources: `exploring.md`, step 10.
 - The Internal Document appendix moved after the design-intent map's pointer, which gives it a trigger (principle 7): the map's rows name `FAQ.tex` and `future.tex` (`explorations/coordinator/map/design-intent-sources.md:99-111`), settled by the writer, 2026-10-08.
-- The `\revision` callout: the macro's file and its box cut (principle 3); `<label>` is the entry's `\seclabel`: `Specification/advanced/overloading.tex:88`, `Specification/appendices/changes.tex:2310-2311`.
-- Narrow reads for the two forms, in place of "Read the existing entries" and the whole 61 KB record (principle 7): `doc:Specification/appendices/changes.tex#choice of a coercion`, 2,064 bytes, an entry that names its decision (`changes.tex:2310-2346`); `doc:explorations/compile-ladder/rung-spec-route-a/decision-record.md#3.3`, 4,089 bytes, one passage with its original, new text, reason and route C; both measured by `facts-extract.sh --check`.
+- The `\revision` callout: the macro's file and its box cut (principle 3); `<label>` is the entry's `\seclabel`: `Specification/advanced/overloading.tex:88`, `Specification/appendices/changes.tex`, the entry `revival-coercion-walk`.
+- Narrow reads for the two forms, in place of "Read the existing entries" and the whole 61 KB record (principle 7): `doc:Specification/appendices/changes.tex#choice of a coercion`, 2,064 bytes, an entry that names its decision (`changes.tex`, `revival-coercion-walk`); `doc:explorations/compile-ladder/rung-spec-route-a/decision-record.md#3.3`, 4,089 bytes, one passage with its original, new text, reason and route C; both measured by `facts-extract.sh --check`.
 - The calculi rule bounded to a change that contradicts a calculus (principle 4): POSITIONS "The refused examples (S2).".
-- The departures named as those that the entry's effect lists, each with its row: `Specification/appendices/changes.tex:1825-1830`, among others.
 - The report rule on sentences made false moved to `records.md` (principle 7). Its line "Report false sentences: the script's REPORT.md paragraph `:1028`" was removed from `specification.md`'s lines above and is in `records.md`'s lines below.
 
 ### revival-changes.md
@@ -424,7 +585,7 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 - Sizes: POSITIONS "Sizes." and "The run-time size design is B." (the reserved slot); chronology C1 (the checker's crash) and G5.
 - Tower or siblings: POSITIONS "The exclusion rule stays and the tower is flat (route A)."; `a874948ac:Library/FortressLibrary.fsi:461`, `:495`, `:533` (`ZZ32 extends { ZZ64, Integral[\ZZ32\] }`); FACTS "The one library's number tower is flat".
 - Conversion under walk: `a874948ac:ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:792`; `a874948ac:ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala`; FACTS "Under `walk`, the interpreter converts by coercion at its three kinds of type check".
-- Mixed number types: POSITIONS "Mixed widths convert by declared coercions (answer 8)."; `Specification-1.0-frozen/basic/inference.tex` (a heading and two notes); `Specification/basic/inference.tex:76-87`; FACTS "Static arguments are inferred from the arguments alone, on both paths, and never through a coercion" (its team half; F-55's title then, merged into F-73).
+- Mixed number types: POSITIONS "Mixed widths convert by declared coercions (answer 8)."; `Specification-1.0-frozen/basic/inference.tex` (a heading and two notes); `Specification/basic/inference.tex:81-92`; FACTS "Static arguments are inferred from the arguments alone, on both paths, and never through a coercion" (its team half; F-55's title then, merged into F-73).
 - Overflow: `Specification-1.0-frozen/basic/operators/opr-overview.tex:154-155`; `a874948ac:ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:60-80`; `a874948ac:ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java:100-102`; POSITIONS "Fixed-width overflow raises `IntegerOverflow` under `walk`".
 - Ranges: `a874948ac:Library/FortressLibrary.fsi:2158-2162`; `a874948ac:Library/CompilerLibrary.fsi:151-152`; POSITIONS "Scalar ranges are over `ZZ32` only".
 - `SUM` and `PROD`: `a874948ac:Library/FortressLibrary.fss:3020-3045` (the comment, `empty(): Number = 0`, `join` on `Number`); `explorations/coordinator/CLIMB-BATCH-6.md`, section F (an empty `RR64` sum is `0 : Int`); POSITIONS "`SUM` and `PROD` without the `Number` catch-all (answer 7)."
@@ -506,7 +667,7 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 - The cases that walk still gives `Bottom` (`revival-changes.md`, "A type parameter that a call does not fix") as ledger R-424 (D2), R-587, R-591 and R-612 close.
 - The `import java` line under walk when the natives' one binding text is chosen (PLAN item 35) and built.
 - The setup of each call if `explorations/experiment/env.sh` changes.
-- The build's rule on the caches and its messages if `build.xml`'s `checkCaches` or `stampCache` change.
+- The build's rule on the caches if the comment "The caches and the implementation" in `build.xml` changes, and the message of a refused run if `runtimeSystem/ProgramParts.java` does.
 - `session.md` when Claude Code changes: the Bash tool's timeouts (its description) and what happens at them, whether a call is a new shell, and the prompt cache's lives (the usage records' `ephemeral_1h_input_tokens` and `ephemeral_5m_input_tokens`).
 - The edits of the two ladder drivers in `gate.md` if `run-subset.sh` or `microgpt-phase.sh` change.
 - `compiler.md`'s array storage line once the array design is decided further or built; its `-debug` flag if `Shell.compilerPhases` or `Debug.parseOptions` changes.
@@ -526,7 +687,7 @@ Three cold reads of the rewritten skill, relayed in the coordinator's task of 20
 - `compiler.md`: the desugaring section moved to `interpreter.md`, a pointer kept; the quick loop's commands: `explorations/coordinator/tools/checker-count/run.sh:57-70` (javac against `bin/fortress_classpath`, the scratch classes first, `-Dfortress.caches`), `bin/fortress_classpath` (`FORTRESS_CACHES` names the bytecode cache on the class path), `bin/fortress` (`-Dfile.encoding=UTF-8`), `build.xml:771-782` (scalac's arguments); a fresh copy of the caches for each run, because an unchanged program with a jar is not compiled again (`explorations/perf-probes/boxing/REPORT.md:53-54`).
 - `library.md`: practice and text in one rule; the checker's refusals through the brief (the coordinator skill, `delegation.md`: workers meet the checker count only through a brief); `Collection.fss` named as unreachable; pointers to walk's refusals at load, its natives and the model's check.
 - `revival-changes.md`: walk's exception moved to `SKILL.md`.
-- `specification.md`: the Appendix I entry before its callout, whose label it gives; the effect's departures, as `Specification/appendices/changes.tex:1030`, `:2512-2519` name them; `\revision` in `Specification/fortress/fortress.tex:87`; the decision record's place, as `rung-spec-route-a`'s; the check of prose moved from `tests-writing.md`; the build: `./ant genSource` and `./ant tex` in `Specification/fortress/` (the script `:2132`; `climb-batch-6/RECORD.md:101`, 41 to 53 s each in the batch records, the log's counts, `git clean -fXq`, a 397 MB log; `climb-batch-6/JUDGE-review.md:131`), the ignored products (`.gitignore:44-46`), the PDF updated only on a brief's ask (the script `:687`), the LaTeX packages (`setup.sh`, `PKGS`); a disagreement across areas recorded, not fixed, by `SKILL.md`'s one area at a time and `rung-spec-route-a/decision-record.md` (R-402, R-404, R-405 and R-406 named in the entries).
+- `specification.md`: the Appendix I entry before its callout, whose label it gives; the effect's departures, as `Specification/appendices/changes.tex` named them then in the entries `revival-reductions` and `revival-meet`; `\revision` in `Specification/fortress/fortress.tex:87`; the decision record's place, as `rung-spec-route-a`'s; the check of prose moved from `tests-writing.md`; the build: `./ant genSource` and `./ant tex` in `Specification/fortress/` (the script `:2132`; `climb-batch-6/RECORD.md:101`, 41 to 53 s each in the batch records, the log's counts, `git clean -fXq`, a 397 MB log; `climb-batch-6/JUDGE-review.md:131`), the ignored products (`.gitignore:44-46`), the PDF updated only on a brief's ask (the script `:687`), the LaTeX packages (`setup.sh`, `PKGS`); a disagreement across areas recorded, not fixed, by `SKILL.md`'s one area at a time and `rung-spec-route-a/decision-record.md` (R-402, R-404, R-405 and R-406 named in the entries).
 - `exploring.md`: the search's aids pointed to; whose choice it is decided before the defect is recorded; a finding that is not a defect sent to `records.md`; the specification's step named.
 - `tests-writing.md`: the `PASS` line in the template (`FileTests.java:276-282`, FACTS on `run_out_WIcontains`; `NatRtTask.fss`); `library_tests/` against the interpreter's library; the two `.test` files of a run-time defect pointed to; item 2's run-time defects bound to a deferred defect; item 3's ledger row only when no gated test can pass, as for a walk crash (put to the curator); old code through the harness by `worktrees.md` (`harness-one.sh` of the base build for walk); a test with no fix; the compile refusal's key (`compiler_tests/XXXImplicitBoundAny.test`, `XXXComprisesMeetUncovered.test`); the second run's run-time example; promotion before the fix, with the pair's three files (`fd5cb4864`: `NatRtTaskLink.test` kept, `XXXNatRtTask.test` replaced); citation by section in a test.
 - `tests-running.md`: the verdict in the line before `Total time:` (the summary's `# testFast:` lines); a whole suite once, after the last edit; `OverloadRewriter` a shared phase (`PhaseOrder.java:125-147`, `OVERLOADREWRITE_FOR_INTERPRETER`), `OverloadSet` and `runtimeSystem/` with the code generator (`OverloadSet` used by `codegen/` and `runtimeSystem/`); seed or build an unbuilt tree; the direct run from `ProjectFortress/`, as `harness-one.sh:36` runs.
@@ -635,9 +796,9 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 The coordinator's task of 2026-10-14, from `explorations/compile-ladder/climb-batch-14/RECORD.md`, "Revival changes, for the skill writer". The batch landed at `7c2c7cd4b`.
 
 - `revival-changes.md`, "`SYMDIFF` of a many-entry and a one-entry `IntMap`": rung L, `604d0e23c`, ledger R-671, repaired in the library's own spelling under POSITIONS P-27, "The library's own practice is the standard"; `Library/IntMap.fss:568-572`; the tests `IntMapSymdiffSingleton.fss` and `IntMapSymdiffManyEntry.fss`. Placed under "Traits and objects", beside the other library body that disagreed with its own declaration, since no point of `SKILL.md` fits it: the writer's placement, 2026-10-14.
-- `revival-changes.md`, "A call written as an argument": rung A, `0856f3e6a`, POSITIONS P-51 and P-49; `Specification/basic/expressions/var-ref.tex:38-40`; `scala_src/typechecker/impls/Functionals.scala:739-742`, `:850-924`; `Specification/basic/inference.tex:148-154`.
+- `revival-changes.md`, "A call written as an argument": rung A, `0856f3e6a`, POSITIONS P-51 and P-49; `Specification/basic/expressions/var-ref.tex:38-40`; `scala_src/typechecker/impls/Functionals.scala:739-742`, `:850-924`; `Specification/basic/inference.tex:153-159`.
 - `revival-changes.md`, "Arithmetic in a size", walk's power and the negative exponent: rung P, `3ba2d005f`, ledger R-676; `interpreter/evaluator/EvalType.java` `forIntBinaryOp` and `runtimeSystem/Naming.java` `sizeOp`, checked on 2026-10-14. The refusal of every negative exponent was the rung's choice where the specification is silent, following `sizeOp`; the batch put it to the curator on 2026-10-14.
-- `revival-changes.md`, "An abstract method without a body, ...", coverage: rung W, `f9fe5c874`, POSITIONS P-147, the curator's answer of 2026-10-13; `Specification/basic/traits.tex:627-648`; `Constructor.definedBelow` and `coverParts`, checked on 2026-10-14; `Papers/Welterweight/static.tick:27-47`; `Specification/basic/functions.tex:386-395`, `:431-434`; ledger R-666, R-668 and R-669, closed by the rung, and 708 and 709, opened by its skeptic.
+- `revival-changes.md`, "An abstract method without a body, ...", coverage: rung W, `f9fe5c874`, POSITIONS P-147, the curator's answer of 2026-10-13; `Specification/basic/traits.tex:627-648`; `Constructor.definedBelow` and `coverParts`, checked on 2026-10-14; `Papers/Welterweight/static.tick:27-47`; `Specification/basic/functions.tex:380-389`, `:425-428`; ledger R-666, R-668 and R-669, closed by the rung, and 708 and 709, opened by its skeptic.
 - `revival-changes.md`, "`self` in a self-typed trait": rung S, `1c32ccffd`, POSITIONS P-146, "The checker reads `self` in a self-typed trait's method bodies as the implementing type (way 6)."; `explorations/reviews/self-typed-bodies-judgement.md`, section 4; `Specification/basic/traits.tex:284-302`; `Specification/basic/expressions/var-ref.tex:70-90`. The second form of the bound was the coordinator's default under P-146, put on the review list on 2026-10-14.
 - `interpreter.md`, "What walk checks", the abstract-method bullet and the library edit that leaves a method uncovered: `explorations/compile-ladder/rung-walk-coverage/REPORT.md` section 9; `Constructor.definedBelow`, checked on 2026-10-14.
 - `SKILL.md`, "Fortress as a language": read against the batch on 2026-10-14; no line was false, so it did not change.
@@ -647,7 +808,7 @@ The coordinator's task of 2026-10-14, from `explorations/compile-ladder/climb-ba
 
 The coordinator's task of 2026-10-14, from `explorations/compile-ladder/climb-batch-15/RECORD.md`, "Revival changes, for the skill writer" and "Points to report". The batch landed at `c40489978`.
 
-- `revival-changes.md`, "A type parameter with two bounds, one a closed trait, in the checker": rung C, `f237148ac`, ledger R-686, R-687, R-689 and R-690, following POSITIONS P-26 and P-48; `scala_src/types/TypeAnalyzer.scala:165-180`, `:708-735`; `Specification/basic/inference.tex:56-58`; `Papers/Types/fig-subtype.tick`; `research/extracts/ParkPOPL2019-extract.md`, section 6; the remaining cases, ledger R-712 and R-713. The ground sibling's patch was placed in the rung by the coordinator under the curator's rule for forks.
+- `revival-changes.md`, "A type parameter with two bounds, one a closed trait, in the checker": rung C, `f237148ac`, ledger R-686, R-687, R-689 and R-690, following POSITIONS P-26 and P-48; `scala_src/types/TypeAnalyzer.scala:165-180`, `:708-735`; `Specification/basic/inference.tex:52-54`; `Papers/Types/fig-subtype.tick`; `research/extracts/ParkPOPL2019-extract.md`, section 6; the remaining cases, ledger R-712 and R-713. The ground sibling's patch was placed in the rung by the coordinator under the curator's rule for forks.
 - `revival-changes.md`, "A reduction or a comprehension without static arguments, under walk", and "A type parameter whose bound names itself, under walk" trimmed to the open parameter: rung B, `20474c144`, ledger R-703, R-646, R-662, R-645 and R-715 closed, 716, 717 and 718 opened; settled by the coordinator under the curator's rule for forks and POSITIONS P-48, reading P-59 as covering the elements' run-time types (`explorations/perf-probes/walk-plain-bound/REPORT.md`, way 6 + 7); `interpreter/evaluator/Evaluator.java` `evalAt` and `bigOperatorByElements`, `EvaluatorBase.java:239-247`, `Library/FortressLibrary.fss:1314`, checked on 2026-10-14; `Specification/advanced/parallelism-locality/defining-generators.tex:154-197`; the "body param 1" refusal from `explorations/compile-ladder/rung-walk-elements/REPORT.md` section 7.
 - `revival-changes.md`, "A type parameter that a call does not fix", the bullet on a big operator's plain-bounded parameters (ledger R-424) removed, and "The lifted type of a reduction without an identity", its Reason's last sentences: the same rung B.
 - `SKILL.md`, "Static parameters", and `library.md`, the `SUM` and `PROD` item: the same rung B; ledger R-716.
@@ -656,7 +817,7 @@ The coordinator's task of 2026-10-14, from `explorations/compile-ladder/climb-ba
 - `revival-changes.md`, "Two functional methods with equivalent parameter types": rung O, `59b1d0a4d`, ledger R-707, following the No Duplicates Rule as climb batch 14's rung P restated it (R-696) and POSITIONS P-26; `scala_src/typechecker/OverloadingChecker.scala:438-451`, checked on 2026-10-14; `compiler/OverloadSet.java:409-411`; `Specification/advanced/overloading.tex:548-549`; `Papers/Types/rules.tick:158-161`.
 - `revival-changes.md`, "An abstract method without a body, ...", and `interpreter.md`, "What walk checks", the abstract-method bullet: rung O, ledger R-709 (under POSITIONS P-147 and P-60) and R-708 (the coordinator's call on climb batch 14's W.skeptic.1, under P-147); `scala_src/typechecker/AbstractMethodChecker.scala:124-181` and `interpreter/evaluator/values/Constructor.java` `definedBelow`, checked on 2026-10-14; `OverloadedFunction.java:890`, `:894`; ledger R-725 and R-728, from the gap ledger.
 - The cold read of `f13f373c4` (`cold-read-revival.md`, the coordinator's scratchpad, 2026-10-14), 37 of its 39 flags applied by the coordinator's rulings of 2026-10-14 (flags 2 and 28 not applied). The facts were checked on 2026-10-14:
-  - the checker on an unwritten reduction: `Specification/basic/expressions/reductions.tex:43-50` and `compiler_tests/InferBigOperatorUnwritten.fss`;
+  - the checker on an unwritten reduction: the revision box that `Specification/basic/expressions/reductions.tex` held then, in "Summations and Other Reduction Expressions", and `compiler_tests/InferBigOperatorUnwritten.fss`;
   - the empty `SUM` and `PROD`: the `else` arms of `additiveIdentity` and `multiplicativeIdentity`, `Library/FortressLibrary.fss:3366-3398`;
   - what directs walk, conversion, and mixed elements: `explorations/compile-ladder/rung-walk-elements/SKEPTIC.md`, "My programs" (`SMethods`, `STopField`, `SMutable`, `SDeclaredKinds`), and `REPORT.md` section 7 (`EArgPosition`, `ESumMixed`) and decision 6;
   - the generic covering body: `AbstractMethodChecker.scala:105-150`, and ledger R-725 and R-728;
@@ -699,7 +860,7 @@ The coordinator's task of 2026-10-17, from `explorations/compile-ladder/climb-ba
 
 - `revival-changes.md`, "Walk's check of two generic declarations", rewritten, and `interpreter.md`, "What walk checks", its first bullet: rung G, `6d187d069`, POSITIONS P-45; ledger R-742 and R-549 closed, 759 recorded; `Specification/basic/overloading.tex:100-110`; `Specification/advanced/overloading.tex:545-560`, `:608-614`.
 - `revival-changes.md`, "A generic method's static arguments, under walk": rung W, `743eb5286`, ledger R-21 and R-766, POSITIONS P-45; `Library/Generator2.fss:81`; `Specification-1.0-frozen/basic/expressions/method-invocation.tex:49-52`.
-- `revival-changes.md`, "A `where` clause's constraint, in the checker", "`SUM` and `PROD`" (the cast fallback), "The fusion of `SUM` with `MAX` and `MIN`" and "`embiggen`, and the maps' `BIG UNION` and `BIG UPLUS`": rung L, `2b1cd8e63`, POSITIONS P-151 and P-27; ledger R-748, R-749, R-750 and R-470; `Specification/basic/trait-parameters.tex:333`; `Specification/advanced/overloading.tex:555-560`; the team's commit `183015086`.
+- `revival-changes.md`, "A `where` clause's constraint, in the checker", "`SUM` and `PROD`" (the cast fallback), "The fusion of `SUM` with `MAX` and `MIN`" and "`embiggen`, and the maps' `BIG UNION` and `BIG UPLUS`": rung L, `2b1cd8e63`, POSITIONS P-151 and P-27; ledger R-748, R-749, R-750 and R-470; `Specification/basic/trait-parameters.tex:368`; `Specification/advanced/overloading.tex:555-560`; the team's commit `183015086`.
 - `revival-changes.md`, "A type `where`-clause variable in a `comprises` clause": rung A, `24db899fa`, POSITIONS P-151; ledger R-751, R-752, R-753, R-754, R-755, R-756 and R-701; `Specification/basic/traits.tex`, "Trait Declarations".
 - `revival-changes.md`, "A function whose return type is left out, in a component", the top-level check and the word "object" in "Abstract functional methods in the checker's overloading check", and the inferred size in "Arithmetic in a size": rung C, `091ec54df`, ledger R-737, R-739, R-738 and R-681; `Specification/basic/components/type-inference.tex:29`; `Specification/advanced/overloading.tex:525-529`. The return-type entry stands under "Specified, but not built", beside the entry on a parameter's type, as the nearest heading: the writer's placement.
 - `compiler.md`, "The checker's time": the exception for R-737's error, and the sentence on the identity-hash sequence that introduced it, removed; rung C closed R-737.
@@ -737,7 +898,7 @@ Each fix is the cold read's (`tmp/skill-writer/coldread-18-fortress-repo.md`), s
 The coordinator's task of 2026-10-20, from `explorations/compile-ladder/climb-batch-19/RECORD.md`, "Revival changes, for the skill writer". The batch landed at `ebd39a6bd`.
 
 - `revival-changes.md`, "Exclusion where a declaration has static parameters": rung P, `14e91723f`, POSITIONS P-152; FACTS F-258; ledger R-786 and R-787; `Papers/Types/exc-reduction.tick:7-21`, `Papers/Types/fig-exclusion.tick:55-57`, `:136-147`.
-- `revival-changes.md`, "Walk's check of two generic declarations", its list of departures: R-740's case removed and the `copyOf` half of R-741's case removed, rung P, FACTS F-258; `tint` now ledger R-786; the new case of ledger R-788, FACTS F-258, `Specification/appendices/changes.tex:2874-2884`, `ProjectFortress/tests/XXXGenericBoundObjectOverlapWalk.fss`. The count stays seven.
+- `revival-changes.md`, "Walk's check of two generic declarations", its list of departures: R-740's case removed and the `copyOf` half of R-741's case removed, rung P, FACTS F-258; `tint` now ledger R-786; the new case of ledger R-788, FACTS F-258, `Specification/appendices/changes.tex`, the entry `revival-overloading`, `ProjectFortress/tests/XXXGenericBoundObjectOverlapWalk.fss`. The count stays seven.
 - `revival-changes.md`, "An object or trait declared `extends Any`": rung S, `4190069c4`; FACTS F-259; `compiler/desugarer/PreDisambiguationDesugaringVisitor.java:59-68`, `:123-124`, checked on 2026-10-20; `Specification/basic/traits.tex:186-188`, `Specification/basic/types-vals-vars.tex:153`.
 - `revival-changes.md`, "A string's `||` with a value of any type": rung S, `4190069c4`; FACTS F-259; `Library/FortressLibrary.fss:4494-4495`; `Library/FlatString.fsi:16-21`.
 
@@ -745,7 +906,7 @@ The coordinator's task of 2026-10-20, from `explorations/compile-ladder/climb-ba
 
 Each fix is the cold read's (`tmp/skill-writer/coldread-19.md`) or the post-batch review's (`explorations/reviews/batch-19-review.md`, Part 3), settled by the coordinator, 2026-10-20, with its fact checked against the source named.
 
-- `revival-changes.md`, "Walk's check of two generic declarations", the departures: `tint` restated, ledger R-786; R-759 only with the bound unwritten, `rung-existential-reduction/SKEPTIC.md:106` (`K759A`), `Specification/appendices/changes.tex:2845-2851`, ledger R-412; R-788 restated with `R` and `Box` as generic traits, `ProjectFortress/tests/XXXGenericBoundObjectOverlapWalk.fss:6-12`, the parameter-by-parameter check from ledger R-788; R-787 added and the count made eight, FACTS F-258 and ledger R-787.
+- `revival-changes.md`, "Walk's check of two generic declarations", the departures: `tint` restated, ledger R-786; R-759 only with the bound unwritten, `rung-existential-reduction/SKEPTIC.md:106` (`K759A`), `Specification/appendices/changes.tex`, the entry `revival-overloading`, ledger R-412; R-788 restated with `R` and `Box` as generic traits, `ProjectFortress/tests/XXXGenericBoundObjectOverlapWalk.fss:6-12`, the parameter-by-parameter check from ledger R-788; R-787 added and the count made eight, FACTS F-258 and ledger R-787.
 - `revival-changes.md`, "Exclusion where a declaration has static parameters": the heading; walk's former reading dated after the declared domains, FACTS F-252, into which F-238 was merged; the whole tuple and its supertypes, the exclusion rule and the forced instance, `interpreter/evaluator/values/OverloadedFunction.java:920-1022`; the free static parameter, `ProjectFortress/tests/GenericPairFreeArgumentWalk.fss`; the reading at the forced instance, `GenericPairForcedObjectApartWalk.fss` and `GenericPairObjectSupertypeOverlapWalk.fss`, `OverloadedFunction.java:1024-1067`; the parameter-by-parameter check, FACTS F-252 and ledger R-788; the `where` clause, `OverloadedFunction.java:943`; "these equalities" in the reason.
 - `revival-changes.md`, "An object or trait declared `extends Any`": the desugaring named and placed before name binding, `compiler/phases/PhaseOrder.java` and `compiler.md`'s phase names; "gave `{Object}` to"; the `typecase`; the compiled path's object expression, `compiler.md`, "What the compiled path cannot compile yet", and `compiler/codegen/CodeGen.java:1672-1674`.
 - `revival-changes.md`, "A string's `||` with a value of any type": the overloads of `()` and the tuples, `Library/FortressLibrary.fss:4383-4392`; the library's way named.
@@ -1088,7 +1249,7 @@ The orientation workflow's update of `revival-changes.md` for climb batch 27 (`e
 - "Traits and objects", the new rule "Where a type declares no `=`, `=` is strict equivalence, `SEQV`": the fallback `=`, the three cases of `SEQV`, the tuple of four or more, the remedy, walk's `=/=` and three-argument `assert`, and the compiler's library until the switch-over. P-168, F-326, with P-166 folded in; `explorations/compile-ladder/rung-seqv-meaning/REPORT.md`, "Points reached" and decision 8; `Library/FortressLibrary.fss:96`; `Library/CompilerLibrary.fss:63-69`; ledger R-807, R-908 and R-923. R-923's citation was removed in the update's fix round.
 - "Traits and objects", "An indexed type's index parameter is bounded by `Index`": the sentence on where to write the bound until the switch-over, from the paragraph's own sentences and the update's cold read of 2026-11-07, point 1. P-156.
 - "Numbers", "Under walk a numeral has a run-time class": walk prints the classes by the traits' names, also inside static arguments; R-364's `Cell(3)` example; walk's messages still say `Int`. F-123, P-167, with F-57 folded in; `explorations/compile-ladder/rung-any-carrier/REPORT.md`, "Sentences made false"; ledger R-364.
-- "Numbers", the new rule "`Number` declares nothing": each type's own `asFloat`, nothing callable on `T extends Number`, `=` across types only through a coercion, else `SEQV` and `false`; `asFloat(x) = y`; `Number` open to a program's own number type. P-165, P-160, F-324, with F-131 and F-311 folded in; F-324's 42 declarations of `=` and the norm at each of the eight number types; `explorations/compile-ladder/rung-number-open/REPORT.md`, "Each comparison respelled" and "The stages"; `Specification/appendices/changes.tex:2755-2783`; `Library/FortressLibrary.fsi:288`.
+- "Numbers", the new rule "`Number` declares nothing": each type's own `asFloat`, nothing callable on `T extends Number`, `=` across types only through a coercion, else `SEQV` and `false`; `asFloat(x) = y`; `Number` open to a program's own number type. P-165, P-160, F-324, with F-131 and F-311 folded in; F-324's 42 declarations of `=` and the norm at each of the eight number types; `explorations/compile-ladder/rung-number-open/REPORT.md`, "Each comparison respelled" and "The stages"; `Specification/appendices/changes.tex`, the entry `revival-asfloat`; `Library/FortressLibrary.fsi:288`.
 
 ## Climb batch 27's landing, 2026-11-07
 
@@ -1190,12 +1351,12 @@ The orientation workflow's update of `revival-changes.md` for climb batch 29 (`e
 
 - "Numbers", "A numeral has a type of its own" became "A numeral converts where it stands", with its departures list (R-364, R-721, R-943, R-944) replaced. P-173, P-174, P-76, P-172, P-40; F-79, F-341, F-342; folded in: F-57, F-73, F-74 (since merged into F-341), F-128, F-131, F-140, F-229; F-278 for `Index` among the places that take the default. `Specification/basic/expressions/literals.tex:173-214`, in place of `:159-165`. `explorations/compile-ladder/rung-numeral-types/REPORT.md` and `rung-numeral-checker/REPORT.md`, "What changed and why". Tests: `tests/NumeralTypesWalk.fss`, `tests/NumeralOwnTypeWalk.fss`, `tests/NatValueZZ32Walk.fss`, `compiler_tests/LiteralDefaultCompiled`, `XXXLiteralTypeUnwritable.test`, `XXXNumeralBeyondZZ32Range.test`, `XXXNatValueNN32Refused.test`.
 - History of that rule: the team's tests wrote `IntLiteral` as a variable's type and a return type (`Compiled5.ah.fss:17`, `Compiled9.g.fss:18` at `b430f9f42`); the team's `tests/NumberPrintTest.fss:16` asserted that a float numeral prints as written; on the base, walk refused `q: QQ = 0.5`, `s: RR64 = 3000000000`, `u: NN32 = 5` and `r: RR32 = 0.1`.
-- "Numbers", the new rule "An expression of numerals alone folds exactly before the checker, on both paths". P-173, P-171; F-339, F-343; F-262 for the negative exponent left unfolded. `Specification/basic/expressions/constant.tex:81-135`. `explorations/compile-ladder/rung-literal-fold/REPORT.md`, "The whole suites" (the seven respelled tests); `rung-string-literals/SKEPTIC.md`, section 1 (the three false greens, `91762b1a68`). Tests: `tests/NumeralFoldWalk.fss`, `compiler_tests/LiteralFoldCompiled.test`, `tests/StringLiteralIdentityWalk.fss`.
+- "Numbers", the new rule "An expression of numerals alone folds exactly before the checker, on both paths". P-173, P-171; F-339, F-343; F-262 for the negative exponent left unfolded. `Specification/basic/expressions/constant.tex:76-130`. `explorations/compile-ladder/rung-literal-fold/REPORT.md`, "The whole suites" (the seven respelled tests); `rung-string-literals/SKEPTIC.md`, section 1 (the three false greens, `91762b1a68`). Tests: `tests/NumeralFoldWalk.fss`, `compiler_tests/LiteralFoldCompiled.test`, `tests/StringLiteralIdentityWalk.fss`.
 - "Numbers", the fix round: the place whose declared type is a numeral type, and `Object` among the places that take the default (P-173, F-342); a numeral that rounds to an infinity (F-342; R-967); R-962 (F-140); `coerce(x: IntLiteral)` until the switch-over (F-79; `compiler_tests/NumeralCoercionOnceCompiled.fss:6`); one value for each place (F-340, F-341); the open rows named; `-0.0`, the folded comparison and the `QQ` quotient (P-173, F-339); the `||` fold's condition for characters (F-343); walk's conversion of a value other than a numeral, not at a declared return (R-387; F-128); a tie at the numerals read as the default on both paths (F-341); the reason that a `ZZ64` operand needs `asFloat` (P-74; `Library/FortressLibrary.fsi:290-298`).
 - "Numbers", at the install: R-964 and R-965 left out of the compiled departures, because neither is a departure from the numeral rules; "read the numeral as its default" for "at its default", a lint wording.
 - "Numbers", "`Number` declares nothing": "and `IntLiteral`" became "and the two numeral types". P-165, F-79.
-- "Traits and objects", the `Index` rule: "A numeral there takes its default, a `ZZ32`, so `f(3)` is valid for `f(x: Index)`" in place of the checker's refusal and R-364. F-278, F-342, F-344 (R-364 closed by `12292add28`); `Specification/appendices/changes.tex:4442-4446`.
-- "Traits and objects", the rule on `SEQV`: the sentence on R-943 and R-945 deleted (closed by `3de571bac7` and `e53480fc6e`); the example "a computed `RR64` 0.5"; the `||` sentence points to "Numbers", and its citation moves here: the Working Draft, `constant.tex:75-79`. F-326, F-343, F-344; P-171, P-172.
+- "Traits and objects", the `Index` rule: "A numeral there takes its default, a `ZZ32`, so `f(3)` is valid for `f(x: Index)`" in place of the checker's refusal and R-364. F-278, F-342, F-344 (R-364 closed by `12292add28`); `Specification/appendices/changes.tex`, the entry `revival-index`.
+- "Traits and objects", the rule on `SEQV`: the sentence on R-943 and R-945 deleted (closed by `3de571bac7` and `e53480fc6e`); the example "a computed `RR64` 0.5"; the `||` sentence points to "Numbers", and its citation moves here: the Working Draft, `constant.tex:70-74`. F-326, F-343, F-344; P-171, P-172.
 - "Reductions and comprehensions": "(R-20, R-717)" became "(R-717)". R-20 closed by `12292add2`; F-228.
 
 ## Climb batch 29's landing, 2026-11-09
@@ -1490,7 +1651,7 @@ From the cold read of `4c5a5f121e` and `f4d63205c7` (`explorations/compile-ladde
 The orientation update of climb batch 34, judged "install" in `explorations/compile-ladder/climb-batch-34/orientation/judgement.md`, installed word for word.
 
 - `revival-changes.md`, "Traits and objects", the paragraph after the rule on `self` in a self-typed trait: the two checks, the exclusion test, P-146, P-157 and F-225.
-- The same paragraph: the departure at an object's abstract dotted method, F-225, ledger R-1094, `OverloadingChecker.scala:214` and `:733-734`, `compiler_tests/XXXSelfTypedMethodNarrowedReturn`, `explorations/compile-ladder/rung-widening-getter/REPORT.md:46`, `Specification/appendices/changes.tex:4452-4455`.
+- The same paragraph: the departure at an object's abstract dotted method, F-225, ledger R-1094, `OverloadingChecker.scala:214` and `:733-734`, `compiler_tests/XXXSelfTypedMethodNarrowedReturn`, `explorations/compile-ladder/rung-widening-getter/REPORT.md:46`, `Specification/appendices/changes.tex`, the entry `revival-self-type`, as it stood then.
 - The same paragraph: the workaround and the pair of getters, R-1094's notes, F-394, `OverloadingChecker.scala:220-228` and `:725-728`, `compiler_tests/SelfTypedGetterNarrowedReturn`.
 - The same paragraph: "With the reading of the exclusion test", wording only.
 
@@ -1691,7 +1852,7 @@ The cold read of these changes, 2026-11-24, its flags settled by the writer.
 
 - `records.md`, "What every report holds", "For FACTS" and "Rules for the skills": a rule of how to do a task is no fact, and goes under its own item; "a fact" also covers a measurement of the tree. The curator in chat, 2026-12-04, 21:3x UTC (`git show 65400b920:explorations/coordinator/HELD.md`, "Held in chat (2026-12-04)").
 - `records.md`, "Writing to the record": a row only for a gap that a run shows; a gap known only by reading gets a test or a probe first, or goes to "Defects" with no row. The curator in chat, 2026-12-04, 21:4x UTC (the same file and section).
-- This file's two lines on the library order (its rules and its symptoms): F-17's two former titles replaced by its present title, and by R-1242 in the symptoms. `explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md`, "For the skill writer, beside the above"; settled by the coordinator, 2026-12-04.
+- This file's two lines on the library order (its rules and its symptoms): the two former titles of F-17, now part of F-589, replaced, and R-1242 named in the symptoms. `explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md`, "For the skill writer, beside the above"; settled by the coordinator, 2026-12-04.
 - The cold read of `2bd2a75b5`, 2026-12-04, fixed in `records.md`: a fact of the language or of the original tree with its build and test harness, by the coordinator's ruling on the coordinator skill's cold read; "Rules for the skills" as a report item, and a property that implies a rule handed over apart from it; a defect read in the code under "Defects" and in the hand-over by its file:line; a measurement's commit and machine in the hand-over; a run that the brief cites, and a row written into a report, under the row rule; a command whose output shows a gap that no program can observe counts as a run, by the coordinator's ruling on that cold read.
 
 ## Climb batch 36b's landing, 2026-12-05
@@ -1728,7 +1889,7 @@ The orientation update of climb batch 37 (`explorations/compile-ladder/climb-bat
 - The same section: "(defined below)" after the first use of "self-typed trait"; "the valid pair" became "a valid pair of a generic function and a functional method of `T`", from the claims of R-999 and R-1221.
 - `revival-changes.md`, the opening: "a ledger row (R-N)", the row's identifier named.
 - `revival-changes.md`, "Reductions and comprehensions", walk's departures: R-436's bullet became "at a group that is not a number type, written or declared, an empty or filtered `SUM` ends in `CastError`". R-436's claim and notes; `Library/FortressLibrary.fss:3660-3674`, whose `else => cast[\T\](0)` casts at any instance, written or taken from a declared type; climb batch 37's quiz grade, case 12. Supersedes, above, the R-436 clauses of the cold read of `0707ac9ac^` to `c3e2b8e1f` and of the consolidated orientation.
-- `revival-changes.md`, "Implementation limits": a new paragraph, the implicit strided subscript `[:b:c]` that takes the wrong elements under walk, with no error, and no workaround by P-180. F-83; R-609, whose notes place the repair in `Library/RangeInternals.fss`; `Specification/basic/expressions/ranges.tex:125-126`; `ProjectFortress/tests/XXXSubscriptImplicitStridedRange.fss:10-13`.
+- `revival-changes.md`, "Implementation limits": a new paragraph, the implicit strided subscript `[:b:c]` that takes the wrong elements under walk, with no error, and no workaround by P-180. F-83; R-609, whose notes place the repair in `Library/RangeInternals.fss`; `Specification/basic/expressions/ranges.tex:122-123`; `ProjectFortress/tests/XXXSubscriptImplicitStridedRange.fss:10-13`.
 
 The other parts, brought in line with the same landing by the writer from the landing's list (`explorations/reviews/batch-37-review.md`, Part 3).
 
@@ -1749,7 +1910,7 @@ The cold read of these changes, 2026-12-05 (`explorations/compile-ladder/climb-b
 - `compiler.md`: the blank line before "The checker's gaps" restored.
 - `library.md`, "Designing a change": "value parameter" defined at its first use, since its definition went with the deleted trap; `hidden` and `settable` defined; "its place" became "its position in the parameter list". `Specification/basic/traits.tex:736-745`; F-282.
 - `library.md`, the `SUM` bullet, and `revival-changes.md`, R-436's bullet: "written or declared" made to modify the static argument; `library.md`'s "that declared type" points to the type that walk reads, named in the sentence before. R-436; `revival-changes.md`, "Where a reduction's bound names its parameter".
-- `revival-changes.md`, "Implementation limits": the bold sentence states the specification's rule for `[:b:c]`, and walk's departure follows it with its row. `Specification/basic/expressions/ranges.tex:123-126`; R-609.
+- `revival-changes.md`, "Implementation limits": the bold sentence states the specification's rule for `[:b:c]`, and walk's departure follows it with its row. `Specification/basic/expressions/ranges.tex:120-123`; R-609.
 
 ## Climb batch 37b's landing, 2026-12-05
 
@@ -1876,7 +2037,7 @@ The orientation workflow's update of `revival-changes.md` for climb batch 38c (`
 
 The other parts, from the landing's list of the skill's sentences that it made false or owed (`explorations/compile-ladder/climb-batch-38c/record-landing/owed.md`, C148 to C150, and `entries-report.md`, "For the skill writer").
 
-- `compiler.md`, "What the compiled path cannot compile yet": the paragraph on a one-library `println` of a number or a boolean cut. Ledger R-1098, fixed by `aa0f065bd`; F-443, F-444; `one_library_tests/OneLibraryRunHalf.test`. Supersedes, above, climb batch 34b's and climb batch 36b's lines on R-1098.
+- `compiler.md`, "What the compiled path cannot compile yet": the paragraph on a one-library `println` of a number or a boolean cut. Ledger R-1098, fixed by `aa0f065bd`; F-443, F-677; `one_library_tests/OneLibraryRunHalf.test`. Supersedes, above, climb batch 34b's and climb batch 36b's lines on R-1098.
 - `compiler.md`, the same section, the abbreviated type in an `extends` entry: the checker's refusal on either library and "Write the type in full" replaced by the crash under the prelude and the compile against the one library. F-268; ledger R-1260, fixed by `fb99b32ee`, and R-1087; `one_library_tests/AbbreviatedArrayExtendsOneLibrary.test`. Supersedes, above, the lines of the FACTS consolidation's residue on R-1260.
 - `interpreter.md`, "How walk evaluates a program", and `compiler.md`, "Traps of the compiled path": R-980's "The rules do not say whether it is an error" and "Assert no value for it in a test" replaced by "The rules refuse it, as at a place that fixes a type". F-342; ledger R-980. Supersedes, above, climb batch 30's line on R-980.
 - `compiler.md`, the speed pass, step 5: a memo's key holds every input that its answer reads. F-235.
@@ -2116,7 +2277,7 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `compiler.md`, "Traps of the compiled path", the dispatch bullet: "does not dispatch every overload" for "dispatches no overload". F-490.
 - `compiler.md`, "Traps of the compiled path", the fork bullet: a compiled parallel `for` runs at once only over a range longer than the grain knob, and on the prelude longer than the knob plus one. F-506; `Library/CompilerLibrary.fss:358-359`; `compiler_tests/RuntimeOwnOperationsCompiled.fss:41` respelled to `0#40`.
 - `compiler.md`, "The checker's gaps", the `where` bullet: the top-level call's gap narrowed to a bound that names a static parameter that the call writes no argument for. F-70; ledger R-470 `FIXED`, R-1465.
-- `compiler.md`, "The checker's gaps", "Inference": a DSL grammar's expansion accepted, but where a later JVM reads the api back from the analyzed cache. F-493; ledger R-1441 `FIXED`, R-1468.
+- `compiler.md`, "The checker's gaps", "Inference": a DSL grammar's expansion accepted. F-493; ledger R-1441 `FIXED`.
 - `tests-writing.md`, "Names, comments, citations", the parallel range: the grain knob on both paths. F-506; `Library/RangeInternals.fss:21-23`, `:1389`.
 - `interpreter.md`, "The model program": the gate's steps do not run microGPT; the walk check named as such; the compiled check by `mg-compiled.sh`. F-491; `explorations/coordinator/tools/mg-compiled.sh`'s header; `climb-batch-41/gate/summary.txt:169-181`.
 - `gate.md`, "What it writes": the `# microgpt-compiled` lines. `climb-batch-41/gate/summary.txt:175-181`; the orientation admission's "Outside the orientation", item 7.
@@ -2127,7 +2288,6 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `compiler.md`, the dispatch trap: the three kinds named by pointer, with no error. F-490; R-1464.
 - `compiler.md` and `tests-writing.md`, the parallel `for`: `FORTRESS_LOOP_CHUNK` named as the environment variable it is; 17 elements on the one library, 18 on the prelude. `runtimeSystem/LoopChunk.java:7`, `:19`; `Library/RangeInternals.fss:1389`; `Library/CompilerLibrary.fss:357-366`.
 - `compiler.md`, the `where` gap: R-1465's example from its row.
-- `compiler.md`, "Inference": the later compile in a new process; the first compile passes and the next fails. F-493; R-1468.
 - `interpreter.md`, "The model program": the compiled check moved after the walk check's bullets; asked for by the brief; no `full`; its own `<work-dir>`; the jars reused and never compiled again. `mg-compiled.sh:11-15`, `:27`, `:53-54`, `:108-119`.
 - `gate.md`, "What it writes": the two prefixes, each with its script. `climb-batch-41/gate/summary.txt:169-181`.
 
@@ -2144,7 +2304,7 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 
 ## The skill batch of 2026-12-14
 
-- `compiler.md`, "What the code generator does", the class-file version: the wrong reason ("this rewriting keeps no stack-map frames") replaced by the facts of F-521, F-535, R-1477 and R-1483; "Do not raise the version" kept. `explorations/reviews/verifier-class-version-dossier-2026-12-14.md`, sections 3.2 and 4.3; settled by the coordinator.
+- `compiler.md`, "What the code generator does", the class-file version: the wrong reason ("this rewriting keeps no stack-map frames") replaced by the facts of F-521, R-1477 and R-1483; "Do not raise the version" kept. `explorations/reviews/verifier-class-version-dossier-2026-12-14.md`, sections 3.2 and 4.3; settled by the coordinator.
 - `compiler.md`, "Running": a library jar listed with `unzip -Z1` and read with `javap -cp`. A worker's report of 2026-12-13; settled by the coordinator.
 - `interpreter.md`, "The model program": microGPT runs on both paths, its quick checks compiled 7 of 7 each (F-491, since climb batch 41); the time line's `MG_BASE` base run on the same host (`explorations/coordinator/tools/mg-run.sh`, its header). Settled by the coordinator.
 - `revival-changes.md`, "Numbers": a numeral's missing exponent is the specification's design (`Specification/basic/lexical-structure.tex`, "Numerals", and its `6.02 TIMES 10^23`; ledger R-14), with no row to file; `opr ^` over `AnyIntegral` dispatches on the exponent by `typecase` (F-510); `nanoTime()` is `ZZ64` in the one library (`Library/FortressLibrary.fsi:2716`) and `RR64` in the prelude (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:23`). Workers' reports of 2026-12-13; settled by the coordinator.
@@ -2428,7 +2588,7 @@ The ground of these changes is the script, its manual, `explorations/coordinator
 The ground of these changes is three branches of climb batch 44, run 1: C, `wip/rung-store-of-components` at `2c9f936ae8`; J, `wip/rung-one-compile-after-another` at `80f5482e1e`; D, `wip/rung-checker-choice-of-declaration` at `64e4ebcee1`. Their reports are in the folders of those names under `explorations/compile-ladder/`. The list of the places is the coordinator's, checked by the skill writer against the code. The wording is the skill writer's.
 
 - `SKILL.md`, "The caches": what an entry's name holds, the links of `bytecode_cache/`, a linked program's parts. C: `record.md`, "For the skill `fortress-repo`"; `repository/GraphRepository.java`, `fingerprint` and `codeFingerprint`; `ComponentCode.java`, `bind` and `link`; `bin/run_classpath`.
-- `build-and-caches.md`, all its passages on the caches: C, the same table; `SKEPTIC.md`, "What I found and mended", for a refused link, and "My programs", 2, for `link` with the one library; `bin/fortress_classpath` for the property. Changed meanings: `link` may run with `FORTRESS_LIBRARY=one`, after `library-build.sh`; a failed compile leaves the older code to run, a program's too; after an edit of a root api's `.fsi`, programs are linked again (C, `record.md`, F-589's limits: a program that was only compiled can meet a library component compiled since against another api). The rules on `touch`, on an entry cut in half and on `link`'s class files were cut.
+- `build-and-caches.md`, all its passages on the caches: C, the same table; `SKEPTIC.md`, "What I found and mended", for a refused link, and "My programs", 2, for `link` with the one library; `bin/fortress_classpath` for the property. Changed meanings: `link` may run with `FORTRESS_LIBRARY=one`, after `library-build.sh`; a failed compile leaves the older code to run, a program's too; after an edit of a root api's `.fsi`, programs are linked again (C, `record.md`, F-589's limits: a run refuses a program whose parts do not fit together). The rules on `touch`, on an entry cut in half and on `link`'s class files were cut.
 - `worktrees.md`, the glossary, `interpreter.md`, "What walk checks", and `gate.md`, step 2: words on paths and on entries that are current or stale, cut. C, as above.
 - `tests-running.md`: the linker's aliasing off the list of what no suite checks, C, `ComponentStoreJUTest.testAProgramLinkedToAnotherImplementationIsLinkedAgain`; `harness-one.sh` by its header, C. A changed meaning: a test that fails only beside others is recorded as a defect. J, `record.md`, "FACTS", its new entry.
 - `tests-writing.md`, "How a defect is recorded": the rule on a refused `import java` cut. J, `record.md`, "Rules for the skills"; `NeighbourCompilesJUTest.testARefusedJavaImport`.
@@ -2439,3 +2599,236 @@ The ground of these changes is three branches of climb batch 44, run 1: C, `wip/
 - `compiler.md`, "The checker's time", a scratch folder for each timed, profiled or instrumented run: a new rule. C, `checker-count/run.sh`, its header. Settled by the coordinator.
 - `session.md`, "The Bash tool and waits", its last paragraph: a new rule on the scratchpad. A worker deleted all of the shared folder on 2026-12-23, with the folder of another running worker in it. Settled by the coordinator.
 - After the cold read of `f5218c6457` and `fafae530a9`, 2026-12-23, settled by the coordinator, in the passages above. Beyond words: after a build, a program in a private caches folder is linked again; an edit of the other library files needs `library-build.sh` for what is compiled with the one library; step 7 shows a defect of the compiler only where a program's compile gives something else than alone; a second run of the count stage in one scratch folder has a whole table; the sentences on copied caches folders and on the order of the tracks were cut.
+
+## The specification without the gap ledger, 2026-12-24
+
+The ground of these changes is `explorations/reviews/specification-without-ledger-2026-12-24.md`, "How the practice began" and "The proposed words". The wording is the skill writer's.
+
+- `specification.md`, "Changing the text": a changed meaning, the text reports no defect of an implementation and names no ledger row. The curator, 2026-12-01, "Desinsectization. Like no bug mentions in specs", and 2026-12-24, "You can launch the specification without mentions of our gap ledger". The exception for a decision of the curator: P-59, P-97 and P-179, by the report, "The cases in doubt". The rule before it, each departure named in an entry's effect with its row, was read from the entries when this skill was written, and is out of both places of the part.
+- `specification.md`, the example of an entry's form: the entry on the implicit bound of a type parameter, since the entry on walk's choice of a coercion is one of the exceptions.
+- `exploring.md`, "The procedure", the step that sent a question on a passage to `specification.md`: cut, since that section sends a conflict back to exploring, and its rule on Appendix I is gone.
+- `records.md`, "The gap ledger": a new rule, a row points to the specification, never the other way. The same report.
+- `records.md`, "Sentences of the specification made false": the places that still hold such sentences, by the same report, "The cases in doubt", items 1 to 7.
+- `records.md`, the bullet on `landing-check`: `ledger.py`, `specification_names`.
+- After the cold read of the same day, settled by the skill writer, in the passages above: Appendix I named, a defect recorded by `tests-writing.md` before its row is spoken of, the front matter under one name, the problems of `landing-check` as a list.
+
+## Tools that no part named, 2026-12-24
+
+The curator, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need to go to skills, as a script part of the skill". Which tools, and where: settled by the coordinator. Each was run once before it was named.
+
+- `compiler.md`, "Testing an edit here": `link-check.sh`, from `explorations/coordinator/tools/link-check/README.md`. Two others were left out after the cold read: `jarcmp.py` already answers what `library-same.py` does, and `MethodSizeJUTest` what `huge-methods.py` does.
+- `specification.md`, "Building it": `spec2html.py`, from `explorations/coordinator/tools/spec-html/README.md`, "Running it".
+
+## The demos up to four at a time, and the usual share after the suites
+
+The curator, 2026-12-24: the demos "in an optimal number of parallel ways". Settled by the clone that changed the driver, on branch `wip/gate-after-repair`; no cold read yet.
+
+- `tests-running.md`, "Outside the gate": the lanes, from the head of `explorations/compile-ladder/rung-team-demos/run-demos.sh`; its test `explorations/coordinator/tools/test_run_demos.py`.
+- `gate.md`, step 8: `gate-beside.sh full`, from the script's head; its test `explorations/coordinator/tools/test_gate_beside.py`.
+
+## Climb batch 44b's update of `revival-changes.md`, 2026-12-24
+
+The orientation workflow's text after the landings of climb batches 43, 44 and 44b, at `486af1b525`, installed word for word as its judge passed it (`explorations/compile-ladder/climb-batch-44b/orientation/`, `judgement.md` and `sources-mapping.md`). "The judge's probe" is the one of `judgement.md`, "The probes". Supersedes, above, the lines on R-1628, R-1017, R-1661 and the answer of `n SEQV 7` in "Numbers".
+
+- The opening: a row can hold a limit of the design. The class of R-14 and R-923 in the gap ledger.
+- "Dispatch and overloading": "a sibling trait (neither extends the other)". P-149.
+- "Dispatch and overloading", the Meet Rule: when walk refuses the program. R-342; F-269; the judge's probe on `Coins.fss`.
+- "Traits and objects", `=` as `SEQV`: the exception for two of the library's numbers. P-165; F-622.
+- "Traits and objects": R-923 as a limit of the design, with its workaround. R-923; `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss:55`.
+- "Numbers", the example of rule 1: `f(n, 7)` and `x = 0.1` as they run. P-173; F-599; R-1628, fixed at `82a6177fb`; `ProjectFortress/tests/NumeralEqualsNumberWalk.fss:20-21`.
+- "Numbers", which value decides, and where a value does not count. F-599; P-173; `NumeralMostSpecificWalk.fss:139-144`; `DeclarationChoice.scala:228-265` (`besideValues`), and `:216` (`wider`) for "a supertype".
+- "Numbers", the power, a new exception: `10^n`, its overflow, and the base bound first. P-173; F-599; `Library/FortressLibrary.fss:1062`; `ProjectFortress/tests/SmallIntegerTypes.fss:174-178`.
+- "Numbers", the declaration over a supertype as the only one: `n SEQV 7` is `true`. P-173; F-599; `NumeralEqualsNumberWalk.fss:37`. An argument of a varargs parameter stands by itself: F-599, a worker's choice; `NumeralMostSpecificWalk.fss:146-149`; the judge's probe.
+- "Numbers", a numeral with no value beside it: the defect cut. F-366; R-1017, fixed at `82a6177fb`.
+- "Numbers", `=` between two number types: by exact values where no type takes both, also at `Any`, `Number` or a type parameter; the written conversion rounds. P-165; F-622; F-324; R-1661, fixed at `82a6177fb`; `Library/FortressLibrary.fss:98-138`; `ProjectFortress/tests/NumberMixedEqualityWalk.fss:215-219`, `:234-241`.
+- "Reductions and comprehensions": the static argument to write. R-1008, its workaround; the judge's probe.
+
+## Climb batch 44b's landing, the other parts, 2026-12-24
+
+From the record landing's list of the sentences that the landings of climb batches 43, 44 and 44b made false (`explorations/compile-ladder/climb-batch-44b/record-landing/owed.md`, C266 to C283 and C292 to C297), by the skill writer:
+
+- `SKILL.md`, "Fortress as a language": `x = 0.1` is `true` at an `RR32`. F-599; R-1628, fixed by `82a6177fb`.
+- `compiler.md`, "What the two paths share": the declarations that a compiled call chooses among. F-444; F-603; R-1307, fixed by `75f4ac8e2`. Visible is what the calling component imports, by F-444.
+- `compiler.md`, "What the compiled path cannot compile yet": an assumed argument at a receiver of a type variable. R-818, its note.
+- `compiler.md`, "Running": `-debug checker`. `STypeChecker.scala:572-576`; `climb-batch-44b/RECORD.md`, rung A.
+- `compiler.md`, "The runtime": an instance at a size that cannot be computed. F-140; R-1631, fixed by `9f69d006f`.
+- `compiler.md`, "Traps of the compiled path": `c = 0` at an `RR32` compiles. R-528. The bullet on a `typecase` clause's name above the selector's type, cut: F-639; R-1067, fixed by `211f87a30`. The bullet on a tuple at a parameter of type `Any`, cut: F-636; R-1080, fixed by `ff6e63686`. Supersedes, above, the lines on R-1067 and R-1080, and those that name R-1070 as the one shape left, fixed by `211f87a30`.
+- `compiler.md`, "The checker's gaps", "Inference": the failure of a later compile over a DSL grammar, cut, with its two sources above. R-1468, fixed by `f915db8ac`; F-590.
+- `compiler.md`, "The checker's time": the count stage's time beside the suites. F-240, 502 s; `explorations/reviews/batch-44-review.md`, section 8, 756 s.
+- `interpreter.md`, "How walk evaluates a program": a numeral beside a value typed `Any`, by `SEQV` in place of `=`, with the row's workaround. R-1016; F-622. Supersedes, above, the lines on `a = 0`.
+- `interpreter.md`, "What walk checks": a function of one parameter beside one of none, F-27; a varargs method beside two inherited ones, `tests/DottedVarargsMethodChoiceWalk.fss`; a varargs declaration read at its expansions, F-641, `OverloadedFunction.java:1485-1503`; the return type of an `override`, F-147. R-1514 and R-1651, fixed by `c6cb96b66`.
+- `interpreter.md`, "The model program": what the `link` makes again. F-589; F-449; `mg-compiled.sh`, its layouts.
+- `library.md`, "Designing a change": the `where` clauses in the export check, F-612. An operation whose only body stands in a trait, a new rule: F-421; the orientation admission's "Outside the orientation", item 4.
+- `tests-writing.md`, "A test program": `assert` of two of the library's numbers. F-622; F-280.
+- `tests-running.md`: the round trip of the caches, F-590; why a link test and its run test pass in one call, cut, F-589.
+
+The cold read of these changes, 2026-12-24, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-44b/skills/cold-read.md`):
+
+- `revival-changes.md`, "Numbers": the exceptions of rule 1 and the order of the values, restated; a value typed `Any`, `Number` or by a type parameter does not count as a value beside the numeral. P-173; F-599; `DeclarationChoice.scala`, `choose`, `atOneType` and `besideValues`; `tests/XXXNumeralBesideAnyWalk.fss`. The other changes of the part are of wording; the nested pair and triple are the example of the judge's probe.
+- `compiler.md`, "Running": the bullet on `-debug checker`, cut, since it named no place to stop and no way to attach a debugger. Supersedes, above, its line.
+- `compiler.md`, "Traps of the compiled path": the workaround for `c = 0` at an `RR32`, cut by P-180. It gave another answer at a numeral that rounds. R-528.
+- `compiler.md`, "The checker's gaps", "Inference": the sentence on a DSL grammar's expansion, cut, since the rule before it covers the form. Supersedes, above, the line on F-493 and R-1441.
+- `interpreter.md`, "How walk evaluates a program": the workaround of R-1016, cut by P-180; the two cases where walk's `=` departs, with both answers. R-1016; `tests/XXXNumeralBesideAnyWalk.fss`.
+- `interpreter.md`, "What walk checks": the rules and the messages at a varargs declaration's expansions. `OverloadedFunction.java:1449-1503`; `SingleFcn.java:53`, a tuple parameter as its elements; `tests/NoDuplicatesShapesRefused.test`, `tests/ReturnRuleDottedAnyBesideVarargsRefused.fss`.
+- `interpreter.md`, "The model program": what the link compiles again after each kind of edit. F-589, the build's stamp in the hash; `mg-compiled.sh`, a copy of the jars for each check.
+- `library.md`, "Designing a change": why the first argument is never converted, and the refusal. `Specification/basic/conversions-coercions.tex:113-115`; `explorations/compile-ladder/rung-library-integers-order-of-operands/REPORT.md`, section 1.
+- `tests-writing.md`: an `assert` of two numbers does not check their types. F-622; `ilkName` by `interpreter.md`, "Natives".
+
+## The points after climb batch 44b's landing, 2026-12-24
+
+From the coordinator's list of the points gathered since the skill writer's last task. Each was checked against the code or a run before it was written.
+
+- `records.md`, "The gap ledger", `close`: a unit-test class as NAME. `ledger.py`, `close_test`, since `dad7f636f4`.
+- `revival-changes.md`, "Reductions and comprehensions": the static argument to write at R-1008's places, cut. P-180: a skill does not teach living with a defect. Supersedes, above, the line on "the static argument to write". Climb batch 39b's update had cut the same sentence.
+- `build-and-caches.md`, "Symptoms of a skipped step", the facts on a run: why an entry was made again. `explorations/compile-ladder/climb-batch-44/RECORD.md`, "Rules of work, for the skill writer"; `nodes_util/ASTIO.java:46-88`. A run on 2026-12-24 with `4b11603bae`'s build: one program compiled, and run under walk, before and after an edit of its text. The old entry stayed, and the two fingerprints differed in the lines `source` and `content`.
+- `worktrees.md`, "Seeding a worktree", the last bullet: why only through the script, since a run reads the library of the tree whose classes stand first. The switch that names another tree, `-Dfortress.autohome`, is left out, since the bullet forbids such a class path. `explorations/perf-probes/rational-compile/REPORT.md`, section 7; `ProjectProperties.java:23-62`, `:279`. A run on 2026-12-24: with another tree's `ProjectFortress/build` first on the class path, `Shell expand BASEDIR` prints that tree, and with `-Dfortress.autohome` the tree that it names.
+- `sources.md`: 18 citations of the specification by line, moved since `0d38731f18`. Each was read at the commit that wrote it. A passage that still stands has its line, and an entry of Appendix I its label, since each landing moves the lines there.
+- `gate.md`, step 8, and `tests-running.md`, the 52 demos: the cold read that `c6e01eada0`'s two changed sentences still owed. Step 8 now says what the command does and does not do. `gate-beside.sh`, its header and its first branch.
+- The cold read of the same day, 15 flags, settled by the skill writer. Declined: an action after R-1008's line, by P-180.
+
+## Climb batch 45's landing, 2026-12-25
+
+From the record landing's list of the sentences that the landing made false (`explorations/compile-ladder/climb-batch-45/record-landing/owed.md`, C206 to C222, and `entries-report.md`, "For the skill writer"), and the orientation admission's "Outside the orientation" (`explorations/compile-ladder/climb-batch-45/orientation/admission.md`), by the skill writer. The admission admitted no entry, so `revival-changes.md` stays as it was.
+
+- `SKILL.md`, "When you run something": the example of `ant clean`, cut. F-623; R-1680, fixed by `5246a31dd`.
+- `SKILL.md`, "Fortress as a language", static parameters: the modifier `covariant`. F-592; F-594; P-62; R-404.
+- `build-and-caches.md`, "After an edit": the row on a deleted source joined to the one on an edited source, and the bullet on the deleted source's classes. F-623; `useful/BuildSweep.java`. Supersedes, above, the line on "`ant clean` once, then `ant compileAll`".
+- `compiler.md`, "Before an edit": the two lists of switches, a new note. F-589; `repository/ProjectProperties.java:229-275`.
+- `compiler.md`, "Traps of the compiled path": the object whose one value parameter is a pair, cut, and the parameter of type `()`. F-378; R-1055, fixed by `374bc8ac3`. The function of no parameters at an arrow type that its own coerces to, cut. R-1084, fixed by `374bc8ac3`. The first argument of a generic call. R-322. Where the contravariance is ignored. R-851. Supersedes, above, the lines on R-1055 and R-1084.
+- `compiler.md`, "The checker's gaps": an `override` over a method of an imported trait. F-408; R-1760. The variables of a `where` clause without a trait constraint. F-256; R-1756.
+- `compiler.md`, "What the code generator does", and `library.md`, the bullet on a program's own number type: when a coercion of an imported component runs. F-348; R-1797.
+- `compiler.md`, "Testing an edit here": the switches are in an entry's name. F-589.
+- `interpreter.md`, "How walk evaluates a program": a functional method's parameters beside `self`. F-564; R-1728, fixed by `8730a8638`.
+- `library.md`, "The api and its component": a field of the api by its accessors. F-282; R-1702, fixed by `a339c50d7`; `ExportChecker.scala`, `satisfiedField` and `fieldFor`. The order of the types in a clause. F-612; `compiler_tests/ExportHeaderOrder`.
+- `gate.md`, "The suite on the compiled path": one caches folder. F-97.
+- `records.md`, `close`: a unit-test class in Scala. `ledger.py`, `close_test`; `explorations/compile-ladder/climb-batch-45/RECORD.md`, "Rules of work, for the skill writer".
+- `tests-writing.md`, "A test program": the names that need a receiver, new there. F-638; F-650.
+
+The cold read of these changes, 2026-12-25, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-45/skills/cold-read.md`):
+
+- `SKILL.md`, "The caches": the switches in the hash. F-589. "When you run something": no clean build, since no part gives that step any more. "Static parameters": `covariant` works on neither path. P-62; R-404.
+- `build-and-caches.md`, "After an edit": the refusal is of Java and Scala code. F-623. The sentence on a class file of one's own in the build folder, cut.
+- `compiler.md`, "Traps of the compiled path": only a lone tuple parameter is spread, and the rule stands with the roles, `()` too. `runtimeSystem/Flatten.java`, `Role`; `CodeGen.addParams`; F-378. Supersedes, above, the lines on the descriptor of a `VerifyError`. The workaround for a block as an argument, cut by P-180; R-322 and R-526 hold it. Where the dispatch ignores contravariance, restated. R-851.
+- `compiler.md`, "What the compiled path cannot compile yet": the example of R-867 with its constraint. `compiler_tests/XXXWhereVariableCallCompiled.fss`. "The checker's gaps": the calls of R-1756 and R-1760, restated. "Testing an edit here": what the hash does not cover. F-589.
+- `library.md`: when the compiled path computes a coercion's value stands in `compiler.md` alone. The row on a field of the api, restated. `ExportChecker.scala`, `satisfiedField` and `fieldFor`.
+- `gate.md`: the sentence on two programs of one name, cut. `interpreter.md`, `records.md`, `tests-writing.md`: wording.
+
+## Rules that the rewriting lost, and what has changed since, 2026-12-25
+
+"Old" is the text of `8ba00e9c91`.
+
+- `SKILL.md`, "Keep the team's work": what is ordinary work, and that only a whole design of the team's waits for the curator. P-210, narrowed at the curator's words of 2026-12-25, 10:56 UTC (`history:P-210`). Supersedes, above, each line by which any design of theirs waits.
+- `SKILL.md`, "Repair a fault where it arises": a known defect is still to be repaired. P-180; old `library.md`, "Fix a gap in the library, not by a workaround".
+- `SKILL.md`, "What stays only with you is lost": the pointer to the report's items. Old "The parts" and "Rules for every task".
+- After the cold read of the same day, judged by the coordinator: the known defects to mend are those of P-180, in the files that the change edits and with no decision needed. What the store of components does: F-627.
+- `interpreter.md`, "The model program": no `step2` in the compiled check's time line. `mg-compiled.sh`, its header; F-488.
+- C220 of `explorations/compile-ladder/climb-batch-45/record-landing/owed.md` is left out: each refusal has a message that says what is wrong, and `tests-writing.md` names what needs a receiver. C221 and C222 stood in the parts already.
+
+### The additions taken back or sharpened, 2026-12-25, afternoon
+
+The curator read the new words in the chat and took them, 2026-12-25, about 15:11 UTC: "I like those. Also what you wrote down." For some minutes before, at a word of his that he had written before he read them, the rules stood as in the night (`88f6025187`).
+
+The curator's worry that the additions above were exemptions in place of sharper principles, as the writer's task quotes it. The new words: the skill writer. They supersede the lines above on the same passages of `SKILL.md`.
+
+- "Keep the team's work": the idea is what is kept, and a different idea in place of a whole design is the curator's choice. P-210. The example of the store of components and the list of what needs no look are struck.
+- "Repair a fault where it arises": a clean build repairs nothing (P-211), in place of a rule on where cleaning is allowed. A known limit is still to be repaired (P-180). Which rows a rung mends stands in `records.md`, "Reading the record", alone.
+- "What stays only with you is lost": the pointer to the report's items stands where the report is named.
+
+## Climb batch 46's landing, 2026-12-26
+
+From the record landing's list of the sentences that the landing made false (`explorations/compile-ladder/climb-batch-46/record-landing/owed.md`, C301 to C352, `entries-report.md`, "For the skill writer", and `diff.md`), and the orientation admission's "Outside the orientation" (`explorations/compile-ladder/climb-batch-46/orientation/admission.md`), by the skill writer. The admission admitted no entry, so `revival-changes.md` stays as it was.
+
+The numbers in the lines above, since this landing: F-321 is R-368. F-372, F-400 and F-490 are F-455. What a line cites F-83 for, the implicit strided subscript, is F-679's. `BuiltinPrimitiveRewriter`, `NamingCzar.fortressTypeForForeignJavaType` and `StaticNativeApp.javaFor` are gone: F-298 and F-666 say what stands in their place, and the lines below supersede each line above that rests on one of them.
+
+- `SKILL.md`, "The caches": a run compares the jars. F-673; F-629. What the build empties, cut. F-100.
+- `build-and-caches.md`: what `fortress run` compares and what it does not see. F-673; `runtimeSystem/ProgramParts.java`. The build empties no caches folder, and `library-build.sh` takes names away. F-100; F-589; P-211; `build.xml`, "The caches and the implementation"; `library-build.sh`, `others`. The symptoms of a skipped step, with the bootstrap stubs cut, since the run is refused without the library's jar. F-673; F-449. Supersedes, above, each line on the emptied caches, on the stamp in a caches folder and on the stubs.
+- `worktrees.md`: the two jars of a base build are of its present build, shown by the `.fingerprint` files. F-100; F-589; `seed-worktree.sh` and `library-build.sh`, which read the same line; seen in the main checkout's two folders. The script's exit 2, and the seeded build kept: `seed-worktree.sh`; F-404.
+- `tests-running.md`: the library in the tree's caches is an older build's after an edit of Java or Scala. F-100.
+- `compiler.md`, the term **distance stage**, and "The count stage": the checker goes on after an error. F-42; F-53; `StaticChecker.STAGES`; the headers of `checker-count/run.sh` and `distance/run.sh`. Supersedes, above, the lines on the order of the checker's stages.
+- `compiler.md`, "What each path has of its own": number natives cut, since both paths call the same helpers. F-32. The plan of a class. F-455; R-1464, fixed by `b8a0323de8`.
+- `compiler.md`, "What the compiled path cannot compile yet": varargs declarations, R-1086 and R-1228; `override`, R-1725, since R-1106 and R-1230 are fixed by `b8a0323de8`; the type assumption, R-1801, since R-1088 is fixed by `0336ea678e`. The messages: `CodeGen.java`, `OverloadSet.java`.
+- `compiler.md`, "Traps of the compiled path": two bullets cut. R-1056, fixed by `3bd6f4a7a1`; R-322 and R-526, fixed by `d53c2829b9`. The message 'A defect of the compiler, …', new. F-665; `compiler/TreeCheck.java`.
+- `compiler.md`, "What the code generator does": every component is initialized before `run()`. F-348; R-1797, fixed by `13c2345128`. The folder of `ManglingClassWriter`. F-521; F-670.
+- `compiler.md`, "Natives": the node, the one table, the refusals, and what the wrapper generator skips. F-298; F-666; F-308; F-106; R-368; R-1850; R-849, R-865 and R-885, fixed by `d51a5be512`; `compiler/NativeTypes.java`, `choose`; `nativeInterface/FortressMethodAdapter.java`, `unsayable`; `repository/ForeignJava.java`, `recurOnOpaqueClass`.
+- `interpreter.md`, "Natives": the table, a program's own type of a library type's name, the messages and the trap of `String`. F-666; F-322; R-846; R-877, fixed by `d51a5be512`. The last sentence on `import java`, cut: a binding makes none any more. F-298.
+- `library.md`, the bullet on `Index`: what the compiled run time does not know. F-278; R-1853.
+- `tests-writing.md`, "Writing an `XXX` test": two examples, since R-526 and R-1421 are closed.
+
+The cold read of these changes, 2026-12-26, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-46/skills/cold-read.md`):
+
+- `SKILL.md`, "The caches", and `build-and-caches.md`: a run compares each jar with the present build too, so "only with each other" was wrong. `ProgramParts.builds`; F-673.
+- `worktrees.md`: the check of the two jars as a command, tried in the main checkout on an entry of the present build (1) and on an older one (0). After the seeding, the jar's build and not its presence. F-100.
+- `tests-running.md`, "The two suites": the sentence on the tree's own caches, cut. The suites use private ones, and "Compiled tests" says it.
+- `compiler.md`, "The count stage": which errors are left out, and what each step needs. `FollowUps.scala`, its header; `StaticChecker.Stage`; F-42.
+- `compiler.md`, "Natives": the prelude's pairs, when a helper fits, and the most specific overload. `NativeTypes.java`, `PRELUDE`, `choose` and `Choice.under`. "Test a binding with `compile`", cut, since a compile against the one library accepts a string outside the package. R-1850. `interpreter.md`, "Natives": the choice among several, cut, since walk takes no helper's `Object`. `StaticNativeApp.carried`.
+- `library.md`: the line on a tuple of `Index` types stands in the list of what falls short, not among the decisions. R-1853.
+
+## Six places after climb batch 46, 2026-12-26
+
+The writer's first task of that day. The words are the skill writer's, and the code was read for each claim about it.
+
+- `tests-writing.md`, "Where a test goes, and how it passes": a new case goes into the file of its family. P-203. The curator, 2026-12-17: "write them into the same file as a family of cases" (`b426c6cb-4930`), and "that's the home where the new additions should go. And if they have stupid names currently, the files, then rename them" (`f5d0006d-f3a1`). That a program holds one refusal at load or one death: the same part, "A refusal at load". That a compiled test can hold several refusals: F-42, and the tests whose key reads `has 4 errors`. That an `XXX` test holds one defect: the same part, "How `XXX` works". That step 7's list follows a rename: `suite-compiled/run.sh`, `judge.py`. "Names, comments, citations" said "A new one goes beside its like", at the end of the part. That sentence, the bullet on `git grep` and the bullet on step 7 moved here. "Write `Name.fss`" and "in its folder", which sent the reader to a new file, are struck.
+- `records.md`, "Writing to the record", "What every report holds": the hand-over of a fact is four things in a few lines, in place of eight points. The curator, 2026-11-01: "we do not want to complicate the Fortress repo instructions on record keeping with special forms" (`ca7878aa-4676`); 2026-10-28: "kept deliberately minimal to keep worker's focus on coding task" (`c2511074-b44d`). Which things only the worker knows, and that its own doubt keeps no fact back: the coordinator, with `batch-roles/rung.md`, "What you write". The question of P-190 on a changed build is the record writer's (`batch-roles/record.md`, "The pass over FACTS").
+- `records.md`, "Timings and citations": a design that shows a small difference. `explorations/reviews/batch-46-review.md`, section 5; P-206. That other work can only add to a step is the skill writer's reason.
+- `gate.md`, "The suite on the compiled path": nobody declares that a program leaves the list. Commit `f65be402a1`; `suite-compiled/README.md`, "The step"; the headers of `run.sh` and `judge.py`. The 60 s of a run: `run.sh`.
+- `compiler.md`, "Before an edit": the type of a new node, F-665, `compiler/TreeCheck.java`; a new step of the check, F-42, `compiler/StaticChecker.java`. "What the code generator does": `CodeGen.compile`, F-640, `codegen/Wanted.java`; the second place of a member's spelling, `LinkCheck.stamped`, `CodeGenClassWriter.visitCGMethod`, rung R's rule in `climb-batch-46/RECORD.md`. "The runtime": F-670, `RunTimeAloneJUTest`.
+- `compiler.md`, "The checker's time": the target. P-212.
+
+The cold read of these changes, 2026-12-26, its fourteen flags upheld by the coordinator, who decided 1 to 5, 7 and 12:
+
+- `tests-writing.md`, "Where a test goes, and how it passes": the family is looked for in the folders of the path that the case asks. A case that runs only under walk is a defect of the compiled path. P-209; P-59 for the one difference. Only the file that takes the case is renamed. "A test of the team's that turns red": the reason for a program that a change made fail on purpose, moved from `gate.md`.
+- `gate.md`, "The suite on the compiled path": what happens to a listed program, in one order. `suite-compiled/judge.py`, its header and `main`. The same day: a promoted `XXX` test that fails is red like any other listed program, and LEAVES is struck, as in `judge.py` (`30a91456d7`). The curator, 2026-12-23: "do we really need to plan losses declared? [...] The whole reasoning is there, so the judge can just read it. We do not need to declare it somehow up front." (`95bddde2`), and "I don't want the planned losses to be declared" (`f2228c72`). That the failure is a changed verdict, since the program stood on the list because it passed compiled: the coordinator.
+- `records.md`: the measurement begins with its case, and its story and the benchmark suite are cut. The changed build stands once, in "Say how far a fact reaches". A wrong entry is named in the "For FACTS" item.
+- `compiler.md`: which nodes get a type, by the stages of `TreeCheck`; what `Wanted.ANY` is, by `Wanted.java`; the target claims no more than P-212.
+
+## Committing and pushing, 2026-12-28
+
+The study with the curator's words: `explorations/coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md`.
+
+- `committing.md`, the opening: whoever makes a thing commits it and pushes it at once. The curator, `f8677d2d-b2a7`, `fe12b7c5-44f5`, `4054ddb5-b112`, and on 2026-11-24, as the coordinator's task quotes it, "that they should be committing themselves". That the brief says whether to commit was the coordinator's (`af7e3aca93`).
+- `committing.md`, "Pushing", `main`: a push takes along what others committed. The coordinator, from the curator's `6c3cf471-a14d`, "Why should push be a problem? We are pushing all the time.", said after a push that had taken a batch's merged pieces along. The look at `git log origin/main..main`, and the wait for another's commit, were the coordinator's (`45570dc0a4`). The merge when GitHub is ahead: the coordinator's task.
+- `SKILL.md`, "What stays only with you is lost" and "Touch only what you made": "as far as your brief lets you" and "push the commits that you made" are struck. As the two lines above.
+- `SKILL.md`, the term "gate": a climb batch's merged tree is on `main` before its gate has run, and has landed after it. The coordinator's task.
+
+## The way to `records.md`, 2026-12-28
+
+- `SKILL.md`, "The record", and the first line of the list in "The parts": whoever uses the record reads `records.md` first. The study of the ledger's gaps: the curator, `b4654ac0-e4b9`. The question, `739a885a-bce2` by `COUNT.md`: "Why didn't it auto load? Failure of the router after the principled rewrite?" The count: `explorations/coordinator/process-engineering/skill-principles/evidence/router-2026-12-28/COUNT.md`, 75 % of the agents that used the ledger before 25 December, 52 % since. The reviewer in the example is the one of its "The occasion". Struck: "`references/records.md` lists its queries", which let the part look like a list of commands. The line of the list stood last and began with the report. The places are the skill writer's. The words of the rule in bold and of the list's line are the coordinator's, after the cold read.
+
+## The gap ledger by the curator's words, 2026-12-28
+
+The study with all the messages: `explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/how-the-ledger-came-about.md`. The IDs are the curator's messages, as the coordinator's task and that study quote them.
+
+- `records.md`, "The gap ledger", the definition: the coordinator's draft from the study's conclusion, worded by the skill writer. It is no sentence of the curator's. Its grounds: the specification first, and both paths, `b5da01fe-dae9`, P-209; what the team built on purpose, `78215e26-488f`; the open conflict, `bdebe40e-5a6f`; each gap that the work meets, `d0e7a0da-0ec2`, and no search for more, `caf57d79-d642`; the bug report with its test, `23028b9a-9248`; whoever next edits the file repairs it, `10c1b14a-8cc2`, `c7bf1876-9895`, P-180. That the silence of all sources is a gap too, that a source can speak against what the team built, and that a run shows the gap: the coordinator, after the cold read. "Unless it is repaired at once": the skill writer, from the first of the three ways to record a defect. The rows that hold no gap: the ledger's template, and `ON_PURPOSE` in `ledger.py`.
+- `SKILL.md`, "The record" and "When to explore", and `revival-changes.md`, the paragraph on a ledger row: brought in line with the definition.
+- `tests-writing.md`, "How a defect is recorded" and "Promoting an `XXX` test", and `records.md`, the report's item "Defects": a deferred defect has its test and its row. `d0e7a0da-0ec2`, `23028b9a-9248`. The row was left out of the list of 19 September (`a0fcf0a966`), and its absence was stated as normal on 25 December (`91fccf8516`).
+- `tests-writing.md`, "How a defect is recorded": ask first whether the team meant it. `78215e26-488f`, on R-932. The question for the finder: the coordinator.
+- `records.md`, "Reading the record": the query takes `--open` and `--all`, since the tool prints ten rows without the second. That a batch's change mends such rows stands in the role's file, `rung-new.md`, and no longer here. The coordinator's task.
+- `records.md`, "The gap ledger": the status `POSITIVE-VERIFIED` gone from the sentence on rows that hold no gap and from the list of statuses, since the curator had the rows closed that only say that something works ("Close the 114 rows that only say something works", 28 December; before it `a42361ed-7281` and `db1993b9-c261`). The clone that closed them made the two edits, and no skill writer.
+
+## The test of a repaired gap, 2026-12-29
+
+- `records.md`, "The gap ledger", the definition, and `tests-writing.md`, "How a defect is recorded", the opening and the first way: a gap that a run has shown leaves its test for good, also when it is repaired at once and never has a row. The curator, `4a814875-fdac`: "Here we still need a reproducer test, even if we file no row in the ledger. So that we build a safety net that ensures the issue does not come back." The words "unless it is repaired at once" are gone. That the program is seen to fail before the repair: P-102. The file of its family: P-203. The role file `rung-new.md`, step 6, which asked for a test only of a defect that is not mended, is brought in line: the skill writer.
+- The same two places, after the cold read: the row is for a gap that the work leaves open, the test for a gap that a program can show, and "Ask first whether the team meant it" stands before the mending. The coordinator.
+- `tests-writing.md`, "The order": the edit before which the failing run ends is the one that repairs the defect. The coordinator, after the cold read.
+- `records.md`, the report's item "Defects": the ledger row only if the defect stays. The skill writer's proposal, taken by the coordinator.
+
+## A generic function as a value, 2026-12-29
+
+The coordinator's correction after `d9a6427cb1`, with a run of each program on that commit.
+
+- `interpreter.md`, "How walk evaluates a program": an object's field declared with an arrow type receives the instance, and only a declared arrow return type keeps the generic value. R-1176, fixed by `7ae58b5ef`; `ProjectFortress/tests/GenericFunctionAssignedWalk.fss`, `Holder.f` and `Holder.g`; R-1036. Supersedes, above, the three lines on the field's departure, of which two name R-1176.
+- `compiler.md`, "Traps of the compiled path": `p(count)` for `p(x: Any)` compiles and runs, though the specification makes the reference a static error. R-1012; F-365; `compiler_tests/GenericFunctionAsValueAnyCompiled.test`.
+- `interpreter.md`, the same section: the checker refuses a reference that no arrow type receives, "or is to refuse it", since it accepts one at `Any` and at a type parameter. R-1012; F-367. The skill writer.
+
+## The parts of a divided row, 2026-12-30
+
+- `records.md`, "Writing to the record": the reproducer is run before a row enters the ledger, by `split` as by `add`; it held only for a draft row before. The coordinator. The case: R-1176 (`057219b7f6`) and R-1179 (`e0864b6fac`), split off on 2 December, repaired before by `7ae58b5efe` (30 November) and `a26e74f5c8` (9 November). A part whose gap is gone gets no line: the skill writer, from `ledger.py`, `cmd_split` and `write_split`.
+- The same places, after the cold read: a run of the same code is enough; the program of a part stays, whatever it shows; with one gap left, `rewrite`; a text that cites the row for a gap that is gone is corrected. The coordinator. That it is corrected after the split: the skill writer, since `split` refuses a repoint file that does not match the citations that it finds (`cmd_split`).
+
+## Who decides what, 2026-12-31
+
+The IDs are the curator's messages, as the coordinator's task quotes them. The wording is the coordinator's reading of his words, written by the skill writer.
+
+- `interpreter.md`, "The model's text stays": a line of the model that still has to change, and then reads as well as before, is changed, and the curator reviews it later; one that would read worse or run slower is a decision not taken. `9540c681-87a1` (the notation stays), `148c2212-db8b` ("reversible things I can review later"), `42d5d100-f3c3` (speed and readability come to the curator), `594a796e-9a80` (the loaders; whether it covers every line of the model is open). It replaces the diff before the change is built. P-87 is corrected in the same way (`dd123a8ca2`).
+- `exploring.md`, "The choices that are yours", the second condition: the model program reads no worse and runs no slower. As the line above. "As far as you can see", since a worker's own work times nothing: the coordinator, after the cold read.
+- `exploring.md`, the same section, and `SKILL.md`, "When to explore": a conflict is weighed by all the sources, and if they leave one answer, the worker takes it. `1a598c8b-512e`, `244700cc-97b1`. Also where it binds others, so that the four conditions are for a choice on which the sources say nothing: the coordinator, after the cold read. Two answers, and what cannot be undone: `batch-roles/every-role.md`, "What you may decide"; the second proposed by the skill writer, taken by the coordinator.

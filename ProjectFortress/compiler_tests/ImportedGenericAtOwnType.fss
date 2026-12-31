@@ -1,0 +1,41 @@
+(* A generic declaration of another component, called, passed as a value or inherited at a type that this program declares: the instance has this program's type, whichever component declares the generic. *)
+component ImportedGenericAtOwnType
+import ImportedGenericAtOwnTypeApi.{...}
+export Executable
+
+trait Mark end
+
+object Own(n: ZZ32) extends Mark end
+
+object Inherits extends Base[\Own\]
+    m(x: ZZ32): String = "own ZZ32"
+end
+
+object InheritsMark extends Base[\Mark\]
+    m(x: Own): String = "own Own"
+end
+
+object Other extends Mark end
+
+run(): () = do
+    assert(cell[\Own\](Own(1)).held.n, 1, "a call that writes the type, whose result's type has it")
+    assert(same[\Own\](Own(2)).n, 2, "a call that writes the type")
+    assert(same(Own(3)).n, 3, "a call that infers it")
+    f: Own -> Cell[\Own\] = cell[\Own\]
+    assert(f(Own(4)).held.n, 4, "the function as a value")
+    g: (Own, Any) -> String = pick[\Own\]
+    assert(g(Own(5), 1), "ZZ32", "an overloaded function as a value, the more specific")
+    assert(g(Own(5), "s"), "Any", "an overloaded function as a value, the less specific")
+    assert(pick[\Own\](Own(6), 2), "ZZ32", "a call of the overloaded function")
+    h = same[\(Own, ZZ32) -> ZZ32\](fn (o: Own, z: ZZ32): ZZ32 => o.n + z)
+    assert(h(Own(7), 1), 8, "the type inside an arrow type")
+    assert(Inherits.m(Own(8)), "inherited", "a method that is inherited at the type")
+    assert(Inherits.m(8), "own ZZ32", "the method beside it")
+    b: Base[\Mark\] = InheritsMark
+    assert(b.m(Own(9)), "own Own", "the more specific of a type below")
+    assert(b.m(Other), "inherited", "the inherited one")
+    assert((Inherits asif Base[\Own\]).m(Own(10)), "inherited", "the trait's own body, by a type assumption")
+    println("PASS")
+end
+
+end

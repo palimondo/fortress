@@ -1,0 +1,18 @@
+== records.md, text "old", 2026-12-06T23:34 to 2026-12-25T01:52; one Opus version, not told by the brief
+  batch agents and single workers              135 of 221, 61 % [55, 67]
+    of these, those that used the ledger       129 of 173, 75 % [68, 80]
+    of these, those that wrote the ledger      53 of 58, 91 % [81, 96]
+    rungs of a batch                           26 of 26, 100 % [87, 100]
+    skeptics of a batch                        16 of 23, 70 % [49, 84]
+    workers outside a batch                    76 of 148, 51 % [43, 59]
+  agents of the record workflows               14 of 40, 35 % [22, 50]
+  Fable, not told                              18 of 29, 62 % [44, 77]
+== records.md, text "new", 2026-12-25T02:05 to 2026-12-28T18:42; one Opus version, not told by the brief
+  batch agents and single workers              25 of 55, 45 % [33, 58]
+    of these, those that used the ledger       22 of 42, 52 % [38, 67]
+    of these, those that wrote the ledger      8 of 9, 89 % [56, 98]
+    rungs of a batch                           9 of 9, 100 % [70, 100]
+    skeptics of a batch                        4 of 9, 44 % [19, 73]
+    workers outside a batch                    7 of 23, 30 % [16, 51]
+  agents of the record workflows               9 of 44, 20 % [11, 35]
+  Fable, not told                              2 of 4, 50 % [15, 85]

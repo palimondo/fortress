@@ -1,0 +1,5 @@
+# Two generic methods of a type that differ in a bound, beside an inherited one with a wider bound and the first one's result: a call at the first one's bound runs the one with the narrowest bound around the argument.
+tests=GenericMethodBoundsBesideInherited
+link
+run
+run_out_contains=PASS

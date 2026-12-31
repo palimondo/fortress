@@ -1,0 +1,17 @@
+(* Two traits of two components each have a method secret() that their apis do not declare; an object of a third component that extends both answers each component by its trait's own method. *)
+component UnexportedSameName
+import UnexportedShape.{...}
+import UnexportedColour.{...}
+export Executable
+
+object Both extends { Shape, Colour } end
+
+run(): () = do
+    println(describeShape(Both))
+    println(describeColour(Both))
+    assert(describeShape(Both), "a shape", "the trait listed first")
+    assert(describeColour(Both), "a colour", "the trait listed second")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,52 @@
+episode: R-932, a design of the team's repaired as a defect
+when: 2026-11-30 to 2026-12-28
+matter: >-
+  The library's native arrays, the lowest arrays under vectors and lists, read
+  and write without checking the index. The team left the check out on purpose,
+  since the library above checks, and speed rests on these arrays. A wrong
+  index gives a raw Java exception.
+wrong: >-
+  On 8 November a worker compared them with a vector, filed the difference as a
+  defect and wrote its own repair into the row. Climb batch 37 landed that
+  repair, a check at each access, on 30 November. The curator saw it in the
+  list of what had landed. The coordinator defended the check, and told to
+  remove it, had a worker build a second one in the store under the arrays.
+why: >-
+  By the post-mortem, five agents read the row before the landing, and each
+  took the repair that it named as the task. No brief asked whether the team
+  meant the behaviour. The row had the status of a confirmed defect although
+  the specification is silent, against the ledger's own rule, as 76 open rows
+  then had. The decision that defects are repaired as the work goes made the
+  matter look settled. The coordinator read the row itself only after its third
+  answer, and in each answer took the raw exception for a fault.
+done: >-
+  The check, its test and its entry in FACTS were taken out, and R-932 and its
+  twin R-939 retired. The batch's other repairs were audited: R-824 stayed
+  unsettled, and R-1006 proved to follow the team's later word. The question
+  went into the rules for sorting FACTS on 3 December, and into the worker
+  skill and the head of the ledger only on 28 December, with this case as the
+  example.
+worked: >-
+  Where the question was asked it could be answered: the review of the batch's
+  second run traced 26 repairs to the authors of the lines and found one
+  against an earlier word of the team's and none against its last. For the
+  worker skill nothing shows it yet, since no batch has run.
+open: >-
+  The curator's ruling stands only in the ledger row, not among the decisions.
+  In three cases the library hands such an array to a program, which then has
+  no check before its own index. No run of R-824 on the team's code is on file.
+from:
+  matter: 78215e26-488f.4,5
+  wrong: 25fab124-1b94.1 2c0db7dc-b15b.2 85c858d3-1527.3 c598f068-197b.1
+  why: 246f3753-2833.2,3 7d7bd79c-f6c2.1
+  done: 44af7d2e-4fbd.1 e81baed1-fd6e.1 b5909d29-5ed3.1
+  worked: d516b249-fc13.4
+  open: 246f3753-2833.9,10
+commits: >-
+  b465ba04ab the check, a2fdc0b4be its removal, 50783cea9b rows retired,
+  588160287c the rule for sorting FACTS, ee673777c7 the rule in the skill
+docs: >-
+  coordinator/postmortem-2026-11-30-row-932/REPORT.md,
+  reviews/batch-37b-review.md
+phases: 73
+kind: a design taken for a defect, a question that no stage asked

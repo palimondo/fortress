@@ -15,6 +15,7 @@ import com.sun.fortress.compiler.index._
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.nodes_util.NumeralNumbers
 import com.sun.fortress.nodes_util.SizeConditions
+import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.exceptions.CompilerError
 import com.sun.fortress.exceptions.InterpreterBug.bug
@@ -308,32 +309,19 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /**
-   * Whether the coercion's where clause holds at its own static arguments
-   * and at the static arguments of its type, the target's: each size
-   * condition, as v < 256 or v < 2^(2^b), decided exactly where its sizes
-   * are numerals (SizeConditions), refused where it is still not computed
-   * there; a condition still open holds only where a where clause around
-   * the coercion states it alike (the design's decision 2). Any other
-   * constraint is left to the checks that read it.
+   * Whether each size condition of the coercion's where clause, as v < 256
+   * or v < 2^(2^b), is met at the coercion's own static arguments and at
+   * those of its type, the target's (SizeConditions.Sizes.standing). Any
+   * other constraint is left to the checks that read it.
    */
   def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
     val header = c.ast.getHeader
-    val all = toListFromImmutable(header.getStaticParams)
-    val own = all.filter(!_.isLifted)
-    if (own.size != sargs.size) return true
-    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
-    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
-    if (SizeConditions.firstFalse(header.getWhereClause, vals) != null) return false
-    val exprs = new java.util.HashMap[String, IntExpr]()
-    (all.filter(_.isLifted).zip(target) ++ own.zip(sargs)).foreach {
-      case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e)
-      case _ =>
-    }
-    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
-      !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
-      { analyzer.traits.readContext() // the conditions are the kind environment's
-        analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs))) }
-    }
+    val (lifted, own) = toListFromImmutable(header.getStaticParams).partition(_.isLifted)
+    lazy val sizes = new SizeConditions.Sizes().bind(toJavaList(lifted), toJavaList(target)).
+                                                bind(toJavaList(own), toJavaList(sargs))
+    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).
+      filter(SizeConditions.isCondition).
+      forall(k => sizes.standing(k, () => toJavaList(analyzer.env.conditions)) == SizeConditions.Standing.MET)
   }
 
   /** Determines if T ~~> U and possibly builds a coercion. */
@@ -416,16 +404,13 @@ class CoercionOracle(traits: TraitTable,
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
     // ones, as the lifted args are given in U.
-    // The coercions are taken in the order of their declarations' places,
-    // file then line then column, not in that of a hashed set (P-181).
+    // The coercions are taken in the order of their declarations' places
+    // (Span.comparePlaces), not in that of a hashed set (P-181).
     // They are found once for the two types, for the question whether T
     // coerces to U and for the coercion that is built then.
     val liftedSargs = toListFromImmutable(u.getArgs)
-    def place(c: Coercion) = {
-      val s = NU.getSpan(c.ast)
-      (s.getFileName, s.getBegin.getLine, s.getBegin.column)
-    }
-    lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+    lazy val allLiftedCoercions = getCoercionsTo(u).toList.
+      sortWith((c, d) => Span.comparePlaces(NU.getSpan(c._1.ast), NU.getSpan(d._1.ast)) < 0)
     val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u),
         cs => analyzer.wellFormed(cs.flatMap(_._3))) {
       allLiftedCoercions flatMap { liftedCoercion =>

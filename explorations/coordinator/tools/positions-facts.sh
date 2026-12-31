@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Print the FACTS.md entries that POSITIONS.md cites, in the order of their numbers: each whole, in the parts of facts-extract.sh, or with --titles only each opening, and with --boot the coordinator's first read at a boot, before POSITIONS.md whole, so that the decisions are read with the claims that they rest on (the coordinator skill, "The boot").
+# Print FACTS.md for a boot of the coordinator, and for a batch's planner, in the two halves between which POSITIONS.md is read whole: first the entries on which a decision rests, whole, so that the decisions are read with their grounds in view; then every other entry by its bold opening (the coordinator skill, "The boot"). Also the cited entries in the order of their numbers, or their numbers or openings alone.
 #
 #   positions-facts.sh            part 1, with the size of the whole output and the numbers not found
 #   positions-facts.sh --part N   part N
 #   positions-facts.sh --list     only the cited numbers, one a line
 #   positions-facts.sh --titles   only each cited entry's number and bold opening, one a line
-#   positions-facts.sh --boot [--part N]
-#                                 the boot's read: every FACTS.md entry by its bold opening, section by section,
-#                                 and each entry that POSITIONS.md cites whole, in parts of at most 28000 bytes, which the Bash tool shows whole;
-#                                 part 1 (or N) with the number of parts
+#   positions-facts.sh --grounds [--part N]
+#                                 the first half: each entry that POSITIONS.md cites, whole, section by section
+#   positions-facts.sh --openings [--part N]
+#                                 the second half, after POSITIONS.md: every other entry by its bold opening, section by section
+#
+# Both halves come in parts of at most 28000 bytes, which the Bash tool shows whole; each part says how many there are.
 #
 # The numbers are every F-<n> that POSITIONS.md holds today, so the set follows the record with no list to keep.
 set -euo pipefail
@@ -21,19 +23,25 @@ if [[ "${1:-}" == "--list" ]]; then
 fi
 cd "$root"
 if [[ "${1:-}" == "--boot" ]]; then
-  part=1; [[ "${2:-}" == "--part" ]] && part="${3:?part number}"
+  echo "positions-facts: a boot reads in three steps: --grounds with all its parts, then POSITIONS.md whole, then --openings with all its parts" >&2
+  exit 2
+fi
+if [[ "${1:-}" == "--grounds" || "${1:-}" == "--openings" ]]; then
+  half="$1"; part=1; [[ "${2:-}" == "--part" ]] && part="${3:?part number}"
   printf '%s\n' "${nums[@]}" | python3 -c '
 import re, sys
-want = set(sys.stdin.read().split()); part = int(sys.argv[1])
-out, whole, opened = [], 0, 0
+want = set(sys.stdin.read().split()); half, part = sys.argv[1], int(sys.argv[2])
+grounds = half == "--grounds"
+out, count, head = [], 0, None
 for line in open("explorations/coordinator/FACTS.md", encoding="utf-8"):
     line = line.rstrip("\n")
     if line.startswith("## "):
-        out.append(""); out.append(line); continue
+        head = line; continue
     m = re.match(r"- (F-[0-9]+) (\*\*.+?\*\*)", line)
-    if not m: continue
-    if m.group(1) in want: out.append(line); whole += 1
-    else: out.append("- %s %s" % (m.group(1), m.group(2))); opened += 1
+    if not m or (m.group(1) in want) != grounds: continue
+    if head:  # a section without an entry in this half is left out
+        out += ["", head]; head = None
+    out.append(line if grounds else "- %s %s" % (m.group(1), m.group(2))); count += 1
 parts, cur, size = [], [], 0
 for l in out:
     b = len(l.encode()) + 1
@@ -42,10 +50,12 @@ for l in out:
 parts.append(cur)
 n = len(parts)
 if not 1 <= part <= n: sys.exit("no part %d of %d" % (part, n))
-print("positions-facts --boot: part %d of %d; %d entries whole (cited by POSITIONS), %d by their opening" % (part, n, whole, opened))
+what = "entries whole, those that POSITIONS cites" if grounds else "entries by their opening, those that POSITIONS does not cite"
+then = "then read POSITIONS.md whole, then --openings" if grounds else "that is all of FACTS"
+print("positions-facts %s: part %d of %d; %d %s" % (half, part, n, count, what))
 print("\n".join(parts[part-1]))
-print("positions-facts --boot: end of part %d of %d%s" % (part, n, "" if part == n else "; run it with --boot --part %d for the next" % (part+1)))
-' "$part"
+print("positions-facts %s: end of part %d of %d; %s" % (half, part, n, then if part == n else "run it with %s --part %d for the next" % (half, part+1)))
+' "$half" "$part"
   exit 0
 fi
 if [[ "${1:-}" == "--titles" ]]; then

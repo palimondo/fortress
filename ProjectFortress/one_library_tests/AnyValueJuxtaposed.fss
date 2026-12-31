@@ -1,0 +1,18 @@
+(* A value of type Any is no function, since its type is no arrow type: at the head of a juxtaposition it is an operand of the library's operator. *)
+component AnyValueJuxtaposed
+export Executable
+
+shown(v: Any): String = v "x"
+between(v: Any): String = "" v " and " v
+tight(v: Any): String = v("y")
+
+run(): () = do
+    assert(shown(3), "3x", "a loose juxtaposition")
+    assert(between(4), "4 and 4", "one of four elements")
+    assert(tight(5), "5y", "a tight juxtaposition")
+    colon(v: Any) = v ": "
+    assert(colon(6), "6: ", "in a local function")
+    println("PASS")
+end
+
+end

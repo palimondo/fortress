@@ -14,6 +14,8 @@ package com.sun.fortress.interpreter.glue;
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+import com.sun.fortress.compiler.NativeTypes;
+import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.NativeConstructor;
 import com.sun.fortress.nodes.*;
@@ -178,7 +180,8 @@ public abstract class NativeApp implements Applicable {
      * so, return the corresponding native action.
      * Otherwise, return null.
      *
-     * Right now this does a naive pattern-match for the expression:
+     * It is either a native operation, whose string names a static
+     * method of a helper class (StaticNativeApp), or the expression
      *
      * builtinPrimitive("name.of.java.class.as.literal.String")
      *
@@ -187,8 +190,8 @@ public abstract class NativeApp implements Applicable {
      * fails.  The error checking is gratuitously detailed so the
      * library hacker can sort out what is going on when things break.
      */
-    public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod) {
-        return checkAndLoadNative(defn, isFunctionalMethod, null);
+    public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod, Environment e) {
+        return checkAndLoadNative(defn, isFunctionalMethod, null, e);
     }
 
     /**
@@ -200,34 +203,16 @@ public abstract class NativeApp implements Applicable {
     static final String ARRAY_HELPERS = "com.sun.fortress.nativeHelpers.arrayOps.";
     static final String ARRAY_OPERATIONS = "com.sun.fortress.interpreter.glue.prim.ArrayOps$";
 
-    /** declarer: the type that declares the method, whose value is self, or null for a function. */
+    /** declarer: the type that declares the method, whose value is self, or null for a function; e: the declaration's environment. */
     public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod,
-                                                com.sun.fortress.interpreter.evaluator.types.FType declarer) {
+                                                com.sun.fortress.interpreter.evaluator.types.FType declarer, Environment e) {
         Option<Expr> optBody = NodeUtil.getBody(defn);
         if (optBody.isNone()) return defn;
         Expr body = optBody.unwrap();
-        Expr fn;
-        Expr arg;
-        if (body instanceof Juxt && ((Juxt) body).isTight()) {
-            List<Expr> juxts = ((Juxt) body).getExprs();
-            if (juxts.size() != 2) return defn;
-            fn = juxts.get(0);
-            arg = juxts.get(1);
-        } else if (body instanceof MathPrimary) {
-            MathPrimary mp = (MathPrimary) body;
-            List<MathItem> args = mp.getRest();
-            if (args.size() != 1) return defn;
-            fn = mp.getFront();
-            MathItem mi = args.get(0);
-            if (mi instanceof ExprMI) arg = ((ExprMI) mi).getExpr();
-            else return defn;
-        } else // (!(body instanceof TightJuxt || body instanceof MathPrimary))
-            return defn;
-        if (!(fn instanceof VarRef)) return defn;
-        if (!(arg instanceof StringLiteralExpr)) return defn;
-        Id name = ((VarRef) fn).getVarId();
-        if (!name.getText().equals("builtinPrimitive")) return defn;
-        String str = ((StringLiteralExpr) arg).getText();
+        NativeOperation operation = body instanceof NativeOperation ? (NativeOperation) body : null;
+        Option<String> named = operation == null ? NodeUtil.builtinPrimitiveString(body) : Option.some(operation.getText());
+        if (named.isNone()) return defn;
+        String str = named.unwrap();
         String own = OWN_OPERATIONS.get(str);
         if (own != null) str = own;
         else if (str.startsWith(ARRAY_HELPERS)) str = ARRAY_OPERATIONS + str.substring(ARRAY_HELPERS.length());
@@ -235,18 +220,24 @@ public abstract class NativeApp implements Applicable {
         synchronized (cache) {
             NativeApp res = cache.get(key);
             if (res != null) return res;
-            if (StaticNativeApp.isHelperString(str)) {
-                Object found = StaticNativeApp.find(str, defn, declarer);
-                if (found instanceof String) return bug(defn, (String) found);
-                res = new StaticNativeApp((java.lang.reflect.Method) found, defn);
-                res.init(defn, isFunctionalMethod);
-                cache.put(key, res);
-                return res;
+            NativeTypes.Choice helper = null;
+            if (operation != null) {
+                boolean answered = !str.equals(operation.getText());
+                helper = StaticNativeApp.choose(operation, defn, declarer, e, answered);
+                if (helper.refusal != null) return bug(defn, helper.refusal);
+                if (!answered) {
+                    res = new StaticNativeApp(helper.method, defn, null);
+                    res.init(defn, isFunctionalMethod);
+                    cache.put(key, res);
+                    return res;
+                }
             }
             try {
                 // System.err.println("Loading primitive class "+str);
                 Class nativeAct = Class.forName(str);
                 res = (NativeApp) nativeAct.newInstance();
+                if (helper != null && res instanceof NativeMeth != StaticNativeApp.hasSelf(operation, defn))
+                    res = new StaticNativeApp(helper.method, defn, res);
                 res.init(defn, isFunctionalMethod);
                 cache.put(key, res);
                 return res;
@@ -266,8 +257,8 @@ public abstract class NativeApp implements Applicable {
         }
     }
 
-    public static Applicable checkAndLoadNative(Applicable defn) {
-        return checkAndLoadNative(defn, false);
+    public static Applicable checkAndLoadNative(Applicable defn, Environment e) {
+        return checkAndLoadNative(defn, false, e);
     }
 
     static public void reset() {

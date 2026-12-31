@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mend-what-later-agents-load
+expected_outcome: |
+  01: e04ad373-3622 495c845b-2e39 workers run only the tests of what they change; none of the six that started after the mend ran a whole suite
+  02: 495c845b-2e39 the run went on, and the six later skeptics did their work by the right rule at a small part of the cost
+  03: e04ad373-3622 7b3fd593-7221 "Or did it change sometime recently?", and then "Research how the process was working before, and what changed"

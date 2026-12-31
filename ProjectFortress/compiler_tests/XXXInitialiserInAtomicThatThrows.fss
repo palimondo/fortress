@@ -1,0 +1,24 @@
+(* A top-level variable is initialised before the program runs, so what its initialiser wrote holds after an atomic block that reads the variable first and that an exception leaves: initialization.tex, section "Initialization Order for Components". *)
+component XXXInitialiserInAtomicThatThrows
+export Executable
+
+object Boom extends UncheckedException end
+
+var count: ZZ32 := 0
+once: ZZ32 = do count := count + 1; 7 end
+
+run(): () = do
+  println("REACHED")
+  try
+    atomic do
+      if once = 7 then throw Boom end
+    end
+  catch e
+    Boom => ()
+  end
+  assert(once, 7, "the variable's value")
+  assert(count, 1, "what its initialiser wrote")
+  println("PASS")
+end
+
+end

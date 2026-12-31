@@ -4,7 +4,7 @@ import java.lang.invoke.MethodHandle;
 
 /**
  * The names of the compiled library's classes that the run time reaches by name, for the
- * library that the compiled path reads (WellKnownNames.compiledPathUsesOneLibrary).  This is
+ * library that the compiled path reads (ProjectProperties.compiledPathUsesOneLibrary).  This is
  * the first set's copy, for the compiler's prelude; the second set, in ProjectFortress/src-one,
  * which the class path puts first where the one library is selected, has the one library's.
  *
@@ -17,7 +17,7 @@ public final class LibraryNames {
     private LibraryNames() {}
 
     /** Whether this JVM's compiled path reads the one library, the interpreter's. */
-    static final boolean ONE_LIBRARY = com.sun.fortress.compiler.WellKnownNames.compiledPathUsesOneLibrary;
+    static final boolean ONE_LIBRARY = com.sun.fortress.repository.ProjectProperties.compiledPathUsesOneLibrary;
 
     /** The component of the compiler's prelude that declares the seven number objects. */
     private static final String PRELUDE_CLASS_PREFIX = "fortress.CompilerBuiltin$";

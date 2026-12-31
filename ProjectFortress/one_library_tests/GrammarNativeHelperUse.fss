@@ -1,0 +1,13 @@
+(* A program that imports a grammar binds its own function to a native helper, as a program without one does. *)
+component GrammarNativeHelperUse
+import GrammarNativeHelper.{...}
+export Executable
+
+negated(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+
+run(): () = do
+    assert(twicev⦇ negated(4) ⦈, -8, "the template's sum of two calls of the native function")
+    println("PASS")
+end
+
+end

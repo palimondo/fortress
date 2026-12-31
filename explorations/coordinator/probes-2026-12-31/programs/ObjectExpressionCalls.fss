@@ -1,0 +1,13 @@
+component ObjectExpressionCalls
+export Executable
+
+trait Speaker abstract say(): String end
+
+run(): () = do
+  s: Speaker = object extends Speaker
+    word(): String = "hello"
+    say(): String = word()
+  end
+  println("say  " s.say())
+end
+end

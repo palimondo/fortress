@@ -1,0 +1,29 @@
+component SkMetO
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+inTuple(k: ZZ32): String = typecase (if k = 1 then Sq else Ci end, k) of
+    q: (Object, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+inTupleAny(k: ZZ32): String = typecase (if k = 1 then Sq else Ci end, k) of
+    q: (Any, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+ofTrait(a: Shape, k: ZZ32): String = typecase (a, k) of
+    q: (Object, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+run(): () = do
+    println(ofTrait(Sq, 1))
+    println(inTuple(1) || inTuple(2))
+    println(inTupleAny(1) || inTupleAny(2))
+end
+end

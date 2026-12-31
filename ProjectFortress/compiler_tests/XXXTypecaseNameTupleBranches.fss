@@ -1,19 +1,10 @@
-(* Two names can be bound to an expression whose results are tuples that hold the name of a typecase clause at a trait beside the selector's type, as to one whose clause lies below it (typecase.tex, section "Typecase Expressions"; inference.tex, "A Numeral Whose Conversions Tie"). *)
+(* Two names can be bound to a conditional whose branches are tuples that hold the name of a typecase clause at a trait beside the selector's type, as to one whose clause lies below it (typecase.tex, section "Typecase Expressions"; inference.tex, "A Numeral Whose Conversions Tie"). *)
 component XXXTypecaseNameTupleBranches
 export Executable
 
 trait Named end
 trait Marked end
 object Both extends {Named, Marked} end
-object Odd extends UncheckedException end
-
-ofTypecase(a: Named): ZZ32 = do
-    (q, n) = typecase a of
-        m: Marked => (m, 4)
-        else => throw Odd
-      end
-    n
-  end
 
 inBranches(a: Named, k: ZZ32): ZZ32 = typecase a of
     m: Marked => do
@@ -24,7 +15,6 @@ inBranches(a: Named, k: ZZ32): ZZ32 = typecase a of
   end
 
 run(): () = do
-    assert(ofTypecase(Both), 4, "a clause's name in the tuple of its clause, beside a throw")
     assert(inBranches(Both, 1), 7, "a clause's name in the branches of an if")
     println("PASS")
 end

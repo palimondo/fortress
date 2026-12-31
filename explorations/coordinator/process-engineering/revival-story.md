@@ -28,7 +28,7 @@ The words below have one meaning on this page. Skim them if a term is new to you
 - **microGPT**: Karpathy's small GPT, in three Fortress programs.
 - **microGPT's slice**: Part of the switch-over that microGPT needs.
 - **native binding**: Library function whose body is Java code.
-- **phase**: One of the six parts of the curator's plan, which can run at the same time.
+- **phase**: One of the seven parts of the curator's plan, which can run at the same time.
 - **quick check**: Short run of microGPT's programs, under the interpreter and compiled.
 - **reading**: One of several interpretations of a rule.
 - **record**: Project's notes.
@@ -86,14 +86,15 @@ An agent marks each changed passage of the specification with a box headed "Revi
 
 Fortress code comes in components. A component is a file of code that implements apis, its interfaces, and imports the apis that it uses. The library's core is the components that a program imports by default, and the components that those import. Every program that the interpreter runs loads the core, and so will every compiled program once the compiler uses the library.
 
-On 26 September the curator approved a plan of six phases. Phases 1 and 2 carried out work that he had already decided. The other four, as the plan now gives them:
+On 26 September the curator approved a plan of six phases. Phases 1 and 2 carried out work that he had already decided. The others, as the plan gives them since 29 December, when he made the consolidation a phase of its own:
 
 3. The checker reports no error on the library's core.
 4. The switch-over, the step at which the compiler starts to use the library and its own library is deleted, and the work it needs first.
 5. microGPT compiles. This needs its static types, and the end of the code generator's gaps on its path. The code generator is the part of the compiler that writes bytecode, and a gap is something missing or broken. Phase 5 also takes on the team's open problem: the compiler will instantiate generic code at run time by the POPL 2019 paper's rule.
-6. microGPT runs fast, with unboxed numbers and arrays, measured against the plain Java version.
+6. The consolidation: fewer bugs, and simpler code in the compiler, before the work on speed starts.
+7. microGPT runs fast, with unboxed numbers and arrays, measured against the plain Java version.
 
-The phases began as a sequence. Since 17 November they overlap: one batch can carry work of phases 4, 5 and 6, and a phase is done when its goal is reached, even while some of its tasks ride later batches.
+The phases began as a sequence. Since 17 November they overlap: one batch can carry work of several phases, and a phase is done when its goal is reached, even while some of its tasks ride later batches.
 
 A native binding, the subject of much of phase 4, is a library function whose body is Java code.
 
@@ -126,19 +127,19 @@ A reading is one interpretation of a rule where the specification's text allows 
 
 ## 4. Where it stands
 
-A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41.
+A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41, and in its phases on 29 December.
 
 <!-- stand:begin -->
-**Where it stands, at the landing of batch 42d on 22 December 2026**
+**Where it stands, at the landing of batch 46 on 26 December 2026**
 
-- **Phase:** 6 of 6, microGPT fast, is active; so is 4, the switch-over, finished in spirit, its last steps riding phase 6's batches; phases 1 to 3 and 5 are done. Since 17 November one batch can carry work of phases 4, 5 and 6.
+- **Phase:** 6 of 7, the consolidation, is active, fewer bugs before the optimization work starts; so is 4, the switch-over, finished in spirit, its last steps riding the batches of phases 6 and 7; phases 1 to 3 and 5 are done; phase 7 is still to come.
 - **Checker count:** 0.
 - **Distance:** 0, under one reading that landed at its default (section 5, phase 3).
 - **Native bindings that both implementations can call:** 402 of 430.
 - **microGPT under the interpreter:** the flat program, the APL program and the Fable form of C5 pass the quick check.
 - **microGPT on the compiler:** compiled against the library, the flat program, the APL program and the Fable form of C5 pass the quick check.
-- **Speed:** compiled, a training step takes 10.81 ms for the flat program and 10.05 ms for C5 at one thread, against 0.113 ms in plain Java: about 96 and 89 times as long, measured at batch 41.
-- **Next:** no batch is planned yet; the next is a fixed list of rungs from the list for the next planning, once the curator launches it.
+- **Speed:** compiled, a training step takes 10.12 ms for the flat program and 8.96 ms for C5 at one thread, against 0.113 ms in plain Java: about 90 and 79 times as long, measured at batch 46.
+- **Next:** no batch is planned yet.
 <!-- stand:end -->
 
 ## 5. What happened
@@ -220,7 +221,7 @@ On 17 November the curator chose the order of the rest: microGPT's slice first. 
 
 Since 23 November each batch also fixes, beside its main work, the defects that make the two implementations behave differently or depart from the specification. Batches 35 and 35b did only that.
 
-The plain Java version of microGPT, the yardstick of phase 6, is written. It passes the flat program's checks and takes about 0.1 ms a training step, on a model twice as wide as the first port's. On 23 November microGPT itself didn't compile yet: against the library the checker still found errors in the flat program, most of them in the types of its arrays, which was phase 5's work.
+The plain Java version of microGPT, the yardstick of phase 7, is written. It passes the flat program's checks and takes about 0.1 ms a training step, on a model twice as wide as the first port's. On 23 November microGPT itself didn't compile yet: against the library the checker still found errors in the flat program, most of them in the types of its arrays, which was phase 5's work.
 
 ### Phases 4 and 5 together, 24 November to 12 December: microGPT compiles, 14 batches
 
@@ -230,13 +231,19 @@ Two decisions of the curator shaped the model itself. On 8 December he asked for
 
 On 12 December batch 41 reached phase 5's goal. Compiled against the library, the three programs pass their quick checks, 7 of 7 each, and the flat and the APL program their full checks, 40 of 40. Since then every landing runs the quick checks compiled too. It was also the milestone that would have ended the switch-over, so the curator counts phase 4 as finished in spirit, though not in letter. What remains of it rides the next batches as filler: carrying the better designs of the compiler's own library into the library, moving the compiler's tests onto the library, making the library the compiler's default, and last, deleting the compiler's own library.
 
-### Phase 6, from 13 December: making it fast
+### 13 December: how microGPT gets fast
 
 Timed first on batch 40b's tree, a compiled training step took about 150 to 200 times the plain Java step. After batch 41 a steady step takes 10.81 ms for the flat program and 10.05 ms for C5 at one thread, against 0.113 ms in plain Java: about 96 and 89 times as long. Four threads are slower than one.
 
-Compiled code still makes an object, a box, for most numbers, and reaches each array element through the library's objects; a profile of the step before batch 41 put about a third of its time there. On 12 and 13 December the curator decided how phase 6 removes this and stays general. No library function gets a fast path of its own. The compiler owns each value's representation, chosen by its type from one table: a built-in number is its bare JVM value, a value object of the program's own whose fields all have such representations is those values laid out flat, and an array's elements follow their type. The test is a complex number that a program declares itself, `CC64`, which must run as the built-in numbers run.
+Compiled code still makes an object, a box, for most numbers, and reaches each array element through the library's objects; a profile of the step before batch 41 put about a third of its time there. On 12 and 13 December the curator decided how the work on speed, phase 7 today, removes this and stays general. No library function gets a fast path of its own. The compiler owns each value's representation, chosen by its type from one table: a built-in number is its bare JVM value, a value object of the program's own whose fields all have such representations is those values laid out flat, and an array's elements follow their type. The test is a complex number that a program declares itself, `CC64`, which must run as the built-in numbers run.
 
 The design and its table of tasks landed on 13 and 14 December: about 30 to 37 tasks, in at most ten batches, the arithmetic first and then the arrays. No batch of it has run yet.
+
+### Phase 6, from 18 December: the consolidation, 9 batches
+
+On 18 December the curator put the clean-up before the work on speed. Batches 42 to 46 did it, in nine landings. They mended programs that gave a wrong answer, died or were wrongly refused, in both implementations. And where the compiler took one decision in several places, they made it one place, so that later work can build on it.
+
+On 29 December he made this a phase of its own, between microGPT compiling and microGPT running fast. Its aim is fewer bugs before the work on speed starts. The gap ledger, the project's list of known gaps, held 625 open ones that day.
 
 ## 6. The changes by area
 

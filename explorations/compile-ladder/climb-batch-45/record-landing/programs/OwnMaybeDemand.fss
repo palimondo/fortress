@@ -1,0 +1,10 @@
+(* A type that an api of the program declares under the name of a library's type, imported with nothing left out of the library's import. *)
+component OwnMaybeDemand
+import MaybeApi.{...}
+export Executable
+
+object Yes extends Maybe end
+
+run(): () = println(Yes.sure())
+
+end

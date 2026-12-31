@@ -1,0 +1,61 @@
+(* Values of a union type, one and several, at a number, an object, a trait and Any. *)
+component ArgumentsAtUnions
+export Executable
+trait Shape comprises { Sq, Ci } end
+object Sq extends Shape end
+object Ci extends Shape end
+object Wide(k: ZZ32) end
+trait Holder[\T\]
+  give(): T
+end
+object Wheld extends Holder[\Wide\]
+  give(): Wide = Wide(8)
+end
+num1(a: Number): ZZ32 = 1
+num2(a: Number, b: Number): ZZ32 = 2
+obj2(a: Object, b: Object): ZZ32 = 3
+shape2(a: Shape, b: Shape): ZZ32 = 4
+any2(a: Any, b: Any): ZZ32 = 5
+wide2(a: Wide, b: Wide): ZZ32 = a.k + b.k
+fromHolder[\T\](h: Holder[\T\]): T = h.give()
+useT[\T extends Object\](h: Holder[\T\], n: ZZ32): ZZ32 = obj2(h.give(), n)
+useN[\T extends Number\](t: T, n: ZZ32): ZZ32 = num2(t, n)
+opr PAIRN(a: Number, b: Number): ZZ32 = 7
+opr PAIRS(a: Shape, b: Shape): ZZ32 = 8
+run(): () = do
+    n: ZZ32 = 3
+    r: RR64 = 2.5
+    b = n > 2
+    assert(num1(if b then n else r end), 1, "union, one")
+    assert(num2(if b then n else r end, n), 2, "union, several")
+    assert((if b then n else r end) PAIRN n, 7, "union, operand")
+    u = if b then n else r end
+    assert(num2(u, u), 2, "union variable")
+    assert(obj2(if b then Sq else n end, u), 3, "objects")
+    assert(any2(if b then Sq else (n, n) end, if b then () else (fn (x: ZZ32): ZZ32 => x) end), 5, "any")
+    assert(shape2(if b then Sq else Ci end, Ci), 4, "shapes")
+    assert((if b then Sq else Ci end) PAIRS Ci, 8, "shape operands")
+    assert(wide2(Wheld.give(), fromHolder[\Wide\](Wheld)), 16, "from a generic")
+    assert(useT[\Wide\](Wheld, n), 3, "bound Object")
+    assert(useN[\ZZ32\](n, n), 2, "bound Number")
+    s: Shape = if b then Sq else Ci end
+    c: ZZ32 = case n of
+        3 => wide2(if b then Wide(1) else Wide(2) end, Wide(3))
+        else => 0
+      end
+    assert(c, 4, "case")
+    a: Any = u
+    d = typecase a of
+        x: ZZ32 => num2(x, u)
+        x: Number => num2(x, u) + 1
+        else => 0
+      end
+    assert(d, 2, "typecase number")
+    e = typecase s of
+        x: Sq => shape2(x, s) + any2(s, x)
+        else => 0
+      end
+    assert(e, 9, "typecase shape")
+    println("PASS")
+end
+end

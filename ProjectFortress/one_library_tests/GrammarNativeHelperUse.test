@@ -1,0 +1,5 @@
+# Under the one library, a program that imports a grammar and binds a function of its own to a native helper compiles, links and runs.
+tests=GrammarNativeHelperUse
+compile
+link
+run

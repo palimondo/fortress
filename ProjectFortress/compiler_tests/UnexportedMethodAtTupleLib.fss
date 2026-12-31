@@ -1,0 +1,12 @@
+component UnexportedMethodAtTupleLib
+export UnexportedMethodAtTupleLib
+
+trait Holder[\T\]
+    one(x: T): String = "one"
+    two(x: T, y: ZZ32): String = "two"
+end
+
+viaBox[\T\](p: Holder[\T\], x: T): String = p.one(x) || ", " || p.two(x, 3)
+viaElements(p: Holder[\(ZZ32, ZZ32)\]): String = p.one(1, 2) || ", " || p.two((1, 2), 3)
+
+end

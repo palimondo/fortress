@@ -372,6 +372,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
         return forPrimary(that);
     }
 
+    public RetType forNativeOperation(NativeOperation that) {
+        return forPrimary(that);
+    }
+
     public RetType forOpExpr(OpExpr that) {
         return forPrimary(that);
     }
@@ -833,6 +837,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
     }
 
     public RetType forOverloading(Overloading that) {
+        return forAbstractNode(that);
+    }
+
+    public RetType forNativeHelper(NativeHelper that) {
         return forAbstractNode(that);
     }
 
@@ -1336,6 +1344,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
         return for_RewriteFnApp(that);
     }
 
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        return forNativeOperation(that);
+    }
+
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         return forOpExpr(that);
     }
@@ -1798,6 +1810,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
 
     public RetType for_SyntaxTransformationOverloading(_SyntaxTransformationOverloading that) {
         return forOverloading(that);
+    }
+
+    public RetType for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        return forNativeHelper(that);
     }
 
     public RetType for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
@@ -2300,6 +2316,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
         return for_RewriteFnApp(that);
     }
 
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return forNativeOperation(that);
+    }
+
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return forOpExpr(that);
     }
@@ -2762,6 +2782,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
 
     public RetType for_EllipsesOverloading(_EllipsesOverloading that) {
         return forOverloading(that);
+    }
+
+    public RetType for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
+        return forNativeHelper(that);
     }
 
     public RetType for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that) {
@@ -3264,6 +3288,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
         return for_RewriteFnApp(that);
     }
 
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        return forNativeOperation(that);
+    }
+
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that) {
         return forOpExpr(that);
     }
@@ -3726,6 +3754,10 @@ public abstract class AbstractNodeAbstractVisitor<RetType>  extends AbstractNode
 
     public RetType forTemplateGapOverloading(TemplateGapOverloading that) {
         return forOverloading(that);
+    }
+
+    public RetType forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        return forNativeHelper(that);
     }
 
     public RetType forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {

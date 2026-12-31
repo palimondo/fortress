@@ -402,19 +402,19 @@ public class ASTJUTest extends com.sun.fortress.useful.TestCaseWrapper {
 
     public void testEnquote() {
         out.println("testEnquote");
-        Assert.assertEquals("cat", Unprinter.enQuote("cat"));
-        Assert.assertEquals("\\\\", Unprinter.enQuote("\\"));
-        Assert.assertEquals("\\b", Unprinter.enQuote("\b"));
-        Assert.assertEquals("\\f", Unprinter.enQuote("\f"));
-        Assert.assertEquals("\\n", Unprinter.enQuote("\n"));
-        Assert.assertEquals("\\r", Unprinter.enQuote("\r"));
-        Assert.assertEquals("\\t", Unprinter.enQuote("\t"));
-        Assert.assertEquals("\\\"", Unprinter.enQuote("\""));
-        Assert.assertEquals(" ", Unprinter.enQuote(" "));
-        Assert.assertEquals("'", Unprinter.enQuote("'"));
-        Assert.assertEquals("\\'555'", Unprinter.enQuote("\u0555"));
-        Assert.assertEquals("\\'05'", Unprinter.enQuote("\u0005"));
-        Assert.assertEquals("\\'0aaa'", Unprinter.enQuote("\u0aaa"));
+        Assert.assertEquals("cat", Useful.enQuote("cat"));
+        Assert.assertEquals("\\\\", Useful.enQuote("\\"));
+        Assert.assertEquals("\\b", Useful.enQuote("\b"));
+        Assert.assertEquals("\\f", Useful.enQuote("\f"));
+        Assert.assertEquals("\\n", Useful.enQuote("\n"));
+        Assert.assertEquals("\\r", Useful.enQuote("\r"));
+        Assert.assertEquals("\\t", Useful.enQuote("\t"));
+        Assert.assertEquals("\\\"", Useful.enQuote("\""));
+        Assert.assertEquals(" ", Useful.enQuote(" "));
+        Assert.assertEquals("'", Useful.enQuote("'"));
+        Assert.assertEquals("\\'555'", Useful.enQuote("\u0555"));
+        Assert.assertEquals("\\'05'", Useful.enQuote("\u0005"));
+        Assert.assertEquals("\\'0aaa'", Useful.enQuote("\u0aaa"));
     }
 
     public void testDequote() {

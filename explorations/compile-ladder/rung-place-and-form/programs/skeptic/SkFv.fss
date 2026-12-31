@@ -1,0 +1,13 @@
+component SkFv
+export SkFv
+trait Shp
+  abstract name(): String
+end
+object Sq(n: ZZ32) extends Shp
+  name(): String = "sq" || n
+end
+imp(x: Any): Sq = Sq(1)
+impg[\T\](x: T): (T, ZZ32) = (x, 2)
+impo(x: ZZ32): Sq = Sq(x)
+impo(x: Any): Shp = Sq(0)
+end

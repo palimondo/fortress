@@ -1,0 +1,35 @@
+(* An object overloads a dotted method that it inherits from a trait of another component: a call runs the most specific declaration at its arguments, the inherited one too. *)
+component OverloadedImportedMethod
+import OverloadedImportedMethodApi.{...}
+export Executable
+
+object O extends Base
+    generic[\T\](x: Narrow[\T\]): String = "own generic"
+    written[\T extends Any\](x: T, y: ZZ32): String = "own written"
+    plain(x: ZZ32): String = "own plain"
+end
+
+object P[\X extends Any\] extends GenericBase[\X\]
+    generic[\T extends Any\](x: T, y: X, z: ZZ32): String = "own generic"
+    plain(x: X, y: ZZ32): String = "own plain"
+end
+
+run(): () = do
+    number: Object = 3
+    assert(O.generic[\ZZ32\](N[\ZZ32\]()), "own generic", "the object's own generic declaration")
+    assert(O.generic[\ZZ32\](W[\ZZ32\]()), "inherited generic", "the inherited generic declaration")
+    b: Base = O
+    assert(b.generic[\ZZ32\](N[\ZZ32\]()), "own generic", "through the trait, the object's own")
+    assert(b.written[\ZZ32\](1, number), "own written", "a type parameter that an argument has, the object's own")
+    assert(b.written[\ZZ32\](1, "a"), "inherited written", "a type parameter that an argument has, the inherited one")
+    assert(b.plain(number), "own plain", "without static parameters, the object's own")
+    assert(b.plain("a"), "inherited plain", "without static parameters, the inherited one")
+    g: GenericBase[\String\] = P[\String\]
+    assert(g.generic[\ZZ32\](1, "b", number), "own generic", "in a generic trait, the object's own")
+    assert(g.generic[\ZZ32\](1, "b", "c"), "inherited generic", "in a generic trait, the inherited one")
+    assert(g.plain("b", number), "own plain", "in a generic trait, without static parameters, the object's own")
+    assert(g.plain("b", "c"), "inherited plain", "in a generic trait, without static parameters, the inherited one")
+    println("PASS")
+end
+
+end

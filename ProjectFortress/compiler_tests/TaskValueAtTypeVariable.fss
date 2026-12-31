@@ -1,0 +1,51 @@
+(* An argument or an element that runs in a task of its own, and whose place has a type that names a static parameter that its own text does not name (parallelism.tex, section "Threads and Parallelism"). *)
+component TaskValueAtTypeVariable
+export Executable
+
+(* A function runs in a task only where it holds a loop. *)
+work(): () = do
+    var i: ZZ32 = 0
+    while i < 2 do i := i + 1 end
+  end
+same[\T\](x: T): T = do work(); x end
+constant(k: ZZ32): Any -> ZZ32 = do work(); fn (x: Any): ZZ32 => k end
+constants(k: ZZ32): (Any -> ZZ32, ZZ32) = do work(); (constant(k), k) end
+
+number(x: Any): ZZ32 = typecase x of
+    n: ZZ32 => n
+    else => 0
+  end
+applied[\T\](a: T, f: T -> Any): ZZ32 = number(f(a))
+
+argument[\T\](x: T): ZZ32 = applied[\T\](same[\T\](x), constant(1))
+
+element[\T\](x: T): ZZ32 = do
+    p: (T, T -> Any) = (same[\T\](x), constant(2))
+    (a, f) = p
+    number(f(a))
+  end
+
+nested[\T\](x: T): ZZ32 = do
+    p: (T, (T -> Any, Any)) = (same[\T\](x), constants(3))
+    (a, q) = p
+    (f, n) = q
+    number(f(a)) + number(n)
+  end
+
+object Holder[\T\](x: T)
+  method(): ZZ32 = applied[\T\](same[\T\](x), constant(4))
+end
+
+run(): () = do
+    println("REACHED")
+    for i <- seq(0#5) do
+        assert(argument[\ZZ32\](7), 1, "an argument, at a ZZ32")
+        assert(argument[\String\]("s"), 1, "an argument, at a String")
+        assert(element[\ZZ32\](7) + element[\String\]("s"), 4, "an element of a tuple")
+        assert(nested[\ZZ32\](7) + nested[\String\]("s"), 12, "a tuple in a tuple")
+        assert(Holder[\ZZ32\](7).method() + Holder[\String\]("s").method(), 8, "in a method of a generic object")
+    end
+    println("PASS")
+  end
+
+end

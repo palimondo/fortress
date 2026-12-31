@@ -1,0 +1,36 @@
+(* A throw of an expression whose type is an exception trait throws the exception that the expression's value is, compiled (expressions/throw.tex, section "Throw Expressions"). *)
+component ThrowTraitValueCompiled
+export Executable
+
+object Odd extends UncheckedException end
+object Even extends UncheckedException end
+
+mkOdd(): UncheckedException = Odd
+pick(b: Boolean): UncheckedException = if b then Odd else Even end
+
+raise(n: ZZ32): () = do
+    if n = 1 then throw mkOdd() end
+    if n = 2 then throw pick(n = 1) end
+    if n = 3 then throw (if n = 3 then Odd else Even end) end
+    e: UncheckedException = Even
+    if n = 4 then throw e end
+  end
+
+caught(n: ZZ32): String = try
+      raise(n)
+      "none"
+    catch e
+      Odd => "odd"
+      Even => "even"
+    end
+
+run(): () = do
+    assert(caught(0), "none", "no throw")
+    assert(caught(1), "odd", "a call")
+    assert(caught(2), "even", "a call whose body is an if")
+    assert(caught(3), "odd", "an if")
+    assert(caught(4), "even", "a variable")
+    println("PASS")
+  end
+
+end

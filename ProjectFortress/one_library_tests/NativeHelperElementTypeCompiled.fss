@@ -1,0 +1,27 @@
+(* On the compiled path, a helper's Java Object carries the values of a declaration's type variable, as it carries Any's: generic functions bound to arrayOps read and write an array store's elements at their element type. *)
+component NativeHelperElementTypeCompiled
+export Executable
+
+store(n: ZZ32): JavaArrayStore = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.make")
+elementAt[\E\](s: JavaArrayStore, i: ZZ32): E = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.get")
+putAt[\E\](s: JavaArrayStore, i: ZZ32, v: E): () = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.put")
+
+object Cell[\T\](s: JavaArrayStore)
+  first(): T = elementAt[\T\](s, 0)
+end
+
+run(): () = do
+  s = store(3)
+  putAt[\RR64\](s, 0, 2.5)
+  putAt[\String\](s, 1, "two")
+  putAt[\(ZZ32, ZZ32)\](s, 2, (3, 4))
+  x: RR64 = elementAt[\RR64\](s, 0)
+  assert(x + 1.0, 3.5, "the element 0, an RR64")
+  assert(elementAt[\String\](s, 1) || "!", "two!", "the element 1, a String")
+  (a, b) = elementAt[\(ZZ32, ZZ32)\](s, 2)
+  assert(a + b, 7, "the element 2, a pair")
+  assert(Cell[\RR64\](s).first() + 1.0, 3.5, "the element 0 through an object's own type parameter")
+  println("PASS")
+end
+
+end

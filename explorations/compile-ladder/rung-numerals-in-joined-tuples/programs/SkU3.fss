@@ -1,0 +1,23 @@
+component SkU3
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+object El extends Shape
+  nm(): String = "el"
+end
+show(x: Any): String = typecase x of
+    (s: Shape, n: ZZ32) => s.nm() || n
+    else => "else"
+  end
+run(): () = do
+    k: ZZ32 = 1
+    println(show((if k = 1 then Sq elif k = 2 then Ci else El end, k)))
+end
+end

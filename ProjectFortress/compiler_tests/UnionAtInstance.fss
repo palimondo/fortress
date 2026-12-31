@@ -1,0 +1,77 @@
+(* A result whose type is a union that names a static parameter, as that of an if without a declared type is, or an intersection, as that of a typecase clause's name is, where the static argument makes the type a smaller one: its two types are one, one lies below the other, or the argument is a union itself. *)
+component UnionAtInstance
+export Executable
+
+object Box(n: ZZ32) end
+value object Pt(x: ZZ32) end
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Odd extends UncheckedException end
+
+name(x: Box): String = "Box"
+name(x: Pt): String = "Pt"
+name(x: ZZ32): String = "ZZ32"
+name(x: String): String = "String"
+name(x: Circle): String = "Circle"
+name(x: Square): String = "Square"
+name(x: Any): String = "Any"
+
+onlyPt(x: Pt): ZZ32 = x.x
+onlyCircle(x: Circle): String = "Circle"
+
+orNone[\T extends Any\](x: T, b: Boolean) = if b then x else "none" end
+beside[\T extends Any\](x: T, b: Boolean) = (if b then x else "none" end, 3)
+over[\T extends Any\](x: T, b: Boolean) = if b then x else "none" end
+over(x: ZZ32, b: Boolean): ZZ32 = x
+opr OTHER[\T extends Any\](x: T, y: T) = if 1 = 1 then x else "other" end
+
+object Pair[\S extends Any, T extends Any\](s: S, t: T)
+  held = if 1 = 1 then s else t end
+  one(b: Boolean) = if b then s else t end
+  mix[\X extends Any\](x: X, b: Boolean) = if b then x else t end
+end
+
+trait Maker[\T extends Any\]
+  make(x: T, b: Boolean) = if b then x else "none" end
+  made(x: T, b: Boolean): String = name(self.make(x, b))
+end
+object Text extends Maker[\String\] end
+
+object Cell[\T extends Any\](x: T)
+  shape() = typecase x of
+      s: Shape => s
+      else => throw Odd
+    end
+end
+
+run(): () = do
+    println("REACHED")
+    yes = true
+    assert(orNone[\String\]("a", yes), "a", "a function at the union's other type")
+    assert(orNone[\String\]("a", NOT yes) || "!", "none!", "its other value, a String")
+    (s, k) = beside[\String\]("a", yes)
+    assert(s || "!", "a!", "in a tuple")
+    assert(k, 3, "beside it")
+    assert(("a" OTHER "a") || "!", "a!", "an operator")
+    p = Pair[\ZZ32, ZZ32\](1, 2)
+    assert(p.one(yes) + 1, 2, "a method at one type twice, a ZZ32")
+    assert(p.mix[\ZZ32\](5, yes) + 1, 6, "a generic method")
+    assert(p.held + 1, 2, "a field")
+    q = Pair[\Pt, Pt\](Pt(1), Pt(2))
+    assert(onlyPt(q.one(NOT yes)), 2, "at a value object twice")
+    r = Pair[\Circle, Shape\](Circle, Square)
+    shape: Shape = r.one(NOT yes)
+    assert(name(shape), "Square", "at a type and one above it")
+    assert(name(Text.make("s", NOT yes) || "!"), "String", "an inherited method at the union's other type")
+    assert(Text.made("s", yes), "String", "the same, called on self")
+    assert(over("a", NOT yes) || "!", "none!", "an overloaded function, the generic declaration")
+    assert(over(1, NOT yes) + 1, 2, "the other one")
+    assert(onlyCircle(Cell[\Circle\](Circle).shape()), "Circle", "an intersection of a type and one above it")
+    u = if yes then Box(1) else Pt(2) end
+    assert(name(orNone(u, yes)), "Box", "a function at a union")
+    assert(name(orNone(u, NOT yes)), "String", "its other value")
+    println("PASS")
+  end
+
+end

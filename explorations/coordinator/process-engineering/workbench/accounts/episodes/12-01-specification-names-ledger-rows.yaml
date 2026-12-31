@@ -1,0 +1,54 @@
+episode: The specification named rows of the gap ledger
+when: 2026-12-01 to 2026-12-24
+matter: >-
+  The specification says what Fortress is. The gap ledger lists where the tree
+  departs from it. A row therefore points to the specification as its ground,
+  and never the other way.
+wrong: >-
+  On 1 December 223 places of the specification named 173 rows, most of them in
+  the appendix on the changes of the revival. The text reported defects of an
+  implementation, and 62 of the places named rows that were already closed. The
+  curator learned of it from a count made for the splitting of rows.
+why: >-
+  In climb batch 5, on 26 September, one worker changed the text while another
+  changed the checker. To keep the sentence true whoever landed first, it
+  pointed to the ledger row in place of saying what the checker does. In
+  October the writer of the worker skill found the practice in the text and
+  made it a rule. The rule was never put to the curator. When repairs made such
+  sentences false, the answer was a further section in each report and not a
+  doubt about the practice.
+done: >-
+  The curator forbade it on 1 December and asked for an analysis, a guard and a
+  clean-up. The analysis came the next night, with a question on how much to
+  cut. The coordinator named it as a coming ask until 6 December, and no
+  message that puts it was found. Meanwhile the skill went on asking for the
+  rows, and by 24 December 205 were named. On that day the coordinator proposed
+  the clean-up, the curator said yes, and it landed with a changed skill and a
+  check at each landing that finds any mention.
+worked: >-
+  The specification names no row since, and the check reports none on 31
+  December. Nearly every fact that was cut stands in its row, and two gaps that
+  had no row got one.
+open: >-
+  About 70 lines still say that an implementation follows the text. They were
+  kept because they report no defect, and the curator was offered to have them
+  cut.
+from:
+  matter: db1993b9-c261.42
+  wrong: db1993b9-c261.18 f968c3f5-4976.5
+  why: 6e763309-75a5.6
+  done: >-
+    db1993b9-c261.19,21,22,23 b8f191d0-d3f4.14,20 c5c80e0f-f04a.11
+    9cc2bc03-a8bb.11 9b67a38f-1e86.23 f8d98fcd-5a9b.3
+  worked: 6e763309-75a5.1,3
+  open: 6e763309-75a5.9,10
+commits: >-
+  3924e7ec3a first mention, 09d9dfa079 the rule and the check, 0d38731f18 the
+  clean-up
+docs: >-
+  reviews/specification-without-ledger-2026-12-24.md,
+  coordinator/process-engineering/row-mentions-2026-12-02/spec.md
+phases: 79, 99
+kind: >-
+  a makeshift that became a rule, an order that waited behind a question never
+  put

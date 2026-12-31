@@ -82,7 +82,7 @@ Every open decision, the surveys' among them, is held in `coordinator/PLAN.md`, 
 
 ## 5. The gaps on the path, in dependency order
 
-The path in order is `coordinator/PLAN.md`: its six phases run from the climb batches through the checker at a true zero and the switch-over to microGPT compiled and then fast, and its last section says what that order replaced, this section among it.
+The path in order is `coordinator/PLAN.md`: its phases run from the climb batches through the checker at a true zero and the switch-over to microGPT compiled, then through the consolidation to microGPT fast, and its last section says what that order replaced, this section among it.
 
 ## 6. The development loop
 
@@ -94,7 +94,7 @@ Three loops, fastest first, are what the path needs.
 
 The shadow loop: compile one edited file with scalac or javac against the build classpath and put it first on the classpath; seconds instead of 80 s, no rebuild, no cache wipe, no tracked change. The template prototype ran its whole matrix this way; the recipe is in `perf-probes/template-check/run-all.sh` and `matrix.sh`. This is the loop for checker and code-generator edits.
 
-The program loop: a differential check that runs the three kernels and C4 on both paths and compares output, from `explorations/`; minutes. It is not built, since nothing microGPT-shaped compiles before the switch-over; it is the loop for phases 5 and 6 of `coordinator/PLAN.md`, and the only check that would say whether the target program still works.
+The program loop: a differential check that runs the three kernels and C4 on both paths and compares output, from `explorations/`; minutes. It is not built, since nothing microGPT-shaped compiles before the switch-over; it is the loop for phases 5 and 7 of `coordinator/PLAN.md`, and the only check that would say whether the target program still works.
 
 The gate loop: the gate of §0, run once on a batch's merged tree before any commit under the sealed tree lands on `main` (`coordinator/climb-batch-workflow.md`). Running one JUnit class directly with `junit.textui.TestRunner` and the `fastTrack` macro's properties avoids the 86 s ant tax (the template worker's recipe, `perf-probes/template-check/`).
 

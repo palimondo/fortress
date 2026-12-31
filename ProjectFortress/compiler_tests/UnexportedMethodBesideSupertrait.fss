@@ -1,0 +1,26 @@
+(* A trait brings a more specific method that its api does not declare to an object of another component, also where the object lists first the trait that has the wider method, a second trait below that one, or a trait of its own. *)
+component UnexportedMethodBesideSupertrait
+import UnexportedMethodBesideSupertraitLib.{...}
+export Executable
+
+trait Mine extends Top end
+object Listed extends { Middle, Mine } end
+object Later extends { Mine, Middle } end
+object TopFirst extends { Top, Middle } end
+object SideFirst extends { Side, Middle } end
+object SideLater[\T extends Object\]() extends { Middle, Side } end
+
+run(): () = do
+    assert(ask(Listed, "s"), "Middle", "listed first")
+    assert(ask(Later, 1), "Top", "listed later, a number")
+    assert(ask(Later, "s"), "Middle", "listed later, a string")
+    assert(ask(TopFirst, "s"), "Middle", "after the wider one's trait")
+    assert(ask(SideFirst, "s"), "Middle", "after a trait beside it")
+    assert(mark(Listed), "Top", "the other method")
+    assert(mark(SideFirst), "Side", "the other method, its trait first")
+    assert(mark(SideLater[\String\]()), "Side", "the other method, its trait later")
+    assert(ask(inside(), "s") || " " || mark(inside()), "Middle Side", "an object of the traits' component")
+    println("PASS")
+end
+
+end

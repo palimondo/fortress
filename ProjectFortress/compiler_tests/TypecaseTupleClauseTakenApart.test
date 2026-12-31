@@ -1,0 +1,4 @@
+tests=TypecaseTupleClauseTakenApart
+link
+run
+run_out_WIcontains=PASS

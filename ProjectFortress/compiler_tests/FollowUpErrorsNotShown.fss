@@ -1,0 +1,27 @@
+(* An error that an earlier one can have made is not shown. The overrides of area would be refused at the types that their bodies do not have, and cap at a parameter whose type is refused. The overloading of pick has no part in those errors, so it is shown. *)
+component FollowUpErrorsNotShown
+export Executable
+
+trait Shown end
+object Frame[\T extends Shown\]() end
+
+trait Shape
+    area(): ZZ32
+    edges(): ZZ32
+end
+object Disk() extends Shape
+    area() = size("three")
+    edges() = "none"
+end
+
+cap(f: Frame[\String\], n: ZZ32): String = "a"
+cap(f: Frame[\String\], n: Object): ZZ32 = 1
+
+pick(x: String, y: Object): ZZ32 = 1
+pick(x: Object, y: String): ZZ32 = 2
+
+size(n: ZZ32): ZZ32 = n
+
+run(): () = println("no")
+
+end

@@ -1,0 +1,66 @@
+(* Names with types are bound to the elements of a tuple that an expression of several results gives, where the results are tuples of unlike types (variables.tex; if.tex; typecase.tex; try.tex; label.tex). *)
+component TypedTupleBindingUnlikeBranches
+export Executable
+
+trait Shape
+  name(): String
+end
+object Square extends Shape
+  name(): String = "square"
+end
+object Circle(r: ZZ32) extends Shape
+  name(): String = "circle" || r
+end
+
+(topShape: Shape, topCount: ZZ32) = if Square.name() = "circle" then (Square, 1) else (Circle(4), 2) end
+
+object Held(k: ZZ32)
+  (shape: Shape, count: ZZ32) = if k = 1 then (Square, k) else (Circle(k), 9) end
+end
+
+branches(k: ZZ32): String = do
+    (s: Shape, n: ZZ32) = if k = 1 then (Square, k) else (Circle(k), 7) end
+    s.name() || n
+  end
+
+clauses(x: Any): String = do
+    (s: Shape, n: Any) = typecase x of
+        k: ZZ32 => (Circle(k), "c")
+        else => (Square, x)
+      end
+    s.name() || (typecase n of
+        t: String => t
+        else => "?"
+      end)
+  end
+
+tried(k: ZZ32): String = do
+    (s: Shape, n: ZZ32) = try
+        if k = 1 then throw FailCalled("one") else (Square, k) end
+      catch e
+        FailCalled => (Circle(k), k)
+      end
+    s.name() || n
+  end
+
+left(k: ZZ32): String = do
+    var s: Shape = Square
+    (t: Shape, n: ZZ32) = label out do
+        if k = 1 then exit out with (Square, k) end
+        (Circle(k), k + 1)
+      end end out
+    s := t
+    s.name() || n
+  end
+
+run(): () = do
+    assert(branches(1) || branches(2), "square1circle27", "an if")
+    assert(clauses(3) || clauses("t"), "circle3csquaret", "a typecase")
+    assert(tried(1) || tried(2), "circle11square2", "a try")
+    assert(left(1) || left(2), "square1circle23", "a label")
+    assert(topShape.name() || topCount, "circle42", "at the top level")
+    assert(Held(1).shape.name() || Held(2).shape.name() || Held(2).count, "squarecircle29", "fields")
+    println("PASS")
+  end
+
+end

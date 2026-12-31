@@ -1,0 +1,25 @@
+(* A typecase or an if that gives a clause's name, a value of the clause's trait and of the type parameter of the selector, beside a value of another parameter below it, is returned at the first parameter, also where an object's type is given for both (typecase.tex, section "Typecase Expressions": its type is the union of the types of its clauses). *)
+component TypecaseNameBesideParameterRun
+export Executable
+
+trait Marked end
+object Num(k: ZZ32) extends Marked end
+
+ofTypecase[\X extends Object, U extends X\](x: X, u: U): X = typecase x of
+    y: Marked => y
+    else => u
+  end
+
+ofIf[\X extends Object, U extends X\](x: X, u: U, first: Boolean): X = typecase x of
+    y: Marked => if first then y else u end
+    else => u
+  end
+
+run(): () = do
+    assert(ofTypecase[\Num, Num\](Num(1), Num(2)).k, 1, "of a typecase")
+    assert(ofIf[\Num, Num\](Num(1), Num(2), true).k, 1, "of an if, the name")
+    assert(ofIf[\Num, Num\](Num(1), Num(2), false).k, 2, "of an if, the other parameter")
+    println("PASS")
+  end
+
+end

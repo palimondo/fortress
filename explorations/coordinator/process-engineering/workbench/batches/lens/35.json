@@ -1,0 +1,340 @@
+{
+ "batch": "35",
+ "theme": {
+  "theme": "Small known defects where walk and the compiled path disagree, or both break the specification",
+  "aim": "The head of the project asked to clear known defects and the workarounds that the workers' instructions teach, starting with cheap fixes. This batch took five that a person writing Fortress meets and that needed no decision first.",
+  "came": "All five landed: `00.5` counts three digits, walk reads `x[5]^2` and runs a top-level tuple binding's right side once, compiled calls with `self` not first choose by the argument, `override` compiles and is checked, and an `exit` out of an atomic block keeps its writes. Eight known defects were closed and eight new ones recorded; the checker's count stayed at 0. The full test pass first failed because the checker's choice between two equally fitting declarations could vary from run to run; that was repaired for `self` in a trait that lists its subtypes.",
+  "left": "Compiled code still refuses `override` where type parameters are involved, the checker does not check it in object expressions, and walk now refuses a typed tuple binding it ran before, with array literals inside an `if`.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-35.md",
+  "record": "explorations/compile-ladder/climb-batch-35/RECORD.md",
+  "review": "explorations/reviews/batch-35-review.md"
+ },
+ "units": [
+  {
+   "unit": "35/R",
+   "title": "The digits of 00.5",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["6f0e48f187"],
+   "subject": "A numeral with a radix point keeps its leading zeros in its digit count, on both paths",
+   "slug": "rung-radix-point-leading-zeros",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:469",
+    "report": "explorations/compile-ladder/rung-radix-point-leading-zeros/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35/RECORD.md:104", "explorations/compile-ladder/climb-batch-35/RECORD.md:258"]
+   },
+   "rows": [960],
+   "decisions": [174],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java": [0, 5, {"makeFloatLiteralExpr": 5}],
+    "Specification/appendices/changes.tex": [1, 3, {"The numeral types, their conversion and their default": 4}]
+   },
+   "tests": ["RadixPointLeadingZerosCompiled", "RadixPointLeadingZerosCompiledLink", "RadixPointLeadingZerosWalk", "XXXRadixPointLeadingZerosWalk"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Numerals with a radix point count all their leading zeros as digits",
+     "since": "A program's coercion over RadixPointNumeral[\\n, m, r, v\\] now reads n = 3 for 00.5, on walk and compiled; before, the parser kept only one leading zero, so it read 2. Compiled-path errors that quote such a numeral now show it as written (00.5, not 0.5). The value is unchanged, and integer numerals such as 007 already counted their zeros.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["numerals", "coercion"],
+     "rows": [960],
+     "earlier": [],
+     "where": [{"file": "ExprFactory.java", "in": ["makeFloatLiteralExpr"]}]
+    }
+   ]
+  },
+  {
+   "unit": "35/W",
+   "title": "Walk's subscript before a power, a tuple bound once",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["f8b05668eb"],
+   "subject": "Walk applies a subscript before a superscript with all its indices, and runs a tuple binding's right side once",
+   "slug": "rung-walk-subscript-tuple-binding",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:493",
+    "report": "explorations/compile-ladder/rung-walk-subscript-tuple-binding/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35/RECORD.md:108", "explorations/compile-ladder/climb-batch-35/RECORD.md:264"]
+   },
+   "rows": [1, 152, 1026],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/rewrite/DesugarerVisitor.java": [31, 2, {"forVarDecl": 33}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [1, 1, {"evalAndInvokeMethod": 2}]
+   },
+   "tests": [
+    "FieldTupleBindingCompiledLink",
+    "FieldTupleBindingOnceWalk",
+    "SubscriptThenSuperscriptWalk",
+    "TopLevelTupleBindingOnceWalk",
+    "TupleBindingNumeralTypesWalk",
+    "XXXFieldTupleBindingCompiled",
+    "XXXTopLevelTupleBindingOnceWalk",
+    "XXXTypedTupleArrayLiteralWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk keeps every index of a subscript before a superscript, subscript or juxtaposed factor",
+     "since": "`x[5]^2` for an array `x`, `g[3][7]` and `x[5]k` now run; before, walk dropped the first index of such a subscript, had none left and stopped with 'Failed to find any matching overload'. With two indices it could give a wrong value: for an object `m` that declares a subscript of one index and one of two, `m[3,7]^2` squared `m[7]` and now squares `m[3,7]`. The compiled path already read `x[5]^2` and `g[3][7]` correctly.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "operators"],
+     "rows": [1],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["evalAndInvokeMethod"]}, {"file": "SubscriptThenSuperscriptWalk", "in": []}]
+    },
+    {
+     "short": "walk runs a top-level or field tuple binding's right side only once",
+     "since": "In `(a, b) = pair()` at top level, or as fields of an object or object expression, `pair` now runs once; before, it ran three times and `a` and `b` came from different runs. In the compiled path a field binding over a call still fails JVM verification. Walk also cannot build an array literal at a typed tuple binding whose right side is not itself a tuple expression.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["tuples", "variables", "getters and fields"],
+     "rows": [1026],
+     "earlier": [],
+     "where": [
+      {"file": "DesugarerVisitor.java", "in": ["forVarDecl"]},
+      {"file": "TopLevelTupleBindingOnceWalk", "in": []},
+      {"file": "FieldTupleBindingOnceWalk", "in": []},
+      {"file": "TupleBindingNumeralTypesWalk", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "35/S",
+   "title": "A method whose self is not first",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["1db0e878c8"],
+   "subject": "The dispatch method of a functional method reads each argument at its own local, wherever self stands",
+   "slug": "rung-self-not-first-dispatch",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:519",
+    "report": "explorations/compile-ladder/rung-self-not-first-dispatch/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35/RECORD.md:118", "explorations/compile-ladder/climb-batch-35/RECORD.md:273"]
+   },
+   "rows": [573, 594, 1038],
+   "decisions": [],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [25, 2, {"argumentLocal": 10, "ForTraitOrObject": 9, "generateCall": 4}]},
+   "tests": [
+    "FunctionalMethodCoverSelfSecond",
+    "FunctionalMethodCoverSelfSecondLink",
+    "FunctionalMethodMeetNarrowedSelfNotFirst",
+    "FunctionalMethodOverloadSelfLast",
+    "FunctionalMethodOverloadSelfLastLink",
+    "FunctionalMethodSelfSecondReceiverTested",
+    "FunctionalMethodSelfSecondReceiverTestedLink",
+    "XXXFunctionalMethodCoverSelfSecond",
+    "XXXFunctionalMethodOverloadSelfLast",
+    "XXXFunctionalMethodSelfSecondReceiverTested"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled dispatch of overloaded functional methods with self not first tests the arguments",
+     "since": "Compiled, where an object or trait `O` overloads an inherited `f(x: A, self)` with its own `f(x: B, self)`, `B` extending `A`, a call now picks by the run-time type of `x`. Before, the receiver could be tested in place of an argument that stands before self, so some calls died with ClassCastException or, if `O` was itself a `B`, silently ran `O`'s declaration; with self first the choice was right. Walk was already right; generic functional methods with self not first can still die with NoSuchMethodError.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [573, 1038],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["argumentLocal", "generateCall"]}]
+    }
+   ]
+  },
+  {
+   "unit": "35/O",
+   "title": "The word override compiled",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["d56eb8a882"],
+   "subject": "The code generator compiles the modifier override, and the checker refuses one that overrides nothing",
+   "slug": "rung-override-compiled",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:542",
+    "report": "explorations/compile-ladder/rung-override-compiled/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35/RECORD.md:122", "explorations/compile-ladder/climb-batch-35/RECORD.md:277"]
+   },
+   "rows": [650, 653, 694],
+   "decisions": [148],
+   "over": {"8833d89c5f": 1, "2d22d3a35d": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     83,
+     1,
+     {"CodeGen": 25, "dumpOverloadedMethodChaining": 16, "overrideBridges": 15, "checkOverrideCompilable": 11, "overriddenNotProvided": 8, "dumpMethodChaining": 6}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [39, 1, {"checkOverridesSomething": 24, "OverloadingChecker": 8, "checkOverloading": 4, "sameKind": 3, "selfAt": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [26, 0, {"overriddenNotProvided": 15, "STypesUtil": 11}],
+    "Specification/appendices/changes.tex": [7, 2, {"The features not yet supported, in the preface and the introduction": 9}],
+    "Specification/fortress/preamble.tex": [2, 2, {}]
+   },
+   "tests": [
+    "OverrideBridgesCompiled",
+    "OverrideBridgesCompiledLink",
+    "OverrideModifierCodeGeneration",
+    "OverrideModifierCodeGenerationLink",
+    "XXXOverrideConditionalExtensionChecker",
+    "XXXOverrideGenericMethodCompiled",
+    "XXXOverrideGenericReturnTypeNotSubtype",
+    "XXXOverrideKeepsOtherOverloadsWalk",
+    "XXXOverrideModifierCodeGeneration",
+    "XXXOverrideNothingCompiled",
+    "XXXOverrideOverStaticParameterCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path compiles methods marked override, with some static-parameter cases excepted",
+     "since": "With `f(x: ZZ32): String` in trait `A` and `override f(x: Number): String` in object `B extends A`, a compiled call of `B`'s `f` with a `ZZ32` now runs `B`'s method. Before, the code generator refused every declaration marked `override`. It still refuses an override of or by a method with its own static parameters, and one in a generic trait or object where either declaration's parameter types name a static parameter.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "overloading and dispatch", "JVM classes"],
+     "rows": [650],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["dumpOverloadedMethodChaining", "overrideBridges", "dumpMethodChaining", "checkOverrideCompilable", "overriddenNotProvided"]},
+      {"file": "STypesUtil.scala", "in": ["overriddenNotProvided"]}
+     ]
+    },
+    {
+     "short": "The checker refuses an override that overrides no inherited method declaration",
+     "since": "A method marked `override` in a trait or object must now override some inherited declaration of its name whose parameter types are strictly narrower than its own. With only `f(x: ZZ32): String` in trait `A`, the checker refuses both `override f(x: String): String` and `override f(x: ZZ32): String` in `object B extends A`; before, it accepted them, while walk already refused such declarations at load. Object expressions are not checked, and one form that walk runs is refused: in a generic trait, where the overridden declaration is inherited under a `where` clause and its parameter types are narrower only by that clause's bound.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverridesSomething", "checkOverloading"]}],
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [653],
+     "earlier": []
+    },
+    {
+     "short": "The specification's preface and Appendix I name what compiled `override` still refuses",
+     "since": "The list of unsupported features no longer says that compiled code refuses `override` altogether. It now names the cases involving static parameters, and Appendix I also names the checker's refusal for declarations inherited under a `where` clause.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "preamble.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "35/A",
+   "title": "An exit out of an atomic block keeps its writes",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["e8b20935d5"],
+   "subject": "An exit out of an atomic block keeps the block's writes, on both paths",
+   "slug": "rung-exit-out-of-atomic",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:571",
+    "report": "explorations/compile-ladder/rung-exit-out-of-atomic/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35/RECORD.md:133", "explorations/compile-ladder/climb-batch-35/RECORD.md:283"]
+   },
+   "rows": [1039, 1041],
+   "decisions": [],
+   "over": {"594da41299": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [16, 7, {"startTransaction": 14, "leaveTransaction": 9}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java": [10, 0, {"doItOnce": 9}]
+   },
+   "tests": [
+    "ExitOutOfAtomicCompiled",
+    "ExitOutOfAtomicCompiledLink",
+    "ExitOutOfAtomicWalk",
+    "XXXExitOutOfAtomicCompiled",
+    "XXXExitOutOfAtomicWalk",
+    "XXXExitOutOfTryAtomicWalk",
+    "XXXThrowOutOfTryAtomicWalk"
+   ],
+   "mended": {},
+   "changes": [
+    {
+     "short": "An exit out of an atomic block keeps the block's writes",
+     "since": "When `exit` leaves an `atomic` block for an enclosing `label`, as in `atomic do g := 7; exit done end`, `g` is now 7 afterwards, also for nested blocks; before, both walk and compiled code discarded the write. Other exceptions still discard writes, and under walk an exit out of a `tryatomic` block with no enclosing `atomic` still fails to reach its label.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [1039],
+     "earlier": [],
+     "where": [{"file": "BaseTask.java", "in": ["leaveTransaction"]}, {"file": "FortressTaskRunner.java", "in": ["doItOnce"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+693fa9ec8e",
+   "title": "Climb batch 35's repair after the merged-diff review: Appendix I's clause on row 1107 narrowed to what the checker refuses",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["693fa9ec8e"],
+   "subject": "Climb batch 35's repair after the merged-diff review: Appendix I's clause on row 1107 narrowed to what the checker refuses",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [5, 3, {"The features not yet supported, in the preface and the introduction": 8}]},
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification lists fewer overrides under `where` clauses as refused by the checker",
+     "since": "Appendix I of the specification, in its list of features not yet supported, says that the checker reads a declaration that a generic trait inherits under a `where` clause without that clause's bound. So it refuses an override that is valid only by that bound: `override f(x: ZZ32)` over an inherited `f(x: T)` under `where { T extends ZZ32 }`. The text before said that it refuses any override of such a declaration, but `override f(x: Any)` over the same `f` passes the checker. Only the text changed: the checker is the same, and the gap stays open.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["where clauses", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "35/O", "how": "mends", "words": "as the gather wrote it in rung O's commit d56eb8a882"}]
+    }
+   ]
+  },
+  {
+   "unit": "+b7b5b0c02b",
+   "title": "A tie that self's type makes in a trait that comprises an object keeps the trait's own declaration, free of the identity-hash order",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["b7b5b0c02b"],
+   "subject": "A tie that self's type makes in a trait that comprises an object keeps the trait's own declaration, free of the identity-hash order",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"8dc1a74d97": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [28, 2, {"typedApplicationOfChecked": 13, "takesSelfAtTrait": 6, "walk": 5, "traitOfSelf": 4, "numeralTie": 1, "named": 1}]
+   },
+   "tests": ["ComprisesSelfAbstractFunctionalMethodCall"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "A compiled f(self) takes the trait's declaration, not one for a comprised type",
+     "since": "In a trait whose comprises clause lists types, self fits the trait's own declaration of a functional method and also a listed type's. An example is denominator(self) in a default method of the one library's QQ, which fits the declarations of QQ and of Ratio. The checker now picks QQ's, and at run time the call still reaches Ratio's body. Before, an internal order that could differ between runs decided, and where it picked Ratio's, the compiled code failed JVM verification; other choices between equally fitting declarations are made as before.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "takesSelfAtTrait", "traitOfSelf"]}],
+     "topics": ["overloading and dispatch", "traits and objects", "JVM classes"],
+     "rows": [1100],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

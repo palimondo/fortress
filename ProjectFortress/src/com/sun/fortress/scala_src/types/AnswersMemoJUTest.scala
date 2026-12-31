@@ -73,4 +73,32 @@ class AnswersMemoJUTest extends TestCase {
       assertEquals("a size is opened anew for each question", n, computed)
     }
   }
+
+  /** A rule that reads the environment says nothing of it: the environment counts the read. */
+  def testJudgementThatReadsTheEnvironmentItselfIsEachAnalyzersOwn() = {
+    val base = typeAnalyzer("{trait Aa, trait Cc}")
+    val t = nTyp("T").getName
+    def hasBound(ta: TypeAnalyzer, bound: String) = ta.answered("has the bound", typ("T"), typ(bound)) {
+      computed += 1 ; ta.env.staticParam(t).exists(_.getExtendsClause.contains(typ(bound))) }
+    val one = base.extend(List(tBoundedBy("Aa")), None)
+    val other = base.extend(List(tBoundedBy("Cc")), None)
+    assertTrue("T extends Aa", hasBound(one, "Aa"))
+    assertFalse("T extends Cc, asked after an analyzer where T extends Aa", hasBound(other, "Aa"))
+    assertTrue("each asked again has its own answer", hasBound(one, "Aa") && !hasBound(other, "Aa"))
+    assertEquals("each analyzer computes its answer once", 2, computed)
+  }
+
+  def testEachReadOfTheEnvironmentCountsAndAnExtensionReadsNothing() = {
+    val base = typeAnalyzer("{trait Aa}")
+    val t = nTyp("T").getName
+    def reads(read: => Any) = { val before = base.traits.contextReads ; read ; base.traits.contextReads - before }
+    var ta = base
+    assertEquals("an extension of the environment, and one of the extension", 0L,
+                 reads { ta = base.extend(List(tBoundedBy("Aa")), None).extend(Nil, None) })
+    for ((name, read) <- List[(String, () => Any)](("lookup", () => ta.env.lookup(t)), ("apply", () => ta.env(t)),
+           ("staticParam", () => ta.env.staticParam(t)), ("contains", () => ta.env.contains(t)), ("getType", () => ta.env.getType(t)),
+           ("isWhereVariable", () => ta.env.isWhereVariable(t)), ("conditions", () => ta.env.conditions),
+           ("isEmpty", () => ta.env.isEmpty)))
+      assertEquals(name + " is one read, however deep the environment", 1L, reads(read()))
+  }
 }

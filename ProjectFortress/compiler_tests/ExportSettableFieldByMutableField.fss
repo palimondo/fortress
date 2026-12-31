@@ -1,0 +1,56 @@
+(* An api's settable field is satisfied by a getter and a setter, explicit or implicit, and one that is hidden too by the setter alone (source-code.tex, subsection "Export Statements"). A field of an object that is declared var or initialized with := has an implicit setter, also where it is hidden, and any field that is not hidden an implicit getter (objects.tex, section "Field Declarations"). So each object matches its api's. *)
+component ExportSettableFieldByMutableField
+export ExportSettableFieldByMutableField
+
+object O
+    var x: ZZ32 = 1
+    y: ZZ32 := 2
+end
+
+object Kept
+    hidden var x: ZZ32 = 3
+    seen(): ZZ32 = x
+end
+
+(* an explicit getter beside an implicit setter *)
+object Read
+    hidden var x: ZZ32 = 4
+    getter x(): ZZ32 = x + 100
+end
+
+(* an explicit setter beside an implicit getter *)
+object Stored
+    hidden var last: ZZ32 = 0
+    x: ZZ32 = 5
+    setter x(v: ZZ32): () = do last := v end
+    seen(): ZZ32 = last
+end
+
+trait Held
+    settable x: ZZ32
+end
+
+object Holder extends Held
+    var x: ZZ32 = 6
+end
+
+(* an api's field cannot be declared wrapped *)
+object Wrap(h: Held)
+    wrapped inner: Held = h
+end
+
+trait Sink
+    setter x(v: ZZ32): ()
+end
+
+trait Apart
+    (first, last): (ZZ32, ZZ32)
+end
+trait Joined
+    first: ZZ32
+    getter last(): ZZ32
+end
+
+mk(): Held = Holder
+
+end

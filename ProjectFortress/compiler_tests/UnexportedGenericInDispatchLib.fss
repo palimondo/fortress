@@ -1,0 +1,17 @@
+component UnexportedGenericInDispatchLib
+export UnexportedGenericInDispatchLib
+
+trait Fruit end
+object Apple extends Fruit end
+object Lemon extends Fruit end
+trait Wide
+    secret(x: Object): String = "plain"
+end
+trait Narrow extends Wide
+    secret[\X extends Fruit\](x: X): String = "generic"
+    secret(x: Lemon): String = "narrowest"
+end
+
+ask(x: Wide, y: Object): String = x.secret(y)
+
+end

@@ -16,6 +16,7 @@ ASM = [j for j in glob.glob(TREE + '/ProjectFortress/third_party/asm/asm-9*.jar'
 # The line that each fault gives, and the word that its case holds.
 FAULTS = {
     'NO METHOD': ('NO METHOD: help of T$Helper, once', 'help(): void of T$Helper, in run of T'),
+    'UNION': ('NO METHOD: takeUnion-> of T$Helper, once', 'takeUnion[\\T, X\\]->(java/lang/Object): java/lang/Object of T$Helper, in eitherUnion[\\T, X\\]->Union[\\T, X\\] of T$Box[\\X\\]'),
     'NO FIELD': ('NO FIELD: count of T$Helper, once', 'count: int of T$Helper, in run of T'),
     'NO CLASS': ('NO CLASS: T$Gone, once', 'T$Gone, in run of T'),
     'NO BODY': ('NO BODY: area of T$Shape, once', 'T$Square has no area(): int, which nothing read calls'),
@@ -54,6 +55,17 @@ class LinkCheck(unittest.TestCase):
             self.assertIn('5 classes read', out)
             self.assertIn('right as it is: 1 abstract methods of a name with \u2659', out)
             self.assertIn('not checked: 1 uses of classes that the class loader makes', out)
+
+    def test_a_known_case_hides_no_other(self):
+        """One member that is not there, called by an expected failure (known.tsv, an-XXX-test) and by another class after it."""
+        with tempfile.TemporaryDirectory() as d:
+            self.made(d, 'BESIDE A KNOWN ONE')
+            code, out, err = report('-o', d + '/cases', d)
+            self.assertEqual((code, err), (0, ''))
+            self.assertIn('new: 1\n  NO METHOD: help of T$Helper, once\n      help(): void of T$Helper, in run of T\n', out)
+            self.assertIn('known: an-XXX-test once\n', out)
+            with open(d + '/cases', encoding='utf-8') as f:
+                self.assertEqual([('an-XXX-test', 'T$Helper.help()V in XXXT.run()V'), ('new', 'T$Helper.help()V in T.run()V')], [(l.split('\t')[0], l.rstrip('\n').split('\t')[3]) for l in f])
 
     def test_nothing_to_read_is_no_clean_result(self):
         with tempfile.TemporaryDirectory() as d:

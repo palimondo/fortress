@@ -1,0 +1,10 @@
+component UnexportedColour
+export UnexportedColour
+
+trait Colour
+    secret(): String = "a colour"
+end
+
+describeColour(c: Colour): String = c.secret()
+
+end

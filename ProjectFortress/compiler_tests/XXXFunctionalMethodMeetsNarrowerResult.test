@@ -1,0 +1,5 @@
+# A call of two functional methods that an instance makes alike, but for their results, names their dispatch at the narrower result, and the component writes it at the wider one.
+tests=XXXFunctionalMethodMeetsNarrowerResult
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.NoSuchMethodError

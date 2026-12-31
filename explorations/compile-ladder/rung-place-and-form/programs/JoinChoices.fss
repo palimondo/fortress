@@ -1,0 +1,44 @@
+(* The calls of compiler_tests/JoinConvertedBesideWiderDeclaration.fss, each with the declaration that runs, then the one that the rule asks for. *)
+(* Of an argument that holds numerals, an if, a try, a typecase or a written tuple, the numerals choose the more specific declaration that takes them, as a numeral does; where a typed value in it needs a declared coercion for that declaration, the one that takes the argument as it is runs (conversions-coercions.tex, section "Coercion Resolution"). *)
+component JoinChoices
+export Executable
+
+object Boom extends CheckedException end
+
+one(x: ZZ64): String = "ZZ64"
+one(x: Any): String = "any"
+pair(p: (ZZ64, ZZ64)): String = "ZZ64s"
+pair(x: Any): String = "any"
+mixed(p: (ZZ64, ZZ32)): String = "ZZ64, ZZ32"
+mixed(p: (Any, Any)): String = "any, any"
+second(x: ZZ32, p: (ZZ64, ZZ64)): String = "ZZ64s"
+second(x: Any, p: Any): String = "any"
+
+object Holder
+  m(s: String, p: (ZZ64, ZZ64)): String = "ZZ64s"
+  m(s: String, p: Any): String = "any"
+end
+
+run(): () = do
+    k: ZZ32 = 1
+    w: ZZ64 = 2
+    println((pair(if k = 1 then (1, 2) else (3, 4) end)) || " | " || "ZZ64s" || " | " || "an if of two pairs of numerals")
+    println((mixed(if k = 1 then (1, 2) else (3, 4) end)) || " | " || "ZZ64, ZZ32" || " | " || "the same beside a wider pair type")
+    println((second(k, if k = 1 then (1, 2) else (3, 4) end)) || " | " || "ZZ64s" || " | " || "the same as a second argument")
+    println((pair(if k = 1 then (w, 2) else (3, w) end)) || " | " || "ZZ64s" || " | " || "a numeral beside a ZZ64 in each pair")
+    println((pair(if k = 1 then (k, 2) else (3, k) end)) || " | " || "any" || " | " || "a numeral beside a ZZ32 in each pair")
+    println((one(if k = 1 then k else 2 end)) || " | " || "any" || " | " || "an if of a ZZ32 and a numeral")
+    println((one(try k catch e Boom => 2 end)) || " | " || "any" || " | " || "a try of a ZZ32 and a numeral")
+    println((one(typecase k of
+        n: ZZ32 => k
+        else => 2
+      end)) || " | " || "any" || " | " || "a typecase of a ZZ32 and a numeral")
+    println((one(try w catch e Boom => 2 end)) || " | " || "ZZ64" || " | " || "a try of a ZZ64 and a numeral")
+    println((second(k, (1, 2))) || " | " || "ZZ64s" || " | " || "a written pair of numerals as a second argument")
+    println((second(k, (k, 2))) || " | " || "any" || " | " || "a written pair of a ZZ32 and a numeral as a second argument")
+    println((Holder.m("s", (k, 2))) || " | " || "any" || " | " || "the same at a method")
+    println((Holder.m("s", (w, 2))) || " | " || "ZZ64s" || " | " || "a written pair of a ZZ64 and a numeral at a method")
+    println("PASS")
+  end
+
+end

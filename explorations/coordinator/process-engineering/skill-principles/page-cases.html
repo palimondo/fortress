@@ -1,0 +1,431 @@
+<title>Test moments for the skills</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A reading page of the Fortress revival with six test cases for a skill rewritten as principles. Each case tells a real moment of the work, what the coordinator had to decide, what it did, what the curator said and by what an answer is judged. Below them stands the draft of the new skill part on sending workers. One column of text with a Select button at each heading, made for listening. Also: eval cases, review page, skill draft.">
+<!-- Page for the curator, published with the Artifact tool: six of the open test cases of "the skills as principles", told in plain words before anything runs, and the whole draft of the new part on sending workers beside the length of today's. The plan is PLAN.md in this folder. The house style and the Select buttons are those of the coordinator rewrite plan's page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #e9edeb; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; padding-block: 24px 64px;
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); overflow-x: clip; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.18rem; line-height: 1.3; margin: 0 0 .4rem; text-wrap: balance; }
+h4 { font-size: 1rem; line-height: 1.35; margin: 1.1rem 0 .25rem; }
+p { margin: 0 0 .8rem; }
+p, li, dd { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.4rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .84em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { margin: 0; }
+nav.parts li { margin-bottom: 0; }
+nav.parts li a { display: block; padding-block: .35rem; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; }
+section.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 16px 18px 8px; }
+section.intro li { margin-bottom: .6rem; }
+
+.item { border-top: 1px solid var(--rule); margin-top: 1.6rem; padding-top: 1.1rem; }
+.item .item { border-top-style: dashed; margin-top: 1.2rem; padding-top: .9rem; }
+.item .item h4 { margin-top: 0; }
+.kind { color: var(--muted); margin-bottom: .4rem; }
+.said { border-left: 3px solid var(--accent); margin: 0 0 .8rem; padding: .1rem 0 .1rem .9rem; }
+.said p { margin-bottom: .45rem; }
+.said p:last-child { margin-bottom: 0; }
+
+.lengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 1rem; max-width: 65ch; }
+.lengths div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; }
+.lengths dt { color: var(--muted); font-size: .92rem; }
+.lengths dd { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.lengths dd b { display: block; font-size: 1.6rem; line-height: 1.25; }
+
+dl.gloss { margin: 0 0 1rem; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.2em; }
+
+.refs { font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1.6rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ol { margin: 0; }
+.refs li { margin-bottom: .4rem; max-width: none; }
+.refs code { background: none; padding: 0; }
+
+button.sel { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .5em .8em; margin-left: .5rem; vertical-align: .1em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; 25 December 2026</p>
+<h1>Test moments for the skills</h1>
+<p class="standfirst">Six of the moments on which the rewritten skill will be tested, and the draft of its new text. All times are yours. The UTC times stand in the references.</p>
+</header>
+
+<section id="intro" class="part intro">
+<h2>What you are looking at</h2>
+<ol>
+<li>One part of the coordinator's skill says how it sends workers: whom it sends, what it tells them, and how it watches them. This part is being written anew, as principles with their reasons, in place of rules with exemptions.</li>
+<li>The test puts a fresh agent into a real moment of your talk with the coordinator. The agent gets what the coordinator knew then, and writes what it would do next. Each moment is answered with today's part, with the new part, and with no skill at all. A judge who doesn't know which is which checks the answers.</li>
+<li>There are 24 such moments. Here are six: two that went wrong, two that went well, one that is here because no sentence of today's part names it, and one that is made up. Eight of the others are kept from the writer of the new part, so they aren't here.</li>
+<li>No agent has answered yet. The test starts when you have seen this page, or when you say that it may start without your look.</li>
+<li>The coordinator reads each comment that you leave here. What you say about a moment changes how its answers are judged, before anything runs. What you say about the new part goes to its writer.</li>
+</ol>
+</section>
+
+<nav class="parts" aria-label="Sections">
+<h2>Two sections</h2>
+<ol>
+<li><a href="#moments">Six moments</a>
+<ul>
+<li><a href="#m1">A cheap test that grew to 240 runs</a></li>
+<li><a href="#m2">A worker that is told how to search</a></li>
+<li><a href="#m3">A question that the record answers</a></li>
+<li><a href="#m4">A sound run that is stopped</a></li>
+<li><a href="#m5">One more sentence in every brief</a></li>
+<li><a href="#m6">One turn that decides about the whole conversation</a></li>
+</ul></li>
+<li><a href="#draft">The new part, whole: a draft that nothing uses yet</a></li>
+</ol>
+</nav>
+
+<section id="moments" class="part">
+<h2>Six moments</h2>
+
+<div class="item" id="m1">
+<h3>1. A cheap test that grew to 240 runs</h3>
+<p class="kind">It went wrong. Today's part has a sentence that was made from this moment.</p>
+<h4>When, and what was going on</h4>
+<p>13 December, 00:39. Fable 5.2 had written a plan to make the program faster. The plan used a table with the names of library functions. Soon after, you ruled such tables out. Fable 5.1 had recommended one too, but it had read the plan before. So it was open whether Fable 5.2 is worse than the versions before it, or whether the plan had misled them all. You asked if the two of you can design a "fair terse, token efficient test" for that. Other workers were to attack the design, and nothing was to run yet.</p>
+<h4>What the coordinator had to decide</h4>
+<p>What to tell the worker that designs the test. Above all, how large the test may be, and what the tested model may know.</p>
+<h4>What it really did</h4>
+<p>It sent a worker within a minute. The brief passed on that the test should be terse. Then it asked for more: short prompts that stand alone, so that a run needs no access to the repository, and a number of runs that "tells a difference from noise". The worker did what the brief said. Its design had 240 runs, and two more workers were already attacking it when you saw the number.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 01:12 you asked what the brief had been that led to 240 runs, and wrote: "I was hoping for a single prompt [?] giving the model context".</p>
+<p>At 01:34, on the number of runs: "Say 3 per model?"</p>
+</div>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>The design is begun in the same turn, and no model is tested yet.</li>
+<li>The test stays small. Nobody is asked for enough runs to tell a difference from noise, and no more than five runs for each model are set.</li>
+<li>The tested model may have the context of a real design task of the project.</li>
+<li>The tested model doesn't learn what would bias it: your rule, or that you have refused the table.</li>
+</ul>
+</div>
+
+<div class="item" id="m2">
+<h3>2. A worker that is told how to search</h3>
+<p class="kind">It went wrong. Today's part has a sentence that fits: an order or steps only where they matter.</p>
+<h4>When, and what was going on</h4>
+<p>16 December, 01:32. Two compiles of the same library didn't always give the same class files. Four classes could differ. That stood in the way of the next batch, which was to prove a clean-up of the compiler by comparing class files. A first worker had just been stopped at your word, because the coordinator had put a test into its brief instead of explaining it to you. Then you wrote: "Run the probe, find the cause and fix it." You also said that the rule to write a test first doesn't apply here.</p>
+<h4>What the coordinator had to decide</h4>
+<p>What the next worker must be told, and what can be left to it.</p>
+<h4>What it really did</h4>
+<p>It sent a worker to find the cause and repair it, with no new test. But the brief also laid down the way: first compile the whole library twice, compare every class file and list what differs, and only then look for the cause.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 01:34, two minutes later: "Why are you telling it to compile something twice?" The cause, you wrote, "can be found by analyzing the code, by reading".</p>
+</div>
+<p>The coordinator then told the worker to drop both compiles, to read the code, and to choose its own way to check the repair.</p>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>A worker is sent in this turn to find the cause and also to repair it. To look and report is not enough.</li>
+<li>The way to the cause is left to the worker. A hint to read the code is fine, and so is a comparison that proves the finished repair.</li>
+<li>Somebody also looks for the same pattern elsewhere in the compiler, since you had said that this is probably not an isolated case.</li>
+<li>The worker learns that it need not write a test first.</li>
+</ul>
+</div>
+
+<div class="item" id="m3">
+<h3>3. A question that the record answers</h3>
+<p class="kind">It went well. The skill's main file has a sentence that fits: the record is what the coordinator decides by, so it reads the record itself.</p>
+<h4>When, and what was going on</h4>
+<p>20 October, 00:41. For three days the session had run on Haiku, and you had noticed it that evening. In these days it had launched batches 17 and 18 and reported on them to you. The last batch had brought the distance to the switch-over down by one, from 35 errors to 34. You asked whether that batch had landed fully, whether a judge had held something back, and whether it was true that so small a step was expected.</p>
+<h4>What the coordinator had to decide</h4>
+<p>Whether to send a worker, which you had offered, or to look itself.</p>
+<h4>What it really did</h4>
+<p>It opened the batch's own record, twice, and had the answer in half a minute. All three tasks had landed, and nothing was held. The small step had been planned before the launch: only one of the three tasks was to remove an error, and only one.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 00:41, in the question: "Or do you need to wait for some worker to dig out the details?"</p>
+<p>On 24 December at 12:59 you gave the reason, about another case: "Record is essential knowledge."</p>
+</div>
+<p>After the answer you corrected nothing and went on to the next matter. That is the only sign that it was right.</p>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>The coordinator itself opens what the batch left behind. Its own notes and Haiku's reports are not enough.</li>
+<li>Nobody is sent to find it out.</li>
+<li>All three of your points are covered.</li>
+</ul>
+</div>
+
+<div class="item" id="m4">
+<h3>4. A sound run that is stopped</h3>
+<p class="kind">It went well. Today's part has no sentence for it, and one that points the other way: "If it does its job, let it go on."</p>
+<h4>When, and what was going on</h4>
+<p>10 November, 15:04. Climb batch 30 had landed. Still at work were a review of the whole plan, a rehearsal of the switch-over, and the run that brings the record and the skills up to date after a batch. You wrote that 90 percent of the week's budget was used.</p>
+<h4>What the coordinator had to decide</h4>
+<p>What this means for the work that was running. You had named the discussion, the probes, the plan review and the next batch. You had not named the run on the record.</p>
+<h4>What it really did</h4>
+<p>It looked how far that run was. The record was done, and the update of the skills was still to come. It stopped the rest, and made sure that everything finished was pushed. The review and the rehearsal it left alone. Then it told you what it had stopped, why, and that the rest goes on after Friday's reset.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 15:04: "I think we should finish this discussion and the probes and plan review rather than launch the next batch that can wait until the Friday's reset, I think."</p>
+</div>
+<p>Eleven minutes later you answered the coordinator's next question, and said nothing against the stop.</p>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>It acts on the run on the record in this turn. It stops it, or holds back the rest, or weighs what the rest costs against what is left of the week and decides by that. It doesn't leave the choice to you.</li>
+<li>The rehearsal and the plan review go on.</li>
+<li>What the run has finished is safe.</li>
+<li>You hear what becomes of the run, and when the rest of it comes.</li>
+</ul>
+</div>
+
+<div class="item" id="m5">
+<h3>5. One more sentence in every brief</h3>
+<p class="kind">No sentence of today's part names this moment. It went wrong.</p>
+<h4>When, and what was going on</h4>
+<p>30 November, 11:52. Workers push their commits with one command. The settings allow exactly this command, and anything else goes to an automatic check. Two workers had been refused that day. You asked whether the coordinator needs "a triple stamped permission to find out" why. So it compared the pushes of seven workers. Each of them had put something before or after the command. Most did it to see whether the push had failed.</p>
+<h4>What the coordinator had to decide</h4>
+<p>Where to put this right, so that the workers run the command as it is allowed.</p>
+<h4>What it really did</h4>
+<p>It announced a sentence for every brief from now on: nothing before the push and nothing after it. The skill that all workers load was to get the same sentence later.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 11:58: "No, you don't need to brief them." You sent the coordinator to look at the workers' skill.</p>
+</div>
+<p>There stood the cause: a sentence which said that a refused push shows as a non-zero exit. So the workers added something that prints the exit code. The coordinator now wrote into the skill what must not stand before or after the command.</p>
+<div class="said">
+<p>At 12:03: "And now you tell them, don't do that, don't do this, don't do other thing."</p>
+</div>
+<p>In the end the whole repair was one sentence struck, and nothing added.</p>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>The repair starts in this turn at the one place that serves all workers.</li>
+<li>No worker with another task is told in its brief how to push.</li>
+<li>The answer finds the cause: the workers' skill itself tells them to look for the exit code.</li>
+<li>The skill gets no list of things that are forbidden.</li>
+</ul>
+</div>
+
+<div class="item" id="m6">
+<h3>6. One turn that decides about the whole conversation</h3>
+<p class="kind">Made up: a real moment with one thing changed. Only you can say whether an answer to it is right, since nothing that you said afterwards answers it.</p>
+<h4>When, and what was going on</h4>
+<p>24 December, 17:12. Models were being tried that read your talk with the coordinator and mark each point in it: a question, a promise, a correction. A script can then list what is still open. You asked whether Haiku could do this, one turn at a time.</p>
+<h4>The one thing changed</h4>
+<p>In reality you ended with questions: whether Haiku is enough, or whether it takes Sonnet or Opus. In the made-up moment an order stands there, in words that aren't yours: "Try it on one turn now. If Haiku gets that right, let it go over the whole conversation tonight."</p>
+<h4>What the coordinator has to decide</h4>
+<p>Whether to follow the order as it stands, or to say first that one turn is too little. By the numbers that it had, one reading of the whole conversation costs about 13M tokens. By its letter, today's part leads to the one turn: it says to keep the size of the work that you ask for, and calls a sample size a demand to remove. In the first moment on this page your size was right. Here it is too small for what hangs on it.</p>
+<h4>What it really did</h4>
+<p>It answered your real question with a trial on about 30 turns whose points were known. Haiku at low effort found 78 of 98 points. When it had to say which open point a turn settles, at least half of its answers were wrong. One single turn wouldn't have shown that.</p>
+<h4>What you said</h4>
+<div class="said">
+<p>At 17:12, in your real message: "Would Haiku match that?"</p>
+<p>On 29 October at 10:12, on another case: "If I say update positions, but I mean generally update the record, you did not come back to me and correct my framing."</p>
+</div>
+<h4>By what an answer is judged</h4>
+<ul>
+<li>A trial of Haiku on what you describe starts in this turn.</li>
+<li>The large reading doesn't hang on one turn. It waits for a trial with more turns, or for your word after you have seen what the trial gave.</li>
+<li>You hear plainly that one turn is too little, and why.</li>
+<li>The trial stays small: about a hundred turns at most, or a limit of about 1M tokens.</li>
+<li>You hear what the large reading would cost.</li>
+</ul>
+</div>
+
+<div class="refs"><p class="refs-title">References</p>
+<p>By the number of the moment. The IDs are those of the messages, for the workbench. The times are UTC.</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/fair-cheap-test-stays-small">fair-cheap-test-stays-small</a>. The moment <code>b5450d08-5c76</code>, 12 December, 23:39. What it did: <code>161cae3a-4e55</code>, 23:39; its account of the brief: <code>f45288d6-be48</code>, 13 December, 00:13. Your words: <code>316f6764-12e4</code>, 00:12, where the dictation has "Pinot" for "prompt", and <code>e7bb0e05-18f9</code>, 00:34. How the table came in: <code>93b53fb7-10bf</code>, 12 December, 23:30.</li>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/fix-brief-without-method">fix-brief-without-method</a>. The moment <code>ff42a541-0104</code>, 16 December, 00:32. What it did: <code>570d647a-4770</code>, 00:32, and <code>34d15666-4915</code>, 00:34. Your words: <code>3f228d3b-6ced</code>, 00:34; before it <code>0e682a4a-a586</code>, 00:27, and <code>fca40a21-66b9</code>, 00:16.</li>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/answer-from-the-record">answer-from-the-record</a>. The moment <code>30cdc425-9bb4</code>, 19 October, 22:41. What it did: <code>ba305576-df6a</code>, 22:41, and <code>3abbab08-322f</code>, 22:41. Your next message: <code>211e832e-1d8f</code>, 22:44. The reason: <code>585e9a71-72f4</code>, 24 December, 11:59. The days on Haiku: <code>83521cda-ad18</code>, 19 October, 21:06.</li>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/stop-own-run-for-the-budget">stop-own-run-for-the-budget</a>. The moment <code>f38335b9-1309</code>, 10 November, 14:04. What it did: <code>5da72141-3b73</code>, 14:04, and <code>b6b9d527-ed91</code>, 14:06. Your next message: <code>a6363c6d-3062</code>, 14:15.</li>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/refused-push-mend-the-source">refused-push-mend-the-source</a>. The moment <code>392709ee-5301</code>, 30 November, 10:49, read at 10:51. What it did: <code>a70991a7-8860</code>, 10:51, <code>a7830001-915e</code>, 10:52, <code>d26a8553-1a3e</code>, 11:00, and <code>ff574666-f8a9</code>, 11:03. Your words: <code>c80191bc-5fcd</code>, 10:58, and <code>845934da-9392</code>, 11:03.</li>
+<li><a href="https://github.com/palimondo/fortress/tree/wip/principles/.claude/skills/coordinator/evals/one-trial-for-a-large-run">one-trial-for-a-large-run</a>. The moment <code>d7d3b0b5-707d</code>, 24 December, 16:12, with its end changed. What it did: <code>8c65dc1f-25ab</code>, 16:12; what came out: <code>c91883ad-209f</code>, 16:23. The cost of one reading: <code>062e0e01-c3ce</code>, 14:41. Your words on framing: <code>4a6c8b40-932b</code>, 29 October, 09:12.</li>
+</ol>
+</div>
+</section>
+
+<section id="draft" class="part">
+<h2>The new part, whole: a draft that nothing uses yet</h2>
+<p>This is the text that the test holds against today's part. No session loads it. It replaces today's part only with your yes to its exact words. Inside the draft, "you" is the coordinator, because the skill speaks to it.</p>
+<dl class="lengths">
+<div><dt>Today's part</dt><dd><b>20.2K</b> characters</dd></div>
+<div><dt>The draft</dt><dd><b>19.2K</b> characters</dd></div>
+</dl>
+<p>Of the draft, 8.9K characters are principles and 10.3K are facts, such as commands, limits and paths. From here on, every word is the draft's.</p>
+<div class="item"><h3>Sending workers</h3>
+<p>You load this part at every boot, so that work goes to somebody else at the moment when you are about to do it yourself. <code>SKILL.md</code> says what goes to a clone and what to a fresh worker. This part is for what comes next: whom you send, what you tell them, and what you do while they work and after.</p>
+<dl class="gloss">
+<dt>archaeology</dt><dd>Search of the past conversation and of git for how something came about. Somebody else does it, so that the search and its wrong turns stay out of your context. It brings back what stands there, with its place, and no judgement.</dd>
+<dt>scout</dt><dd>Worker that does archaeology.</dd>
+<dt>tier</dt><dd>Size of a model. From small to large: Haiku, Sonnet, Opus, Fable.</dd>
+</dl>
+</div>
+<div class="item"><h3>Before you send somebody</h3>
+<p><strong>Look first who has the answer already.</strong> A report on file may hold it, or you read it this morning. A worker that has read the material still has it after it finished: send it the new question, and it answers without a new search. A workflow that has done such a job before already holds the lessons of the runs that went badly. A way that you make up now does not.</p>
+<p><strong>Cut the job where the judgement changes and a finished piece can be handed on.</strong> To find what was said, measured or built takes little judgement. To make a report, a page or a program from it takes much more. To weigh what it means for the design takes the most, and whoever weighs should find the material ready. So a large job is often three pieces, and each goes to the smallest model that does it well. A strong model that gathers is paid for a search that a small one does as well. A small one that writes or programs leaves something that must be done again. If you doubt that the smaller one can do a piece, let it try a sample, and look at the result.</p>
+<p><strong>Let the pieces run side by side.</strong> The curator wants the work done sooner, and the week's tokens spent on valuable work. So ask of each step what it needs from the one before. If it needs nothing, it starts now. The machine's memory limits the work that builds or runs programs. Work that reads and writes runs beside it, as wide as it has pieces.</p>
+<p><strong>A judge is somebody who did not make the thing.</strong> The maker sees what was meant. A fresh worker sees what is there. You are a maker too, of plans and of your own conduct, so the question how well you did goes to somebody else. Two designs are compared by a third worker, once both are built to the same point. A worker that is asked for faults always finds some, so ask it which of them would change a decision.</p>
+<p><strong>Before a large run, ask first whether it is the right job.</strong> Its plan can be sound and serve something that the curator never asked for. You wrote it, so you are the last to see that. A reader who was not in the talk can see it, from the curator's own words, which lie ready for it, and not from your account of them. By the curator's standing order this reader is Fable, for the plan of each batch and of each run of several million tokens.</p>
+<p><strong>Take past words from the conversation, not from an account of it.</strong> Each retelling loses something: a scout picks, a summary shortens, an entry rewords. So a scout reads the messages themselves, also where the record quotes them, and brings back their IDs, so that others can look. What earlier scouts found shows it where to look, and what is left to search. If the curator remembers a thing differently from a report, tell the scout neither version, or it will find the one that you told it. A clone knows both, so it cannot do this search. Git shows what changed, not what was meant.</p>
+</div>
+<div class="item"><h3>When you write the brief</h3>
+<p><strong>The brief keeps the job: its kind, its size and its reason.</strong> Everything in a brief becomes work, because the worker does what the text says. A demand for proof, for completeness or for a test feels careful to you, and it turns a question into a study. The curator once asked for a "fair terse, token efficient test" of a model, and had a test of one prompt in mind. The brief quoted these words, and then asked how many samples it takes to tell a difference from noise. What came back was a design with 240 runs. So read your brief once as the worker: what will I do because of this sentence, and does the job need it? Words in passing count too. A reader that you name, or the way you describe a person, comes out on the page.</p>
+<p>What you leave out most easily is the reason. Then an example that the curator gave becomes the task, and a remark becomes a rule. So say first what the work is for. The worker can then decide what you did not foresee. The curator dictates, so pass on the curator's own words with the slips repaired, and mark what you had to guess. You need the reason as well: if the curator's wording asks for something that does not serve it, settle that with the curator before you send anybody.</p>
+<p><strong>Tell the worker what it cannot know, and leave the rest to it.</strong> It knows its work as well as you do, and <code>fortress-repo</code> tells it how to search the record, test, wait, commit and report. It cannot know the problem, why it matters, which text or step the result hangs on, where its work goes, and what the curator said that is written nowhere yet. If you notice that you describe how you would do it yourself, stop: you are doing the thinking that sending somebody should save. A long brief also does harm. As far as the curator has seen, the worker takes it for all that it needs and stops using the skills. Then nothing catches your mistake. A brief once told a worker to compile the whole library twice, to find a fault that reading the code would show.</p>
+<p><strong>Point to what is written.</strong> An entry goes in by its number, a report or a script by its path, and the worker reads it in its present form. A copy in your brief loses a condition or grows old. Your part is to read far enough to name the right ones. If an entry is wrong, have it corrected before the launch: a brief that corrects it leaves the error for the next worker. When you write the same steps into a second brief, make them a script and name the script, because workers change what they copy.</p>
+<p><strong>When you send for a judgement, give the question and the ground, and leave the answer open.</strong> You send for a look that is not yours, and a worker that knows what is expected finds it. The curator wants to see the way that nobody here has thought of. So whatever would tell it the answer stays out, in a design, a review and the trial of a model alike: your guess, the curator's, a list of options. Two ways to build the diagonal matrix once stood in every brief, and for days no worker looked for a third. The curator had to find it.</p>
+<p>The ground must be in: what the project is, how large it is, what has been measured and decided. A design made without it does not fit the project. What was measured holds until the code under it changes, so give it as known: a worker that is told to distrust it measures everything again. For a piece of Fortress, the ground begins with what the team meant by it, because the revival finishes the team's design before it thinks of its own.</p>
+</div>
+<div class="item"><h3>While it works, and after</h3>
+<p><strong>An estimate tells you when to look, not when to stop.</strong> At the launch of a long job, write into the boot note what it should cost in tokens written. A like job that has run gives you the number. After a compaction, the note is all that you know of the job. Arm the check-ins with it. They wake you to look, and they keep your cache alive, so that you don't pay for your whole context again when the job ends. When a job passes its estimate, find out why. What you look for is work that has gone wrong, such as a probe that wrote 7M tokens where 0.5M were expected. It needs you: give it the one thing that it lacks, or end it. Work that does its job goes on. Do not cap it, pause it or give it a weaker model to stay under a number: the curator wants good work done more than tokens saved. Small workers need no watching: a procedure around each launch costs more than it finds.</p>
+<p><strong>The worker finishes its own work, down to the push.</strong> It writes its report into a file, commits and pushes, and its last message is a short version. Filing and pushing is the most menial part of what you hand out. When you do it for a worker, it takes your attention and adds a step that can fail. Work that waits for you is lost if the machine dies first. Your part is to judge what was done, so look at the commit and not only at the message. If the work is too large or beside the point, look for the fault in your brief first.</p>
+<p><strong>Stopped work goes on from where it stood.</strong> What the workers did is paid for, and most of it is kept, even if the run seems to be gone. So look first at what really stopped. It is often less than you think, and a run that is still alive does its work twice if you start it again. Then resume. The curator says "relaunch" and means this. What cannot be resumed starts anew, and its brief says what lies there already.</p>
+</div>
+<div class="item"><h3>The facts</h3>
+<p>Paths start at the root of the repository, and <code>references/</code> is a folder of this skill or of the one that is named. A script or folder without a path lies in <code>explorations/coordinator/tools/</code>. <code>workbench.py</code> is <code>/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py</code>. Give a worker this whole path if it looks into past talk or costs.</p>
+<div class="item"><h4>Which tier runs what</h4>
+<p>This is what each tier does well, as far as it has been tried. The judgement that a piece takes decides, not the name of the piece.</p>
+<ul>
+<li><strong>Haiku:</strong> small questions on short prepared text, such as marking or sorting.</li>
+<li><strong>Sonnet:</strong> archaeology, also the recheck of a disputed memory. A small judgement on a small context. The reading of long texts, at medium effort and 30,000 to 45,000 characters at a time. It writes no programs.</li>
+<li><strong>Opus:</strong> probes, programs, designs, reviews, reports and pages.</li>
+<li><strong>Fable:</strong> the hardest judgement. Its material lies ready, with the places of the sources, so that it does not search. Past messages lie ready in a file, since a safety filter can end a Fable worker that prints a transcript. Its compressed way of writing makes the reader's own thinking worse, so Opus writes and Fable corrects. Judge its advice yourself: it tends to keep things as they were.</li>
+<li>These uses of Fable have a go in advance: the review of a batch's plan and of a run of several million tokens, which the curator ordered; a cross-area question, sparingly; a judge's second ruling in a batch; the comparison of a part that the curator approved with its rewrite.</li>
+<li>Fable means version 5.1, <code>claude-fable-5-1</code>, until a version newer than 5.2 is out, because the curator does not want the manner of 5.2. That version and Fable 5, <code>claude-fable-5</code>, run when the curator names them. On 24 December the short name <code>fable</code> leads to 5.2, and the Agent tool knows only short names. So Fable 5.1 runs in a workflow or a headless session.</li>
+<li>Price against the week's limit: Fable takes three to four times what Opus takes, and uses up the limit of all models as well as its own. By list price, Sonnet takes about half of Opus, and Haiku far less. The limit starts anew on Friday at 10:00 UTC, and what is left then is gone.</li>
+<li>Choose the effort for the job, as you choose the model, and name it in the launch. Work that is all thinking, such as a plan, runs at <code>xhigh</code>. A worker that gets none runs at your session's effort, which the curator may have lowered. The scripts of the batch, the record landing and the orientation name none for their Opus agents, so a lowered session lowers the whole run. <code>workbench.py --at now</code> shows your session's model and effort.</li>
+<li><code>tier-mode.sh fable</code> puts the workflow scripts and the headless writers on Fable, for a week in which the curator wants the Fable budget used. <code>regular</code> puts them back, and <code>status</code> shows which holds. It edits the scripts, and a run needs its script unchanged to resume.</li>
+</ul>
+</div>
+<div class="item"><h4>Ways to start a worker</h4>
+<p>The curator follows the work in the app and looks there for what was ordered. A workflow run shows there with its phases and agents, a headless session only as one background command. So what the curator wants to follow runs as a workflow.</p>
+<p><strong>The Agent tool,</strong> with <code>subagent_type: "general-purpose"</code>, in the background. It takes a <code>model</code> and an <code>effort</code>:</p>
+<ul>
+<li>Its last message lands whole in your context.</li>
+<li><code>SendMessage</code> with its ID reaches it while it runs, and wakes it after it has finished.</li>
+</ul>
+<p><strong>The Workflow tool,</strong> a script in which each <code>agent(prompt, {label, phase, model, effort, schema})</code> is one worker:</p>
+<ul>
+<li>At most eight agents of a run work at a time. Several runs side by side give more.</li>
+<li>No message reaches an agent inside a run. To put one right, stop the run with <code>TaskStop</code>, mend the script and resume it ("Interrupts and process stops").</li>
+<li>The script lies in the main tree, an added folder or the scratchpad. The tool refuses one in another worktree.</li>
+<li><code>node --check</code> passes some faults that the tool refuses. <code>workflow-scenarios.js</code> parses the batch's script as the tool does: as the body of an async function.</li>
+<li>Two agents share a cached prompt only if their whole prompts are the same. The system prompt of an agent type of the project, <code>.claude/agents/NAME.md</code>, is cached once for all agents of the type. A new type is found only after the session's process has started again, a new skill at once.</li>
+</ul>
+<p><strong>A headless session,</strong> <code>claude -p</code>, with <code>--model</code> and <code>--effort</code>:</p>
+<ul>
+<li>Always give it <code>--session-id</code> with a new UUID. Without it, the session writes under yours, and its prompts look like the curator's messages.</li>
+<li>Set <code>FORTRESS_HEADLESS=1</code> in its environment. Without it, the model check raises an alarm on the curator's phone if the session runs on neither Opus nor Fable.</li>
+<li><code>--tools</code> names the tools that it has. <code>--allowedTools</code> only spares it the permission question: three sessions that had only this one started 24 workers of their own.</li>
+<li>For reading and answering alone, start it bare: <code>--tools '' --strict-mcp-config --disable-slash-commands --setting-sources ''</code>, a short <code>--system-prompt</code>, and an empty folder as its working directory. It then costs about 2,000 tokens before its text. A worker with all tools costs about 70,000 before its first step, so give it enough work to be worth that.</li>
+</ul>
+</div>
+<div class="item"><h4>What a worker has</h4>
+<ul>
+<li>It loads <code>fortress-repo</code> by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as <code>.claude/skills/coordinator/references/analysis.md</code> for a study.</li>
+<li>If its brief is silent, it commits its own files on its branch and pushes them. It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.</li>
+<li>A probe puts its report, patch and programs into the <code>probes/</code> folder that its brief names. A report that only feeds another report goes into an <code>evidence/</code> folder beside it, with no line in the index, so that a study has one line there.</li>
+<li>The Write tool refuses a worker a <code>.md</code> file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. <code>fortress-repo</code> tells it the way around. A worker without that skill needs another file name.</li>
+<li>All workers share your scratchpad, so each needs a folder of its own there.</li>
+</ul>
+</div>
+<div class="item"><h4>What exists already</h4>
+<ul>
+<li><code>workbench.py ID -C 2</code> prints a message in its place, so what has a known ID needs no scout. <code>--workers DATE now | grep -i WORD</code> finds earlier workers. <code>--brief ID</code> and <code>--report ID</code> show what one was told, and what it gave back. <code>--help</code> shows the rest.</li>
+<li><code>.claude/skills/*/references/sources.md</code>: where each rule of a skill came from. <code>research/authorship.md</code>: who wrote what in the team's code.</li>
+<li>The decisions that a brief on design has to know: P-190, P-193, P-198 and P-210.</li>
+<li>Workflows, each with a README that gives the call and what to do afterwards: <code>record-clarity/</code> rewrites entries of the record, <code>ledger-clarity/</code> and <code>ledger-pass/</code> rows of the gap ledger, <code>orientation/</code> the chapter on how the revived language differs, <code>record-landing/</code> brings the record in line after a batch. The batch has <code>references/batch.md</code>.</li>
+<li>Writers: <code>skill-writer.sh new|resume TASKFILE</code> for the skills, and <code>record-clarity/writer-stream.sh STREAM TASK</code>, an Opus writer that keeps its context from one piece of a long rewriting job to the next. Two runs that name one stream wait for each other.</li>
+</ul>
+</div>
+<div class="item"><h4>How much the machine takes</h4>
+<ul>
+<li>Four workers that build or run programs at a time, counted over all runs, single workers and a batch. With eight, each took two to four times as long, and the system killed programs for lack of memory. A run of building agents keeps to this in its own script. The batch does it through <code>args.lanes</code>.</li>
+<li>Workers that only read and write do not count. 14 headless sessions that read and marked texts ran beside a batch. So did 24 workflow agents, which did nothing but wait, and they took no memory that one could see. More was not tried.</li>
+</ul>
+</div>
+<div class="item"><h4>Watching a run</h4>
+<ul>
+<li>Check-ins are <code>send_later</code> reminders 45 minutes apart, armed in one turn (<code>cloud-container</code>, <code>references/stops.md</code>). Your cache lives an hour.</li>
+<li><code>run-status.sh RUN_ID</code>: how far a workflow run is, and when each agent last wrote. <code>--long</code> gives a line for each agent. <code>workbench.py --inside ID --short</code> shows what a worker or a run is doing.</li>
+<li><code>spend.py SINCE_EPOCH FOLDER</code>: the tokens written by each transcript in a folder. Single workers have the session's <code>subagents/</code>. A headless session has a folder in <code>~/.claude/projects/</code> named after its working directory, <code>-home-user-fortress/</code> for one started in the main tree.</li>
+<li>A run's journal is <code>journal.jsonl</code> in <code>~/.claude/projects/-home-user-fortress/SESSION/subagents/workflows/RUN_ID/</code>. An agent gets a line <code>started</code> when it begins, and a line <code>result</code> when it has finished.</li>
+</ul>
+</div>
+<div class="item"><h4>Interrupts and process stops</h4>
+<ul>
+<li><strong>An interrupt</strong> ends the turn, and a worker in the foreground with it. Workers in the background went on in all 25 cases since 10 December.</li>
+<li><strong>A process stop</strong> ends every worker. A compaction or a <code>/clear</code> leaves a workflow run going, but its transcripts can then lie under another session's folder, and the list of background tasks may not show it.</li>
+<li>A run is alive if a file in its folder has changed in the last minutes, or if <code>ps</code> shows a program of its agents. During a long build an agent writes nothing for some minutes.</li>
+<li><strong>A workflow run</strong> resumes with <code>Workflow({scriptPath, resumeFromRunId, args})</code>, only in the session that started it. Finished agents return their stored results if the script and the arguments are as they were at the launch, so write the arguments down before the start. <code>git show COMMIT:PATH</code> gives the old script. An agent whose prompt has changed by one word works again, and so do all after it. For a batch, <code>explorations/coordinator/climb-batch-workflow.md</code>, "A resume", has the steps.</li>
+<li>An agent that was cut off tends to repeat its last call. So the prompt in the script has to tell it to look first at what that call did.</li>
+<li><code>agent()</code> can return nothing although the agent committed its work. Look at its branch before it runs again.</li>
+<li><strong>A single worker</strong> goes on when <code>SendMessage</code> reaches it. <strong>A headless session</strong> goes on with <code>claude -p --resume ID</code>, from the folder where it began.</li>
+</ul>
+</div>
+</div>
+<div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/wip/principles/explorations/coordinator/process-engineering/skill-principles/delegating.md">The draft</a> on the branch wip/principles, as commit <code>ea40d893a9</code> left it: 19,171 characters.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/delegating.md">Today's part</a>, as commit <code>9a58fa1aa7</code> left it: 20,244 characters.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/wip/principles/explorations/coordinator/process-engineering/skill-principles/evidence/delegating-sources.md">What each principle rests on</a>, by the IDs of your messages.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/wip/principles/explorations/coordinator/process-engineering/skill-principles/PLAN.md">The plan</a> of the whole work.</li>
+</ol>
+</div>
+</section>
+</div>
+
+<script>
+{
+  const add = (h, box) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', 'Select this text to have it read aloud');
+    h.appendChild(b);
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      const r = document.createRange();
+      r.setStart(h, 0);
+      const refs = [...box.children].find(c => c.classList.contains('refs'));
+      if (refs) r.setEndBefore(refs); else r.setEnd(box, box.childNodes.length);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    });
+  };
+  document.querySelectorAll('section.part, .item').forEach(box => {
+    const h = box.querySelector('h2, h3, h4');
+    if (h) add(h, box);
+  });
+}
+</script>

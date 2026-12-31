@@ -245,7 +245,6 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
     public void testTheParseAfterACompile() throws Throwable {
         File src = write("NbMisspelt.fss", program("NbMisspelt",
             "f(x: ZZ32): ZZ32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleIntArith.intNegg\")\n" + RUN));
-        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(false);
         String before = command("parse", src.getPath());
         compile(write("NbAny.fss", program("NbAny", RUN)));
         assertEquals("what the parse says", before, command("parse", src.getPath()));

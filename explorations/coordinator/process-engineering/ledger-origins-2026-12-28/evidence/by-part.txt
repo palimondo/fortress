@@ -1,0 +1,95 @@
+
+Open rows: 617
+                     all        ours      team's     missing  wrong text
+front end             67          10          47           8           2
+interpreter          161          64          89           8           0
+checker              143          70          60          13           0
+code generator        81          21          40          20           0
+run time              27           4          21           2           0
+library               61           8          34          17           2
+old library           34           2          17          15           0
+specification          7           0           0           0           7
+tests and tools       36           0          17           5          14
+all                  617         179         325          88          25
+
+Closed rows, the 200 judged: 200
+                     all        ours      team's     missing  wrong text
+front end              7           1           6           0           0
+interpreter           36          17          19           0           0
+checker               65          23          41           1           0
+code generator        45          10          29           6           0
+run time               6           1           5           0           0
+library               29           7          20           2           0
+old library            1           0           1           0           0
+specification          1           0           0           0           1
+tests and tools       10           0           4           0           6
+all                  200          59         125           9           7
+
+moved to the front end by the judge's evidence 32 [39, 498, 693, 781, 814, 831, 956, 1181, 1360, 1418, 1443, 1449, 1456, 1480, 1513, 1520, 1538, 1629, 1644, 1659, 1690, 1699, 1732, 1745, 1762, 1777, 1778, 1779, 1802, 1803, 1804, 1850]
+the judge names files of other parts only 22 {('old library', 'library'): 4, ('code generator', 'checker'): 3, ('code generator', 'run time'): 3, ('library', 'run time'): 2, ('checker', 'library'): 2, ('interpreter', 'checker'): 2, ('interpreter', 'library'): 1, ('library', 'checker'): 1, ('run time', 'code generator'): 1, ('library', 'interpreter'): 1, ('old library', 'interpreter'): 1, ('run time', 'checker'): 1}
+
+Do the two paths answer alike? {'APART': 263, 'ALIKE': 155, 'NOT SAID': 122, 'no path': 43, 'old library': 34}
+
+APART 263; whose {"team's": 132, 'ours': 114, 'missing': 17} 
+   part {'interpreter': 93, 'checker': 85, 'code generator': 52, 'run time': 15, 'library': 11, 'front end': 7} 
+   the specification has no word on it 9 ; unsettled (CONTESTED) 8
+
+ALIKE 155; whose {"team's": 88, 'missing': 36, 'ours': 29, 'wrong text': 2} 
+   part {'front end': 54, 'library': 36, 'checker': 23, 'interpreter': 21, 'code generator': 15, 'run time': 6} 
+   the specification has no word on it 25 ; unsettled (CONTESTED) 6
+
+NOT SAID 122; whose {"team's": 71, 'ours': 34, 'missing': 15, 'wrong text': 2} 
+   part {'interpreter': 47, 'checker': 35, 'library': 14, 'code generator': 14, 'run time': 6, 'front end': 6} 
+   the specification has no word on it 25 ; unsettled (CONTESTED) 5
+
+Where they answer apart, the side with the fault:
+   the interpreter 93 {'ours': 48, "team's": 43, 'missing': 2} specification silent 2 unsettled 2
+   the compiled path 152 {"team's": 74, 'ours': 63, 'missing': 15} specification silent 3 unsettled 6
+   other 18 {"team's": 15, 'ours': 3} specification silent 4 unsettled 0
+
+Unsettled what is right: 22 {'interpreter': 6, 'checker': 8, 'library': 3, 'specification': 2, 'front end': 1, 'tests and tools': 1, 'code generator': 1} [258, 555, 613, 615, 663, 682, 729, 756, 792, 838, 850, 854, 863, 880, 1032, 1081, 1152, 1242, 1246, 1432, 1469, 1713]
+
+The interpreter's rows on what it checks before a run, by the claim: 64 {"team's": 32, 'ours': 31, 'missing': 1}
+   of these the compiled checker does it otherwise 44 {'ours': 24, "team's": 19, 'missing': 1}
+
+Our bugs against what we built
+                   our lines  open        closed, estimate   in all per 1,000 of our lines
+front end              11425    10         5 (1 to 25)             1.3 (1.0 to 3.1)
+interpreter            12477    64        77 (49 to 119)            11.3 (9.1 to 14.7)
+checker                10598    70       104 (70 to 150)            16.4 (13.2 to 20.8)
+code generator         11819    21        45 (25 to 81)             5.6 (3.9 to 8.6)
+run time                6073     4         5 (1 to 25)             1.5 (0.8 to 4.8)
+library                 6468     8        32 (15 to 64)             6.2 (3.6 to 11.1)
+
+THE ROWS
+front end, ours, 10: R-693 R-956 R-1114 R-1443 R-1449 R-1456 R-1538 R-1699 R-1732 R-1850
+front end, team's, 47: R-13 R-42 R-90 R-125 R-181 R-186 R-187 R-193 R-196 R-202 R-203 R-211 R-213 R-229 R-239 R-261 R-273 R-286 R-359 R-376 R-498 R-781 R-814 R-831 R-1180 R-1181 R-1262 R-1360 R-1418 R-1470 R-1480 R-1513 R-1520 R-1629 R-1644 R-1659 R-1690 R-1747 R-1762 R-1777 R-1778 R-1779 R-1802 R-1803 R-1804 R-1833 R-1834
+front end, missing, 8: R-39 R-177 R-200 R-267 R-274 R-275 R-1209 R-1745
+front end, wrong text, 2: R-242 R-838
+interpreter, ours, 64: R-387 R-513 R-597 R-598 R-611 R-613 R-615 R-663 R-665 R-716 R-717 R-728 R-754 R-755 R-778 R-779 R-787 R-806 R-864 R-893 R-936 R-999 R-1008 R-1018 R-1044 R-1083 R-1164 R-1214 R-1221 R-1268 R-1270 R-1271 R-1290 R-1291 R-1317 R-1318 R-1394 R-1395 R-1406 R-1445 R-1451 R-1453 R-1469 R-1505 R-1558 R-1579 R-1580 R-1588 R-1647 R-1666 R-1672 R-1682 R-1722 R-1727 R-1736 R-1757 R-1767 R-1770 R-1771 R-1781 R-1798 R-1807 R-1840 R-1854
+interpreter, team's, 89: R-23 R-24 R-91 R-104 R-106 R-107 R-112 R-164 R-237 R-258 R-323 R-342 R-343 R-371 R-384 R-407 R-416 R-430 R-465 R-539 R-551 R-555 R-587 R-589 R-591 R-612 R-616 R-697 R-705 R-735 R-745 R-762 R-774 R-777 R-785 R-788 R-843 R-845 R-846 R-868 R-869 R-870 R-878 R-919 R-922 R-1020 R-1023 R-1027 R-1036 R-1049 R-1077 R-1085 R-1146 R-1147 R-1155 R-1157 R-1182 R-1220 R-1236 R-1267 R-1269 R-1272 R-1289 R-1304 R-1305 R-1311 R-1313 R-1338 R-1367 R-1393 R-1409 R-1425 R-1427 R-1446 R-1450 R-1462 R-1467 R-1503 R-1519 R-1532 R-1573 R-1626 R-1639 R-1642 R-1704 R-1723 R-1780 R-1806 R-1811
+interpreter, missing, 8: R-29 R-50 R-59 R-121 R-254 R-833 R-841 R-1744
+checker, ours, 70: R-400 R-480 R-487 R-489 R-490 R-507 R-546 R-682 R-683 R-691 R-714 R-725 R-747 R-751 R-756 R-773 R-776 R-805 R-813 R-1007 R-1009 R-1012 R-1015 R-1048 R-1131 R-1232 R-1277 R-1294 R-1297 R-1312 R-1315 R-1340 R-1346 R-1362 R-1370 R-1375 R-1390 R-1407 R-1408 R-1432 R-1438 R-1452 R-1454 R-1465 R-1510 R-1571 R-1581 R-1582 R-1583 R-1624 R-1627 R-1643 R-1655 R-1669 R-1670 R-1700 R-1705 R-1716 R-1737 R-1752 R-1753 R-1755 R-1756 R-1760 R-1769 R-1776 R-1817 R-1825 R-1843 R-1852
+checker, team's, 60: R-77 R-354 R-391 R-392 R-393 R-404 R-405 R-406 R-414 R-579 R-604 R-694 R-712 R-769 R-803 R-817 R-835 R-850 R-853 R-854 R-918 R-1010 R-1032 R-1071 R-1072 R-1081 R-1087 R-1093 R-1096 R-1237 R-1239 R-1243 R-1264 R-1301 R-1303 R-1331 R-1541 R-1544 R-1553 R-1569 R-1621 R-1634 R-1674 R-1691 R-1693 R-1713 R-1746 R-1768 R-1772 R-1774 R-1791 R-1799 R-1805 R-1829 R-1830 R-1841 R-1842 R-1846 R-1847 R-1849
+checker, missing, 13: R-78 R-122 R-307 R-352 R-367 R-482 R-652 R-767 R-892 R-1154 R-1213 R-1238 R-1282
+code generator, ours, 21: R-867 R-1086 R-1228 R-1308 R-1345 R-1369 R-1430 R-1507 R-1574 R-1587 R-1689 R-1726 R-1743 R-1754 R-1764 R-1792 R-1801 R-1810 R-1820 R-1821 R-1851
+code generator, team's, 40: R-313 R-320 R-339 R-368 R-538 R-699 R-851 R-964 R-982 R-995 R-1001 R-1011 R-1035 R-1212 R-1255 R-1257 R-1310 R-1344 R-1389 R-1437 R-1472 R-1486 R-1498 R-1568 R-1572 R-1695 R-1698 R-1724 R-1749 R-1751 R-1763 R-1775 R-1809 R-1814 R-1815 R-1822 R-1823 R-1824 R-1826 R-1844
+code generator, missing, 20: R-82 R-304 R-353 R-375 R-701 R-818 R-1203 R-1204 R-1216 R-1217 R-1218 R-1219 R-1245 R-1246 R-1251 R-1420 R-1725 R-1742 R-1845 R-1848
+run time, ours, 4: R-1530 R-1533 R-1808 R-1853
+run time, team's, 21: R-321 R-408 R-441 R-446 R-523 R-524 R-525 R-559 R-640 R-896 R-904 R-931 R-948 R-984 R-1442 R-1478 R-1622 R-1708 R-1750 R-1827 R-1831
+run time, missing, 2: R-350 R-1483
+library, ours, 8: R-436 R-700 R-729 R-1000 R-1148 R-1152 R-1356 R-1625
+library, team's, 34: R-101 R-330 R-357 R-369 R-374 R-440 R-462 R-466 R-595 R-661 R-719 R-807 R-830 R-880 R-912 R-913 R-914 R-1095 R-1159 R-1188 R-1207 R-1229 R-1233 R-1273 R-1283 R-1287 R-1288 R-1365 R-1448 R-1466 R-1474 R-1649 R-1660 R-1832
+library, missing, 17: R-35 R-37 R-53 R-56 R-94 R-95 R-123 R-169 R-292 R-429 R-798 R-1092 R-1183 R-1184 R-1527 R-1528 R-1529
+library, wrong text, 2: R-100 R-1117
+old library, ours, 2: R-331 R-381
+old library, team's, 17: R-75 R-76 R-316 R-363 R-453 R-479 R-481 R-527 R-528 R-772 R-908 R-953 R-965 R-1089 R-1119 R-1206 R-1208
+old library, missing, 15: R-71 R-74 R-288 R-305 R-314 R-344 R-349 R-383 R-442 R-463 R-514 R-529 R-1059 R-1178 R-1795
+specification, wrong text, 7: R-792 R-863 R-1115 R-1190 R-1231 R-1261 R-1347
+tests and tools, team's, 17: R-63 R-1034 R-1153 R-1226 R-1242 R-1683 R-1685 R-1773 R-1783 R-1784 R-1785 R-1786 R-1787 R-1788 R-1789 R-1790 R-1793
+tests and tools, missing, 5: R-1033 R-1222 R-1223 R-1224 R-1225
+tests and tools, wrong text, 14: R-62 R-66 R-67 R-69 R-268 R-596 R-1002 R-1200 R-1215 R-1274 R-1275 R-1276 R-1476 R-1560
+The interpreter on what it checks before a run: R-112 R-237 R-258 R-342 R-371 R-416 R-430 R-539 R-551 R-597 R-598 R-611 R-615 R-665 R-697 R-728 R-754 R-755 R-779 R-785 R-787 R-788 R-806 R-841 R-864 R-893 R-936 R-999 R-1023 R-1044 R-1049 R-1146 R-1147 R-1214 R-1220 R-1221 R-1236 R-1267 R-1268 R-1270 R-1289 R-1291 R-1304 R-1305 R-1311 R-1394 R-1406 R-1425 R-1427 R-1446 R-1503 R-1573 R-1579 R-1580 R-1639 R-1642 R-1647 R-1672 R-1722 R-1727 R-1767 R-1780 R-1806 R-1807
+APART: R-29 R-77 R-78 R-82 R-237 R-307 R-313 R-321 R-323 R-339 R-343 R-353 R-369 R-371 R-375 R-387 R-392 R-400 R-405 R-416 R-441 R-462 R-480 R-482 R-489 R-513 R-523 R-524 R-525 R-546 R-587 R-597 R-598 R-611 R-613 R-616 R-661 R-682 R-683 R-691 R-694 R-697 R-701 R-705 R-712 R-714 R-728 R-735 R-751 R-754 R-755 R-762 R-769 R-773 R-777 R-778 R-787 R-788 R-805 R-806 R-813 R-817 R-835 R-841 R-851 R-853 R-854 R-867 R-869 R-870 R-893 R-918 R-919 R-936 R-948 R-984 R-999 R-1000 R-1001 R-1007 R-1008 R-1011 R-1023 R-1027 R-1032 R-1035 R-1036 R-1044 R-1048 R-1049 R-1071 R-1072 R-1081 R-1083 R-1086 R-1093 R-1131 R-1147 R-1157 R-1159 R-1182 R-1203 R-1204 R-1221 R-1233 R-1243 R-1245 R-1255 R-1257 R-1267 R-1268 R-1269 R-1270 R-1271 R-1273 R-1277 R-1282 R-1283 R-1287 R-1294 R-1297 R-1301 R-1303 R-1304 R-1305 R-1308 R-1310 R-1311 R-1312 R-1313 R-1315 R-1317 R-1318 R-1331 R-1338 R-1344 R-1345 R-1360 R-1362 R-1369 R-1370 R-1389 R-1390 R-1394 R-1395 R-1406 R-1407 R-1420 R-1425 R-1430 R-1432 R-1437 R-1438 R-1442 R-1443 R-1445 R-1446 R-1448 R-1449 R-1452 R-1454 R-1462 R-1467 R-1469 R-1472 R-1480 R-1498 R-1503 R-1505 R-1507 R-1519 R-1541 R-1553 R-1569 R-1573 R-1574 R-1579 R-1580 R-1581 R-1587 R-1588 R-1622 R-1624 R-1626 R-1634 R-1639 R-1642 R-1647 R-1655 R-1660 R-1666 R-1669 R-1670 R-1672 R-1674 R-1682 R-1689 R-1690 R-1693 R-1695 R-1698 R-1704 R-1708 R-1713 R-1716 R-1724 R-1725 R-1726 R-1727 R-1736 R-1737 R-1746 R-1749 R-1750 R-1751 R-1754 R-1755 R-1757 R-1760 R-1764 R-1767 R-1768 R-1769 R-1770 R-1771 R-1775 R-1776 R-1780 R-1781 R-1791 R-1792 R-1798 R-1801 R-1803 R-1804 R-1805 R-1807 R-1808 R-1810 R-1811 R-1817 R-1820 R-1824 R-1825 R-1826 R-1827 R-1829 R-1830 R-1831 R-1840 R-1841 R-1842 R-1843 R-1844 R-1845 R-1846 R-1847 R-1848 R-1849 R-1851 R-1852 R-1853 R-1854
+ALIKE: R-13 R-24 R-35 R-37 R-39 R-42 R-50 R-56 R-59 R-90 R-94 R-95 R-112 R-122 R-123 R-125 R-169 R-177 R-181 R-186 R-187 R-193 R-196 R-200 R-202 R-203 R-211 R-213 R-229 R-239 R-242 R-261 R-267 R-273 R-274 R-275 R-286 R-292 R-304 R-320 R-330 R-350 R-352 R-359 R-374 R-376 R-393 R-404 R-406 R-414 R-429 R-436 R-446 R-466 R-498 R-539 R-595 R-615 R-652 R-700 R-725 R-729 R-767 R-774 R-779 R-781 R-798 R-807 R-814 R-830 R-831 R-838 R-868 R-880 R-892 R-896 R-904 R-912 R-913 R-914 R-922 R-931 R-956 R-964 R-1077 R-1085 R-1092 R-1095 R-1114 R-1148 R-1152 R-1154 R-1180 R-1181 R-1183 R-1184 R-1209 R-1228 R-1229 R-1232 R-1237 R-1238 R-1246 R-1262 R-1290 R-1291 R-1356 R-1367 R-1393 R-1418 R-1465 R-1466 R-1470 R-1478 R-1486 R-1510 R-1513 R-1528 R-1529 R-1538 R-1544 R-1558 R-1568 R-1571 R-1572 R-1625 R-1627 R-1629 R-1643 R-1649 R-1659 R-1699 R-1705 R-1722 R-1723 R-1743 R-1744 R-1745 R-1747 R-1756 R-1762 R-1763 R-1774 R-1777 R-1778 R-1779 R-1802 R-1806 R-1809 R-1814 R-1815 R-1821 R-1822 R-1833 R-1834
+NOT SAID: R-23 R-53 R-91 R-100 R-101 R-104 R-106 R-107 R-121 R-164 R-254 R-258 R-342 R-354 R-357 R-367 R-368 R-384 R-391 R-407 R-408 R-430 R-440 R-465 R-487 R-490 R-507 R-538 R-551 R-555 R-559 R-579 R-589 R-591 R-604 R-612 R-640 R-663 R-665 R-693 R-699 R-716 R-717 R-719 R-745 R-747 R-756 R-776 R-785 R-803 R-818 R-833 R-843 R-845 R-846 R-850 R-864 R-878 R-982 R-995 R-1009 R-1010 R-1012 R-1015 R-1018 R-1020 R-1087 R-1096 R-1117 R-1146 R-1155 R-1164 R-1188 R-1207 R-1212 R-1213 R-1214 R-1216 R-1217 R-1218 R-1219 R-1220 R-1236 R-1239 R-1251 R-1264 R-1272 R-1288 R-1289 R-1340 R-1346 R-1365 R-1375 R-1408 R-1409 R-1427 R-1450 R-1451 R-1453 R-1456 R-1474 R-1483 R-1520 R-1527 R-1530 R-1532 R-1533 R-1582 R-1583 R-1621 R-1644 R-1691 R-1700 R-1732 R-1742 R-1752 R-1753 R-1772 R-1799 R-1823 R-1832 R-1850

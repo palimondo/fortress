@@ -1,0 +1,5 @@
+# Compiled, the class of the type descriptor of an object at the operator /// does not load.
+tests=XXXSlashesInOprArgument
+run
+run_out_contains=REACHED
+run_err_contains=Illegal class name

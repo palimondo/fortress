@@ -1,0 +1,57 @@
+(* An if whose branches are pairs of which one element type lies below the other's is a pair of the wider type, and its elements can be bound to two names (if.tex, section "If Expressions": its type is the union of the types of its blocks); so are such a label and such a try. With one numeral in both pairs, such an if is a pair at a parameter of type Any too. *)
+component TupleBranchesWiderElement
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+pick(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then (Disc, k) else (s, k) end
+    a.nm()
+  end
+
+exited(k: ZZ32, s: Shape): String = do
+    (a, n) = label out
+        if k = 1 then exit out with (s, k) end
+        (Disc, k)
+      end out
+    a.nm()
+  end
+
+caught(k: ZZ32, s: Shape): String = do
+    (a, n) = try
+        if k = 1 then throw IntegerOverflow end
+        (Disc, k)
+      catch e
+        IntegerOverflow => (s, k)
+      end
+    a.nm()
+  end
+
+shown(p: Any): String = typecase p of
+    (a: Shape, n: ZZ32) => a.nm() || n.asString
+    else => "no pair"
+  end
+
+run(): () = do
+    assert(pick(2, Sq), "sq", "the pair of the wider element type")
+    assert(pick(1, Sq), "disc", "the pair of the narrower element type")
+    assert(exited(1, Sq), "sq", "an exit's pair of the wider element type")
+    assert(exited(2, Sq), "disc", "a label's pair of the narrower element type")
+    assert(caught(1, Sq), "sq", "a catch clause's pair of the wider element type")
+    assert(caught(2, Sq), "disc", "a try's pair of the narrower element type")
+    s: Shape = Sq
+    k: ZZ32 = 1
+    assert(shown(if k = 1 then (Disc, 1) else (s, 1) end), "disc1", "the pair of the narrower element type beside a numeral")
+    assert(shown(if k = 2 then (Disc, 1) else (s, 1) end), "sq1", "the pair of the wider element type beside a numeral")
+    println("PASS")
+end
+
+end

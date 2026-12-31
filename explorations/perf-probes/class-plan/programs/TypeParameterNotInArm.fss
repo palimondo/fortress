@@ -1,0 +1,27 @@
+(* Two generic methods of one name in a generic object, whose bodies make a value of the object's static parameter, which no parameter of theirs names. *)
+component TypeParameterNotInArm
+export Executable
+
+object Cell[\S extends Object\] end
+
+trait Maker end
+
+object Make[\T extends Object\]() extends Maker
+    make[\U extends Object\](x: U, y: Object): Object = Cell[\T\]
+    make[\U extends Object\](x: U, y: String): Object = Cell[\T\]
+end
+
+kind(c: Object): String = typecase c of
+    a: Cell[\String\] => "a cell of String"
+    a: Cell[\ZZ32\] => "a cell of ZZ32"
+    else => "a cell of another type"
+end
+
+run(): () = do
+    println("REACHED")
+    assert(kind(Make[\String\]().make[\ZZ32\](1, "s")), "a cell of String", "the narrower")
+    assert(kind(Make[\String\]().make[\ZZ32\](1, 1)), "a cell of String", "the wider")
+    println("PASS")
+end
+
+end

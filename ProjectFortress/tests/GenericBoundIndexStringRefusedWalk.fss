@@ -1,0 +1,11 @@
+(* A String passed at a type parameter bounded by Index is refused with a type error (trait-parameters.tex, section "Type Parameters"). *)
+component GenericBoundIndexStringRefusedWalk
+export Executable
+
+ident[\I extends Index\](x: I): ZZ32 = 1
+s: String = "a"
+picked: ZZ32 = ident(s)
+
+run(): () = println(picked)
+
+end

@@ -1,0 +1,42 @@
+(* A typecase clause's name over a conditional of two objects keeps its use wherever its value is passed on: out of a block, an atomic expression, an if and a try, bound to another name or in a pair, and into a local function (typecase.tex, section "Typecase Expressions": its static type is the intersection of the clause's type and the selector's). *)
+component TypecaseClauseNamePassedOn
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+show(s: Shape): String = s.nm()
+
+passed(b: Boolean, way: ZZ32): String =
+  typecase (if b then Sq else Ci end) of
+    x: Shape => do
+        local(): String = show(x)
+        named = x
+        (first, one) = (x, 1)
+        if way = 1 then (do ignore(1); x end).nm()
+        elif way = 2 then show(do ignore(1); x end)
+        elif way = 3 then named.nm()
+        elif way = 4 then show(atomic x)
+        elif way = 5 then show(if b then x else x end)
+        elif way = 6 then show(first)
+        elif way = 7 then show(try x catch e Exception => x end)
+        else local() end
+      end
+    else => "else"
+  end
+
+run(): () = do
+  for way <- seq(1:8) do
+    assert(passed(true, way), "sq", "the first object")
+    assert(passed(false, way), "ci", "the second object")
+  end
+  println("PASS")
+end
+
+end

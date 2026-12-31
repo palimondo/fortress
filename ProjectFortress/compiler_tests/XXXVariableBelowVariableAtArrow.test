@@ -1,0 +1,4 @@
+tests=XXXVariableBelowVariableAtArrow
+run
+run_out_contains=REACHED
+run_err_matches=(?s).*(ClassCastException|IncompatibleClassChangeError).*

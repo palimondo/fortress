@@ -1,0 +1,9 @@
+(* Two apis that each declare a trait Held declare two types: a component's function at the one does not satisfy an api's at the other (source-code.tex, subsection "Export Statements"). *)
+component ExportOwnTypeOfTwo
+import ExportOwnTypeOfTwo.Part.{ Theirs }
+export ExportOwnTypeOfTwo
+trait Held end
+own(x: Held): ZZ32 = 1
+imported(x: Theirs): ZZ32 = 2
+other(x: Theirs): ZZ32 = 3
+end

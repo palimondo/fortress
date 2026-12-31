@@ -1,0 +1,16 @@
+component UnexportedMethodBesideExportedLib
+export UnexportedMethodBesideExportedLib
+
+object Reach end
+object Whole end
+trait Indexes
+    pick(r: Whole): Indexes = self
+end
+trait Zero extends Indexes
+    pick(r: Reach): Zero
+    pick(r: Whole): Zero = self
+end
+
+use(z: Zero): Zero = z.pick(Whole)
+
+end

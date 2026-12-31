@@ -1,0 +1,5 @@
+# A compiled call in a generic function whose static parameter has the name of its component goes to the component's own class.
+tests=ComponentNamedAsStaticParameter
+link
+run
+run_out_contains=PASS

@@ -1,0 +1,27 @@
+(* A name of the body that reads like an element of a pair parameter, as x1 beside x, is the variable of that name, compiled (declarations.tex, section "Reach and Scope of Declarations"). *)
+component PairParameterElementNameCompiled
+export Executable
+
+x1: ZZ32 = 50
+
+topLevel(x: (ZZ32, ZZ32)): ZZ32 = x1
+
+object Reader(var x1: ZZ32)
+  read(x: (ZZ32, ZZ32)): ZZ32 = x1
+end
+
+object Row(x: (ZZ32, ZZ32))
+  r: ZZ32 = x1
+end
+
+run(): () = do
+  assert(topLevel((1, 2)), 50, "a top-level x1 in a function whose parameter is the pair x")
+  assert((Reader(60)).read((1, 2)), 60, "a field x1 in a method whose parameter is the pair x")
+  assert(Row((1, 2)).r, 50, "a top-level x1 in an object whose value parameter is the pair x")
+  y1: ZZ32 = 70
+  f = fn (y: (ZZ32, ZZ32)): ZZ32 => y1
+  assert(f((1, 2)), 70, "a local y1 in a function expression whose parameter is the pair y")
+  println("PASS")
+end
+
+end

@@ -60,18 +60,12 @@ import java.util.Collections;
 object STypesUtil {
 
   /**
-   * Whether f is declared before g: by the name of its file without the folder, then by its line and column, then by
-   * its printed form.  It reads no identity hash.
+   * Whether f is declared before g: by its place (Span.comparePlaces), then by its printed form.  It reads no identity
+   * hash.
    */
   def declaredBefore(f: Functional, g: Functional): Boolean = {
-    val a = f.getSpan
-    val b = g.getSpan
-    var c = if (a.getFileName == b.getFileName) 0
-            else new java.io.File(a.getFileName).getName.compareTo(new java.io.File(b.getFileName).getName)
-    if (c == 0) c = Integer.compare(a.getBegin.getLine, b.getBegin.getLine)
-    if (c == 0) c = Integer.compare(a.getBegin.column, b.getBegin.column)
-    if (c == 0) c = f.toString.compareTo(g.toString)
-    c < 0
+    val c = Span.comparePlaces(f.getSpan, g.getSpan)
+    c < 0 || (c == 0 && f.toString.compareTo(g.toString) < 0)
   }
 
   /** declaredBefore of methods as a type provides them: a declaration that it has from two types goes by these types' printed forms. */
@@ -170,11 +164,19 @@ object STypesUtil {
   }
 
   // The "special" arrow includes the declaring trait/object so one can decide
-  // which is more specific, taking inheritance into account.
-  def makeSpecialArrowFromFunctionalMethod(f: FunctionalMethod): Option[ArrowType] =
+  // which is more specific, taking inheritance into account.  A type inherits a
+  // method at an instance of the declaring trait: the self type has its static
+  // arguments, and the method's trait static parameters are the inheriting type's.
+  def makeSpecialArrowFromFunctionalMethod(f: FunctionalMethod): Option[ArrowType] = {
+    val args = toOption(f.selfType) match {
+      case Some(s: TraitSelfType) => s.getNamed match {
+        case t: TraitType if t.getName.getText == f.declaringTrait.getText => t.getArgs
+        case _ => staticParamsToArgs(f.traitStaticParameters) }
+      case _ => staticParamsToArgs(f.traitStaticParameters)
+    }
     makeArrowFromFunctional(f, true, false,
-                            Some(NF.makeTraitType(nameBySelfType(f.declaringTrait, toOption(f.selfType)),
-                                                  staticParamsToArgs(f.traitStaticParameters))))
+                            Some(NF.makeTraitType(nameBySelfType(f.declaringTrait, toOption(f.selfType)), args)))
+  }
 
   /**
    * The name of a trait or object, given by its declaration's header, with the api that the
@@ -646,9 +648,10 @@ object STypesUtil {
 
   /**
    * Determine if the given type is an arrow or intersection of arrow types.
+   * Any, which has no conjunct, is neither.
    */
   def isArrows(ty: Type): Boolean = {
-    var valid = true
+    var valid = !conjuncts(ty).isEmpty
     object checkArrows extends Walker {
       override def walk(node: Any): Any = node match {
         case n: ArrowType => true
@@ -670,8 +673,8 @@ object STypesUtil {
 
   /**
    * Determine if the given type could possibly be an arrow or multiple arrows.
-   * It could possibly be an arrow if it is a type variable whose bound is Any.
-   * Otherwise, it is multiple arrows if it is the intersection of arrows.
+   * It could possibly be an arrow if it is Any, or a type variable whose bound
+   * is Any. Otherwise, it is multiple arrows if it is the intersection of arrows.
    */
   def possiblyArrows(ty: Type, sparams: List[StaticParam]): Boolean =
     ty match {
@@ -680,7 +683,7 @@ object STypesUtil {
           case SStaticParam(_, _, sp, List(_: AnyType), _, _, _, _, _) => typ == sp
           case _ => false
         }
-      case _ => isArrows(ty)
+      case _ => conjuncts(ty).isEmpty || isArrows(ty)
     }
 
   /**
@@ -1325,11 +1328,51 @@ object STypesUtil {
     val apart = if (renameApart) renameStaticParamsApart(infTyp, resultArgs).asInstanceOf[T] else infTyp
     val prenorm = tSub(apart)
     val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
-    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
+    val resultTyp = resultAsWritten(prenorm, extendedAnalyzer.normalize(prenorm)).asInstanceOf[T]
 //   println("Static params helper normalized " + prenorm + " to " + resultTyp);
 
     // return (resultArrow,StaticArgs([U_i]))
     Some((resultTyp, resultArgs))
+  }
+
+  /**
+   * The normal form of a declaration's arrow type at its static args, with the
+   * result as the declaration has it where that holds a union or an
+   * intersection: the code generator names the JVM's method by it, and there the
+   * type stands as it is declared, also where the args make it smaller. The type
+   * of a call is the result reduced (DeclarationChoice).
+   */
+  private def resultAsWritten(declared: Type, normal: Type): Type = (declared, normal) match {
+    case (a: ArrowType, SArrowType(i, d, _, e, io, m)) if holdsJoinOrMeet(a.getRange) => SArrowType(i, d, a.getRange, e, io, m)
+    case _ => normal
+  }
+
+  /** A union, or an intersection that is not an overloaded function's type, which has an arrow for each declaration. */
+  private def isJoinOrMeet(node: Any): Boolean = node match {
+    case _: UnionType => true
+    case i: IntersectionType => !toListFromImmutable(i.getElements).exists(_.isInstanceOf[ArrowType])
+    case _ => false
+  }
+
+  /** Whether a union or an intersection stands in the type. */
+  def holdsJoinOrMeet(typ: Type): Boolean = {
+    object checker extends Walker {
+      var found = false
+      override def walk(node: Any): Any = if (isJoinOrMeet(node)) { found = true; node } else super.walk(node)
+    }
+    checker(typ); checker.found
+  }
+
+  /**
+   * The type of a value at typ, the result of a declaration at its static args:
+   * each union and intersection in it in its normal form. The result of
+   * if b then x else "s" end, for x: T, is a String where T is.
+   */
+  def reduced(typ: Type)(implicit analyzer: TypeAnalyzer): Type = if (!holdsJoinOrMeet(typ)) typ else {
+    object reducer extends Walker {
+      override def walk(node: Any): Any = if (isJoinOrMeet(node)) analyzer.normalize(node.asInstanceOf[Type]) else super.walk(node)
+    }
+    reducer(typ).asInstanceOf[Type]
   }
 
   /**
@@ -2199,53 +2242,16 @@ object STypesUtil {
   }
 
   /**
-   * The method declarations of the trait or object tt and of the types that it extends
-   * (allMethods), without each declaration that another replaces: one of the same name
-   * and kind, with self at the same position, declared by a type strictly below the
-   * first one's, whose parameter types without self are the first one's as tt has them
-   * (Specification/basic/traits.tex, section "Method Declarations": a trait does not
-   * inherit a declaration whose parameter types are those of one that it declares). The
-   * parameter types are compared at the instance that the extends clauses give
-   * (paramsWithoutSelfApart), as providedAndOverridden compares them, not as schemas over
-   * each declaring trait's own static parameters, whose bounds differ from trait to trait.
-   * The rule names the declarations that stay whatever the order of the gathered methods.
-   * These are the methods for which the code generator writes a class's forwarders.
-   */
-  def allMethodsNotReplaced(tt: TraitType, analyzer: TypeAnalyzer):
-        Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)] = {
-    type D = (Functional, StaticTypeReplacer, TraitType)
-    val taken: Set[String] = toOption(analyzer.traits.typeCons(tt.getName)) match {
-      case Some(ti: TraitIndex) => toListFromImmutable(ti.staticParameters).map(p => NU.nameString(p.getName)).toSet
-      case _ => Set() }
-    val tsa = new TypeSchemaAnalyzer()(analyzer)
-    val methods = allMethods(tt, analyzer)
-    def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
-    def replaces(o: D, p: D): Boolean =
-      !(o._1 eq p._1) &&
-      o._1.isInstanceOf[FunctionalMethod] == p._1.isInstanceOf[FunctionalMethod] &&
-      selfAt(o._1) == selfAt(p._1) && takesAsMany(o._1, p._1) &&
-      analyzer.lteq(o._3, p._3) && !analyzer.lteq(p._3, o._3) &&
-      ((paramsWithoutSelfApart(o._1, o._2, taken), paramsWithoutSelfApart(p._1, p._2, taken)) match {
-        case (Some(od), Some(pd)) => tsa.equivalentED(pd, od)
-        case _ => false })
-    val result = new IndexedRelation[IdOrOpOrAnonymousName, D](false)
-    for (name <- toSet(methods.firstSet)) {
-      val all = toSet(methods.matchFirst(name))
-      for (p <- all ; if !all.exists(o => replaces(o, p))) result.add(name, p)
-    }
-    result
-  }
-
-  /**
    * Each declaration p of the methods of the trait or object tt and of the types that it
    * extends (allMethods) that a declaration o with the modifier override keeps a type of
    * tt's walk from inheriting, p's parameter types without self strictly below o's, and
    * that tt does not provide, as (p's declaration, replacer and declaring type, and o's
    * declaration and declaring type): the checker's own table (providedAndOverridden), the
    * parameter types compared at the instance that the extends clauses give
-   * (paramsWithoutSelfApart), as allMethodsNotReplaced compares them
-   * (Specification/basic/traits.tex, section "Method Declarations"). The code generator
-   * writes no method of tt's class for such a p, and makes a call at p's signature run o.
+   * (paramsWithoutSelfApart), not as schemas over each declaring trait's own static
+   * parameters, whose bounds differ from trait to trait (Specification/basic/traits.tex,
+   * section "Method Declarations"). The code generator's plan of tt's class (ClassPlan)
+   * makes a call at p's signature run o.
    */
   def overriddenNotProvided(tt: TraitType, analyzer: TypeAnalyzer):
         JList[(Functional, StaticTypeReplacer, TraitType, Functional, TraitType)] = {
@@ -2833,10 +2839,8 @@ object STypesUtil {
   })
 
   /**
-   * Does the given ast contain any AST nodes
-   * that should be removed after type checking?
-   *
-   * After type checking, the following nodes should be removed:
+   * Refuses the given ast, with the place of each, where it holds AST nodes
+   * that should be removed after type checking (TreeCheck):
    *     AmbiguousMultifixOpExpr
    *     ArrayType
    *     Juxt
@@ -2846,21 +2850,8 @@ object STypesUtil {
    *     _InferenceVarType
    */
   def assertAfterTypeChecking(ast: Node): Boolean = {
-    var result = false
-    // A type or an overloading that many nodes share, as a declaration's in each reference to its name, is
-    // looked through once.
-    val seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Any, java.lang.Boolean])
-    object outFinder extends Walker {
-      override def walk(node: Any) =
-        if (node.isInstanceOf[OutAfterTypeChecking])
-          result = true
-        else if ((node.isInstanceOf[Type] || node.isInstanceOf[Overloading]) && !seen.add(node)) node
-        // a grammar's templates are checked where they expand
-        else if (node.isInstanceOf[GrammarDecl]) node
-        else super.walk(node)
-    }
-    outFinder(ast)
-    result
+    com.sun.fortress.compiler.TreeCheck.refuseLeftNodes(ast)
+    false
   }
 
   val leftOxfordBracket = "[\\"

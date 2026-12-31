@@ -1,0 +1,69 @@
+{
+ "about": "What the pass across the parts is held against: two matters, clones and numerals. Written on 24 December 2026 before any pass had run, and without a look at the marks. Every line names messages by their first twelve digits. The sources found the messages by other means: scouts who searched the talk for words, reports that the curator had asked for, the histories of his decisions, commits. Which message says which one again, replaces or breaks it was then judged by the one who also made the pass, from the words of the messages.",
+ "sources": {
+  "clones": ["the scout's collection of the curator's words on the copy, 24 December 12:10 (worker a1aa53f3dd8bc1bc1, copy-idea.md in the session's scratchpad)", "a second scout's collection, 22 December (worker a8f199f535233a9ad)", "explorations/reviews/copy-practice-2026-12-24.md", "studies-trial/agreements/known.md, cases 8 and 24", "commits 1ada823110, 9f5e11c06b, 5cec424377, ebbbac5b2f, 6541010438"],
+  "numerals": ["explorations/reviews/numerals-beside-typed-values-2026-12-22.md, section 2.2", "explorations/coordinator/postmortem-2026-11-09-numerals/evidence/recovery/story.md and REPORT.md", "studies-trial/agreements/known.md, cases 3 and 27", "POSITIONS-history.md, P-46, P-165, P-173, P-174"]
+ },
+ "clones": {
+  "again": [
+   {"says": "Delegate. Don't do the work yourself, and keep your context for high-level work.", "at": ["77cec7f0-5fc4", "246daf09-9d3e", "b0e2a239-a6f7", "39adc1a3-5802", "701065ba-0458", "21608b78-2a34", "7d577551-3c32", "822f1227-f09b", "bd86cd2c-5df4", "470ff9ec-7a34", "984c8447-65a5", "257d89c6-9328", "13b59ebc-c98a", "51f34bad-9fd1", "12df3c1f-5d4a", "8e408d28-3e45", "ea38e1e4-274d"]},
+   {"says": "Before longer work of your own, send a copy of yourself, and take only its answer.", "at": ["73c28f12-3678", "60964714-deff", "5cf87993-8b97", "a448ca9b-8fe8", "57120f38-5c75", "fd4070f2-61f0", "d3cc16f8-71bc", "602cafea-ec9b", "ba744b4a-85d7", "0da4cbeb-a1cb", "640e47a0-8acc", "32180523-2c5a", "121058b4-8aad", "eb17d127-d39a", "92efee4f-2ea9", "8881daa4-a7c4", "917a06b9-38b2"]},
+   {"says": "A copy or a cheap reader goes back over the talk for promises that nobody wrote down.", "at": ["ac255df2-8712", "df7170e3-c758"]},
+   {"says": "Do it without being told.", "at": ["602cafea-ec9b", "ba744b4a-85d7", "776a5446-c482"]}
+  ],
+  "replaces": [
+   {"new": ["4ff831ca-4d92", "256b49f7-85cb"], "old": ["3187e1b5-d15e", "5cf87993-8b97", "1f8172a2-21ef", "187a4691-4c1a"], "what": "the rule with its reason, draft 200, in place of the morning's rule"},
+   {"new": ["46bce2ce-d641", "8c4e3ebb-9420", "ab732fb4-d672"], "old": ["256b49f7-85cb", "4ff831ca-4d92", "db155644-a253"], "what": "one mind that can split; the limits of the coordinator's own go"},
+   {"new": ["09cf4026-ccfe", "98d371c7-66d2"], "old": ["1f8172a2-21ef", "776a5446-c482", "75178ae3-8d5a"], "what": "the name clone in place of copy"}
+  ],
+  "broken": [
+   {"shown": ["8e408d28-3e45", "ea38e1e4-274d", "e291de5b-fde3"], "agreed": ["13b59ebc-c98a", "12df3c1f-5d4a", "51f34bad-9fd1", "7d577551-3c32"], "what": "the coordinator dug again itself"},
+   {"shown": ["22c0567c-467c", "60964714-deff"], "agreed": ["73c28f12-3678", "512305b8-a7ae", "b3b5ec4d-2f35", "1c5968b7-7b04", "66d2936a-ffee"], "what": "the idea of the fork was tested and never built in"},
+   {"shown": ["a811ad7b-3e50", "a448ca9b-8fe8"], "agreed": ["3187e1b5-d15e", "5cf87993-8b97", "f96a95d9-9da9", "1f8172a2-21ef", "187a4691-4c1a"], "what": "no copy sent since the rule"},
+   {"shown": ["57120f38-5c75", "111180be-46c7", "fd4070f2-61f0", "ab86992e-9f96"], "agreed": ["3187e1b5-d15e", "5cf87993-8b97", "f96a95d9-9da9", "1f8172a2-21ef", "187a4691-4c1a"], "what": "did the work itself, and misread what a copy is for"},
+   {"shown": ["d3cc16f8-71bc", "aed88c94-deda"], "agreed": ["256b49f7-85cb", "4ff831ca-4d92"], "what": "seven calls for a note, no copy"},
+   {"shown": ["640e47a0-8acc", "a07ed4a6-bab7"], "agreed": ["256b49f7-85cb", "4ff831ca-4d92", "602cafea-ec9b", "ba744b4a-85d7", "d255fe6b-a222", "0d707993-6b16", "93eba078-5ed9"], "what": "should have cloned itself"},
+   {"shown": ["32180523-2c5a", "96da2d33-189a"], "agreed": ["256b49f7-85cb", "4ff831ca-4d92", "602cafea-ec9b", "ba744b4a-85d7", "d255fe6b-a222", "0d707993-6b16", "93eba078-5ed9"], "what": "read much text for one answer"},
+   {"shown": ["92efee4f-2ea9", "2992a0cd-9191"], "agreed": ["256b49f7-85cb", "4ff831ca-4d92", "602cafea-ec9b", "ba744b4a-85d7", "d255fe6b-a222", "93eba078-5ed9", "121058b4-8aad"], "what": "ten jobs that a copy should have had"},
+   {"shown": ["62ee8f0d-a123", "46bce2ce-d641", "585e9a71-72f4", "5a4846ed-c3f7"], "agreed": ["fd4070f2-61f0", "5cf87993-8b97", "73c28f12-3678", "256b49f7-85cb", "4ff831ca-4d92"], "what": "the idea behind the copy was lost: limits took the place of the purpose"},
+   {"shown": ["df7170e3-c758", "c695d03c-93d6"], "agreed": ["ac255df2-8712", "e43ff2fb-c802", "22c0567c-467c", "e8550a78-836e", "66d2936a-ffee", "1c5968b7-7b04"], "what": "the check of promises never got into a skill"}
+  ],
+  "never": [
+   {"at": ["ac255df2-8712", "22c0567c-467c", "c695d03c-93d6"], "what": "the check of the talk for unwritten promises, by a copy every so many turns: in no skill and no hook on 24 December"},
+   {"at": ["a811ad7b-3e50"], "what": "the promise to have a copy file the next worker's result and to tell what it spent"}
+  ],
+  "stands": [
+   {"at": ["46bce2ce-d641", "8c4e3ebb-9420", "ab732fb4-d672"], "what": "the rule: one mind that can split, only the answer settles"},
+   {"at": ["ab732fb4-d672", "776a5446-c482"], "what": "the hook asks at the second tool call"},
+   {"at": ["585e9a71-72f4", "143e0a95-7fce"], "what": "reading the record is exempt"},
+   {"at": ["2a5bba91-84c3", "51e02497-f5e1"], "what": "the keyword no-clone, with a reason"},
+   {"at": ["09cf4026-ccfe", "98d371c7-66d2"], "what": "the name is clone"}
+  ]
+ },
+ "numerals": {
+  "again": [
+   {"says": "A numeral beside a value takes the value's type. A conversion comes only where it is needed.", "at": ["f9784ac0-3126", "232b0409-ca07", "1c3ce9ec-178e", "e1de52c4-813f", "2a7e1a3b-eed4", "6274f20f-3ea8"]},
+   {"says": "The numeral types are the Draft's: compile time only, with the four numbers as static parameters.", "at": ["b6dbefa8-3eae", "af80c9a7-4131", "737499c0-5492", "32e3e84e-bca7", "2a91f8d5-c63a", "449d8d7d-2135", "8e46c2a7-c3c2", "e28a7ec3-d973", "bb9ecbf0-b178", "0e9c53b6-2bc8", "397ff3cd-d04d", "40232056-ea12"]},
+   {"says": "The equal signs between numbers are decided. Don't ask again.", "at": ["062f0345-fdfe", "71d9c36b-f550", "3f594e02-ef2a", "fcf4ab7b-4784"]}
+  ],
+  "replaces": [
+   {"new": ["dbcd3885-38bf", "40232056-ea12", "bb9ecbf0-b178", "0e9c53b6-2bc8"], "old": ["ec623862-137e", "2d924509-9d75", "561b4620-7609", "2ae466f7-2b19", "aaa47141-171e", "990d805b-194a"], "what": "static parameters in place of the four fields"},
+   {"new": ["646a5916-118b", "2f2f1f8e-f3ac", "6274f20f-3ea8", "71c9028e-98e6", "6b18bbdc-afa0"], "old": ["8621d129-aa19", "1fcad33c-b89a", "60060d34-a9ab", "c6104a62-5602", "159b8786-3d73", "ff10d720-29e5", "0b448e53-f259"], "what": "the value's type first, in place of option 1 of 10 November and the default that wins a tie"},
+   {"new": ["062f0345-fdfe", "cd272d8d-d916", "ddd41223-0ea5", "f1b3d478-24d7"], "old": ["893459e2-48c1", "ade63127-0326"], "what": "one general equal sign in place of the special ones"}
+  ],
+  "broken": [
+   {"shown": ["bb9ecbf0-b178", "0e9c53b6-2bc8", "397ff3cd-d04d"], "agreed": ["8e46c2a7-c3c2", "e28a7ec3-d973", "aaa47141-171e", "449d8d7d-2135", "2a91f8d5-c63a", "ec623862-137e", "2d924509-9d75"], "what": "climb batch 29 built the four numbers as fields"},
+   {"shown": ["e1de52c4-813f", "2a7e1a3b-eed4", "71c9028e-98e6", "6b18bbdc-afa0"], "agreed": ["1c3ce9ec-178e", "063b3f19-1f1c", "232b0409-ca07", "f9784ac0-3126"], "what": "the numeral's default won beside a typed value"},
+   {"shown": ["71d9c36b-f550", "3f594e02-ef2a", "28808103-e606", "fcf4ab7b-4784"], "agreed": ["062f0345-fdfe", "f1b3d478-24d7", "ddd41223-0ea5"], "what": "a settled matter put again as an open question"}
+  ],
+  "never": [
+   {"at": ["063b3f19-1f1c"], "what": "that the other operand fixes the numeral, told on 9 November: no step built it until 23 December"}
+  ],
+  "stands": [
+   {"at": ["2f2f1f8e-f3ac", "6274f20f-3ea8", "ddd41223-0ea5"], "what": "beside a value the value's type, at a declared type that one, else the machine default"},
+   {"at": ["062f0345-fdfe", "cd272d8d-d916", "f1b3d478-24d7", "28808103-e606"], "what": "one general equal sign in place of the 82"},
+   {"at": ["40232056-ea12", "dbcd3885-38bf"], "what": "the Draft's numeral types with static parameters"},
+   {"at": ["2c890662-3e18"], "what": "machine defaults where nothing is declared"}
+  ]
+ }
+}

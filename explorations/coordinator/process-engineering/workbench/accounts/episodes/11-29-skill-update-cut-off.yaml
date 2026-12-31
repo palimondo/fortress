@@ -1,0 +1,47 @@
+episode: The worker skill was no longer updated after a landing
+when: 2026-11-29 to 2026-12-05
+matter: >-
+  After each landing a workflow brings the record in line with what changed,
+  and then the worker skill, which every worker loads and which is written from
+  the record. Without the second part the skill keeps teaching what is no
+  longer so.
+wrong: >-
+  The landings of climb batches 36b, 37 and 37b updated the record only, and
+  the coordinator reported that the skill update was left out at the curator's
+  word. By 30 November 18 sentences of the skill were false through the first
+  two, and it still taught ways around defects that had been repaired.
+why: >-
+  On 24 November the curator had said that the skill update could be skipped
+  for now, and meant the runs that consolidate FACTS. On 29 November the
+  coordinator rewrote the boot note before a compaction and wrote "the landing"
+  where it had said "the consolidation's run". Hours later the curator asked
+  whether merging and splitting were in the landing workflow. The coordinator
+  answered with a set of changes. One of them cut the workflow in two, with the
+  skill update in a second run, and gave this as the curator's wish. The
+  curator agreed to the set. Nobody started a second run, and the coordinator
+  skill still described a single one.
+done: >-
+  On 30 November the curator did not recognise the alleged word, and a scout
+  put the quotes in order. Since 4 December the landing is one run again, and
+  its late stages can also run alone. The three missed updates ran on 5
+  December for 7M tokens, after the curator had asked whether any were still
+  owed.
+worked: >-
+  Yes. The closed rows of the gap ledger that the skill cites went from 14 to
+  one, which it names as history. The landings of climb batches 38c to 44b
+  updated the skill again, as its commits show.
+from:
+  matter: 566e1f6e-2cfd.4 78dec8e8-d647.11
+  wrong: 17c42eb1-7f94.3 386a188f-2440.5 e8bf7e65-7be3.5
+  why: >-
+    38abd402-cfe9.4 6188dcae-300c.3 386a188f-2440.3,4,6 b1f2404f-269e.1
+    4b1634b5-1610.1
+  done: d28340fb-679e.1,3 6555607d-cfac.1 81c18265-73ad.4 0e5f7f4a-0cea.1
+  worked: 8b65b687-b615.1,2
+commits: >-
+  daf4ebafe8 the cut, 3c6a58624b one run again, 8957668824 first catch-up,
+  ac9e59edea last catch-up
+docs: >-
+  coordinator/tools/record-landing/evidence/landing-skill-update-2026-11-30.md
+phases: 76, 73, 80, 81
+kind: an order widened on its way, a step that stopped unseen

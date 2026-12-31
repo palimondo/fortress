@@ -1,0 +1,3 @@
+tests=XXXNativeHelperMisfitAtAnyCompiled
+compile
+compile_err_contains=equality.sEquiv has no overload that fits the declaration's types, (Shape, Shape)->ZZ32: it has sEquiv(Any, Any): boolean.

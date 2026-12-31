@@ -1,0 +1,50 @@
+(* The shapes of a case: an operator of its own, a condition with an effect, guards in order, arms of two types, numerals in arms, a block as an arm, no clause that matches. *)
+component CaseShapes
+export Executable
+object Count(var n: ZZ32) next(): ZZ32 = do n += 1; n end end
+c: Count = Count(0)
+size(x: ZZ32): String = case x < of
+    10 => "small"
+    100 => "middle"
+    else => "large"
+  end
+kinds(x: ZZ32): Any = case x of
+    1 => "one"
+    2 => 2
+    else => false
+  end
+real(x: ZZ32): RR64 = case x of
+    1 => 0.5
+    else => do y = 1.5; y + 1.0 end
+  end
+nested(x: ZZ32, y: ZZ32): ZZ32 = case x of
+    1 => case y of 1 => 11; else => 10 end
+    else => 0
+  end
+none(x: ZZ32): ZZ32 = try
+    case x of
+      1 => 1
+      2 => 2
+    end
+  catch e
+    MatchFailure => -1
+  end
+run(): () = do
+  println(size(3)); println(size(30)); println(size(300))
+  println(kinds(1)); println(kinds(2)); println(kinds(3))
+  println(real(1)); println(real(2))
+  println(case c.next() of
+      0 => "zero"
+      1 => "first"
+      2 => "second"
+      else => "else"
+    end)
+  println(c.n)
+  println(nested(1, 1) + nested(1, 2) + nested(2, 1))
+  println(none(1)); println(none(5))
+  case 3 of
+    3 => println("three")
+    else => ()
+  end
+end
+end

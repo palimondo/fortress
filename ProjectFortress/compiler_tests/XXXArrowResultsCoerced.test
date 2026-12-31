@@ -1,0 +1,3 @@
+tests=XXXArrowResultsCoerced
+compile
+compile_err_contains=Function body has type OR(ZZ32->ZZ32,ZZ32->ZZ64), but declared return type is ZZ32->ZZ64.

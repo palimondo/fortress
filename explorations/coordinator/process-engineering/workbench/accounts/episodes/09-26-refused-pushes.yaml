@@ -1,0 +1,53 @@
+episode: Pushes refused by the platform's permission check
+when: 2026-09-26 to 2026-12-08
+matter: >-
+  The sessions run in Claude Code's auto mode: a second model judges each call
+  and can refuse it. The curator's standing order is to commit and push at
+  once, to `main` and two copies of it.
+wrong: >-
+  From 8 September to 8 December the check refused 16 of about 3,800 calls that
+  push `main`, 10 by workers and 6 by the coordinator. The commit then lies on
+  the machine alone, other pushes that would carry it wait, and the curator has
+  to give again a permission given long before.
+why: >-
+  Not settled. The check names only a category, such as "destructive or
+  unwanted", and it wavers: four pushes with the very text of a refused one
+  went through. In none of the 16 calls did the push stand alone. An allow rule
+  in `.claude/settings.json` holds for the command as written, and two things
+  broke the match. On 5 November the skill `fortress-repo` changed to one
+  atomic push, and nobody changed the rules with it. And workers added to the
+  command, mostly `; echo rc=$?`. The coordinator blamed a sentence in the
+  skill on the exit code; it was struck on 30 November, and a worker added the
+  echo again. A folder not marked as trusted makes a session ignore the rules,
+  but on 4 December a push was refused in a trusted one.
+done: >-
+  Allow rules, each at the curator's yes: for three commands on 19 October, for
+  the atomic push on 30 November, for its form with `; echo rc=$?` on 8
+  December. The skill gives the bare command and says that the Bash tool
+  reports a failure itself. The curator had said on 30 November to allow the
+  longer form if workers need it. The coordinator argued against it, then lost
+  its notes on the matter, and the order was found again only after the refusal
+  of 8 December.
+worked: >-
+  The refusals ended. From 8 December, 13:09 UTC, to 31 December none of about
+  1,480 such calls was refused, by a count over all transcripts. Which measure
+  did it is not known: two thirds of them still have something before or after
+  the push.
+from:
+  matter: 47f11702-1e2c.1 1072d688-2228.15
+  wrong: 1072d688-2228.2 262053c2-82bc.3,4
+  why: >-
+    d79e1d7f-a04c.2 9ddb4881-0844.1 a7830001-915e.1 d26a8553-1a3e.1,5
+    845934da-9392.2 f3a78cad-e80b.8 74655142-64c9.2
+  done: >-
+    bfb0fc2a-bef9.1 e09a13dd-ea39.1 c80191bc-5fcd.3 f3a78cad-e80b.6,7
+    1f800441-29d7.1 b2dc0a62-4a01.2,3,6
+  worked: 184fa910-d313.3
+commits: >-
+  100e40b7b4 first rules, 8580e0100a the atomic push, c455506e49 its rule,
+  6955dd6de5 the second form, ad77bca4fd the skill
+docs: >-
+  coordinator/process-engineering/push-refusals-2026-11-30.md,
+  coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
+phases: 52, 84
+kind: a tool against a standing order, a rule gone stale

@@ -1,0 +1,570 @@
+{
+ "batch": "40",
+ "theme": {
+  "theme": "Clearing what stops microGPT's three versions from compiling and running on the one library",
+  "aim": "The head of the project had put the move of the compiled path onto the one library first, beginning with what microGPT needs. The batch before had got a matrix and the library's `DOT` running compiled, so this one was to fix the first six failures met by C5, the version with every array's size in its type, and to get the other two versions, C4 and the APL program, through the checker.",
+  "came": "All four rungs landed and the six failures are fixed: C5 passes the checker, and overloaded functions passed as values, list comprehensions, file reading and arrays of matrices now run compiled. C4 and the APL program still do not pass the checker, though their refused places fell from 41 to 2 and from 52 to 3, and their own files of array operations are now accepted. Behind those places, `+`, `-` and `×` between arrays whose types name no size are still refused, and no added declaration can cure that.",
+  "left": "C5's quick check still died compiled when it ran through a matrix's elements with `seq(m)`, C4 and the APL program needed array sizes written in their types, and two causes of class files differing between compiles remained.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-40.md",
+  "record": "explorations/compile-ladder/climb-batch-40/RECORD.md",
+  "review": "explorations/reviews/batch-40-review.md"
+ },
+ "units": [
+  {
+   "unit": "40/F",
+   "title": "An overloaded function as a value, a generic object's operator",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["e0d4ff0e5e"],
+   "subject": "The code generator compiles an overloaded function passed as a value and a generic type's generic functional method, and writes a component's closure tables in one order",
+   "slug": "rung-compiled-generic-functional",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-40.md:611",
+    "report": "explorations/compile-ladder/rung-compiled-generic-functional/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-40/RECORD.md:270"]
+   },
+   "rows": [448, 564, 565, 594, 996, 1009, 1402, 1420, 1421, 1422, 1423],
+   "decisions": [37, 180],
+   "over": {"a26e74f5c8": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     275,
+     70,
+     {
+      "forComponent": 54,
+      "forFnRef": 37,
+      "forFunctionalRef": 37,
+      "declarationAt": 33,
+      "declarationReceivedAt": 18,
+      "tabledInWrittenOrder": 17,
+      "overloadedValueArity": 17,
+      "CodeGen": 11,
+      "DeclaredValue": 11,
+      "receiverOfTemplate": 11,
+      "compare": 8,
+      "lteqOrFalse": 8,
+      "receiveAt": 7,
+      "templateStaticArgs": 7,
+      "emitFnApp": 7,
+      "genParallelExprs": 6,
+      "arrowsOf": 6,
+      "functionalMethodWrapper": 5,
+      "schemaStaticParamCount": 5,
+      "evalArg": 4,
+      "forExprsSerial": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [22, 0, {"getArrow": 16}],
+    "Specification/appendices/changes.tex": [8, 2, {"A wider declaration that satisfies an exported function": 10}]
+   },
+   "tests": [
+    "ClosureTableOrderJUTest",
+    "GenericObjectFunctionalMethodCompiled",
+    "GenericTraitFunctionalMethodOverride",
+    "GenericTraitGenericFunctionalMethod",
+    "GenericTraitGenericFunctionalMethodLink",
+    "OneLibraryRunLibraryFunctionValue",
+    "OneLibraryRunOverloadedFunctionArgument",
+    "OverloadedFnValue",
+    "OverloadedFnValueCapturedLink",
+    "OverloadedFnValueReturnedLink",
+    "XXXGenericObjectFunctionalMethodStaticArgWalk",
+    "XXXGenericTraitFunctionalMethodOverride",
+    "XXXGenericTraitGenericFunctionalMethod",
+    "XXXOverloadedFnValue",
+    "XXXOverloadedFnValueArities",
+    "XXXOverloadedFnValueCaptured",
+    "XXXOverloadedFnValueReturned"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled path passes an overloaded function as an argument to an arrow-typed parameter",
+     "since": "With `hh(x: ZZ32): ZZ32` and `hh(x: String): ZZ32`, passing `hh` to a parameter of type `ZZ32 -> ZZ32` now compiles and runs, also in an argument evaluated as a parallel task and for library functions; before, the code generator crashed or the run died. The parameter's type decides which declaration is passed, and only declarations without static parameters are considered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "functions and closures"],
+     "rows": [448],
+     "earlier": [{"unit": "", "how": "finishes", "words": "does not name the declaration above it either (row~448)"}],
+     "where": [{"file": "CodeGen.java", "in": ["forFnRef", "declarationReceivedAt", "declarationAt", "receiveAt", "genParallelExprs"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Compiled path takes some overloaded functions as values of local variables or `Any` parameters",
+     "since": "With `hh(x: ZZ32): ZZ32` and `hh(x: String): ZZ32`, a local `f = hh`, or passing `hh` to a parameter of type `Any`, now compiles; before, the code generator crashed. All declarations must take the same number of arguments, and none may have static parameters or varargs: others, such as `println`, are refused with a message, even in `p: String -> () = println`. Such a value still dies at run time if held in a top-level variable, captured by a function expression, or returned at an arrow type and then called.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["functions and closures", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forFnRef", "overloadedValueArity", "emitFnApp"]}, {"file": "OverloadSet.java", "in": ["getArrow"]}]
+    },
+    {
+     "short": "Compiled path runs generic functional methods of generic objects and traits",
+     "since": "In `object Bx[\\nat p\\]`, calling its own functional method that has a further static parameter, such as `glue[\\nat e\\](self, ...)` or a generic `opr juxtaposition`, now runs, as does one inherited from a generic trait; before, the run died with `NoSuchFieldError` or `NoSuchMethodError`. A generic functional method with `self` second in a non-generic trait still dies.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "JVM classes"],
+     "rows": [1402, 564],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["functionalMethodWrapper", "forFunctionalRef", "forFnRef", "receiverOfTemplate", "templateStaticArgs"]}]
+    },
+    {
+     "short": "Compiled path runs a generic subtrait's override of a generic functional method",
+     "since": "When a generic subtrait overrides a generic functional method of its generic supertrait, the program now runs; before, it failed with 'duplicate entry', because both got the same JVM class name.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "static parameters", "JVM classes"],
+     "rows": [565],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["functionalMethodWrapper"]}]
+    },
+    {
+     "short": "Code generator writes a component class's caches of generic instances in one fixed order",
+     "since": "A component's class has one static field for each overloaded generic function and each overloaded functional method of a generic type, which caches its instances. These fields are now written by name, line and column; before, their order could differ between two compiles of one source. Other causes of differing class files remain.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["tabledInWrittenOrder", "forComponent"]}, {"file": "ClosureTableOrderJUTest", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "40/R",
+   "title": "A tuple named from its run-time type",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["3a681df653"],
+   "subject": "The run time names a tuple and an arrow static argument as the code generator does, the compiled ilk names a string and a rational by their traits, and an interface at a tuple declares its element methods",
+   "slug": "rung-runtime-tuple-names",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-40.md:639",
+    "report": "explorations/compile-ladder/rung-runtime-tuple-names/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-40/RECORD.md:289"]
+   },
+   "rows": [1, 773, 1279, 1300, 1354, 1368, 1371, 1380, 1388, 1426],
+   "decisions": [41, 180],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java": [44, 2, {"visitMethod": 16, "ElementMethod": 13, "visitEnd": 11, "Instantiater": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java": [16, 4, {"className": 16, "ArrowRTTI": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java": [14, 0, {"stringOps": 12, "fortressTypeName": 2}],
+    "Specification/appendices/changes.tex": [5, 4, {"The traits that extend a closed trait": 9}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java": [4, 1, {"TupleRTTI": 3, "className": 2}]
+   },
+   "tests": [
+    "ObjectIlkAtTraitOneLibrary",
+    "ObjectIlkAtTraitOneLibraryLink",
+    "OneLibraryListComprehension",
+    "OneLibraryRunArrowIndexedArrays",
+    "OneLibraryRunListOfPairsEqualityLink",
+    "OneLibraryRunOpenedSizeTupleElement",
+    "OneLibraryRunOpenedSizeTupleElementLink",
+    "OneLibraryRunPairWithNumeralsEqualityLink",
+    "OneLibraryRunTupleElementsThroughGenericTrait",
+    "OneLibraryRunTupleElementsThroughGenericTraitLink",
+    "OneLibraryRunTupleIndexedArrays",
+    "XXXObjectIlkAtTraitOneLibrary",
+    "XXXOneLibraryRunListOfPairsEquality",
+    "XXXOneLibraryRunOpenedSizeTupleElement",
+    "XXXOneLibraryRunPairWithNumeralsEquality",
+    "XXXOneLibraryRunTupleElementsThroughGenericTrait"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled varargs arrays of matrices and lists of pairs no longer die with ClassCastException",
+     "since": "Compiled with the one library, these now run: `|ms|` and `seq(ms)` on a varargs array `ms` of matrices (a matrix type names its index type, the pair `(ZZ32,ZZ32)`), `|_|` on a list of pairs, a comprehension of pairs, and `array[\\(ZZ32,String)\\](m)` with `m` known only at run time. Before, a cast in them failed, because the run time and the compiled code gave one tuple type two class names; walk already ran the varargs case. `seq(m)` over the elements of a single matrix `m` still dies compiled, through another fault, in the code generator.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["tuples", "JVM classes", "arrays"],
+     "rows": [1279, 1371],
+     "earlier": [],
+     "where": [{"file": "TupleRTTI.java", "in": ["className"]}]
+    },
+    {
+     "short": "Compiled `g.pick(i, j)` runs where `g`'s generic trait declares one parameter, instantiated at a pair",
+     "since": "Given `trait Grid[\\I\\] pick(i: I): ZZ32 end` and `g: Grid[\\(ZZ32,ZZ32)\\]`, the compiled call `g.pick(i, j)` with two ZZ32 values now runs; before, it died with NoSuchMethodError. The class loader wrote the method that takes the separate elements only into classes, and now declares it in the trait's interface too. Static methods get no such declaration.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["tuples", "traits and objects", "JVM classes"],
+     "rows": [1368],
+     "earlier": [],
+     "where": [{"file": "Instantiater.java", "in": ["visitMethod", "visitEnd", "ElementMethod"]}]
+    },
+    {
+     "short": "Compiled varargs arrays and comprehensions of functions no longer die with ClassCastException",
+     "since": "Compiled with the one library, a varargs array of functions and a comprehension whose elements are functions now run. Before, a cast in them failed, because the run time, where it formed a type argument from a value's own type, gave a function type another class name than the compiled code did. A separate fault in the code generator, in how it refers to function types and tuple types at run time, stays open.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["functions and closures", "JVM classes", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ArrowRTTI.java", "in": ["className"]}]
+    },
+    {
+     "short": "Compiled `ilkName` of a string or rational gives `String` or `QQ`",
+     "since": "With the one library, a compiled program now gets `String` as the type name of a string and `QQ` for a rational, as walk does. Before, it got the name of the implementing object, such as `FlatString` or `Ratio`.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["strings and characters", "number types", "natives"],
+     "rows": [1388],
+     "earlier": [{"unit": "39", "how": "finishes", "words": "names a string's and a rational's value by the library's trait, as walk does since climb batch 39's rung V"}],
+     "where": [{"file": "stringOps.java", "in": ["fortressTypeName", "stringOps"]}]
+    }
+   ]
+  },
+  {
+   "unit": "40/Y",
+   "title": "The library's loaders and list comprehension",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["8b04e74170"],
+   "subject": "The library's File reads under the checker, a comprehension makes its singletons at its own element type, a mapped array's reverse has a getter at the meet, and a Vector plus or minus a number keeps its size",
+   "slug": "rung-library-loaders-comprehension",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-40.md:668",
+    "report": "explorations/compile-ladder/rung-library-loaders-comprehension/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-40/RECORD.md:274"]
+   },
+   "rows": [339, 729, 747, 1172, 1173, 1274, 1342, 1352, 1356, 1377, 1383, 1397, 1398, 1419, 1424, 1425],
+   "decisions": [27, 33, 48, 180],
+   "over": {"71d1018d1b": 1},
+   "files": {
+    "Library/File.fsi": [4, 75, {"FileReadStream": 54, "read": 3, "lines": 3, "characters": 3, "chunks": 3, "eof": 2, "ready": 2, "close": 2, "readLine": 2, "readChar": 2}],
+    "Library/FileSupport.fss": [15, 12, {"go": 15, "fn": 4, "eofCheckedReadChar": 2, "generate": 2, "seq": 2, "loop": 2}],
+    "Library/FileSupport.fsi": [
+     10,
+     10,
+     {
+      "close": 2,
+      "fileName": 2,
+      "consume": 2,
+      "whenUnconsumed": 2,
+      "eof": 2,
+      "ready": 2,
+      "uncheckedReadLine": 2,
+      "uncheckedReadChar": 2,
+      "uncheckedRead": 2,
+      "characters": 2
+     }
+    ],
+    "Library/FortressLibrary.fsi": [4, 1, {"opr +(self, other": 1, "opr -(self, other": 1}],
+    "Library/FortressLibrary.fss": [4, 1, {"reverse": 3, "opr +(self, other": 1, "opr -(self, other": 1}],
+    "Library/CovariantCollection.fss": [2, 1, {"Comprehension": 2, "fn": 1}],
+    "explorations/run-c5/fable/lib/ArrayAlgebra.fsi": [0, 2, {"opr +⟦nat n⟧(a": 1, "opr -⟦nat n⟧(a": 1}],
+    "explorations/run-c5/fable/lib/ArrayAlgebra.fss": [0, 2, {"opr +⟦nat n⟧(a": 1, "opr -⟦nat n⟧(a": 1}]
+   },
+   "tests": [
+    "AnyListElementTypeWalk",
+    "CovariantCollectionArmsWalk",
+    "ExportAlignedMembersWalk",
+    "MappedArrayReverseWalk",
+    "OneLibraryFileRead",
+    "OneLibraryListComprehension",
+    "OneLibraryListComprehensionLink",
+    "OneLibraryLoopOverDefaultSeqLink",
+    "OneLibraryMappedArrayReverse",
+    "OneLibraryVectorOwnNumberScalar",
+    "OpenParameterListComprehensionWalk",
+    "SizedScalarExtensionVectorChecked",
+    "StringPieces",
+    "TraitConditionBesideGenericOperatorWalk",
+    "VectorOwnNumberScalarWalk",
+    "XXXGenericTraitNumberFirstOperatorWalk",
+    "XXXOneLibraryListComprehension",
+    "XXXOneLibraryLoopOverDefaultSeq",
+    "XXXProgramVectorPlusBesideLibraryMethodWalk",
+    "XXXSizedScalarExtensionVectorChecked",
+    "XXXSizedVectorNumberFirstMinMaxChecked",
+    "maybeTest",
+    "naturalsTest"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled programs that import File now pass the checker, link and run",
+     "since": "With the one library, the compiled checker refused every program that imports `File`, first because `characters()` was declared as a generator of strings in one api and of characters in another. `File` and `FileSupport` now pass the checker, `ReadStream.characters()` is a `Generator[\\Char\\]`, and a compiled test reading a file runs.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["files and system", "apis and linking", "getters and fields"],
+     "rows": [1172],
+     "earlier": [],
+     "where": [
+      {"file": "FileSupport.fsi", "in": ["characters", "eof", "ready"]},
+      {"file": "File.fsi", "in": ["FileReadStream"]},
+      {"file": "FileSupport.fss", "in": ["eofCheckedReadChar", "generate", "loop", "seq"]}
+     ]
+    },
+    {
+     "short": "List comprehensions give their elements where they died with `CastError` or 'no common supertype'",
+     "since": "Compiled with the one library, a list comprehension of `ZZ32` values died with `CastError`, because the library built the one-element collection for each value at type `Any`. Under walk, which took the type of each value at run time, a list or map comprehension whose values were matrices of two sizes died with 'have no common supertype!'. The library now builds these one-element collections at the comprehension's own element type, and both cases give their elements.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["generators and reductions", "collections", "static parameters"],
+     "rows": [1352],
+     "earlier": [],
+     "where": [{"file": "CovariantCollection.fss", "in": ["Comprehension", "fn"]}]
+    },
+    {
+     "short": "A Vector plus or minus a number is typed as a Vector of that size",
+     "since": "For `v: Vector[\\RR64,3\\]` and `x: RR64`, the checker typed `v + x` with the one library as `Array[\\RR64,ZZ32\\]`, which has no size, so it could not be bound to a `Vector[\\RR64,3\\]`. The library's trait `Vector` now declares `+` and `-` with a number of its element type on the right. With the number on the left, and for `MIN` and `MAX`, the type still has no size. The C5 version of microGPT drops its own two such declarations.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["arrays", "operators", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr +(self, other", "opr -(self, other"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr +(self, other", "opr -(self, other"]},
+      {"file": "ArrayAlgebra.fss", "in": ["opr +⟦nat n⟧(a", "opr -⟦nat n⟧(a"]},
+      {"file": "ArrayAlgebra.fsi", "in": ["opr +⟦nat n⟧(a", "opr -⟦nat n⟧(a"]}
+     ]
+    },
+    {
+     "short": "The one library's `SimpleMappedIndexed` declares its own `reverse` getter, as the Meet Rule asks",
+     "since": "`SimpleMappedIndexed` is the library's object for an indexed collection with a function applied to its elements. It inherited two `reverse` getters, neither of whose return types is a subtype of the other, and declared none of its own, which the Meet Rule forbids. It now declares one that returns a `SimpleMappedIndexed`, and `MappedGenerator.reverse` has the return type `MappedGenerator` instead of `SimpleMappedGenerator`. No program showed the fault: the tests written for it, under walk and compiled, passed before the change too.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["getters and fields", "overloading and dispatch", "arrays"],
+     "rows": [1383],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["reverse"]}]
+    }
+   ]
+  },
+  {
+   "unit": "40/M",
+   "title": "The model's programs under the checker",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["d093e0bbef"],
+   "subject": "A while clause that binds passes the compiled checker, and the vocabularies of C4 and of the APL program carry the index bound and declare their models' operations at unsized arrays",
+   "slug": "rung-model-vocabularies-checker",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-40.md:699",
+    "report": "explorations/compile-ladder/rung-model-vocabularies-checker/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-40/RECORD.md:295"]
+   },
+   "rows": [918, 1346, 1401, 1427, 1428, 1429],
+   "decisions": [55, 87, 156, 157, 165, 180],
+   "over": {},
+   "files": {
+    "explorations/apl/mg/FlatArrays2.fss": [
+     64,
+     33,
+     {
+      "rows": 24,
+      "opr juxtaposition[\\nat p, nat n, nat d, nat m\\](x": 4,
+      "flat": 4,
+      "heads": 3,
+      "unheads": 3,
+      "plane": 3,
+      "row": 3,
+      "gather": 3,
+      "rowN": 3,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](s": 3,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 3,
+      "exp": 2,
+      "log": 2,
+      "RowView": 2,
+      "cast": 2,
+      "replica": 2,
+      "dotN": 2,
+      "opr ×[\\T extends Number, nat s\\](a": 1,
+      "opr ×[\\T extends Number, nat n, nat d\\](a": 1,
+      "opr ×[\\T extends Number, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, nat s\\](a": 1,
+      "opr /[\\T extends Number, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, I\\](a": 1,
+      "opr >[\\T extends Number, I\\](a": 1,
+      "opr SQRT[\\T extends Number, I\\](a": 1,
+      "mul": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat s\\](a": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat d\\](a": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\nat s\\](a": 1,
+      "opr /[\\nat n, nat d\\](a": 1,
+      "opr /[\\nat p, nat n, nat d\\](a": 1,
+      "opr /[\\I extends Index\\](a": 1,
+      "opr >[\\T extends { Number, StandardPartialOrder[\\T\\] }, I extends Index\\](a": 1,
+      "opr SQRT[\\I extends Index\\](a": 1,
+      "matrix": 1,
+      "VectorView": 1,
+      "get": 1,
+      "put": 1
+     }
+    ],
+    "explorations/run-c4/src/FlatArrays.fss": [
+     60,
+     22,
+     {
+      "rows": 16,
+      "gather": 5,
+      "flat": 4,
+      "replica": 4,
+      "opr juxtaposition[\\nat a, nat b, nat c, nat a2, nat b2, nat c2\\](x": 3,
+      "opr juxtaposition[\\nat a, nat b, nat c, nat e\\](x": 3,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](s": 3,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 3,
+      "gatherN": 3,
+      "opr /[\\I\\](a": 2,
+      "exp": 2,
+      "log": 2,
+      "plane": 2,
+      "opr /[\\I extends Index\\](a": 2,
+      "get": 2,
+      "put": 2,
+      "init0": 2,
+      "dotN": 2,
+      "view": 2,
+      "opr ×[\\I\\](a": 1,
+      "opr >[\\I\\](a": 1,
+      "opr SQRT[\\I\\](a": 1,
+      "mul": 1,
+      "opr ×[\\I extends Index\\](a": 1,
+      "opr >[\\I extends Index\\](a": 1,
+      "opr SQRT[\\I extends Index\\](a": 1,
+      "matrix": 1,
+      "VectorView": 1,
+      "MatrixView": 1,
+      "opr DOT[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 1,
+      "viewU": 1
+     }
+    ],
+    "explorations/apl/mg/FlatArrays2.fsi": [
+     25,
+     12,
+     {
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 4,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](s": 3,
+      "exp": 2,
+      "log": 2,
+      "rows": 2,
+      "opr ×[\\T extends Number, nat s\\](a": 1,
+      "opr ×[\\T extends Number, nat n, nat d\\](a": 1,
+      "opr ×[\\T extends Number, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, nat s\\](a": 1,
+      "opr /[\\T extends Number, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\T extends Number, I\\](a": 1,
+      "opr >[\\T extends Number, I\\](a": 1,
+      "opr SQRT[\\T extends Number, I\\](a": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat s\\](a": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat d\\](a": 1,
+      "opr ×[\\T extends { Number, MultiplicativeRing[\\T\\] }, nat p, nat n, nat d\\](a": 1,
+      "opr /[\\nat s\\](a": 1,
+      "opr /[\\nat n, nat d\\](a": 1,
+      "opr /[\\nat p, nat n, nat d\\](a": 1,
+      "opr /[\\I extends Index\\](a": 1,
+      "opr >[\\T extends { Number, StandardPartialOrder[\\T\\] }, I extends Index\\](a": 1,
+      "opr SQRT[\\I extends Index\\](a": 1,
+      "VectorView": 1,
+      "opr DOT[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 1
+     }
+    ],
+    "explorations/run-c4/src/FlatArrays.fsi": [
+     22,
+     10,
+     {
+      "gather": 4,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](s": 3,
+      "opr juxtaposition[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 3,
+      "opr /[\\I\\](a": 2,
+      "exp": 2,
+      "log": 2,
+      "plane": 2,
+      "opr /[\\I extends Index\\](a": 2,
+      "opr ×[\\I\\](a": 1,
+      "opr >[\\I\\](a": 1,
+      "opr SQRT[\\I\\](a": 1,
+      "opr juxtaposition[\\nat a, nat b, nat c, nat a2, nat b2, nat c2\\](x": 1,
+      "opr ×[\\I extends Index\\](a": 1,
+      "opr >[\\I extends Index\\](a": 1,
+      "opr SQRT[\\I extends Index\\](a": 1,
+      "opr juxtaposition[\\nat a, nat b, nat c, nat e\\](x": 1,
+      "opr DOT[\\T extends { Number, MultiplicativeRing[\\T\\] }\\](a": 1,
+      "view": 1
+     }
+    ],
+    "explorations/apl/mg/AplMg.fsi": [6, 2, {"ravel": 2, "outerLt": 2, "opr +[\\I\\](s": 1, "opr +[\\I extends Index\\](s": 1}],
+    "explorations/apl/mg/AplMg.fss": [6, 2, {"ravel": 2, "outerLt": 2, "opr +[\\I\\](s": 1, "opr +[\\I extends Index\\](s": 1, "outerLtN": 1}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java": [2, 2, {"makeWhile": 4}]
+   },
+   "tests": [
+    "OneLibraryWhileClauseBinding",
+    "XXXFunctionExpressionAppliedWhereItStands",
+    "XXXNumberTimesArrayBesideGenericVectorWalk",
+    "XXXTopLevelArrayPlusBesideAdditiveGroupWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The compiled checker no longer crashes on a `while` clause that binds a value",
+     "since": "With the one library, a loop such as `while i <- w.indexOf(' ') do ... end`, where `w` is a `String` variable, now passes the checker and runs compiled; before, the checker crashed with 'NoSuchElementException: last of empty list'. This crash was all that the checker reported on microGPT's version C5, which now passes it whole. Walk already ran such loops, and with the compiler's own prelude, which lacks the function `__whileCond` that such a loop needs, they are still refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["control", "generators and reductions", "model program"],
+     "rows": [1401],
+     "earlier": [],
+     "where": [{"file": "ExprFactory.java", "in": ["makeWhile"]}, {"file": "OneLibraryWhileClauseBinding", "in": []}]
+    },
+    {
+     "short": "microGPT's C4 and APL array vocabularies declare `DOT` and scaling for arrays without sizes",
+     "since": "For arrays whose type names no size, such as `Array[\\RR64,ZZ32\\]`, both vocabularies now declare `DOT` of two vectors and the product of a number and an array of rank 1 to 3; before, the checker refused the models' uses of them. C4's also declares `view` (part of a vector seen as a matrix) and `gather` (the rows of a matrix at given indices) for such arrays, and the APL program's `outerLt` (each element of one vector compared with each of another). Still refused between two such arrays are `+`, `-`, the matrix product and the plane-by-plane product of rank-3 arrays, and in the APL program also the elementwise `×`.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["model program", "arrays", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FlatArrays.fss", "in": ["view", "gather", "gatherN", "dotN"]},
+      {"file": "FlatArrays2.fss", "in": ["dotN"]},
+      {"file": "AplMg.fss", "in": ["outerLt", "outerLtN"]},
+      {"file": "FlatArrays.fsi", "in": ["view", "gather"]}
+     ]
+    },
+    {
+     "short": "The compiled checker accepts the array vocabularies of microGPT's C4 and APL versions",
+     "since": "With the one library, the checker now accepts the files in which these two versions declare their array operations; before, it refused lines in them. Index parameters are now written `[\\I extends Index\\]`, some element types are bounded by `MultiplicativeRing`, and bodies that used arrays at sizes unknown to the checker are rewritten. The model programs that use the two vocabularies still have refused lines.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["model program", "arrays", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FlatArrays.fss", "in": ["plane", "rows", "flat", "mul"]},
+      {"file": "FlatArrays2.fss", "in": ["rows", "row", "heads", "mul"]},
+      {"file": "FlatArrays2.fsi", "in": ["rows"]},
+      {"file": "AplMg.fss", "in": ["ravel"]}
+     ]
+    },
+    {
+     "short": "Some array operators of microGPT's C4 and APL vocabularies take fewer argument types",
+     "since": "In the APL program's vocabulary, elementwise `/` between arrays, array `/` number, `SQRT`, `exp` and `log` now take only `RR64` arrays, where they were declared for any `Number`; its elementwise `×` now needs an element type that is a `MultiplicativeRing`, and its `>` one that is a `StandardPartialOrder`. C4's product of two rank-3 arrays, plane by plane, now takes only arrays with equally many planes whose inner sizes fit; before, its declaration took any sizes.",
+     "effect": "gone",
+     "seen": "both",
+     "topics": ["model program", "arrays", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FlatArrays2.fss", "in": ["opr /[\\T extends Number, I\\](a", "opr ×[\\T extends Number, nat s\\](a", "opr >[\\T extends Number, I\\](a", "exp", "log"]},
+      {"file": "FlatArrays2.fsi", "in": []},
+      {"file": "FlatArrays.fss", "in": ["opr juxtaposition[\\nat a, nat b, nat c, nat a2, nat b2, nat c2\\](x"]},
+      {"file": "FlatArrays.fsi", "in": []}
+     ]
+    }
+   ]
+  }
+ ]
+}

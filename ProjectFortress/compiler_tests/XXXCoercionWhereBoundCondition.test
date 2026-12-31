@@ -1,0 +1,4 @@
+# The compiled checker does not read the trait constraint of a coercion's where clause, so both coercions apply; the expected failure turns red when it does.
+tests=XXXCoercionWhereBoundCondition
+compile
+compile_err_contains=Ambiguous coercion in call to function take

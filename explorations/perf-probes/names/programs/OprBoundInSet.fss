@@ -1,0 +1,14 @@
+(* The run-time type of an object at an opr argument is that of the argument: a generic declaration whose bound is Op[\+\] does not take a Box[\Op[\-\]\]. *)
+component OprBoundInSet
+export Executable
+object Op[\opr ODOT\]() end
+object Box[\T extends Object\](v: T) end
+pick[\T extends Op[\+\]\](b: Box[\T\]): String = "plus"
+pick(b: Object): String = "other"
+run(): () = do
+  x: Object = Box[\Op[\-\]\](Op[\-\]())
+  y: Object = Box[\Op[\+\]\](Op[\+\]())
+  println("at Op[\\+\\]: " pick(y))
+  println("at Op[\\-\\]: " pick(x))
+end
+end

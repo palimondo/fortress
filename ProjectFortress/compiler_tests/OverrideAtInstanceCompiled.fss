@@ -1,0 +1,43 @@
+(* An override in a generic object, whose parameter type is wider than the overridden one's, the object's static parameter: at the instances where the two are one type and where they are not. *)
+component OverrideAtInstanceCompiled
+export Executable
+
+trait A[\T\]
+    f(x: T): String = "A.f"
+    g(self, x: T): String = "A.g"
+    h(x: T, y: T): T = x
+end
+
+object B[\T\] extends A[\T\]
+    override f(x: Any): String = "B.f"
+    override g(self, x: Any): String = "B.g"
+    override h(x: Any, y: T): T = y
+end
+
+trait Other end
+object C[\T\] extends { Other, A[\T\] }
+    override f(x: Any): String = "C.f"
+    override g(self, x: Any): String = "C.g"
+    override h(x: Any, y: T): T = y
+end
+
+show[\T\](a: A[\T\], x: T, y: T): String = a.f(x) || " " || g(a, x)
+
+run(): () = do
+    println("REACHED")
+    assert(show[\ZZ32\](B[\ZZ32\], 1, 2), "B.f B.g", "at ZZ32")
+    assert(show[\Any\](B[\Any\], 1, 2), "B.f B.g", "at Any")
+    assert(show[\(ZZ32, ZZ32)\](B[\(ZZ32, ZZ32)\], (1, 2), (3, 4)), "B.f B.g", "at a tuple")
+    assert(show[\ZZ32\](C[\ZZ32\], 1, 2), "C.f C.g", "at ZZ32, the trait listed second")
+    assert(show[\Any\](C[\Any\], 1, 2), "C.f C.g", "at Any, the trait listed second")
+    a: A[\ZZ32\] = B[\ZZ32\]
+    assert(a.h(1, 2), 2, "two parameters")
+    c: A[\Any\] = C[\Any\]
+    typecase c.h(1, 2) of
+        z: ZZ32 => assert(z, 2, "two parameters, at Any")
+        else => fail("two parameters, at Any")
+    end
+    println("PASS")
+end
+
+end

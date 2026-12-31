@@ -1,0 +1,456 @@
+{
+ "batch": "14",
+ "theme": {
+  "theme": "The checker accepts `self` as the implementing type; beside it, checker, library and walk repairs",
+  "aim": "The compiled path can take over the one library only when the checker finds no errors in it, and 29 of the 85 left were default bodies that use `self` as the type that implements the trait. The head of the project had just answered how to treat these, how to check again an argument that is itself a call, and when walk counts an inherited abstract method as defined, so those answers were built, along with library repairs and tests from the POPL 2019 paper.",
+  "came": "The checker's errors in the one library fell from 85 to 54, as planned: 29 through the new rule for `self`, 2 through library repairs. All five rungs landed, and walk now refuses at load an object whose bodies cover only part of an inherited abstract method's parameter type. The older count, which stops at a component's first error, stayed at 1, because walk refuses the parameter type that would remove that error in `__bigOperator`.",
+  "left": "Of the 54 errors left, 26 are in the arrays, 12 wait on `where` clauses and 12 on other open questions to the head of the project; a compiled body that returns `self` as an object type still fails when its class loads.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-14.md",
+  "record": "explorations/compile-ladder/climb-batch-14/RECORD.md",
+  "review": "explorations/reviews/batch-14-review.md"
+ },
+ "units": [
+  {
+   "unit": "14/S",
+   "title": "The checker's self type",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["1c32ccffdb"],
+   "subject": "The compiled checker reads a self-typed trait's self as the implementing type from its F-bound, keeps the signatures plain, and refuses an extender at another type",
+   "slug": "rung-self-type",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-14.md:110",
+    "report": "explorations/compile-ladder/rung-self-type/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-14/RECORD.md:120", "explorations/compile-ladder/climb-batch-14/RECORD.md:347"]
+   },
+   "rows": [407, 488, 577, 695],
+   "decisions": [27, 43, 44, 95, 96, 146],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/SelfParamDisambiguator.scala": [
+     145,
+     4,
+     {
+      "SelfParamDisambiguator": 24,
+      "throughBound": 19,
+      "resolveTrait": 18,
+      "selfIndexOf": 15,
+      "selfIndex": 13,
+      "selfParamPosition": 12,
+      "homeOf": 10,
+      "walk": 8,
+      "selfParam": 6,
+      "same": 6,
+      "own": 6,
+      "sameType": 3,
+      "this": 2,
+      "replaceSelfParamsWithType": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [118, 0, {"The type of \\KWD{self": 118}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [
+     81,
+     0,
+     {
+      "checkDeclSelfParams": 25,
+      "walk": 18,
+      "selfParamArg": 12,
+      "TypeHierarchyChecker": 8,
+      "within": 7,
+      "checkObjectExprSelfParams": 6,
+      "checkAcyclicHierarchy": 2,
+      "finder": 2
+     }
+    ],
+    "Specification/basic/traits.tex": [48, 0, {"Trait Declarations": 43, "Method Declarations": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/index/FunctionalMethod.java": [34, 2, {"parameters": 13, "FunctionalMethod": 9, "selfFromBound": 8, "plain": 6}],
+    "Specification/basic/expressions/var-ref.tex": [21, 0, {"Identifier References": 21}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Disambiguator.java": [2, 2, {"disambiguateApis": 2, "disambiguateComponents": 2}]
+   },
+   "tests": [
+    "SelfTypeChainMix",
+    "SelfTypeChainMixOfMix",
+    "SelfTypeChainShape",
+    "SelfTypeExtenderThroughOwn",
+    "SelfTypeFromBound",
+    "SelfTypeMixinApi",
+    "SelfTypeMixinBound",
+    "SelfTypeMixinChain",
+    "SelfTypeMixinImported",
+    "SelfTypeReturnSelfRunLink",
+    "XXXSelfTypeExtenderWrong",
+    "XXXSelfTypeMixinExtenderWrong",
+    "XXXSelfTypeMixinImportedWrong",
+    "XXXSelfTypeMixinObject",
+    "XXXSelfTypeObjectExprWrong",
+    "XXXSelfTypeReturnSelfRun"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Checker types `self` as `S` too in method bodies of `trait Shape[\\S extends Shape[\\S\\]\\]`",
+     "since": "In `trait Shape[\\S extends Shape[\\S\\]\\]` with no comprises clause, the compiled checker now accepts a method body that returns or passes `self` where an `S` is expected; the same holds for `T` in `trait Sub[\\T extends Shape[\\T\\]\\] extends Shape[\\T\\]`. Before, it took `self` for a plain `Shape[\\S\\]` unless a comprises clause listed `S`, and so reported 29 errors in default bodies of the one library (orders, algebra, mutable arrays); walk ran these bodies and is unchanged. Method signatures keep the plain trait type, and a compiled body that returns `self` as `S` still fails JVM verification when its class loads, if `S` is an object type.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "SelfParamDisambiguator.scala", "in": ["walk", "selfParam", "selfIndex", "throughBound"]},
+      {"file": "FunctionalMethod.java", "in": ["FunctionalMethod", "selfFromBound", "parameters"]},
+      {"file": "var-ref.tex", "in": []}
+     ]
+    },
+    {
+     "short": "Checker refuses a type extending `Shape[\\Point\\]` that is no `Point`, given `S extends Shape[\\S\\]`",
+     "since": "With `trait Shape[\\S extends Shape[\\S\\]\\] end` and `object Point extends Shape[\\Point\\] end`, the compiled checker now refuses `object Mark extends Shape[\\Point\\] end`, because `Mark` is not a `Point`; before, it accepted this. The rule covers trait and object declarations and object expressions, where the extended trait has no comprises clause and its parameter is bounded by the trait itself, or by another such trait that it extends at that parameter. Walk has no such check and still loads these programs.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "TypeHierarchyChecker.scala", "in": ["checkDeclSelfParams", "checkObjectExprSelfParams", "selfParamArg"]},
+      {"file": "SelfParamDisambiguator.scala", "in": ["selfParamPosition"]},
+      {"file": "traits.tex", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "14/A",
+   "title": "An argument that is itself a call is checked again",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["0856f3e6a9"],
+   "subject": "The compiled checker retries a call written as another call's argument against each declaration's parameter type",
+   "slug": "rung-argument-context",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-14.md:151",
+    "report": "explorations/compile-ladder/rung-argument-context/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-14/RECORD.md:90", "explorations/compile-ladder/climb-batch-14/RECORD.md:280"]
+   },
+   "rows": [455, 535, 577, 642, 681, 682],
+   "decisions": [49, 51, 95, 96],
+   "over": {"f3032eed83": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     110,
+     1,
+     {
+      "retypedApplication": 42,
+      "Functionals": 27,
+      "typedApplicationOfChecked": 14,
+      "writesStaticArgs": 11,
+      "retypable": 7,
+      "typedApplication": 4,
+      "constraint": 3,
+      "better": 2,
+      "same": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [101, 9, {"The contexts that give a call an expected type": 105, "Reductions whose element type nothing fixes": 5}],
+    "Specification/basic/inference.tex": [61, 10, {"The Static Arguments of a Call": 50, "A Numeral Whose Conversions Tie": 21}],
+    "Specification/basic/expressions/reductions.tex": [6, 3, {"Summations and Other Reduction Expressions": 9}]
+   },
+   "tests": [
+    "InferBigOperatorExpectedType",
+    "InferCallArgumentContext",
+    "InferCallArgumentForms",
+    "InferCallArgumentGeneric",
+    "InferCallArgumentKeepsFit",
+    "InferCallArgumentMultifix",
+    "InferCallArgumentOverloaded",
+    "InferCallArgumentWrittenStaticArgs",
+    "InferLoneUnionClosedTrait",
+    "XXXInferCallArgumentControls",
+    "XXXInferCallArgumentWalk",
+    "XXXInferContextDrops",
+    "XXXInferLoneUnionClosedTrait"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The compiled checker infers a nested generic call from the enclosing parameter type",
+     "since": "With mk[\\T\\](): BoxT[\\T\\], wrapT[\\T\\](x: T): BoxT[\\T\\] and takesBox64(b: BoxT[\\ZZ64\\]), the compiled path now accepts takesBox64(mk()) and takesBox64(wrapT(3)); before, mk took its bound Object and wrapT the numeral's own type, and both calls were refused. It holds for an argument that is itself a call with unwritten static arguments, also where the enclosing call is to a method, an operator, a constructor or a generic function. The checker does this only when no declaration accepts the enclosing call otherwise, so an overload that takes Any still wins; if two declarations then fit and neither is more specific, the call is still refused, and walk still fails on both examples when they run.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "Functionals.scala", "in": ["retypedApplication", "typedApplicationOfChecked", "retypable", "writesStaticArgs"]},
+      {"file": "inference.tex", "in": []},
+      {"file": "changes.tex", "in": []}
+     ],
+     "topics": ["inference", "overloading and dispatch", "static parameters"],
+     "rows": [455],
+     "earlier": [{"unit": "", "how": "finishes", "words": "It still gives no expected type to an argument of another call"}]
+    },
+    {
+     "short": "Compiled reductions can take a generic big operator's static argument from the expected type",
+     "since": "With a program's own big operator BIG LAST, whose static parameter has the bound Number, s: ZZ32 = BIG LAST[j <- lo#n] (3 j) now compiles; before, the operator was always taken at Number, and the reduction was refused because Number is not ZZ32. The expected type is used only where the reduction's type at the bound does not fit it; without an expected type the operator is still taken at its bound. The types of the elements still do not fix the static argument, and an operator whose bound names its own static parameter is still refused if the static argument is not written.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "Functionals.scala", "in": ["retypedApplication", "typedApplicationOfChecked"]},
+      {"file": "reductions.tex", "in": []},
+      {"file": "inference.tex", "in": []},
+      {"file": "InferBigOperatorExpectedType", "in": []}
+     ],
+     "topics": ["generators and reductions", "inference"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "14/L",
+   "title": "The library's loose ends",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["604d0e23cb"],
+   "subject": "IntMap's node map SYMDIFF a singleton keeps its other entries, Array2's offset takes Array1's shape, and each integer type declares its own numerator",
+   "slug": "rung-library-followups",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-14.md:183",
+    "report": "explorations/compile-ladder/rung-library-followups/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-14/RECORD.md:80", "explorations/compile-ladder/climb-batch-14/RECORD.md:264"]
+   },
+   "rows": [577, 639, 645, 662, 668, 669, 671, 678, 679, 680],
+   "decisions": [27, 146],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [7, 8, {"offset": 8, "numerator": 5, "oops": 2}],
+    "Library/FortressLibrary.fsi": [3, 0, {"numerator": 3}],
+    "Library/IntMap.fss": [2, 1, {"opr SYMDIFF(self, other": 3}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [1, 0, {"numerator": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [1, 0, {"numerator": 1}]
+   },
+   "tests": ["Array2SubscriptInBounds", "IntMapSymdiffManyEntry", "IntMapSymdiffSingleton", "IntMapUplusSingleton", "NumeratorPerType"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "IntMap's SYMDIFF with a one-entry map on the right keeps all other entries",
+     "since": "Under walk, for IntMaps with keys {0,1,2}, SYMDIFF with keys {5} now gives {0,1,2,5} (before: {2,5}), and with {1} gives {0,2} (before: empty). Some SYMDIFFs of two larger maps also lost entries this way and now keep them.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["collections"],
+     "rows": [671],
+     "earlier": [],
+     "where": [{"file": "IntMap.fss", "in": ["opr SYMDIFF(self, other"]}]
+    },
+    {
+     "short": "Integral's numerator has no default body; each integer type declares its own",
+     "since": "The checker refused the default body in the trait Integral, because it converted a value of the type parameter I to ZZ. Integral now only declares numerator(self): ZZ, and ZZ32, ZZ64, NN32 and NN64 each have a body, as ZZ already did; under walk their values are the same as before. A program's own object below Integral that neither declares nor inherits a body for numerator is now refused by walk at load.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["number types", "traits and objects"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "d846e3644",
+       "how": "mends",
+       "words": "The revival's default `numerator(self):ZZ = do z: ZZ = self; z end` (d846e3644) converted a value of the type parameter `I` into `ZZ`. No coercion does that"
+      }
+     ],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["numerator"]},
+      {"file": "FortressBuiltin.fss", "in": ["numerator"]},
+      {"file": "FortressLibrary.fsi", "in": ["numerator"]},
+      {"file": "FortressBuiltin.fsi", "in": ["numerator"]}
+     ]
+    },
+    {
+     "short": "The checker accepts the body of Array2's offset in the one library",
+     "since": "The checker typed this body as a pair of ZZ32 or (), and refused it; each bounds check is now a statement of its own, followed by the pair. Under walk, subscripts in and out of bounds behave as before. Other checker errors in Array2, in its Col and Row lines, remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays"],
+     "rows": [679],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["offset"]}]
+    }
+   ]
+  },
+  {
+   "unit": "14/P",
+   "title": "The examples of the 2019 paper as tests",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["3ba2d005ff"],
+   "subject": "Walk computes a power in a size, the No Duplicates Rule is restated on the non-strict relation, and the POPL 2019 examples become tests",
+   "slug": "rung-popl-examples",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-14.md:220",
+    "report": "explorations/compile-ladder/rung-popl-examples/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-14/RECORD.md:100", "explorations/compile-ladder/climb-batch-14/RECORD.md:286"]
+   },
+   "rows": [373, 444, 537, 539, 676, 693, 696, 697, 698, 699],
+   "decisions": [25, 26, 95, 96],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [46, 4, {"Overloading with static parameters": 44, "When two sizes are the same": 6}],
+    "Specification/advanced/overloading.tex": [11, 2, {"Declarations with Static Parameters": 13}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java": [10, 0, {"EvalType": 10}],
+    "Specification/basic/expressions/constant.tex": [2, 2, {"Static Expressions": 4}],
+    "Specification/appendices/future.tex": [2, 1, {"Functions and Overloading": 3}]
+   },
+   "tests": [
+    "DispatchCrossingMeet",
+    "DispatchCrossingMeetWalk",
+    "DispatchSymmetricSorted",
+    "DispatchSymmetricSortedWalk",
+    "DottedMethodMeetBothBodies",
+    "GenericBoundsMeetLink",
+    "GenericBoundsMeetWalk",
+    "GenericBoundsNoMeet",
+    "GenericInstanceReturnOnlyLink",
+    "NatArithPowerWalk",
+    "NatPowerNegativeExponentWalk",
+    "NatPowerOutOfRangeWalk",
+    "NatPowerOverflowWalk",
+    "NoDuplicatesRule",
+    "OverloadZZ32BesideUserTraitWalk",
+    "ReturnRuleMeetCrossing",
+    "TwoTraitsNoMeet",
+    "TwoTraitsNoMeetWalk",
+    "XXXDottedMethodMeetBothBodies",
+    "XXXDottedMethodMeetBothBodiesWalk",
+    "XXXGenericBoundsMeet",
+    "XXXGenericBoundsNoMeet",
+    "XXXGenericBoundsNoMeetWalk",
+    "XXXGenericInstanceReturnOnly",
+    "XXXGenericInstanceReturnOnlyWalk",
+    "XXXNatArithPowerWalk",
+    "XXXNoDuplicatesRule",
+    "XXXNoDuplicatesRuleSelfPositions",
+    "XXXNoDuplicatesRuleWalk",
+    "XXXOverloadZZ32BesideUserTrait",
+    "XXXOverrideNothingConditionalExtensionWalk",
+    "XXXReturnRuleMeetCrossing",
+    "XXXReturnRuleObjectParamWalk",
+    "XXXTwoTraitsNoMeet"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk computes a power in a size, such as Box[\\2^3\\]",
+     "since": "With `object Box[\\nat n\\] end`, walk now takes `Box[\\2^3\\]` as `Box[\\8\\]`; before, it stopped with an internal \"not yet implemented\" error, while the compiled path already computed such powers. Walk refuses a negative exponent, which only a static parameter can give, and a result out of range for the size's static parameter.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "number types"],
+     "rows": [676],
+     "earlier": [],
+     "where": [{"file": "EvalType.java", "in": []}]
+    },
+    {
+     "short": "The specification's No Duplicates Rule refuses two declarations each applicable wherever the other is",
+     "since": "In the section on overloaded declarations with static parameters, the rule's old wording, \"not each more specific than the other\", refused no pair, and a pair such as `dup[\\T\\](x: Box[\\T\\])` beside `dup[\\U\\](x: Box[\\U\\])` was left to another rule, the Meet Rule; now the No Duplicates Rule itself refuses it. Only the text changes: the compiled checker already refused such pairs, except functional methods with `self` at different positions, which only the code generator refuses. Walk still loads some such pairs, this `dup` pair among them.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [696],
+     "earlier": [{"unit": "576b4c287", "how": "mends", "words": "The specification's passage is the revival's own (576b4c287) and is restated on the non-strict relation"}],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "14/W",
+   "title": "Walk's rule for an inherited abstract method",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["f9fe5c8742"],
+   "subject": "Walk counts an inherited abstract method as defined only where the object's narrower bodies cover it, Random's and QuickCheck's uncovered methods defined first",
+   "slug": "rung-walk-coverage",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-14.md:254",
+    "report": "explorations/compile-ladder/rung-walk-coverage/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-14/RECORD.md:110", "explorations/compile-ladder/climb-batch-14/RECORD.md:306"]
+   },
+   "rows": [577, 628, 665, 666, 668, 669, 670],
+   "decisions": [27, 60, 95, 96, 147],
+   "over": {"fdd377ead9": 4, "8f7e183d49": 3},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [99, 12, {"definedBelow": 52, "Constructor": 35, "coverParts": 24}],
+    "Specification/appendices/changes.tex": [63, 2, {"Traits with comprises clauses read at the level of values": 65}],
+    "Specification/basic/traits.tex": [20, 1, {"Method Declarations": 21}],
+    "Library/Random.fss": [5, 1, {"perturbed": 2, "seedSize": 2, "reseed": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [3, 3, {"OverloadedFunction": 4, "someBelow": 2}],
+    "Library/Random.fsi": [3, 1, {"perturbed": 2, "seedSize": 1, "reseed": 1}],
+    "Library/QuickCheck.fsi": [1, 1, {"perturb": 2}],
+    "Library/QuickCheck.fss": [1, 1, {"perturb": 2}]
+   },
+   "tests": [
+    "AbstractMethodCoveredWalk",
+    "AbstractMethodNotCoveredWalk",
+    "AbstractMethodPartlyDefinedWalk",
+    "AnyGenPerturbOtherType",
+    "SeededRandomGenAbstractMethods",
+    "XXXAbstractMethodCoverUnsettledWalk",
+    "XXXAbstractMethodCoveredPairs",
+    "XXXAbstractMethodPartlyDefinedWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk refuses objects that define an inherited abstract method for only some argument types",
+     "since": "If trait S declares abstract tag(self, x: Number), walk now refuses at load an object that defines only tag(self, x: ZZ32); before, one such narrower body was enough, and a call with another number stopped at run time. Several narrower bodies still do if together they take every value: with trait D comprises { P, Q }, bodies for P and for Q define a method declared for D. Walk does not check objects with static parameters or object expressions in generic functions, and it accepts the object if its search through the comprises clauses meets a cycle or grows too long.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [{"file": "Constructor.java", "in": ["definedBelow", "coverParts"]}],
+     "topics": ["traits and objects", "exclusion and comprises"],
+     "rows": [666],
+     "earlier": [{"unit": "", "how": "replaces", "words": "Under the earlier allowance of any one narrower body, a call outside that body stopped walk at run time"}]
+    },
+    {
+     "short": "walk runs seedSize and reseed on a random generator made by distributed",
+     "since": "For a seeded generator g, g.distributed[\\ZZ32\\](UniformDistribution[\\ZZ32\\](2:9)) now answers seedSize and accepts reseed, both handed on to g, and reseed returns the distributed generator itself. Before, asking its seedSize stopped walk with \"has neither body nor def\", as the object had no body for either.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "Random.fss", "in": ["seedSize", "reseed"]}, {"file": "Random.fsi", "in": ["seedSize", "reseed"]}],
+     "topics": ["files and system", "traits and objects"],
+     "rows": [668],
+     "earlier": []
+    },
+    {
+     "short": "walk runs perturbed of MersenneTwisterInit on any Generator[\\ZZ32\\], not only an Indexed one",
+     "since": "In the library Random, the method perturbed of the random generator MersenneTwisterInit now takes any Generator[\\ZZ32\\], such as a filtered range. Before, it had a body only for Indexed[\\ZZ32,ZZ32\\], and walk stopped at run time on any other generator. The perturbed of MersenneTwister, which hands its argument to it, stopped in the same way and now runs too.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "Random.fss", "in": ["perturbed"]}, {"file": "Random.fsi", "in": ["perturbed"]}],
+     "topics": ["files and system", "generators and reductions"],
+     "rows": [668],
+     "earlier": []
+    },
+    {
+     "short": "QuickCheck's perturb on an AnyGen accepts a value of another type under walk",
+     "since": "With g: AnyGen = genZZ32, g.perturb(\"not a ZZ32\", r) now returns the random generator r unchanged, where walk stopped with \"has neither body nor def\". AnyGen's perturb is no longer abstract; it has the same default body as Gen's. A value of the generator's own type is perturbed as before.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [669],
+     "earlier": [],
+     "where": [{"file": "QuickCheck.fss", "in": ["perturb"]}, {"file": "QuickCheck.fsi", "in": ["perturb"]}]
+    },
+    {
+     "short": "the specification lets several bodies at narrower types together define an inherited abstract method",
+     "since": "The traits chapter now says that an object defines an inherited abstract method by a body at its parameter type, or by bodies at narrower types that together take every value of it; anything else is a static error. With trait D comprises { P, Q }, bodies for P and for Q define a method declared for D. Before, the chapter said only that the object must define a body. The appendix of changes notes a difference that remains: if a method has two parameters of type D and has bodies only for the pairs of P and Q, walk accepts the object and the compiled checker refuses it.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "traits.tex", "in": ["Method Declarations"]}, {"file": "changes.tex", "in": ["Traits with comprises clauses read at the level of values"]}],
+     "topics": ["traits and objects", "exclusion and comprises"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

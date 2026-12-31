@@ -1,0 +1,68 @@
+(* A result of an arrow or a tuple type below the declared one, through a block, an if, a typecase, a try, a label and a method. *)
+component Results
+export Executable
+trait Shape nm(): String end
+object Sq extends Shape nm(): String = "sq" end
+object Di extends Shape nm(): String = "di" end
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+wide(x: Any): ZZ32 = 8
+one(x: ZZ32): ZZ32 = 7
+inBlock(): ZZ32 -> ZZ32 = do
+    println("in block")
+    hh
+  end
+inIf(b: Boolean): ZZ32 -> ZZ32 = if b then hh else one end
+inCase(x: Any): ZZ32 -> ZZ32 = typecase x of
+    ZZ32 => wide
+    String => hh
+    else => one
+  end
+inTry(f: Any -> ZZ32): ZZ32 -> ZZ32 = try f catch e IOFailure => one end
+inLabel(f: Any -> ZZ32, b: Boolean): ZZ32 -> ZZ32 = label L
+    if b then exit L with f end
+    f
+  end L
+trait Base
+  get(): ZZ32 -> ZZ32
+  tup(): (Shape, ZZ32 -> ZZ32)
+end
+object Ob(f: Any -> ZZ32) extends Base
+  get(): ZZ32 -> ZZ32 = f
+  tup(): (Shape, ZZ32 -> ZZ32) = (Sq, f)
+end
+gen[\T extends Any\](f: Any -> T): ZZ32 -> T = f
+genp[\T extends Shape\](x: T, n: ZZ32): (Shape, ZZ32) = (x, n)
+nothing(): () = ()
+void2(): () = nothing()
+nest(p: ((Sq, ZZ32), Di)): ((Shape, ZZ32), Shape) = p
+anyRes(p: (Sq, ZZ32)): Any = p
+curry(n: ZZ32): ZZ32 -> (ZZ32 -> ZZ32) = fn (m: ZZ32): (ZZ32 -> ZZ32) => wide
+run(): () = do
+    n: ZZ32 = 3
+    println(inBlock()(n))
+    println(inIf(true)(n))
+    println(inIf(false)(n))
+    println(inCase(n)(n)); println(inCase("s")(n)); println(inCase(true)(n))
+    println(inTry(wide)(n))
+    println(inLabel(wide, false)(n))
+    println(inLabel(wide, true)(n))
+    b: Base = Ob(wide)
+    println(b.get()(n))
+    (s, f) = b.tup()
+    println(s.nm()); println(f(n))
+    println(gen[\ZZ32\](wide)(n))
+    (u, k) = genp[\Di\](Di, 4)
+    println(u.nm())
+    void2()
+    (vm, w) = nest((Sq, 1), Di)
+    (v, m) = vm
+    println(v.nm()); println(w.nm())
+    typecase anyRes((Sq, 1)) of
+      p: (Shape, ZZ32) => println("pair")
+      else => println("other")
+    end
+    println(curry(1)(2)(3))
+    println("PASS")
+end
+end

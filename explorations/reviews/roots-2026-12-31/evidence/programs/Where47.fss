@@ -1,0 +1,15 @@
+component Where47
+export Executable
+trait Shape end
+object Vec[\nat n\](x: ZZ32) end
+pk[\nat n\](x: Vec[\n\]): String where { n > 5 } = "a long one"
+pk(x: Any): String = "anything"
+object First[\T extends Object\]()
+  kind(x: T): String where { T extends Shape } = "a shape"
+  kind(x: Object): String = "an object"
+end
+run(): () = do
+  println("pk(Vec 3)     " pk(Vec[\3\](0)))
+  println("First.kind(s) " First[\String\]().kind("s"))
+end
+end

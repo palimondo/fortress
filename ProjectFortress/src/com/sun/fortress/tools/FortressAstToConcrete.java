@@ -313,8 +313,13 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
         s.append("import ").append(api_result);
         if (aliasedNames_result.isEmpty()) {
             return bug(that, "Import statement should have at least one name.");
+        }
+        // No whitespace stands before the dot, and an operator's name stands in braces (Compilation.rats, ImportedNames).
+        s.append(".");
+        if (aliasedNames_result.size() == 1 && that.getAliasedNames().get(0).getName() instanceof Id) {
+            s.append(aliasedNames_result.get(0));
         } else {
-            s = optCurlyBraces(s, ".", aliasedNames_result, "");
+            s = inCurlyBraces(s, "", aliasedNames_result);
         }
         return s.toString();
     }
@@ -1670,6 +1675,11 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
     }
 
     @Override
+    public String forNativeOperation(NativeOperation that) {
+        return "builtinPrimitive(\"" + that.getText() + "\")";
+    }
+
+    @Override
     public String forVoidLiteralExprOnly(VoidLiteralExpr that, String info) {
         return "()";
     }
@@ -1688,7 +1698,7 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
 
     @Override
     public String forFieldRefOnly(FieldRef that, String info, String obj_result, String field_result,
-                                  Option<String> overloadingType_result) {
+                                  Option<String> overloading_result) {
         StringBuilder s = new StringBuilder();
 
         s.append(obj_result).append(".").append(field_result);
@@ -1975,8 +1985,7 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
                                           String method_result,
                                           List<String> staticArgs_result,
                                           String arg_result,
-                                          Option<String> overloading_result,
-                                          Option<String> schema_result) {
+                                          Option<String> overloading_result) {
         StringBuilder s = new StringBuilder();
 
         s.append(obj_result).append(".").append(method_result);

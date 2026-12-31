@@ -1,0 +1,5 @@
+# The class of the object's run-time type has no method for the static arguments of the trait above.
+tests=XXXRunTimeTypeThroughOperatorTrait
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.AbstractMethodError

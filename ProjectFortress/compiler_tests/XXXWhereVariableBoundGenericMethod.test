@@ -1,0 +1,3 @@
+tests=XXXWhereVariableBoundGenericMethod
+compile
+compile_exception_contains=Can't compile a call of a generic method that only a trait at a where-clause variable declares yet

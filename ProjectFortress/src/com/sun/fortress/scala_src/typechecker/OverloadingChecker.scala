@@ -26,6 +26,7 @@ import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
+import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.ProperTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.TypeConsIndex
@@ -61,6 +62,9 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
 import com.sun.fortress.scala_src.useful.SNodeUtil.alphaRename
 import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.nodes._
+
+/** Declarations refused for what one of them returns. */
+class ReturnTypeError(description: String, location: Span) extends TypeError(description, location)
 
 /* Check the set of overloadings in this compilation unit:
  *
@@ -567,7 +571,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      */
     private def checkSetters(ti: TraitIndex): Unit =
             for ( f <- toSet(ti.setters.keySet) ; if ! setterFitsGetter(ti, f) )
-                error(ti.getters.get(f).getSpan,
+                returnTypeError(ti.getters.get(f).getSpan,
                       "The parameter type of a setter must be " +
                       "the same as\n    the return type of a getter " +
                       "with the same name, if any.")
@@ -603,7 +607,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                   "The type of the field " + name + ", " + fieldType + ", must be " + what + " with the same name, "
                 for ( getter <- Option(ti.getters.get(name)) ; if getter.fnDecl.isSome ;
                       returnType <- toOption(getter.getReturnType) ; if ! analyzer.lteq(fieldType, returnType) )
-                    error(getter.getSpan,
+                    returnTypeError(getter.getSpan,
                           mustBe("a subtype of\n    the return type of a getter") + returnType + ".")
                 for ( setter <- Option(ti.setters.get(name)) ; if setter.fnDecl.isSome && setterFitsGetter(ti, name) ;
                       paramType <- setterParameterType(ti, name) ; if ! analyzer.lteq(paramType, fieldType) )
@@ -785,12 +789,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             (p.getName.getText, op.getText, !around(op.getText)) }
     }
 
-    /* Whether f is an operator method whose name is an opr parameter of its trait or object. */
-    private def isOprParameterMethod(f: JavaFunctional): Boolean = f match {
-      case m: JavaFunctionalMethod => oprParameterTexts(m.traitStaticParameters).contains(m.name.getText)
-      case _ => false
-    }
-
     /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
      * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
      * own name where the unit declares it, else by its name qualified with the api that declares
@@ -819,14 +817,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def checkOprParameterMethods(kindAndName: String): Unit = {
       val declared = toSet(compilation_unit.functions.firstSet).toList.flatMap(n =>
         toSet(compilation_unit.functions.matchFirst(n)).toList.map(_.asInstanceOf[JavaFunctional]))
-      val oprMethods = declared.filter(isOprParameterMethod).map(_.asInstanceOf[JavaFunctionalMethod])
+      val oprMethods = declared.collect { case m: ParametricOperator => m }
       if (oprMethods.isEmpty) return
-      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !isOprParameterMethod(f))
+      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !f.isInstanceOf[ParametricOperator])
                                        .map(_.name.getText).distinct.sorted
       def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
       def lifted(p: StaticParam) = p match {
         case SStaticParam(i, v, x, e, d, dim, abs, k, _) => SStaticParam(i, v, x, e, d, dim, abs, k, true) }
-      for (m <- oprMethods.sortBy(key) ;
+      for (m <- oprMethods.sortWith(declaredBefore) ;
            owner <- toOption(typeAnalyzer.traits.typeCons(m.declaringTrait)).toList.collect { case ti: TraitIndex => ti }) {
         val param = toListFromImmutable(m.traitStaticParameters).find(p =>
                       p.getKind.isInstanceOf[KindOp] && p.getName.getText == m.name.getText).get
@@ -862,7 +860,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         for ((instance, names) <- readings ; n <- names) {
           val op = NF.makeOp(m.name.asInstanceOf[Op], n)
           val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
-                         !isOprParameterMethod(g) && !own(key(g))))
+                         !g.isInstanceOf[ParametricOperator] && !own(key(g))))
           if (!others.isEmpty) {
             val before = errors
             checkFunctionOverloading(kindAndName, op, others, globalOracle)
@@ -1097,7 +1095,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
                                at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
+      val (shown, shownSp) = if (Span.comparePlaces(NU.getSpan(at2), NU.getSpan(at)) < 0) (at2, sp2) else (at, sp)
       error(mergeSpan(at, at2),
             "There are multiple declarations of " +
             name + " with the same parameter type: " + (shownSp match {
@@ -1415,7 +1413,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
               else oracle.sa.subtypeUA(withoutSelf(oa._1, at), withoutSelf(pa._1, at)) &&
                    oracle.satisfiesPositionalRule(oa._1, pa._1)
             if (!holds)
-              error(mergeSpan(oa._1, pa._1),
+              returnTypeError(mergeSpan(oa._1, pa._1),
                     "For " + name + ",\nthe return type of the overriding declaration " + typeAndSpanToString(oa._1) +
                     " should be a subtype of the\n    return type of the declaration it overrides " + typeAndSpanToString(pa._1))
           }
@@ -1467,11 +1465,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 //          println("Satisfies return type rule?\n   " + typeAndSpanToString(fa) + "\n   " + typeAndSpanToString(ga))
       if (!oa.satisfiesReturnTypeRule(fa, ga)) {
 //        println("For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
-        error(mergeSpan(fa, ga),
+        returnTypeError(mergeSpan(fa, ga),
 	      "For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
       }
       else if (oa.lteq(fa, ga) && !oa.satisfiesPositionalRule(fa, ga))
-        error(mergeSpan(fa, ga),
+        returnTypeError(mergeSpan(fa, ga),
               "For " + name + ",\nthe static parameters of " + typeAndSpanToString(fa) + " should correspond position by position\n    to those of " + typeAndSpanToString(ga) +
               ":\n    of the same kinds, with a return type that is a subtype of the other's under that correspondence.")
     }
@@ -1537,15 +1535,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def mergeSpan(first: Span, second: Span): Span = new MultiSpan(first, second)
 
-    // whether a's declaration is written before b's: by file, then line, then column
-    private def writtenBefore(a: ArrowType, b: ArrowType): Boolean = {
-      val (x, y) = (NU.getSpan(a).getBegin(), NU.getSpan(b).getBegin())
-      val (fx, fy) = (String.valueOf(x.getFileName()), String.valueOf(y.getFileName()))
-      if (fx != fy) fx < fy
-      else if (x.getLine() != y.getLine()) x.getLine() < y.getLine()
-      else x.column() < y.column()
-    }
-
     /* Returns the type of the given list of parameters. */
     private def paramsToType(params: JavaList[Param], span: Span): Type =
       STypesUtil.paramsToType(toListFromImmutable(params), span) match {
@@ -1575,6 +1564,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def error(loc: Span, msg: String) =
         errors = errors ::: List(TypeError.make(msg, loc))
+
+    private def returnTypeError(loc: Span, msg: String) =
+        errors = errors ::: List(new ReturnTypeError(msg, loc))
 
 
     // The following is used by the ExportChecker.

@@ -1,0 +1,1370 @@
+{
+ "batch": "42c",
+ "theme": {
+  "theme": "The 8- and 16-bit integer types arrive; checker and walk refuse overloadings the specification forbids",
+  "aim": "It was the third of four runs of a house-cleaning batch, meant to get the code into shape before the work on how values are represented in compiled code, and the speed work after it. It took what had to wait for the first two runs: the small integer types after type aliases and the saturating operators, two more clean-ups of the code generator, and the next checks of overloading, names, sizes and aliases.",
+  "came": "All eleven rungs landed: `ZZ8`, `ZZ16`, `NN8` and `NN16` work in walk and, with the one library, in compiled programs; walk and the checker refuse many invalid overloadings they had accepted; and two decisions of the code generator are each made in one place, with the class files unchanged. The small types do not convert implicitly to floating point, and 25 known defects were closed but 31 opened, so the open ones rose from 656 to 662. The full test pass failed at first, partly because walk's new check wrongly refused an example from the specification; it passed after a repair.",
+  "left": "A run-time test that can time out because of how it is written was still to be fixed, and the test programs that pin exact results, a practice the head of the project had rejected before they landed, could still be taken out.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-42.md",
+  "record": "explorations/compile-ladder/climb-batch-42c/RECORD.md",
+  "review": "explorations/reviews/batch-42c-review.md"
+ },
+ "units": [
+  {
+   "unit": "42c/I",
+   "title": "The 8- and 16-bit integer types",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["e143d45f00"],
+   "subject": "Declare the 8- and 16-bit integer types ZZ8, ZZ16, NN8 and NN16 on both paths",
+   "slug": "rung-library-small-integer-types",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2320",
+    "report": "explorations/compile-ladder/rung-library-small-integer-types/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:405"]
+   },
+   "rows": [575, 1526, 1565, 1566],
+   "decisions": [38, 58, 73, 74, 75, 148, 161, 165, 173, 180, 196, 197],
+   "over": {"955cad76df": 5, "3de571bac7": 3, "9d2e4c8563": 2, "f6469d96ec": 1, "7e658f5aff": 1, "a26e74f5c8": 1, "2a969fed6e": 1, "53a6074ed7": 1},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [
+     491,
+     0,
+     {
+      "builtinPrimitive": 174,
+      "opr CMP(self, b": 16,
+      "numerator": 12,
+      "NN8": 10,
+      "coerce": 9,
+      "NN16": 9,
+      "opr MINMAX(self, other": 8,
+      "opr LSHIFT(self,b": 8,
+      "opr RSHIFT(self,b": 8,
+      "opr ^(self, b": 8,
+      "ZZ16": 8,
+      "ZZ8": 7,
+      "asZZ8": 5,
+      "asZZ16": 5,
+      "asNN8": 5,
+      "asNN16": 5,
+      "countNN32": 4,
+      "exponentNN32": 4,
+      "zero": 4,
+      "one": 4,
+      "asString": 4,
+      "asExprString": 4,
+      "asZZ32": 4,
+      "asZZ64": 4,
+      "asNN32": 4,
+      "asNN64": 4,
+      "asZZ": 4,
+      "asRR64": 4,
+      "opr |self|": 4,
+      "opr <(self, b": 4,
+      "opr >(self, b": 4,
+      "opr >": 4,
+      "opr <": 4,
+      "opr MIN(self, other": 4,
+      "opr MAX(self, other": 4,
+      "opr MINNUM(self, other": 4,
+      "opr MAXNUM(self, other": 4,
+      "opr -(self)": 4,
+      "opr DOTMINUS(self)": 4,
+      "opr BOXMINUS(self)": 4
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [
+     277,
+     0,
+     {
+      "numerator": 12,
+      "NN8": 10,
+      "coerce": 9,
+      "NN16": 9,
+      "opr LSHIFT(self,b": 8,
+      "opr RSHIFT(self,b": 8,
+      "opr ^(self, b": 8,
+      "ZZ16": 8,
+      "ZZ8": 7,
+      "asZZ8": 5,
+      "asZZ16": 5,
+      "asNN8": 5,
+      "asNN16": 5,
+      "asZZ32": 4,
+      "asZZ64": 4,
+      "asNN32": 4,
+      "asNN64": 4,
+      "asZZ": 4,
+      "asRR64": 4,
+      "opr |self|": 4,
+      "opr <(self, b": 4,
+      "opr >(self, b": 4,
+      "opr >": 4,
+      "opr <": 4,
+      "opr CMP(self, b": 4,
+      "opr MIN(self, other": 4,
+      "opr MAX(self, other": 4,
+      "opr MINMAX(self, other": 4,
+      "opr MINNUM(self, other": 4,
+      "opr MAXNUM(self, other": 4,
+      "opr -(self)": 4,
+      "opr DOTMINUS(self)": 4,
+      "opr BOXMINUS(self)": 4,
+      "opr +(self,b": 4,
+      "opr DOTPLUS(self,b": 4,
+      "opr BOXPLUS(self,b": 4,
+      "opr -(self,b": 4,
+      "opr DOTMINUS(self,b": 4,
+      "opr BOXMINUS(self,b": 4,
+      "opr DOT(self,b": 4
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     117,
+     1,
+     {
+      "coerce": 18,
+      "builtinPrimitive": 16,
+      "additiveIdentity": 8,
+      "cast": 8,
+      "multiplicativeIdentity": 8,
+      "opr ^(self, b": 4,
+      "QQ": 4,
+      "opr ^(self, other": 4,
+      "shiftCount32": 4,
+      "shiftCount64": 4,
+      "powerCount32": 4,
+      "asZZ8": 4,
+      "asZZ16": 4,
+      "asNN8": 4,
+      "asNN16": 4,
+      "ZZ32": 4,
+      "ZZ64": 4,
+      "ZZ": 4,
+      "AnyIntegral": 2,
+      "NN64": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/SmallIntegers.java": [
+     103,
+     0,
+     {
+      "SmallIntegers": 13,
+      "lcm": 6,
+      "fit": 5,
+      "div": 5,
+      "leftShift": 5,
+      "rightShift": 5,
+      "fromUnsignedLong": 5,
+      "fromBigInteger": 5,
+      "natural": 5,
+      "overflow": 4,
+      "divisionByZero": 4,
+      "wrap": 4,
+      "saturate": 4,
+      "gcd": 4,
+      "choose": 4,
+      "power": 4,
+      "fromUnsignedInt": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleByteArith.java": [65, 0, {"simpleByteArith": 57}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleShortArith.java": [65, 0, {"simpleShortArith": 57}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedByteArith.java": [64, 0, {"simpleUnsignedByteArith": 56}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedShortArith.java": [64, 0, {"simpleUnsignedShortArith": 56}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [55, 6, {"Numerals": 22, "smallRangeKey": 12, "inRange": 7, "builtinIntegerType": 7, "exactAt": 4, "within": 4, "nn32Type": 2, "compare": 2, "translate": 1}],
+    "Library/FortressLibrary.fsi": [57, 1, {"coerce": 18, "QQ": 4, "asZZ8": 4, "asZZ16": 4, "asNN8": 4, "asNN16": 4, "ZZ32": 4, "ZZ64": 4, "ZZ": 4, "AnyIntegral": 2, "NN64": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FSmallInteger.java": [44, 0, {"FSmallInteger": 12, "getInt": 4, "getLong": 4, "getFloat": 4, "getString": 4, "toString": 4, "seqv": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN16.java": [42, 0, {"FNN16": 14, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN8.java": [42, 0, {"FNN8": 14, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ16.java": [42, 0, {"FZZ16": 14, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ8.java": [42, 0, {"FZZ8": 14, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FNN16.java": [33, 0, {"FNN16": 9, "setConstructor": 5, "typeName": 4, "make": 4, "getConstructor": 4, "resetConstructor": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FNN8.java": [33, 0, {"FNN8": 9, "setConstructor": 5, "typeName": 4, "make": 4, "getConstructor": 4, "resetConstructor": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FZZ16.java": [33, 0, {"FZZ16": 9, "setConstructor": 5, "typeName": 4, "make": 4, "getConstructor": 4, "resetConstructor": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FZZ8.java": [33, 0, {"FZZ8": 9, "setConstructor": 5, "typeName": 4, "make": 4, "getConstructor": 4, "resetConstructor": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN16.java": [29, 0, {"NN16": 7, "makeNativeObject": 5, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN8.java": [29, 0, {"NN8": 7, "makeNativeObject": 5, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ZZ16.java": [29, 0, {"ZZ16": 7, "makeNativeObject": 5, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ZZ8.java": [29, 0, {"ZZ8": 7, "makeNativeObject": 5, "unregister": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [19, 3, {"NamingCzar": 18, "oneLibraryTypeForForeignJavaType": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java": [15, 2, {"BuiltinPrimitiveRewriter": 9, "transfer": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [13, 4, {"forIntLiteralExpr": 13}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [7, 3, {"NumeralConversion": 10}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java": [7, 2, {"FZZ": 9}],
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/CoercionDesugarer.scala": [6, 2, {"CoercionDesugarer": 6}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/equalityRule.java": [8, 0, {"sEquiv": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [6, 1, {"box": 4, "StaticNativeApp": 2, "javaFor": 1}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/LibraryNames.java": [3, 2, {"numberObjectClass": 3, "LibraryNames": 2}],
+    "Library/ReflectiveQuickCheck.fss": [4, 0, {"theType": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java": [4, 0, {"NumeralCoercionFold": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [4, 0, {"initializeTables": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [2, 2, {"BuildEnvironments": 4}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [4, 0, {"Naming": 4}],
+    "Specification/appendices/changes.tex": [2, 2, {"The traits that extend a closed trait": 4}],
+    "Specification/appendices/future.tex": [2, 1, {"Functions and Overloading": 3}]
+   },
+   "tests": [
+    "DoubleStruckNumberAliases",
+    "IntegerConversionsWalk",
+    "NumberTypeAsValueSmallRefusedWalk",
+    "NumeralCoercionBodyWalk",
+    "NumeralDispatchCacheWalk",
+    "NumeralOutOfRangeSmallIntegers",
+    "SaturatingOperatorsWalk",
+    "SmallIntegerTypes",
+    "WrapOperatorsRungD"
+   ],
+   "mended": {"mended": 4, "added": 1},
+   "changes": [
+    {
+     "short": "ZZ8, ZZ16, NN8 and NN16 exist as integer types on both paths",
+     "since": "`x: NN8 = 200` was refused with 'NN8 is undefined'; now the four types have arithmetic, comparisons, shifts and powers, work in SUM and PROD, and have the aliases `ℤ8`, `ℤ16`, `ℕ8` and `ℕ16`. `+`, `-`, the products, `DIV` and `^` raise IntegerOverflow past the type's range, while forms like `DOTPLUS` wrap, forms like `BOXPLUS` stop at the bound, and shifts drop the bits beyond the width. Compiled programs have the types only with the one library, not with the prelude, and there is no `narrow`, `widen`, `signed`, `unsigned` or `big` on them.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["number types", "operators"],
+     "rows": [1526],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["ZZ8", "ZZ16", "NN8", "NN16"]},
+      {"file": "SmallIntegers.java", "in": ["fit", "wrap", "saturate", "leftShift", "power"]},
+      {"file": "FortressLibrary.fss", "in": ["AnyIntegral", "additiveIdentity", "multiplicativeIdentity"]},
+      {"file": "NamingCzar.java", "in": ["oneLibraryTypeForForeignJavaType"]}
+     ]
+    },
+    {
+     "short": "ZZ8, ZZ16, NN8 and NN16 convert implicitly to integer types that hold all their values",
+     "since": "`ZZ8` and `ZZ16` values can be passed where a wider signed type, `ZZ` or `QQ` is expected; `NN8` and `NN16` values also where a wider unsigned type is, and `=` works across these pairs. A signed type never converts implicitly to an unsigned one: `ZZ8` to `NN16` needs `x.asNN16`. None of the four converts implicitly to `RR32` or `RR64`; `x.asRR64` gives the `RR64` value.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["coercion", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["coerce"]},
+      {"file": "FortressLibrary.fss", "in": ["coerce"]},
+      {"file": "FortressBuiltin.fsi", "in": ["coerce"]},
+      {"file": "FortressLibrary.fsi", "in": ["coerce"]}
+     ]
+    },
+    {
+     "short": "Every integer type has checked getters into ZZ8, ZZ16, NN8 and NN16",
+     "since": "`n.asNN8` on a value of any of the nine integer types keeps the value or raises IntegerOverflow; the four small types also have `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`. New getters that reinterpret the bits exist only between the signed and the unsigned small type of one width: `bitsAsNN8` on `ZZ8`, `bitsAsZZ8` on `NN8`, `bitsAsNN16` on `ZZ16`, `bitsAsZZ16` on `NN16`. Nothing takes the low bits of a wider integer into a small type.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["number types", "getters and fields"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["asZZ8", "asZZ16", "asNN8", "asNN16"]},
+      {"file": "FortressBuiltin.fss", "in": ["asZZ8", "asZZ16", "asNN8", "asNN16"]},
+      {"file": "SmallIntegers.java", "in": ["fit", "fromUnsignedInt", "fromUnsignedLong", "fromBigInteger", "natural"]},
+      {"file": "simpleByteArith.java", "in": []}
+     ]
+    },
+    {
+     "short": "Numerals take 8- and 16-bit integer types; out-of-range ones are refused",
+     "since": "`x: NN8 = 255` is accepted and `x: NN8 = 256` is refused: by the checker statically, by walk only when that place runs. Walk also chooses among overloadings by whether a numeral fits the small type, so 200 and 300 can reach different declarations.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["numerals", "number types", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Numerals.java", "in": ["smallRangeKey", "inRange", "exactAt"]},
+      {"file": "CoercionOracle.scala", "in": ["NumeralConversion"]},
+      {"file": "CodeGen.java", "in": ["forIntLiteralExpr"]},
+      {"file": "CoercionDesugarer.scala", "in": []}
+     ]
+    },
+    {
+     "short": "The specification counts nine integer types; arrays of the small ones are no Vectors",
+     "since": "The appendix on changes now says that `AnyIntegral` lists nine integer types, where it said five. The appendix on future work now says that the library's factory `array1` gives a plain array for the element types `ZZ8`, `ZZ16`, `NN8` and `NN16`, and a `Vector` only for the eight other number types. Only the text changed here, not the factory.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "future.tex", "in": []}]
+    },
+    {
+     "short": "Values of ZZ8, ZZ16, NN8 and NN16 are held as Java ints on both paths",
+     "since": "A value of the four new types is a Java `int` kept within the type's range, in walk and in compiled code; no Java `byte` or `short` is used. The arithmetic of all four stands once, in `SmallIntegers`, and a helper class for each type, such as `simpleByteArith` for `ZZ8`, passes it the type's bounds. `REM`, `MOD`, `=`, `<` and the operators `BITAND`, `BITOR` and `BITXOR` use the helpers of `ZZ32`.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["number types", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "SmallIntegers.java", "in": ["fit", "wrap", "saturate"]},
+      {"file": "simpleByteArith.java", "in": []},
+      {"file": "FSmallInteger.java", "in": ["getInt"]},
+      {"file": "BuiltinPrimitiveRewriter.java", "in": ["transfer"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "42c/K2",
+   "title": "The overload tag decided once",
+   "kind": "structure",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["53ad3c3598"],
+   "subject": "Decide the non-overloaded tag once, read the lifted coercion's prefix and the springboard in one place, and fix two tuple descriptors",
+   "slug": "rung-compiled-overload-tag-once",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2420",
+    "report": "explorations/compile-ladder/rung-compiled-overload-tag-once/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:436"]
+   },
+   "rows": [1540, 1556, 1574, 1575],
+   "decisions": [148, 180, 191, 192],
+   "over": {"fd5cb48648": 7, "3a0bae976c": 3, "ab29419b13": 3, "85e55f6722": 2, "aa0f065bd9": 1, "0416821881": 1, "2a969fed6e": 1, "88376828fb": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     65,
+     98,
+     {
+      "generateFunctionalBody": 20,
+      "nonCollidingClosureName": 17,
+      "generateTopLevelOverloads": 16,
+      "addParams": 12,
+      "generateForwardingFor": 8,
+      "generateGenericMethod": 8,
+      "nonCollidingSingleName": 7,
+      "assumedArgumentsCall": 7,
+      "forMethodInvocation": 7,
+      "CodeGen": 6,
+      "forVarRef": 6,
+      "partiallyAssumedCall": 6,
+      "generateMainMethod": 4,
+      "evalArg": 4,
+      "dumpTraitMethodSigs": 3,
+      "functionalMethodWrapper": 2,
+      "emitOrphanedFunctionalMethods": 2,
+      "forObjectDeclPrePass": 2,
+      "numeralCoercionSiteDesc": 2,
+      "isNumeralCoercionCall": 2,
+      "numeralCoercionMethods": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [
+     50,
+     53,
+     {
+      "invokeParticularMethod": 25,
+      "generateCall": 18,
+      "OverloadSet": 12,
+      "invokeArmAtTemplateParams": 11,
+      "ownGenericFunctionName": 7,
+      "addExtraKeys": 4,
+      "makeSubset": 4,
+      "getSignature": 3,
+      "getOtherKeys": 3,
+      "takeNamesIn": 3,
+      "generateAnOverloadDefinitionInner": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [
+     70,
+     8,
+     {
+      "NamingCzar": 37,
+      "OverloadNames": 9,
+      "takes": 5,
+      "spreadsTuple": 5,
+      "gensymArrowClassName": 4,
+      "method": 4,
+      "take": 4,
+      "isLiftedCoercionName": 4,
+      "mangleAwayFromOverload": 3,
+      "ownName": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java": [8, 6, {"springboard": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [2, 2, {"FortressMethodAdapter": 2, "getOverloadedNamesAndSigs": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [1, 1, {"coercionTypes": 2}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java": [1, 1, {"isLiftedCoercion": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [1, 1, {"numberUses": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [1, 1, {"isDeclaredName": 2}]
+   },
+   "tests": ["ImportedTupleVariableCompiled", "ImportedTupleVariableCompiledLink", "OverloadedMethodTupleParameterCompiled", "XXXImportedTupleVariableCompiled"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled components can import a top-level variable of a tuple type",
+     "since": "A compiled component that imports a variable such as `p: (ZZ32, ZZ32)` through an api now loads and reads it. Before, the importing class failed to load with ClassFormatError, although walk ran the program.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "tuples", "variables"],
+     "rows": [1556],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forVarRef"]}, {"file": "ImportedTupleVariableCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled traits and objects load when overloaded methods share a tuple result",
+     "since": "A trait or object method overloaded at two parameter types, both returning the same tuple type, now runs compiled when no one declaration serves as the general case for the others. Before, the type's class failed to load with ClassFormatError; walk already ran it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "tuples", "JVM classes"],
+     "rows": [1575],
+     "earlier": [{"unit": "42b/K1", "how": "finishes", "words": "the one-value positions that keep PARAMETERS, a result at `OverloadSet.java:687` and `:749`"}],
+     "where": [{"file": "OverloadSet.java", "in": ["getSignature"]}, {"file": "OverloadedMethodTupleParameterCompiled", "in": []}]
+    },
+    {
+     "short": "One function decides which compiled method names get the not-overloaded mark",
+     "since": "When a dispatch method takes a declaration's plain name, the declaration's own method or class gets a marked name. Sixteen places in CodeGen and OverloadSet decided this with their own tests; now they use NamingCzar.ownName, mostly with one set of taken names per scope (NamingCzar.OverloadNames), and mangleAwayFromOverload is deleted. This step leaves the generated class files unchanged.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "JVM classes", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "NamingCzar.java", "in": ["OverloadNames", "ownName"]},
+      {"file": "CodeGen.java", "in": ["generateFunctionalBody", "nonCollidingSingleName", "generateTopLevelOverloads", "assumedArgumentsCall"]},
+      {"file": "OverloadSet.java", "in": ["invokeParticularMethod", "generateCall", "ownGenericFunctionName", "takeNamesIn"]}
+     ]
+    },
+    {
+     "short": "Three code generator sites share one test for passing a tuple as its elements",
+     "since": "Compiled code passes a function's only parameter, if it is a tuple, as the tuple's elements, one JVM value each. Binding such a parameter, passing a tuple argument and one dispatch condition in OverloadSet.generateCall now ask the new NamingCzar.spreadsTuple, where each tested the type itself before; the class files stay the same. A second condition in generateCall, for a dispatch method that takes the tuple's elements separately, keeps its own test.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["tuples", "JVM classes", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "42b/K1",
+       "how": "finishes",
+       "words": "the sites that still decide a lone tuple parameter's spread by their own tests, each made to ask `Flatten` (K1.skeptic.1)"
+      }
+     ],
+     "where": [{"file": "NamingCzar.java", "in": ["spreadsTuple"]}, {"file": "CodeGen.java", "in": ["addParams", "evalArg"]}, {"file": "OverloadSet.java", "in": ["generateCall"]}]
+    },
+    {
+     "short": "The coercion-name test and the start method's name each stand in one place",
+     "since": "A coercion declaration is renamed with a fixed prefix and moved out of its type; the checker, the front end, walk and the code generator now recognise it through NamingCzar.isLiftedCoercionName, where each tested the prefix itself before. The name and signature of the static method that starts a compiled program, written separately in CodeGen and MainWrapper before, are now two constants in NamingCzar. The unused gensymArrowClassName is deleted.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["coercion", "names", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "NamingCzar.java", "in": ["isLiftedCoercionName", "gensymArrowClassName"]},
+      {"file": "MainWrapper.java", "in": ["springboard"]},
+      {"file": "CodeGen.java", "in": ["generateMainMethod", "numeralCoercionSiteDesc", "isNumeralCoercionCall", "numeralCoercionMethods"]},
+      {"file": "OverloadingChecker.scala", "in": ["isDeclaredName"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "42c/K4",
+   "title": "One writer of a mutable cell's code",
+   "kind": "structure",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["de7e04b838"],
+   "subject": "Emit the transaction-checked read and write of a mutable cell from one emitter",
+   "slug": "rung-compiled-cell-access-emitter",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2457",
+    "report": "explorations/compile-ladder/rung-compiled-cell-access-emitter/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:442"]
+   },
+   "rows": [1576],
+   "decisions": [102, 180, 191, 192],
+   "over": {"1232ddc856": 62, "42d51c474f": 56},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [
+     90,
+     206,
+     {
+      "assignValue": 106,
+      "pushValue": 94,
+      "emitCellAccess": 39,
+      "CellAccess": 18,
+      "VarCodeGen": 11,
+      "MutableTaskVarCodeGen": 6,
+      "access": 5,
+      "route": 5,
+      "CellReach": 4,
+      "LocalMutableVar": 2,
+      "assignHandle": 2,
+      "pushHandle": 2,
+      "CellRoute": 2
+     }
+    ]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "One method of the code generator now emits reads and writes of mutable variables",
+     "since": "`VarCodeGen.emitCellAccess` writes the bytecode that reads or writes the run-time object holding a mutable variable's value, with the check for a running transaction where one is needed. It serves top-level `var`s, objects' `var` fields, mutable locals, and mutable variables captured by closures or tasks; before, six methods in three classes each wrote their own copy. This is only the compiled path's code generator, and the class files compared before and after are byte for byte the same.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "VarCodeGen.java", "in": ["emitCellAccess", "pushValue", "assignValue", "route", "CellAccess"]}],
+     "topics": ["variables", "atomic and tasks", "JVM classes"],
+     "rows": [],
+     "earlier": [{"unit": "42d51c474f", "how": "replaces", "words": "the two of `MutableStaticBinding` the revival's `42d51c474f`"}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/D2",
+   "title": "The checker's check of varargs",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["53f6f57e8d"],
+   "subject": "Read varargs declarations at every number of arguments and () at length zero in the compiled overloading check",
+   "slug": "rung-checker-varargs-lone-parameter-refusals",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2353",
+    "report": "explorations/compile-ladder/rung-checker-varargs-lone-parameter-refusals/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:426"]
+   },
+   "rows": [604, 1439, 1485, 1501, 1504, 1514, 1518, 1543, 1554, 1567],
+   "decisions": [148, 180, 181],
+   "over": {"2d22d3a35d": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     86,
+     39,
+     {
+      "checkOverloading": 53,
+      "OverloadingChecker": 34,
+      "readAt": 11,
+      "declarationsAt": 7,
+      "arityOf": 5,
+      "grouped": 5,
+      "tupleParamSpread": 3,
+      "withDeclaredReceiver": 3,
+      "validOverloading": 2,
+      "coverageRule": 2
+     }
+    ]
+   },
+   "tests": [
+    "NullaryBelowUnitParameterCompiled",
+    "NullaryBesideLoneParameterRefused",
+    "VarargsExpansionMeetThird",
+    "VarargsExpansionsMeetEmptyNestedRefused",
+    "VarargsExpansionsMeetEmptyRefused",
+    "VarargsExpansionsMeetFunctionalMethodRefused",
+    "VarargsMethodLowerTraitAtNoArgument",
+    "XXXVarargsExpansionMeet"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled checker refuses two varargs declarations that clash at some number of arguments",
+     "since": "`f(x: ZZ32...)` beside `f(y: String...)` both take `f()`, and the compiled checker now refuses the pair, as walk already did; before, it accepted the pair, and the compile then refused the call `f()` as ambiguous or stopped with an internal error. This holds for functions, dotted methods and functional methods, and also for a clash at more arguments that no other declaration settles, as `g(a: ZZ32, xs: Any...)` beside `g(a: Any, xs: ZZ32...)` at three. A varargs declaration beside one without varargs was already checked this way, and a method declared in a lower trait still takes precedence.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch"],
+     "rows": [1501, 1554],
+     "earlier": [{"unit": "", "how": "finishes", "words": "R-1485's fix reads it at other numbers only beside a declaration without varargs"}],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["checkOverloading", "readAt", "arityOf"]},
+      {"file": "XXXVarargsExpansionMeet", "in": []},
+      {"file": "VarargsExpansionsMeetFunctionalMethodRefused", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled checker refuses m() beside a method whose one parameter can be ()",
+     "since": "In `object Q[\\T\\]`, `m(x: T)` beside `m()` is now refused, since `T` can be `()`; before, it was accepted and the call `Q[\\()\\].m()` was then refused as ambiguous. The same holds for `p(x: ())` beside `p()` in one object, and for an object that inherits `m(x: I)` from `Wide[\\()\\]`, a trait `Wide[\\I\\]`, and `m()` from an unrelated trait. This concerns dotted methods; the pair stays valid where a bound on `T` rules out `()`, or where `m()` is declared in a subtype of the trait that has `m(x: ())`.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "tuples"],
+     "rows": [1543, 1439],
+     "earlier": [{"unit": "", "how": "finishes", "words": "R-1497's reading, now at length zero too"}],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["tupleParamSpread", "grouped", "withDeclaredReceiver"]},
+      {"file": "NullaryBesideLoneParameterRefused", "in": []},
+      {"file": "NullaryBelowUnitParameterCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled checker accepts overloads whose ambiguity a varargs declaration resolves",
+     "since": "`f(a: ZZ32, b: Any)` and `f(a: Any, b: ZZ32)` beside `f(x: ZZ32...)` now pass the compiled checker, because the varargs one at two arguments is more specific than both; before, this was 'Invalid overloading of f'. Walk still refuses such a set, and the test for it only type-checks the program.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch"],
+     "rows": [1504],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["declarationsAt", "coverageRule", "validOverloading"]}, {"file": "VarargsExpansionMeetThird", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/D3",
+   "title": "The checker's check of operator parameters",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["27f87c7aa0"],
+   "subject": "Read an opr static parameter as an operator name in the compiled checker, and hold operator parameters to the overloading rules",
+   "slug": "rung-checker-operator-parameter-refusals",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2386",
+    "report": "explorations/compile-ladder/rung-checker-operator-parameter-refusals/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:430"]
+   },
+   "rows": [1366, 1367, 1486, 1502, 1512, 1520, 1548, 1568, 1573],
+   "decisions": [148, 180, 181, 198],
+   "over": {"64fa505c4e": 2, "3f297441c3": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     199,
+     0,
+     {
+      "OverloadingChecker": 41,
+      "checkOprParameterMethods": 38,
+      "checkOprInstances": 23,
+      "at": 18,
+      "within": 11,
+      "add": 10,
+      "walk": 9,
+      "passedOperators": 9,
+      "oprInstancesWalked": 7,
+      "checkOverloading": 5,
+      "entries": 5,
+      "isOprParameterMethod": 5,
+      "providedBy": 5,
+      "declaresOprType": 4,
+      "oprParameterTexts": 3,
+      "finder": 2,
+      "lifted": 2,
+      "key": 1,
+      "fixities": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [12, 8, {"replaceTypeParametersWithInferenceVariables": 6, "boundsSubstitution": 6, "reduceED": 4, "emptyWithBounds": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala": [9, 3, {"alphaRenameTypeSchema": 12}]
+   },
+   "tests": ["OprArmDispatch", "OprArmDispatchLink", "OprParamOverloadRefused", "XXXOprArmDispatch"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled checker checks operator-parameter methods against their component's operators by the overloading rules",
+     "since": "With `trait Baz[\\opr OP\\]` declaring `opr OP(self, y: ZZ32): ZZ32` and `object Bar extends Baz[\\BOXTIMES\\]`, the checker now refuses a top-level `opr BOXTIMES(a: Any, b: ZZ32): String` in the same component, because the return types do not fit; before, this compiled and ran, while walk already refused it at load. The method is compared only with operators that its own component declares, not with the library's and not with other methods named by an operator parameter. It is compared at the operators that `extends` clauses and constructor calls in the component pass, and at every operator of the component only where none is fixed, which is narrower than the specification's wording.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOprParameterMethods", "oprInstancesWalked", "passedOperators", "isOprParameterMethod", "checkOverloading"]}],
+     "topics": ["overloading and dispatch", "operators", "static parameters"],
+     "rows": [1502],
+     "earlier": []
+    },
+    {
+     "short": "Checker refuses operator arguments that give two same-fixity methods of a type one name",
+     "since": "The compiled path's checker now refuses `object O extends Q[\\BOXTIMES, BOXTIMES\\]` when Q has operator methods of one fixity (such as infix) for both of its operator parameters. It also refuses `R[\\OTIMES\\]` for an `object R[\\opr ODOT\\]` that has infix methods `opr ODOT` and `opr OTIMES`; before, the checker accepted both and the code generator stopped with 'apparently malformed overload set not rejected', while walk already refused them. It looks at `extends` clauses and at references to a generic object's constructor, not at a type that is only written as an annotation.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOprInstances", "providedBy", "passedOperators", "oprInstancesWalked"]}],
+     "topics": ["operators", "static parameters", "traits and objects"],
+     "rows": [1512, 1548],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker no longer crashes comparing declarations with opr static parameters",
+     "since": "When the checker compared overloaded declarations and the type of one had an `opr` static parameter, it crashed with 'NamedOp cannot be cast to Id'; now it compares them, and a valid pair passes. This reaches only the checker: the program that showed the crash now compiles, but its run then gives a wrong result, because of a separate defect in dispatch that stays open.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "SNodeUtil.scala", "in": ["alphaRenameTypeSchema"]},
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["boundsSubstitution", "replaceTypeParametersWithInferenceVariables", "reduceED", "emptyWithBounds"]}
+     ],
+     "topics": ["static parameters", "overloading and dispatch", "operators"],
+     "rows": [1366],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "42c/G2",
+   "title": "Names, a dotted beside a functional method",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["0ae139f8a4"],
+   "subject": "Refuse names by name binding on both paths: a call that a dotted method shadows, a dotted and a functional method of one name, and a settable field beside an inherited method",
+   "slug": "rung-checker-names-dotted-functional",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2555",
+    "report": "explorations/compile-ladder/rung-checker-names-dotted-functional/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:464"]
+   },
+   "rows": [1336, 1511, 1513, 1516, 1557, 1589],
+   "decisions": [148, 180, 181],
+   "over": {"69834f5f9c": 29, "5456aba7eb": 13},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala": [
+     121,
+     33,
+     {
+      "checkAccessorsBesideInherited": 36,
+      "checkDottedBesideFunctional": 26,
+      "extendWithMethods": 10,
+      "field": 8,
+      "unambiguousFunctionNames": 6,
+      "text": 5,
+      "extendWithFns": 4,
+      "named": 4,
+      "bodies": 3,
+      "accessor": 2,
+      "member": 2,
+      "checked": 2,
+      "names": 2,
+      "oneSupertrait": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [
+     85,
+     16,
+     {
+      "STypesUtil": 22,
+      "ofIndex": 12,
+      "walk": 10,
+      "exprParamTypes": 9,
+      "atInstance": 9,
+      "ofType": 7,
+      "sameParameters": 7,
+      "exprProvidedMembers": 6,
+      "knownToNameBinding": 6,
+      "member": 6,
+      "ProvidedMember": 3,
+      "keepsOut": 3,
+      "names": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [9, 25, {"check": 14, "OverloadedFunction": 13, "providedBy": 3, "Provided": 2, "FunctionalMethodMeets": 2}]
+   },
+   "tests": [
+    "DottedAndFunctionalOneNameRefused",
+    "DottedMethodScopeInheritance",
+    "DottedMethodShadowsRefused",
+    "HiddenFieldBesideFunctionalMethod",
+    "SettableFieldBesideInheritedMethodRefused"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled path refuses a method body's call that its own dotted method can't take",
+     "since": "In a trait declaring the dotted method `m(x: String)`, beside a top-level `m(x: ZZ32)`, the call `m(n)` with `n: ZZ32` is now a type error. Before, the compiled path accepted it and ran the top-level function, and did the same with another type's functional method `m(self)`. This holds in trait, object and object-expression bodies for unqualified method names; walk already stopped such a call when it ran.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["names", "overloading and dispatch", "traits and objects"],
+     "rows": [1511],
+     "earlier": [],
+     "where": [{"file": "ExprDisambiguator.scala", "in": ["extendWithMethods", "unambiguousFunctionNames", "named"]}]
+    },
+    {
+     "short": "Compiled path refuses a dotted and a functional method of one name, one inherited",
+     "since": "An object that inherits the functional method `m(self)` from one trait and the dotted method `m(x: ZZ32)` from another is now refused by name binding, and so is a type that declares one of the two and inherits the other; the compiled path accepted them, while walk already refused them by its own copy of the rule, which is now deleted. Getters, setters and fields count as dotted methods, except a hidden field that is neither settable nor mutable. Still accepted are a type whose methods of that name are all declared in one body, and a type that declares none of them and has them from a single supertrait.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["names", "overloading and dispatch", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "walk refuses both at load since run 1's W1, by a copy of the rule in its own load check"}],
+     "where": [
+      {"file": "ExprDisambiguator.scala", "in": ["checkDottedBesideFunctional", "bodies", "oneSupertrait"]},
+      {"file": "STypesUtil.scala", "in": ["exprProvidedMembers", "member"]},
+      {"file": "OverloadedFunction.java", "in": ["check", "providedBy"]}
+     ]
+    },
+    {
+     "short": "Both paths refuse a settable field beside an inherited one-parameter method of its name",
+     "since": "`object O(var x: ZZ32) extends Q`, where the trait `Q` declares the method `x(s: String)`, is now refused, because getter and setter names may not overlap method names. Before, it loaded: only the number of parameters was compared, so the field's setter was taken to override the method. Where the method's parameter type is a type alias, or the method has a varargs or keyword parameter or static parameters of its own, the number still decides and such an object still loads.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["getters and fields", "names", "traits and objects"],
+     "rows": [1557],
+     "earlier": [{"unit": "", "how": "finishes", "words": "run 2's G, `checkAccessorsBesideInherited`, a refusal at name binding beside `partitionDecls`"}],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["keepsOut", "sameParameters", "knownToNameBinding", "exprProvidedMembers"]},
+      {"file": "ExprDisambiguator.scala", "in": ["checkAccessorsBesideInherited"]}
+     ]
+    },
+    {
+     "short": "Compiled path runs a dotted method where a same-named top-level function also fits",
+     "since": "Inside an object declaring the dotted method `m(x: ZZ32)`, beside a top-level `m(x: ZZ32)`, the call `m(n)` now runs the object's method. Before, the compiled checker refused it as an ambiguous call.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["names", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ExprDisambiguator.scala", "in": ["extendWithMethods", "unambiguousFunctionNames"]}]
+    },
+    {
+     "short": "walk loads a dotted and functional method of one name declared together",
+     "since": "A trait or object that itself declares both, such as `m(self)` beside `m(y: ZZ32)`, now loads under walk, as it already did on the compiled path; so does a type that inherits the pair from that type alone. walk refused such a pair before. The specification forbids it, but one of the team's compiled tests treats it as valid, and the question is left to the curator.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "names", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "walk refuses both at load since run 1's W1, by a copy of the rule in its own load check"}],
+     "where": [{"file": "OverloadedFunction.java", "in": ["check", "providedBy"]}, {"file": "ExprDisambiguator.scala", "in": ["checkDottedBesideFunctional"]}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/W3",
+   "title": "Walk's load check, second rung",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["ee67d58eee"],
+   "subject": "Widen walk's load check: a generic object's dotted methods over every instance, a trait's own methods beside inherited ones, functions across lengths, and a generic cover",
+   "slug": "rung-walk-load-check-second",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2487",
+    "report": "explorations/compile-ladder/rung-walk-load-check-second/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:446"]
+   },
+   "rows": [1545, 1549, 1551, 1552, 1558, 1577, 1578, 1581],
+   "decisions": [180, 181],
+   "over": {"ca0ddd1fcb": 14, "8f7e183d49": 9, "e3c1f54137": 8, "5456aba7eb": 7, "b4361557df": 5, "b628871a26": 4, "efd6bb2f2b": 3, "7ed2a83878": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     308,
+     58,
+     {
+      "OverloadedFunction": 107,
+      "boundedDomain": 50,
+      "overlapCoveredBy": 31,
+      "excludesAtSomePosition": 25,
+      "acrossLengths": 23,
+      "refuseOverInstances": 21,
+      "boundedBelow": 20,
+      "coercedMoreSpecific": 16,
+      "atCall": 15,
+      "mayHoldTuples": 9,
+      "methodPairValid": 8,
+      "mostSpecificThroughOthers": 8,
+      "methodOverlapCovered": 6,
+      "methodMeetCovered": 6,
+      "overlapPieces": 6,
+      "bestMatchWithCoercion": 6,
+      "plainDottedMethod": 5,
+      "validOnDeclaredDomains": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [92, 3, {"checkTraitDottedMethods": 39, "Constructor": 26, "checkGenericObjectDottedMethods": 26, "finishInitializing": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Overload.java": [29, 5, {"MethodOverload": 20, "withReceiver": 4, "receiver": 4, "dotted": 4, "of": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [20, 3, {"BuildEnvironments": 7, "forTraitDecl3": 6, "forObjectDecl3": 5, "checkGenericDottedMethods": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [12, 6, {"moreSpecific": 12, "Coercions": 6}]
+   },
+   "tests": [
+    "CoercionTupleOverload",
+    "DottedMethodMeetGenericObjectBoxWalk",
+    "DottedMethodMeetGenericObjectInstancesWalk",
+    "DottedMethodMeetGenericObjectPairWalk",
+    "DottedMethodMeetGenericObjectTraitWalk",
+    "DottedMethodMeetTraitOwnWiderWalk",
+    "GenericBesidePlainTwoBounds",
+    "ReturnRuleAnyBesideTwoParamsRefused"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk refuses at load a generic object's dotted methods invalid over its type parameter",
+     "since": "In `object Q[\\T\\]`, with a generic type `Box`, `m(x: T)` beside `m(x: Box[\\T\\])` or beside `m(a: T, b: T)` is now refused at load, even if each instance the program makes is valid. Before, walk checked the first pair only at each instance made, and did not check the second, whose numbers of parameters differ. Only the object's own dotted methods without static parameters of their own are read this way, not inherited ones or those of generic traits; two different numbers of parameters are compared only where one of them is one.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [1545],
+     "earlier": [
+      {
+       "unit": "42/W1",
+       "how": "finishes",
+       "words": "Run 1's rung W1 made walk's load check refuse four overload sets that the specification refuses; its skeptic and its review filed four more of the check's rows"
+      }
+     ],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["refuseOverInstances", "excludesAtSomePosition", "acrossLengths", "overlapCoveredBy"]},
+      {"file": "Constructor.java", "in": ["checkGenericObjectDottedMethods"]},
+      {"file": "BuildEnvironments.java", "in": ["checkGenericDottedMethods", "forObjectDecl3"]}
+     ]
+    },
+    {
+     "short": "walk refuses a trait no object extends when own and inherited dotted methods clash",
+     "since": "A trait that declares `m(x: Any)` and inherits `m(x: ZZ32)` is now refused at its own load by the Meet Rule. Before, walk compared these methods only when it built an object, so the trait loaded where no object extended it. Only traits without static parameters are read; a name with a method that has static parameters of its own is skipped, and methods with different numbers of parameters are not compared.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [1552],
+     "earlier": [
+      {
+       "unit": "42/W1",
+       "how": "finishes",
+       "words": "Run 1's rung W1 made walk's load check refuse four overload sets that the specification refuses; its skeptic and its review filed four more of the check's rows"
+      }
+     ],
+     "where": [{"file": "Constructor.java", "in": ["checkTraitDottedMethods"]}, {"file": "BuildEnvironments.java", "in": ["forTraitDecl3"]}]
+    },
+    {
+     "short": "walk refuses a top-level one-parameter function and longer overload with clashing return types",
+     "since": "`f(x: Any): String` beside `f(a: ZZ32, b: ZZ32): ZZ32` is now refused at load by the Return Type Rule, because a pair of arguments can also be passed as the one parameter; before, it loaded. This reads only top-level functions without static parameters or varargs, one of them with exactly one parameter. Dotted methods are not refused for this, except a generic object's own whose types mention its static parameters; so the library's `Map` still loads with its two `member` methods.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "tuples"],
+     "rows": [1551],
+     "earlier": [
+      {
+       "unit": "42/W1",
+       "how": "finishes",
+       "words": "Run 1's rung W1 made walk's load check refuse four overload sets that the specification refuses; its skeptic and its review filed four more of the check's rows"
+      }
+     ],
+     "where": [{"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "acrossLengths"]}]
+    },
+    {
+     "short": "walk loads overloads on two unrelated traits beside a generic function bounded by both",
+     "since": "With unrelated traits `Aa` and `Bb`, `v(x: Aa)` and `v(x: Bb)` beside `v[\\T extends {Aa, Bb}\\](x: T)` now load and run, because the generic one takes any argument that is both; before, walk refused the first two as unrelated. This holds for functions, not dotted methods, where the first two have no static parameters. The generic one must have no `where` clause and use each type parameter for one parameter only.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [1549],
+     "earlier": [
+      {
+       "unit": "42/W1",
+       "how": "finishes",
+       "words": "Run 1's rung W1 made walk's load check refuse four overload sets that the specification refuses; its skeptic and its review filed four more of the check's rows"
+      }
+     ],
+     "where": [{"file": "OverloadedFunction.java", "in": ["overlapCoveredBy", "boundedDomain", "boundedBelow"]}]
+    },
+    {
+     "short": "walk compares a tuple parameter element by element when a call needs coercion",
+     "since": "`pick(p: (ZZ64, ZZ64))` beside `pick(a: ZZ64, b: Any)`, called with two `ZZ32` values, now runs the first. Before, walk compared the lone tuple parameter as a whole and stopped with 'Ambiguous coercion'.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "overloading and dispatch", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["coercedMoreSpecific", "atCall", "mostSpecificThroughOthers", "bestMatchWithCoercion"]},
+      {"file": "Coercions.java", "in": ["moreSpecific"]}
+     ]
+    },
+    {
+     "short": "walk reads a dotted method's receiver and parameters at a call through shared functions",
+     "since": "The load check and the choice at a call now get a dotted method's receiver from `MethodOverload.receiver`, and `MethodOverload.dotted` decides which methods are read with one. A declaration's parameter types at a call come from `atCall`; before, each of these was also written out separately in other places.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Overload.java", "in": ["receiver", "dotted", "of", "withReceiver"]},
+      {"file": "OverloadedFunction.java", "in": ["atCall", "methodPairValid", "plainDottedMethod"]},
+      {"file": "Constructor.java", "in": ["finishInitializing"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "42c/Z3",
+   "title": "Sizes decided once more",
+   "kind": "leftover",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["f8e0289570"],
+   "subject": "Decide a written call's size condition, compute walk's size operations exactly, and show a failed condition by one display",
+   "slug": "rung-sizes-decided-once-more",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2520",
+    "report": "explorations/compile-ladder/rung-sizes-decided-once-more/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:458"]
+   },
+   "rows": [1538, 1539, 1563, 1564, 1584, 1586, 1588],
+   "decisions": [40, 55, 148, 151, 180],
+   "over": {"413f36ac05": 9, "6c678da92d": 8, "3ba2d005ff": 8, "89bfdbb971": 7, "5ef54866ad": 7, "cd55a35733": 3, "1232ddc856": 1, "a26e74f5c8": 1, "668e689f78": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java": [52, 58, {"EvalType": 100, "symbolicSize": 3, "longify": 1, "forIntBase": 1, "forIntRef": 1, "forIntBinaryOp": 1, "defaultCase": 1, "sizeOf": 1, "held": 1}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [33, 11, {"Naming": 14, "refusedInstance": 8, "PostfixSize": 7, "showSizeOp": 6, "readPostfix": 5, "showSizeCondition": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [27, 9, {"STypesUtil": 12, "staticInstantiation": 6, "sizeComparisons": 6, "walk": 5, "sargToVal": 3, "clearStaticParams": 2, "replaceStaticParams": 2}],
+    "Specification/appendices/changes.tex": [9, 5, {"Size conditions": 14}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/SizeConditions.java": [3, 8, {"show": 7, "operand": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [9, 1, {"checkExprFunctionals": 8, "rewriteOverloading": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32.java": [5, 2, {"FZZ32": 3, "makeSize": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [3, 2, {"visitMethodInsn": 5}]
+   },
+   "tests": [
+    "NatBigSizeWalk",
+    "NatPowerNegativeExponentWalk",
+    "SizeConditionWrittenCallRefusedCompiled",
+    "SizeLoaderConditionOperationsCompiled",
+    "XXXSizeConditionWrittenCallRefusedCompiled"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The checker refuses a call with written static arguments whose size condition is false",
+     "since": "For `g[\\nat n\\](): ZZ32 where { n > 1 } = n`, the call `g[\\1\\]()` is now refused when compiling, as walk already refused it; before, it compiled and printed 1. This holds for functions and methods; inside a generic with a size `m`, `g[\\m\\]()` is now accepted only if a surrounding where clause states the same condition. Only comparisons of sizes are decided at such a call, not bool conditions; a function passed as a value, `app(g[\\1\\])`, is still accepted, and an object's condition is still checked where its type is used, not at the constructor call.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "where clauses"],
+     "rows": [1539],
+     "earlier": [{"unit": "", "how": "finishes", "words": "Run 1's rung Z computed the size conditions where their sizes are numerals"}],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["clearStaticParams", "sizeComparisons", "staticInstantiation"]},
+      {"file": "Functionals.scala", "in": ["checkExprFunctionals", "rewriteOverloading"]}
+     ]
+    },
+    {
+     "short": "walk computes arithmetic on known sizes exactly, also where a step exceeds 64 bits",
+     "since": "For a type `Box[\\nat n\\]`, `Box[\\2^63 - 2^63\\]` now runs under walk and has the size 0, as on the compiled path already; before, walk refused it because `2^63` does not fit in 64 bits. The resulting size must still fit its parameter's range. Where walk checks a generic declaration whose size is not yet known, a number combined with that size must still fit in 64 bits.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "number types"],
+     "rows": [1564],
+     "earlier": [],
+     "where": [{"file": "EvalType.java", "in": ["sizeOf", "held", "forIntBinaryOp"]}]
+    },
+    {
+     "short": "Class loader's refusal shows a size condition between two operations without cutting its ends",
+     "since": "When a compiled program is refused at class loading because a type's size condition is false, and both sides are operations, the message now reads like `3 + 1 < 3 + 1`. Before, it lost the condition's first and last characters and read `3 + 1) < (3 + 1`. With an operation on one side only, the message was whole before, and now drops the parentheses around that side.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "static parameters"],
+     "rows": [1563],
+     "earlier": [],
+     "where": [{"file": "Naming.java", "in": ["refusedInstance", "readPostfix", "showSizeOp", "showSizeCondition"]}]
+    },
+    {
+     "short": "walk reports a negative exponent in a size as out of range",
+     "since": "A size such as `2^-1` is still refused by walk, but the message now says that the static argument `2^-1` is out of range for a nat or int parameter. Before, it said that a power in a size takes an exponent of 0 or above.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["error messages", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "EvalType.java", "in": ["sizeOf"]}, {"file": "NatPowerNegativeExponentWalk", "in": []}]
+    },
+    {
+     "short": "Naming's shared functions replace separate code for size arithmetic, one range check and display",
+     "since": "walk now computes operations on known sizes by `Naming.sizeOp`, as the checker and the class loader did already, and its own arithmetic is deleted. Where compiled code reads a static size as a ZZ32 value, the class loader and `FZZ32.makeSize` test its range by `Naming.sizeOutOfKind`, not by bit-length tests of their own. The checker, walk and the class loader show size operations and size conditions in messages through the new `Naming.showSizeOp` and `Naming.showSizeCondition`.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["static parameters", "number types"],
+     "rows": [],
+     "earlier": [{"unit": "42b/Z2", "how": "finishes", "words": "run 2's rung Z2 made a size's fit to its kind one function, `Naming.sizeOutOfKind`"}],
+     "where": [
+      {"file": "Naming.java", "in": ["showSizeOp", "showSizeCondition"]},
+      {"file": "EvalType.java", "in": ["sizeOf", "symbolicSize", "forIntBinaryOp"]},
+      {"file": "MethodInstantiater.java", "in": ["visitMethodInsn"]},
+      {"file": "FZZ32.java", "in": ["makeSize"]}
+     ]
+    },
+    {
+     "short": "Specification appendix states where the compiled checker decides size conditions",
+     "since": "Appendix I now says that the compiled checker decides size conditions at calls with written static arguments, and at written constructor calls as at a use of the type. It names the remaining gap: a reference with written static arguments passed as a value is not checked. Before, it said written calls were not checked.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/Q2",
+   "title": "A dotted call tied between two declarations",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["5e5b0a2616"],
+   "subject": "Refuse a dotted call whose declarations tie unless an override decides it",
+   "slug": "rung-checker-dotted-tie-refused",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2590",
+    "report": "explorations/compile-ladder/rung-checker-dotted-tie-refused/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:452"]
+   },
+   "rows": [1535, 1582, 1583],
+   "decisions": [60, 148, 180, 181],
+   "over": {"55dce8308d": 1, "da5f707779": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [72, 0, {"The specificity of a dotted method declaration": 72}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [8, 2, {"mayRun": 7, "tieType": 2, "dotted": 1}],
+    "Specification/basic/overloading.tex": [9, 1, {"Overloading Resolution": 10}],
+    "ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala": [1, 1, {"toString": 2}]
+   },
+   "tests": ["XXXOverloadedFnValueGenericArrow", "XXXTwoBoundsMemberAmbiguousChecker"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The compiled checker refuses ambiguous method calls and setter assignments through two unrelated bounds",
+     "since": "With `object Dog extends Animal`, `s(d: Dog)` in trait `A`, `s(a: Animal)` in an unrelated trait `B` and `x: X` where `X extends { A, B }`, the call `x.s(Dog)` is now refused as ambiguous unless an `override` decides it, and so is a setter assignment of this kind; before, the checker accepted both and took the first declaration by place. Getter reads, and calls whose declarations have the same parameter types, were already refused. Top-level functions and functional methods (those with `self` among their parameters) are judged as before, and walk, which checks no types, still loads such a program.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "getters and fields"],
+     "rows": [1535],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["tieType", "dotted"]}, {"file": "XXXTwoBoundsMemberAmbiguousChecker", "in": []}]
+    },
+    {
+     "short": "The error for undecided static arguments now says the call must write them",
+     "since": "When a generic function is called with an overloaded function as its argument, and more than one choice of static arguments fits, the compiled checker refuses the call. Its error now ends \"nothing static fixes its static arguments, and the call must write them\"; it said \"the call writes them\", which read as if the call already did. What is refused is unchanged.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "static parameters", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "mends", "words": "The checker's words for an overloaded function value at a generic arrow, run 2's rung Q's"}],
+     "where": [{"file": "ApplicationError.scala", "in": ["toString"]}, {"file": "XXXOverloadedFnValueGenericArrow", "in": []}]
+    },
+    {
+     "short": "The specification compares a dotted method's receiver and parameters as one tuple",
+     "since": "A dotted declaration is now more specific if its receiver type and parameter type together are strictly below the other's, so of two methods of one trait, `m(x: ZZ32)` beats `m(x: Object)`. The old sentence required both to be strictly below, which ordered no two methods of one trait; the implementations already compared them as a tuple, and Appendix I records the revision.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/A2",
+   "title": "Type aliases, what the first rung left",
+   "kind": "leftover",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["f84eda3927"],
+   "subject": "Compare an exported type alias by its text, bind a where clause's alias, and delete the checker's alias arm",
+   "slug": "rung-front-alias-text-and-where",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2624",
+    "report": "explorations/compile-ladder/rung-front-alias-text-and-where/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:470"]
+   },
+   "rows": [1536, 1537, 1590, 1593],
+   "decisions": [148, 180, 197],
+   "over": {"cab4f642ec": 5},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/TypeAliasExpander.java": [
+     142,
+     17,
+     {
+      "TypeAliasExpander": 43,
+      "forTraitDecl": 17,
+      "forObjectDecl": 15,
+      "whereAliasesOf": 11,
+      "forFnDecl": 11,
+      "headerInWhere": 11,
+      "recurOnOptionOfWhereClause": 11,
+      "expand": 5,
+      "alias": 5,
+      "forTypeAlias": 5,
+      "expandedIn": 4,
+      "expandedDeclaration": 4,
+      "expanded": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalTypeAliasEnv.java": [
+     84,
+     0,
+     {
+      "LocalTypeAliasEnv": 17,
+      "explicitTypeConsNames": 5,
+      "declares": 4,
+      "hasTypeParam": 4,
+      "typeConsIndex": 4,
+      "explicitGrammarNames": 4,
+      "hasGrammar": 4,
+      "hasQualifiedGrammar": 4,
+      "onDemandGrammarNames": 4,
+      "grammarIndex": 4,
+      "toString": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java": [28, 6, {"forObjectDecl": 11, "extendWhereAliases": 9, "TypeDisambiguator": 6, "forTraitDecl": 4, "forFnDecl": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [3, 11, {"walkTraitTypeInner": 7, "walkTraitType": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [4, 3, {"ExportChecker": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [6, 1, {"walk": 6}],
+    "Specification/appendices/changes.tex": [3, 2, {"The features not yet supported, in the preface and the introduction": 5}],
+    "Specification/basic/declarations.tex": [2, 2, {"Names and Declarations": 4}],
+    "Specification/basic/types-vals-vars.tex": [1, 1, {"Types": 2}],
+    "Specification/fortress/preamble.tex": [0, 1, {}]
+   },
+   "tests": ["ExportTypeAliasDiffers", "TypeAliasExpansion"],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "A component's type alias must match its api's alias as written, not expanded",
+     "since": "Both walk and the compiled path now refuse a component with `type Inner = ZZ32` and `type Spelled = Inner` that exports an api declaring `type Spelled = ZZ32`. Before, it was accepted, because both aliases stand for ZZ32. The comparison is not of the bare text alone: a type's name counts together with the api that it comes from.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["apis and linking", "type forms"],
+     "rows": [1536],
+     "earlier": [{"unit": "42/A", "how": "mends", "words": "Rows R-1536 and R-1537, left by climb batch 42's rung A"}],
+     "where": [{"file": "TypeAliasExpander.java", "in": ["forTypeAlias", "expand", "expandedIn"]}, {"file": "ExportTypeAliasDiffers", "in": []}]
+    },
+    {
+     "short": "A type alias declared in a where clause can now be used",
+     "since": "`same[\\T\\](x: U): U where { type U = T } = x` now runs under walk and compiled; before, both said 'U is undefined.'. In a trait or object the alias cannot be used in its static parameters, `extends` or `excludes` clauses. This adds only aliases, not other kinds of `where` constraint.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["where clauses", "type forms", "names"],
+     "rows": [1537],
+     "earlier": [{"unit": "42/A", "how": "finishes", "words": "Rows R-1536 and R-1537, left by climb batch 42's rung A"}],
+     "where": [
+      {"file": "TypeDisambiguator.java", "in": ["extendWhereAliases", "forFnDecl", "forTraitDecl", "forObjectDecl"]},
+      {"file": "TypeAliasExpander.java", "in": ["whereAliasesOf", "forFnDecl", "forTraitDecl", "forObjectDecl", "recurOnOptionOfWhereClause"]},
+      {"file": "LocalTypeAliasEnv.java", "in": []},
+      {"file": "TypeAliasExpansion", "in": []}
+     ]
+    },
+    {
+     "short": "The checker's type normalization no longer expands type aliases itself",
+     "since": "The branch of `TypeAnalyzer.normalize` that replaced a type alias by its type is deleted, because no program reached it. An earlier step, `TypeAliasExpander`, already replaces the aliases in the types that normalization meets.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["type forms"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["walkTraitTypeInner"]}]
+    },
+    {
+     "short": "An api's type alias declarations stay as written after the aliases are expanded",
+     "since": "If an api declares `type A = B` and `type B = ZZ32`, the declaration of `A` still names `B` when the checker reads the api; before, it had become `type A = ZZ32`. The check that a declared type is well formed therefore calls `TypeAliasExpander.expanded` on each such declaration first. Uses of an alias outside alias declarations are still replaced before the checker.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["type forms", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAliasExpander.java", "in": ["forTypeAlias", "expandedDeclaration", "expanded"]}, {"file": "TypeWellFormedChecker.scala", "in": ["walk"]}]
+    }
+   ]
+  },
+  {
+   "unit": "42c/P",
+   "title": "Three programs that pin results",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["71e9de47d8"],
+   "subject": "Pin the paths with three programs: the committed weights, the pedigree draws in a tabulate, and SplitMix64 and LXM against the JDK",
+   "slug": "rung-tests-pinning-programs",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-42.md:2658",
+    "report": "explorations/compile-ladder/rung-tests-pinning-programs/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-42c/RECORD.md:481"]
+   },
+   "rows": [1469, 1594],
+   "decisions": [30, 102],
+   "over": {},
+   "files": {},
+   "tests": ["DrandomTabulateSplits", "FlatWeightsImmutableArray", "SplitMixLxmJdkOutputs", "XXXDrandomTabulatePathsAgree"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "A new test pins microGPT's 4,192 initial weights, read into an immutable array",
+     "since": "A test reads the flat version's weights with its own copy of that program's number reader and asserts the count, selected values and two sums as exact RR64 values, including the reader's existing rounding errors. It runs under walk, and compiled only with the one library; no timing is measured and no code changes.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "model program", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FlatWeightsImmutableArray", "in": []}]
+    },
+    {
+     "short": "New tests pin random draws in tabulate, which differ between walk and compiled",
+     "since": "One test fills 4,192 elements with drandom(1.0) and 1,000 with drandomZZ32(1000000) by tabulate. It checks that each draw is in its range, and compares only the sums, the last values and the first drandom value with fixed numbers. Walk and the compiled path (with the one library) draw different values; the test accepts either path's numbers and does not check which path gives which, and a second test, expected to fail under walk, records the difference as an open question.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "generators and reductions", "atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "DrandomTabulateSplits", "in": []}, {"file": "XXXDrandomTabulatePathsAgree", "in": []}]
+    },
+    {
+     "short": "A new test checks SplitMix64 and L64X128MixRandom written in Fortress against the JDK",
+     "since": "The test writes both random generators with NN64's wrapping and bit operators and asserts that the first four outputs from each of two seeds equal the JDK's. It runs under walk, and compiled only with the one library. The generators live in the test alone: the library's random draws are unchanged.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "SplitMixLxmJdkOutputs", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+289a28e91b",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["289a28e91b"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [387, 1277, 1293, 1408, 1516, 1595],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [7, 0, {"Size conditions": 7}]},
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification lists three more departures from its rule on size conditions",
+     "since": "The section on size conditions (conditions that a declaration puts on its static sizes), in the specification's appendix of changes, now names three more places where the implementation departs from the rule. The type checker does not assume an object's condition inside that object's own coercions, though it does inside its methods, and it already decides the condition at a constructor call whose static arguments it infers, where the rule leaves it to the instance that the program makes. Compiled code can run an overloaded declaration whose condition is false for the call, where the checker typed the call by another declaration; only the text changes, and all three behaviours remain.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["static parameters", "where clauses", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+ff015972e5",
+   "title": "Read a trait's own methods at the parameter types they take from the declarations they implement in walk's trait load check",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-20",
+   "commits": ["ff015972e5"],
+   "subject": "Read a trait's own methods at the parameter types they take from the declarations they implement in walk's trait load check",
+   "slug": null,
+   "sources": {},
+   "rows": [405, 1552],
+   "decisions": [],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [10, 1, {"checkTraitDottedMethods": 6, "Constructor": 5}]},
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk accepts a trait method with untyped parameters that implements an inherited abstract one",
+     "since": "If `Catalyst` declares the abstract method `catalyze(reaction: Reaction): ()`, walk loads a trait `Enzyme extends Catalyst` that defines `catalyze(reaction)` without the parameter's type. An earlier change of the same batch had added a load check of a trait's own dotted methods beside the inherited ones; it read the parameter as `Any` and refused the pair under the Meet Rule. Only this check now reads the type from the abstract declaration, and walk still binds the parameter to `Any`. A written `m(x: Any)` beside an inherited `m(x: ZZ32)` is still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "Constructor.java", "in": ["checkTraitDottedMethods"]}],
+     "topics": ["overloading and dispatch", "traits and objects", "inference"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "42c/W3",
+       "how": "mends",
+       "words": "W3's check of a trait's own dotted methods beside inherited ones (Constructor.checkTraitDottedMethods, R-1552's refusal) read a method that leaves out a parameter's type at the Any"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

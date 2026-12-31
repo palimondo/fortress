@@ -1,0 +1,41 @@
+(* A type below a trait that overloads a method of its conditional parent at a narrower parameter type: a call through the parent runs the narrower one where the argument is inside it, and the parent's elsewhere, whatever the type lists first. *)
+component ConditionalParentOverloadInherited
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+trait Named end
+
+trait Par[\T\]
+  same(o: Object): String = "Par"
+  lay(self, o: Object): String = "Par"
+  pick[\X extends Object\](o: X): String = "Par"
+end
+trait Seq[\E extends Object\] extends { Par[\Seq[\E\]\] where { E extends Shape } }
+  same(o: Seq[\E\]): String = "Seq"
+  lay(self, o: Seq[\E\]): String = "Seq"
+  pick[\X extends Seq[\E\]\](o: X): String = "Seq"
+end
+object Later[\E extends Object\]() extends { Named, Seq[\E\] } end
+object First[\E extends Object\]() extends { Seq[\E\], Named } end
+object AtSq extends { Named, Seq[\Sq\] } end
+trait Middle[\D extends Object\] extends { Named, Seq[\D\] } end
+object Below[\E extends Object\]() extends { Named, Middle[\E\] } end
+
+viaPar[\T extends Par[\T\]\](x: T, y: Object): String = x.same(y) || " " || lay(x, y) || " " || x.pick(y)
+
+run(): () = do
+    a: Object = AtSq
+    n: Object = 3
+    assert(viaPar[\Seq[\Sq\]\](Later[\Sq\](), a), "Seq Seq Seq", "listed later, a sequence")
+    assert(viaPar[\Seq[\Sq\]\](Later[\Sq\](), n), "Par Par Par", "listed later, a number")
+    assert(viaPar[\Seq[\Sq\]\](First[\Sq\](), a), "Seq Seq Seq", "listed first, a sequence")
+    assert(viaPar[\Seq[\Sq\]\](First[\Sq\](), n), "Par Par Par", "listed first, a number")
+    assert(viaPar[\Seq[\Sq\]\](AtSq, a), "Seq Seq Seq", "at an instance, a sequence")
+    assert(viaPar[\Seq[\Sq\]\](AtSq, n), "Par Par Par", "at an instance, a number")
+    assert(viaPar[\Seq[\Sq\]\](Below[\Sq\](), a), "Seq Seq Seq", "two traits above, a sequence")
+    assert(viaPar[\Seq[\Sq\]\](Below[\Sq\](), n), "Par Par Par", "two traits above, a number")
+    println("PASS")
+end
+
+end

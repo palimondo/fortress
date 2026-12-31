@@ -1,0 +1,7 @@
+component Row371
+export Executable
+trait A excludes { B } end
+trait B end
+object Both extends { A, B } end
+run(): () = println("loaded")
+end

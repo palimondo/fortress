@@ -1,0 +1,12 @@
+(* The refusal of a helper that takes any value blames no parameter: here the declared result does not fit. *)
+component XXXNativeHelperMisfitAtAnyCompiled
+export Executable
+
+trait Shape end
+object Dot extends Shape end
+
+same(x: Shape, y: Shape): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+
+run(): () = println(same(Dot, Dot))
+
+end

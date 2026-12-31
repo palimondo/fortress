@@ -4,7 +4,8 @@ Fortress was an experimental programming language from Sun Labs (2003–2012).
 This repository revives it: the goal is to finish the original team's design,
 judged by its specification (`Specification/`) and its type research
 (`Papers/`), and measured by one program, microGPT, compiled to bytecode and
-running fast.
+running fast. The project is agentic coding research done fully in public.
+Everything is public, and all session transcripts are backed up on public git.
 
 ## Where your training applies, and where it does not
 

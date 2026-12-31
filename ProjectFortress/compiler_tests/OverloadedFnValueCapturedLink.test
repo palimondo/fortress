@@ -1,2 +1,2 @@
-tests=XXXOverloadedFnValueCaptured
+tests=OverloadedFnValueCaptured
 link

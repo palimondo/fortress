@@ -1,0 +1,67 @@
+Mending as we go. Open rows that cite a file which the batch edited, and those of them that it closed
+  climb batch 11   open 301  cite such a file 117  closed  18
+  climb batch 12   open 303  cite such a file  81  closed  10
+  climb batch 13   open 300  cite such a file  95  closed   3
+  climb batch 14   open 315  cite such a file 102  closed   8
+  climb batch 15   open 320  cite such a file  67  closed   9
+  climb batch 16   open 322  cite such a file  35  closed   5
+  climb batch 17   open 323  cite such a file  90  closed   7
+  climb batch 18   open 339  cite such a file 107  closed   6
+  climb batch 19   open 342  cite such a file  56  closed   1
+  climb batch 20   open 348  cite such a file  74  closed   2
+  climb batch 21   open 349  cite such a file  93  closed   7
+  climb batch 21b  open 355  cite such a file  87  closed   8
+  climb batch 22   open 348  cite such a file  66  closed   0
+  climb batch 22c  open 355  cite such a file  95  closed   4
+  climb batch 23   open 360  cite such a file  66  closed   1
+  climb batch 24   open 363  cite such a file  87  closed   2
+  climb batch 25   open 376  cite such a file  94  closed   6
+  climb batch 26   open 383  cite such a file 122  closed   2
+  climb batch 27   open 383  cite such a file 134  closed   2
+  climb batch 28   open 391  cite such a file 146  closed   8
+  climb batch 29   open 394  cite such a file 178  closed  13
+  climb batch 29b  open 397  cite such a file 161  closed   5
+  climb batch 30   open 394  cite such a file 131  closed  12
+  climb batch 32   open 387  cite such a file 165  closed   9
+  climb batch 31   open 416  cite such a file  78  closed   9
+  climb batch 31b  open 424  cite such a file 145  closed   4
+  climb batch 33   open 422  cite such a file  76  closed   7
+  climb batch 33b  open 424  cite such a file  85  closed   7
+  climb batch 34   open 427  cite such a file  98  closed   3
+  climb batch 34b  open 432  cite such a file  22  closed   1
+  climb batch 35   open 435  cite such a file  70  closed   6
+  climb batch 35b  open 435  cite such a file 131  closed   3
+  climb batch 36   open 442  cite such a file 162  closed   9
+  climb batch 36b  open 439  cite such a file  92  closed   5
+  climb batch 37   open 445  cite such a file 163  closed  27
+  climb batch 37b  open 427  cite such a file 105  closed  23
+  climb batch 38   open 408  cite such a file 131  closed  10
+  climb batch 38b  open 488  cite such a file 126  closed  15
+  climb batch 38c  open 484  cite such a file 140  closed   9
+  climb batch 39   open 481  cite such a file 144  closed  12
+  climb batch 39b  open 515  cite such a file 228  closed  25
+  climb batch 39c  open 502  cite such a file 121  closed   9
+  climb batch 39d  open 504  cite such a file 113  closed   9
+  climb batch 40   open 511  cite such a file 123  closed  11
+  climb batch 40b  open 505  cite such a file 137  closed  23
+  climb batch 41   open 489  cite such a file 143  closed  10
+  climb batch 42   open 490  cite such a file 217  closed   6
+  climb batch 42b  open 541  cite such a file 200  closed   5
+  climb batch 42c  open 541  cite such a file 245  closed  14
+  climb batch 42d  open 546  cite such a file 237  closed  11
+  climb batch 43   open 588  cite such a file 212  closed   8
+  climb batch 44   open 594  cite such a file 160  closed  13
+  climb batch 44b  open 595  cite such a file 272  closed  33
+  climb batch 45   open 596  cite such a file 216  closed  27
+  climb batch 46   open 601  cite such a file 181  closed  28
+  before the order (P-180, 23 November): batches 11 to 36: 197 of 3316, 6 %; a batch 6 of 100
+  the batch records asked each rung for it: 36b to 42d: 224 of 2665, 8 %; a batch 13 of 157
+  since the role files of 23 December, which do not: 43 to 46: 109 of 1041, 10 %; a batch 22 of 208
+
+Left lying. Rows opened by probes, reviews and others, and still open three landings later
+  probe, review, other: 195 of 379, 51 %
+  worker, skeptic, gate: 407 of 625, 65 %
+
+Rows for a repair. 804 fixed rows, 609 repairs if siblings that one commit closed are one: 1.32 rows for each. The commits are 245, but a commit often holds several repairs
+
+Neighbours. 420 of 1457 rows, 29 %, name as a sibling a row that was closed at the same landing or one of the five before

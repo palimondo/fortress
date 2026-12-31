@@ -1,0 +1,5 @@
+# An object's functional method with a static parameter of its own beside a plain one compiles and runs.
+tests=GenericFunctionalMethodBesidePlain
+link
+run
+run_out_contains=PASS

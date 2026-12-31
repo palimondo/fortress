@@ -1,0 +1,4 @@
+# Against the prelude, a program whose component is named FlatString, as a component of the one library is, holds its own object FlatString at a type parameter and prints it by its name.  Its link is ComponentOfUnreadLibraryNameLink.test.
+tests=FlatString
+run
+run_out_WIcontains=FlatString PASS

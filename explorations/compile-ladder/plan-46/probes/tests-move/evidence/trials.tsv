@@ -1,0 +1,146 @@
+program	form	last verdict of each step
+CharacterBeforeStringConcatenationCompiled	renamed without XXX, as a plain test	link pass, run pass
+FortToStringRungS	renamed without XXX, as a plain test	link pass, run pass
+IfGeneratorClause	renamed without XXX, as a plain test	link pass, run pass
+InferPromoteNN32	renamed without XXX, as a plain test	link pass, run pass
+IntegerPowerContractCompiled	renamed without XXX, as a plain test	link pass, run pass
+JuxtConcatRungS	renamed without XXX, as a plain test	link pass, run pass
+MaxNN32IntoZZ64RungM	renamed without XXX, as a plain test	link pass, run pass
+NNGcdLcmRungP	renamed without XXX, as a plain test	link pass, run pass
+NNShiftRungP	renamed without XXX, as a plain test	link pass, run pass
+NativeHelperLocalFunctionCompiled	renamed without XXX, as a plain test	link pass, run FAIL
+NativeHelperOutsidePackageCompiled	renamed without XXX, as a plain test	link pass, run FAIL
+NativeHelperVarargsCompiled	renamed without XXX, as a plain test	link pass, run FAIL
+NumeralEqualsRR32Compiled	renamed without XXX, as a plain test	link pass, run pass
+NumeralNotEqualsFloatCompiled	renamed without XXX, as a plain test	link pass, run pass
+PowNN32CompiledRungE	renamed without XXX, as a plain test	link pass, run pass
+PowNN64CompiledRungE	renamed without XXX, as a plain test	link pass, run pass
+PowZZ32CompiledRungE	renamed without XXX, as a plain test	link pass, run pass
+RR32EqualityRungV	renamed without XXX, as a plain test	link pass, run pass
+RangeEqRungJ	renamed without XXX, as a plain test	link pass, run pass
+RangeInRungJ	renamed without XXX, as a plain test	link pass, run pass
+SeqHashBoundsRungO	renamed without XXX, as a plain test	link pass, run pass
+SeqMidpointRungO	renamed without XXX, as a plain test	link pass, run pass
+ShiftDeclRungI	renamed without XXX, as a plain test	link pass, run pass
+VarargsBodyIterates	renamed without XXX, as a plain test	link pass, run pass
+VarargsCodeGeneration	renamed without XXX, as a plain test	link pass, run pass
+VarargsFunctionExpressionUse	renamed without XXX, as a plain test	link pass, run pass
+VarargsMethodCodeGeneration	renamed without XXX, as a plain test	link pass, run pass
+WhileGeneratorClause	renamed without XXX, as a plain test	link pass, run pass
+ZZNarrowRungP	renamed without XXX, as a plain test	link pass, run pass
+AlsoArmThrowsJoinsCompiled	with the lines of respell.patch	link pass, run pass
+AnyNativesIntrinsicCompiled	with the lines of respell.patch	link pass, run pass
+AssertRung4	with the lines of respell.patch	link pass, run pass
+AverageTest	with the lines of respell.patch	link pass, run pass
+CallArgumentsForkCompiled	with the lines of respell.patch	link pass, run pass
+Char3	with the lines of respell.patch	compile pass, link pass, run pass
+CharAsStringSupplementaryCompiled	with the lines of respell.patch	link pass, run pass
+CharCodePointOutOfRangeCompiled	with the lines of respell.patch	link pass, run pass
+Compiled0	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled1	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled100	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled2	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled2.i	with the lines of respell.patch	compile pass
+Compiled2.j	with the lines of respell.patch	compile pass
+Compiled2.k	with the lines of respell.patch	compile pass
+Compiled2.l	with the lines of respell.patch	compile pass
+Compiled2.m	with the lines of respell.patch	compile pass
+Compiled2.n	with the lines of respell.patch	compile pass
+Compiled2.o	with the lines of respell.patch	compile pass
+Compiled2.p	with the lines of respell.patch	compile pass
+Compiled260	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled2PreTest	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled3.u	with the lines of respell.patch	compile pass
+Compiled3.x	with the lines of respell.patch	typecheck pass
+Compiled4	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled4.a	with the lines of respell.patch	compile pass
+Compiled4.b	with the lines of respell.patch	compile pass
+Compiled4.c	with the lines of respell.patch	compile pass
+Compiled5.e	with the lines of respell.patch	typecheck pass
+Compiled5.f	with the lines of respell.patch	compile pass
+Compiled5.h	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled5.j	with the lines of respell.patch	compile pass
+Compiled6.at	with the lines of respell.patch	compile pass
+Compiled6.bi	with the lines of respell.patch	compile pass
+Compiled6.u	with the lines of respell.patch	typecheck pass
+Compiled7	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled7.Comprehensions1	with the lines of respell.patch	compile pass, link pass, run pass
+Compiled9.ad	with the lines of respell.patch	compile pass
+Compiled9.ae	with the lines of respell.patch	compile pass
+Compiled9.af	with the lines of respell.patch	compile pass
+Compiled9.ag	with the lines of respell.patch	compile pass
+Compiled9.ah	with the lines of respell.patch	typecheck pass
+Compiled90	with the lines of respell.patch	compile pass, link pass, run pass
+ConcatenateCharSupplementaryCompiled	with the lines of respell.patch	link pass, run pass
+DefaultRenderRungS	with the lines of respell.patch	link pass, run pass
+FileOpsRaiseCaughtCompiled	with the lines of respell.patch	link pass, run pass
+GenMet0	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet1	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet2	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet3	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet4	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet5	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet6	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet8	with the lines of respell.patch	compile pass, link pass, run pass
+GenMet9	with the lines of respell.patch	compile pass, link pass, run pass
+Getter1	with the lines of respell.patch	compile pass, link pass, run pass
+Getter2	with the lines of respell.patch	compile pass, link pass, run pass
+GroupJoinsOnJvmErrorCompiled	with the lines of respell.patch	link pass, run pass
+HelperRaiseMessageCompiled	with the lines of respell.patch	link pass, run pass
+InferBigOperatorExpectedType	with the lines of respell.patch	compile pass, link pass, run pass
+InferBigOperatorUnwritten	with the lines of respell.patch	compile pass, link pass, run pass
+Integer1	with the lines of respell.patch	link pass, run pass
+Integer2	with the lines of respell.patch	link pass, run pass
+Integer3	with the lines of respell.patch	link pass, run pass
+Integer4	with the lines of respell.patch	link pass, run pass
+IntegerChoose1	with the lines of respell.patch	link pass, run pass
+IntegerChoose2	with the lines of respell.patch	link pass, run pass
+IntegralOpsRungN	with the lines of respell.patch	link pass, run pass
+IntegrationStats	with the lines of respell.patch	compile pass, link pass, run pass
+LabelExitCompiled	with the lines of respell.patch	link pass, run pass
+LineConcatRung5	with the lines of respell.patch	link pass, run pass
+MaybeRungM	with the lines of respell.patch	link pass, run pass
+MaybeTest16	with the lines of respell.patch	link pass, run pass
+MaybeTest7	with the lines of respell.patch	link pass, run pass
+MaybeTest8	with the lines of respell.patch	link pass, run pass
+MaybeTest9	with the lines of respell.patch	compile pass, link pass, run pass
+NYI.Compiled5.n	with the lines of respell.patch	compile pass
+NativeHelperBindingCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyAsFloatCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyCharCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyFloatBitsCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyFloatCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyFloatMixedCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyNN32Compiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyRR32Compiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyReaderCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyShiftPowerCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilySmallCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyStringCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyUnsignedCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperFamilyWriterCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperProgramArgsCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperProgramArgsPassedCompiled	with the lines of respell.patch	link pass, run pass
+NativeHelperTransferCompiled	with the lines of respell.patch	link pass, run pass
+NumberObjectsCompiled	with the lines of respell.patch	link pass, run pass
+NumeralMostSpecificCompiled	with the lines of respell.patch	link pass, run pass
+NumeralStaticDesignCompiled	with the lines of respell.patch	link pass, run pass
+OwnTraitBoolean	with the lines of respell.patch	link pass, run pass
+OwnTypeCoercionBesideLibrarys	with the lines of respell.patch	link pass, run pass
+SimpleOverload	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload2	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload3	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload4	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload5	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload6	with the lines of respell.patch	compile pass, link pass, run pass
+SimpleOverload7	with the lines of respell.patch	compile pass, link pass, run pass
+SizeConditionNumeralRefusedCompiled	with the lines of respell.patch	compile pass
+SizeConditionPowerRefusedCompiled	with the lines of respell.patch	compile pass
+TreapAndTest	with the lines of respell.patch	compile pass, link pass, run pass
+TypecaseClauseNameAboveSelector	with the lines of respell.patch	link pass, run pass
+UnsignedLongToStringHelperCompiled	with the lines of respell.patch	link pass, run pass
+WriterCharSupplementaryCompiled	with the lines of respell.patch	link pass, run pass
+XXXIllFormedTypeAtDeclarationOnce	with the lines of respell.patch	compile pass
+XXXNativeHelperOverloadedNN32Compiled	with the lines of respell.patch	compile pass
+XXXVarargsParamNotItsElement	with the lines of respell.patch	compile pass
+patternMatching1	with the lines of respell.patch	disambiguate pass

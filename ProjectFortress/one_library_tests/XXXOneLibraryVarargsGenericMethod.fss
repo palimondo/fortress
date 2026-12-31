@@ -1,0 +1,17 @@
+(* A dotted method with a static parameter of its own takes its arguments at a varargs parameter, compiled against the one library (functions.tex, section "Function Applications"; expressions/method-invocation.tex, section "Dotted Method Invocations"). *)
+component XXXOneLibraryVarargsGenericMethod
+export Executable
+
+object Counter
+  count[\T\](xs: ZZ32...): ZZ32 = |xs|
+end
+
+run(): () = do
+  println("REACHED")
+  assert(Counter.count[\String\](4), 1, "one argument at a generic method's varargs parameter")
+  assert(Counter.count[\String\](4, 5), 2, "two arguments at a generic method's varargs parameter")
+  assert(Counter.count[\String\](), 0, "no argument at a generic method's varargs parameter")
+  println("PASS")
+end
+
+end

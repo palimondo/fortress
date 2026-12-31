@@ -1,0 +1,20 @@
+(* A default body calls on `self` a functional method that only the listed type
+   declares, in a trait that lists a type at a size: walk answers 4, and the
+   checker refuses the call. *)
+component SelfAtSizeListedMethod
+export Executable
+
+trait NatParamT comprises { Nt[\n\] } where [\nat n\]
+  after(k: ZZ32): ZZ32 = sizeAnd(self, k)
+end
+
+object Nt[\nat n\]() extends NatParamT
+  sizeAnd(self, k: ZZ32): ZZ32 = n + k
+end
+
+run(): () = do
+  x: NatParamT = Nt[\3\]()
+  println(x.after(1))
+end
+
+end

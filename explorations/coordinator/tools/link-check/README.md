@@ -1,12 +1,12 @@
 # link-check: do the compiled classes fit together?
 
-`link-check.sh` reads the class files that a compile or a run left, loads none of them, and lists what the JVM would refuse if a program came to it. A call of a method that does not exist is found today only when a program runs into it. This tool finds it in every class that it reads, called or not. It reports only: its exit is 0 whatever it finds, and 2 if it could not run.
+`link-check.sh` reads the class files that a compile or a run left, loads none of them, and lists what the JVM would refuse if a program came to it. A call of a method that does not exist is found today only when a program runs into it. This tool finds it in every class that it reads, called or not. It reports only: its exit is 0 whatever it finds, and 2 if it could not run. The gate runs it by `../class-check.py`, which judges ("The gate's class check", below).
 
     explorations/coordinator/tools/link-check/link-check.sh CACHES                    # the jars of a caches folder
     explorations/coordinator/tools/link-check/link-check.sh CACHES expanded.jar       # and the classes that a run made
     explorations/coordinator/tools/link-check/link-check.sh -run PROGRAM CACHES       # runs PROGRAM first, and reads what it makes
 
-`-o FILE` writes every case to FILE, in the JVM's names, for `javap`. It needs a built tree, the one that it lies in or the one that `LINK_TREE` names, and takes 5 to 15 seconds for a folder on a busy machine.
+`-o FILE` writes every case to FILE, one on a line: `new` or its row, the finding, the case in words, and the case in the JVM's names, for `javap`. It needs a built tree, the one that it lies in or the one that `LINK_TREE` names, and takes 5 to 15 seconds for a folder on a busy machine.
 
 ## What it lists
 
@@ -19,7 +19,16 @@
 
 ## The report
 
-A clean tree gives a line of counts and `new: none`. A finding of `new` has a line for its kind and member, how often it was met, and its first case. `known` counts the findings that a row of the gap ledger holds, or that stand in a test whose name begins with `XXX`, an expected failure. `known.tsv` says which they are; delete a line there when its row closes. A new finding is a defect with a program that dies, or right as it is: write the program first (`programs/` holds those of the first runs), then add a row and a line of `known.tsv`, or a rule.
+A clean tree gives a line of counts and `new: none`. A finding of `new` has a line for its kind and member, how often it was met, and its first case. `known` counts the cases that `known.tsv` holds: each by its row of the gap ledger, or as one of a test whose name begins with `XXX`, an expected failure. Each case is looked up for itself, so a new one is named also where the same member has a known one.
+
+### A new finding
+
+1. Find the class: the report's folder has it, and `javap -p -c -cp <its jar> '<the class>'` prints it. `-o` gives the names.
+2. Look for its row: `facts-extract.sh 'ledger-find:NoSuchMethodError overload'`, with the words of the finding. Many a new finding is a known defect in a new program.
+3. Write a program that comes to that place, and see it die. `programs/` holds those of the first runs. If none can, the finding is right as it is, and that is a rule of `LinkCheck.java`, with its reason, or a line of `known.tsv` that says why.
+4. If your change made it, mend your change. If the code before writes the same class, it is a defect of its own: add its row to the gap ledger, unless it has one, and a line to `known.tsv` with the row's number and a pattern that takes this finding and no other.
+
+A line of `known.tsv` goes in the change that repairs its row. What the check meets after that is new, so the gate shows whether the finding is gone. `../test_class_check.py` looks whether each line has an open row.
 
 `right as it is` counts what the rules set aside. Each rule holds only while nothing read calls the thing:
 
@@ -32,20 +41,20 @@ A clean tree gives a line of counts and `new: none`. A finding of `new` has a li
 
 The class loader makes the class of an instance, such as `Box[\RR64\]`, when a program first uses it, and saves it nowhere. It has a switch for that, so no edit of it was needed: with `-Dfortress.bytecodes.expanded.directory=DIR` in `JAVA_FLAGS`, `fortress run` writes each class that it makes into `DIR/expanded.jar`. `-run` does this. Two runs need two folders, since the name is fixed. Without these classes the tool reads the templates alone: it finds a name that is nowhere, but not a missing body, since most interfaces of a library's object are instances.
 
-## What a batch's gate keeps
+## The gate's class check
 
-With `L=tmp/gate-batch-NN`:
+`../class-check.py LOGS suites`, `models` and `step7` run the check on what a gate has compiled, in `LOGS`, the folder of its logs. Its header says what each part reads, and where in the gate it stands. It is red on each new finding, and on a folder that it could not read. For a batch, `LOGS` is `tmp/gate-batch-<N>`.
+
+To look into a finding later, use what the gate keeps:
 
     C=explorations/coordinator/tools/link-check/link-check.sh
-    $C $L/onelib-jars                                          # the one library and the programs of its tests
+    $C $L/onelib-jars                                          # the one library
     $C $L/suite-compiled/prelude/root/pristine                 # the compiler's prelude
-    ( cd $L/microgpt-compiled/run-MicroGptFlatQuick-*/c4/w/src && $OLDPWD/$C -run MicroGptFlatQuick ../../../caches )
-    ( cd $L/microgpt-compiled/run-MicroGptAplQuick-*/apl/x/mg && $OLDPWD/$C -run MicroGptAplQuick ../../../caches )
-    ( cd $L/microgpt-compiled/run-MicroGptQuick-*/c5/w/src && $OLDPWD/$C -run MicroGptQuick ../../../caches )
+    $C $L/class-check/fast-compiler                            # the programs of one compiled track of testFast, and its library
+    $C $L/class-check/step7-one                                # the programs of the interpreter's suite that step 7 compiled, and the one library
+    ( cd $L/microgpt-compiled/run-MicroGptQuick-*/c5/w/src && $OLDPWD/$C -run MicroGptQuick ../../../caches )      # a model program
 
-The last three run the program again, a few seconds each. Run one at a time, and start each with `nice -n 19` beside other work.
-
-The programs of the compiled suites are worth more than these, since most of them hold one construct each. `ant testFast` compiles them into `ProjectFortress/test-caches/fast-compiler`, `fast-othercompiler`, `fast-library` and `fast-onelibrary`, and `ant testSystem` deletes those folders when it begins. So check them between the two, or keep a copy of each folder's `bytecode_cache` and `nativewrapper_cache`. A folder without the library's jars gives them as more arguments: `$C fast-compiler default_repository/caches/bytecode_cache/*.jar`.
+Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`. A folder there can lack some of the library's jars, which are then given as more arguments: `$C ProjectFortress/test-caches/<folder> default_repository/caches/bytecode_cache/*.jar`.
 
 ## What it does not see
 
@@ -55,6 +64,6 @@ The programs of the compiled suites are worth more than these, since most of the
 - A wrong body: a call that leads somewhere, but not where the language says.
 - The run time's own Java classes, which are read as a library and not checked.
 
-## Its test
+## Its tests
 
-`python3 explorations/coordinator/tools/link-check/test_link_check.py`, about a minute: classes made by hand (`HandMade.java`), one fault at a time, each reported, and the same classes without the fault, not. The verifier's rules were compared with the JVM itself on 36,000 classes of the one library and of microGPT with one instruction or frame changed: the two gave the same verdict on each, but for one error in a frame's place that has since its own check.
+`python3 explorations/coordinator/tools/link-check/test_link_check.py`, about a minute: classes made by hand (`HandMade.java`), one fault at a time, each reported, and the same classes without the fault, not. `../test_class_check.py` tests the gate's step. The verifier's rules were compared with the JVM itself on 36,000 classes of the one library and of microGPT with one instruction or frame changed: the two gave the same verdict on each, but for one error in a frame's place that has since its own check.

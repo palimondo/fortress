@@ -1,0 +1,5 @@
+# A type inherits two overloaded generic methods and declares a third.
+tests=InheritedOverloadedGenericMethods
+link
+run
+run_out_contains=PASS

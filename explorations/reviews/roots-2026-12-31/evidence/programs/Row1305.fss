@@ -1,0 +1,10 @@
+component Row1305
+export Executable
+trait T
+  m(x: ZZ32): ZZ32 = x
+end
+object Ob extends T
+  m(x: ZZ32): Number = x
+end
+run(): () = println("ran")
+end

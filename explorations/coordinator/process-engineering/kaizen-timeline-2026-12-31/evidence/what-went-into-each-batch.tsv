@@ -1,0 +1,375 @@
+batch	rung	title	kind	or_perhaps	source	who_chose	outcome	sorted_from	read_in
+modernization, 18 to 23 August	1	Scala 2.12.5, then 2.12.20	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	2	JDK 11: javac target and two failures of the compiled path	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	4	Java sources compiled as UTF-8	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	5	The old fork-join library replaced by the JDK's, and a transaction fault that this brought	tools	own-fault	coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	6	JDK 17, then 21	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	7	ASM 3.1 to 9.10.1	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	8	Scala 2.13.18	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	9	JDK 25	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+modernization, 18 to 23 August	10	Java source and target level 25	tools		coordinator's plan	coordinator, the curator approved the plan	landed	title	git log 2026-08-18 to 2026-08-23; explorations' modernization plan (b1a5ca1e7f)
+ladder, 17 September	0	A debug text no longer built at each access; float literals parsed once	speed		ledger	coordinator	landed	title	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	1	Equality into the compiler's prelude	hole	one-library	ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	2	HasRank into the prelude	hole	one-library	ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	3	Mutable variables at the top level compiled	hole		ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	4	assert and deny that compare	hole		ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	5	String's // operator	hole		ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	6	Comparisons of integer literals	hole		ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	7	Arithmetic of integer literals	hole		ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+ladder, 17 September	8	BIG + in the prelude	hole	wall	ladder count	worker, by the count	landed	section	explorations/compile-ladder/CLIMB.md; explorations/compile-ladder/REPORT.md; explorations/coordinator/PLAN.md of 17 September; git 53362cb88c
+repair, 18 to 19 September	R1	A mutable variable at the top level goes through the transaction	own-fault		review of earlier batches	curator (fix what we broke)	landed	section	explorations/coordinator/REPAIR-BATCH.md
+repair, 18 to 19 September	R2	A numeral of exactly 32 or 64 bits keeps its value	own-fault		review of earlier batches	curator (fix what we broke)	landed	section	explorations/coordinator/REPAIR-BATCH.md
+outside a batch, 19 September	-	The library's operators between arrays and numbers made general, the number tower closed	wall	one-library	review of the model's array file	curator's word, launched by the coordinator; he questioned it the next day	landed	title	git 02d09a39f5; explorations/coordinator/postmortem-2026-09-19/
+1	F	exp, log, sin and ten more functions of RR64	wall		names that microGPT uses	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-1.md
+1	M	Maybe, Just and Nothing for the compiler's library	hole	one-library	ladder count	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-1.md
+1	N	MOD, REM, GCD, LCM and the shifts on ZZ32 and ZZ64	wall		names that microGPT uses	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-1.md
+1	T	recordTime and printTime	hole		ladder count	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-1.md
+2	X	A variable exported through an api links	wall		names that microGPT uses	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-2.md; coordinator's message efe8ea10-b9ed
+2	W	widen, narrow, unsigned, signed in the prelude	hole		ladder count	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-2.md; coordinator's message efe8ea10-b9ed
+2	B	The exception TryAtomicFailure in the prelude	hole		ladder count	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-2.md; coordinator's message efe8ea10-b9ed
+3	P	The checker's exclusion rule relaxed	one-library		errors on the library	coordinator	stopped, no source landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3	L	Five plain defects of the library's apis	one-library		errors on the library	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3	C	Four comments in the library	tools		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3	R	round sends an exact half to the even integer	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3	S	A compiled object without asString prints its type's name	hole	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3	M	The checker remembers parents and exclusions	speed		coordinator's proposal	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-3.md; explorations/compile-ladder/climb-batch-3/RECORD.md
+3.5	B	Shifts, zero and narrow on the compiled path as decided	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-3.5.md
+3.5	I	Shifts, GCD, LCM and narrow under walk as decided	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-3.5.md
+4	C	Walk converts by coercion at calls and typed variables	agreement	hole	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-4.md; explorations/compile-ladder/climb-batch-4/RECORD.md
+4	S	The specification under the rule that a type is one instance of a generic	agreement		curator's decision	curator	not in the run, waited for answers, came in 5	section	explorations/coordinator/CLIMB-BATCH-4.md; explorations/compile-ladder/climb-batch-4/RECORD.md
+4	N	Sizes in the compiled checker	wall	hole	plan's next step	coordinator, the curator approved	landed	section	explorations/coordinator/CLIMB-BATCH-4.md; explorations/compile-ladder/climb-batch-4/RECORD.md
+4	O	Overflow raised by walk's integer arithmetic	agreement		review of earlier batches	coordinator	stopped on its count, came as 5's D and 6b's O	section	explorations/coordinator/CLIMB-BATCH-4.md; explorations/compile-ladder/climb-batch-4/RECORD.md
+4	K	The shift count of any integer type	agreement		review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-4.md; explorations/compile-ladder/climb-batch-4/RECORD.md
+5	D	The specification's wrapping operators in the library	agreement	hole	curator's decision	curator	landed as a follow-up the same day	section	explorations/coordinator/CLIMB-BATCH-5.md; explorations/compile-ladder/climb-batch-5/RECORD.md
+5	S	The specification under the one-instance rule	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-5.md; explorations/compile-ladder/climb-batch-5/RECORD.md
+5	Z	Sizes carried at run time	wall	hole	plan's next step	coordinator, the curator approved	landed	section	explorations/coordinator/CLIMB-BATCH-5.md; explorations/compile-ladder/climb-batch-5/RECORD.md
+6	F	The number types made siblings	agreement	one-library	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-6.md; explorations/compile-ladder/climb-batch-6/RECORD.md
+6	T	The number chapters of the specification	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-6.md; explorations/compile-ladder/climb-batch-6/RECORD.md
+6	R	A call with a size that nothing fixes is refused	agreement		curator's decision	curator	landed as a follow-up	section	explorations/coordinator/CLIMB-BATCH-6.md; explorations/compile-ladder/climb-batch-6/RECORD.md
+6b	O	Walk's integer arithmetic raises IntegerOverflow	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-6.md; explorations/compile-ladder/climb-batch-6b/RECORD.md
+7	H	What the flat number types left refused in the library	one-library	leftover	errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-7.md; explorations/compile-ladder/climb-batch-7/RECORD.md
+7	A	fill split into fill and tabulate	one-library		errors on the library	curator (his answer on fill)	landed	section	explorations/coordinator/CLIMB-BATCH-7.md; explorations/compile-ladder/climb-batch-7/RECORD.md
+7	B	Written bounds of result-only type parameters	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-7.md; explorations/compile-ladder/climb-batch-7/RECORD.md
+7R	J	The library's ranges over ZZ32 alone	one-library	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7R.md
+7R	U	The ranges in the specification	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7R.md
+7C	Y	The checker reads a comprises clause as the team's 2012 texts do	one-library	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7C.md
+7C	X	The same reading in the specification	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7C.md
+6.5	G	Generics at run time: a loading race, tasks, dispatch, typecase	wall	hole	review of earlier batches	reviewer, the curator put it first	landed	section	explorations/coordinator/CLIMB-BATCH-6.5.md
+6.5	P	The integer rules and other owed text in the specification	agreement	leftover	review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-6.5.md
+N	I	The checker infers type arguments with coercion	agreement	one-library	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-N.md
+N	K	Walk infers type arguments with coercion	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-N.md
+N	T	The specification's chapter on type inference	agreement	hole	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-N.md
+N	M	MIN, MAX and MINMAX of each integer type	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-N.md
+N	Q	The numeral's own type	agreement		curator's decision	curator	not run; its library half came in 8	section	explorations/coordinator/CLIMB-BATCH-N.md
+6.5b	E	Sizes and integers beyond their type's range	agreement	leftover	review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-6.5.md
+6.5b	V	RR32 a sibling of RR64	agreement		review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-6.5.md
+7b	S	The overloading chapters	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7.md
+7b	C	The checker's return-type rule over every instance	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7.md
+7b	W	Walk's choice of a declaration	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-7.md
+7b	L	The library's refused overload families	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-7.md
+8	I	A type parameter that nothing fixes takes its bound	agreement	one-library	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-8.md
+8	O	The checker judges functional methods by the text's own rule	one-library	agreement	errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-8.md
+8	Q	The numeral's own type in the library	agreement	one-library	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-8.md
+8	M	The library's pairs without a common declaration, and slips	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-8.md
+9	W	Walk gives an open type parameter its bound	agreement		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-9.md
+9	K	Walk checks a closed trait at load, and a test key for refusals	agreement	tools	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-9.md
+9	R	The range types' errors	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-9.md
+9	S	The string code's errors	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-9.md
+10	W	Walk's Meet Rule at load	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-10.md; coordinator's message da009f90-ad0e
+10	C	The checker's defects after batch 8, varargs among them	one-library	hole	plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-10.md; coordinator's message da009f90-ad0e
+10	G	Slips of the generators and reductions	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-10.md; coordinator's message da009f90-ad0e
+10	N	Slips of numbers, orderings, List and natives	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-10.md; coordinator's message da009f90-ad0e
+11	W	SUM without a written type runs again under walk	agreement	hole	finished probe	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-11.md
+11	C	The checker's overloading and export defects	hole	agreement	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-11.md
+11	E	The expected type passed into if, block and typecase	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-11.md
+11	L	The ranges of rank 2 and 3	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-11.md
+12	W	Three load checks of walk	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-12.md
+12	C	The checker's expected type at a label, and a crash	hole	one-library	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-12.md
+12	R	The ranges' last generic bodies	one-library	leftover	errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-12.md
+12	G	The reductions typed at the element type	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-12.md
+12	S	28 slips of the arrays, and String and QQ	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-12.md
+13	N	Arithmetic in a size	one-library	wall	errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-13.md
+13	V	Bound lists in the checker, then the arrays' bound	one-library		errors on the library	planner, from the plan	landed; the library half held, came in 13b	section	explorations/coordinator/CLIMB-BATCH-13.md
+13	O	The orders of pairs and triples	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-13.md
+13	G	A generator's size	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-13.md
+13	W	Walk refuses an override that overrides nothing	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-13.md
+13b, outside a batch	speed	The checker shares its answers	speed		finished probe	curator	landed	section	explorations/compile-ladder/climb-batch-13b/RECORD.md
+13b, outside a batch	bound	The arrays' bound, held in 13	one-library	leftover	held or unstarted rung	curator	landed	section	explorations/compile-ladder/climb-batch-13b/RECORD.md
+14	S	The checker's self type	one-library		errors on the library	curator (his answer)	landed	section	explorations/coordinator/CLIMB-BATCH-14.md
+14	A	An argument that is itself a call is checked again	hole		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-14.md
+14	L	The library's loose ends	one-library	leftover	errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-14.md
+14	P	The examples of the 2019 paper as tests	tools	agreement	design review	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-14.md
+14	W	Walk's rule for an inherited abstract method	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-14.md
+15	B	Walk's big operator by its elements	agreement	hole	finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-15.md
+15	C	The checker's normal form and local functions	one-library	hole	finished probe	planner, from the plan	landed; one line held, came in 15b	section	explorations/coordinator/CLIMB-BATCH-15.md
+15	L	The array factories and IntMap	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-15.md
+15	O	No duplicate declarations, on both paths	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-15.md
+15b, outside a batch	walker	The generated tree walker split into short methods	speed		finished probe	curator	landed	section	explorations/compile-ladder/climb-batch-15b/RECORD.md
+15b, outside a batch	R-680	A block's local functions, the line held in 15	hole	leftover	held or unstarted rung	curator	landed	section	explorations/compile-ladder/climb-batch-15b/RECORD.md
+16	S	The checker's solver reuses its answers	speed		finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-16.md
+16	H	The checker's output the same from run to run	tools	structure	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-16.md
+16	K	Duplicate declarations refused, a broken bound told at the call	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-16.md
+16	W	Walk's check of generic pairs, and its if	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-16.md
+17	W	Walk infers a method's own type arguments	one-library	hole	finished probe	curator (asked for both in the next batch)	landed	section	explorations/coordinator/CLIMB-BATCH-17.md
+17	L	The team's generic distribute live	one-library		finished probe	curator (asked for both in the next batch)	landed	section	explorations/coordinator/CLIMB-BATCH-17.md
+17	A	AnyList's comprises clause live	one-library		finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-17.md
+17	C	Four rows of the checker	agreement	one-library	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-17.md
+17	G	Walk's load check reads all generic pairs	agreement		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-17.md
+18	W	Walk reads a method's bounds where the trait declares them	agreement		finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-18.md
+18	X	A trait that extends another under a condition	one-library	hole	finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-18.md
+18	K	Where conditions checked where they apply	agreement		review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-18.md
+19	P	Exclusion read over the whole parameter type	agreement		finished probe	curator (his decision)	landed	section	explorations/coordinator/CLIMB-BATCH-19.md
+19	S	Three sites of String	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-19.md
+20	I	The integer power answers its own type	one-library	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-20.md
+20	A	The array sites by the library's own means	one-library		finished probe	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-20.md
+21	S	The library's fixes for symbolic operators	one-library		finished probe	curator (his decision)	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21	B	An index type for subscripts	one-library		finished probe	curator (his decision)	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21	X	The self type in the overloading check	one-library		finished probe	curator (his decision)	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21	N	Array slices and list equality under walk	agreement		review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21b	C	The check of all symbolic operators	one-library		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21b	E	The api aligned with its component	one-library		finished probe	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+21b	D	The team's 52 demos run under walk	hole	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-21.md
+22	E	The api's last export entries	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-22.md
+22	R	The last body errors	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-22.md
+22	T	String's api and missing members	one-library		errors on the library	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-22.md
+22c	A	The export check counts every member again	one-library	own-fault	design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-22c.md; coordinator's message 521039ec-c3be
+22c	O	The export check reads operators	one-library		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-22c.md; coordinator's message 521039ec-c3be
+22c	L	List's two imports into the check	one-library		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-22c.md; coordinator's message 521039ec-c3be
+22c	B	The bound Any for fortress compile	one-library		curator's decision	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-22c.md; coordinator's message 521039ec-c3be
+23	C	A native names a Java helper, the compiled half	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-23.md
+23	W	Walk's half and the first family of natives	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-23.md
+24	F	Natives: Float's 30	one-library		plan's next step	coordinator, the curator settled the scope	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	Z	Natives: ZZ64's 20 and ZZ's 16	one-library		plan's next step	coordinator, the curator settled the scope	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	S	Natives: eight small ones	one-library		plan's next step	coordinator, the curator settled the scope	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	K	Natives: CHOOSE, both helpers mended	one-library	hole	plan's next step	curator (added to the scope)	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	W	Walk refuses a helper bound to a wrong self	one-library	leftover	plan's next step	coordinator, the curator settled the scope	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	G	Where clauses in the code generator	one-library	hole	plan's next step	curator (added to the scope)	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+24	H	Natives: 76 over Char, NN32 and NN64	one-library		finished probe	coordinator, the curator settled the scope	landed	section	explorations/coordinator/CLIMB-BATCH-24.md; coordinator's message bd0ab0e1-cc5b
+25	D	Natives: Float's bits and roundings	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	P	Natives: RR32's 49	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	A	Natives: five asFloats	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	R	Natives: REM and MOD	one-library	agreement	plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	U	Natives: the unsigned helpers mended	one-library	agreement	plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	N	Natives: the divisors and nanoTime	one-library		plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+25	C	Three refusals of the code generator	one-library	hole	plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-25.md
+26	W	A program's operators between an array and a number	agreement		curator's decision	curator (reduced scope)	landed	section	explorations/coordinator/CLIMB-BATCH-26.md
+26	S	The specification on comparing fractions and floats	agreement		curator's decision	curator (reduced scope)	landed	section	explorations/coordinator/CLIMB-BATCH-26.md
+26	L	Local functions in the code generator	one-library	wall	plan's next step	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-26.md
+26	T	Natives: the strings	one-library		design review	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-26.md
+27	N	Number opened to a program's own types	agreement	one-library	curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	I	Natives: the integers' 16	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	F	Natives: four over Number, and six	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	C	Natives: Char's expression string	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	W	Natives: the writers	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	A	Natives over Any	one-library		curator's decision	curator (added to the scope)	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	E	What SEQV means	agreement	one-library	curator's decision	curator (added to the scope)	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	G	The code generator's asif	one-library	hole	plan's next step	curator (added to the scope)	landed	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	S	Natives: System's two	one-library		plan's next step	planner, from the plan	never started, came in 28	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+27	T	The code generator's trait table	one-library	hole	plan's next step	curator (added to the scope)	never started, came in 28	section	explorations/coordinator/CLIMB-BATCH-27.md; explorations/compile-ladder/climb-batch-27/RECORD.md
+28	V	Natives: the integer conversions	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	R	Natives: the readers	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	A	Natives: the arrays' store	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	K	The checker's crash at 32 declarations	one-library	hole	review of earlier batches	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	H	Natives: threads	one-library		curator's decision	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	S	Natives: System's two and the arguments	one-library		held or unstarted rung	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+28	T	The code generator's trait table	one-library	hole	held or unstarted rung	planner, from the plan	landed	section	explorations/coordinator/CLIMB-BATCH-28.md
+29	N	The numeral types in the library and walk	agreement	one-library	curator's decision	coordinator	landed; the design was not his, rebuilt in 29b	section	explorations/coordinator/CLIMB-BATCH-29.md
+29	C	The checker's numerals	agreement	one-library	curator's decision	coordinator	landed; rebuilt in 29b	section	explorations/coordinator/CLIMB-BATCH-29.md
+29	F	Numerals alone folded exactly	agreement		curator's decision	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-29.md
+29	G	Walk's generics at the trait	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-29.md
+29	S	String literals one object	agreement		curator's decision	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-29.md
+29	T	The specification of all this	agreement		curator's decision	coordinator	landed; rebuilt in 29b	section	explorations/coordinator/CLIMB-BATCH-29.md
+29b	A	The numerals in the static form that he had chosen	own-fault	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-29b.md
+29b	T	Their specification	own-fault	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-29b.md
+30	N	The numerals' leftovers under walk and in the prelude	leftover	agreement	review of earlier batches	coordinator	landed	title	explorations/coordinator/CLIMB-BATCH-30.md
+30	P	Parallel arms and arguments of a compiled call	agreement	speed	design review	curator (his go: with the parallelism work)	landed	title	explorations/coordinator/CLIMB-BATCH-30.md
+30	X	The compiled transaction	agreement	hole	design review	curator (his go: with the parallelism work)	landed	title	explorations/coordinator/CLIMB-BATCH-30.md
+30	Y	atomic in its other forms	hole	agreement	design review	planner, from the brief	30b never ran; part of it came in 31's A	title	explorations/coordinator/CLIMB-BATCH-30.md
+30	C	The numerals' leftovers in parser, checker and code generator	leftover	agreement	review of earlier batches	planner, from the brief	30b never ran; part of it came in 31b's E	title	explorations/coordinator/CLIMB-BATCH-30.md
+32	P	A postfix operator in an api, and the sum sign	wall	hole	limits that shape microGPT's text	coordinator, from a review of the model	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	S	A superscript after a call or a field	wall	hole	limits that shape microGPT's text	coordinator, from a review of the model	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	C	SUM without its written type in the checker	wall	hole	limits that shape microGPT's text	coordinator, from a review of the model	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	F	A sized function passed as a value	wall	hole	limits that shape microGPT's text	coordinator, from a review of the model	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	B	A table written as a literal at the top level	wall	hole	limits that shape microGPT's text	coordinator, from a review of the model	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	N	A numeral beside a value, 1.0 s	wall	agreement	walls met by microGPT's own lines	curator (moved in from 31)	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+32	D	The line that binds the hyperparameters	wall	hole	walls met by microGPT's own lines	curator (moved in from 31)	landed	section	explorations/coordinator/CLIMB-BATCH-32.md; explorations/reviews/c4-fortress-way-2026-11-15.md
+31	M	Methods that a class inherits	one-library	wall	trial of the one library compiled	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31	K	The cast at a comprises type	one-library	hole	trial of the one library compiled	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31	L	label and exit compiled	one-library	hole	trial of the one library compiled	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31	A	atomic as an expression, and a mutable field	one-library	hole	trial of the one library compiled	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31	V	Two repairs of walk before the number types merge	one-library	agreement	curator's decision	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31	X	The return-type rule over an object type	one-library	agreement	curator's decision	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31b	T	A method over a pair of indices, m[i,j]	wall	one-library	trial of the one library compiled	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31b	O	Five number types merged with their objects	one-library	structure	curator's decision	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+31b	E	A numeral at the end of a block	leftover	hole	review of earlier batches	planner, from the trial	landed	section	explorations/coordinator/CLIMB-BATCH-31.md
+33	S	The compile command chooses the one library	one-library		plan's next step	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33	D	A typecase arm at an unknown name refused	agreement		review of earlier batches	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33	V	Two generic forms that the code generator refuses	one-library	hole	trial of the one library compiled	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33	Q	self returned from an arm or a closure	one-library	hole	trial of the one library compiled	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33	I	A method call on a value of two types	one-library	hole	trial of the one library compiled	curator (asked why it was not in)	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33	C	Four small gaps of the checker	hole	wall	review of earlier batches	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33b	N	The prelude's seven number types as value objects	one-library	structure	curator's decision	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33b	W	Two hidden functions of one class name	one-library	hole	trial of the one library compiled	curator (asked why it was not in)	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33b	G	Functions with a variable number of arguments	one-library	hole	trial of the one library compiled	curator (asked why it was not in)	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+33b	R	A method found by its interface	one-library	hole	trial of the one library compiled	planner, by the slice	landed	section	explorations/coordinator/CLIMB-BATCH-33.md
+34	L	A variable read on a path that never set it	one-library	hole	trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+34	P	An assumption at some arguments of a call	one-library	hole	trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+34	T	A generic method on a value of a type parameter	one-library	hole	trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+34	G	NN32's two getters	one-library	agreement	trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+34	F	One line of the string library	one-library		trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+34b	C	The first program runs on the one library	one-library	wall	trial of the one library compiled	coordinator; the curator took the aim	landed	section	explorations/coordinator/CLIMB-BATCH-34.md
+35	R	The digits of 00.5	agreement		workarounds that the skill taught	curator (named it)	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35	W	Walk's subscript before a power, a tuple bound once	agreement	hole	workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35	S	A method whose self is not first	agreement	hole	workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35	O	The word override compiled	hole	agreement	workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35	A	An exit out of an atomic block keeps its writes	agreement		workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35b	E	Equivalence of two booleans in the library	hole		workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35b	L	Three departures of walk's load check	hole	agreement	workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+35b	M	Two compiled calls that die at run time	hole		workarounds that the skill taught	planner, from an inventory	landed	section	explorations/coordinator/CLIMB-BATCH-35.md
+36	K	Which declaration a call runs, by rule and not by chance	agreement		review of earlier batches	coordinator, by the review's order	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36	G	Three errors of walk	agreement	hole	review of earlier batches	coordinator, by the review's order	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36	N	A numeral's four numbers convert where they stand	agreement		curator's decision	curator (his design)	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36	C	Three crashes of programs on the one library	wall	one-library	review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36b	F	The getter asRR64	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36b	Y	Three run-time differences on the one library	one-library	hole	review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36b	B	More operators on booleans	hole		review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+36b	T	Walk's tryatomic lets an exit through	agreement	hole	review of earlier batches	reviewer	landed	section	explorations/coordinator/CLIMB-BATCH-36.md
+37	K	Small defects of the checker, 7 rows	hole	agreement	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37	G	Small defects of the code generator and run time, 6 rows	hole		gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37	A	Small defects of the library's arrays and strings, 8 rows	agreement	hole	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37	P	Small defects of the parser and the build, 6 rows	hole	tools	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37b	W	Small defects of walk's evaluator, 7 rows	hole	agreement	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37b	L	Small defects of walk's load checks, 6 rows	agreement	hole	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37b	U	Characters past U+FFFF, 6 rows	agreement	hole	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+37b	N	The library's numbers and comparisons, 8 rows	hole	agreement	gap ledger, sorted by six workers	curator asked for the easy fixes, planner	landed	section	explorations/coordinator/CLIMB-BATCH-37.md
+38	K	The order of declarations never decides a call	agreement		curator's decision	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38	W	Walk's load check of generic methods	hole	agreement	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38	G	The next walls of a program on the one library	one-library	hole	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38	L	The library's apis, the parser and the harness	hole	one-library	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38b	O	The checker's overriding and export check	hole	agreement	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38b	T	The checker's typing of expressions	hole	agreement	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38b	V	Walk's overrides and imports	agreement	hole	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38b	M	Object methods, fields and frames in the code generator	hole		review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38c	D	A compiled call sees every visible declaration	agreement	hole	curator's decision	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38c	C	The checker's conditional parents	hole	agreement	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+38c	E	Walk's where clauses, and the export rule's text	agreement	hole	review of earlier batches	coordinator, from the reviews' lists	landed	section	explorations/coordinator/CLIMB-BATCH-38.md
+39	G	Generic methods and inherited bridges compiled	wall		walls met by microGPT's own lines	curator (the target), coordinator's list of walls	landed	section	explorations/coordinator/CLIMB-BATCH-39.md; coordinator's message cc11ca0a-898b
+39	P	An object's method overloaded at a pair	wall		walls met by microGPT's own lines	curator (the target), coordinator's list of walls	landed	section	explorations/coordinator/CLIMB-BATCH-39.md; coordinator's message cc11ca0a-898b
+39	L	A sized array and a number, and the float reader	wall	agreement	walls met by microGPT's own lines	curator (findings of the third program)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md; coordinator's message cc11ca0a-898b
+39	K	The checker's forms that the third program met	wall	hole	walls met by microGPT's own lines	curator (findings of the third program)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md; coordinator's message cc11ca0a-898b
+39b	S	w[i,j], a whole-array assignment, a size made at run time	wall		walls met by microGPT's own lines	curator (the target), coordinator's list of walls	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39b	N	The checker's numerals at their places	agreement	hole	design review	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39b	W	Walk's numerals at their places	agreement	hole	design review	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39b	B	The numerals' shared phases, and three of the library	agreement	hole	design review	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39c	D	The transaction check dropped where nothing captures, and numerals	agreement	speed	curator's decision	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39c	O	The checker's overloading, from the triage	agreement	hole	review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39c	T	Walk's transactions	agreement	speed	curator's decision	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39c	V	Walk's load checks and names	agreement	hole	review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39d	E	Exits, finally clauses and tasks compiled	agreement	hole	review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39d	C	The checker's declarations, from the triage	agreement	hole	review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39d	H	Walk's rules, from the triage	agreement		review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+39d	A	The specification, from the triage	agreement		review queue, answered	curator (beside the target)	landed	section	explorations/coordinator/CLIMB-BATCH-39.md
+40	F	An overloaded function as a value, a generic object's operator	wall		walls met by microGPT's own lines	curator (the target), planner	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+40	R	A tuple named from its run-time type	wall		walls met by microGPT's own lines	curator (the target), planner	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+40	Y	The library's loaders and list comprehension	wall		walls met by microGPT's own lines	curator (the target), planner	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+40	M	The model's programs under the checker	wall		walls met by microGPT's own lines	curator (the target), planner	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+40b	D	The last wall of the third program, bridges, byte orders	wall	agreement	walls met by microGPT's own lines	curator (the target), planner	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+40b	C	The checker's overloading, and the loaders' line	agreement	wall	review of earlier batches	planner, from the reviews' lists	landed	title	explorations/coordinator/CLIMB-BATCH-40.md
+40b	N	The checker's numerals at their meeting	agreement	hole	review of earlier batches	planner, from the reviews' lists	landed	title	explorations/coordinator/CLIMB-BATCH-40.md
+40b	W1	Walk's overloading and getters	agreement	hole	review of earlier batches	planner, from the reviews' lists	landed	title	explorations/coordinator/CLIMB-BATCH-40.md
+40b	W2	Walk's numerals, sizes and literals	agreement	hole	review of earlier batches	planner, from the reviews' lists	landed	title	explorations/coordinator/CLIMB-BATCH-40.md
+40b	Z	The sizes written into two of the model programs	wall	program	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-40.md
+41	K	An overload through a later supertrait, a table at every call	wall	speed	finished probe	curator (all three programs compiled)	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+41	C	A static parameter's name captured	wall		finished probe	curator (all three programs compiled)	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+41	A	The APL program's grammar under the checker	wall		finished probe	curator (all three programs compiled)	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+41	T	A task made only where a fork can pay	speed		finished probe	curator (running relatively fast)	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+41	P	CONVERSE and the random numbers from the prelude	one-library	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+41	G	One grain knob for ranges and the matrix product	speed		curator's decision	curator (running relatively fast)	landed	section	explorations/coordinator/CLIMB-BATCH-41.md
+between 41 and 42, outside a batch, 15 to 17 December	headers	Compact object headers for every JVM	speed		review queue, answered	curator	landed	title	git fd49387e8b, 808c6ef236, 45c00cbbf1, c39d3ee3f5, 59ce2c00a3
+between 41 and 42, outside a batch, 15 to 17 December	R-1484	The compiler's output the same from run to run	tools	structure	finished probe	coordinator	landed	title	git fd49387e8b, 808c6ef236, 45c00cbbf1, c39d3ee3f5, 59ce2c00a3
+between 41 and 42, outside a batch, 15 to 17 December	R-1485	A varargs declaration beside a plain one	hole		finished probe	coordinator	landed	title	git fd49387e8b, 808c6ef236, 45c00cbbf1, c39d3ee3f5, 59ce2c00a3
+between 41 and 42, outside a batch, 15 to 17 December	R-1488	Task classes and names independent of the folder	tools	structure	finished probe	coordinator	landed	title	git fd49387e8b, 808c6ef236, 45c00cbbf1, c39d3ee3f5, 59ce2c00a3
+42	C	One path for getters, setters and methods in the checker	structure	agreement	finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	Z	Size conditions computed where the sizes are numbers	hole		finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	A	Type aliases	hole		finished probe	curator (his decision)	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	F	Frames without the fall-back, classes at version 69	structure	hole	finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	D	A method over a type parameter beside one over a tuple	agreement	hole	design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	H	The run time's instance caches checked	hole		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	E	The compiled entry point's name	hole		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	T	Task class names	hole		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	L	The lifted coercion's name	hole		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	U	The first cases of the dispatch suite	tools		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42	W1	Walk's load check	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	K1	Tuple spreading as one function	structure		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	Q	An overloaded function passed where two declarations fit	agreement		talk and plan of the week	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	G	A getter beside an inherited method	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	S	The meet renamed SQCAP	agreement		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	B	The saturating operators	hole	agreement	curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	W2	Walk's choice at a call	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	Z2	Two size decisions made once	structure	leftover	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	M1	200 compiled tests moved to the one library	tools	one-library	plan's next step	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42b	M2	The rest of the tests' move	tools	one-library	plan's next step	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	I	The 8- and 16-bit integer types	hole		curator's decision	curator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	K2	The overload tag decided once	structure		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	K4	One writer of a mutable cell's code	structure		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	D2	The checker's check of varargs	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	D3	The checker's check of operator parameters	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	G2	Names, a dotted beside a functional method	agreement		design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	W3	Walk's load check, second rung	agreement	leftover	design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	Z3	Sizes decided once more	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	Q2	A dotted call tied between two declarations	agreement		review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	A2	Type aliases, what the first rung left	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42c	P	Three programs that pin results	tools		talk and plan of the week	curator (his words of 14 December)	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	V	The team's comparison test on both paths	agreement	one-library	design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	I2	The small integers into RR64, the prelude's pieces	agreement	leftover	curator's decision	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	N	The numerals' ranges in one table	structure	leftover	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	Z4	Sizes, fourth rung	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	K3	One rule for a generated class's parameters	structure	leftover	design review	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	C6	A generic call reaches the more specific plain declaration	agreement		finished probe	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	D4	Operator parameters, second rung	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	W4	Map's two members that no call can tell apart	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	G3	Names, third rung	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	A3	Aliases and exports, third rung	leftover	agreement	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+42d	J	A test of ours that could wait for ever	own-fault	tools	review of earlier batches	coordinator	landed	section	explorations/coordinator/CLIMB-BATCH-42.md
+43	Q	The checker's repeated comparisons	speed		finished probe	coordinator, cut to the curator's word	landed	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	D	A compiled call reaches another file's better declaration	agreement		finished probe	coordinator, cut to the curator's word	landed	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	N	A numeral beside a value, one general =	agreement		curator's decision	curator (put back in by him)	landed	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	T	Seventeen test programs run compiled	tools		coordinator's proposal	coordinator, cut to the curator's word	landed	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	X	Nineteen unused files deleted	structure	tools	debt map	coordinator, cut to the curator's word	landed, taken back the same day	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	K	The class loader's ten slow lines	speed		debt map	coordinator, cut to the curator's word	landed	section	explorations/coordinator/CLIMB-BATCH-43.md
+43	S	Each kept result knows what it was made from	tools	hole	finished probe	curator (put back in by him)	43b never ran; came in 44 in the team's design	section	explorations/coordinator/CLIMB-BATCH-43.md
+44	C	The caches as the team's store	tools	hole	finished probe	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; coordinator's message fa9aefaa-5db9
+44	J	One compile leaves nothing for the next	tools	hole	finished probe	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; coordinator's message fa9aefaa-5db9
+44	D	The checker answers a question once	speed	structure	finished probe	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; coordinator's message fa9aefaa-5db9
+44b	P	A pair prints as a pair	hole	own-fault	review of earlier batches	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	A	Four wrong verdicts of the checker	agreement	hole	debt map	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	F	Mistakes with fields refused	agreement		draft left from 43	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	Z	Sizes at the class loader and in references	hole	agreement	draft left from 43	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	G	Six kinds of valid programs that die compiled	hole		debt map	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	W	Walk's load check, override at Any	agreement	hole	draft left from 43	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	M	A type of one's own named Character	hole		draft left from 43	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	E	The export check at two apis	agreement	hole	debt map	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	B	Integers and fractions in either order, equality by value	agreement	hole	draft left from 43	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+44b	K	A failed class gives its own error	hole	speed	debt map	coordinator proposed, the curator said yes	landed	section	explorations/coordinator/CLIMB-BATCH-44.md; explorations/coordinator/CLIMB-BATCH-44-notes.md
+45	N	One reader and one writer of compiled names	structure	hole	debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	B	A task begins and ends in one place	structure	agreement	debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	D	Five questions of the checker answered in one place	structure		debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	O	One order of declarations	structure		debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	C	What names a kept result	tools		debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	H	The integer helpers tested against exact arithmetic	tools		debt map	planner, from the debt map	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	V	Five valid programs that die at a parameter	hole		review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	U	Four results that die at their declared type	hole		review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	T	Tuples out of a branch	hole	agreement	review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	X	The export check refuses valid components	hole		review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	Q	Four wrong programs refused	agreement		review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	L	Walk: an import that hangs, and three calls	hole		review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+45	F	The api tool, and owed tests	hole	tools	review of earlier batches	planner, from what 44b left	landed	section	explorations/coordinator/CLIMB-BATCH-45.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	E	The checker keeps the declaration that a call chose	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	J	A check of the checked tree	structure	tools	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	P	A native operation as a node of its own	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	M	One plan of a class's methods	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	A	One evaluator of a call's arguments	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	R	The run time without the compiler	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	S	Every error of a compile at once	structure	tools	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	F	A run refuses parts that do not fit	structure	own-fault	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md
+46	C	Whoever compiles an expression says what is wanted	structure	hole	debt map, built as a finished probe	curator (the ten patches next)	landed	section	explorations/coordinator/CLIMB-BATCH-46.md; explorations/reviews/cleanup-batch-candidates-2026-12-24.md

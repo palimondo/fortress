@@ -1,0 +1,24 @@
+(* Under the one library's selection, an overloaded function's name that a varargs parameter of an arrow type takes is the declaration that the arrow type takes, for a function and for the list constructor (functions.tex, section "Function Applications"). *)
+component OneLibraryVarargsOverloadedFunction
+import List.{...}
+export Executable
+
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+twice(x: ZZ32): ZZ32 = 2 x
+
+last(k: ZZ32, fs: (ZZ32 -> ZZ32)...): ZZ32 = do
+    f = fs[|fs| - 1]
+    f(k)
+  end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(last(n, twice, g), 4, "the last of two functions")
+    fs = <|[\ZZ32 -> ZZ32\] g, twice|>
+    f = fs[0]
+    assert(f(n), 4, "the first of a list of functions")
+    println("PASS")
+end
+
+end

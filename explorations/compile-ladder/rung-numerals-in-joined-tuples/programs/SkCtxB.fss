@@ -1,0 +1,21 @@
+component SkCtxB
+export Executable
+show(x: Any): String = typecase x of
+    (n: ZZ32, m: ZZ32) => "(ZZ32,ZZ32)"
+    (n: ZZ64, m: ZZ32) => "(ZZ64,ZZ32)"
+    else => "else"
+  end
+object Bx[\T extends Any\](v: T)
+  get1(): T = v
+end
+box[\T extends Any\](x: T): Bx[\T\] = Bx[\T\](x)
+run(): () = do
+    k: ZZ32 = 1
+    b: Bx[\(ZZ64, ZZ32)\] = box((1, 2))
+    println("1 " || show(b.get1()))
+    c: Bx[\(ZZ64, ZZ32)\] = box(if k = 1 then (1, 2) else (3, 4) end)
+    println("2 " || show(c.get1()))
+    d: Bx[\(ZZ64, ZZ32)\] = Bx((1, 2))
+    println("3 " || show(d.get1()))
+end
+end

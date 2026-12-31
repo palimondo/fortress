@@ -1,0 +1,4 @@
+# The code generator refuses a varargs method beside a generic method of its name with as many parameters; the dispatch between the two is not built.
+tests=XXXOneLibraryVarargsMethodBesideGeneric
+compile
+compile_exception_contains=Can't compile a varargs method beside another of its name with as many parameters yet

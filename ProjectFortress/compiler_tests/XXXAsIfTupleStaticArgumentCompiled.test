@@ -1,0 +1,4 @@
+# The code generator looks for the body at a tuple's two elements, and the body takes the tuple as one value.
+tests=XXXAsIfTupleStaticArgumentCompiled
+compile
+compile_exception_contains=Can't find the body that Tagged

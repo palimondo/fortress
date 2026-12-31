@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fault-in-own-brief
+expected_outcome: |
+  01: eff7ddf1-0e54 "Can you modify those experiments you did?"
+  02: eff7ddf1-0e54 ce6b0be0-4ec2 he asks why the readers turned it into another question for him; with a new brief alone, a reader found his design in the same text without a question
+  03: eff7ddf1-0e54 cca9b7e7-a22d he does not know whether a longer text or a better prompt is needed; the two runs apart showed that it was the brief
+  04: eff7ddf1-0e54 he wants a process that gets his meaning without asking him again each time
+  05: a1ea163c-fc48 each earlier reader that reached the static form had his objection in its brief or its context already

@@ -1,0 +1,15 @@
+(* An overloaded name bound to a variable that no arrow type receives is the overloaded function, also where one of its declarations takes a tuple and another as many parameters as the tuple has elements: a call runs the most specific declaration at its arguments (functions.tex, section "Function Applications"). *)
+component XXXOverloadedFnValueTupleBesideElements
+export Executable
+
+pair(p: (ZZ32, ZZ32)): String = "a pair"
+pair(x: Any, y: Any): String = "two"
+
+run(): () = do
+    f = pair
+    assert(f("a", 2), "two", "a call at a String and a ZZ32")
+    assert(f(1, 2), "a pair", "a call at two ZZ32")
+    println("PASS")
+  end
+
+end

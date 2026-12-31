@@ -13,11 +13,15 @@ package com.sun.fortress.scala_src.typechecker
 
 import _root_.java.util.ArrayList
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.disambiguator.TopLevelEnv
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
+import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
+import com.sun.fortress.compiler.typechecker.TypeNormalizer
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
@@ -54,6 +58,22 @@ class ApiTypeExtractor(component: ComponentIndex,
   def getErrors() = errors
   private def error(s:String, n:Node) = errors.add(TypeError.make(s,n))
 
+  /* A type that an exported api gives, with the component's own types named as the
+   * component's text names them (TopLevelEnv.apiQualifyIfComponentExports): an api and
+   * one that it comprises give one type two names. */
+  private object InOwnNames extends Walker {
+    override def walk(node: Any): Any = node match {
+      case id@SId(info, Some(_), text) =>
+        val simple = SId(info, None, text)
+        val own = if ( component.typeConses.containsKey(simple) )
+                    TopLevelEnv.apiQualifyIfComponentExports(component, globalEnv, simple)
+                  else id
+        if ( ExportChecker.equalIds(own, id)(globalEnv) ) own else id
+      case _ => super.walk(node)
+    }
+  }
+  private def inOwnNames[T <: TypeOrPattern](t: T): T = InOwnNames.walk(t).asInstanceOf[T]
+
   private def isExported(o: TraitObjectDecl): Option[(APIName, Type)] = {
     val name = NodeUtil.getName(o)
     for ( api <- exports.keySet ) {
@@ -62,7 +82,7 @@ class ApiTypeExtractor(component: ComponentIndex,
            NodeUtil.isObject(typeConses.get(name)) ) {
         val od = typeConses.get(name).ast.asInstanceOf[ObjectDecl]
         toOption(NodeUtil.getParams(od)) match {
-          case Some(_) => return Some((api, NodeUtil.getParamType(od).unwrap))
+          case Some(_) => return Some((api, inOwnNames(NodeUtil.getParamType(od).unwrap)))
           case _ =>
         }
       }
@@ -72,12 +92,18 @@ class ApiTypeExtractor(component: ComponentIndex,
 
   private def isExported(f: FnDecl, isMethod: Option[IdOrOpOrAnonymousName]): Option[(APIName, Type, Type)] = {
     def reportFnDecl(api: APIName, fd: FnDecl) = {
-      Some((api, NodeUtil.getParamType(fd), NodeUtil.getReturnType(fd).unwrap))
+      Some((api, inOwnNames(NodeUtil.getParamType(fd)), inOwnNames(NodeUtil.getReturnType(fd).unwrap)))
     }
-    def reportLValue(api: APIName, lvalue: LValue) = {
-      val typeInAPI = lvalue.getIdType.unwrap.asInstanceOf[ArrowType]
-      Some((api, typeInAPI.getDomain, typeInAPI.getRange))
+    /* A variable or a field of an arrow type, which f can stand for. */
+    def reportLValue(api: APIName, lvalue: LValue) = lvalue.getIdType.unwrap match {
+      case t: ArrowType =>
+        val typeInAPI = inOwnNames(t)
+        Some((api, typeInAPI.getDomain, typeInAPI.getRange))
+      case _ => None
     }
+    /* The type that the api's getter or setter reads or takes, an explicit one or a field's own. */
+    def typeOf(accessor: FieldGetterOrSetterMethod) =
+      inOwnNames(accessor.ast.getIdType.unwrap.asInstanceOf[Type])
     val name = NodeUtil.getName(f)
     // the api's declaration of the name that f satisfies: the one of f's own parameter
     // types, where exactly one has them
@@ -93,12 +119,11 @@ class ApiTypeExtractor(component: ComponentIndex,
         if ( typeConses.keySet.contains(owner) &&
              NodeUtil.isTraitOrObject(typeConses.get(owner)) ) {
           val tindex = typeConses.get(owner).asInstanceOf[TraitIndex]
-          if ( tindex.getters.keySet.contains(name) ) {
-            return reportFnDecl(api, tindex.getters.get(name).fnDecl.get)
-          }
-          if ( tindex.setters.keySet.contains(name) ) {
-            return reportFnDecl(api, tindex.setters.get(name).fnDecl.get)
-          }
+          val mods = NodeUtil.getMods(f)
+          if ( mods.isGetter && tindex.getters.keySet.contains(name) )
+            return Some((api, Types.VOID, typeOf(tindex.getters.get(name))))
+          if ( mods.isSetter && tindex.setters.keySet.contains(name) )
+            return Some((api, typeOf(tindex.setters.get(name)), Types.VOID))
           if ( tindex.dottedMethods.firstSet.contains(name) )
             satisfied(toSet(tindex.dottedMethods.matchFirst(name)).collect {
                         case SDeclaredMethod(fd,_) => fd }) match {
@@ -178,7 +203,7 @@ class ApiTypeExtractor(component: ComponentIndex,
               if ( tindex.fields.keySet.contains(name) )
                 tindex.fields.get(name) match {
                   case SDeclaredVariable(lvalue) =>
-                    return SLValue(info, name, mods, lvalue.getIdType, mutable)
+                    return SLValue(info, name, mods, toOption(lvalue.getIdType).map(inOwnNames(_)), mutable)
                 }
             }
           }
@@ -189,7 +214,7 @@ class ApiTypeExtractor(component: ComponentIndex,
             if ( variables.keySet.contains(name) )
               variables.get(name) match {
                 case SDeclaredVariable(vInAPI) =>
-                  return SLValue(info, name, mods, vInAPI.getIdType, mutable)
+                  return SLValue(info, name, mods, toOption(vInAPI.getIdType).map(inOwnNames(_)), mutable)
               }
           }
           v
@@ -201,13 +226,19 @@ class ApiTypeExtractor(component: ComponentIndex,
   private def paramWithoutType(p: Param) =
     p.getIdType.isNone && p.getVarargsType.isNone
 
+  /* Whether a type of the component is a type of a declaration that it stands for, as
+   * the export check compares them (ExportChecker.equalTypes). The component is as it is
+   * written here, and an api is normalized, so both are: an array type is then the
+   * library's trait in both (TypeNormalizer). */
+  private def sameType(x: Type, y: Type): Boolean =
+    ExportChecker.equalTypes(TypeNormalizer.normalize(x), TypeNormalizer.normalize(y))(globalEnv)
+
   /* Whether the component's declaration f has the parameter types of the api's fd:
-   * as many parameters, and at each one f gives a type, the same type, as the
-   * export check compares them (ExportChecker.equalTypes). */
+   * as many parameters, and at each one f gives a type, the same type. */
   private def sameParamTypes(f: FnDecl, fd: FnDecl): Boolean = {
     def same(a: Option[_], b: Option[_]) = (a, b) match {
       case (None, None) => true
-      case (Some(x: Type), Some(y: Type)) => ExportChecker.equalTypes(x, y)
+      case (Some(x: Type), Some(y: Type)) => sameType(x, y)
       case _ => false
     }
     val ps = toListFromImmutable(NodeUtil.getParams(f))
@@ -239,7 +270,7 @@ class ApiTypeExtractor(component: ComponentIndex,
   /* The parameter types of each abstract method named as f, of as many parameters
    * and without static parameters of its own, that a type of supers declares or
    * inherits, at the instance that supers gives, where each parameter other than
-   * self that f types has its type (ExportChecker.equalTypes). A method is abstract by
+   * self that f types has its type (sameType). A method is abstract by
    * its modifier, or where it has no body outside an api. A supertype that an api's
    * trait names without its api is found only among the component's own types. */
   private def implemented(f: FnDecl, supers: List[TraitType], seen: Set[String]): List[List[Option[Type]]] =
@@ -263,7 +294,7 @@ class ApiTypeExtractor(component: ComponentIndex,
             ps.zip(qs).forall {
               case (p, _) if paramWithoutType(p) || isSelf(p) => true
               case (p, Some(q)) => toOption(p.getIdType).exists {
-                case pt: Type => ExportChecker.equalTypes(pt, q)
+                case pt: Type => sameType(pt, q)
                 case _ => false
               }
               case _ => false

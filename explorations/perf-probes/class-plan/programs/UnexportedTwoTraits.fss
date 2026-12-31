@@ -1,0 +1,18 @@
+(* Two unrelated traits of one component each have a method tag() that their api does not declare; an object of another component extends both. The component answers for each by the trait's own method. *)
+component UnexportedTwoTraits
+import UnexportedTwoTraitsLib.{...}
+export Executable
+
+trait Other end
+object First extends { A, B } end
+object Later extends { Other, A, B } end
+
+run(): () = do
+    println("First: " || nameA(First) || nameB(First))
+    println("Later: " || nameA(Later) || nameB(Later))
+    assert(nameB(First), "B", "the trait listed second")
+    assert(nameA(Later) || nameB(Later), "AB", "neither trait listed first")
+    println("PASS")
+end
+
+end

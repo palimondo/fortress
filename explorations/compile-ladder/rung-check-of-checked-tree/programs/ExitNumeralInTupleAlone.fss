@@ -1,0 +1,15 @@
+(* A numeral in a pair that a label's exit gives takes its type there, also where the label's body does not end otherwise and the label is a branch of an if (inference.tex, section "The Static Arguments of a Call"; label.tex, section "Label and Exit"). *)
+component ExitNumeralInTupleAlone
+export Executable
+
+branch(b: Boolean, s: String): (String, Any) =
+  if b then (s, s) else label out exit out with ("c", 2) end out end
+
+run(): () = do
+    println("REACHED")
+    (s, n) = branch(false, "a")
+    assert(s, "c", "the pair of the exit")
+    println("PASS")
+  end
+
+end

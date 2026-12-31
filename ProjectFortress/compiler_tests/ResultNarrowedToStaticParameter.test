@@ -1,0 +1,5 @@
+# A generic object's getter and method that answer its static parameter, below a trait that declares them at Any, at Any and at ZZ32.
+tests=ResultNarrowedToStaticParameter
+link
+run
+run_out_contains=PASS

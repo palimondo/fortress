@@ -43,8 +43,8 @@ svg.tx text.t14{font-family:cmsy7;font-size:6.97px}
 <p id="p-5828e4eb" class="nb">In this chapter, we provide a high-level overview of the entire Fortress language. We present most features in this chapter through the use of examples, which should be accessible to programmers of other languages. In this chapter, unlike the rest of the specification, no attempt is made to provide complete descriptions of the various language features presented. Instead, we intend this overview to provide useful context for reading other sections of this specification, which provide rigorous definitions for what is merely introduced here.</p>
 <section class="sec" data-num="2.1" data-title="The Fortress Programming Environment">
 <h2 id="sec-programming-env" class="nb"><span class="num">2.1</span> The Fortress Programming Environment</h2>
-<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-environment">Section I.1.52</a><!--nc--></span></p>
-<p id="p-6b86665c" class="nb"><a class="xref" href="#sec-programming-env">Section 2.1</a> to <a class="xref" href="#sec-apitool">Section 2.3</a> are the Working Draft’s text, corrected where it was not true of the implementation in the revival’s repository. A sentence that did not hold is cut, or changed in the words that did not hold, and each command is one that the implementation has. <a class="xref" href="spec-changes.html#sec-revival-environment">Section I.1.52</a><!--nc--> lists the changes and keeps the Working Draft’s text whole.</p></aside>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-environment">Section I.1.57</a><!--nc--></span></p>
+<p id="p-b90bd359" class="nb"><a class="xref" href="#sec-programming-env">Section 2.1</a> to <a class="xref" href="#sec-apitool">Section 2.3</a> are the Working Draft’s text, corrected where it was not true of the implementation in the revival’s repository. A sentence that did not hold is cut, or changed in the words that did not hold, and each command is one that the implementation has. <a class="xref" href="spec-changes.html#sec-revival-environment">Section I.1.57</a><!--nc--> lists the changes and keeps the Working Draft’s text whole.</p></aside>
 <p id="p-0cb6ee5c" class="nb">Although Fortress is independent of the properties of a particular platform on which it is implemented, it is helpful for concreteness to present the programming model used in the Fortress reference implementation. In this programming model, Fortress source code is stored in files and organized in directories, and there is a text-based shell from which we can store environment variables and issue commands to execute and compile programs.</p>
 <p id="p-f09ab2d6" class="nb">A Fortress program can be processed in one of two ways:</p>
 <ul>
@@ -267,103 +267,105 @@ end</code></pre></div>
 <p id="p-539738b1" class="nb">is automatically converted into the identifier:</p>
 <p id="p-4bd3857e" class="nb"><span class="m">Λ</span></p>
 <p id="p-89e17a73" class="nb">There are also ASCII abbreviations for writing down commonly used Fortress characters. For example, ASCII identifiers for all Greek letters are converted to Greek characters (e.g., “<span class="tt">lambda</span>” becomes <span class="m">λ</span> and “<span class="tt">LAMBDA</span>” becomes <span class="m">Λ</span>). Here are some other common ASCII shorthands:</p>
-<div class="tw nb" id="t-a62db3c4" data-kind="table"><svg class="tx" data-d="14" viewBox="5.38 1.13 251.72 189.65" width="25.172em" height="18.965em" fill="currentColor"><text class='t9' x='38.26' y='8.37'>BY</text>
+<div class="tw nb" id="t-774ebf73" data-kind="table"><svg class="tx" data-d="14" viewBox="5.38 1.13 240.96 189.65" width="24.096em" height="18.965em" fill="currentColor"><text class='t9' x='38.26' y='8.37'>BY</text>
 <text class='t10' x='60.97' y='8.37'>becomes</text>
 <text class='t6' x='107.23' y='8.37'>×</text>
-<text class='t9' x='161.98' y='8.37'>TIMES</text>
-<text class='t10' x='200.83' y='8.37'>becomes</text>
-<text class='t6' x='247.09' y='8.37'>×</text>
+<text class='t9' x='151.22' y='8.37'>TIMES</text>
+<text class='t10' x='190.07' y='8.37'>becomes</text>
+<text class='t6' x='236.33' y='8.37'>×</text>
 <text class='t9' x='32.88' y='20.32'>DOT</text>
 <text class='t10' x='60.97' y='20.32'>becomes</text>
 <text class='t6' x='108.89' y='20.32'>·</text>
-<text class='t9' x='161.98' y='20.32'>CROSS</text>
-<text class='t10' x='200.83' y='20.32'>becomes</text>
-<text class='t6' x='247.09' y='20.32'>×</text>
+<text class='t9' x='151.22' y='20.32'>CROSS</text>
+<text class='t10' x='190.07' y='20.32'>becomes</text>
+<text class='t6' x='236.33' y='20.32'>×</text>
 <text class='t9' x='32.88' y='32.28'>CUP</text>
 <text class='t10' x='60.97' y='32.28'>becomes</text>
 <text class='t6' x='107.23' y='32.28'>∪</text>
-<text class='t9' x='172.74' y='32.28'>CAP</text>
-<text class='t10' x='200.83' y='32.28'>becomes</text>
-<text class='t6' x='247.09' y='32.28'>∩</text>
+<text class='t9' x='161.98' y='32.28'>CAP</text>
+<text class='t10' x='190.07' y='32.28'>becomes</text>
+<text class='t6' x='236.33' y='32.28'>∩</text>
 <text class='t9' x='16.74' y='44.23'>BOTTOM</text>
 <text class='t10' x='60.97' y='44.23'>becomes</text>
 <text class='t6' x='107.23' y='44.23'>⊥</text>
-<text class='t9' x='172.74' y='44.23'>TOP</text>
-<text class='t10' x='200.83' y='44.23'>becomes</text>
-<text class='t6' x='247.09' y='44.23'></text>
+<text class='t9' x='161.98' y='44.23'>TOP</text>
+<text class='t10' x='190.07' y='44.23'>becomes</text>
+<text class='t6' x='236.33' y='44.23'></text>
 <text class='t9' x='32.88' y='56.19'>SUM</text>
 <text class='t10' x='60.97' y='56.19'>becomes</text>
 <text class='t11' x='107.23' y='48.72'></text>
-<text class='t9' x='167.36' y='56.19'>PROD</text>
-<text class='t10' x='200.83' y='56.19'>becomes</text>
-<text class='t11' x='247.09' y='48.72'></text>
+<text class='t9' x='156.6' y='56.19'>PROD</text>
+<text class='t10' x='190.07' y='56.19'>becomes</text>
+<text class='t11' x='236.33' y='48.72'></text>
 <text class='t9' x='5.98' y='68.14'>INTEGRAL</text>
 <text class='t10' x='60.97' y='68.14'>becomes</text>
 <text class='t11' x='107.23' y='60.12'></text>
-<text class='t9' x='145.84' y='68.14'>EMPTYSET</text>
-<text class='t10' x='200.83' y='68.14'>becomes</text>
-<text class='t6' x='247.09' y='68.14'>∅</text>
+<text class='t9' x='135.08' y='68.14'>EMPTYSET</text>
+<text class='t10' x='190.07' y='68.14'>becomes</text>
+<text class='t6' x='236.33' y='68.14'>∅</text>
 <text class='t9' x='16.74' y='80.1'>SUBSET</text>
 <text class='t10' x='60.97' y='80.1'>becomes</text>
 <text class='t6' x='107.23' y='80.1'>⊂</text>
-<text class='t9' x='140.46' y='80.1'>NOTSUBSET</text>
-<text class='t10' x='200.83' y='80.1'>becomes</text>
-<text class='t6' x='247.09' y='80.1'>⊂</text><path class='nw' transform='translate(247.09 80.10) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
+<text class='t9' x='140.46' y='80.1'>NSUBSET</text>
+<text class='t10' x='190.07' y='80.1'>becomes</text>
+<text class='t6' x='236.33' y='80.1'>⊂</text><path class='nw' transform='translate(236.33 80.10) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t9' x='5.98' y='92.05'>SUBSETEQ</text>
 <text class='t10' x='60.97' y='92.05'>becomes</text>
 <text class='t6' x='107.23' y='92.05'>⊆</text>
-<text class='t9' x='129.7' y='92.05'>NOTSUBSETEQ</text>
-<text class='t10' x='200.83' y='92.05'>becomes</text>
-<text class='t6' x='247.09' y='92.05'>⊆</text><path class='nw' transform='translate(247.09 92.05) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
+<text class='t9' x='129.7' y='92.05'>NSUBSETEQ</text>
+<text class='t10' x='190.07' y='92.05'>becomes</text>
+<text class='t6' x='236.33' y='92.05'>⊆</text><path class='nw' transform='translate(236.33 92.05) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t9' x='22.12' y='104.01'>EQUIV</text>
 <text class='t10' x='60.97' y='104.01'>becomes</text>
 <text class='t6' x='107.23' y='104.01'>≡</text>
-<text class='t9' x='145.84' y='104.01'>NOTEQUIV</text>
-<text class='t10' x='200.83' y='104.01'>becomes</text>
-<text class='t6' x='247.09' y='104.01'>≡</text><path class='nw' transform='translate(247.09 104.01) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
+<text class='t9' x='156.6' y='104.01'>NEQV</text>
+<text class='t10' x='190.07' y='104.01'>becomes</text>
+<text class='t6' x='236.33' y='104.01'>≡</text><path class='nw' transform='translate(236.33 104.01) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t9' x='38.26' y='115.97'>IN</text>
 <text class='t10' x='60.97' y='115.97'>becomes</text>
 <text class='t6' x='107.23' y='115.97'>∈</text>
-<text class='t9' x='161.98' y='115.97'>NOTIN</text>
-<text class='t10' x='200.83' y='115.97'>becomes</text>
-<text class='t6' x='247.09' y='115.97'>∈</text><path class='nw' transform='translate(247.09 115.97) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
+<text class='t9' x='151.22' y='115.97'>NOTIN</text>
+<text class='t10' x='190.07' y='115.97'>becomes</text>
+<text class='t6' x='236.33' y='115.97'>∈</text><path class='nw' transform='translate(236.33 115.97) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
 <text class='t9' x='38.26' y='127.92'>LT</text>
 <text class='t10' x='60.97' y='127.92'>becomes</text>
 <text class='t5' x='107.23' y='127.92'>&lt;</text>
-<text class='t9' x='178.12' y='127.92'>LE</text>
-<text class='t10' x='200.83' y='127.92'>becomes</text>
-<text class='t6' x='247.09' y='127.92'>≤</text>
+<text class='t9' x='167.36' y='127.92'>LE</text>
+<text class='t10' x='190.07' y='127.92'>becomes</text>
+<text class='t6' x='236.33' y='127.92'>≤</text>
 <text class='t9' x='38.26' y='139.88'>GT</text>
 <text class='t10' x='60.97' y='139.88'>becomes</text>
 <text class='t5' x='107.23' y='139.88'>></text>
-<text class='t9' x='178.12' y='139.88'>GE</text>
-<text class='t10' x='200.83' y='139.88'>becomes</text>
-<text class='t6' x='247.09' y='139.88'>≥</text>
+<text class='t9' x='167.36' y='139.88'>GE</text>
+<text class='t10' x='190.07' y='139.88'>becomes</text>
+<text class='t6' x='236.33' y='139.88'>≥</text>
 <text class='t9' x='38.26' y='151.83'>EQ</text>
 <text class='t10' x='60.97' y='151.83'>becomes</text>
 <text class='t1' x='107.23' y='151.83'>=</text>
-<text class='t9' x='178.12' y='151.83'>NE</text>
-<text class='t10' x='200.83' y='151.83'>becomes</text>
-<path class='nw' transform='translate(247.09 151.83) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
-<text class='t1' x='247.09' y='151.83'>=</text>
+<text class='t9' x='167.36' y='151.83'>NE</text>
+<text class='t10' x='190.07' y='151.83'>becomes</text>
+<path class='nw' transform='translate(236.33 151.83) scale(0.00973 -0.00973)' d='M645 693 185 -201Q178 -222 163 -221Q142 -217 142 -201Q140 -200 151 -181L610 713Q617 734 633 733Q643 732 648.0 725.5Q653 719 653 713Q655 712 645 693Z'/>
+<text class='t1' x='236.33' y='151.83'>=</text>
 <text class='t9' x='32.88' y='163.79'>AND</text>
 <text class='t10' x='60.97' y='163.79'>becomes</text>
 <text class='t6' x='107.23' y='163.79'>∧</text>
-<text class='t9' x='178.12' y='163.79'>OR</text>
-<text class='t10' x='200.83' y='163.79'>becomes</text>
-<text class='t6' x='247.09' y='163.79'>∨</text>
+<text class='t9' x='167.36' y='163.79'>OR</text>
+<text class='t10' x='190.07' y='163.79'>becomes</text>
+<text class='t6' x='236.33' y='163.79'>∨</text>
 <text class='t9' x='32.88' y='175.74'>NOT</text>
 <text class='t10' x='60.97' y='175.74'>becomes</text>
 <text class='t6' x='107.23' y='175.74'>¬</text>
-<text class='t9' x='172.74' y='175.74'>XOR</text>
-<text class='t10' x='200.83' y='175.74'>becomes</text>
-<text class='t6' x='247.09' y='175.74'>⊕</text>
+<text class='t9' x='161.98' y='175.74'>XOR</text>
+<text class='t10' x='190.07' y='175.74'>becomes</text>
+<text class='t6' x='236.33' y='175.74'>⊕</text>
 <text class='t9' x='32.88' y='187.7'>INF</text>
 <text class='t10' x='60.97' y='187.7'>becomes</text>
 <text class='t6' x='107.23' y='187.7'>∞</text>
-<text class='t9' x='167.36' y='187.7'>SQRT</text>
-<text class='t10' x='200.83' y='187.7'>becomes</text>
-<text class='t6' x='247.09' y='180.62'>√</text></svg></div>
+<text class='t9' x='156.6' y='187.7'>SQRT</text>
+<text class='t10' x='190.07' y='187.7'>becomes</text>
+<text class='t6' x='236.33' y='180.62'>√</text></svg></div>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-overview-shorthands">Section I.1.59</a><!--nc--></span></p>
+<p id="p-dc2c4363" class="nb">The table named the shorthands of <span class="m">⊄</span>, <span class="m">⊈</span> and <span class="m">≢</span> <span class="tt">NOTSUBSET</span>, <span class="tt">NOTSUBSETEQ</span> and <span class="tt">NOTEQUIV</span>, names that <a class="xref" href="operator-precedence.html">Appendix F</a><!--nc-->, where <a class="xref" href="ascii-unicode.html">Appendix E</a><!--nc--> places the short names of operators, does not give. It now gives that appendix’s names, <span class="tt">NSUBSET</span>, <span class="tt">NSUBSETEQ</span> and <span class="tt">NEQV</span>; <a class="xref" href="spec-changes.html#sec-revival-overview-shorthands">Section I.1.59</a><!--nc--> gives the reason.</p></aside>
 <p id="p-55d4536b" class="nb">A comprehensive description of ASCII conversion is provided in <a class="xref" href="ascii-unicode.html">Appendix E</a><!--nc-->.</p>
 </section>
 <section class="sec" data-num="2.5" data-title="Some Common Types in Fortress">
@@ -1161,7 +1163,7 @@ end</code></pre></div>
 <section class="sec" data-num="2.15" data-title="Objects and Traits">
 <h2 id="sec-overview-objects-traits" class="nb"><span class="num">2.15</span> Objects and Traits</h2>
 <p id="p-5025a777" class="nb">A great deal of programming can be done simply through the use of functions, top-level variables, and standard types. However, Fortress also includes a trait and object system for defining new types, as well as objects that belong to them. Traits in Fortress exist in a multiple inheritance hierarchy rooted at the traits <span class="m"><span class="ty">Object</span></span> and <span class="m"><span class="ty">Index</span></span>.</p>
-<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-index">Section I.1.44</a><!--nc--></span></p>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-index">Section I.1.47</a><!--nc--></span></p>
 <p id="p-ef7fcce4" class="nb">The Working Draft of February 2011 rooted the hierarchy at <span class="m"><span class="ty">Object</span></span>; <span class="m"><span class="ty">Index</span></span>, which the revival adds to the library, extends only <span class="m"><span class="ty">Any</span></span> (<a class="xref" href="traits.html#sec-trait-decls">Section 10.1</a><!--nc-->).</p></aside>
 <p id="p-fa267a07" class="nb">A trait declaration includes a set of method declarations, some of which may be abstract. For example, here is a declaration of a simple trait named <span class="m"><span class="ty">Moving</span></span>:</p>
 <a id="movingDim"></a><div class="fx nb both" id="c-c38ec1e8" data-kind="code" data-example="Overview.Moving"><div class="fx-r"><svg class="tx" data-d="57" viewBox="-0.60 11.26 189.47 70.42" width="18.947em" height="7.042em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>

@@ -1,0 +1,18 @@
+(* The conversion's count after a block that throws is 0 for 1, under walk and compiled: from the review of climb batch 45, section 1.2. *)
+component FillFirst
+import FillApi.{...}
+export Executable
+run(): () = do
+  try
+    atomic do
+      println(made().s)
+      throw Boom
+    end
+  catch e
+    Boom => println("caught")
+  end
+  println("fills after " || fills())
+  println(made().s)
+  println("fills at the end " || fills())
+end
+end

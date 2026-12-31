@@ -24,7 +24,7 @@
 /default_repository/caches/syntax_cache/
 # ... and the top-level cache index the repository writes alongside them
 /default_repository/caches/global.map
-# ... and the stamp of the implementation the caches belong to (build.xml, checkCaches)
+# ... and the stamp that builds left there while they emptied the caches; none writes it now (build.xml, "The caches and the implementation")
 /default_repository/caches/implementation.stamp
 # ... and the caches of the compiled path where FORTRESS_LIBRARY=one selects the one library (ProjectProperties.CACHES)
 /default_repository/caches-one/

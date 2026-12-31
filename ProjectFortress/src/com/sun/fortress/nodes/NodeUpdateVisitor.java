@@ -321,9 +321,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
     }
 
-    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
-        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloading() == overloading_result) return that;
+        else return new FieldRef(info_result, obj_result, field_result, overloading_result);
     }
 
     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
@@ -354,6 +354,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_RewriteFnAppOnly(_RewriteFnApp that, ExprInfo info_result, Expr function_result, Expr argument_result) {
         if (that.getInfo() == info_result && that.getFunction() == function_result && that.getArgument() == argument_result) return that;
         else return new _RewriteFnApp(info_result, function_result, argument_result);
+    }
+
+    public Node forNativeOperationOnly(NativeOperation that, ExprInfo info_result, List<Expr> args_result, Option<NativeHelper> helper_result) {
+        if (that.getInfo() == info_result && that.getArgs() == args_result && that.getHelper() == helper_result) return that;
+        else return new NativeOperation(info_result, that.getText(), args_result, helper_result);
     }
 
     public Node forOpExprOnly(OpExpr that, ExprInfo info_result, FunctionalRef op_result, List<Expr> args_result) {
@@ -391,9 +396,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new UnionCoercionInvocation(info_result, toType_result, arg_result, fromTypes_result, fromCoercions_result);
     }
 
-    public Node forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result) return that;
-        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+    public Node forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result) return that;
+        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public Node forMathPrimaryOnly(MathPrimary that, ExprInfo info_result, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result) {
@@ -809,6 +814,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node forOverloadingOnly(Overloading that, ASTNodeInfo info_result, IdOrOp unambiguousName_result, IdOrOp originalName_result, Option<ArrowType> type_result, Option<ArrowType> schema_result) {
         if (that.getInfo() == info_result && that.getUnambiguousName() == unambiguousName_result && that.getOriginalName() == originalName_result && that.getType() == type_result && that.getSchema() == schema_result) return that;
         else return new Overloading(info_result, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+    public Node forNativeHelperOnly(NativeHelper that, ASTNodeInfo info_result, List<Type> domain_result, Type range_result) {
+        if (that.getInfo() == info_result && that.getDomain() == domain_result && that.getRange() == range_result) return that;
+        else return new NativeHelper(info_result, that.getJavaClass(), that.getMethod(), that.getDescriptor(), domain_result, range_result);
     }
 
     public Node forNonterminalHeaderOnly(NonterminalHeader that, ASTNodeInfo info_result, Id name_result, List<NonterminalParameter> params_result, List<StaticParam> staticParams_result, Option<Type> paramType_result, Option<WhereClause> whereClause_result) {
@@ -1464,9 +1474,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new _SyntaxTransformationVarRef(varId_result, staticArgs_result, that.getLexicalDepth(), info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
-    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Type> overloadingType_result, ExprInfo info_result) {
-        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result && that.getInfo() == info_result) return that;
-        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloadingType_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    public Node for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, Expr obj_result, Id field_result, Option<Overloading> overloading_result, ExprInfo info_result) {
+        if (that.getObj() == obj_result && that.getField() == field_result && that.getOverloading() == overloading_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationFieldRef(obj_result, field_result, overloading_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Node for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
@@ -1502,6 +1512,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, Expr function_result, Expr argument_result, ExprInfo info_result) {
         if (that.getFunction() == function_result && that.getArgument() == argument_result && that.getInfo() == info_result) return that;
         else return new _SyntaxTransformation_RewriteFnApp(function_result, argument_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    }
+
+    public Node for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<Expr> args_result, Option<NativeHelper> helper_result, ExprInfo info_result) {
+        if (that.getArgs() == args_result && that.getHelper() == helper_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationNativeOperation(that.getText(), args_result, helper_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Node for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, FunctionalRef op_result, List<Expr> args_result, ExprInfo info_result) {
@@ -1544,9 +1559,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new _SyntaxTransformationUnionCoercionInvocation(toType_result, arg_result, fromTypes_result, fromCoercions_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
-    public Node for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result, ExprInfo info_result) {
-        if (that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result && that.getInfo() == info_result) return that;
-        else return new _SyntaxTransformationMethodInvocation(obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    public Node for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result, ExprInfo info_result) {
+        if (that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationMethodInvocation(obj_result, method_result, staticArgs_result, arg_result, overloading_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Node for_SyntaxTransformationMathPrimaryOnly(_SyntaxTransformationMathPrimary that, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result, ExprInfo info_result) {
@@ -2082,6 +2097,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that, IdOrOp unambiguousName_result, IdOrOp originalName_result, Option<ArrowType> type_result, Option<ArrowType> schema_result, ASTNodeInfo info_result) {
         if (that.getUnambiguousName() == unambiguousName_result && that.getOriginalName() == originalName_result && that.getType() == type_result && that.getSchema() == schema_result && that.getInfo() == info_result) return that;
         else return new _SyntaxTransformationOverloading(unambiguousName_result, originalName_result, type_result, schema_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
+    }
+
+    public Node for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that, List<Type> domain_result, Type range_result, ASTNodeInfo info_result) {
+        if (that.getDomain() == domain_result && that.getRange() == range_result && that.getInfo() == info_result) return that;
+        else return new _SyntaxTransformationNativeHelper(that.getJavaClass(), that.getMethod(), that.getDescriptor(), domain_result, range_result, info_result, that.getVariables(), that.getSyntaxParameters(), that.getSyntaxTransformer());
     }
 
     public Node for_SyntaxTransformationNonterminalHeaderOnly(_SyntaxTransformationNonterminalHeader that, Id name_result, List<NonterminalParameter> params_result, List<StaticParam> staticParams_result, Option<Type> paramType_result, Option<WhereClause> whereClause_result, ASTNodeInfo info_result) {
@@ -2624,6 +2644,10 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         return that;
     }
 
+    public Node for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
+        return that;
+    }
+
     public Node for_EllipsesOpExprOnly(_EllipsesOpExpr that) {
         return that;
     }
@@ -3085,6 +3109,10 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
     public Node for_EllipsesOverloadingOnly(_EllipsesOverloading that) {
+        return that;
+    }
+
+    public Node for_EllipsesNativeHelperOnly(_EllipsesNativeHelper that) {
         return that;
     }
 
@@ -3673,6 +3701,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new TemplateGap_RewriteFnApp(info_result, gapId_result, templateParams_result);
     }
 
+    public Node forTemplateGapNativeOperationOnly(TemplateGapNativeOperation that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
+        if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
+        else return new TemplateGapNativeOperation(info_result, gapId_result, templateParams_result);
+    }
+
     public Node forTemplateGapOpExprOnly(TemplateGapOpExpr that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
         if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
         else return new TemplateGapOpExpr(info_result, gapId_result, templateParams_result);
@@ -4251,6 +4284,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node forTemplateGapOverloadingOnly(TemplateGapOverloading that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
         if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
         else return new TemplateGapOverloading(info_result, gapId_result, templateParams_result);
+    }
+
+    public Node forTemplateGapNativeHelperOnly(TemplateGapNativeHelper that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
+        if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
+        else return new TemplateGapNativeHelper(info_result, gapId_result, templateParams_result);
     }
 
     public Node forTemplateGapNonterminalHeaderOnly(TemplateGapNonterminalHeader that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
@@ -4936,8 +4974,8 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forFieldRefOnly(that, info_result, obj_result, field_result, overloading_result);
     }
 
 
@@ -4996,6 +5034,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         Expr function_result = (Expr) recur(that.getFunction());
         Expr argument_result = (Expr) recur(that.getArgument());
         return for_RewriteFnAppOnly(that, info_result, function_result, argument_result);
+    }
+
+
+    public Node forNativeOperation(NativeOperation that) {
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        return forNativeOperationOnly(that, info_result, args_result, helper_result);
     }
 
 
@@ -5069,9 +5115,8 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         IdOrOp method_result = (IdOrOp) recur(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = (Expr) recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
-        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
 
@@ -5723,6 +5768,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         Option<ArrowType> type_result = recurOnOptionOfArrowType(that.getType());
         Option<ArrowType> schema_result = recurOnOptionOfArrowType(that.getSchema());
         return forOverloadingOnly(that, info_result, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+
+    public Node forNativeHelper(NativeHelper that) {
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        List<Type> domain_result = recurOnListOfType(that.getDomain());
+        Type range_result = (Type) recur(that.getRange());
+        return forNativeHelperOnly(that, info_result, domain_result, range_result);
     }
 
 
@@ -6712,9 +6765,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result, info_result);
+        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloading_result, info_result);
     }
 
 
@@ -6786,6 +6839,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         Expr argument_result = (Expr) recur(that.getArgument());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         return for_SyntaxTransformation_RewriteFnAppOnly(that, function_result, argument_result, info_result);
+    }
+
+
+    public Node for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        return for_SyntaxTransformationNativeOperationOnly(that, args_result, helper_result, info_result);
     }
 
 
@@ -6866,10 +6927,9 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         IdOrOp method_result = (IdOrOp) recur(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = (Expr) recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
-        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result, info_result);
+        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloading_result, info_result);
     }
 
 
@@ -7680,6 +7740,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        List<Type> domain_result = recurOnListOfType(that.getDomain());
+        Type range_result = (Type) recur(that.getRange());
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        return for_SyntaxTransformationNativeHelperOnly(that, domain_result, range_result, info_result);
+    }
+
+
     public Node for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
         Id name_result = (Id) recur(that.getName());
         List<NonterminalParameter> params_result = recurOnListOfNonterminalParameter(that.getParams());
@@ -8379,6 +8447,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return for_EllipsesNativeOperationOnly(that);
+    }
+
+
     public Node for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return for_EllipsesOpExprOnly(that);
     }
@@ -8956,6 +9029,11 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
 
     public Node for_EllipsesOverloading(_EllipsesOverloading that) {
         return for_EllipsesOverloadingOnly(that);
+    }
+
+
+    public Node for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
+        return for_EllipsesNativeHelperOnly(that);
     }
 
 
@@ -9836,6 +9914,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         Id gapId_result = (Id) recur(that.getGapId());
         List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
         return forTemplateGap_RewriteFnAppOnly(that, info_result, gapId_result, templateParams_result);
+    }
+
+
+    public Node forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        Id gapId_result = (Id) recur(that.getGapId());
+        List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
+        return forTemplateGapNativeOperationOnly(that, info_result, gapId_result, templateParams_result);
     }
 
 
@@ -10767,6 +10853,14 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        Id gapId_result = (Id) recur(that.getGapId());
+        List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
+        return forTemplateGapNativeHelperOnly(that, info_result, gapId_result, templateParams_result);
+    }
+
+
     public Node forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {
         ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
         Id gapId_result = (Id) recur(that.getGapId());
@@ -11527,6 +11621,15 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
         }
     }
 
+    public Option<Overloading> recurOnOptionOfOverloading(Option<Overloading> that) {
+        if (that.isNone()) { return that; }
+        else {
+            Overloading original = that.unwrap();
+            Overloading updated = (Overloading) recur(original);
+            return (original == updated) ? that : Option.<Overloading>some(updated);
+        }
+    }
+
     public List<Overloading> recurOnListOfOverloading(List<Overloading> that) {
         java.util.ArrayList<Overloading> accum = new java.util.ArrayList<Overloading>();
         boolean unchanged = true;
@@ -11536,6 +11639,15 @@ public abstract class NodeUpdateVisitor extends NodeVisitorLambda<Node> {
             accum.add(update_elt);
         }
         return unchanged ? that : accum;
+    }
+
+    public Option<NativeHelper> recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (that.isNone()) { return that; }
+        else {
+            NativeHelper original = that.unwrap();
+            NativeHelper updated = (NativeHelper) recur(original);
+            return (original == updated) ? that : Option.<NativeHelper>some(updated);
+        }
     }
 
     public List<Link> recurOnListOfLink(List<Link> that) {

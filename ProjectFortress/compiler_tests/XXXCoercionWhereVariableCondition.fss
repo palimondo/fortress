@@ -1,0 +1,18 @@
+(* A coercion applies where its size condition holds at the value that the argument's type fixes for the where-clause variable, as a function under the same clause does: n = 1 here. *)
+component XXXCoercionWhereVariableCondition
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+
+value object Word(bits: ZZ32)
+  coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n >= 1 } = Word(5)
+end
+
+run(): () = do
+  w: Word = O
+  assert(w.bits, 5, "trait-parameters.tex, section \"Where Clauses\": the coercion's condition n >= 1 holds at n = 1")
+  println("PASS")
+end
+
+end

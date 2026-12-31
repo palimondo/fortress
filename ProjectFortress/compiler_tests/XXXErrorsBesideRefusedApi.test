@@ -1,0 +1,36 @@
+# The api's five errors and the component's five of its own, without those of sum, called, sized and taken.
+tests=ErrorsBesideRefusedApi
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/ErrorsBesideRefusedApi.fss:14:23-18:2:\n\
+\    Function body has type String, but declared return type is ZZ32.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefusedApi.fss:19:28-34:\n\
+\    Function body has type ZZ32, but declared return type is String.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefusedApi.fss:22:25:\n\
+\    Could not check call to operator ODOT\n\
+\    - (Crate, ZZ32)->Crate is not applicable to an argument of type (Crate, String).\n\
+\    - (RefusedApi.Vec, RefusedApi.Frame[\\String\\])->RefusedApi.Vec is not applicable to an argument of type (Crate, String).\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefusedApi.fss:23:26:\n\
+\    Could not check call to operator OTIMES\n\
+\    - (Crate, ZZ32)->Crate is not applicable to an argument of type (Crate, String).\n\
+\    - (RefusedApi.Way, RefusedApi.Way)->RefusedApi.Way is not applicable to an argument of type (Crate, String).\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefusedApi.fss:26:15-20:\n\
+\    Could not check call to function take\n\
+\    - RefusedApi.Way->ZZ32 is not applicable to an argument of type NaturalNumeral[\\1,10,3\\].\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:8:10-22:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:10:27-39:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:11:13-25:\n\
+\    Ill-formed type: RefusedApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:13:19-32:\n\
+\    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+${STATIC_TESTS_DIR}/RefusedApi.fsi:17:17-30:\n\
+\    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+File ErrorsBesideRefusedApi.fss has 10 errors.\n

@@ -1,0 +1,252 @@
+{
+ "batch": "34",
+ "theme": {
+  "theme": "Five obstacles between the one library and a first compiled program that uses it",
+  "aim": "The head of the project had chosen as the next goal the first program that runs compiled against the one library, tested in the full check before landing. A rehearsal had shown what stops it, and this batch was to remove five of those obstacles, each with its own test, so that batch 34b could make that program run.",
+  "came": "All five changes landed. The code generator now compiles three forms it got wrong or refused, among them the calls that kept the library's `String` from compiling; the checker refuses a getter whose type is wider than the inherited one; and walk no longer needs a special line in the library to get strings ready. By the project's measure, the declarations of the one library that the code generator refuses fell from 2 to 0, but no program runs compiled against that library yet.",
+  "left": "The one library still could not be compiled whole, because its built-in types, such as numbers and strings, had no Java classes of its own to hold their values; batch 34b was to make them and run `Hello`, while array programs wait for two further faults.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-34.md",
+  "record": "explorations/compile-ladder/climb-batch-34/RECORD.md",
+  "review": "explorations/reviews/batch-34-review.md"
+ },
+ "units": [
+  {
+   "unit": "34/L",
+   "title": "A variable read on a path that never set it",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-20",
+   "commits": ["42c9f707d2"],
+   "subject": "The code generator keeps a local variable's binding in its declaration's body only, so a closure after an if arm captures no unset slot of the arm",
+   "slug": "rung-label-local-verify",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:415",
+    "report": "explorations/compile-ladder/rung-label-local-verify/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34/RECORD.md:127", "explorations/compile-ladder/climb-batch-34/RECORD.md:268"]
+   },
+   "rows": [1078],
+   "decisions": [],
+   "over": {"76b21f4981": 1},
+   "files": {"ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [6, 6, {"forLocalVarDecl": 12}]},
+   "tests": ["BlockBindingScopeCompiled"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled closures and tasks no longer capture a local variable of an ended block",
+     "since": "`f(k: ZZ32): ZZ32 = do if k > 0 then r: ZZ32 = k + 1; println(r) end; g(): ZZ32 = do r: ZZ32 = 2; r end; g() end` now runs compiled; before, `g` also captured the `r` of the ended `if` arm, and the program died with `VerifyError` as its class loaded. The same could happen after a nested `do` block or an initializer's block (there with `ClassCastException`, if a later variable had reused the slot), and to a function expression or a parallel task; a numeral in its body was enough if the ended variable was called `r`, a name that the numeral's conversion uses internally. The one library's `simplestRationalBetween` failed in this way and stopped every program compiled against that library, but the sources show `Hello` running with it only in a trial copy with further patches.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forLocalVarDecl"]}, {"file": "BlockBindingScopeCompiled", "in": []}],
+     "topics": ["variables", "functions and closures", "JVM classes"],
+     "rows": [1078],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "34/P",
+   "title": "An assumption at some arguments of a call",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-20",
+   "commits": ["bd933455e3"],
+   "subject": "The code generator compiles a call of an overloaded function with a type assumption at some of its dispatched arguments, dispatching on the others' run-time types",
+   "slug": "rung-partial-assumption",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:440",
+    "report": "explorations/compile-ladder/rung-partial-assumption/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34/RECORD.md:117", "explorations/compile-ladder/climb-batch-34/RECORD.md:264"]
+   },
+   "rows": [818],
+   "decisions": [157],
+   "over": {"8caa399e85": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [78, 3, {"partiallyAssumedCall": 42, "topLevelOverloadSet": 12, "assumedArgumentsCall": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [70, 1, {"membersUnderAssumptions": 18, "generateDispatchAmong": 12, "membersAtOrBelow": 8, "memberWithSignature": 6, "getOtherKeys": 2}]
+   },
+   "tests": [
+    "AsIfPartialCallCompiled",
+    "AsIfPartialDispatchCompiled",
+    "XXXAsIfPartialCallCompiled",
+    "XXXAsIfPartialDottedArgCompiled",
+    "XXXAsIfPartialGenericCompiled",
+    "XXXAsIfPartialMethodCompiled",
+    "XXXAsIfPartialReceiverCompiled",
+    "XXXAsIfPartialWithFunctionalMethodCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled path runs overloaded calls with `asif` on only some arguments",
+     "since": "With `object Leaf(k: ZZ32) extends Named`, `pair(x: Named, y: Named)`, `pair(x: Named, y: Leaf)`, `a = Leaf(1)` and `n: Named = Leaf(2)`, the call `pair(a asif Named, n)` now compiles and runs the second `pair`, chosen by the run-time type of `n`, as in walk. Before, the code generator refused an overloaded call unless `asif` stood at all or none of the arguments that decide the choice; the one library's `String` has such calls and did not compile because of them. This holds for overloaded functions and operators of the component being compiled; with `asif` at only some arguments, it still refuses calls of functional methods, dotted calls whose method must still be chosen by the arguments without `asif`, calls that a generic declaration could take (now with a message of its own), and calls where `asif` rules out some declarations and a functional method is among several left.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["partiallyAssumedCall", "assumedArgumentsCall", "topLevelOverloadSet"]},
+      {"file": "OverloadSet.java", "in": ["membersUnderAssumptions", "generateDispatchAmong", "membersAtOrBelow", "memberWithSignature"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "34/T",
+   "title": "A generic method on a value of a type parameter",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-20",
+   "commits": ["8e4cc0c16d"],
+   "subject": "The code generator compiles a generic method called on a receiver typed by a type variable, reading the receiver at the variable's bound that owns the method",
+   "slug": "rung-type-variable-receiver",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:465",
+    "report": "explorations/compile-ladder/rung-type-variable-receiver/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34/RECORD.md:105", "explorations/compile-ladder/climb-batch-34/RECORD.md:260"]
+   },
+   "rows": [1076],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [38, 2, {"typeVariableMethodOwner": 13, "whereClauseBodyCodeGen": 6, "forMethodInvocation": 6, "generateTraitDefaultMethod": 2, "generateFunctionalBody": 2}]
+   },
+   "tests": ["TypeVariableReceiverGenericMethod", "XXXMethodThroughTypeVariableBound"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled code runs generic method calls on receivers typed by type variables",
+     "since": "With `trait Gen m[\\T\\](y: T): ZZ32 end`, a function `f[\\F extends Gen\\](x: F): ZZ32 = x.m[\\ZZ32\\](3)` compiles and runs the `m` of the object passed in, as under walk; before, the code generator crashed with a ClassCastException, as it did at such a call in the one library's `__bigOperator2`. The bound may declare or inherit `m`, be one of several, or stand in a `where` clause, also in a method's clause about a static parameter of its trait or object. Calls of methods without static parameters are compiled as before, and the checker still refuses the form where the bound is itself a type variable.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["forMethodInvocation", "typeVariableMethodOwner", "whereClauseBodyCodeGen", "generateTraitDefaultMethod", "generateFunctionalBody"]},
+      {"file": "TypeVariableReceiverGenericMethod", "in": []}
+     ],
+     "topics": ["static parameters", "traits and objects", "where clauses"],
+     "rows": [1076],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "34/G",
+   "title": "NN32's two getters",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-20",
+   "commits": ["51d6c49eb8"],
+   "subject": "The compiled checker refuses a getter that widens the return type of the getter it keeps from being inherited, and the library's getters answer the inherited types, NN32's zero and one at NN32 among them",
+   "slug": "rung-widening-getter",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:489",
+    "report": "explorations/compile-ladder/rung-widening-getter/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34/RECORD.md:136", "explorations/compile-ladder/climb-batch-34/RECORD.md:272"]
+   },
+   "rows": [993],
+   "decisions": [146, 148, 157],
+   "over": {"3be1fecd7f": 8, "631fb867e3": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [28, 3, {"OverloadingChecker": 12, "getterArrow": 12, "isGetter": 5, "checkOverridingReturnType": 1, "arrow": 1}],
+    "Library/RangeInternals.fss": [8, 8, {"indexValuePairs": 16}],
+    "Library/List.fss": [7, 7, {"extractLeft": 6, "extractRight": 6, "indexValuePairs": 2}],
+    "Library/RangeInternals.fsi": [4, 4, {"indexValuePairs": 8}],
+    "Library/FortressLibrary.fss": [2, 2, {"reverse": 2, "bounds": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [2, 2, {"zero": 2, "one": 2}],
+    "Specification/appendices/changes.tex": [4, 0, {"The type of \\KWD{self": 4}]
+   },
+   "tests": ["RangeBodiesWalk", "SelfTypedGetterNarrowedReturn", "XXXGetterReturnTypeNotSubtype", "XXXInferredGetterReturnTypeNotSubtype", "XXXSelfTypedMethodNarrowedReturn"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled checker refuses a getter that widens an inherited getter's return type",
+     "since": "Below `trait Tz[\\I extends Tz[\\I\\]\\] getter zero(): I end`, an `object Oz extends Tz[\\Oz\\]` with `getter zero(): Number` is now a type error; before, the checker passed it and the code generator stopped with 'apparently malformed overload set not rejected'. A getter without a declared return type is checked too: `getter g() = \"s\"` below an inherited `getter g(): ZZ32` compiled before and then failed with VerifyError. A getter is compared only with an inherited getter, not with a method; `fortress typecheck` still passes such a getter in an object expression, and walk does not check this.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["getters and fields", "traits and objects", "overloading and dispatch"],
+     "rows": [993],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["checkOverridingReturnType", "getterArrow", "isGetter"]},
+      {"file": "XXXGetterReturnTypeNotSubtype", "in": []},
+      {"file": "XXXInferredGetterReturnTypeNotSubtype", "in": []}
+     ]
+    },
+    {
+     "short": "Library getters of NN32, ArrayList and others declare their inherited return types",
+     "since": "In the one library, `NN32`'s `zero` and `one` answer `NN32`, not `Number`; `ArrayList`'s `extractLeft` and `extractRight` name `List`, not `ArrayList`, inside their `Maybe`; `ArrayList.indexValuePairs`, `SimpleMappedIndexed.bounds` and `VoidReduction.reverse` declare narrower types. Before, the checker let the old types pass, and the code generator stopped `FortressBuiltin` at `NN32`'s two getters; the checker now requires a getter's type to be a subtype of the inherited getter's, and these satisfy it. The compiled path still cannot compile `FortressBuiltin`: it stops at another fault, in `floatToString`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["getters and fields", "number types", "collections"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["zero", "one"]},
+      {"file": "List.fss", "in": ["extractLeft", "extractRight", "indexValuePairs"]},
+      {"file": "FortressLibrary.fss", "in": ["bounds", "reverse"]}
+     ]
+    },
+    {
+     "short": "walk can subscript indexValuePairs of 2D and 3D ranges",
+     "since": "`((1,1):(2,3)).indexValuePairs[(1,2)]` stopped walk before and now works, because the getter answers an `Indexed` instead of a plain `Generator`. This applies to the full ranges of rank 2 and 3, compact and strided.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges", "getters and fields", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["indexValuePairs"]}, {"file": "RangeInternals.fsi", "in": ["indexValuePairs"]}, {"file": "RangeBodiesWalk", "in": []}]
+    },
+    {
+     "short": "Appendix I records that the checker wrongly refuses some narrower return types of methods",
+     "since": "The case is a trait whose static parameter is bounded by the trait itself: below `trait Tn[\\X extends Tn[\\X\\]\\] g(): Number end`, the compiled checker refuses an `object On extends Tn[\\On\\]` with `g(): ZZ32 = 1`, though ZZ32 is narrower than Number. Appendix I now names this as a departure from its own text; the checker refused it before and still does. Only dotted methods are concerned: a getter narrowed in the same way is accepted.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "34/F",
+   "title": "One line of the string library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-20",
+   "commits": ["3e19933c65"],
+   "subject": "Walk sets a native singleton's constructor as it binds the singleton, so the library's FlatString no longer names the object FlatString as a value",
+   "slug": "rung-flatstring-name",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:516",
+    "report": "explorations/compile-ladder/rung-flatstring-name/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34/RECORD.md:145", "explorations/compile-ladder/climb-batch-34/RECORD.md:278"]
+   },
+   "rows": [1082, 1090],
+   "decisions": [],
+   "over": {"1e176516cf": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java": [5, 0, {"forObjectDecl1": 3}],
+    "Library/FlatString.fss": [0, 2, {"ignore": 2}]
+   },
+   "tests": ["NativeStringsReadyAtLoadWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk registers the constructors of parameterless native objects, such as FlatString, at load",
+     "since": "Walk reads the type of a native value, such as a string, through the constructor of its object. It now registers that constructor while it loads the library, for the five native objects without parameters: FlatString, Boolean, Char, NN32 and RR32. Before, it did so only when the object's name was first read, so the library's own file `FlatString.fss` had to call `ignore(FlatString)` before its first string, or every program died with a NullPointerException at load; that call is now deleted. Programs run as before, and the code of the compiled path is unchanged.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "strings and characters"],
+     "rows": [1090],
+     "earlier": [],
+     "where": [{"file": "BuildNativeEnvironment.java", "in": ["forObjectDecl1"]}, {"file": "FlatString.fss", "in": []}]
+    }
+   ]
+  }
+ ]
+}

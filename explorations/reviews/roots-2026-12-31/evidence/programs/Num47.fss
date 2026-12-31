@@ -1,0 +1,30 @@
+component Num47
+import List.{...}
+export Executable
+object Bag[\E\](v: E)
+  has(self, y: E): String = "has"
+end
+one(x: ZZ32): String = "ZZ32"
+one(x: RR64): String = "RR64"
+g(p: (NN32, NN32)): String = "a pair of NN32"
+g(p: Any): String = "anything"
+show(n: ZZ64): String = "a ZZ64"
+show(n: Any): String = "anything"
+k(x: RR64): String = "RR64"
+k(x: Any): String = "anything"
+gen[\T extends Any\](z: T, n: ZZ64): String = "a ZZ64"
+gen[\T extends Any\](z: T, n: Any): String = "anything"
+run(): () = do
+  w: ZZ64 = 7; z: ZZ32 = 7; b: Boolean = (z = 7)
+  println("show(2)                  " show(2))
+  println("show(if b then 2 else 3) " show(if b then 2 else 3 end))
+  println("show(do j = 1; 2 end)    " show(do j = 1; 2 end))
+  println("gen(s, 2)                " gen("s", 2))
+  println("gen(s, if)               " gen("s", if b then 2 else 3 end))
+  println("g(1, 2)                  " g(1, 2))
+  println("k(1.5)                   " k(1.5))
+  println("k(7/2)                   " k(7/2))
+  l = <| w, w |>
+  println("k IN l                   " (z IN l))
+end
+end

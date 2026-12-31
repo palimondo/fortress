@@ -1,0 +1,7 @@
+The 60 rows drawn by lot from groups.txt and read again whole, with the claim, the notes and the judge's answer (31 December 2026, the same reader; Python's random).
+First draw, seed 20261231, 42 rows by kind of cause: S 53 320 751 931 995 1282 1449 1456 1466 1544 1749 1851; P 755 777 841 936 1270 1289 1318 1757;
+L 62 211 369 392 430 466 700 1432 1747 1778 1785 1787; F 104 725 1012 1072 1438 1805; B 59 350 353 798.
+Second draw, seed 47, 18 rows marked L or F: 13 107 187 229 354 853 1095 1148 1229 1237 1273 1288 1345 1472 1634 1693 1791 1830.
+Otherwise than marked: R-751, one place that opens too much, not S; R-466, R-1805, R-1472 and R-1830, two places that disagree, so S. In doubt: R-853.
+The range in the report: of 12 rows marked S one was not (by Wilson 0 to 35 % of 154), of 36 marked L or F four were S (4 to 25 % of some 175 not looked at again),
+so 311 less some 12 and more some 19, and the ends rounded to 290 and 350.

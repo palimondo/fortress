@@ -1,0 +1,3 @@
+tests=XXXCaseInCase
+compile
+compile_err_contains=CaseExpr should be gone

@@ -1,0 +1,9 @@
+component InheritedOverloadedGenericImportedLib
+export InheritedOverloadedGenericImportedLib
+
+trait T[\E extends String\]
+  g[\X extends Any\](x: X, y: Any): String = "any"
+  g[\X extends Any\](x: X, y: E): String = "element"
+end
+
+end

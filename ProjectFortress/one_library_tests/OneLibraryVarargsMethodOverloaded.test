@@ -1,0 +1,6 @@
+# A varargs method beside another method of its name with as many parameters, where no arguments fit both, compiles and runs under the one library's selection.
+tests=OneLibraryVarargsMethodOverloaded
+compile
+link
+run
+run_out_contains=PASS

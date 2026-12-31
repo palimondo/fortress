@@ -1,0 +1,5 @@
+component Row91
+export Executable
+object B(f: ZZ32 -> ZZ32) end
+run(): () = do b = B(fn (x: ZZ32): ZZ32 => x + 1); println("got " b.f(3)) end
+end

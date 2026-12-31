@@ -1,0 +1,20 @@
+# Five errors: of a clause and the else, and of a body, a catch and a finally.
+tests=BranchErrorsReported
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/BranchErrorsReported.fss:8:18-23:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/BranchErrorsReported.fss:10:13-21:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/BranchErrorsReported.fss:13:21-29:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/BranchErrorsReported.fss:13:55-64:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/BranchErrorsReported.fss:13:77-83:\n\
+\    A finally clause has type String, but it must have () type.\n\
+File BranchErrorsReported.fss has 5 errors.\n

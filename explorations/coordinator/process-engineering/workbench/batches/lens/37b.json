@@ -1,0 +1,491 @@
+{
+ "batch": "37b",
+ "theme": {
+  "theme": "Small known bugs in walk, in characters past U+FFFF, and in the one library's numbers",
+  "aim": "The head of the project had asked for low-hanging fruit and house cleaning before the switch-over to the one library. This was the second of two runs of small bug fixes, held back because the disk takes only four rungs a run and because its library rung edits the same files as one in the first run.",
+  "came": "All four rungs landed and closed 26 of the 27 planned bugs, the last only for ZZ32; the checker's count stayed at 0. Walk now runs `n^2!`, refuses cyclic trait hierarchies with a message and no longer hangs on a spawned thread that throws; characters such as emoji work on both paths; and the one library has DIVMOD and DIVREM and corrected comparisons. Most of the library's number fixes show only under walk, since the compiled path still uses the prelude.",
+  "left": "Seven new bugs were recorded, among them that walk still refuses a power of an array element followed by a postfix operator, `a[1]^2!`, and rounding an RR64 is still refused when a program is compiled with the one library.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-37.md",
+  "record": "explorations/compile-ladder/climb-batch-37b/RECORD.md",
+  "review": "explorations/reviews/batch-37b-review.md"
+ },
+ "units": [
+  {
+   "unit": "37b/W",
+   "title": "Small defects of walk's evaluator, 7 rows",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["6fdfb985db"],
+   "subject": "Apply a postfix operator after a power, bind typecase tuple patterns by position, check a block's array literal and keep its var mutable, take apart a tuple under asif, and check a bare ensures under walk",
+   "slug": "rung-walk-evaluator-small-defects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:634",
+    "report": "explorations/compile-ladder/rung-walk-evaluator-small-defects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37b/RECORD.md:148", "explorations/compile-ladder/climb-batch-37b/RECORD.md:282"]
+   },
+   "rows": [119, 919, 920, 1006, 1022, 1024, 1064, 1065, 1068],
+   "decisions": [180],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [37, 16, {"bindByPosition": 19, "isExponentiation": 9, "bindNested": 8, "forOpExpr": 6, "isTuplePattern": 5, "forTypecase": 4, "Evaluator": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/rewrite/DesugarerVisitor.java": [8, 7, {"translateEnsures": 15}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [12, 1, {"forLValue": 13}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java": [3, 0, {"forLocalVarDecl": 2}]
+   },
+   "tests": [
+    "ArrayLiteralLocalVar",
+    "AsIfTupleWalk",
+    "BlockArrayLiteralSize",
+    "EnsuresWithoutProvidedWalk",
+    "PostfixAfterExponentiation",
+    "TypecaseTupleArmMixedBinderWalk",
+    "TypecaseTypeOnlyElementWalk",
+    "XXXArrayLiteralLocalVar",
+    "XXXAsIfTupleWalk",
+    "XXXBlockArrayLiteralSize",
+    "XXXEnsuresOutcomeBound",
+    "XXXPostfixAfterExponentiation",
+    "XXXPostfixAfterSubscriptPower",
+    "XXXTypecaseNestedTupleUnderAny",
+    "XXXTypecaseTypeOnlyElementWalk",
+    "compoundArray"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk binds the names in a typecase tuple pattern to elements by position",
+     "since": "In `(first, ZZ32) => first` matching `(\"s\", 3)`, `first` is now `\"s\"`, not the whole tuple, and an element given by type alone no longer shifts later names onto the wrong elements. Nested tuple patterns bind too. This holds for clauses without a name of their own; a single name over a non-tuple pattern still takes the whole value.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["typecase", "tuples"],
+     "rows": [1068, 1065],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["forTypecase", "bindByPosition", "bindNested", "isTuplePattern"]},
+      {"file": "TypecaseTypeOnlyElementWalk", "in": []},
+      {"file": "TypecaseTupleArmMixedBinderWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk refuses a block's array literal that does not fit the declared size",
+     "since": "A declaration inside a block such as `b : RR64[2,2] = [1 2 3 4; 5 6 7 8]` is now a type mismatch, as the same declaration already was at top level. Before, walk bound `b` to the 2 by 4 array and ran on.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["arrays", "variables"],
+     "rows": [1022],
+     "earlier": [],
+     "where": [{"file": "LHSEvaluator.java", "in": ["forLValue"]}, {"file": "BlockArrayLiteralSize", "in": []}]
+    },
+    {
+     "short": "walk lets a block's var that starts as an array literal be assigned",
+     "since": "A `var` declared inside a block with an array literal as its initial value can now be assigned another array. Before, walk stopped at the assignment with \"Cannot assign to immutable\".",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["variables", "arrays"],
+     "rows": [1024],
+     "earlier": [],
+     "where": [{"file": "LHSEvaluator.java", "in": ["forLValue"]}, {"file": "ArrayLiteralLocalVar", "in": []}]
+    },
+    {
+     "short": "walk applies a postfix operator to a power, as in n^2!",
+     "since": "`n^2!` now applies `!` to `n^2`; before, walk called it a syntax error, and `x!!` is no longer refused either. A power of a subscripted element followed by a postfix operator, `a[1]^2!`, is still refused under walk.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["operators"],
+     "rows": [1006],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forOpExpr", "isExponentiation"]}, {"file": "PostfixAfterExponentiation", "in": []}]
+    },
+    {
+     "short": "walk runs a function that has ensures without provided",
+     "since": "A contract such as `ensures { outcome > 0 }` with no `provided` part is now checked at every call; before, walk died with an internal error about `FortressLibrary.true`. This is walk only: the checker still does not bind `outcome` in an `ensures` clause.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["contracts"],
+     "rows": [119],
+     "earlier": [],
+     "where": [{"file": "DesugarerVisitor.java", "in": ["translateEnsures"]}, {"file": "EnsuresWithoutProvidedWalk", "in": []}]
+    },
+    {
+     "short": "walk takes apart a tuple under asif in a local declaration",
+     "since": "A declaration in a block such as `(a, b) = (x, y) asif (T, U)` now binds `a` and `b` to the elements themselves, which keep their own types and not the assumed `T` and `U`. Before, walk refused it with \"RHS does not yield a tuple\".",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["tuples", "variables"],
+     "rows": [920],
+     "earlier": [],
+     "where": [{"file": "BuildLetEnvironments.java", "in": ["forLocalVarDecl"]}, {"file": "AsIfTupleWalk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "37b/L",
+   "title": "Small defects of walk's load checks, 6 rows",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["7ae58b5efe"],
+   "subject": "Refuse a cyclic trait hierarchy and a numeral type as a bound or a typecase arm at load, load a method over a bool static argument, give a typed top-level variable a generic function's instance, and defer a spawned thread's exception under walk",
+   "slug": "rung-walk-load-coercion-spawn",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:662",
+    "report": "explorations/compile-ladder/rung-walk-load-coercion-spawn/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37b/RECORD.md:154", "explorations/compile-ladder/climb-batch-37b/RECORD.md:290"]
+   },
+   "rows": [82, 307, 372, 761, 938, 1019, 1036, 1045, 1135, 1157],
+   "decisions": [174, 180],
+   "over": {"b628871a26": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     19,
+     14,
+     {
+      "The features not yet supported, in the preface and the introduction": 14,
+      "The contexts that give a call an expected type": 7,
+      "The numeral types, their conversion and their default": 7,
+      "The inference of a call's static arguments": 5
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObject.java": [11, 3, {"visitTrait": 10, "traitsSortedBySpecificity": 2, "FTraitOrObject": 2}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeComparator.java": [13, 1, {"NodeComparator": 12, "compare": 1, "subtypeCompareTo": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/SpawnTask.java": [12, 1, {"compute": 8, "result": 3, "SpawnTask": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [12, 0, {"checkNumeralTypesWritten": 12}],
+    "Specification/basic/evaluation/parallelism.tex": [7, 0, {"Threads and Parallelism": 7}],
+    "Specification/basic/inference.tex": [3, 4, {"The Static Arguments of a Call": 4, "A Numeral Whose Conversions Tie": 3}],
+    "Specification/fortress/preamble.tex": [2, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [1, 1, {"coerceToDeclared": 2}]
+   },
+   "tests": [
+    "BoolStaticArgMethod",
+    "CyclicGenericTraitHierarchyWalk",
+    "CyclicSelfInstanceTraitHierarchyWalk",
+    "CyclicTraitHierarchyWalk",
+    "GenericFunctionTopLevelVariableWalk",
+    "NonValueOfValue",
+    "NumeralTypeBoundWalk",
+    "NumeralTypeTypecaseWalk",
+    "SpawnAbruptCompletionWalk",
+    "XXXBoolStaticArgMethod",
+    "XXXGenericFunctionTopLevelVariableWalk",
+    "XXXNonValueOfValue",
+    "XXXNumeralTypeBoundWalk",
+    "XXXNumeralTypeTypecaseWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk's `val` throws a failed spawned thread's exception, and `wait` returns",
+     "since": "With `z = 0` and `h = spawn do 1 DIV z end`, `h.val()` now throws `DivisionByZero` and `h.wait()` returns; before, both looped forever, although `h.ready()` already answered true. This is walk only: on the compiled path a spawned thread has no methods.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [938],
+     "earlier": [],
+     "where": [{"file": "SpawnTask.java", "in": ["compute", "result"]}, {"file": "parallelism.tex", "in": []}]
+    },
+    {
+     "short": "walk refuses a cyclic trait hierarchy at load instead of overflowing the stack",
+     "since": "`trait X extends Y end` with `trait Y extends X end` is now refused with `Cyclic type hierarchy: Type ... transitively extends itself`, the checker's message; before, walk died with a `StackOverflowError`. A cycle among generic traits is met only when something, such as an object, extends an instance of one; without that the program still loads.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["traits and objects", "error messages"],
+     "rows": [372],
+     "earlier": [],
+     "where": [{"file": "FTraitOrObject.java", "in": ["visitTrait", "traitsSortedBySpecificity"]}]
+    },
+    {
+     "short": "walk's immutable top-level variable of arrow type instantiates the generic function it is given",
+     "since": "An immutable top-level variable declared with an arrow type and set to a generic function now holds that function's instance at the declared type. If the type names arrays of one size, a call with an array of another size is refused; before, the variable kept the generic function and the call ran. Local variables and mutable top-level ones already took the instance; a declared return type of arrow type and an object's field of arrow type still keep the generic function.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["variables", "functions and closures", "static parameters"],
+     "rows": [1019],
+     "earlier": [],
+     "where": [{"file": "Coercions.java", "in": ["coerceToDeclared"]}, {"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "walk refuses at load a numeral type as a bound or `typecase` arm",
+     "since": "A numeral type such as `NaturalNumeral`, written as a static parameter's bound (`[\\T extends NaturalNumeral\\]`) or as the type of a `typecase` arm, is now refused when the program loads. Before, walk loaded and ran such a program, which the checker refuses.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "static parameters", "typecase"],
+     "rows": [1135],
+     "earlier": [],
+     "where": [{"file": "BuildEnvironments.java", "in": ["checkNumeralTypesWritten"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "walk loads a method whose parameter type has a `bool` static argument",
+     "since": "An object or trait with a method whose parameter type takes a `bool` static argument, as `T[\\true\\]` for a trait `T[\\bool b\\]`, now loads under walk; before, loading stopped with an internal error that `BoolArg` comparison is not implemented. Walk still does not infer a `bool` static parameter.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "traits and objects"],
+     "rows": [761],
+     "earlier": [],
+     "where": [{"file": "NodeComparator.java", "in": ["subtypeCompareTo", "compare"]}, {"file": "changes.tex", "in": []}, {"file": "inference.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "37b/U",
+   "title": "Characters past U+FFFF, 6 rows",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["8eb16ab541"],
+   "subject": "Read and write a character past U+FFFF as one code point on both paths, read the short character names before a hexadecimal code, and give ZZ's CHOOSE 0 out of range",
+   "slug": "rung-characters-past-ffff",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:692",
+    "report": "explorations/compile-ladder/rung-characters-past-ffff/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37b/RECORD.md:159", "explorations/compile-ladder/climb-batch-37b/RECORD.md:304"]
+   },
+   "rows": [872, 887, 915, 924, 925, 927],
+   "decisions": [180],
+   "over": {"8fe1daa8f6": 10},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/parser/preparser/PreFortress.java": [165, 23, {"PreFortress": 175, "pSupplementaryCharacter": 10, "Chunk1": 2, "Chunk2": 1}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java": [7, 4, {"makeCharLiteralExpr": 9, "ExprFactory": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser/Literal.rats": [9, 2, {}],
+    "Specification/appendices/changes.tex": [3, 4, {"A character literal that writes a character with its code": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FChar.java": [3, 3, {"FChar": 3, "getString": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java": [5, 1, {"jbwWriteChar": 5, "fileOps": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [4, 1, {"choose": 3, "lcm": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleChar.java": [3, 1, {"charToString": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleConcatenate.java": [3, 0, {"nativeConcatenateChar": 3}]
+   },
+   "tests": [
+    "CharAsStringSupplementaryCompiled",
+    "CharAsStringSupplementaryWalk",
+    "CharLiteralShortName",
+    "CharLiteralSupplementary",
+    "CharLiteralSupplementaryCompiled",
+    "ChooseZZOutOfRangeCompiled",
+    "ChooseZZOutOfRangeWalk",
+    "ConcatenateCharSupplementaryCompiled",
+    "ConcatenateCharSupplementaryWalk",
+    "NativeHelperFamilyFloatMixedCompiled",
+    "NativeHelperFloatMixedWalk",
+    "WriterCharSupplementaryCompiled",
+    "WriterCharSupplementaryWalk",
+    "XXXCharLiteralShortName",
+    "XXXCharLiteralSupplementary",
+    "XXXChooseZZOutOfRangeWalk",
+    "XXXWriterCharSupplementaryWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "A character literal may hold a character past U+FFFF written as itself",
+     "since": "`'😀'` and `'😀 1f600'` (the character followed by its hexadecimal code) now parse as one character, on both paths. Before, both were syntax errors.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["strings and characters", "syntax"],
+     "rows": [924],
+     "earlier": [],
+     "where": [
+      {"file": "Literal.rats", "in": []},
+      {"file": "ExprFactory.java", "in": ["makeCharLiteralExpr"]},
+      {"file": "PreFortress.java", "in": ["pSupplementaryCharacter"]},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "'BETA', 'DEL' and nine other short names now parse as character literals",
+     "since": "The parser has a list of short names for characters, which a character literal may hold. The eleven that begin with two hexadecimal digits, such as `'BETA'`, `'delta'`, `'CAP'` and `'DEL'`, now read as their characters. Before, the parser took their first letters for a hexadecimal code and refused them as having fewer than four digits; other names, such as `'GAMMA'`, were not affected.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["syntax", "strings and characters"],
+     "rows": [925],
+     "earlier": [],
+     "where": [{"file": "Literal.rats", "in": []}, {"file": "PreFortress.java", "in": []}]
+    },
+    {
+     "short": "asString of a Char past U+FFFF gives that character, not 16 bits",
+     "since": "`char(66560).asString` is now the one character U+10400. Before, it equalled `char(1024).asString`, because only the low 16 bits were kept. A `Char` that is no valid code point, such as `char(-1)`, is still cut to 16 bits.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["strings and characters", "natives"],
+     "rows": [872],
+     "earlier": [],
+     "where": [{"file": "simpleChar.java", "in": ["charToString"]}, {"file": "FChar.java", "in": ["getString"]}]
+    },
+    {
+     "short": "Appending a Char past U+FFFF to a string keeps the whole character",
+     "since": "`\"x\" || char(128512)` is now `x` followed by U+1F600. Before, the character appended was U+F600, its low 16 bits.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["strings and characters", "natives"],
+     "rows": [915],
+     "earlier": [],
+     "where": [{"file": "simpleConcatenate.java", "in": ["nativeConcatenateChar"]}]
+    },
+    {
+     "short": "A Writer's write of a Char past U+FFFF writes the whole character",
+     "since": "Writing a `Char` such as `char(128512)` through a `Writer` now puts out that character. Before, only its low 16 bits were written.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["files and system", "strings and characters", "natives"],
+     "rows": [927],
+     "earlier": [],
+     "where": [{"file": "fileOps.java", "in": ["jbwWriteChar"]}]
+    },
+    {
+     "short": "CHOOSE on two ZZ values answers 0, not 1, when out of range",
+     "since": "For `ZZ` operands, `n CHOOSE k` is now 0 where `k < 0`, or where `n >= 0` and `k > n`, as the fixed-width integers already answered; before, it was 1. A negative `n` with `k >= 0` answers as before.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["number types", "natives"],
+     "rows": [887],
+     "earlier": [],
+     "where": [{"file": "simpleArbitraryPrecisionArith.java", "in": ["choose"]}]
+    }
+   ]
+  },
+  {
+   "unit": "37b/N",
+   "title": "The library's numbers and comparisons, 8 rows",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["c94f7cefc4"],
+   "subject": "Declare DIVREM and DIVMOD and Integral's brackets and round, make LessThan's and GreaterThan's CMP and LEXICO at Unordered follow the specification, read strToFloat's sign and long mantissa, add Maybe's isNothing, shift genZZ's perturb right, and cite the library by name in Appendix I",
+   "slug": "rung-library-numbers-comparisons",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:722",
+    "report": "explorations/compile-ladder/rung-library-numbers-comparisons/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37b/RECORD.md:163", "explorations/compile-ladder/climb-batch-37b/RECORD.md:315"]
+   },
+   "rows": [140, 332, 431, 456, 457, 579, 881, 905, 1000, 1161],
+   "decisions": [37, 178, 180],
+   "over": {"3de571bac7": 1, "dad1b1c96f": 1, "45868b1137": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     35,
+     26,
+     {
+      "The traits that extend a closed trait": 11,
+      "The type of an integer numeral": 9,
+      "The single-precision floating-point type": 7,
+      "The algebra of the rational trait": 6,
+      "The integer type of a range": 4,
+      "The example of coercion resolution": 4,
+      "The conversion into a float, the getter \\VAR{asRR64": 4,
+      "An abstract method of an exported trait": 4,
+      "Reductions whose element type nothing fixes": 3,
+      "Shifts and narrowing on the integer types": 3,
+      "The type of \\KWD{self": 3,
+      "A native binding that names a static helper": 3
+     }
+    ],
+    "Library/FortressLibrary.fss": [19, 4, {"strToFloat": 10, "opr DIVMOD(self,b": 5, "opr CMP(self, other": 4, "opr LEXICO(self, other": 2, "opr DIVREM(self,b": 1, "isNothing": 1}],
+    "Library/FortressLibrary.fsi": [8, 0, {"opr LEXICO(self, other": 2, "opr DIVREM(self,b": 1, "opr DIVMOD(self,b": 1, "opr |\\self/|": 1, "opr |/self\\|": 1, "round": 1, "isNothing": 1}],
+    "Library/QuickCheck.fss": [1, 1, {"perturb": 2}]
+   },
+   "tests": [
+    "DivRemDivModWalk",
+    "ExclusionRemainderRungH",
+    "GenZZPerturbWalk",
+    "LexicoUnorderedWalk",
+    "MaybeIsNothingWalk",
+    "OneLibraryIntegralBrackets",
+    "OneLibraryTryIgnorePairLink",
+    "StrToFloatWalk",
+    "XXXDivRemDivModWalk",
+    "XXXLexicoUnorderedRungH",
+    "XXXOneLibraryIntegralNumeral",
+    "XXXOneLibraryTryIgnorePair"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "strToFloat reads a leading sign and a mantissa too large for ZZ32",
+     "since": "Under walk, strToFloat(\"-1.5\") gives -1.5 and strToFloat(\"+1.5\") gives 1.5; before, the sign was read as a digit, and they gave -28.5 and -48.5. A mantissa of 17 digits is read too, where digits that exceed ZZ32 raised an overflow.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["strToFloat"]}],
+     "topics": ["strings and characters", "number types"],
+     "rows": [140],
+     "earlier": []
+    },
+    {
+     "short": "LessThan CMP and GreaterThan CMP on other total comparisons now agree with <",
+     "since": "Under walk, LessThan CMP EqualTo and LessThan CMP GreaterThan give LessThan, and GreaterThan CMP a smaller total comparison gives GreaterThan. Each gave the opposite answer before; the compiler's own small library already gave the new one.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["operators"],
+     "rows": [456],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr CMP(self, other"]}]
+    },
+    {
+     "short": "LessThan LEXICO Unordered and GreaterThan LEXICO Unordered give the left argument",
+     "since": "Under walk, both gave Unordered before; now they give LessThan and GreaterThan, as the specification's table says. EqualTo LEXICO Unordered still gives Unordered.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["operators"],
+     "rows": [457],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr LEXICO(self, other"]}, {"file": "FortressLibrary.fsi", "in": ["opr LEXICO(self, other"]}]
+    },
+    {
+     "short": "The one library declares DIVREM and DIVMOD on every integer type",
+     "since": "Under walk, -8 DIVMOD 3 gives (-3, 1) and 8 DIVMOD -3 gives (-3, -1); before, neither operator was defined. Division by zero throws DivisionByZero, not the specification's IntegerDivisionByZero, and the compiler's own small library does not get these operators.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["operators", "number types"],
+     "rows": [881],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr DIVREM(self,b", "opr DIVMOD(self,b"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr DIVREM(self,b", "opr DIVMOD(self,b"]}
+     ]
+    },
+    {
+     "short": "Maybe has a getter isNothing in the one library",
+     "since": "Under walk, Nothing[\\ZZ32\\].isNothing is true and Just[\\ZZ32\\](7).isNothing is false; before, the method was not found. The compiler's own small library already had it.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["collections", "getters and fields"],
+     "rows": [332],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["isNothing"]}, {"file": "FortressLibrary.fsi", "in": ["isNothing"]}]
+    },
+    {
+     "short": "The checker accepts floor brackets, ceiling brackets and round on the one library's ZZ32",
+     "since": "A program compiled with the one library may write |\\x/|, |/x\\| and round(x) for a variable x: ZZ32. Before, the checker refused them, the floor brackets as an ambiguous coercion, because the api of Integral did not declare what its component did. The brackets on a numeral, and round of an RR64 or of a numeral with a radix point, are still refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "FortressLibrary.fsi", "in": ["opr |\\self/|", "opr |/self\\|", "round"]}],
+     "topics": ["number types", "apis and linking", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "QuickCheck's genZZ.perturb uses all bits of a large ZZ, without overflow",
+     "since": "In the library QuickCheck, perturb mixes a value into the state of a random generator. Under walk, genZZ's perturb gives different states for the ZZ values 2^40+7 and 2^50+7, which gave the same one before, since the bits above the lowest 32 were lost. For 2^70+7 it raised IntegerOverflow and now gives a state.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "QuickCheck.fss", "in": ["perturb"]}],
+     "topics": ["contracts", "number types"],
+     "rows": [431],
+     "earlier": []
+    },
+    {
+     "short": "Appendix I cites library declarations by name instead of by line number",
+     "since": "Where the specification's Appendix I points into a library file, it now names the declaration or the comment that it means; before, it gave line numbers, which go stale when the file changes. The line numbers given for narrow, in the entry on shifts and narrowing, still stand.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["number types", "apis and linking"],
+     "rows": [905],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+component Row1221
+export Executable
+trait Shape end
+object Sq extends Shape end
+trait AddG[\T extends AddG[\T\]\]
+  glue[\U extends Shape\](self, u: U): String = "method"
+end
+object Ww extends AddG[\Ww\] end
+glue[\T, U extends Object\](x: T, u: U): String = "function"
+run(): () = println(glue(Ww, Sq))
+end

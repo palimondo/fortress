@@ -158,15 +158,19 @@ public class WellKnownNames {
         return "*1_" + fname;
     }
     public static String objectExprName(ObjectExpr expr) {
-        return "*objectexpr_" + expr.toString();
+        return "*objectexpr_" + place(expr);
     }
     public static String tempTupleName(VarDecl vd) {
-        // TODO Auto-generated method stub
-        return "*tuple_"+vd.at();
+        return "*tuple_" + place(vd);
     }
     public static String tempForUnderscore(Id id) {
-        // TODO Auto-generated method stub
-        return "*underscore_"+id.at();
+        return "*underscore_" + place(id);
+    }
+
+    /** Where a node stands, for a name: its file without the folder, the line and the column. */
+    private static String place(HasAt x) {
+        String at = x.at();
+        return at.substring(at.lastIndexOf('/') + 1);
     }
 
 }

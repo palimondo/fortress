@@ -1,0 +1,38 @@
+(* An override whose one parameter is Any, beside a declaration of two parameters more specific than it: a call through the trait at the arguments of the narrower one runs the narrower one, where the object declares both and where it inherits the override. *)
+component OverrideAnyInheritedNarrower
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+
+trait T
+    m(a: Shape, b: Shape): String = "T.m"
+end
+
+object O extends T
+    override m(x: Any): String = "O.any"
+    m(a: Circle, b: Circle): String = "O.circles"
+end
+
+trait U extends T
+    override m(x: Any): String = "U.any"
+end
+
+object V extends U
+    m(a: Circle, b: Circle): String = "V.circles"
+end
+
+call(t: T): String = do
+    c: Shape = Circle
+    t.m(c, c)
+end
+
+run(): () = do
+    println(call(O))
+    println(call(V))
+    assert(call(O), "O.circles", "the object's own two")
+    assert(call(V), "V.circles", "beside an inherited override")
+    println("PASS")
+end
+
+end

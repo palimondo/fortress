@@ -1,0 +1,16 @@
+(* A generic method beside a varargs method of its name runs at an argument that the varargs one does not take (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryVarargsMethodBesideGeneric
+export Executable
+
+object O
+  m[\T\](x: T): String = "generic"
+  m(xs: ZZ32...): String = "varargs"
+end
+
+run(): () = do
+    println("REACHED")
+    assert(O.m("s"), "generic", "a string")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,13 @@
+Climb batch 44b's record-landing: PLAN, the review queue, INDEX and other notes routed after the landings of climb batches 43, 44 and 44b, and the run's folder
+
+PLAN: "Where we stand" rewritten for climb batch 44b's landing: climb batches 43 and 44 are closed, and climb batch 45, the clean-up of the compiler, comes next.
+PLAN: the lines of climb batches 44 and 44b moved to PLAN-history in their landed form, with climb batch 43's, each with its rungs and the rows that it closed.
+PLAN: the checker's, walk's, the code generator's, the library's, the test edits' and the specification's lines in phase 4 cut to their open parts; the clauses of closed rows moved.
+PLAN: thirteen open rows that no batch's list held placed on those lines, most of them on the code generator's.
+PLAN: built lines moved: R-1495, the checker's growth with the library, the numeral rule and the generic `=`, a compiled call that reaches another component's functional method, and a pair at a parameter of type Any.
+PLAN: a line each for the open items of climb batch 44's and climb batch 44b's review lists, and for what the batches left to the coordinator.
+Review queue: two new consequential questions, items 717 (an overloaded function beside a value of its result's type, R-1700) and 718 (two names bound to an if of two unlike pairs, R-1713).
+Review queue: item 714 answered by the curator's word of 2026-12-24, item 713 settled by P-173 and the answer to item 715; items 6, 180, 621 and 712 corrected.
+INDEX: four lines for the workbench notes, and the line of the generic-equals probe.
+Notes: a correction in JUDGE-gate.md, spec-to-implementation.md, checker-explained.html, cache-sharing.md, build-efficiency.md and old-fortress.sh; rungs.csv gains thirteen rungs; known.tsv loses the lines of R-1603 and R-1495.
+The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the judge's final files and diff.md.

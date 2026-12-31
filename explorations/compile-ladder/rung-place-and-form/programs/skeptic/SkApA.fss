@@ -1,0 +1,14 @@
+component SkApA
+export SkApA
+trait Shape
+  abstract name(): String
+end
+object Dot(n: ZZ32) extends Shape
+  name(): String = "dot" || n
+end
+f(x: Any): Dot = Dot(0)
+sh(x: Any): Shape = Dot(1)
+pr(x: Any): (Shape, Any) = (Dot(2), x)
+ob(x: Any): (Dot, Any) = (Dot(3), x)
+ar(x: Any): ZZ32 -> Shape = fn (y: ZZ32): Shape => Dot(y)
+end

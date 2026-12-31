@@ -26,6 +26,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.typechecker.TypeNormalizer;
 import com.sun.fortress.compiler.typechecker.SelfTypeBoundsInserter;
@@ -52,6 +53,8 @@ import static com.sun.fortress.exceptions.InterpreterBug.bug;
  *  4) Desugar compound assignments (this requires identifying subexpressions of LHS)
  *  5) Desugar subscripting expressions to method calls.
  *  6) Desugar subscripting assignments
+ *  7) Make a native operation of the body builtinPrimitive("...") of a function or method, local ones too,
+ *     whose string names a helper.  Walk loads a glue class by any other string, and there the body stays.
  */
 public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
 
@@ -141,6 +144,66 @@ public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
                                          WellKnownNames.objectTypeName);
         TraitType typeObject = NodeFactory.makeTraitType(objectId);
         return Collections.singletonList((BaseType)typeObject);
+    }
+
+    /** Whether the functions visited are the members of a trait, an object or an object expression, and no local functions. */
+    private boolean inType = false;
+
+    @Override
+    public Node forTraitTypeHeader(TraitTypeHeader that) {
+        boolean outer = inType;
+        inType = true;
+        try {
+            return super.forTraitTypeHeader(that);
+        } finally {
+            inType = outer;
+        }
+    }
+
+    @Override
+    public Node forLetFn(LetFn that) {
+        boolean outer = inType;
+        inType = false;
+        try {
+            return super.forLetFn(that);
+        } finally {
+            inType = outer;
+        }
+    }
+
+    @Override
+    public Node forFnDecl(FnDecl that) {
+        return super.forFnDecl(withNativeOperation(that, inType && !NodeUtil.isCoercion(that)));
+    }
+
+    /** The declaration with its body as a native operation on its parameters, self first, where it names a helper. */
+    private static FnDecl withNativeOperation(FnDecl f, boolean method) {
+        if (f.getBody().isNone()) return f;
+        Option<String> text = NodeUtil.builtinPrimitiveString(f.getBody().unwrap());
+        if (text.isNone() || !text.unwrap().startsWith(NativeTypes.HELPERS)) return f;
+        Span span = NodeUtil.getSpan(f.getBody().unwrap());
+        FnHeader header = withDistinctNames(f.getHeader());
+        List<Expr> args = new ArrayList<Expr>();
+        for (Param p : header.getParams()) {
+            if (p.getName().getText().equals(WellKnownNames.defaultSelfName)) method = true;
+            else args.add(ExprFactory.makeVarRef(span, p.getName().getText()));
+        }
+        if (method) args.add(0, ExprFactory.makeVarRef(span, WellKnownNames.defaultSelfName));
+        return new FnDecl(f.getInfo(), header, f.getUnambiguousName(),
+                          Option.<Expr>some(ExprFactory.makeNativeOperation(span, text.unwrap(), args)),
+                          f.getImplementsUnambiguousName());
+    }
+
+    /** The header with a name of its own for each parameter where several have the ignored name _, which a reference cannot tell apart. */
+    private static FnHeader withDistinctNames(FnHeader h) {
+        List<Param> params = new ArrayList<Param>();
+        int ignored = 0;
+        for (Param p : h.getParams())
+            params.add(NodeUtil.isUnderscore(p.getName())
+                       ? NodeFactory.makeParam(p, NodeFactory.makeId(NodeUtil.getSpan(p), "_$" + ++ignored)) : p);
+        return ignored < 2 ? h
+            : NodeFactory.makeFnHeader(h.getMods(), h.getName(), h.getStaticParams(), h.getWhereClause(),
+                                       h.getThrowsClause(), h.getContract(), params, h.getReturnType());
     }
 
     @Override

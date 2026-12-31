@@ -22,14 +22,14 @@ public class ClassLoadFailureJUTest extends TestCase {
                 return super.getResource(name);
             }
         });
-        assertNotNull(InstantiatingClassloader.ONLY);
+        assertNotNull(InstantiatingClassloader.only());
         thread.setContextClassLoader(above);
     }
 
     /** What a request for the class throws, or null where it throws nothing. */
     private static Throwable thrown(String name) {
         try {
-            InstantiatingClassloader.ONLY.loadClass(name);
+            InstantiatingClassloader.only().loadClass(name);
             return null;
         } catch (Throwable t) {
             return t;
@@ -57,11 +57,11 @@ public class ClassLoadFailureJUTest extends TestCase {
         assertNull("what the second request throws", thrown(FULL));
         Class made = null;
         try {
-            made = InstantiatingClassloader.ONLY.loadClass(FULL);
+            made = InstantiatingClassloader.only().loadClass(FULL);
         } catch (ClassNotFoundException e) {
             fail("the third request throws " + e);
         }
         assertNotNull("the class that the second request made", made);
-        assertSame("its loader", InstantiatingClassloader.ONLY, made.getClassLoader());
+        assertSame("its loader", InstantiatingClassloader.only(), made.getClassLoader());
     }
 }

@@ -1,0 +1,15 @@
+component SumOwnGroup
+import List.{...}
+export Executable
+object W(d: RR64) extends AdditiveGroup[\W\]
+  getter zero(): W = W(0.0)
+  getter asString(): String = "W(" d ")"
+  opr +(self, other: W): W = W(d + other.d)
+  opr -(self): W = W(0.0 - d)
+  opr -(self, other: W): W = W(d - other.d)
+end
+run(): () = do
+  xs = <|[\W\] W(1.0), W(2.0), W(3.0)|>
+  println("SUM over an AdditiveGroup W = " (SUM[x <- xs] x))
+end
+end

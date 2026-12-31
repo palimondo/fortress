@@ -5,6 +5,7 @@ copy of the gap ledger as it stands at HEAD; the ledger itself is not touched.
 usage: python3 explorations/coordinator/tools/test_ledger.py [-v]
 """
 
+import argparse
 import os
 import re
 import shutil
@@ -163,7 +164,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(s, summary)
 
     def test_heads_sections(self):
-        heads = self.run_tool('heads').stdout.strip().split('\n')
+        heads = self.run_tool('heads').stdout.strip('\n').split('\n')   # the last row can end in a tab, where it cites no path
         led = ledger.Ledger(self.path)
         self.assertEqual(len(heads), len(led.rows))
         for h in heads:
@@ -194,6 +195,17 @@ class LedgerTest(unittest.TestCase):
         self.assertLess(opened, allrows)
         self.assertIn('more rows', self.run_tool('find', 'the').stdout)
         self.run_tool('find', 'zzqqxx-no-such-word', ok=False)
+        for f in ledger.PLANS:
+            with open(os.path.join(os.path.dirname(self.path), f), 'w', encoding='utf-8') as h:
+                h.write('waits: R-%d\n' % n)
+        names = lambda out: {int(m) for m in re.findall(r'(?m)^(\d+) \| ', out)}
+        rest = names(self.run_tool('find', '--unplanned', '--all').stdout)
+        rows = {r.num: r for r in ledger.Ledger(self.path).rows}
+        self.assertNotIn(n, rest)
+        defects = {m for m, r in rows.items() if r.status_word in ledger.OPEN_DEFECT and not r.klass.startswith(ledger.ON_PURPOSE)}
+        self.assertEqual(names(self.run_tool('find', '--defects', '--all').stdout), defects)
+        self.assertEqual(rest, defects - {n})
+        self.run_tool('find', ok=False)
         p = self.run_tool('count')
         self.assertIn('rows %d' % len(ledger.Ledger(self.path).rows), p.stdout)
 
@@ -224,6 +236,7 @@ class LedgerTest(unittest.TestCase):
     def test_add_refused(self):
         text = self.read()
         for bad, rule in ((GOOD.replace('NEGATIVE-VERIFIED', 'NEGATIVE-VERIFIED + POSITIVE-VERIFIED'), 'status'),
+                          (GOOD.replace('NEGATIVE-VERIFIED', 'POSITIVE-VERIFIED'), 'status'),    # that something works gets no row
                           (GOOD.replace('implementation gap (walk)', 'implementation gap'), 'class'),
                           (GOOD.replace('(made up', 'with `a || b` (made up'), None),
                           (GOOD.replace('`basic/operators/precedence.tex`', '`basic/operators/precedence.tex:26`'), 'spec-line'),
@@ -405,6 +418,12 @@ class LedgerTest(unittest.TestCase):
         self.run_tool('close', str(n), '--commit', BASE_COMMIT, '--test', 'explorations/coordinator/tools/test_ledger.py')
         r = ledger.Ledger(self.path).one(n)
         self.assertEqual((r.status, r.reproducer), ('FIXED', '`explorations/coordinator/tools/test_ledger.py`'))
+        k = self.add()
+        self.run_tool('close', str(k), '--commit', BASE_COMMIT, '--test', 'NoSuchJUTest', ok=False)
+        self.run_tool('close', str(k), '--commit', BASE_COMMIT, '--test', 'MethodSizeJUTest')
+        r = ledger.Ledger(self.path).one(k)
+        self.assertEqual(r.status, 'FIXED')
+        self.assertRegex(r.reproducer, r'^`ProjectFortress/src/\S+/MethodSizeJUTest\.java`$')
         m = self.add()
         p = self.run_tool('close', str(m), '--commit', BASE_COMMIT, '--test', 'none', ok=False)
         self.assertIn('--note', p.stderr)
@@ -477,13 +496,24 @@ class LedgerTest(unittest.TestCase):
 
     def test_landing_check_template(self):
         self.clean_copy()
-        p = self.run_tool('landing-check', self.base)                         # HEAD..HEAD: no commit, no diff
-        self.assertIn('no finding', p.stdout)
+        out = self.run_tool('landing-check', self.base, ok=None).stdout       # HEAD..HEAD: no commit, no diff
+        self.assertNotRegex(out, r'(?m)^(?!specification: |ledger.py landing-check: )\S')
         self.set_row(5, spec='`basic/no-such-chapter.tex`, "Nothing"')        # no history written: base-line too
         out = self.run_tool('landing-check', self.base, ok=False).stdout
         self.assertRegex(out, r'(?m)^template: row 5 \(line \d+\): spec-path: ')
         self.assertRegex(out, r'(?m)^template: \S+: base-line: row 5 at ')
-        self.assertRegex(out, r'(?m)^ledger.py landing-check: %s\.\.HEAD: 2 findings' % self.base[:9])
+        self.assertRegex(out, r'(?m)^ledger.py landing-check: %s\.\.HEAD: \d+ findings \(.*\btemplate 2\)' % self.base[:9])
+
+    def test_landing_check_specification(self):
+        """A line of the specification that names the ledger or a row is a finding; a row of an array is none."""
+        names = ledger.ledger_names('The checker departs (row~404 of the\nrevival\'s gap ledger), R-87 and NEW-W-1.\n'
+                                    'A row vector; row 2 of a matrix; each row\nis pasted; the new-line; rows of four.\n'
+                                    'Its rows 1007 and\n1008.\n')
+        self.assertEqual(names, {1: ['row~404'], 2: ['ledger', 'R-87', 'NEW-W-1'], 5: ['rows 1007 and 1008']})
+        paths = ledger.Paths(argparse.Namespace(root=TREE, ledger=None, history=None))
+        self.assertEqual(ledger.specification_names(paths, 'a874948ac'), [])              # the team's last commit
+        at_12 = [d for kind, d in ledger.specification_names(paths, '3a84269f7')]          # a landing of the revival
+        self.assertIn('Specification/appendices/changes.tex:', ' '.join(at_12))
 
     def test_landing_check_batch_12(self):
         """Climb batch 12's landing, 7fa767d48..3a84269f7, on the ledger and history as it left them: rung C (054c4bcfd)
@@ -691,6 +721,9 @@ class LedgerTest(unittest.TestCase):
         p = self.run_tool('split', str(n), kept, self.row_file(GOOD.replace('NEGATIVE-VERIFIED', 'FIXED soon')),
                           '--repoint', self.row_file('\n'.join(full)), ok=False)
         self.assertIn('  status: ', p.stderr)
+        gone = GOOD.replace('| NEGATIVE-VERIFIED |', '| FIXED |').replace('| none |', '| fixed `%s` |' % BASE_COMMIT[:9])
+        p = self.run_tool('split', str(n), kept, self.row_file(gone), '--repoint', self.row_file('\n'.join(full)), ok=False)
+        self.assertIn('would be FIXED: a part of a split is an open row; a part whose gap is gone gets no line', p.stderr)
         self.assertEqual((self.read(), self.read_file('explorations/notes/b.md')), (before, notes))
         self.assertFalse(os.path.exists(self.history))
         # applied

@@ -1,0 +1,33 @@
+(* A case expression whose clauses give a ZZ32 and a ZZ64 converts to the ZZ64 of its place, also where a clause is a typecase or an if (case.tex, section "Case Expressions"; conversions-coercions.tex). *)
+component CaseCoercedCompiled
+export Executable
+
+plain(n: ZZ32, wide: ZZ64): ZZ64 = case n of
+    3 => n
+    else => wide
+  end
+
+ofTypecase(o: Any, n: ZZ32, wide: ZZ64): ZZ64 = case n of
+    3 => typecase o of
+        String => n
+        else => n + 1
+      end
+    4 => if n = 3 then n else n + 2 end
+    else => wide
+  end
+
+run(): () = do
+    assert((plain(3, 9) = 3) AND (plain(4, 9) = 9), "the clause and the else clause")
+    w: ZZ64 = case plain(3, 8) of
+        3 => plain(4, 7)
+        else => run32()
+      end
+    assert(w = 7, "at a variable's type")
+    assert((ofTypecase("a", 3, 9) = 3) AND (ofTypecase(1, 3, 9) = 4), "a typecase as a clause")
+    assert((ofTypecase("a", 4, 9) = 6) AND (ofTypecase("a", 5, 9) = 9), "an if as a clause")
+    println("PASS")
+  end
+
+run32(): ZZ32 = 1
+
+end

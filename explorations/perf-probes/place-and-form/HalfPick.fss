@@ -1,0 +1,17 @@
+(* The program of the report's section "A double through if, typecase and a call": half is called at the value of a typecase whose first clause is an if. *)
+component HalfPick
+export Executable
+
+half(x: RR64): RR64 = 0.5 x
+
+pick(b: Boolean, v: Any, y: RR64): RR64 =
+  half(typecase v of x: RR64 => if b then x else y end; else => y end)
+
+run(): () = do
+  println("REACHED")
+  println(pick(true, 3.0, 8.0))
+  println(pick(false, 3.0, 8.0))
+  println(pick(true, "no number", 8.0))
+  println("PASS")
+end
+end

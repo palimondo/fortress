@@ -1,0 +1,5 @@
+# Objects that inherit two overloaded generic methods from a generic trait of another component.
+tests=InheritedOverloadedGenericImported
+link
+run
+run_out_contains=PASS

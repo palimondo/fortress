@@ -1,0 +1,15 @@
+(* The trait T has a method m(x: Object) that its api does not declare and that replaces the exported m of Base: the text forbids it (Specification/basic/components/source-code.tex, section "Export Statements"). *)
+component UnexportedOverrideLib
+export UnexportedOverrideLib
+
+trait Base
+    m(x: Object): String = "Base.m"
+end
+
+trait T extends Base
+    m(x: Object): String = "T.m"
+end
+
+through(b: Base): String = b.m(1)
+
+end

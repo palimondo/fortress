@@ -1,0 +1,8 @@
+# One refusal, the field legs. The field next is right: its declared type says which declaration of step it takes.
+tests=XXXOverloadedNameBesideRefusedField
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_exception_equals=\
+com.sun.fortress.exceptions.CompilerError: \n\
+${STATIC_TESTS_DIR}/XXXOverloadedNameBesideRefusedField.fss:10:18-34:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXOverloadedNameBesideRefusedField.fss:10.18

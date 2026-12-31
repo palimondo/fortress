@@ -1,0 +1,15 @@
+(* An assignment to a variable that an api exports reaches the variable also where nothing of the component reads it before (variables.tex). *)
+component AssignImportedUnreadCompiled
+import AssignImportedUnreadApi.{...}
+export Executable
+
+run(): () = do
+  println("REACHED")
+  tally := 10
+  assert(readTally(), 10, "the exporting component's read after the assignment")
+  tally := tally + 1
+  assert(readTally(), 11, "after a second assignment, from a read")
+  println("PASS")
+end
+
+end

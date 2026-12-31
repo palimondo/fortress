@@ -1,0 +1,8 @@
+component Kind47b
+export Executable
+trait Lamp end
+object Flag[\bool b\]() extends Lamp end
+pick(x: Lamp): String = "a lamp"
+pick(x: Flag[\true\]): String = "a flag"
+run(): () = println("bool " pick(Flag[\true\]()))
+end

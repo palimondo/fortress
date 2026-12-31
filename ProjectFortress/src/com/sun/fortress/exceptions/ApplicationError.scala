@@ -36,30 +36,44 @@ class ApplicationError(app: Expr,
                        isOverloaded: Boolean)
     extends TypeError("", NU.getSpan(app)) {
 
+  /* What the application is, and the name that it applies, or "". */
+  private lazy val (kind: String, name: Any) = app match {
+    case S_RewriteFnApp(_, f:FunctionalRef, _) =>
+      ("call to function ", f.getOriginalName)
+    case _:_RewriteFnApp =>
+      ("function application", "")
+    case o:OpExpr =>
+      ("call to operator ", o.getOp.getOriginalName)
+    case f:MethodInvocation =>
+      ("method invocation " + recvrType.get + ".", f.getMethod)
+    case o:SubscriptExpr =>
+      ("call to subscript operator " + recvrType.get + ".", o.getOp.unwrap)
+    case f:FieldRef =>
+      ("getter read " + recvrType.get + ".", f.getField)
+    case a:Assignment =>
+      ("assignment to field " + recvrType.get + ".", a.getLhs.get(0) match {
+        case f:FieldRef => f.getField
+        case l => l })
+  }
+
+  /** The name that the application applies. */
+  def applied: Option[String] = name match {
+    case n: IdOrOp => Some(n.getText)
+    case _ => None
+  }
+
+  /** What the error says of the receiver and of the arguments, without the declarations that do not take them. */
+  def aboutCall: String = (kind :: overloadingErrors.map {
+    case NotApplicableError(_, _, argTypes) => OverloadingError.argTypesToString(argTypes)
+    case e => e.toString
+  }).mkString("\n")
+
   // Overriding description because toString includes this and the location.
   override def description = {
-    val kind = app match {
-      case S_RewriteFnApp(_, f:FunctionalRef, _) =>
-        "call to function %s".format(f.getOriginalName)
-      case _:_RewriteFnApp =>
-        "function application"
-      case o:OpExpr =>
-        "call to operator %s".format(o.getOp.getOriginalName)
-      case f:MethodInvocation =>
-        "method invocation %s.%s".format(recvrType.get, f.getMethod)
-      case o:SubscriptExpr =>
-        "call to subscript operator %s.%s".format(recvrType.get, o.getOp.unwrap)
-      case f:FieldRef =>
-        "getter read %s.%s".format(recvrType.get, f.getField)
-      case a:Assignment =>
-        "assignment to field %s.%s".format(recvrType.get, a.getLhs.get(0) match {
-          case f:FieldRef => f.getField
-          case l => l })
-    }
     val sortedSubErrors = overloadingErrors.sortWith((x,y) => x.compareTo(y) < 0)
     val substrs = sortedSubErrors.map(_.toString())
     "Could not check %s\n%s".
-      format(kind, sortedSubErrors.map("    - " + _.toStringIndented("      ")).mkString("\n"))
+      format(kind + name, sortedSubErrors.map("    - " + _.toStringIndented("      ")).mkString("\n"))
   }
 
   override def toString = {

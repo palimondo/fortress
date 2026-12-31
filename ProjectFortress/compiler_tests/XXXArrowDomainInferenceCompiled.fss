@@ -1,0 +1,27 @@
+(* A static parameter that a call fixes by one argument's type is matched against another argument's arrow type with the parameter type contravariant, compiled: a Shape -> ZZ32 is a Circle -> ZZ32 (types-vals-vars.tex, section "Arrow Types"). *)
+component XXXArrowDomainInferenceCompiled
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Box[\T extends Object\](item: T) end
+
+ofShape(s: Shape): ZZ32 = 1
+ofCircle(c: Circle): ZZ32 = 2
+
+which[\T extends Shape\](f: T -> ZZ32, b: Box[\T\]): ZZ32 = 1
+which(f: Any, b: Any): ZZ32 = 2
+
+run(): () = do
+    fromCircle: Circle -> ZZ32 = ofCircle
+    fromShape: Shape -> ZZ32 = ofShape
+    f: Any = fromCircle
+    g: Any = fromShape
+    b: Any = Box[\Circle\](Circle)
+    assert(which(f, b), 1, "a Circle -> ZZ32 beside a Box[\\Circle\\]")
+    println("REACHED")
+    assert(which(g, b), 1, "a Shape -> ZZ32 beside a Box[\\Circle\\]")
+    println("PASS")
+  end
+
+end

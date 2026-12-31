@@ -1,0 +1,124 @@
+/*******************************************************************************
+    Copyright 2009,2010,2011 Oracle and/or its affiliates.
+    All rights reserved.
+
+
+    Use is subject to license terms.
+
+    This distribution may include materials developed by third parties.
+
+******************************************************************************/
+package com.sun.fortress.runtimeSystem;
+
+import java.util.Collections;
+import java.util.List;
+
+
+public class SignatureParser {
+    /**
+     * Tokenization of input signature into its single Java type elements.
+     */
+    private List<String> arguments;
+   
+    /**
+     * result Java type from signature
+     */
+    private String result;
+   
+    /**
+     * Input signature to constructor.
+     */
+    private final String signature;
+
+    public String toString() {
+        return arguments + "->" + result;
+    }
+    
+    // private final String prefix = "com/sun/fortress/interpreter/evaluator/values/";
+
+    public static boolean unsayable(String s) {
+        if (s.charAt(0) != '(') error(s);
+        int index = 1;
+        int ch = s.charAt(index);
+
+        while (ch != ')') {
+            switch(ch) {
+                // We can't represent bytes, shorts or arrays yet.
+            case 'B': 
+            case 'S': 
+            case '[': return true;
+            case 'F': 
+            case 'D': 
+            case 'C': 
+            case 'I': 
+            case 'J': 
+            case 'Z': index++; break;
+            case 'L': index = s.indexOf(';', index) + 1; break;
+            default: error(s);
+            }
+            ch = s.charAt(index);
+        }
+
+        index++;
+        ch = s.charAt(index);
+
+        switch(ch) {
+        case 'B': 
+        case 'S': 
+        case '[': return true;
+        case 'F': 
+        case 'D': 
+        case 'V': 
+        case 'C':
+        case 'I':
+        case 'J':
+        case 'Z': 
+        case 'L': break;
+        default: return true;
+        }
+        return false;
+    }
+
+    /**
+     * Converts s, the signature of an existing Java method, into
+     * a lsit of parameter types and a return type.
+     */
+    public SignatureParser(String s) {
+        signature = s;
+        List<String> types = Naming.descriptorTypes(s);
+        // We can't represent bytes, shorts or arrays yet.
+        for (String type : types)
+            if ("BS[".indexOf(type.charAt(0)) >= 0) error(s);
+        arguments = types.subList(0, types.size() - 1);
+        result = types.get(types.size() - 1);
+    }
+
+    public List<String> getJVMArguments() { return Collections.unmodifiableList(arguments);}
+    public String getJVMResult() {return result;}
+  
+    public String getSignature() {
+        return signature;
+    }
+
+    public String removeNthParameter(int i) {
+        StringBuilder ret = new StringBuilder("(");
+        for( int j = 0; j < this.arguments.size(); j++) 
+            if (i != j) ret.append(this.arguments.get(j));
+        ret.append(")");
+        ret.append(this.result);
+        return ret.toString();
+    }
+    
+    public String replaceNthParameter(int i, String newDesc) {
+        StringBuilder ret = new StringBuilder("(");
+        for( int j = 0; j < this.arguments.size(); j++) 
+            if (i != j) ret.append(this.arguments.get(j));
+            else ret.append(newDesc);
+        ret.append(")");
+        ret.append(this.result);
+        return ret.toString();
+    }
+    
+    static void error(String s) {throw new RuntimeException("Bad Signature " + s);}
+
+}

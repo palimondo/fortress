@@ -1,0 +1,75 @@
+(* Overloaded functions, functional methods, dotted methods and operators, generic beside plain, whose declarations answer pairs and functions of narrower types. The compiled path prints what walk prints. *)
+component SkDisp
+export Executable
+
+trait Shape
+  name(): String
+end
+object Square(n: ZZ32) extends Shape
+  name(): String = "sq" || n
+end
+object Circle extends Shape
+  name(): String = "circle"
+end
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    m: ZZ64 => "L" || m
+    s: String => s
+    c: Shape => c.name()
+    (p: Any, q: Any) => "(" || show(p) || "," || show(q) || ")"
+    f: (ZZ32 -> Any) => "f" || show(f(3))
+    else => "?"
+  end
+trait Src[\T\]
+  get(): T
+  dual(x: Any): (Any, Any) = (x, "src")
+  fdual(self, x: Any): (Any, Any) = ("fsrc", x)
+  mk(x: Any): ZZ32 -> Any = fn (y: ZZ32): Any => x
+end
+object Bx[\T\](v: T) extends Src[\T\]
+  get(): T = v
+  dual(x: ZZ32): (ZZ32, T) = (x, v)
+  dual(x: String): (String, (T, T)) = (x, (v, v))
+  fdual(self, x: ZZ32): (T, ZZ32) = (v, x)
+  mk(x: ZZ32): Any -> T = fn (y: Any): T => v
+end
+object By[\T extends Shape\](v: T) extends Src[\T\]
+  get(): T = v
+  dual(x: ZZ32): (T, String) = (v, "by")
+end
+both[\T\](x: Bx[\T\]): (T, ZZ32) = (x.get(), 1)
+both[\T extends Shape\](x: By[\T\]): (T, T) = (x.get(), x.get())
+both(x: ZZ32): (ZZ32, ZZ32) = (x, x)
+both(x: Any): (Any, Any) = ("a", x)
+fun[\T\](x: Bx[\T\]): Any -> T = fn (y: Any): T => x.get()
+fun(x: String): Any -> String = fn (y: Any): String => x
+fun(x: Any): ZZ32 -> Any = fn (y: ZZ32): Any => y
+self1[\T extends Shape\](x: T): T = x
+self1(x: Any): Any = "any"
+opr MYOP[\T\](x: Bx[\T\], y: ZZ32): (T, ZZ32) = (x.get(), y)
+opr MYOP(x: Any, y: Any): (Any, Any) = (y, x)
+any(x: Any): Any = x
+uni(x: ZZ32): () = ()
+uni(x: Any): Any = "u"
+two(p: (Any, Any)): String = do (a, b) = p; show(a) || show(b) end
+
+viaT[\T\](s: Src[\T\], x: Any): String = do
+    (a, b) = s.dual(x)
+    (c, d) = fdual(s, x)
+    show(a) || show(b) || show(c) || show(d) || show(s.mk(x)(4)) || two(both(s)) || show(fun(s)(2))
+  end
+
+run(): () = do
+    println(two(both(any(Bx[\ZZ32\](3)))) || two(both(any(Bx[\(ZZ32, String)\]((3, "t"))))) || two(both(any(By[\Square\](Square(2))))) || two(both(any(7))) || two(both(any("z"))))
+    println(show(fun(any(Bx[\ZZ32\](3)))(1)) || show(fun(any(Bx[\(ZZ32, String)\]((3, "t"))))(1)) || show(fun(any("s"))(1)) || show(fun(any(2))(1)))
+    println(show(self1(any(Square(4)))) || show(self1(any(4))))
+    (a, b) = any(Bx[\String\]("bx")) MYOP any(5)
+    (c, d) = any(1) MYOP any(5)
+    println(show(a) || show(b) || show(c) || show(d))
+    println(viaT[\ZZ32\](Bx[\ZZ32\](5), any(6)) || " " || viaT[\ZZ32\](Bx[\ZZ32\](5), any("s")) || " " || viaT[\ZZ32\](Bx[\ZZ32\](5), any(true)))
+    println(viaT[\Shape\](Bx[\Shape\](Circle), any(6)) || " " || viaT[\Square\](By[\Square\](Square(9)), any(6)) || " " || viaT[\Square\](By[\Square\](Square(9)), any("q")))
+    println(viaT[\(ZZ32, Shape)\](Bx[\(ZZ32, Shape)\]((1, Circle)), any(6)))
+    println(show(uni(any("x"))))
+    println("PASS")
+  end
+end

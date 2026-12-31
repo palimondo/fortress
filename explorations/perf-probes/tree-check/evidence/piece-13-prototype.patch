@@ -1,0 +1,260 @@
+--- a/ProjectFortress/src/com/sun/fortress/compiler/Desugarer.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/Desugarer.java
+@@ -137,12 +137,6 @@
+             comp = (Component) comp.accept(desugaringVisitor);
+         }
+ 
+-        // Desugar type ascription
+-        if (Shell.getCompiledExprDesugaring()) {
+-        	TypeAscriptionDesugarer typeAscriptionDesugarer = new TypeAscriptionDesugarer();
+-        	comp = (Component) comp.accept(typeAscriptionDesugarer);
+-        }
+-        
+         return comp;
+     }
+ 
+--- a/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java
+@@ -258,7 +258,7 @@
+     /* The kinds that a desugaring that is switched on replaces by others. */
+     private boolean goneAt(AbstractNode n) {
+         if (stage != Stage.DESUGARED) return false;
+-        if (n instanceof CaseExpr || n instanceof AsExpr) return Shell.getCompiledExprDesugaring();
++        if (n instanceof CaseExpr) return Shell.getCompiledExprDesugaring();
+         if (n instanceof CoercionInvocation) return Shell.getCoercionDesugaring();
+         if (n instanceof FieldRef) return Shell.getGetterSetterDesugaring();
+         return n instanceof DummyExpr;
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -59,6 +59,7 @@
+ import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
+ import com.sun.fortress.compiler.typechecker.TypeNormalizer;
+ import com.sun.fortress.exceptions.CompilerError;
++import com.sun.fortress.nodes.AsExpr;
+ import com.sun.fortress.nodes.APIName;
+ import com.sun.fortress.nodes.Assignment;
+ import com.sun.fortress.nodes.ASTNode;
+@@ -3568,6 +3569,9 @@
+         mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
+     }
+ 
++    @Override
++    public void forAsExpr(AsExpr x) { x.getExpr().accept(this); }
++
+     public void forTypecase(Typecase x) {
+         Expr expr = x.getBindExpr();
+         Type selector = exprType(expr);
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DesugaringVisitor.java
+@@ -213,7 +213,7 @@
+                 body = ExprFactory.makeVarRef(span, mangleName(name));
+             }
+         } else
+-            body = ExprFactory.makeVarRef(span, mangleName(name));
++            body = ExprFactory.makeVarRef(span, NodeUtil.optTypeOrPatternToType(field.getIdType()), mangleName(name));
+ 
+         if ( inTrait )
+             return NodeFactory.makeFnDecl(span, mods, field.getName(),
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/TempVarDecl.scala
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/TempVarDecl.scala
+@@ -47,7 +47,9 @@
+       case 0 => Types.VOID
+       case _ => getType(body.last).get
+     }
+-    addType(decl, declType).asInstanceOf[LocalVarDecl]
++    EF.makeLocalVarDecl(span, false, toJavaOption(Some(declType)),
++                        EF.makeBlock(span, toJavaOption(Some(declType)), toJavaList(body)),
++                        toJavaList(makeLValues), toJavaOption(rhs))
+   }
+ 
+   /** Create a LocalVarDecl using the given body expr. */
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -444,21 +444,12 @@
+ 
+     // Build app candidates and sort them to find the SMA, in a linear
+     // extension of the partial order moreSpecificCandidate.
+-    val built = coercionsAndArgs.map { caa => {
+-      if (false) {
+-          AppCandidate(caa._2, caa._3, List(arg), None, None)
+-      } else {
+-          // Trying to fake an overloading to see if we can get the schema right
+-          // So far this breaks things, but why?
+-          val caa_ast = caa._1.ast
+-          AppCandidate(caa._2, caa._3, List(arg),
+-                  Some(NF.makeOverloading(caa_ast.getInfo,
+-                       caa_ast.getUnambiguousName,
+-                       caa_ast.getHeader.getName,
+-                       Some(caa._2),
+-                       Some(caa._4))), None)
+-          }
+-      }
++    // Later phases know a coercion by the name of the type that it makes.
++    val coercionId = makeCoercionId(u)
++    val built = coercionsAndArgs.map { caa =>
++      val name = setSpan(coercionId, NU.getSpan(caa._1.ast.getUnambiguousName)).asInstanceOf[Id]
++      AppCandidate(caa._2, caa._3, List(arg),
++                   Some(NF.makeOverloading(caa._1.ast.getInfo, name, coercionId, Some(caa._2), Some(caa._4))), None)
+     }.toList
+     val order = new PartialOrder[AppCandidate](built, (c1, c2) =>
+       moreSpecificCandidate(c1, c2)(this))
+@@ -483,31 +474,14 @@
+               format(u, t, tied.map(_._2.toString).mkString("; ")))
+     }
+     val AppCandidate(bestArrow, bestSargs, _, bestOverload, bestFnl) = candidates.head
+-    val coercionId = makeCoercionId(u)
+-    
+-    // Make an overloading for each lifted coercion to U.
+-    val overloadings = coercionsAndArgs map { caa =>
+-      
+-      // Compute the name here using the import information, but use the span
+-      // from the original coercion decl.
+-      val coercionNameSpan = NU.getSpan(caa._1.ast.getUnambiguousName)
+-      val overloadingId = setSpan(coercionId, coercionNameSpan).asInstanceOf[Id]
+-      
+-      // Use coercionId as originalName -- no idea what the real name should be
+-      SOverloading(SSpanInfo(coercionNameSpan),
+-                   coercionId,
+-                   coercionId,
+-                   Some(caa._2),
+-                   Some(caa._4))
+-    }
+ 
+     // Make a dummy functional ref.
+     val fnRef = EF.makeFnRefHelpScala(argSpan,
+                              false,
+                              coercionId,
+                              toJavaList(Nil),
+-                             toJavaList(overloadings),
+-                             toJavaList(overloadings),
++                             toJavaList(Nil: List[Overloading]),
++                             toJavaList(Nil: List[Overloading]),
+                              bestOverload.get.getType,
+                              bestOverload.get.getSchema)
+ 
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
+@@ -69,7 +69,7 @@
+ 
+     // The type of the body is either () or the type of the last element.
+     val newType = if (newBody.isEmpty) Some(Types.VOID) else getType(newBlock.last)
+-    Some((EF.makeBlock(NU.getSpan(body), newBody), newType))
++    Some((EF.makeBlock(NU.getSpan(body), toJavaOption(newType), newBody), newType))
+   }
+ 
+   // ---------------------------------------------------------------------------
+@@ -395,7 +395,8 @@
+             }
+           })
+         val (newLhses, newRhses) = (pairs.map(_._1), pairs.map(_._2))
+-        val newRhs = EF.makeTupleExpr(span, toJavaList(newRhses))
++        val newRhs = addType(EF.makeTupleExpr(span, toJavaList(newRhses)),
++                             normalize(NF.makeTupleType(span, toJavaList(newRhses.map(getType(_).getOrElse(return expr))))))
+         // Extend typechecker with new bindings from the RHS types
+         val newChecker = this.extend(newLhses)
+         // Check the LetExpr body
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1590,6 +1590,8 @@
+     val into = if (leaf == null) d else leaf
+     def joinInto(x: Expr, t: Type): Option[Expr] = Functionals.this.joinInto(x, t, if (t eq d) into else null)
+     def block(b: Block): Option[Block] = joinInto(b, d).map(_.asInstanceOf[Block])
++    // An expression whose value is another's has the other's type.
++    def passed(x: Expr): Option[Type] = getType(x).orElse(Some(d))
+     def each[A](as: List[A], f: A => Option[A]): Option[List[A]] = {
+       val rs = as.map(f)
+       if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
+@@ -1597,13 +1599,13 @@
+     e match {
+       case n if NumeralConversion.isNumeral(n) || coercions.isNumber(n) => numeralInto(n, into)
+       case SBlock(SExprInfo(sp, p, _), loc, at, wd, es) =>
+-        joinInto(es.last, d).map(l => SBlock(SExprInfo(sp, p, Some(d)), loc, at, wd, es.init :+ l))
++        joinInto(es.last, d).map(l => SBlock(SExprInfo(sp, p, passed(l)), loc, at, wd, es.init :+ l))
+       case SDo(SExprInfo(sp, p, _), List(front)) =>
+-        block(front).map(f => SDo(SExprInfo(sp, p, Some(d)), List(f)))
++        block(front).map(f => SDo(SExprInfo(sp, p, passed(f)), List(f)))
+       case SAtomicExpr(SExprInfo(sp, p, _), body) =>
+-        joinInto(body, d).map(b => SAtomicExpr(SExprInfo(sp, p, Some(d)), b))
++        joinInto(body, d).map(b => SAtomicExpr(SExprInfo(sp, p, passed(b)), b))
+       case STryAtomicExpr(SExprInfo(sp, p, _), body) =>
+-        joinInto(body, d).map(b => STryAtomicExpr(SExprInfo(sp, p, Some(d)), b))
++        joinInto(body, d).map(b => STryAtomicExpr(SExprInfo(sp, p, passed(b)), b))
+       case SIf(SExprInfo(sp, p, _), clauses, Some(els)) =>
+         for (ne <- block(els);
+              ncs <- each(clauses, (c: IfClause) => c match {
+@@ -1626,9 +1628,9 @@
+           yield STry(SExprInfo(sp, p, Some(d)), nb, nc, forbid, fin)
+       // a block's last element after a local declaration is the declaration's body
+       case SLocalVarDecl(SExprInfo(sp, p, _), body, lhs, rhs) if !body.getExprs.isEmpty =>
+-        block(body).map(b => SLocalVarDecl(SExprInfo(sp, p, Some(d)), b, lhs, rhs))
++        block(body).map(b => SLocalVarDecl(SExprInfo(sp, p, passed(b)), b, lhs, rhs))
+       case SLetFn(SExprInfo(sp, p, _), body, fns) if !body.getExprs.isEmpty =>
+-        block(body).map(b => SLetFn(SExprInfo(sp, p, Some(d)), b, fns))
++        block(body).map(b => SLetFn(SExprInfo(sp, p, passed(b)), b, fns))
+       case STypecase(SExprInfo(sp, p, _), bind, clauses, els) if clauses.nonEmpty =>
+         for (ne <- each(els.toList, block);
+              ncs <- each(clauses, (c: TypecaseClause) => c match {
+@@ -2245,7 +2247,7 @@
+           addType(addOverloadings(fn, byPlace, false),
+                   NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
+         }
+-        addType(withOverloadingsOf(fn, typed), getType(typed).get)
++        addType(withOverloadingsOf(fn, typed), analyzer.normalize(getType(typed).get))
+       }
+     }
+ 
+@@ -2383,6 +2385,32 @@
+       SFnExpr(SExprInfo(span, paren, Some(arrow)), newHeader, checkedBody)
+     }
+ 
++    /* A case stands for its tests: the condition's value is bound to a name, and each clause is an arm of one if, whose
++     * test sets the name against the clause's guard by the case's operator, or by IN where the guard alone is a
++     * Contains, else by = (case.tex, "Case Expressions"). The if is checked as a program's own is. */
++    case SCaseExpr(SExprInfo(span, paren, _), Some(param), compare, equalsOp, inOp, clauses, elseClause) => {
++      def contains(e: Expr): Boolean = {
++        val t = STypeCheckerFactory.makeTryChecker(self).tryCheckExpr(e).flatMap(c => getType(c)).getOrElse(return false)
++        if (WellKnownNames.areCompilerLibraries()) isSubtype(t, Types.makeGeneratorZZ32Type(span))
++        else t match {
++          case tt: TraitType => (self.analyzer.ancestors(tt) + tt).exists(Types.isContainsType(_))
++          case _ => false
++        }
++      }
++      val conditionContains = compare.isDefined || contains(param)
++      val name = makeFreshName(NF.makeId(NU.getSpan(param), "condition"), expr).asInstanceOf[Id]
++      val arms = clauses.map(c => {
++        val guard = c.getMatchClause
++        val at = NU.getSpan(guard)
++        val op = compare.getOrElse(if (!conditionContains && contains(guard)) inOp else equalsOp)
++        val test = EF.makeOpExpr(at, op, toJavaList(List(EF.makeVarRef(NU.getSpan(param), name), guard)))
++        NF.makeIfClause(NU.getSpan(c), EF.makeGeneratorClause(at, test), c.getBody)
++      })
++      val otherwise = elseClause.getOrElse(EF.makeBlock(EF.makeThrow(span, "MatchFailure")))
++      val tests = EF.makeIf(span, toJavaList(arms), toJavaOption(Some(otherwise)))
++      checkExpr(EF.makeDo(span, toJavaOption(None: Option[Type]), EF.makeLocalVarDecl(span, name, param, tests)), expected)
++    }
++
+     case SCaseExpr(SExprInfo(span, paren, _), param, compare, equalsOp, inOp,
+                    clauses, elseClause) => {
+       var newClauses =
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
+@@ -553,7 +553,7 @@
+           case None => es.map(checkExpr)
+         }
+         val types = newEs.map(getType(_).getOrElse(Types.VOID))
+-        val newType = NF.makeTupleType(span, toJavaList(types))
++        val newType = analyzer.normalize(NF.makeTupleType(span, toJavaList(types)))
+         STupleExpr(SExprInfo(span,parenthesized,Some(newType)), newEs, vs, ks, inApp)
+       }
+     }
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -1621,7 +1621,7 @@
+         // Get the dynamically applicable overloadings. Any time this method is
+         // called, the candidates would have been created with corresponding
+         // Overloading nodes; so use those instead of the ones on fn.
+-        def applicable = if (skipOverloads) Nil else pruneMethodCandidates(candidates, sma).flatMap { c =>
++        def applicable = if (skipOverloads) bestOverloading.toList else pruneMethodCandidates(candidates, sma).flatMap { c =>
+           c.overloading.flatMap { o =>
+             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
+           }

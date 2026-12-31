@@ -439,10 +439,25 @@ public class NodeFactory {
                           body);
     }
 
+    /* A folder's end is a bar, and so is a sign in its name that parts the names in a name made of several
+     * (Naming.withoutFolders). */
     private static String uaName(String tag, Span span ) {
-        String s = terseSpan(span);
-        s = s.replace("/", "|");
-        return s;
+        return terseSpan(span).replaceAll("[/,{}]", "|");
+    }
+
+    /**
+     * The unambiguous name of the getter that a field declares: the name that a declaration
+     * with the field's span gets.
+     */
+    public static Id getterUnambiguousName(Binding field) {
+        Span span = NodeUtil.getSpan(field);
+        return makeId(span, uaName("FN", span));
+    }
+
+    /** The unambiguous name of the setter that a field declares: the getter's, marked as an assignment. */
+    public static Id setterUnambiguousName(Binding field) {
+        Span span = NodeUtil.getSpan(field);
+        return makeId(span, uaName("FN", span) + ":=");
     }
 
     /**
@@ -2552,6 +2567,11 @@ public class NodeFactory {
             Option<ArrowType> in_schema) {
         return new Overloading (in_info, in_unambiguousName, (IdOrOp) in_originalName,
                 in_type, in_schema);
+    }
+
+    public static NativeHelper makeNativeHelper(Span span, String javaClass, String method, String descriptor,
+                                                List<Type> domain, Type range) {
+        return new NativeHelper(makeASTNodeInfo(span), javaClass, method, descriptor, domain, range);
     }
 
     public static List<LValue> ids2Lvs(List<Id> ids) {

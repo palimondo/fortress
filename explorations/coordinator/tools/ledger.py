@@ -8,12 +8,13 @@ cells, and keeps its number wherever it sits:
 
   | # | claim | status | class | spec citation | reproducer | found by | notes / workaround |
 
-The template (POSITIONS.md, "The gap ledger's form"; the proposal behind it is
+The template (the ledger's own head; the rules for its rows are in the
+fortress-repo skill's records.md; the proposal behind it is
 explorations/coordinator/process-engineering/gap-ledger-archaeology.md, 4.1):
-  status       exactly one of POSITIVE-VERIFIED, NEGATIVE-VERIFIED,
-               NEGATIVE-BOUNDED, CONTESTED, RETIRED, FIXED, DUPLICATE
+  status       exactly one of NEGATIVE-VERIFIED, NEGATIVE-BOUNDED,
+               CONTESTED, RETIRED, FIXED, DUPLICATE
   class        `kind (area)`, kind one of the legend's seven, area one of ten;
-               `—` only for POSITIVE-VERIFIED and RETIRED
+               `—` only for RETIRED
   spec         the .tex file and the section heading in quotes; a line number
                only against Specification-1.0-frozen/; `silent` where the
                specification does not say
@@ -50,13 +51,17 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
   show N [--short]           row N under its section and table header; with
                              --short, its status, class, claim and the notes'
                              first 300 characters
-  find WORDS [--open] [--cites FILE[:LINE]] [--all]
+  find WORDS [--open] [--cites FILE[:LINE]] [--defects] [--unplanned] [--all]
                              one line per row that holds every word (whole
                              words, or a word's start with a trailing *):
                              number, status, class, the claim's start; --open
                              leaves out FIXED, DUPLICATE and RETIRED; --cites
                              keeps the rows citing FILE (at LINE) and prints
-                             the lines they cite; at most 10 rows unless --all
+                             the lines they cite; --defects keeps the open rows
+                             that hold a defect, so none that works or is so
+                             on purpose; --unplanned keeps those of them that
+                             neither PLAN.md nor review-queue.md names; these
+                             two need no word; at most 10 rows unless --all
   count                      the rows by status, kind and area; nothing stored
   add FILE --section TITLE   FILE holds one row line, its # cell `?` (or the
                              seven cells after it); numbers it max + 1 and
@@ -109,6 +114,8 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                              (# cell ?) becomes a new row, numbered max + 1
                              on, in N's section or TITLE's; each line checked
                              against the template, as add and rewrite check.
+                             A part whose gap is gone gets no line: the history
+                             file keeps the old row whole.
                              It finds every citation of R-N in the tracked
                              files, in the form R-N or a prose form (row N,
                              rows N and M, rows N to M, siblings: N): the
@@ -158,10 +165,16 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                                  otherwise, in words next to its number (row N
                                  is fixed, row N stays open), or that it names
                                  under "Still to build:" while closed
+                               specification  each line of Specification/'s
+                                 sources that names the ledger or a row (R-N,
+                                 row N, a placeholder NEW-X-1), whichever
+                                 commit wrote it: a row points to the
+                                 specification, never the other way
                              The files are the tree's (FACTS, POSITIONS, the
-                             ledger and its history); a past range is checked
-                             with copies at REV (--ledger, --history, --facts,
-                             --positions)
+                             ledger and its history, the specification); a
+                             past range is checked with copies at REV
+                             (--ledger, --history, --facts, --positions), and
+                             with --head the specification is read at REV
 
 Text given on the command line (TEXT, C) has its bare pipes escaped.
 """
@@ -191,9 +204,12 @@ CELLS = ('num', 'claim', 'status', 'class', 'spec', 'reproducer', 'found_by', 'n
 # A header title to its cell; R-83's table names its notes "why unsettled".
 HEADER_NAMES = dict(zip(HEADER, CELLS), **{'why unsettled': 'notes'})
 
-STATUSES = ('POSITIVE-VERIFIED', 'NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
+STATUSES = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
 CLOSED = ('FIXED', 'DUPLICATE', 'RETIRED')
-NO_CLASS = ('POSITIVE-VERIFIED', 'RETIRED')
+OPEN_DEFECT = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED')
+ON_PURPOSE = ('design limit', 'deliberate')
+PLANS = ('coordinator/PLAN.md', 'coordinator/review-queue.md')   # from the ledger's folder
+NO_CLASS = ('RETIRED',)
 KINDS = ('implementation gap', 'library gap vs spec', 'library bug', 'design limit', 'deliberate', 'typesetter', 'packaging')
 AREAS = ('parser', 'walk', 'checker', 'codegen', 'runtime', 'library', 'prelude', 'specification', 'tests', 'tools')
 DASH = '—'
@@ -206,8 +222,10 @@ FROZEN = 'Specification-1.0-frozen/'
 PLACEHOLDERS = ('?', '#', 'N', '')
 TEST_FOLDERS_EXTRA = ('shelltests', 'compiler_regressions', 'long_term_not_working', 'not_passing_yet', 'test_library')
 TOOLS_REL = 'explorations/coordinator/tools'    # a tool's own test may close a row of the tools
+UNIT_TESTS_REL = 'ProjectFortress/src'
 FACTS_REL = 'explorations/coordinator/FACTS.md'
 POSITIONS_REL = 'explorations/coordinator/POSITIONS.md'
+SPEC_REL = 'Specification/'
 MARKER = 'full text: history, R-%d'
 # The marker and the DUPLICATE note as they read in either form: R-N, and "row N" from before R-N.
 MARKER_EITHER = r'full text: history, (?:R-|row )%d(?!\d)'
@@ -314,7 +332,7 @@ class Row:
 
     @property
     def status_word(self):
-        """The status, or for a cell that is not one word of the seven, the first such word it opens with."""
+        """The status, or for a cell that is not one word of the six, the first such word it opens with."""
         s = self.status
         if s in STATUSES:
             return s
@@ -551,7 +569,8 @@ class Linter:
                           'the test name %s is ambiguous: %s' % (name, ', '.join(hits)))
 
     def close_test(self, name):
-        """The reproducer of a close: a test under the test folders, a file under the tools' folder (a tool's own test), or None for none."""
+        """The reproducer of a close: a test under the test folders, a file under the tools' folder (a tool's own test), a unit-test
+        class, by its path or its name (NeighbourCompilesJUTest), or None for none."""
         name = name.strip('`')
         if name == 'none':
             return None
@@ -559,10 +578,20 @@ class Linter:
             if os.path.isfile(os.path.join(self.root, name)):
                 return name
             raise LedgerError('%s is no file' % name)
+        unit = os.path.basename(name)
+        unit = unit[:-len('.java')] if unit.endswith('.java') else unit
+        if unit.endswith('JUTest'):
+            hits = sorted(os.path.relpath(os.path.join(d, unit + '.java'), self.root)
+                          for d, _, files in os.walk(os.path.join(self.root, UNIT_TESTS_REL)) if unit + '.java' in files)
+            hits = [h for h in hits if '/' not in name or h == name]
+            if len(hits) == 1:
+                return hits[0]
+            raise LedgerError('%s names %s under %s' % (name, 'more than one unit-test class' if hits else 'no unit-test class', UNIT_TESTS_REL))
         try:
             return self.test_path(name)
         except LedgerError as e:
-            raise LedgerError('%s; a close also takes a file under %s/ (a tool\'s own test), or none with --note giving the reason' % (e, TOOLS_REL))
+            raise LedgerError('%s; a close also takes a unit-test class, whose name ends in JUTest, a file under %s/ (a tool\'s own test), '
+                              'or none with --note giving the reason' % (e, TOOLS_REL))
 
     def tex_headings(self, path):
         if path not in self._tex:
@@ -638,11 +667,11 @@ class Linter:
             out.append(('number', 'the # cell is not a number: %s' % clip(row.cells[0] if row.cells else '', 20)))
         status = row.status
         if status not in STATUSES:
-            out.append(('status', 'not one word of the seven: %s' % clip(status, 70)))
+            out.append(('status', 'not one word of the six: %s' % clip(status, 70)))
         k = row.klass
         if k == DASH:
             if status not in NO_CLASS:
-                out.append(('class', '%s only for POSITIVE-VERIFIED and RETIRED' % DASH))
+                out.append(('class', '%s only for RETIRED' % DASH))
         elif not CLASS.match(k):
             out.append(('class', 'not `kind (area)`: %s' % clip(k, 70)))
         out += self.lint_spec(row.spec)
@@ -779,7 +808,7 @@ class Paths:
 
 
 def git(root, *args):
-    return subprocess.run(['git', '-C', root] + list(args), capture_output=True, text=True)
+    return subprocess.run(['git', '-C', root] + list(args), capture_output=True, text=True, errors='replace')
 
 
 def replace_rows(p, led, changes):
@@ -820,19 +849,31 @@ def cmd_show(a, p):
         print('\n'.join(r.header + [r.line]))
 
 
+def named_in(p, *files):
+    """The numbers of the rows that these files of the record name as R-N."""
+    out = set()
+    for f in files:
+        with open(os.path.join(os.path.dirname(p.ledger), f), encoding='utf-8') as h:
+            out.update(int(n) for n in re.findall(r'\bR-(\d+)\b', h.read()))
+    return out
+
+
 def cmd_find(a, p):
     words = norm(' '.join(a.words)).split()
     at, file = None, None
     if a.cites:
         file, _, line = a.cites.partition(':')
         at = int(line) if line.isdigit() else None
-    if not words and not file:
-        raise LedgerError('find needs words, --cites FILE, or both')
+    if not (words or file or a.defects or a.unplanned):
+        raise LedgerError('find needs words, --cites FILE, --defects, --unplanned, or several of them')
+    planned = named_in(p, *PLANS) if a.unplanned else ()
     hits = []
     for r in Ledger(p.ledger).rows:
         if words and not holds_all(words, r.line):
             continue
         if a.open and r.status_word in CLOSED:
+            continue
+        if (a.defects or a.unplanned) and (r.num in planned or r.status_word not in OPEN_DEFECT or r.klass.startswith(ON_PURPOSE)):
             continue
         c = cites(r.line, file, at) if file else None
         if file and not c:
@@ -847,7 +888,7 @@ def cmd_find(a, p):
     if len(hits) > len(shown):
         print('... and %d more rows; add a word to narrow them, or --all' % (len(hits) - len(shown)))
     if not hits:
-        print('no row holds every word' + (' and cites %s' % a.cites if file else ''))
+        print('no row holds every word' + (' and cites %s' % a.cites if file else '') if words or file else 'every open defect is named in ' + ' or '.join(PLANS))
         return 1
     return 0
 
@@ -856,7 +897,7 @@ def cmd_count(a, p):
     rows = Ledger(p.ledger).rows
     status, kind, area = collections.Counter(), collections.Counter(), collections.Counter()
     for r in rows:
-        status[r.status if r.status in STATUSES else '(not one word of the seven)'] += 1
+        status[r.status if r.status in STATUSES else '(not one word of the six)'] += 1
         m = CLASS.match(r.klass)
         if m:
             kind[m.group(1)] += 1
@@ -1129,7 +1170,9 @@ def cmd_split(a, p):
                 fails.append('the line of row %d: %s' % (n, e))
                 continue
             if row.status in ('FIXED', 'DUPLICATE'):
-                fails.append('row %d would be %s: a part of a split is an open row; close it after, with close or duplicate' % (n, row.status))
+                fails.append('row %d would be %s: a part of a split is an open row; %s' % (n, row.status,
+                             'a part whose gap is gone gets no line, since the history file keeps the old row whole' if row.status == 'FIXED'
+                             else 'mark it after, with duplicate'))
         if fails:
             raise LedgerError('the split is refused:\n' + '\n'.join(fails))
         ledger_rel = rel_to(root, p.ledger) or p.ledger
@@ -1336,7 +1379,8 @@ def under_tests(path):
 def xxx_gone(p, led, base, head):
     """Each XXX test that BASE..HEAD deletes or renames to another name, with the open rows that still name it."""
     out = []
-    stems = {os.path.basename(t).split('.')[0] for t in git(p.root, 'ls-tree', '-r', '--name-only', head).stdout.split('\n') if t}
+    names = {os.path.basename(t) for t in git(p.root, 'ls-tree', '-r', '--name-only', head).stdout.split('\n') if t}
+    stems = {n.split('.')[0] for n in names}
     diff = git(p.root, 'diff', '--name-status', '-M', base, head).stdout
     for ln in diff.split('\n'):
         parts = ln.split('\t')
@@ -1351,8 +1395,10 @@ def xxx_gone(p, led, base, head):
         if 'XXX' not in name or not under_tests(old) or (new and os.path.basename(new).split('.')[0] == stem):
             continue
         # the stem names the test unless a file of that stem is still in the tree; then only the file's own name does
-        named = re.compile(r'(?<!\w)%s(?!\w)' % re.escape(name if stem in stems else stem))
-        rows = [r for r in led.rows if r.status_word not in CLOSED and named.search(r.line)]
+        # a name written with folders names only the file at that path; alone, it names any test of the name, one still in the tree too
+        named = re.compile(r'(?<![\w./-])((?:[\w.-]+/)*)%s(?!\w)' % re.escape(name if stem in stems else stem))
+        gone = lambda m: old.startswith(m.group(1), old.rfind('/') + 1 - len(m.group(1))) if m.group(1) else name not in names
+        rows = [r for r in led.rows if r.status_word not in CLOSED and any(gone(m) for m in named.finditer(r.line))]
         if rows:
             out.append(('xxx-gone', '%s, %s: %s' % (old, 'renamed %s' % new if new else 'deleted',
                                                    ', '.join('row %d (%s)' % (r.num, r.status_word) for r in rows))))
@@ -1426,6 +1472,38 @@ def records_disagree(p, led, base, files):
     return out
 
 
+# The ledger named in the specification's text: the word, or a row's placeholder before it has its number.
+NAMES_LEDGER = re.compile(r'\b[Ll]edgers?\b|\bNEW-[\w-]*\d\b')
+
+
+def ledger_names(text):
+    """{line number: the words that name the ledger or a row of it}. A prose form counts from two digits on, since
+    "row 2" is a row of an array."""
+    hits = [(m.start(), m.group(0)) for m in NAMES_LEDGER.finditer(text)]
+    hits += [(s, text[s:e]) for s, e, n in citations.new_rows(text)]
+    hits += [(c.start, one_line(text[c.start:c.end])) for c in citations.parse_rows(text) if max(c.numbers) > 9]
+    out = collections.defaultdict(list)
+    for at, words in sorted(hits):
+        out[text.count('\n', 0, at) + 1].append(words)
+    return out
+
+
+def specification_names(p, rev=None):
+    """Each line of the specification's sources, in the tree or at REV, that names the ledger or a row of it."""
+    shown = git(p.root, 'grep', '-lIiE', 'ledger|rows?|r-[0-9]|new-', *([rev] if rev else []), '--', SPEC_REL)
+    if shown.returncode > 1:
+        raise LedgerError('git grep in %s failed: %s' % (SPEC_REL, shown.stderr.strip()))
+    out = []
+    for name in shown.stdout.splitlines():
+        if rev:
+            text, name = git(p.root, 'show', name).stdout, name[len(rev) + 1:]
+        else:
+            with open(os.path.join(p.root, name), encoding='utf-8', errors='replace') as f:
+                text = f.read()
+        out += [('specification', '%s:%d names %s' % (name, n, ', '.join(words))) for n, words in ledger_names(text).items()]
+    return out
+
+
 def cmd_landing_check(a, p):
     head = a.head or 'HEAD'
     for rev in (a.base, head):
@@ -1443,6 +1521,7 @@ def cmd_landing_check(a, p):
     findings += commits_say_fixed(p, led, old, a.base, head, label)
     files = [(FACTS_REL, a.facts or os.path.join(p.root, FACTS_REL)), (POSITIONS_REL, a.positions or os.path.join(p.root, POSITIONS_REL))]
     findings += records_disagree(p, led, a.base, files)
+    findings += specification_names(p, a.head)
     for kind, text in findings:
         print('%s: %s' % (kind, text))
     kinds = collections.Counter(k for k, t in findings)
@@ -1475,6 +1554,8 @@ def main(argv):
     s.add_argument('words', nargs='*')
     s.add_argument('--open', action='store_true')
     s.add_argument('--cites', metavar='FILE[:LINE]')
+    s.add_argument('--defects', action='store_true')
+    s.add_argument('--unplanned', action='store_true')
     s.add_argument('--all', action='store_true')
     sp('count', cmd_count)
     s = sp('add', cmd_add)

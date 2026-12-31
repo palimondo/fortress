@@ -1,0 +1,54 @@
+episode: >-
+  The consolidation method of October, rebuilt from a summary and run without a
+  go
+when: 2026-11-24 to 2026-12-04
+matter: >-
+  FACTS had to be made small again. The curator wanted the method of 13 October
+  run as it had been, and then encoded in the landing workflow. No skill and no
+  tool held that method. Its briefs lay only in the transcript.
+wrong: >-
+  The coordinator wrote new briefs from its own summary of that method. They
+  let a writer remove an entry whose rule the worker skill holds, and 20
+  entries on the tree's own tools went that way. But the skill is written from
+  FACTS, so the copy would have outlived its source. While the curator was
+  still commenting on the trial, the coordinator applied five of twelve groups
+  to FACTS on main, from 427K to 331K characters.
+why: >-
+  The summary had lost the goal of October, a smaller record that keeps every
+  decision as good, the rule that a writer removes no entry, and the line
+  between facts of the tree and rules of work. The curator's remark that the
+  work on the record needed no attention was taken for a go. It was not the
+  first time: the briefs of 17 October and of 1 November had each lost a part
+  of the method, and on 26 October a brief of the coordinator's own overrode
+  the rules of the clarity workflow. The scouts sent afterwards were asked for
+  the curator's words and not for what the coordinator had launched, so the
+  curator had to supply steps from memory.
+done: >-
+  The writers were stopped, and FACTS and POSITIONS restored. The October
+  briefs were saved word for word. A list made from the coordinator's own
+  launches found 324 pieces of work on the record, 269 of them in no evidence
+  file. The question in the coordinator skill that allowed a skill as an
+  entry's home was cut.
+worked: >-
+  The run over all of FACTS on 4 December went through the workflow, after a
+  trial that a Fable judge had passed. Before that both faults came back: on 29
+  November the coordinator again counted the skill as a home of facts, and on 1
+  December it designed anew what existing workflows were meant to do, until the
+  curator had it read those first.
+from:
+  matter: d152b069-4293.2,3 d2e2de92-d81a.3
+  wrong: 41d5414f-5012.2,4 833be5d5-51f6.1 8b07ae74-93d7.1
+  why: >-
+    34815701-5999.2,4 833be5d5-51f6.2 91e03a8b-5621.3 0bed6a8d-4185.2
+    a7ddaea4-544f.2 515dc8e8-7a11.1,2
+  done: 833be5d5-51f6.3 cee4a956-85b8.1 81486ef1-c295.2 8c64d2cb-70f7.2
+  worked: 97fd0b86-b23a.1 baff7ff9-52c7.1 b4bc5d41-b37a.7 c054b884-6130.2
+commits: d52210a046 FACTS restored, bf8e946daa the question cut
+docs:
+  "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  briefs-compared.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  record-work-inventory.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/october-briefs"
+phases: 76, 79
+kind: a method retold instead of reread, a step without a go

@@ -147,6 +147,8 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 ## The skill batch of 2026-12-14
 
 - `container-loss.md`, "Re-arming the backup" and "Reading another session's transcript": the two branches' date ranges, and a `user` record classed by its author. `explorations/reviews/verifier-class-version-dossier-2026-12-14.md`, "Rules for the skills" and "Decisions"; settled by the coordinator.
+- `container-loss.md`, "Reading another session's transcript", the first paragraph, 2026-12-24: the script `workbench.py` of the `coordinator` skill comes before the raw transcripts. The curator, 08:53 UTC (`coordinator`'s `references/sources.md`, "references/analysis.md").
+- `hooks.md`, "The transcript backup", the reason after `push=failed`, `push=left` and the step for `workbench/`, 2026-12-24: `explorations/coordinator/transcript-backup/backup.sh`. From 2026-12-23, 04:30 UTC, to 2026-12-24, 10:17, 36 passes failed, each about 33 s after a headless session ended; a headless session in a scratch folder gave git's message, `Failed to connect to 127.0.0.1 port 40773`. What such a pass does: settled by the coordinator, 2026-12-24.
 - `machine.md`, "The network": `gh api` and `curl` of `github.com` refused for a repository outside the session's scope, `git clone`, `git fetch`, `raw.githubusercontent.com` and a web fetch not refused. A worker's report of 2026-12-13; settled by the coordinator.
 - `machine.md`, "The caches and the JVM's instruments", and `SKILL.md`, "The parts": `explorations/reviews/jvm-benchmarking-method-2026-12-14.md`, sections 3 (the machine line), 4.7, 4.8, 4.9, 4.10 and 5. `LogCompilation` over `PrintInlining`: the same note, 4.10 and 5, and `explorations/perf-probes/offset-cost/REPORT.md:196`. The `_JAVA_OPTIONS` reason: `explorations/cc64-stress/REPORT.md`, its note of 2026-12-14. Platform facts, settled by the coordinator; no timing rule, by the curator's words of 16:40 UTC 2026-12-14.
 - `SKILL.md`, the description and "The parts": profiling named, so a worker who needs `perf`, `hsdis` or `LogCompilation` loads the skill. The cold read of 2026-12-14 on commit dd2603e332; settled by the coordinator.
@@ -163,3 +165,20 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `container-loss.md`, "Re-provisioning", the last bullet: the backup keeps the full transcript itself, so the reader copies nothing. `ff6f255a41` on the branch `transcripts-blinded`, `scripts/backup_transcripts.py`.
 - The same bullet, after the cold read of the same day, settled by the coordinator: shorter, with the action, to read both transcripts.
+
+## The two other skills as principles, 2026-12-25
+
+- `stops.md`, what an interrupt does to the agents: the count over the transcripts since 10 December, `explorations/coordinator/process-engineering/skill-principles/evidence/facts/coordinator/delegating.md`; `a1c50789-62ef`. The old line said that an interrupt kills them.
+- `machine.md`, where the parser's folders lie: `fortress-repo`, `references/build-and-caches.md`. The two pointers to the `coordinator` skill name its new headings and its new part `pages.md`.
+
+## A check-in at the weekly reset, 2026-12-25
+
+- `stops.md`, "The weekly usage limit": the curator's order, as the coordinator's task quotes it: "Arm reminder for both sessions to resume after reset." The time of the reset: `coordinator`, `references/delegating.md`, "Which tier runs what".
+
+## Committing and pushing, 2026-12-28
+
+The study with the curator's words: `explorations/coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md`.
+
+- `SKILL.md`, "Rules for every agent": every agent pushes as it goes, and the clause on the brief is struck. The curator, `f8677d2d-b2a7`, "Workers should be committing themselves as they go", and `4054ddb5-b112`, on pushing. The clause was the coordinator's, of 2026-10-13 (`8ca0d7e615`).
+- The same section, the git-check reminder: "or push" is struck, since every commit is pushed. The skill writer's.
+- `references/stops.md`, "A VM restart that rolls the disk back", step 3: "your own commits" is struck, since a push takes along what others committed. The coordinator (`fortress-repo`, `references/sources.md`, "Committing and pushing, 2026-12-28").

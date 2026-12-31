@@ -1,0 +1,747 @@
+# What is said about each section of the worker skill, fortress-repo. The form is explained at the head of build.py.
+t The worker skill, old and new
+d Both texts of the worker skill, fortress-repo, side by side, section by section: what got lost, what was left out, what is new and what means something else now.
+s A review page for a rewritten skill. Each section of the new text says what got lost, what was left out, what is new and what changed its meaning, with short quotations, and opens to show the old and the new words whole. A reader selects a section to have it read aloud. One reading column in a plain green house style. Also called a changelog, a redline or a before-and-after comparison.
+e Fortress revival · 25 December 2026 · first version
+
+0 The worker skill, fortress-repo, was written anew on 25 December, and landed without your reading, on your yes of 01:05 UTC. This page sets the new text beside the old one, section by section. The coordinator's skill has [its own page](OTHER).
+0 Most of this skill is facts: commands, paths, messages, limits. They stayed word for word. A script and several readers looked for missing ones, and what they found came back. What was written anew is the rules around them. So for many sections there is little to say.
+0 Of each section you hear, where there is something to say: what **got lost**, a rule that went without anybody deciding it and that should come back. What **means something else now**: the old rule and the new one, where they lead to different acts. What is **new**, and the skill did not say before. What was **left out**, on purpose or because another sentence covers it. And what **stays**.
+0 Below that, the old and the new words are both there, whole, each to be opened. What is grey stands word for word in the other text too. In the skill, "you" is the worker. On this page, "you" is always you, the curator.
+
+1 **Not every worker is sent to the part on reports any more.** The old text said that every task needs it. A worker that only runs a gate or reviews a change may now write its report without having read what a report holds. No other lost rule was found in this skill. {{Which part comes when}}.
+
+2 **Each worker writes its report into a file.** Before, a brief that named no file meant that the report was only the last message. {{What every report holds}}.
+2 **A rule of the grammar is no longer copied by hand.** The old order was false, and it stood on a line that you had approved in October. The build does it by itself. {{Generated sources}}.
+2 **A worker may go round a known limit in a program that is about something else.** Before, a gap of the library was to be mended, and not gone round. {{Repair a fault where it arises}}.
+2 **A changed line of a model program comes to you before it is built.** Before, you got it in the report. {{The model program}}.
+2 **The 52 demos of the team are run once for each tree that lands,** and no longer by each worker outside a batch whose change could alter them. {{Outside the gate: the team's demos and the folders that nothing runs}}.
+2 **A finished probe is committed also when its brief names no folder.** {{What to commit}}.
+2 **The skill got longer by a tenth,** and its core, which every worker reads, by an eighth.
+
+3 A worker that was sent for one path mends a fault in what both paths share, for both. You had feared in October that a worker sent for walk would go and mess around in the compiler. {{Both paths have to give the same answer}}.
+3 If a brief names no place for the report, the worker chooses one. That it is a file is your word, the place is not. {{What every report holds}}.
+
+g assumption | form `e asif T`, which has a value treated as of a wider type
+g base build | one finished build of a batch's starting point, from which every worktree is copied
+g checker | compiler's type checker
+g compiled path | way of running a program as Java bytecode
+g gap ledger | list of the known gaps between the team's design and the tree, one numbered row each
+g gate | full check of a tree before it lands
+g prelude | compiler's own small library, which goes at the switch-over
+g probe | task that builds a change to answer a question and does not land it
+g switch-over | step at which the compiled path moves onto the interpreter's library
+g walk | interpreter
+g XXX test | test that is green as long as its program fails, and that turns red when the defect is mended
+
+= SKILL | The core, SKILL.md | Every worker reads it. It grew by an eighth, from 28,000 to 32,000 characters.
+
+@ The terms
+N SKILL 0-22
+O SKILL 0-19
+K The same terms. The names of the three model programs stand in the part on the interpreter now.
+A Four terms: the switch-over, the climb batch, the probe, and that the parts say "batch" for a climb batch.
+
+@ The record
+N SKILL 23-29
+O SKILL 72-78
+K The four main files and the one query tool.
+
+@ When to explore
+N SKILL 30-37
+O SKILL 79-84,87
+K A gap, a conflict and new evidence are still what stops the building, in the words that you called right.
+A Evidence against a fact of the record counts too, and not only evidence against a decision of yours.
+A Why it is easy to miss: [[One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.]]
+R Your words: `bdebe40e-5a6f`, `fc804827-0111`.
+
+@ How the rules are to be read
+N SKILL 38,39
+O SKILL 85,86,90
+K The rules were a list of some twenty orders. Now each says what it is for, and the worker weighs its case against that.
+A A reviewer holds a change against the same rules.
+G To change one thing at a time while looking for a fault. The writer's reason: a strong model does it by itself.
+G To carry out your decisions as the record states them. The reason is the same.
+
+@ Ask the record before you search the tree
+N SKILL 40,41
+O SKILL 96,110
+S A worker looked for the ledger's rows before it investigated a defect or edited a file of the team's. Now one query also comes first when it chooses among ways to do something, and when it is about to write that something is new or missing. The new text: [[The last counts most: nobody doubts such a sentence, and others set to work on it.]]
+R Your words: `85534e94-d2d7`, `159c1bc4-590e`.
+
+@ Say what will be true after your change, and let a test show it
+N SKILL 42
+O SKILL 92,93
+K The test comes first, its failure is foretold and seen, and it stays in the suite. No test's output is compared with an earlier run.
+G The words: <<Writing the test first is a pragmatic practice, not a dogmatic religion.>> The opening of the rules says now that each is weighed.
+R `ada22f19-5d31`, `b5a979b5-8df8`; P-102, P-103.
+
+@ Build for the whole language, not for one program
+N SKILL 43-45
+O SKILL 102,103
+K No code knows a name of the model programs, and a structure on which later work rests is designed for every case that the team specified.
+A The compiler gives no named function a speed or a trust that a user's own code cannot get. That is your decision P-190, and the core did not name it before.
+A The text of the three model programs stays, and what refuses one of their lines is mended around it. That is your decision P-87.
+
+@ Take a change to every place that holds the same thing
+N SKILL 46,47
+O SKILL 104
+K Copies go in the same change that brings them together, and callers are searched in the Java, the Scala and every Fortress file.
+S The old text called the runtime classes that two folders hold copies, which the switch-over deletes. That was false. They have different texts, and both stay side by side until then.
+A A change of a rule brings along the passage of the specification that states it. That is your decision P-95.
+
+@ Keep the team's work
+N SKILL 48,49
+O SKILL 105,106
+K Unfinished or uncalled is no reason to delete the team's code. It goes only if a decision of yours orders it, or if the task calls for it and its idea lives on in what replaced it. Otherwise it stays, and the report names it with its idea.
+A The case: 19 of the team's files that a batch deleted, and that had to be brought back.
+A A design of the team's gives way to one of ours only where you have seen both and judged ours better. That is your decision P-210, and the skill did not say it before.
+R Your words: `e7440cba-d036`, `1bb85f68-c80b`.
+
+@ Run what your change can have broken, and leave the whole to the gate
+N SKILL 50,51
+O SKILL 94,95,97
+K The starting tree is taken as sound, results are reused, and the whole suites are the gate's.
+A The reason: a whole suite feels careful, and slows down everybody on the same four processors.
+
+@ Repair a fault where it arises
+N SKILL 52,53
+O SKILL 91; library 25
+K A step that passes on the second try, or in an emptied folder, still has its fault. Its cause is looked for and repaired there.
+S The library's part had the order: <<Fix a gap in the library, not by a workaround in the program that meets it.>> The new text allows one case: [[A limit that a ledger row or a part of this skill names is known already. A program that is about something else can go round it and hides nothing. A limit that no row names is a find.]] Your decision P-180 wants defects mended, and no skill that teaches workarounds. So this sentence can pull against it.
+A Incremental builds become reliable only because everybody relies on them all the time. That is your decision P-211.
+R Your words: `6c56cab5-65fe`.
+
+@ Write how you know it
+N SKILL 54-56
+O SKILL 88,89
+K Each claim names its ground.
+S The old text: <<Reproduce a behaviour before you explain it>>. The new text lets a worker write down also what it has only read or inferred, if it says so. What a small program can show is run first.
+A The case: a message looked like a known defect of the compiler, and for eight days nobody made the program smaller. The fault was in a script of ours.
+R Your words: `949c3c53-bc1b`, `a640137c-43c5`.
+
+@ What stays only with you is lost
+N SKILL 57
+O SKILL 108
+A Each finished piece is committed and pushed as it is done, since a container can be lost with everything on its disk.
+A A worker that took one of two ways says what it took, what else was possible, and why, because you answer for the work and see little of its code.
+R Your words: `f8677d2d-b2a7`, `c95d99f3-2ca1`.
+
+@ Touch only what you made
+N SKILL 58
+O SKILL 107; committing 19
+K Only own paths are committed.
+A The same for processes and folders. The case: a worker once deleted the whole shared scratch folder, with the files of a running worker in it.
+G The ban on `git add -A`, by name. The writer's reason: such bans led workers to add something to commands that have to be typed exactly.
+
+@ What the tools ask of every task
+N SKILL 59-62
+O SKILL 98-100
+K The setup of each call, the step after an edit, and long commands that outlive the call.
+
+@ Both paths have to give the same answer
+N SKILL 63-67
+O SKILL 20,21
+K A worker that finds a new defect on one path still runs the program on the other too, and tries on both what it has changed for both.
+A The bound: [[don't go through the other path's own code to look for more]]. That answers your fear of 9 October, that a worker sent for walk would go and mess around in the compiler.
+A The reach: [[But if the fault lies in what both share, repair it there, also if you were sent for one path alone.]] Nobody asked you about this half.
+A Your decision P-209 by its number, and the one difference that you accept: how walk chooses a conversion, until it runs the checker.
+R Your words: `062f0345-fdfe`, `caf57d79-d642`.
+
+@ The phases
+N SKILL 68-80
+O SKILL 22-34
+K Facts, unchanged. How far the one library compiles today stands in the part on the compiler.
+
+@ The compiled runtime
+N SKILL 81-88
+O SKILL 35-42
+K Unchanged, word for word.
+
+@ The caches
+N SKILL 89-97
+O SKILL 43-51
+K Unchanged, word for word.
+
+@ Parallelism and mutable state
+N SKILL 98-106
+O SKILL 52-61
+K Unchanged, but for one paragraph on what an atomic block tracks. The part on the compiler has it whole.
+
+@ Fortress as a language
+N SKILL 107-116
+O SKILL 62-71
+K The same points. Three details moved to the parts that need them: how walk leaves a type open, how it types a sum, and in which order a number takes its type.
+
+@ Which part comes when
+N SKILL 117-137
+O SKILL 109,111-129
+L The old text: <<Every task needs `records.md`, for its queries and its report.>> The new one loads the parts of the worker's area, and names this part only in the example of a repair of walk. That part says what every report holds. Also gone from the core is the order to end the work with a report that lists the defects, the choices and the points of the brief. So a worker that only runs a gate, or reviews a change, is not sent to read what its report has to hold.
+S Before, a repair of walk loaded eight parts at the start. Now it begins with four, and the others come when their moment comes.
+
+= build-and-caches | Building and the caches, build-and-caches.md | Every worker that builds or runs something reads it.
+
+@ The terms
+N build-and-caches 0-5
+O build-and-caches 0-4
+S A brief without a tree meant the tree in which the session starts. Now it means a tree of the worker's own.
+A The term "private caches folder".
+
+@ Before you believe a result
+N build-and-caches 6-9
+O build-and-caches 27,76,79,83
+K The caches stay as they are, whatever a message advises, and a failed compile leaves the old code in place.
+A The reason: an old entry that is used all the same is a fault of the caches or of the compiler, and an emptied folder only hides it. What shows the fault is written down first.
+R P-211; your words: `6c56cab5-65fe`, `0e873926-501f`.
+
+@ Setting up each call
+N build-and-caches 10-20
+O build-and-caches 5-18
+K The same lines to type.
+G The older programs that import a grammar, one by one.
+
+@ Two layers of code
+N build-and-caches 21-27
+O build-and-caches 19-26
+K Unchanged.
+
+@ After an edit
+N build-and-caches 28-34
+O build-and-caches 27-32,66-71
+K Three lists of what to do after an edit became one. For each kind of file it gives the first step, the step for a program and the step for compiled tests.
+A What to do about a generated file: change what it is made from.
+
+@ The caches
+N build-and-caches 35-42
+O build-and-caches 33-40
+K The same facts.
+
+@ The library order
+N build-and-caches 43-49
+O build-and-caches 41-49
+K The same steps. A program is linked from the root of the tree now, and not from a folder below it.
+
+@ Where names are looked up
+N build-and-caches 50-55
+O build-and-caches 50-56
+A The folder of the program itself comes first in the search. The old text left that out.
+
+@ Building
+N build-and-caches 56-64
+O build-and-caches 57-65
+K The same facts.
+G To clear nothing by hand after a failed build. Now: the same command goes on.
+
+@ What a skipped step looks like
+N build-and-caches 65-73
+O build-and-caches 72-82
+K The same messages and what each means.
+
+= session | The session, session.md | It is read before the first command that builds or runs something.
+
+@ Waits, and where scratch goes
+N session 0-8
+O session 0-9
+K A worker's wait stays under four minutes, one to a message.
+G The term "interrupt", which said that one kills every worker in the background. That was false.
+A A worker waits inside its turn, since a turn that it ends is its report.
+A The case: a worker sent its waits together for an hour, and paid some 470,000 tokens for each such message.
+R Your words: `fb4dcde9-99e2`.
+
+@ Long commands
+N session 9-17
+O session 10-17
+K The same command and the same way to wait for it.
+A The reason: what runs inside a call is gone when the call ends. A suite once had to run again for 22 minutes.
+
+@ Beside a batch
+N session 18-23
+O session 18-23
+K The same line to type, one Java program at a time, and 6 GB of free memory.
+G That a timed run of the checker is a plain run and waits for nobody. The part on the compiler says it.
+
+@ Stopping processes
+N session 24-26
+O session 24-26
+S A worker could stop whatever runs under its tree's path. Now only what it started itself. In the main tree the path tells nothing, since several workers run there.
+
+@ After a stop
+N session 27-31
+O session 27-32
+K Look at the disk first, and go on at the first step that is missing.
+A The reason: often a command still runs, and a second build beside it spoils both.
+
+@ When the permission check refuses a call
+N session 32,33
+O session 33-35
+K No way around it, and the refusal goes into the report.
+A First the worker looks whether it sent the command as the skill gives it, since one added word can be the reason. So a second try in the right form is allowed.
+R Your words: `c80191bc-5fcd`, `1745dab7-c99e`.
+
+= worktrees | Worktrees and the old code, worktrees.md |
+
+@ A tree of your own, and the base build
+N worktrees 0-6
+O worktrees 0-4,11
+K Nobody works in the base build.
+A The reasons: two workers in one tree change the ground under each other, and an edit that is taken back for a moment can be lost.
+
+@ Finding or building a base build
+N worktrees 7-10
+O worktrees 5-9
+K The same three checks and the same commands.
+A A worker that chose the starting point itself names it in its report.
+
+@ Seeding a worktree
+N worktrees 11-21
+O worktrees 10-21
+K The same script and its warnings.
+
+@ Running the old code
+N worktrees 22-31
+O worktrees 22-31
+K The same tool.
+
+= toolchain | Tools and generated files, toolchain.md |
+
+@ When the build stops, and the tools
+N toolchain 0-7
+O toolchain 0-4,14
+K The same facts.
+A When generated files are stale, the worker notes what it had edited, since the build should have made them anew.
+
+@ Generated sources
+N toolchain 8-14
+O toolchain 5-13
+S The old text had a worker copy each change of a grammar rule into a second grammar by hand: <<If you change a rule in `parser/*.rats`, make the matching change in its copy.>> There is no copy. The second grammar takes the rules over by itself. What remains is to search it for a rule that is renamed or removed. The false line came from the audit of October, which you had approved.
+A Why an edit of a generated file is a trap: the build keeps it, and the tests are green with it, until the next change of its source wipes it out without a word.
+K A generated file that changed by itself is still a finding, and is not put back as noise.
+R F-424.
+
+= interpreter | The interpreter, interpreter.md | For work on walk.
+
+@ How to use this part
+N interpreter 0-6
+O interpreter 0-5
+A The worker need not learn the lists. When walk stops, it searches the part for words of the message.
+
+@ How walk evaluates a program
+N interpreter 7-30
+O interpreter 6-28
+K The same facts. A test still asserts the right answer and not walk's.
+S For a size of two to the 31 or more, the old text said to assert no value in a test. The new one gives the answer of the ledger, an overflow, and names a test that still asserts the other one.
+G That the order of the two names in walk's message is not to be pinned stands with the messages now.
+R R-387, `tests/NatBigSizeWalk.fss`; P-59.
+
+@ Where a repair of walk belongs
+N interpreter 31-43
+O interpreter 29-41
+K The same switches and the same list.
+A The purpose: mend the code that runs. The desugarer looks like the place for each fault, but walk doesn't use most of it.
+A What happens when a kept choice lacks a part of its question: a call with 300 would have run the conversion that was kept from a call with 7.
+A To keep fewer choices is no way around that. A demo of 70 seconds was still running after 170.
+
+@ What walk checks
+N interpreter 44-104
+O interpreter 42-64
+K The same facts in another order: the messages first, then by which check a pair is judged, then where walk departs from the rules, and what else it refuses.
+G The list of library edits that stop every program at load. Now: any library edit that walk refuses does, so one program is run after such an edit.
+G That a function which stands alone is loaded unchecked.
+
+@ Natives
+N interpreter 105-126
+O interpreter 65-87
+K The same facts, with the types in a table.
+
+@ Running a program
+N interpreter 127-135
+O interpreter 88-96
+S The old text: <<Do not take or record a timing of walk. Do not edit anything to make walk faster.>> The new text gives your reason, that the speed of Fortress is judged on the compiled path. It leaves one thing that counts: a program that is clearly slower than at the last landing. The landing looks for that, and a worker's own work times nothing.
+A A compiled program gets a larger heap than walk does. The old text did not tell the two apart.
+A Large values are tried at a user's memory, which is a sixteenth of the worker's. A test once passed twice and died there.
+R P-29, P-30; your words: `6620d095-7f3f`, `6a2d0b58-fc9a`.
+
+@ The model program
+N interpreter 136-152
+O interpreter 97-107; SKILL 9
+S The old text: <<If you change a line of the model, put the change in your report as a diff.>> Now you see the old and the new line before the change is built, and the worker reports it as a decision not taken.
+A Why: a repair once turned a plus sign of the model into a call with a name of its own. That is no longer Fortress.
+A Two files that read the weights are no notation, and a worker mends them by itself. That is your word.
+S Who runs the check: before, a worker whose brief asked for it. Now whoever lands the work, once, on the tree that lands.
+R P-87; your words: `594a796e-9a80`, `14427d30-30fc`.
+
+= compiler | The compiler, compiler.md | For work on the checker, the code generator and the runtime. It is the longest part.
+
+@ How to use this part, and its terms
+N compiler 0-12
+O compiler 0-7
+A The worker need not learn the lists. It searches the part for words of the message.
+A The command that counts the distance.
+
+@ Running, and the commands
+N compiler 13-27
+O compiler 124-137
+K The same facts, at the front now.
+
+@ Before an edit
+N compiler 28-31
+O compiler 138-142,145
+A An answer that the checker keeps is given only to the same question. One kept answer did not tell two numbers apart, and the program compiled and gave another value.
+K The table of a feature's places moved to the part on the record.
+
+@ What each path has of its own
+N compiler 32-39
+O compiler 8-15,109
+K The same facts.
+
+@ The prelude, until the switch-over
+N compiler 40-64
+O compiler 16-29,57,90,91,103,106; SKILL 34
+K The three files get no new declaration, with the same two exceptions, and the list of what the prelude lacks is the same.
+A The reason, once for all cases: mend what will last. What the switch-over deletes is lost work, and what the one library takes over has to be right now.
+A A defect of the prelude's own text stays. That is your decision P-38, and the old text gave only its other half.
+S The old text: <<If you change a class that `src-one` also holds, make the same change to its copy there.>> Now only a change that both need is made in both, since the two have different texts.
+
+@ What the compiled path cannot compile yet
+N compiler 65-93
+O compiler 30-56,58
+S Before, a compiled test used none of the listed constructs. Now a program that meets a limit is written in the form that compiles, and a test that needs the construct names the wall. The new text adds: [[don't bend the one library to a limit that goes with the prelude]].
+K The list of limits and their messages is the same.
+
+@ Traps of the compiled path
+N compiler 94-110
+O compiler 89,92-102,104,105,107,108
+K The same traps. Those that hold only against the prelude stand with the prelude now.
+
+@ The checker's gaps
+N compiler 111-124
+O compiler 110-123
+K The same facts, most of them opened by the message that one sees.
+
+@ What the code generator does
+N compiler 125-131
+O compiler 59-65
+K The same facts.
+A Why a new kind of place gets a role and not a flag: two places would decide about one value, and Java refuses the class when they disagree.
+A No program can see how a value is stored, and a design that would let one comes to you before it lands. That is your decision P-193, and no part of the skill named it before.
+
+@ The runtime
+N compiler 132-135
+O compiler 66-69
+K The same facts.
+
+@ Natives
+N compiler 136-155
+O compiler 70-88
+K The same facts. How a text type is read is given for each of the two libraries now.
+A Why a binding is tried at certain values: the checker accepts a signed helper for an unsigned type.
+
+@ Testing an edit here
+N compiler 156-166
+O compiler 143,144,146-148
+A Five faults that pass every test which one runs by habit, each with the run that shows it.
+K A tidied checker still needs both proofs: the class files, and the checker's own output. A difference in the output is a fault of the change.
+
+@ The count stage
+N compiler 167-179
+O compiler 151-161
+K The same facts, under a heading of their own.
+
+@ The checker's time
+N compiler 180-194
+O compiler 149,150,162-177
+K Correct first, committed by itself, and then one pass that makes it faster, in the same task. A small difference is no finding.
+A The reason: new checks had made the checker slower many times over, until the gate ran past its limit and nothing could land.
+G The numbered steps. And the frames of the profile, for a pass that found nothing to gain.
+R P-148; your words: `25d6da7e-8db1`, `51b630e7-2c41`.
+
+= library | The library, library.md | For work on the library in Fortress.
+
+@ What the library is
+N library 0-5
+O library 0-5
+K The same facts.
+
+@ How loops and reductions call the library
+N library 6-12
+O library 6-12
+K The same facts, and the same warning that they are no precedent for special code.
+
+@ Your decisions on the library
+N library 13-27
+O library 13-22
+K The same decisions.
+A Four points at which the two paths fall short today stood among them, as if you had decided them. Now they stand apart: [[Nobody decided this]].
+
+@ Designing a change of the library
+N library 28-44
+O library 23-31,35-37; SKILL 101
+G The old text: <<Move a declaration out of the model program only if your brief asks: the move changes model lines.>> The core says that the text of the model programs stays, and no choice of a worker's own may change a line of theirs.
+K The worker looks first how the library does such a thing, and what the next program will need too goes into the library.
+A The library's practice says how it is extended. It does not choose between two designs of the team's for the language. There the later decision wins.
+A An edit that runs well under walk is only half tried. The run of the compiled checker belongs to it.
+A What a native is for: what the language cannot express, and never speed. That is the other half of your decision P-190.
+R P-26, P-27, P-88, P-190.
+
+@ The api and its component
+N library 45-54
+O library 32-34
+K The same three cases in which the component's header had to change.
+A The reason behind them: an api promises what is true of the component, and no more than every override keeps.
+
+@ Editing
+N library 55-57
+O library 38,39
+K The same.
+
+= specification | The specification, specification.md | For work on the text of the language.
+
+@ The three folders
+N specification 0-8
+O specification 0-8
+K The same facts.
+G That the text says what the language means, except where a decision of yours says otherwise. Now: [[as the revival revises it by the curator's decisions]].
+
+@ Changing the text
+N specification 9-20
+O specification 9-17
+K The four parts of each change, and that the text names no defect and no row of the ledger.
+A When the language changes, the text changes in the same work. That is your decision P-95.
+A Change as little as you can: what is false is mended or cut, and a true sentence stays as it is. The case: a rewriting of chapter 2 that once went far beyond what was false in it.
+A The preface and chapters 1 and 2 have a rule of their own, by your decision P-179: no new prose, and nothing on building the implementation.
+R Your words: `db1993b9-c261`, `259802e5-3263`, `dccd6e82-5c0d`.
+
+@ Building it
+N specification 21-29
+O specification 18-26
+K The same commands.
+
+@ When the text and an implementation disagree
+N specification 30-33
+O specification 27-29
+K If a decision settles it, the wrong side is mended where it lies in the worker's area.
+A The warning: the side that one happens to be editing looks like the one that has to give way.
+
+@ Citing it
+N specification 34-36
+O specification 30-32
+K The same.
+
+= exploring | Exploring, exploring.md | For a question that the record does not settle.
+
+@ The procedure
+N exploring 0-8
+O exploring 0,22-27,29,30
+K The same places to search, in fewer steps.
+
+@ Weighing the sources
+N exploring 9-23
+O exploring 7-21,23
+K The team's later word still weighs more, with the same five examples.
+A Why: the first specification was written before anybody had made the language run, and the revival knows less than either.
+A The bound of your decision P-26: the later word wins where the team made it the rule of the language. What stays open is yours.
+A The case: two judgements on the arrays left out the paper of 2019, and only you noticed.
+R Your words: `232e471e-416e`, `57135116-8254`.
+
+@ The choices that are a worker's own
+N exploring 24-36
+O exploring 1-6,28,31-33
+K The four conditions are the same.
+A To the first of them, that a choice changes only one area, its reason: [[nobody who works in another has to follow it]].
+A When the choice is its own, the worker takes the way that lets the work go on and that is easiest to take back, and reports it.
+R Your words: `3d3e669d-b254`, `5eb04423-9728`.
+
+= tests-writing | Writing a test, tests-writing.md |
+
+@ A test program
+N tests-writing 0-18
+O tests-writing 0-17
+K The same facts.
+S What an XXX test is: before, it asserted the right answer that a defect withholds. Now also: that a wrong program is refused.
+
+@ Where a test goes
+N tests-writing 19-42
+O tests-writing 18-34
+K The same folders and keys. A refusal at load has a heading of its own.
+
+@ How an XXX test works
+N tests-writing 43-49
+O tests-writing 35-41
+A When it is green and when red, for every case, from the harness's own code.
+A No key can name why a program fails under walk.
+
+@ How a defect is recorded
+N tests-writing 50-57
+O tests-writing 43-48
+K The same three ways.
+A A repair comes first. What stays for later gets its test now, so that somebody notices when the defect is gone. That is your decision P-180.
+
+@ The order: the test, its failure, the change
+N tests-writing 58-69
+O tests-writing 49-56
+K The same order: the expected failure is written down before the run.
+A Test the defect itself, and not the program in which it was met.
+A If a test of the suite asks for the goal already, that one is taken.
+R P-102; your words: `ada22f19-5d31`, `6bb5eee1-d028`.
+
+@ Writing an XXX test
+N tests-writing 70-78
+O tests-writing 57-64
+K The same forms, and the same two runs that show that it works.
+A Why: green says only that it failed. With a slip in the program it stays green for ever, also after the repair.
+
+@ When an XXX test turns red
+N tests-writing 79-87
+O tests-writing 42,65-73
+S An XXX test can guard a refusal that is right. Before, the sign for that was that no open row of the ledger names it. That was false, since tests that wait for a repair often have no row. Now the worker reads the test itself.
+R Your words: `bdebe40e-5a6f`.
+
+@ A test of the team's that turns red
+N tests-writing 88,89
+O tests-writing 79
+S Before, the line was written differently and its value kept. Now the worker first finds out which is right, the change or the test, since the two intents differ.
+K Every assertion stays, and the report shows each line before and after.
+
+@ What runs in parallel
+N tests-writing 90-94
+O tests-writing 80,81; compiler 69
+K Four threads and one.
+A Why both: at four a race can show, and at one the code that waits for a second thread hangs. A test that fails now and then has found something, and to run it at one thread only hides that.
+R P-125; your words: `291b1375-3111`.
+
+@ Names, comments, citations
+N tests-writing 95-99
+O tests-writing 74-78
+S A new case went into the test that already holds its kind, and the report named what no compiled test asks. Now a case that runs only under walk gets a file of its own, since it would turn a listed test red on the compiled path.
+A Who reads a test: somebody whose change has just turned it red.
+R Your words: `c803c56a-5f9a`.
+
+= tests-running | Running tests, tests-running.md |
+
+@ The two suites and their switches
+N tests-running 0-30
+O tests-running 0-33
+K The same facts.
+
+@ Outside the gate: the team's demos and the folders that nothing runs
+N tests-running 31-34
+O tests-running 34-37
+S Before, each worker outside a batch whose change could alter what walk does ran the 52 demos once. Now they are run once for each tree that lands, by whoever lands it, and a worker runs only a demo that it edited or that tries its change.
+A What they are: the programs with which the team showed its language, and nobody notices when one stops.
+R P-79; your words: `4f8c05e6-ae76`.
+
+@ When to run a whole suite
+N tests-running 35-53
+O tests-running 38-55
+K Only the gate runs whole suites. If a brief asks for one, it has to say what it would show that the gate does not.
+A If a suite is itself the job, it is run whole.
+A A test that fails on the starting point too is a finding, and not the worker's fault.
+R Your words: `e04ad373-3622`, `65aa661e-3886`.
+
+@ One test, or a few
+N tests-running 54-90
+O tests-running 56-92
+K The same commands. A test that fails only beside others is still a defect.
+A If a test passes alone and fails beside others, there is a first place to look now: whether the compiler gives another answer because of what it compiled before.
+
+= gate | The gate, gate.md |
+
+@ What the gate is for, and what it writes
+N gate 0-5
+O gate 0-4
+K All steps run, also after one has failed.
+A Why: whoever repairs the tree wants to see all faults at once. A red line stays red, and a remark goes on a line of its own below it.
+
+@ When to run it, and its steps
+N gate 6-22
+O gate 5-21
+S When the disk was nearly full, the gate deleted every parser folder of all workers, with a warning that this can break their runs. Now it deletes only those of its own tree.
+K The same eight steps.
+
+@ The interpreter's tests on the compiled path
+N gate 23-40
+O gate 22-39
+K The same step. A test without a verdict is run again, and is no failure yet.
+
+= committing | Committing and pushing, committing.md |
+
+@ What to commit
+N committing 0-12
+O committing 0-4,7-13,21
+S A probe whose brief names no folder was not committed, and its patch went into the last message. Now the worker chooses the place, commits it and names it.
+K Logs and captured output are not committed, a file that git ignores is not renamed to get it in, and a model is named by its size and not by its identifier.
+A Look at what you name. The case: a worker added its scratch folder by name, and 85 MB of caches reached the main branch.
+R Your words: `f62a5bb0-2994`.
+
+@ How to commit
+N committing 13-19
+O committing 14-20,22
+K The same command and the same footer.
+
+@ Pushing
+N committing 20-25
+O committing 23-29
+S The old text: <<If a push is refused, push nothing more, and do not run it again.>> On a branch of its own a worker now takes in what somebody else has pushed, and pushes again. On the main branch a refusal is still reported.
+G To push after every commit, as an order here. The core says that each finished piece is committed and pushed.
+
+= records | The report and the record, records.md |
+
+@ What every report holds
+N records 0-16
+O records 0-14; committing 5,6
+S The old text: <<If it names no file, your report is your final message.>> The new text: [[The report is a file in the tree, and your final message is its short form.]] If the brief names no place, the worker chooses one. That you want a file is your word. That the worker chooses the place is the writer's.
+K The items of a report are the same.
+A A small task has a small report. And a question is not left out because it seems too small to ask.
+R Your words: `5e1a945b-af39`, `19d7a7c6-fc6d`, `c2153d52-dd70`.
+
+@ At a point to report
+N records 17-19
+O records 15-18
+K The work runs to its end. What cannot be undone, or would change a decision of yours, waits in the report.
+
+@ Timings and citations
+N records 20-23
+O records 19-22
+K Only two timings of one run, the old code and then the new, measure a difference.
+A A small difference needs a measurement whose design makes it robust, and a quiet machine does not do that. That is your decision P-206, and the skill did not name it before.
+
+@ The facts and your decisions
+N records 24-28
+O records 23-25
+K They say how things are now, one subject to an entry, one home for each thing.
+
+@ The gap ledger
+N records 29-39
+O records 26-37
+K The same form of a row.
+
+@ Reading the record
+N records 40-56
+O records 38-51
+K The same queries, sorted by the moment at which each is needed.
+A In a climb batch a worker also mends the open rows of the files that it edits, where no decision is needed. That is your decision P-180.
+R Your words: `159c1bc4-590e`.
+
+@ The places of a feature
+N records 57-61
+O compiler 139-141
+K The two maps stood in the part on the compiler, and serve a repair of walk or of the library as well.
+
+@ Writing to the record
+N records 62-88
+O records 52-75
+K The same rules for a fact, a hand-over and a row.
+A Before a fact is written, the question is what a later worker would get wrong without it. And how far it reaches is said by the one who saw it, since nobody can add that later.
+
+@ The repository's history
+N records 89-96
+O records 76-83
+K The same facts.
+
+= revival-changes | What the revival changed in the language, revival-changes.md | This part was not touched. Another workflow keeps it.
+
+@ The whole part
+N revival-changes 0-80
+O revival-changes 0-80
+K Unchanged, word for word. One thing in it no longer fits: it calls each difference between the two paths a defect, and the core now names the one that you accept.
+R P-59, P-209.

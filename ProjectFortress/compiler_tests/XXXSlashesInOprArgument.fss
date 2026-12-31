@@ -1,0 +1,13 @@
+(* An object at an operator argument whose name holds two slashes together is made and is of its type (trait-parameters.tex, section "Operator Parameters"; operator-app.tex, section "Operator Names"). *)
+component XXXSlashesInOprArgument
+export Executable
+
+object Op[\opr ODOT\](v: ZZ32) end
+
+run(): () = do
+  println("REACHED")
+  assert(Op[\/\](4).v, 4, "at one slash")
+  assert(Op[\///\](5).v, 5, "at three slashes")
+  println("PASS")
+end
+end

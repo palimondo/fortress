@@ -1,0 +1,5 @@
+# A generic method's override of an inherited plain one compiles and runs.
+tests=OverrideGenericMethodCompiled
+link
+run
+run_out_contains=PASS

@@ -233,6 +233,10 @@ public class ExprAbstractVisitor_void extends ExprVisitorRunnable1 {
         forPrimary(that);
     }
 
+    public void forNativeOperation(NativeOperation that) {
+        forPrimary(that);
+    }
+
     public void forOpExpr(OpExpr that) {
         forPrimary(that);
     }
@@ -487,6 +491,10 @@ public class ExprAbstractVisitor_void extends ExprVisitorRunnable1 {
 
     public void for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that) {
         for_RewriteFnApp(that);
+    }
+
+    public void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        forNativeOperation(that);
     }
 
     public void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
@@ -745,6 +753,10 @@ public class ExprAbstractVisitor_void extends ExprVisitorRunnable1 {
         for_RewriteFnApp(that);
     }
 
+    public void for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        forNativeOperation(that);
+    }
+
     public void for_EllipsesOpExpr(_EllipsesOpExpr that) {
         forOpExpr(that);
     }
@@ -999,6 +1011,10 @@ public class ExprAbstractVisitor_void extends ExprVisitorRunnable1 {
 
     public void forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that) {
         for_RewriteFnApp(that);
+    }
+
+    public void forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        forNativeOperation(that);
     }
 
     public void forTemplateGapOpExpr(TemplateGapOpExpr that) {

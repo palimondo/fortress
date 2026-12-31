@@ -251,6 +251,10 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
         return forPrimaryOnly(that);
     }
 
+    public RetType forNativeOperationOnly(NativeOperation that, List<RetType> args_result) {
+        return forPrimaryOnly(that);
+    }
+
     public RetType forOpExprOnly(OpExpr that, RetType op_result, List<RetType> args_result) {
         return forPrimaryOnly(that);
     }
@@ -505,6 +509,10 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
 
     public RetType for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, RetType function_result, RetType argument_result) {
         return for_RewriteFnAppOnly(that, function_result, argument_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result) {
+        return forNativeOperationOnly(that, args_result);
     }
 
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result) {
@@ -764,6 +772,11 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
         RetType function_result = recur(that.getFunction());
         RetType argument_result = recur(that.getArgument());
         return for_RewriteFnAppOnly(that, function_result, argument_result);
+    }
+
+    public RetType forNativeOperation(NativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        return forNativeOperationOnly(that, args_result);
     }
 
     public RetType forOpExpr(OpExpr that) {
@@ -1080,6 +1093,11 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
         return for_SyntaxTransformation_RewriteFnAppOnly(that, function_result, argument_result);
     }
 
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        return for_SyntaxTransformationNativeOperationOnly(that, args_result);
+    }
+
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         RetType op_result = recur(that.getOp());
         List<RetType> args_result = recurOnListOfExpr(that.getArgs());
@@ -1360,6 +1378,10 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
         return defaultEllipsesNode(that);
     }
 
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return defaultEllipsesNode(that);
+    }
+
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return defaultEllipsesNode(that);
     }
@@ -1613,6 +1635,10 @@ public abstract class ExprDepthFirstVisitor<RetType> extends ExprVisitorLambda<R
     }
 
     public RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that) {
+        return defaultTemplateGap(that);
+    }
+
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
         return defaultTemplateGap(that);
     }
 

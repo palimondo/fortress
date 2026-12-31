@@ -1,0 +1,20 @@
+(* An overloaded function's name as an operator's operand is the declaration that the operand's arrow type takes, as it is as a function's argument, also among declarations of different numbers of parameters (functions.tex, section "Function Applications"). *)
+component OverloadedFnValueOperand
+export Executable
+
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+
+opr ON(f: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = f(x)
+opr OF(x: ZZ32, f: (ZZ32, ZZ32) -> ZZ32): ZZ32 = f(x, x)
+opr (f: ZZ32 -> ZZ32)!! : ZZ32 = f(10)
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(g ON n, 4, "the first operand of an infix operator")
+    assert(n OF g, 6, "the second operand of an infix operator")
+    assert((g)!!, 11, "the operand of a postfix operator")
+    println("PASS")
+end
+
+end

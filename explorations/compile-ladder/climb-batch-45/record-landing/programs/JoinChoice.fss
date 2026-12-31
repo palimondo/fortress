@@ -1,0 +1,20 @@
+(* A call whose argument is a branch of pairs, compiled: from the review of climb batch 45, section 1.1. *)
+component JoinChoice
+export Executable
+g(p: (ZZ64, ZZ64)): String = "pair of ZZ64"
+g(x: Any): String = "any"
+m(p: (NN32, NN32)): String = "pair of NN32"
+m(x: Any): String = "any"
+run(): () = do
+  k: ZZ32 = 1
+  println(g(if k = 1 then (k, 2) else (3, k) end))
+  println(g(if k = 1 then (1, 2) else (3, 4) end))
+  println(g(do (1, 2) end))
+  println(m(if k = 1 then (1, 2) else (3, 4) end))
+  println(g((1, 2)))
+  println(g(1, 2))
+  println(m((1, 2)))
+  println(g((k, 2)))
+  println(g((k, k)))
+end
+end

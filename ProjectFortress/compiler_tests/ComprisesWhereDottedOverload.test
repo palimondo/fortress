@@ -1,0 +1,5 @@
+# An overloaded dotted method of a trait whose comprises clause has a where clause runs its more specific declaration.
+tests=ComprisesWhereDottedOverload
+link
+run
+run_out_contains=PASS

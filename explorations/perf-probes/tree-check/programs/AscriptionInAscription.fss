@@ -1,0 +1,10 @@
+(* An ascription inside an ascription. *)
+component AscriptionInAscription
+export Executable
+
+run(): () = do
+  x: ZZ32 = 3
+  println((x typed ZZ32) typed Object)
+end
+
+end

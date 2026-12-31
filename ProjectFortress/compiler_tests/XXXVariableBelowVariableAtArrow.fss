@@ -1,0 +1,21 @@
+(* A value of one type parameter stands where another that bounds it is wanted, also where both are instantiated at arrow types (trait-parameters.tex, section "Type Parameters"). *)
+component XXXVariableBelowVariableAtArrow
+export Executable
+
+first[\T\](a: T, b: T): T = a
+hold[\T, U extends T\](x: U, y: T): T = first[\T\](x, y)
+
+isThree(x: Any): Boolean = typecase x of
+    n: ZZ32 => (n = 3)
+    else => false
+  end
+
+run(): () = do
+    println("REACHED")
+    f = fn (n: ZZ32): ZZ32 => n + 1
+    g = fn (n: ZZ32): Any => "g"
+    assert(isThree((hold[\ZZ32 -> Any, ZZ32 -> ZZ32\](f, g))(2)), "the function of the narrower result")
+    println("PASS")
+  end
+
+end
