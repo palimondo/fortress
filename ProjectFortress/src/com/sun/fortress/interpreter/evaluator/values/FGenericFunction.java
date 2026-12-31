@@ -23,6 +23,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.Factory1P;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Memo1P;
+import com.sun.fortress.useful.Pair;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.io.Serializable;
@@ -109,7 +110,8 @@ public class FGenericFunction extends GenericFunctionOrConstructor
             Environment clenv = getEnv().extendAt(location);
             List<StaticParam> params = getStaticParams();
             EvalType.bindGenericParameters(params, args, clenv, location, fndef);
-            checkWhere(getWhere(), params, args, clenv, location);
+            Pair<FType, FType> unmet = EvalType.firstUnmetBound(getWhere(), clenv);
+            if (unmet != null) error(location, clenv, errorMsg("", unmet.getA(), " must subtype ", unmet.getB()));
             EvalType.checkConditions(getWhere(), clenv, location,
                                      "Function " + NodeUtil.nameString(fndef.getHeader().getName()) +
                                      " is not applicable: its where clause requires ");
@@ -118,40 +120,6 @@ public class FGenericFunction extends GenericFunctionOrConstructor
         }
 
 
-    }
-
-    /**
-     * Refuses an instance whose static arguments break the function's own
-     * where clause, as a call of the function at them is refused: each
-     * constraint "T extends S" on one of its type parameters must hold at a
-     * type argument that is not symbolic.  A where clause that introduces
-     * variables of its own is not checked here.
-     */
-    static void checkWhere(Option<WhereClause> where,
-                           List<StaticParam> params,
-                           List<FType> args,
-                           Environment clenv,
-                           HasAt location) {
-        if (where.isNone() || FType.anyAreSymbolic(args)) return;
-        WhereClause wc = where.unwrap();
-        if (!wc.getBindings().isEmpty()) return;
-        EvalType et = null;
-        for (WhereConstraint w : wc.getConstraints()) {
-            if (!(w instanceof WhereExtends)) continue;
-            WhereExtends we = (WhereExtends) w;
-            String n = NodeUtil.nameString(we.getName());
-            FType t = null;
-            for (int i = 0; i < params.size() && i < args.size(); i++) {
-                StaticParam p = params.get(i);
-                if (NodeUtil.isTypeParam(p) && NodeUtil.getName(p).equals(n)) t = args.get(i);
-            }
-            if (t == null) continue;
-            if (et == null) et = new EvalType(clenv);
-            for (BaseType st : we.getSupers()) {
-                FType s = et.evalType(st);
-                if (!t.subtypeOf(s)) error(location, clenv, errorMsg("", t, " must subtype ", s));
-            }
-        }
     }
 
     Memo1P<List<FType>, Simple_fcn, HasAt> memo = new Memo1P<List<FType>, Simple_fcn, HasAt>(new Factory());

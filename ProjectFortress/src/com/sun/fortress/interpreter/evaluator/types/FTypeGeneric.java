@@ -50,6 +50,7 @@ public class FTypeGeneric extends FTraitOrObjectOrGeneric implements Factory1P<L
     static List<FTraitOrObjectOrGeneric> pendingFunctionalMethodFinishes = new ArrayList<FTraitOrObjectOrGeneric>();
 
     public static void reset() {
+        instantiationDepth = 0; // a program that was refused inside an instantiation leaves it higher
         pendingFunctionalMethodFinishes = new ArrayList<FTraitOrObjectOrGeneric>();
     }
 
