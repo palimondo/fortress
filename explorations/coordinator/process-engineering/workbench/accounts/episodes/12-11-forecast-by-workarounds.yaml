@@ -1,6 +1,6 @@
 episode: >-
   Forecast that microGPT's programs C4 and C5 would run compiled after climb
-  batch 40, and neither did: it rested on runs in which a changed line of the
+  batch 40, and neither did: it rested on trials in which a changed line of the
   program went round a known defect and, unnoticed, round a second one; no
   stage of a batch has to show that microGPT compiles and runs, and three
   probes, one for each program, then went from defect to defect until the
@@ -10,27 +10,30 @@ matter: >-
   microGPT, the program by which the project is measured, is written three
   times: the flat program (C4), C5 and the APL program. On the compiled path
   each stops at a defect, and behind it stands the next one, which nobody sees
-  until the first is repaired. To plan ahead, a worker changes the line of the
-  program that meets the defect, so that the run goes round it, and sees how
-  far it then comes. From such runs with workarounds the plan of a climb batch
-  says which program will run once the batch's repairs have landed.
+  until the first is repaired. Each program has a quick check, which runs two
+  training steps and holds 7 results against known values. To plan ahead, a
+  worker changes the line of the program that meets the defect, so that the
+  program goes round it, and sees how far it then comes. From such trials with
+  workarounds the plan of a climb batch says which program will run once the
+  batch's repairs have landed.
 wrong: >-
-  By the plan of climb batch 40, C5's quick check was to run compiled to its
-  end after the second of the batch's two runs, if nothing stood behind the
-  last known defect that the runs with workarounds could not reach. On the
-  morning of 11 December, with the second run in its review, the coordinator
-  told the curator that it expected C5 and C4 to run. A worker that was sent to
-  time the two on the batch's merged tree found that both stop in the first
-  training step, each at a defect behind the one that the batch had repaired.
+  Climb batch 40 was built and landed in two parts, one after the other. By its
+  plan, C5's quick check was to pass compiled after the second part. The plan
+  named one condition: that no further defect stood behind the last known one,
+  where the trials with workarounds could not have seen it. On the morning of
+  11 December, with the second part in its review, the coordinator told the
+  curator that it expected C5 and C4 to run. A worker that was sent to time the
+  two on the batch's merged tree found that both stop in the first training
+  step, each at a defect behind the one that the batch had repaired.
 why: >-
-  The post-batch review traced it. Each program had passed its 7 checks
+  The post-batch review traced it. Each program had passed its quick check
   compiled before the batch only with workarounds, and in each one workaround
   went round two defects at once. In C5 a method of an object had been moved
   out to a top-level operator. In C4 an assignment to a whole matrix, `m[:] :=
   n`, had been written as a call of `assign`. The report on C4 named the first
-  of its two defects "the only wall", which no run had shown. The repair of
+  of its two defects "the only wall", which no trial had shown. The repair of
   C5's first defect was then tested on a small program, and what brings out the
-  second defect was missing in it. The review of the batch's first run had
+  second defect was missing in it. The review of the batch's first part had
   named this very risk, that a workaround does not match the repair.
 
   Inside the batch the second defects did not stay hidden. The worker of the
@@ -45,13 +48,14 @@ method: >-
   1. One probe for each program, all three side by side while the batch was
   still in its gate, each an Opus worker in a worktree of its own on the
   batch's merged tree. The brief gave four steps. Find the cause, and read
-  first the ledger rows that cite the files concerned. Write the fix with its
-  test first, in a form that a rung of the next batch can take over. Run the
-  program's quick check with no workaround, and either show 7 of 7 or name the
-  next defect and its cause. Say how large the fix is, which files and rows it
-  touches, and which decision it needs. The brief for the APL program, which
-  was known to stop at the start, asked to go on from defect to defect, with a
-  workaround past each where that is cheap, until the checks pass.
+  first the ledger rows that cite the files concerned. Write a test that fails,
+  then the fix, then see the test pass, in a form that a rung of the next batch
+  can take over. Run the program's quick check with no workaround, and either
+  show that all 7 results are right or name the next defect and its cause. Say
+  how large the fix is, which files and rows it touches, and which decision it
+  needs. The brief for the APL program, which was known to stop at the start,
+  asked to go on from defect to defect, with a workaround past each where that
+  is cheap, until the checks pass.
 
   2. Look for the cause anew, whatever the row says. For C5 the row blamed the
   code generator and a call between two components. The fault lay in the type
@@ -62,18 +66,19 @@ method: >-
   programs on ruling this out. The probe for C4 found the cause in the code
   generator, which leaves out a dispatch method.
 
-  3. Nothing of it landed. Each fix lay as a patch with its test beside the
-  probe's report, and the ledger rows were rewritten to the causes that had
-  been found.
+  3. No fix landed. Each lay as a patch with its test beside the probe's
+  report. Only the ledger changed on `main`: another worker rewrote the rows to
+  the causes that had been found.
 proposed: >-
-  By the review, for the next plans. A plan states that a program will run
-  compiled only if a run without a workaround has shown it, or says how far the
-  runs came. A workaround is written down with every defect that it goes round.
-  The repair is tested at the call in the program itself, and not only at a
-  reduced one. Where a plan holds such a forecast, the stage that merges the
-  work compiles and runs the quick check once, about a minute for each program,
-  and reports the result against the forecast. And a cause that nobody has
-  traced is written down as "not traced", with no guess.
+  By the review, for the next plans. A plan says that a program will run
+  compiled only if a probe has already run it so without a workaround, with the
+  fixes in its own tree. Otherwise the plan says only how far the trials came.
+  A workaround is written down with every defect that it goes round. The repair
+  is tested at the call in the program itself, and not only at a reduced one.
+  Where a plan holds such a forecast, the stage that merges the work compiles
+  and runs the quick check once, about a minute for each program, and reports
+  the result against the forecast. And a cause that nobody has traced is
+  written down as "not traced", with no guess.
 worked: >-
   The three probes took 80 to 110 minutes and wrote 1.1M tokens together. C4
   and C5 passed 7 of 7 compiled, each with one fix in one file and no
@@ -95,7 +100,7 @@ from:
   open: 65033a04-03a5.1,2 32bf8187-0b0d.3,6 c014dc6d-5f5e.3
 commits: >-
   5fe57de181 the review of the batch, 2f5f914eec the brief for the plan of the
-  next batch
+  next batch, b378119966 the ledger rows rewritten
 workers: >-
   ae7e7227cd0125be2 the probe for C4, a97edec02faf740dc the probe for C5,
   a210c9578beccfb62 the probe for the APL program, a47627912e0d93ecd the review

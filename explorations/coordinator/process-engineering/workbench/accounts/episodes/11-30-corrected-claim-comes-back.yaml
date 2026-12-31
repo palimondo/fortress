@@ -9,21 +9,25 @@ matter: >-
   FACTS holds what is true of the tree, and PLAN what is to be done and in
   which order. The coordinator answers the curator and plans the batches from
   both. One sentence stood in both, in F-358 and in PLAN's last phase, which is
-  about speed. It said why a compiled loop over two arrays took about 100 times
-  as long as the same loop in Java: boxing, by which each number is an object
-  of its own, explains a factor of 6 to 7, and the rest has no measured share.
-  But another cost had been measured. Before each read and write of a mutable
-  variable, compiled code asked whether a transaction was open. By a probe of 8
-  October, these transaction checks (STM, software transactional memory) took
-  64 percent of the time of a compiled loop over an array. The curator knew of
-  them.
+  about speed. It said why one compiled loop, the dot product of two arrays,
+  took about 100 times as long as the same loop in Java: boxing, by which each
+  number is an object of its own, explains a factor of 6 to 7, and the rest has
+  no measured share. But one cost in this rest had been measured in other
+  loops. Before each read and write of a mutable variable, compiled code asked
+  whether a transaction was open. By a probe of 8 October, these transaction
+  checks (STM, software transactional memory) took 64 percent of the time of
+  another compiled loop, which adds up a short vector of integers. Nobody had
+  measured their share in the dot product itself. So "no measured share" was
+  true of that one loop, but the sentence did not say that the cost had been
+  measured elsewhere. The curator knew of the measurement.
 wrong: >-
-  The coordinator gave the curator the sentence on 30 November. The curator
-  answered that this had been investigated already, and that the cause was STM.
-  On 7 December the coordinator put a question on arrays to the curator, with a
-  review that weighed the ways to store numbers by the cost of boxes alone. The
-  curator answered that the cost was STM, and asked why the coordinator had to
-  be reminded of it over and over. On 11 December the coordinator gave the
+  The coordinator gave the curator the sentence on 30 November, in the words
+  that the rest "has no measured cause". The curator answered that this had
+  been investigated already, and that the cause was STM. On 7 December the
+  coordinator put a question on arrays to the curator, with a review that
+  weighed the ways to store numbers by the cost of boxes alone. The curator
+  answered that the cost was STM, and asked why the coordinator had to be
+  reminded of it over and over. On 11 December the coordinator gave the
   sentence a second time. The curator said that it was wrong, and asked which
   stale part of the record it came from. The coordinator found in the end that
   such lines had pointed the plan at boxes first.
@@ -56,13 +60,14 @@ why: >-
 method: >-
   1. Evidence first, without a judgement. The curator asked what the record
   states about STM, and the search for the answer brought up the probe of 8
-  October. Meanwhile a Sonnet scout listed in five minutes every newer
-  measurement, the limits that the entries state themselves, and the curator's
-  own words on these numbers, each with its source. The brief asked for the
-  exact words, with "No summary and no verdict". From this list the coordinator
-  saw that F-358 contradicts its own source, and that the curator had named STM
-  as the cost on 7 December already. The curator's answer of 30 November is not
-  in the list.
+  October. Meanwhile a scout, a Sonnet worker that only reads and reports,
+  listed in five minutes every newer measurement, the limits that the entries
+  state themselves, and the curator's own words on these numbers, each with its
+  source. The brief asked for the exact words, with "No summary and no
+  verdict". From this list the coordinator saw that F-358 contradicts its own
+  source, and that the curator had named STM as the cost on 7 December already.
+  The scout had missed the curator's answer of 30 November, which had named STM
+  too.
 
   2. A measurement decides what takes the sentence's place. A new probe split
   the time of a training step of microGPT, compiled. The library's matrix
@@ -76,10 +81,12 @@ method: >-
   arrays. One worker corrected all of them in one commit, and put PLAN's list
   into the order of the measured costs. The worker also found F-12, with the
   same fault in words that the search did not have: "No share of the 0.74 s is
-  measured". F-358 now says that no share of this one loop was measured, and
-  names the other loops in which the transaction checks were, with the figure.
-  P-17 stayed as a decision, and the curator was shown the old and the new
-  sentence of its reason.
+  measured". It came to light because the worker also read the entries that
+  F-358 names, and F-12 is one of them. F-358 now says that boxing does not
+  explain the distance, that no share of its own loop was measured, and that
+  the transaction checks were measured in other loops, in one of them at 64
+  percent. P-17 stayed as a decision, and the curator was shown the old and the
+  new sentence of its reason.
 
   4. This search as a rule in the coordinator's skill (`references/record.md`),
   proposed by the coordinator and approved by the curator. By its first
@@ -88,9 +95,11 @@ method: >-
   could not tell from this when a session ends, or whether the review queue and
   the briefs count. So the rule now says when: before more work rests on the
   text. It says where: in each text that work still reads and acts on, also in
-  the review queue, the boot note and the briefs of workflows, but not in
-  history files and finished reports. And it says how to search: by the claim's
-  words and by its subject, since each text words it in its own way.
+  the review queue (the questions that wait for the curator), the boot note
+  (from which the coordinator goes on after a compaction) and the briefs of
+  workflows, but not in history files and finished reports. And it says how to
+  search: by the claim's words and by its subject, since each text words it in
+  its own way, as F-12 had.
 worked: >-
   The false sentence did not come back that day. The workflow that brings the
   record in line after a batch ran right after the correction and shortened

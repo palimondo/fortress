@@ -1,9 +1,9 @@
 episode: >-
   Speed plan for compiled microGPT: PLAN began with unboxing, by Java models of
-  single loops, until the first profile of the real programs (C4 and C5), rough
-  and taken in 45 minutes past two defects, found two thirds of the time in the
-  matrix product, which splits its work down to single elements for want of a
-  grain
+  single loops, until the first profile of the real programs (C4 and C5),
+  rough, ready in 45 minutes and with a workaround for a defect in each, found
+  two thirds of the time in the matrix product, which splits its work down to
+  single elements, since it has no grain, a size at which the splitting stops
 when: 2026-12-11
 matter: >-
   The project is measured by one program, microGPT, compiled and fast. PLAN's
@@ -33,10 +33,11 @@ why: >-
   it within minutes, when the curator had named the transaction checks as a
   cause that was measured already: the cause then seemed known. On 8 December a
   timing of the first compiled matrix program was struck from a batch's plan,
-  since the curator had asked why it was there and found it wrong. The
-  coordinator then gave as reasons that the numbers were still boxed, so that
-  one would time code which later work replaces, that a machine full of workers
-  gives noise, and that a gate judges by pass or fail.
+  since the curator had asked why it was there and said that this seemed wrong,
+  and gave no reason. The reasons came from the coordinator: that the numbers
+  were still boxed, so that one would time code which later work replaces, that
+  a machine full of workers gives noise, and that a gate judges by pass or
+  fail.
 
   The largest cost was on file. A Java model of a whole training step had shown
   in November that the library's way of splitting parallel work, down to single
@@ -68,11 +69,11 @@ method: >-
   `explorations/perf-probes/microgpt-compiled/`.
 
   3. Against what the coordinator had expected, both programs stopped at a
-  defect in the first training step. The worker got each past it with one
-  change in the array operations that come with the program, and none in the
-  lines of the model itself. All 7 checks of each program against its known
-  results then passed, and the worker measured. The report was there 45 minutes
-  after the launch.
+  defect in the first training step. The worker got each past it with a
+  workaround, one change in the file of array operations that belongs to the
+  program and not to the library, and none in the lines of the model itself.
+  All 7 checks of each program against its known results then passed, and the
+  worker measured. The report was there 45 minutes after the launch.
 
   4. The curator asked where one sets the size at which the splitting stops,
   whether the original team had not built such a setting, and whether a repair
@@ -82,13 +83,15 @@ method: >-
   searched the team's sources and found such a setting only in the compiler's
   prelude, an environment variable for its parallel loop.
 
-  5. The coordinator proposed a line between what is repaired now and what
-  waits. A cost is naive, and is repaired like a defect, if it grows with the
-  work, buys nothing that the language or the team's design needs, and can be
-  repaired in one place. What changes how values are stored is design, and the
-  curator decides it. Tuning, and any part below some 5 percent of the step,
-  waits until a profile shows that it matters. The plan of the next batch then
-  followed this line.
+  5. The curator asked where the line runs between what is plainly naive and
+  what is fine tuning, and the coordinator proposed one. A cost is naive, and
+  is repaired like a defect, if it grows with the work, buys nothing that the
+  language or the team's design needs, and can be repaired in one place. What
+  changes how values are stored is design, and the curator decides it. Tuning,
+  and any part below some 5 percent of the step, waits until a profile shows
+  that it matters. The curator did not rule on this line. But half an hour
+  later the curator wanted the naive work out with the next batch, and the
+  brief for its plan followed the line.
 
   6. Before the next batch was planned, more probes ran side by side, each in a
   worktree of its own on the same commit. One took three costs that looked
@@ -99,11 +102,12 @@ method: >-
   as a patch beside its report, ready for the next batch.
 done: >-
   PLAN's last phase was put into the order of the measured shares the same day.
-  The curator decided that one setting, read at run time on both paths, gives
-  the smallest piece of parallel work, for the ranges and for the matrix
-  product (P-186). Late in the evening the planner of the next batch got its
-  brief: the fixes for the three programs, the naive costs and this setting,
-  all in one run, since the probes had already measured each by itself.
+  The curator decided to start with one setting, read at run time on both
+  paths, for the smallest piece of parallel work, in the ranges and in the
+  matrix product alike, and to think later about a choice at each place of use
+  (P-186). Late in the evening the planner of the next batch got its brief: the
+  fixes for the three programs, the naive costs and this setting, all in one
+  run, since the probes had already measured each by itself.
 worked: >-
   The profile turned PLAN's order round. A training step took 28 ms in C4 and
   21 in C5, about 200 and 150 times as long as in Java. The library's matrix
@@ -118,13 +122,15 @@ worked: >-
   Each fix was measured by itself, on a patched tree and with one thread. With
   each matrix product as one block, a step was 1.4 to 1.8 times as fast
   compiled and about 2 times under walk, and every computed value stayed the
-  same. One lookup table for each call site took the 21 percent away. To run a
-  piece of parallel work in place where nothing is forked saved some 10
-  percent. The third cost that looked naive, a missing check in walk, was none:
-  its fix gained nothing and was dropped. Arrays of plain doubles alone, the
-  work with which PLAN's list had begun, made the step 17 to 21 percent slower,
-  since each read now made a box. Together with arithmetic without boxes inside
-  the matrix product, the step was 6 to 13 percent faster than before.
+  same. One lookup table for each call site took the 21 percent away. The
+  compiled code had made a task object for each piece of parallel work before
+  it asked whether the piece goes to another thread at all. To ask first, and
+  to make no task for a piece that stays on its thread, saved some 10 percent.
+  The third cost that looked naive, a missing check in walk, was none: its fix
+  gained nothing and was dropped. Arrays of plain doubles alone, the work with
+  which PLAN's list had begun, made the step 17 to 21 percent slower, since
+  each read now made a box. Together with arithmetic without boxes inside the
+  matrix product, the step was 6 to 13 percent faster than before.
 
   The profile with the three block sizes wrote 1.0M tokens, the probe of the
   naive costs 0.5M and that of the arrays 0.4M, where the batch whose tree they
@@ -133,12 +139,14 @@ open: >-
   No fix was in the tree yet, and nobody had measured the block for the matrix
   product together with the other fixes.
 
-  One setting for the smallest piece did not convince the curator by the
-  evening. The same number means little work in the matrix product, where the
-  probe had counted single multiplications, and much in a range whose loop body
-  is large. The best size differed between the paths too: a block of 64 was
-  faster than one of 16 under walk and slower compiled, and nobody had looked
-  why.
+  The curator had decided on one setting for the smallest piece, but late in
+  the evening, after the coordinator had explained it, still doubted that one
+  number fits all. The decision was not taken back, and the brief for the next
+  batch, written an hour later, asked for the setting. The same number means
+  little work in the matrix product, where the probe had counted single
+  multiplications, and much in a range whose loop body is large. The best size
+  differed between the paths too: a block of 64 was faster than one of 16 under
+  walk and slower compiled, and nobody had looked why.
 
   Where the arrays get their store of plain doubles, and where arithmetic
   without boxes happens, was still for the curator to decide. Two more probes
@@ -151,8 +159,9 @@ from:
     faab17b2-efaf.2,3 1ce301e2-f280.1,4,6 f25b83a1-ffb0.4
   method: >-
     5344b9e8-a626.1,2,3 df52f646-a71a.1 0a8d3a85-7830.1 fce93c06-aa49.1,2
-    f44a15b4-6ca3.3 bdb600c6-e635.6 d683b4f4-11cc.3 65e8a760-5d7d.1,6,7,8
-    69152337-59ce.2,3 b14509d3-fea9.2,6,7 65033a04-03a5.1
+    f44a15b4-6ca3.3 bdb600c6-e635.6 d683b4f4-11cc.3 b431910a-98c6.2
+    65e8a760-5d7d.1,6,7,8 8ba64aaa-17f2.10 69152337-59ce.2,3
+    b14509d3-fea9.2,6,7 65033a04-03a5.1
   done: >-
     63f84d5d-7b25.1 bfa14bff-1908.3 b68d70c1-24be.1 ff92f954-2d22.2,4
     c014dc6d-5f5e.2
@@ -160,7 +169,7 @@ from:
     69152337-59ce.4,5,6,7 7816ff17-8533.3 c6c6463e-d3da.2 5d5ac7c3-5114.2,3
   open: >-
     65033a04-03a5.1 b511c711-3ed3.3 0de67f3d-f94b.1 56ef2595-dce3.1
-    7816ff17-8533.4 90c92a46-3e1c.6 c014dc6d-5f5e.10 32b148fa-7e69.5,6
+    7816ff17-8533.4 90c92a46-3e1c.6 c014dc6d-5f5e.2,10 32b148fa-7e69.5,6
 commits: >-
   4db74d73cc the profile, 9f5ddbc478 PLAN in the measured order, 53afbaf676 the
   decision on the setting, 2f5f914eec the brief for the next batch
