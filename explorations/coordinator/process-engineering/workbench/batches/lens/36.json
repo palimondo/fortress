@@ -1,0 +1,557 @@
+{
+ "batch": "36",
+ "theme": {
+  "theme": "The checker chooses a call's declaration by rule, not chance; numerals convert inside coercions",
+  "aim": "It was to make the checker's choice among several declarations of one name follow the specification instead of an order that changed from run to run, after the head of the project asked how two declarations could be \"equally good\". Beside that it was to let a number type's coercion write plainly `Byte(v)`, as the head had said, and to clear known errors of walk and crashes of programs compiled against the one library.",
+  "came": "All four rungs landed: the same program now compiles to the same calls every time, `Byte(v)` works on both paths, walk picks the right one of two methods that differ only in their type bounds, and programs compiled against the one library can compare strings, call functions with a variable number of arguments and reduce over a range. The checker's count stayed at 0, and no line of microGPT changed. Against the one library, `println` of a number and `=` of two lists still fail.",
+  "left": "When no rule orders two declarations in the same unit, the checker can still silently keep the first one written instead of reporting an error, and walk accepts a pair of inherited methods that the specification refuses and stops on some valid objects.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-36.md",
+  "record": "explorations/compile-ladder/climb-batch-36/RECORD.md",
+  "review": "explorations/reviews/batch-36-review.md"
+ },
+ "units": [
+  {
+   "unit": "36/K",
+   "title": "Which declaration a call runs, by rule and not by chance",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-24",
+   "commits": ["da5f707779"],
+   "subject": "The checker chooses among a call's declarations by their signatures as declared, in the order of their places, and refuses a tie that the rules leave",
+   "slug": "rung-checker-most-specific",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:455",
+    "report": "explorations/compile-ladder/rung-checker-most-specific/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36/RECORD.md:163", "explorations/compile-ladder/climb-batch-36/RECORD.md:311"]
+   },
+   "rows": [499, 528, 543, 770, 935, 1046, 1094, 1100, 1112, 1127],
+   "decisions": [37, 45, 60, 146, 148],
+   "over": {"b7b5b0c02b": 14, "1c32ccffdb": 9, "8dc1a74d97": 5, "b190b8eb25": 1, "e2f1aa7e8b": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     118,
+     44,
+     {
+      "typedApplicationOfChecked": 54,
+      "Functionals": 12,
+      "tieType": 11,
+      "walk": 11,
+      "signalAmbiguity": 10,
+      "mayRun": 8,
+      "declarationSpan": 7,
+      "declaredOf": 7,
+      "minimal": 5,
+      "schemaOf": 5,
+      "takesSelfAtTrait": 4,
+      "place": 4,
+      "candidatesOf": 3,
+      "numeralTie": 3,
+      "traitOfSelf": 3,
+      "applicable": 3,
+      "sameDeclaration": 3,
+      "duplicates": 3,
+      "callType": 2,
+      "named": 1,
+      "atTrait": 1,
+      "above": 1,
+      "ofThisUnit": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [81, 10, {"The type of \\KWD{self": 70, "The Meet Rule for traits with comprises clauses": 11, "The numeral types, their conversion and their default": 10}],
+    "ProjectFortress/src/com/sun/fortress/compiler/index/FunctionalMethod.java": [14, 12, {"parameters": 19, "FunctionalMethod": 7}],
+    "Specification/basic/expressions/var-ref.tex": [17, 2, {"Identifier References": 19}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [4, 0, {"castToTypeBelow": 4}]
+   },
+   "tests": [
+    "ComprisesFunctionalMethodNarrowedReturn",
+    "ComprisesOwnParameterNarrowedReturn",
+    "ComprisesSelfListedTypeCompiled",
+    "CoverageReturnGenericFamily",
+    "GenericBesidePlainInvalidSetCallType",
+    "GenericTieImportedAmbiguous",
+    "GenericTieImportedAmbiguousApi",
+    "GenericTieInUnitFirstByPlace",
+    "GenericTiesDeclaredCompiled",
+    "NumeralEqualsRR32CompiledLink",
+    "OverloadGenericObjectTwoParams",
+    "XXXApiFunctionalMethodOfComprisedObject",
+    "XXXComprisesDottedMethodNarrowedReturn",
+    "XXXComprisesFunctionalMethodNarrowedReturn",
+    "XXXCoverageReturnGenericFamily",
+    "XXXGenericBesidePlainInvalidSetCallType",
+    "XXXGenericTieImportedAmbiguous",
+    "XXXNumeralEqualsRR32Compiled"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "compiled: a functional method call on self takes the listed type's declaration",
+     "since": "In `trait Q comprises { R }`, where `Q` and `R` both declare a functional method `f(self)`, a call `f(self)` inside `Q` now takes `R`'s declaration and its return type, which may be narrower. Before, the two counted as equally specific, and a special case, added to stop failures of JVM verification, kept `Q`'s; a body that needed the narrower type was refused with 'Function body has type Q, but declared return type is R.' In method bodies, and in the test whether two declarations' parameter types exclude each other, self still has the narrower type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "exclusion and comprises"],
+     "rows": [1100, 1112],
+     "earlier": [
+      {
+       "unit": "b7b5b0c02b",
+       "how": "replaces",
+       "words": "`traitOfSelf`, `takesSelfAtTrait` and the branch of `head` that read them, the gate repair's case (`b7b5b0c02b`), are gone."
+      }
+     ],
+     "where": [
+      {"file": "FunctionalMethod.java", "in": ["parameters"]},
+      {"file": "CodeGen.java", "in": ["castToTypeBelow"]},
+      {"file": "Functionals.scala", "in": ["typedApplicationOfChecked"]}
+     ]
+    },
+    {
+     "short": "compiled: functional methods may narrow return types under a trait with comprises",
+     "since": "The checker now accepts an object or listed type whose functional method on `self` returns a narrower type than the same method of a trait with a `comprises` clause. Before, it refused this with 'should be a subtype of the return type of'. Dotted methods are not covered: an object's dotted method with a narrower return type at the same parameter types is still refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "exclusion and comprises", "overloading and dispatch"],
+     "rows": [1127, 879],
+     "earlier": [],
+     "where": [{"file": "FunctionalMethod.java", "in": ["parameters"]}]
+    },
+    {
+     "short": "compiled: a call runs the generic declaration whose declared parameter type is more specific",
+     "since": "With `f[\\T\\](x: T)` and `f[\\U\\](x: Box[\\U\\])`, a call of `f` on an argument that the checker knows to be a `Box` now runs the `Box` declaration. Before, the two were compared after their type arguments were inferred, so they tied, and which one ran varied from one JVM run to another. Only the checker's choice is settled; a known gap in the choice among generic declarations at run time stays open.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "inference"],
+     "rows": [935],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "declaredOf", "atTrait", "above"]}]
+    },
+    {
+     "short": "compiled: a call tied between declarations, one of them imported, is refused as ambiguous",
+     "since": "The checker now reports 'Ambiguous call to function f' for a tie that no rule orders, such as two imported generic functions whose bounds exclude each other, called at a type bounded by both; before, it kept one silently. It still keeps the first without this error if all the tied declarations are in the unit being checked, even in some sets that the overloading check accepts, if their parameter types are equivalent, or if one is an arrow type without a declaration. A tie between non-generic declarations on closed traits whose overlap other declarations handle also stays allowed.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "apis and linking", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "signalAmbiguity", "sameDeclaration", "duplicates", "ofThisUnit"]}]
+    },
+    {
+     "short": "compiled: a call tied between non-generic declarations has their intersection type beside generic ones",
+     "since": "When a call ties between non-generic declarations on closed traits whose overlap other declarations handle, its type is the intersection of their return types. Before, any generic declaration of the same name prevented this, even a `choose[\\X\\](b: Box[\\X\\])` that cannot take the argument; one return type was taken, and valid code could be refused. Now only a generic declaration that is more specific than a tied one and may run at the call prevents it; ties among generic declarations still get no intersection.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [543, 1047],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["tieType", "mayRun", "typedApplicationOfChecked", "schemaOf"]}]
+    },
+    {
+     "short": "compiled: the choice among tied declarations follows their source positions",
+     "since": "The checker orders a call's candidate declarations by file, line and column, so a tie that is still allowed picks the same declaration in every run. Before, the order followed the JVM's identity hashes, and the same program could compile to different calls from one run to the next.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["candidatesOf", "place", "declarationSpan"]}]
+    },
+    {
+     "short": "compiled: `c = 0` for `c: RR32` is refused as an ambiguous coercion",
+     "since": "With the compiler's own small library, `c = 0` where `c: RR32` now gets 'Ambiguous coercion in call to operator ='. Before, it compiled and overflowed the stack when run. The comparison is valid and should answer true, so this stays a known gap; `c = c` still compiles and overflows the stack.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals", "number types", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FunctionalMethod.java", "in": ["parameters"]}]
+    },
+    {
+     "short": "specification: in a comprises trait, method signatures give self the trait's type",
+     "since": "For a trait `T` whose `comprises` clause lists types, the specification now says that `self` has the intersection of `T` with the union of the listed types in method bodies and in the test whether two declarations' parameter types exclude each other, but plain `T` in the signatures. Before, it gave `self` the intersection without saying where it held. Appendix I records this, and updates its notes on tied calls and on `RR32` equality with a numeral.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "exclusion and comprises", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "var-ref.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "36/G",
+   "title": "Three errors of walk",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-24",
+   "commits": ["df5948e7b8"],
+   "subject": "Walk keys generic dotted methods by their bounds, reads a tuple result by element at every instance, and refuses a numeral type written as a return, a variable's or a field's type",
+   "slug": "rung-walk-bounds-tuple-numeral-type",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:495",
+    "report": "explorations/compile-ladder/rung-walk-bounds-tuple-numeral-type/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36/RECORD.md:152", "explorations/compile-ladder/climb-batch-36/RECORD.md:295"]
+   },
+   "rows": [1122, 1123, 1124, 1125, 1126],
+   "decisions": [12, 45, 174],
+   "over": {"6d187d0697": 9, "5c31f2b68a": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     113,
+     13,
+     {
+      "OverloadedFunction": 45,
+      "methodPairValid": 25,
+      "returnRuleAtEveryInstance": 16,
+      "methodInstanceHolding": 15,
+      "belowAtEveryInstance": 15,
+      "symbolicStatics": 7,
+      "validOnDeclaredDomains": 3
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [
+     60,
+     4,
+     {"genericKey": 17, "BoundWriter": 17, "Constructor": 16, "atPosition": 6, "forMethodInfo": 3, "forAPIName": 2, "forSpanInfo": 1, "forExprInfo": 1, "forTypeInfo": 1}
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [39, 4, {"checkNumeralTypesWritten": 23, "BuildEnvironments": 10, "forTraitType": 7, "refuseNumeralTypesIn": 3}],
+    "Specification/appendices/changes.tex": [17, 14, {"Overloading with static parameters": 16, "The numeral types, their conversion and their default": 11, "The inference of a call's static arguments": 4}],
+    "Specification/basic/inference.tex": [1, 3, {"The Static Arguments of a Call": 4}]
+   },
+   "tests": [
+    "BoundSameNameTrait",
+    "GenericMethodBoundsDifferWalk",
+    "GenericPairTupleReturnWalk",
+    "NumeralTypeFieldTypeWalk",
+    "NumeralTypeNoValueWalk",
+    "NumeralTypeObjectParameterWalk",
+    "NumeralTypeReturnTypeWalk",
+    "NumeralTypeVariableTypeWalk",
+    "XXXGenericMethodBoundSameNameWalk",
+    "XXXGenericMethodBoundsDifferWalk",
+    "XXXGenericMethodBoundsMeetWalk",
+    "XXXGenericPairTupleReturnWalk",
+    "XXXNumeralTypeBoundWalk",
+    "XXXNumeralTypeReturnTypeWalk",
+    "XXXNumeralTypeTypecaseWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk keeps generic dotted methods that differ only in bounds, choosing the more specific",
+     "since": "With `tk[\\U extends Number\\](y: U)` beside `tk[\\U extends ZZ32\\](y: U)` as dotted methods, a `ZZ32` argument now takes the second; before, walk kept only the one it met first, which could give a wrong answer, or stopped when a trait declared one and an object the other. Walk now refuses at load a valid set of such methods where neither of two parameter types lies inside the other and a third method covers what they share. It still takes two methods for one if their bounds name different types of the same simple name, one from the component and one from an api.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [1125],
+     "earlier": [{"unit": "35b/L", "how": "mends", "words": "On the base before rung L the call stopped; now it is a wrong answer with no error."}],
+     "where": [
+      {"file": "Constructor.java", "in": ["genericKey", "BoundWriter"]},
+      {"file": "OverloadedFunction.java", "in": ["methodPairValid", "validOnDeclaredDomains", "methodInstanceHolding", "symbolicStatics"]},
+      {"file": "GenericMethodBoundsDifferWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk loads generic overloads, one narrower, whose tuple results hold their type parameter",
+     "since": "Where `Round` extends `Shape`, `ident[\\T extends Shape\\](x: T): (T, ZZ32)` beside `ident[\\T extends Round\\](x: T): (T, ZZ32)` now loads and runs. Before, walk refused the pair at load as failing the Return Type Rule; that rule now compares such tuple results element by element.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "tuples", "static parameters"],
+     "rows": [1122],
+     "earlier": [{"unit": "35b/L", "how": "finishes", "words": "where the reading at object arguments compares a tuple result element by element since rung L"}],
+     "where": [{"file": "OverloadedFunction.java", "in": ["belowAtEveryInstance", "returnRuleAtEveryInstance"]}, {"file": "GenericPairTupleReturnWalk", "in": []}]
+    },
+    {
+     "short": "walk refuses at load a numeral type as result, variable or field type",
+     "since": "A declaration such as `never(x: ZZ32): NaturalNumeral[\\1, 10, 3\\] = never(x)`, or a variable, a field or an object's value parameter of type `NaturalNumeral` or `RadixPointNumeral`, is now refused at load, as the checker refuses it. Before, walk loaded it and refused only when a numeral was bound there. Walk still loads such a type written as a static parameter's bound or as the type of a `typecase` arm; a function's parameter may still have one.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "error messages"],
+     "rows": [1124],
+     "earlier": [],
+     "where": [
+      {"file": "BuildEnvironments.java", "in": ["checkNumeralTypesWritten", "refuseNumeralTypesIn"]},
+      {"file": "NumeralTypeReturnTypeWalk", "in": []},
+      {"file": "NumeralTypeVariableTypeWalk", "in": []},
+      {"file": "NumeralTypeFieldTypeWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk refuses an object whose generic trait overloads generic functional methods by bounds",
+     "since": "This concerns a trait with static parameters that declares two generic functional methods of one name, where the bounds put one's parameter types inside the other's. Walk now stops when an object that extends the trait is first made, saying that no pair of their parameter types excludes each other. Before, the object could be made, and only a call to which both methods apply failed, finding no definition of the method.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Constructor.java", "in": ["genericKey"]}]
+    }
+   ]
+  },
+  {
+   "unit": "36/N",
+   "title": "A numeral's four numbers convert where they stand",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-24",
+   "commits": ["2a969fed6e"],
+   "subject": "A numeral coercion's four numbers convert where they stand, on both paths, and the coercions carry no getter on them",
+   "slug": "rung-numeral-coercion-body",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:521",
+    "report": "explorations/compile-ladder/rung-numeral-coercion-body/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36/RECORD.md:141", "explorations/compile-ladder/climb-batch-36/RECORD.md:287"]
+   },
+   "rows": [],
+   "decisions": [37, 46, 148, 173, 174, 176],
+   "over": {"a26e74f5c8": 12, "f36a651243": 2, "53a6074ed7": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [
+     142,
+     2,
+     {
+      "forTraitCoercionInvocationOnly": 37,
+      "NumeralConversion": 34,
+      "numberUses": 26,
+      "numberRefusals": 9,
+      "numberAt": 8,
+      "CoercionOracle": 6,
+      "numberTarget": 6,
+      "buildNonTuple": 5,
+      "forVarRefOnly": 4,
+      "counts": 3,
+      "buildCoercion": 2,
+      "forParamOnly": 2,
+      "roundsToInfinity": 1,
+      "forLValueOnly": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [
+     87,
+     13,
+     {"The four numbers in a numeral coercion's body": 70, "The numeral types, their conversion and their default": 20, "The inference of a call's static arguments": 10}
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [42, 6, {"Numerals": 19, "Site": 17, "number": 5, "convert": 4, "ownCoercionFrom": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [41, 0, {"convertNumber": 18, "forVarRef": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java": [33, 0, {"FZZ": 8, "numberAsRR32": 5, "numberAsZZ32": 4, "numberAsZZ64": 4, "numberAsNN32": 4, "numberAsNN64": 4, "numberAsRR64": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [27, 4, {"typedApplication": 15, "Functionals": 8, "joinInto": 6, "numeralResult": 2}],
+    "Specification/basic/expressions/literals.tex": [19, 2, {"Literals": 21}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [8, 8, {"coerce": 16}],
+    "Library/FortressLibrary.fss": [6, 6, {"coerce": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java": [8, 2, {"eval": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [7, 3, {"checkDecls": 10}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala": [8, 0, {"STypeChecker": 8}],
+    "Specification/basic/trait-parameters.tex": [5, 3, {"Nat and Int Parameters": 8}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [3, 3, {"coerce": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala": [3, 1, {"getType": 4}]
+   },
+   "tests": [
+    "FloatLiteralValuePrint",
+    "LiteralDefaultCompiled",
+    "LiteralTypeUnwritable",
+    "NegativeNumeralOwnType",
+    "NumeralCoercionBodyCompiled",
+    "NumeralCoercionBodyWalk",
+    "NumeralCoercionGenericTypeCompiled",
+    "NumeralCoercionNumberAtCallCompiledLink",
+    "NumeralCoercionNumberAtCallWalk",
+    "NumeralCoercionNumberInfinityImportedLink",
+    "NumeralCoercionNumberRangeCompiled",
+    "NumeralCoercionNumberRangeImportedApi",
+    "NumeralCoercionNumberRangeImportedLink",
+    "NumeralCoercionNumberRangeWalk",
+    "NumeralCoercionOnceCompiled",
+    "NumeralCoercionRaisesCompiled",
+    "NumeralMinusOnceCompiled",
+    "NumeralMinusOnceWalk",
+    "NumeralMostSpecificWalk",
+    "NumeralOwnTypeWalk",
+    "NumeralStaticDesignCompiled",
+    "NumeralStaticDesignWalk",
+    "NumeralWhereRefusedCompiled",
+    "NumeralWhereRefusedWalk",
+    "RadixPointLeadingZerosCompiled",
+    "RadixPointLeadingZerosWalk",
+    "XXXNumeralCoercionNumberAtCallCompiled",
+    "XXXNumeralCoercionNumberInfinityImported",
+    "XXXNumeralCoercionNumberRangeCompiled",
+    "XXXNumeralCoercionNumberRangeImported",
+    "XXXNumeralGenericPlaceCompiled"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "A coercion from a numeral can use its value as ZZ32 without a getter",
+     "since": "`value object Byte(b: ZZ32) coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\]) where { v < 256 } = Byte(v) end` now works; before, walk stopped at `Byte(v)` and the compiled path refused it, because `v` was always a ZZ, so `v.asZZ32` or a helper was needed. The numeral's value `v`, its radix `r` and its digit counts `n` and `m` now convert where ZZ32, ZZ64, NN32, NN64, RR64 or RR32 is needed, also as a result of `if`, `case`, `do` or `try`. Where nothing asks for a type they stay a ZZ, and at a call on the compiled path they stay a ZZ if some declaration takes a ZZ.",
+     "effect": "runs",
+     "seen": "both",
+     "where": [
+      {"file": "Numerals.java", "in": ["number", "convert", "Site", "ownCoercionFrom"]},
+      {"file": "CoercionOracle.scala", "in": ["buildNonTuple", "numberAt", "numberTarget", "counts"]},
+      {"file": "CodeGen.java", "in": ["convertNumber", "forVarRef"]},
+      {"file": "Functionals.scala", "in": ["typedApplication", "numeralResult", "joinInto"]}
+     ],
+     "topics": ["numerals", "coercion", "number types"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "A numeral too large for a number type inside its coercion is refused",
+     "since": "With `value object Wide(w: ZZ32) coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\]) = Wide(v) end`, the checker refuses `x: Wide = 3000000000` at the numeral, and walk stops when that place runs; before, this coercion failed for every numeral, even 5. The checker does so only for a coercion declared in the numeral's own component, and not where the coercion converts `v` by a getter or a helper. With an imported coercion the compiled program raises IntegerOverflow when the class is initialized, and at RR64 or RR32 it silently gets an infinity.",
+     "effect": "refused",
+     "seen": "both",
+     "where": [
+      {"file": "CoercionOracle.scala", "in": ["numberRefusals", "numberUses"]},
+      {"file": "FZZ.java", "in": ["numberAsZZ32", "numberAsZZ64", "numberAsRR64"]},
+      {"file": "Decls.scala", "in": ["checkDecls"]},
+      {"file": "Numerals.java", "in": ["number"]}
+     ],
+     "topics": ["numerals", "coercion", "error messages"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk picks overloads for a numeral's value inside a coercion as for a numeral",
+     "since": "In the body of a coercion `coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])`, walk now sends a call on `v`, the numeral's value, to the most specific declaration that takes it, converting `v` if need be; before, `v` was a plain ZZ there. The compiled path still reads `v` as a ZZ when some declaration takes a ZZ, so the two paths can run different declarations.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "Numerals.java", "in": ["number", "convert"]}],
+     "topics": ["overloading and dispatch", "numerals"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The libraries' coercions from numerals no longer convert the numeral's numbers by getters",
+     "since": "In the one library and the prelude, the integer types that wrote `v.asZZ32`, `v.asNN64` or `jBigToZZ64(v)` in their coercion from a numeral now write just `v`, the numeral's value. RR64 and RR32 still call a function that rounds, as `numeralRR64(v, r, 0)`, but pass it the radix `r` and the count `m` of digits after the point without `.asZZ32`; QQ's coercion from a numeral with a radix point drops that getter too. The code generator, which computes such coercions at compile time where it can, now converts these bare numbers itself.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["coerce"]},
+      {"file": "CompilerBuiltin.fss", "in": ["coerce"]},
+      {"file": "FortressBuiltin.fss", "in": ["coerce"]},
+      {"file": "NumeralCoercionFold.java", "in": ["eval"]}
+     ],
+     "topics": ["numerals", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The specification says how a coercion's body reads the numbers of a numeral",
+     "since": "A numeral's type carries its digit count, its digits after a radix point, its radix and its value. The literals chapter, the box on `nat` parameters and Appendix I now say that each of these, used in the body of a coercion, converts into the type needed there and is a ZZ only where nothing asks for a type; before, they read all four as ZZ values everywhere. The literals chapter also says that the body calls no method, and that a number that does not fit is a static error at the numeral, which walk reports only when the place runs.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "literals.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "trait-parameters.tex", "in": []}],
+     "topics": ["numerals", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "The revival's text of 9~November 2026 read the four as values of type"}]
+    }
+   ]
+  },
+  {
+   "unit": "36/C",
+   "title": "Three crashes of programs on the one library",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-24",
+   "commits": ["3a0bae976c"],
+   "subject": "A compiled program against the one library names a generic function's class with its package, and each class holds a method once by name and descriptor",
+   "slug": "rung-one-library-run-walls",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:552",
+    "report": "explorations/compile-ladder/rung-one-library-run-walls/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36/RECORD.md:173", "explorations/compile-ladder/climb-batch-36/RECORD.md:319"]
+   },
+   "rows": [994, 1091, 1098, 1099],
+   "decisions": [],
+   "over": {"fd5cb48648": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java": [51, 2, {"CodeGenClassWriter": 18, "visitNoMangleMethod": 11, "visitEnd": 6, "visitCGMethod": 4, "startBridges": 4, "endBridges": 4, "visitMethod": 2}],
+    "Specification/appendices/changes.tex": [10, 8, {"The type of a varargs parameter": 11, "The features not yet supported, in the preface and the introduction": 7}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [15, 0, {"CodeGen": 4, "forObjectDeclPrePass": 4, "forTraitDecl": 4, "overrideBridges": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [4, 4, {"generateCall": 4, "generateClosureTableOwner": 2, "invokeArmAtTemplateParams": 2}]
+   },
+   "tests": [
+    "GenericMethodClosureSelfThroughTraitLink",
+    "NarrowingBridgeTargetParameterNameLink",
+    "OneLibraryArr",
+    "OneLibraryDot",
+    "OneLibraryRangeReduction",
+    "OneLibraryRunStringEquality",
+    "OneLibraryVarargsArguments",
+    "TraitBridgesWrittenOnce",
+    "XXXGenericMethodClosureSelfThroughTrait",
+    "XXXNarrowingBridgeTargetParameterName",
+    "XXXOneLibraryRunConditionalReduction",
+    "XXXOneLibraryRunStringEquality",
+    "XXXOneLibraryRunVarargs"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled against the one library, calls of functions with a varargs parameter run",
+     "since": "A program compiled against the one library can call a function with a varargs parameter, such as f(xs: ZZ32...), and some array programs run that did not; before, a generated class held the same method twice, the type's own and one that only passes the call on to an inherited declaration, and the JVM refused to load it with 'Duplicate method name'. Now the type's own method is kept, which also mends some traits of a program's own that failed in the same way with the prelude. With the prelude a varargs parameter is still refused, and against the one library println of a number, vectors and = of two lists still fail.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGenClassWriter.java", "in": ["visitNoMangleMethod", "visitEnd", "startBridges", "endBridges"]},
+      {"file": "CodeGen.java", "in": ["forTraitDecl", "forObjectDeclPrePass", "overrideBridges"]}
+     ],
+     "topics": ["JVM classes", "traits and objects", "arrays"],
+     "rows": [1091],
+     "earlier": []
+    },
+    {
+     "short": "Compiled against the one library, string = and seq no longer die",
+     "since": "A program compiled against the one library can compare two strings with = and call seq, which the library declares as generic overloaded functions. Before, the first such call died with NoClassDefFoundError, because the generated code named the library's class without its package. Not every such call works yet: = of two lists still fails for another reason, and the class names of a program's own functions are as before.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "OverloadSet.java", "in": ["generateCall", "generateClosureTableOwner", "invokeArmAtTemplateParams"]}],
+     "topics": ["JVM classes", "overloading and dispatch", "apis and linking"],
+     "rows": [994],
+     "earlier": []
+    },
+    {
+     "short": "Compiled against the one library, a reduction over a range runs",
+     "since": "A program compiled against the one library can run a reduction over a range. Before, the library's range class failed to load with 'Duplicate method name \"narrowToRange\"', because the code generator wrote the same forwarding method once for each of two parent traits that declare narrowToRange; now it writes such a method once. Printing a number with println against the one library still fails, so a program cannot yet print a numeric result that way.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGenClassWriter.java", "in": ["visitEnd", "visitNoMangleMethod"]}, {"file": "CodeGen.java", "in": ["forTraitDecl", "forObjectDeclPrePass"]}],
+     "topics": ["JVM classes", "ranges", "generators and reductions"],
+     "rows": [1099],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+6a0f7ffc62",
+   "title": "Appendix I names row 1123 among walk's departures from the overloading rules",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-24",
+   "commits": ["6a0f7ffc62"],
+   "subject": "Appendix I names row 1123 among walk's departures from the overloading rules",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [4, 0, {"Overloading with static parameters": 4}]},
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Specification says walk never chooses the second of two exclusive generic functional methods",
+     "since": "Appendix I of the specification now lists one more departure of walk from the overloading rules. It concerns two generic functional methods in one object, with the same name and number of parameters, that have a parameter whose two types exclude each other and contain no static parameter. Walk never chooses the one declared second, so a call that fits only that one fails with no matching overload; only the text changes, and walk still fails this way.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["overloading and dispatch", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "35b", "how": "finishes", "words": "with row 1124's half that rung G made, climb batch 35b's review.1 is met in both halves"}]
+    }
+   ]
+  }
+ ]
+}

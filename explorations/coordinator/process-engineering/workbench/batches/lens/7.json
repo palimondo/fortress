@@ -1,0 +1,341 @@
+{
+ "batch": "7",
+ "theme": {
+  "theme": "Library declarations the checker refused are repaired; array `fill` with a function becomes `tabulate`",
+  "aim": "It was to clear errors the checker finds in the one library, onto which the compiled path is to move, by changing the library's own declarations. It took up what the flat number types had left refused, and it ran before batch 7b, which changes the overloading rules themselves.",
+  "came": "`fill` now only takes a value; filling an array by a function of the index is `tabulate`, and the factories that take a function are `tabulatedArray1`, `tabulatedVector` and so on. The checker's refusals of the two `fill` forms, of three traits that broke its exclusion rules, and of the default `MIN` and `MAX` are gone, but one error in the library's api, on the `comprises` clause of `AnyIntegral`, still stops the checker before it checks that api's overloads and return types. `BIG MIN` and `BIG MAX` over comparison results such as `LessThan`, which used to work, now fail.",
+  "left": "The `AnyIntegral` clause still had to be settled before the api's overloads could be checked, and other overloads the checker refuses, such as `copy` on mutable arrays, remained.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-7.md", "record": "explorations/compile-ladder/climb-batch-7/RECORD.md"},
+ "units": [
+  {
+   "unit": "7/H",
+   "title": "What the flat number types left refused in the library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["952892a00f"],
+   "subject": "The comparisons, Maybe and the Condition site conform to instantiation exclusion",
+   "slug": "rung-exclusion-remainder",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:362",
+    "report": "explorations/compile-ladder/rung-exclusion-remainder/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7/RECORD.md:102"]
+   },
+   "rows": [331, 354],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     23,
+     6,
+     {
+      "andCondCombine": 9,
+      "AnyMaybe": 3,
+      "TotalComparison": 2,
+      "SimpleFilterGenerator2": 2,
+      "__generate2filtered": 2,
+      "RelationalPredicateCondition": 2,
+      "opr MINMAX(self, other": 2,
+      "andRelCond": 2,
+      "opr ANDCOND[\\E\\](p": 1,
+      "opr >": 1,
+      "opr <": 1,
+      "opr MIN(self, other": 1,
+      "opr MAX(self, other": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     8,
+     3,
+     {
+      "TotalComparison": 2,
+      "AnyMaybe": 2,
+      "RelationalPredicateCondition": 2,
+      "opr >": 1,
+      "opr <": 1,
+      "opr MIN(self, other": 1,
+      "opr MAX(self, other": 1,
+      "opr MINMAX(self, other": 1
+     }
+    ]
+   },
+   "tests": ["ExclusionRemainderRungH", "ResultBoundsRungB", "XXXLexicoUnorderedRungH"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker accepts the hierarchy of the library's comparisons, Maybe and relational predicates",
+     "since": "TotalComparison, AnyMaybe and RelationalPredicateCondition no longer break the checker's exclusion rules: the first two drop a second instantiation of a generic trait (StandardTotalOrder, Equality), and the third no longer excludes its own supertype. The checker still stops on the FortressLibrary api with one error, AnyIntegral's comprises clause, so that api's overloading and return types are still not checked.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "What the flattening left"}],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["TotalComparison", "AnyMaybe", "RelationalPredicateCondition"]},
+      {"file": "FortressLibrary.fss", "in": ["TotalComparison", "AnyMaybe", "RelationalPredicateCondition"]}
+     ]
+    },
+    {
+     "short": "walk now fails BIG MIN and BIG MAX over comparison values like LessThan",
+     "since": "TotalComparison (LessThan, EqualTo, GreaterThan) no longer extends StandardTotalOrder, so it is no longer a StandardMin or StandardMax. BIG MIN and BIG MAX over these values, which gave a result before, now stop with \"Failed to find any matching overload\"; MIN, MAX, MINMAX, <= and >= between two of them are now declared in the trait itself and still work.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["generators and reductions", "traits and objects", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["TotalComparison"]}, {"file": "FortressLibrary.fsi", "in": ["TotalComparison"]}]
+    },
+    {
+     "short": "A written ANDCOND of two relational predicates no longer yields a relational predicate",
+     "since": "Let p and q be functions from a generator to a relational predicate, which is a filter condition that carries its relation between elements. If a program writes p ANDCOND q itself, the combined function now returns an ordinary condition with the same truth value; before, it returned a relational predicate. The library's overloading of ANDCOND for this case is now a function named andRelCond, and a second filter on an already filtered Generator2 (a generator of generators) still combines the two into one relational predicate.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["generators and reductions", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["andRelCond", "andCondCombine", "__generate2filtered"]}]
+    }
+   ]
+  },
+  {
+   "unit": "7/A",
+   "title": "fill split into fill and tabulate",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["f3b62bc83a"],
+   "subject": "fill takes a value and tabulate a function, both defined where the array diamond meets",
+   "slug": "rung-tabulate",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:395",
+    "report": "explorations/compile-ladder/rung-tabulate/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7/RECORD.md:188"]
+   },
+   "rows": [247, 437],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     49,
+     39,
+     {
+      "fill": 20,
+      "replica": 20,
+      "tabulate": 12,
+      "vector": 7,
+      "array2": 5,
+      "copy": 4,
+      "f": 4,
+      "array3": 3,
+      "ReadableArray": 2,
+      "__builtinFactory1": 2,
+      "__immutableFactory1": 2,
+      "get": 2,
+      "array1": 1,
+      "tabulatedArray1": 1,
+      "tabulatedVector": 1,
+      "tabulatedArray2": 1,
+      "tabulatedArray3": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [43, 0, {"Initializing an array from a function": 43}],
+    "Library/FortressLibrary.fsi": [
+     14,
+     9,
+     {
+      "fill": 8,
+      "tabulate": 6,
+      "ReadableArray": 2,
+      "array1": 1,
+      "vector": 1,
+      "array2": 1,
+      "tabulatedArray1": 1,
+      "tabulatedVector": 1,
+      "tabulatedArray2": 1,
+      "tabulatedArray3": 1
+     }
+    ],
+    "Library/Generator22D.fss": [7, 7, {"array": 4, "opr BSD[\\T, nat s0, nat s1, nat s2\\](x": 2, "opr ABV[\\T, nat s0, nat s1, nat s2\\](x": 2, "tri": 2, "createArray2": 2}],
+    "explorations/apl/mg/FlatArrays2.fss": [6, 6, {"array": 6, "vec": 2, "keys": 2, "mat": 2}],
+    "Specification/advanced/parallelism-locality/arrays-distributed.tex": [9, 1, {"Distributed Arrays": 10}],
+    "explorations/run-c4/src/FlatArrays.fss": [4, 4, {"vec": 2, "keys": 2, "mat": 2, "array": 2}],
+    "explorations/apl/mg/elemwise_rank_probe.fss": [3, 3, {"run": 6}],
+    "Library/List.fss": [2, 2, {"primitiveImmutableArray": 4}],
+    "Library/Random.fss": [2, 2, {"refresh": 2, "perturbed": 2}],
+    "explorations/apl/mg/AplMg.fss": [2, 2, {"array": 4}],
+    "Library/System.fss": [1, 1, {"getProgramArgs": 2}],
+    "explorations/apl/mg/elemwise_nat_probe.fss": [1, 1, {"run": 2}]
+   },
+   "tests": [
+    "ArrayOperatorsBesideLibrary",
+    "ArrayScalarExtension",
+    "BiCGSTAB",
+    "BiCGSTAB2",
+    "DemoGenerator22D",
+    "ExclusionRemainderRungH",
+    "Generator2Demo",
+    "RandomTest",
+    "ShuffleTest",
+    "TabulateRungA",
+    "XXXLexicoUnorderedRungH",
+    "conjGrad",
+    "lutx",
+    "matrixOps",
+    "npbft",
+    "posFeedback",
+    "sparseMatrix",
+    "vectorOps"
+   ],
+   "mended": {"mended": 4, "added": 1},
+   "changes": [
+    {
+     "short": "Library arrays initialize from a function with tabulate; fill takes only values",
+     "since": "On a library array `a` with elements of type `ZZ32`, `a.fill(fn i => 2 i)` is now written `a.tabulate(fn i => 2 i)`; no form of `fill` takes a function to call at each index any more. `a.fill(0)` stays. This is in the one library only, not in the compiler's `Compiler*.fss` prelude.",
+     "effect": "gone",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["tabulate", "fill"]}, {"file": "FortressLibrary.fsi", "in": ["tabulate", "fill"]}],
+     "topics": ["arrays", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk's fill on an array of Any stores a function instead of calling it",
+     "since": "On a library array with element type `Any`, `a.fill(g)` puts the function `g` itself into every element. Before, if `g` took an index of the array, walk called it at each index and stored the results, because `fill` also had a form that takes a function.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["fill", "tabulate"]}, {"file": "FortressLibrary.fsi", "in": ["fill", "tabulate"]}],
+     "topics": ["arrays", "overloading and dispatch", "functions and closures"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Array and vector factories taking a function are renamed tabulatedArray1, tabulatedArray2, tabulatedVector",
+     "since": "In the one library, `array1(f)`, `array2(f)` and `vector(f)` with a function `f` from the index to the element are now `tabulatedArray1(f)`, `tabulatedArray2(f)` and `tabulatedVector(f)`, with the same static arguments as before. The forms with no argument or with a value keep the names `array1`, `array2` and `vector`.",
+     "effect": "gone",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["tabulatedArray1", "tabulatedArray2", "tabulatedVector"]},
+      {"file": "FortressLibrary.fsi", "in": ["tabulatedArray1", "tabulatedArray2", "tabulatedVector"]}
+     ],
+     "topics": ["arrays", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "New tabulatedArray3 builds a 3-D array from a function of three indices",
+     "since": "`tabulatedArray3[\\ZZ32,2,2,2\\](fn (i,j,k) => i+j+k)` uses a factory that the library's api exports. Before, the function form was `array3(f)`, which was declared to take a two-argument function and was missing from the api.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["arrays", "apis and linking"],
+     "rows": [247],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["tabulatedArray3", "array3"]}, {"file": "FortressLibrary.fsi", "in": ["tabulatedArray3"]}]
+    },
+    {
+     "short": "The checker accepts the one library's array methods fill and tabulate and their factories",
+     "since": "The checker refused the one library's `fill(v)` beside `fill(f)`, because with an element type such as `Any` a function fits both, and it refused `fill` where an array type inherits it from two parent traits and no declaration below both settles it. It also refused factories such as `array1(v)` beside `array1(f)` for their return types. These refusals are gone; others in the library remain, such as that of `copy` in `StandardMutableArrayType`.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["fill", "tabulate", "tabulatedArray1", "tabulatedArray2"]},
+      {"file": "FortressLibrary.fss", "in": ["fill", "tabulate", "tabulatedArray1", "tabulatedArray2"]}
+     ],
+     "topics": ["overloading and dispatch", "arrays", "traits and objects"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Specification's array figure names the function initializer tabulate, not fill",
+     "since": "The figure of array factories and initialization methods lists `a.tabulate(f)`, with a revision note and an Appendix I entry. It does not list the renamed library factories.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "arrays-distributed.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "StandardImmutableArrayType only declares array initialization; fill and tabulate are defined in its subtraits",
+     "since": "A program's own array type that extends the one library's `StandardImmutableArrayType`, and neither `StandardMutableArrayType` nor `ImmutableArray1`, no longer inherits a body for `fill` and has to define `fill` and `tabulate` itself. Before, `StandardImmutableArrayType` held the bodies of both forms of `fill`. They now stand in `StandardMutableArrayType` and, as a copy, in `ImmutableArray1`, so the library's own arrays still have them.",
+     "effect": "gone",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["fill", "tabulate"]}, {"file": "FortressLibrary.fsi", "in": ["fill", "tabulate"]}],
+     "topics": ["traits and objects", "arrays"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "7/B",
+   "title": "Written bounds of result-only type parameters",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["de22fd9285"],
+   "subject": "Result-only type parameters are written bounded by Object, and StandardMinMax's MIN and MAX return T",
+   "slug": "rung-result-bounds",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:423",
+    "report": "explorations/compile-ladder/rung-result-bounds/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7/RECORD.md:29"]
+   },
+   "rows": [309, 358, 412, 421, 455],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fsi": [3, 3, {"fail": 2, "opr MIN(self, other": 2, "opr MAX(self, other": 2}],
+    "Library/FortressLibrary.fss": [3, 3, {"fail": 2, "opr MIN(self, other": 2, "opr MAX(self, other": 2}],
+    "Library/List.fsi": [1, 1, {"opr BIG <|[\\T\\]|>": 1, "opr BIG <|[\\T extends Object\\]|>": 1}],
+    "Library/List.fss": [1, 1, {"opr BIG <|[\\T\\]|>": 1, "opr BIG <|[\\T extends Object\\]|>": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [1, 1, {"builtinPrimitive": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [1, 1, {"builtinPrimitive": 2}]
+   },
+   "tests": ["ResultBoundsRungB"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker infers the type argument of the one library's builtinPrimitive and fail",
+     "since": "`builtinPrimitive[\\T extends Object\\]`, the body of the library's native functions, and `fail[\\T extends Object\\]` now have a written bound, so the checker binds `T`, which appears only in the result, to BottomType. Before, when the checker was set to read an unwritten bound as Any, it refused 340 native bodies and 21 calls of `fail` with \"Could not infer static argument T without context\"; under the compiled path's own setting, which reads it as Object, these errors did not appear. Programs see nothing yet, walk's output is unchanged, and on the compiled path a call bound to BottomType still fails JVM verification.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["inference", "static parameters", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]},
+      {"file": "FortressLibrary.fss", "in": ["fail"]},
+      {"file": "FortressBuiltin.fsi", "in": ["builtinPrimitive"]},
+      {"file": "FortressLibrary.fsi", "in": ["fail"]}
+     ]
+    },
+    {
+     "short": "StandardMinMax's default MIN and MAX are declared to return T, not (T,T)",
+     "since": "The default `opr MIN(self, other:T): T` and `MAX` of `StandardMinMax` now declare the single value their bodies return, so the checker no longer reports them against the methods they override. Walk gives the same values as before, some checker errors in code that uses them remain, and the component's unary `BIG MAX` is still declared `(T,T)`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["traits and objects", "operators"],
+     "rows": [421],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr MIN(self, other", "opr MAX(self, other"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr MIN(self, other", "opr MAX(self, other"]}
+     ]
+    },
+    {
+     "short": "List's comprehension operator without a generator argument bounds its element type by Object",
+     "since": "`opr BIG <|[\\T extends Object\\]|>` in `List` had no written bound before. This removes no checker error and refuses nothing today, because the checker does not check a written type argument against its bound at a call; by the specification's rule, list comprehensions of tuples, functions or `()` would be ill-typed.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["static parameters", "collections", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fss", "in": ["opr BIG <|[\\T\\]|>"]}, {"file": "List.fsi", "in": ["opr BIG <|[\\T\\]|>"]}]
+    }
+   ]
+  }
+ ]
+}

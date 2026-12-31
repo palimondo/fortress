@@ -1,0 +1,562 @@
+{
+ "batch": "38",
+ "theme": {
+  "theme": "Declaration order stops deciding compiled calls; walk's generic-method check and one-library failures are repaired",
+  "aim": "It took up the list of defects that batches 36 to 37b had left, first of all the head's decision that a rule of the language decides a call or the call is a static error, never the order of declarations. The other defects were those the project most often had to work around: walk refusing valid pairs of generic methods, and programs that failed when compiled against the one library.",
+  "came": "The compiled path now refuses a call that no rule decides, walk loads valid pairs of generic methods in a generic trait and refuses some invalid inherited ones, and zipped lists, a string's `s[2:]` and a `Vector`'s `copy` run compiled against the one library. All four rungs landed, closing 18 rows of the defect list and opening 20, and the checker's count stayed at 0. The floor and ceiling brackets of a bare number literal, as `|\\7/|`, are still refused against the one library, and `coerce ... widens` now parses but the code generator still refuses it.",
+  "left": "A compiled call still did not look at a more specific declaration in another component, which was planned for 38c, and walk still checks a generic trait's methods against each other only when an extending object is made.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-38.md",
+  "record": "explorations/compile-ladder/climb-batch-38/RECORD.md",
+  "review": "explorations/reviews/batch-38-review.md"
+ },
+ "units": [
+  {
+   "unit": "38/K",
+   "title": "The order of declarations never decides a call",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-07",
+   "commits": ["9dac09d54e"],
+   "subject": "Refuse a call that no rule decides among a unit's own declarations, report the error of the declaration the rules decide, name a value's coercion by place and cover, and check a name from on-demand imports alone and from the implicit library",
+   "slug": "rung-checker-ties-imports",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:712",
+    "report": "explorations/compile-ladder/rung-checker-ties-imports/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38/RECORD.md:151", "explorations/compile-ladder/climb-batch-38/RECORD.md:325"]
+   },
+   "rows": [579, 1136, 1142, 1144, 1145, 1150],
+   "decisions": [46, 60, 148, 160, 180, 181],
+   "over": {"da5f707779": 14, "a3eba5067f": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     101,
+     32,
+     {
+      "typedApplicationOfChecked": 32,
+      "selfDeclaration": 22,
+      "inherits": 20,
+      "overrides": 10,
+      "sameDeclaration": 8,
+      "decideByOverride": 8,
+      "distinctOf": 7,
+      "tieType": 6,
+      "decide": 6,
+      "callType": 5,
+      "mayRun": 4,
+      "numeralTie": 2,
+      "above": 2,
+      "ofThisUnit": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [58, 0, {"checkOverloading": 27, "OverloadingChecker": 22, "checkDuplicatesBesideLibrary": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [31, 4, {"checkCoercionTrait": 24, "place": 4, "CoercionOracle": 3, "covered": 3, "caaOf": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala": [1, 1, {"STypeChecker": 2}]
+   },
+   "tests": [
+    "CoercionTieAmbiguous",
+    "CoercionTieCovered",
+    "DottedMethodMeetBothBodies",
+    "GenericBoundsNoMeet",
+    "GenericTieInUnitAmbiguous",
+    "GenericTieInUnitFirstByPlace",
+    "OnDemandImportsDuplicate",
+    "OnDemandImportsDuplicateA",
+    "OnDemandImportsDuplicateZ",
+    "OnDemandImportsMeet",
+    "OnDemandImportsMeetA",
+    "OnDemandImportsMeetZ",
+    "OwnOperatorAtLibraryTypes",
+    "TieErrorOrderA",
+    "TieErrorOrderB",
+    "TieNoValueAmbiguous",
+    "XXXCoercionTieAmbiguous",
+    "XXXGenericPairFreeArgument",
+    "XXXGenericTieInUnitAmbiguous",
+    "XXXOnDemandImportsDuplicate",
+    "XXXOnDemandImportsMeet",
+    "XXXOverrideReturnTypeNotSubtype",
+    "XXXOwnOperatorAtLibraryTypes",
+    "XXXTieErrorOrderA",
+    "XXXTieErrorOrderB",
+    "XXXTieNoValueAmbiguous"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Checker refuses an undecided call among a component's own overloaded declarations",
+     "since": "The compiled path reports 'Ambiguous call' when no rule picks one of a component's own declarations, as it already did for declarations imported through an api. Before, if the overloading rules accepted the declarations together, as they do two generic functions whose bounds exclude each other, the call compiled and took the first one written. The checker still accepts a tie that an `override` decides (new for imported declarations), or one among declarations without static parameters whose overlap is covered through comprises clauses.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "decideByOverride", "overrides", "selfDeclaration"]}],
+     "topics": ["overloading and dispatch"],
+     "rows": [1136],
+     "earlier": []
+    },
+    {
+     "short": "Checker refuses clashing functions from two apis that are both imported with `{...}`",
+     "since": "When two apis imported with `{...}` both declare a function or operator that the component neither declares nor imports by name, the compiled path applies the overloading rules to their declarations together. Two `pick(x: ZZ32)` are refused as multiple declarations, where code generation crashed; `pick(x: S)` beside `pick(x: T)`, with no declaration for an argument that is both S and T, is refused, where the first api's body ran. Only apis that the component imports itself are compared, not the implicitly imported library, and walk still misses the second case.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading"]}],
+     "topics": ["apis and linking", "overloading and dispatch"],
+     "rows": [1142],
+     "earlier": []
+    },
+    {
+     "short": "Checker refuses a component's declaration duplicating one from the implicitly imported library",
+     "since": "A component declaring `opr XOR(a: Boolean, b: Boolean): Boolean`, with the parameter types of the library's operator, is refused with 'There are multiple declarations of XOR'; before, code generation crashed. Only equivalent parameter types are checked against the library, not the other overloading rules, and only for library apis that no import of the component names.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "apis and linking", "operators"],
+     "rows": [1150],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkDuplicatesBesideLibrary", "checkOverloading"]}]
+    },
+    {
+     "short": "Checker reports a tie between declarations with excluding parameter types as ambiguous",
+     "since": "With `trait A excludes B`, a call that fits both `f(x: A): ZZ32` and `f(x: B): String`, which only an argument type holding no value can do, is refused with 'Ambiguous call'. Before, the checker gave the call the empty type and code generation stopped.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["tieType"]}]
+    },
+    {
+     "short": "Checker breaks ties among coercions by declaration order, not by JVM hashes",
+     "since": "When several `coerce` declarations of a type fit a value, none is the most specific, and other coercions cover their overlap, the compiled code now names the first one written. Before, it could name a different one from one compile to the next, though the tested program printed the same. A tie that nothing covers is now reported as 'Ambiguous coercion'; the tested program of that kind was already refused, as an invalid overloading of the coercion.",
+     "effect": "message",
+     "seen": "compiled",
+     "where": [{"file": "CoercionOracle.scala", "in": ["checkCoercionTrait", "place", "covered", "caaOf"]}],
+     "topics": ["coercion", "overloading and dispatch"],
+     "rows": [1144],
+     "earlier": []
+    },
+    {
+     "short": "Checker reports the same overloading error whichever generic declaration comes first",
+     "since": "For `f[\\T\\](x: T): T` beside `f[\\U\\](x: Box[\\U\\]): U`, which breaks the Return Type Rule, the compiled path now reports that rule in both orders. Before, with `f[\\T\\]` written first, it reported a type mismatch at the variable receiving the result: 'Right-hand side has type ZZ32'.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "overloading and dispatch", "inference"],
+     "rows": [1145],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["callType", "decide"]}]
+    }
+   ]
+  },
+  {
+   "unit": "38/W",
+   "title": "Walk's load check of generic methods",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-07",
+   "commits": ["b4361557df"],
+   "subject": "Read two generic methods at walk's load check on their declared domains, each with its receiver: infer a functional method without self, refuse an inherited pair with nothing at its meet, load a pair whose overlap a third covers, and key a bound by its api",
+   "slug": "rung-walk-generic-method-load",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:742",
+    "report": "explorations/compile-ladder/rung-walk-generic-method-load/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38/RECORD.md:160", "explorations/compile-ladder/climb-batch-38/RECORD.md:335"]
+   },
+   "rows": [724, 779, 780, 1109, 1133, 1134, 1139, 1146],
+   "decisions": [45, 165, 180],
+   "over": {"9879d43860": 13, "df5948e7b8": 5},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     89,
+     31,
+     {
+      "OverloadedFunction": 47,
+      "genericMeetCovered": 24,
+      "methodMeetCovered": 21,
+      "methodPairValid": 10,
+      "meetParams": 6,
+      "whereOf": 5,
+      "typeEnvOf": 4,
+      "validOnDeclaredDomains": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [14, 14, {"Overloading with static parameters": 26, "The features not yet supported, in the preface and the introduction": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java": [9, 1, {"GenericMethod": 6, "getParams": 3}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [3, 3, {"BoundWriter": 5, "forAPIName": 1}]
+   },
+   "tests": [
+    "BoundSameNameTrait",
+    "BoundUnimportedApiInner",
+    "BoundUnimportedApiOuter",
+    "ExclusionRemainderRungH",
+    "FlatTowerRungF",
+    "GenericFunctionalMethodsExcludingWalk",
+    "GenericMethodBoundRedeclaredThroughApiWalk",
+    "GenericMethodBoundSameNameWalk",
+    "GenericMethodBoundsInheritedNoMeetWalk",
+    "GenericMethodBoundsMeetWalk",
+    "GenericMethodObjectWiderBoundNoMeetWalk",
+    "GenericTraitFunctionalMethodsNestedWalk",
+    "NativeHelperFamilyUnsignedWalk",
+    "NativeHelperFamilyZZ32Walk",
+    "NativeHelperFloatMixedWalk",
+    "XXXGenericFunctionalMethodsExcludingWalk",
+    "XXXGenericMethodBoundSameNameWalk",
+    "XXXGenericMethodBoundUnimportedApiWalk",
+    "XXXGenericMethodBoundsInheritedNoMeetWalk",
+    "XXXGenericMethodBoundsMeetWalk",
+    "XXXGenericMethodReceiverEqualDomainWalk",
+    "XXXGenericMethodSameBoundsDuplicateWalk",
+    "XXXGenericMethodSharedKeyMeetWalk",
+    "XXXGenericTraitFunctionalMethodsNestedWalk",
+    "XXXGenericTraitMethodsReturnRuleAtLoadWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk refuses at load inherited generic dotted methods with no most specific one",
+     "since": "An object that inherits `tb[\\U extends Number\\](y: U)` from trait `Ta` and `tb[\\U extends ZZ32\\](y: U)` from trait `Tb`, where neither trait extends the other, is now refused as failing the Meet Rule; walk used to load and run it. The same holds for an object's own generic method beside an inherited one with a narrower bound. Where one or both methods have no static parameters, walk still compares them without regard to the trait that declares each.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [1139],
+     "earlier": [
+      {
+       "unit": "36/G",
+       "how": "finishes",
+       "words": "Since climb batch 36's rung G, walk keys an object's generic dotted methods by their static parameters' kinds and bounds and holds each at its symbolic instance"
+      }
+     ],
+     "where": [{"file": "OverloadedFunction.java", "in": ["methodPairValid", "genericMeetCovered"]}]
+    },
+    {
+     "short": "walk loads two overlapping generic dotted methods when a third fits their common calls",
+     "since": "An object may now declare `m[\\A extends ZZ32, B extends Number\\](a: A, b: B)`, `m[\\A extends Number, B extends ZZ32\\](a: A, b: B)` and `m[\\A extends ZZ32, B extends ZZ32\\](a: A, b: B)`: the third is more specific than both others and takes every call that fits both. Walk used to refuse the three at load. Three such methods that have the same static parameters and bounds, and differ only in their parameter types, are still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [1133],
+     "earlier": [
+      {
+       "unit": "36/G",
+       "how": "finishes",
+       "words": "Since climb batch 36's rung G, walk keys an object's generic dotted methods by their static parameters' kinds and bounds and holds each at its symbolic instance"
+      }
+     ],
+     "where": [{"file": "OverloadedFunction.java", "in": ["genericMeetCovered", "methodMeetCovered", "methodPairValid", "meetParams", "typeEnvOf"]}]
+    },
+    {
+     "short": "walk accepts a generic trait's two generic functional methods, one bounded more narrowly",
+     "since": "A generic trait may declare `which[\\T extends Shape\\](self, x: T)` and `which[\\U extends Round\\](self, x: U)`, where `Round` extends `Shape`; walk used to refuse the pair when an extending object was first made. The pair is still checked only at that point, not when the trait is loaded. The same pair declared by a trait or object without static parameters is still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [780],
+     "earlier": [
+      {
+       "unit": "36/G",
+       "how": "finishes",
+       "words": "Since climb batch 36's rung G, walk keys an object's generic dotted methods by their static parameters' kinds and bounds and holds each at its symbolic instance"
+      }
+     ],
+     "where": [{"file": "GenericMethod.java", "in": ["getParams"]}]
+    },
+    {
+     "short": "walk can call the second of two generic functional methods with excluding parameters",
+     "since": "In an object with two generic functional methods of one name whose parameter types exclude each other at a parameter without static parameters in its type, a call that fits only the second now runs it. It used to fail with no matching overload.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "inference"],
+     "rows": [1123],
+     "earlier": [],
+     "where": [{"file": "GenericMethod.java", "in": ["getParams"]}]
+    },
+    {
+     "short": "walk keeps apart generic methods whose bounds are same-named types from different places",
+     "since": "`m[\\U extends Foo\\]` over a component's own `Foo` and an inherited `m[\\U extends Foo\\]` over an api's `Foo` are now two methods; walk used to take them for one and drop the trait's. A redeclaration that names the api's type still replaces the inherited method. A related case with a type of an api that the component does not import still fails.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "names", "apis and linking"],
+     "rows": [1134],
+     "earlier": [
+      {
+       "unit": "36/G",
+       "how": "mends",
+       "words": "Since climb batch 36's rung G, walk keys an object's generic dotted methods by their static parameters' kinds and bounds and holds each at its symbolic instance"
+      }
+     ],
+     "where": [{"file": "Constructor.java", "in": ["forAPIName"]}]
+    },
+    {
+     "short": "Appendix I of the specification names four more faults of walk with generic methods",
+     "since": "Appendix I now says that walk checks a generic trait's methods against each other only in an extending object. Of an object's generic dotted methods with the same static parameters and bounds, it says that walk drops the second of two with equal parameter types, and refuses two that overlap even if a third is more specific than both. It also says that walk can run an inherited generic method instead of the object's own with equal parameter types; the sentences on four faults that this change repaired are gone.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "38/G",
+   "title": "The next walls of a program on the one library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-12-07",
+   "commits": ["d6d3485bea"],
+   "subject": "Forward a narrowing, override or tuple-joining bridge to the type's own declaration at its own static parameters, answer at each inherited descriptor whose return type a declaration narrows, and hold self at its declaring type in a generic method's body",
+   "slug": "rung-compiled-one-library-walls",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:774",
+    "report": "explorations/compile-ladder/rung-compiled-one-library-walls/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38/RECORD.md:166", "explorations/compile-ladder/climb-batch-38/RECORD.md:339"]
+   },
+   "rows": [643, 752, 1137, 1138, 1140, 1149],
+   "decisions": [37, 180],
+   "over": {"d56eb8a882": 1, "06cd094706": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     96,
+     6,
+     {
+      "narrowingBridges": 41,
+      "CodeGen": 14,
+      "GenericMethodBodyMakerFnDecl": 14,
+      "generateForwardingFor": 12,
+      "getFieldInitializers": 7,
+      "dumpOverloadedMethodChaining": 6,
+      "generateGenericMethodBody": 4,
+      "generateGenericMethod": 3
+     }
+    ]
+   },
+   "tests": [
+    "GenericMethodClosureSelfThroughTrait",
+    "GenericMethodClosureSelfThroughTraitLink",
+    "NarrowingBridgeInheritedNotFirst",
+    "NarrowingBridgeTargetParameterName",
+    "NarrowingBridgeTargetParameterNameLink",
+    "OneLibraryRunAssertMessageLink",
+    "OneLibraryRunConditionalReduction",
+    "OneLibraryRunOpenRangeSubscript",
+    "OverrideBridgeInheritedTargetLink",
+    "OwnDeclarationBridgeParameterName",
+    "XXXGenericMethodClosureSelfThroughTrait",
+    "XXXNarrowingBridgeTargetParameterName",
+    "XXXOneLibraryRunAssertMessage",
+    "XXXOneLibraryRunConditionalReduction",
+    "XXXOneLibraryRunOpenRangeSubscript",
+    "XXXOverrideBridgeInheritedTarget"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled calls run where a middle or later supertrait narrows a method's return type",
+     "since": "A string's s[2:] died with AbstractMethodError when compiled with the one library: its range object answers left() with a Just, and the call goes through the trait Range, which declares a Maybe. Such a call of a method or getter now also runs where a trait in between has already narrowed the return type, or where the object inherits the narrower declaration from a supertrait other than its first; an object's own narrowing of a declaration that it inherits directly was already handled. Not covered by this are generic methods, functional methods, the builtin number objects, and signatures that name a static parameter of the object.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "traits and objects", "ranges"],
+     "rows": [1149],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["narrowingBridges"]}, {"file": "OneLibraryRunOpenRangeSubscript", "in": []}, {"file": "NarrowingBridgeInheritedNotFirst", "in": []}]
+    },
+    {
+     "short": "Compiled generic methods called through a supertrait can make closures that use self",
+     "since": "Take an object Holder extends Gen[\\ZZ32\\] whose generic method gen makes a function expression that calls self.g. Called through a variable of type Gen[\\ZZ32\\], gen died with VerifyError when compiled, because the closure held self at the type of that variable and not as a Holder; now it runs. A reduction over a zip of two lists, compiled with the one library, died of the same fault and runs too.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["functions and closures", "traits and objects", "JVM classes"],
+     "rows": [1137],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["GenericMethodBodyMakerFnDecl", "generateGenericMethodBody", "generateGenericMethod"]},
+      {"file": "GenericMethodClosureSelfThroughTrait", "in": []},
+      {"file": "OneLibraryRunConditionalReduction", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled overrides run where a supertrait's same-named static parameter stands for another type",
+     "since": "Let trait Par[\\T, E\\] declare tab(f: ZZ32 -> E): T, let Ar[\\T\\] extend Par[\\Ar[\\T\\], T\\], and let Vc[\\T\\] extend Ar[\\T\\] and declare tab with the return type Vc[\\T\\]. A compiled call of tab through the supertrait died with NoSuchMethodError, because what Par's T stands for was put in place of Vc's own T; now it runs, and so does the copy of a Vector under the one library. This holds only where the type itself declares the method that runs, also if the supertrait's parameter type is a static parameter that stands for a tuple; an override that the type inherits still fails.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "JVM classes"],
+     "rows": [1138],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["generateForwardingFor", "dumpOverloadedMethodChaining"]},
+      {"file": "NarrowingBridgeTargetParameterName", "in": []},
+      {"file": "OwnDeclarationBridgeParameterName", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "38/L",
+   "title": "The library's apis, the parser and the harness",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-07",
+   "commits": ["c199610c6d"],
+   "subject": "State PureList's subscripts and map, Condition's getDefault and reverse and GenGenerator's generate in their apis, read a coercion's widens and the constraint widens or coerces, count the parse's refusal at load, and give the overview the operators appendix's ASCII names",
+   "slug": "rung-library-apis-front-end",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:802",
+    "report": "explorations/compile-ladder/rung-library-apis-front-end/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38/RECORD.md:173", "explorations/compile-ladder/climb-batch-38/RECORD.md:343"]
+   },
+   "rows": [1120, 1159, 1160, 1167, 1168, 1237, 1254, 1255],
+   "decisions": [26, 37, 96, 180],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [69, 0, {"The ASCII shorthands of three operators, in the overview": 69}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java": [10, 3, {"forFnDeclOnly": 13}],
+    "Specification/preliminaries/overview.tex": [10, 3, {"Rendering": 13}],
+    "ProjectFortress/src/com/sun/fortress/parser/MayNewlineHeader.rats": [5, 5, {}],
+    "Library/PureList.fsi": [4, 0, {"opr [n": 2, "map": 1, "ivmap": 1}],
+    "Library/FortressLibrary.fsi": [2, 0, {"reverse": 1, "getDefault": 1}],
+    "Library/QuickCheck.fsi": [1, 1, {"generate": 2}],
+    "Library/QuickCheck.fss": [1, 1, {"generate": 2}]
+   },
+   "tests": [
+    "FileTests",
+    "NotEquivShorthandWalk",
+    "OneLibraryConditionReverse",
+    "OneLibraryMaybeGetDefault",
+    "OneLibraryPureListMap",
+    "OneLibraryPureListRangeSubscript",
+    "SyntaxCheckRefusalAtLoad",
+    "WhereWidensOrCoerces",
+    "WideningCoercionModifier",
+    "XXXOneLibraryPureListRangeSubscript",
+    "XXXOneLibraryQuickCheckImport",
+    "XXXWhereWidensOrCoerces",
+    "XXXWhereWidensOrCoercesWithoutWidens",
+    "XXXWideningCoercionCompiled",
+    "XXXWideningCoercionModifier"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "A coercion in a trait or object may take the modifier widens",
+     "since": "The syntax check, which walk and the compiled path share, accepts `coerce(x: ZZ32) widens = e` in a trait or object. Before, it refused it with 'widens cannot modify a method, coerce'. On the compiled path such a program now passes the checker, but the code generator still refuses the modifier.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "syntax", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "SyntaxChecker.java", "in": ["forFnDeclOnly"]}]
+    },
+    {
+     "short": "The parser reads the where constraint `T widens or coerces U`",
+     "since": "It was a 'Syntax Error', because the grammar tried `T widens U` first and took `or` for the second type. In a coercion, the constraint is allowed only if the coercion itself has the modifier `widens`; without it the syntax check refuses the constraint with a message of its own. The code generator still refuses every coercion with that modifier, so a coercion with this constraint does not compile yet.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["where clauses", "syntax", "coercion"],
+     "rows": [1254],
+     "earlier": [],
+     "where": [{"file": "MayNewlineHeader.rats", "in": []}, {"file": "SyntaxChecker.java", "in": ["forFnDeclOnly"]}]
+    },
+    {
+     "short": "PureList's api declares its List's subscripts, map and ivmap",
+     "since": "Checked against the one library, a range subscript such as `l[0#2]`, and `map` and `ivmap`, on a PureList now give a PureList `List`; before, the range subscript gave only a `ZeroIndexed`, so the checker refused programs that walk runs. The open-range subscript `l[#]` still does not check as a `List`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "apis and linking", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "PureList.fsi", "in": ["opr [n", "map", "ivmap"]}]
+    },
+    {
+     "short": "The one library's api of Condition states getDefault and reverse",
+     "since": "Checked against the one library, `n.getDefault(7)` on an `n: Maybe[\\ZZ32\\]` now passes, where the checker said there was no such method. A `Maybe`'s `reverse` now checks as a `Condition`. Walk already ran such programs.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "apis and linking", "getters and fields"],
+     "rows": [1167],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["reverse", "getDefault"]}]
+    },
+    {
+     "short": "QuickCheck's GenGenerator declares generate at T, the type it generates, not at Generator",
+     "since": "The library trait `GenGenerator[\\E, T extends Generator[\\E\\]\\]` inherits a `generate` that returns `T`, but declared its own with the return type `Generator[\\E\\]`. The checker therefore reported errors of the Return Type Rule in QuickCheck's api; these are gone. A program that imports QuickCheck is still refused by the checker against the one library, because of errors in Random's api.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "apis and linking", "generators and reductions"],
+     "rows": [1168],
+     "earlier": [],
+     "where": [{"file": "QuickCheck.fsi", "in": ["generate"]}, {"file": "QuickCheck.fss", "in": ["generate"]}]
+    },
+    {
+     "short": "Walk's test harness counts a syntax check's error as refusal at load",
+     "since": "A walk test with a `load_` key can now expect an error such as a method that 'lacks a body.'. Before, the harness reported such a refusal as ' Failed after load'.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "error messages", "syntax"],
+     "rows": [1160],
+     "earlier": [],
+     "where": [{"file": "FileTests", "in": []}]
+    },
+    {
+     "short": "The specification's overview gives the ASCII names NSUBSET, NSUBSETEQ and NEQV",
+     "since": "Its table of shorthands gave NOTSUBSET, NOTSUBSETEQ and NOTEQUIV for ⊄, ⊈ and ≢, which the operators appendix does not give. Only the specification changes; the parser already read the new names.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["operators", "syntax"],
+     "rows": [1120],
+     "earlier": [],
+     "where": [{"file": "overview.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+1a997bf88d",
+   "title": "Hold a tie's error among a unit's own declarations until the overloading check has judged the set, and give three revival tests back their tied calls",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-07",
+   "commits": ["1a997bf88d"],
+   "subject": "Hold a tie's error among a unit's own declarations until the overloading check has judged the set, and give three revival tests back their tied calls",
+   "slug": null,
+   "sources": {},
+   "rows": [1285, 1286],
+   "decisions": [],
+   "over": {"da5f707779": 8, "8dc1a74d97": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [22, 11, {"signalAmbiguity": 20, "typedApplicationOfChecked": 8, "Functionals": 4, "ofThisUnit": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java": [22, 3, {"checkCompilationUnit": 25}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/ErrorLog.scala": [18, 0, {"ErrorLog": 10, "hold": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala": [3, 0, {"hold": 3}]
+   },
+   "tests": [
+    "DottedMethodMeetBothBodies",
+    "GenericBoundsNoMeet",
+    "GenericMethodBoundsInheritedNoMeetCompiled",
+    "GenericMethodBoundsInheritedNoMeetCompiledB",
+    "GenericMethodNoMeetTieBesideTypeError",
+    "XXXGenericMethodBoundsInheritedNoMeetCompiled",
+    "XXXGenericMethodBoundsInheritedNoMeetCompiledB",
+    "XXXGenericMethodNoMeetTieBesideTypeError",
+    "XXXGenericPairFreeArgument"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Checker reports an invalid overload set instead of the ambiguous call into it",
+     "since": "Take `trait A end`, `trait B end`, `object O extends {A, B} end`, `f(x: A): ZZ32 = 1`, `f(x: B): ZZ32 = 2` and the call `f(O)` in one component. The checker now reports that the two declarations of `f` are no valid overloading, for want of one that takes both A and B; before, it stopped at the call with \"Ambiguous call\" and never judged the declarations. This holds only where all the declarations that the call can't decide between stand in the component itself and the checker has found no other kind of error; otherwise, or where the overloading is valid, the call is still reported as ambiguous.",
+     "effect": "message",
+     "seen": "compiled",
+     "where": [
+      {"file": "StaticChecker.java", "in": ["checkCompilationUnit"]},
+      {"file": "Functionals.scala", "in": ["signalAmbiguity", "typedApplicationOfChecked", "ofThisUnit"]},
+      {"file": "ErrorLog.scala", "in": ["hold"]}
+     ],
+     "topics": ["overloading and dispatch", "error messages"],
+     "rows": [1285],
+     "earlier": [{"unit": "38/K", "how": "mends", "words": "The three revival tests whose tied calls rung K's decision 2 removed have them back"}]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "batch": "modernization",
+ "theme": {
+  "theme": "The toolchain moves to JDK 25, Scala 2.13.18 and the bytecode library ASM 9.10.1",
+  "aim": "It was to bring Fortress from JDK 8 and old libraries to current versions, one step at a time: JDK 11, 17, 21, then 25. The plan's own reason, and why it came then, are not in the material given here.",
+  "came": "Fortress now builds with JDK 25 and needs at least that to build and run; the old bundled fork-join library is gone, replaced by the JDK's own. Several failures of the compiled path on newer JDKs were fixed, and a compiled program's thread that waits for a task may now always run other queued tasks meanwhile. The material has no entry for a rung 3 and does not say why.",
+  "left": "The class files generated from Fortress programs are still in Java 6 format, though the new ASM would allow a newer one, and a few old scripts still name ASM 3.1.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "modernization/1",
+   "title": "Scala 2.12.5, then 2.12.20",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["22c059ef5c", "ac517a5ce6"],
+   "subject": "Migrate build to Scala 2.12.5",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"8fe1daa8f6": 2},
+   "files": {"build.xml": [6, 3, {}], "bin/fortress_classpath": [4, 4, {}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Fortress builds and runs with Scala 2.12.20 instead of 2.10.7",
+     "since": "The build and `bin/fortress_classpath` use the Scala 2.12.20 jars and the separate scala-parser-combinators 1.1.2 jar, which the type parser needs; `bin/fortress_classpath` now also lists scala-reflect. The build was reported clean under JDK 8 only: this step prepares a move to JDK 11 but does not make it.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}, {"file": "fortress_classpath", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/2",
+   "title": "JDK 11: javac target and two failures of the compiled path",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["fdd4a57c21", "62dbd760bd"],
+   "subject": "Pin javac target=1.8 across build.xml (JDK 11 fix)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"72716e6b03": 1},
+   "files": {
+    "build.xml": [10, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [6, 0, {"visitAttribute": 6}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [1, 0, {"mustUseSystemLoader": 1}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Built under JDK 11, the compiler no longer crashes on 'import java ...'",
+     "since": "When Fortress was built under JDK 11, the compiler died with ArrayIndexOutOfBoundsException on 'import java ...'. Most javac tasks in build.xml set a source version but no target, and three set neither, so javac wrote class files for Java 11, which the bytecode library ASM 3.1 cannot read. All eight tasks now set both source and target to the build's Java version, 1.8; walk was not affected.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["caches and build", "JVM classes", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}]
+    },
+    {
+     "short": "On JDK 11, compiled programs no longer die with IllegalAccessError building exceptions",
+     "since": "On JDK 11, a compiled program could die with IllegalAccessError when the run time created a Fortress exception such as DivisionByZero through Java reflection. The Fortress class loader now leaves all jdk.* classes to the system loader, as it already did for sun.*.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "InstantiatingClassloader.java", "in": ["mustUseSystemLoader"]}]
+    },
+    {
+     "short": "On JDK 11, compiled use of java.lang.Math no longer gives ClassFormatError",
+     "since": "On JDK 11, the wrapper class that the compiled path generates for an imported Java class such as java.lang.Math was rejected with ClassFormatError. The wrapper copied class attributes that ASM 3.1 does not understand; it now drops all such attributes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["JVM classes", "natives", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressMethodAdapter.java", "in": ["visitAttribute"]}]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/4",
+   "title": "Java sources compiled as UTF-8",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["5f24610965"],
+   "subject": "Compile Java sources as UTF-8 (rung 4)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"72716e6b03": 1},
+   "files": {"build.xml": [8, 8, {}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The build compiles Java sources as UTF-8, no longer as ISO-8859-1",
+     "since": "All 8 javac tasks in build.xml now read sources as UTF-8. Before, they read them as ISO-8859-1, which garbled non-ASCII comments without any compile error; the only non-ASCII text in Java sources was in comments, so compiled behavior is unchanged.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/5",
+   "title": "The old fork-join library replaced by the JDK's, and a transaction fault that this brought",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["2ed045233b", "bf23583ad7"],
+   "subject": "Retire vendored jsr166y for java.util.concurrent (rung 5)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"ac517a5ce6": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [29, 7, {"joinOrRun": 29}],
+    "bin/fortress.bat": [15, 15, {}],
+    "ProjectFortress/src/com/sun/fortress/fib_tests/FibTests.java": [3, 3, {"fibb": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunnerGroup.java": [3, 2, {"FortressTaskRunnerGroup": 3}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup.java": [3, 2, {"FortressTaskRunnerGroup": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/LocalRandom.java": [2, 2, {}],
+    "ProjectFortress/nbproject/project.xml": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [1, 1, {"generateMainMethod": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/BaseTask.java": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/TupleTask.java": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressExecutable.java": [1, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java": [1, 1, {}],
+    "bin/debugOpt": [1, 1, {}],
+    "bin/fortress-old": [1, 1, {}],
+    "bin/fortress_classpath": [1, 1, {}],
+    "bin/fortress_leaks": [1, 1, {}],
+    "bin/runOptCollect": [1, 1, {}],
+    "build.xml": [0, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [0, 1, {"mustUseSystemLoader": 1}],
+    "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/JavaC.java": [0, 1, {"getFortressThirdPartyDependencyJars": 1}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Both paths run their tasks on the JDK's fork-join library, not jsr166y",
+     "since": "The task run times of walk and of compiled programs, and the native random numbers, use java.util.concurrent, and the bundled jsr166y jar is gone from the build and launch scripts. Compiled jars built before this change still call jsr166y, so the bytecode cache must be wiped.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["atomic and tasks", "caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressTaskRunnerGroup.java", "in": ["FortressTaskRunnerGroup"]},
+      {"file": "CodeGen.java", "in": ["generateMainMethod"]},
+      {"file": "build.xml", "in": []},
+      {"file": "LocalRandom.java", "in": []}
+     ]
+    },
+    {
+     "short": "In compiled programs, waiting threads run other queued tasks; FORTRESS_HELP_JOIN has no effect",
+     "since": "In a compiled program, a thread that waits for a task it has handed to other threads may now run other queued tasks meanwhile. Before, it did so only if the environment variable FORTRESS_HELP_JOIN was set, which was off by default; the variable is now ignored. After the wait the run time sets the thread's current task back, so that the code that follows does not use another task's transaction.",
+     "effect": "gone",
+     "seen": "compiled",
+     "topics": ["atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "BaseTask.java", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/6",
+   "title": "JDK 17, then 21",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["7f71d32780"],
+   "subject": "Mark rung 6 (JDK 17, then 21) done; current toolchain JDK 21",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The project's toolchain is now JDK 21; JDK 17 also passes the tests",
+     "since": "Developers now take JDK 21 as the current toolchain, and the system and fast test suites passed without failures on JDK 17.0.19 and 21.0.10. No source code needed a change for this, and javac is still set to -source/-target 8, which javac 21 warns is obsolete.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": []
+    }
+   ]
+  },
+  {
+   "unit": "modernization/7",
+   "title": "ASM 3.1 to 9.10.1",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["2f1fdbf2e2"],
+   "subject": "Rung 7: upgrade ASM 3.1 to 9.10.1",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"8fe1daa8f6": 28, "2ed045233b": 4, "62dbd760bd": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [
+     2946,
+     2946,
+     {
+      "instantiateAbstractArrow": 720,
+      "InstantiatingClassloader": 670,
+      "instantiateConcreteTuple": 472,
+      "emitDictionaryAndFactoryForGenericRTTIclass": 408,
+      "loadClass": 372,
+      "instantiateWrappedArrow": 282,
+      "closureClassPrefix": 272,
+      "instantiateUnion": 266,
+      "forwardingMethod": 176,
+      "instantiateAnyConcreteTuple": 170,
+      "instantiateArrowRTTI": 132,
+      "instantiateTupleRTTI": 132,
+      "instantiateArrow": 130,
+      "mustUseSystemLoader": 114,
+      "functionTemplateNameDetailed": 104,
+      "readAndExpandGenericThing": 80,
+      "generalizedCastTo": 80,
+      "normalizeArrowParameters": 68,
+      "instantiateAnyTuple": 58,
+      "instantiateClosure": 54,
+      "optionalStaticsAndClassInitForTO": 54,
+      "pushArgsIntoArray": 54,
+      "instantiateTuple": 52,
+      "generalizedInstanceOf": 52,
+      "readResource": 50,
+      "eep": 46,
+      "visitBinaryTree": 46,
+      "toJvmSig": 46,
+      "xlationForFunctionOrGeneric": 46,
+      "pushParamsNotSelf": 38,
+      "fieldAndGetterForStaticParameter": 38,
+      "pushArgs": 36,
+      "jvmSignatureForOnePlusNTypes": 34,
+      "getClass": 30,
+      "genericTemplateName": 30,
+      "jvmSignatureForNTypes": 28,
+      "exitProgram": 22,
+      "xlationForGeneric": 22,
+      "functionTemplateName": 20,
+      "simpleInitMethod": 20
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java": [
+     49,
+     30,
+     {
+      "getCommonSuperClass": 39,
+      "ManglingClassWriter": 16,
+      "FortressClassWriter": 6,
+      "visitNoMangleMethod": 5,
+      "toByteArray": 3,
+      "visitMethod": 2,
+      "visit": 2,
+      "visitSource": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenMethodVisitor.java": [24, 5, {"CodeGenMethodVisitor": 13, "dumpBytecodes": 5, "visitMethodInsn": 4, "getText": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [18, 7, {"FortressMethodAdapter": 13, "visitAttribute": 5, "visitNestHost": 3, "visitMethod": 2, "visitNestMember": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java": [10, 10, {"visitMethodInsn": 8, "ManglingMethodVisitor": 6, "visitMaxs": 4, "visitEnd": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/MethodInsn.java": [10, 4, {"MethodInsn": 8, "toAsm": 4, "copy": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [8, 6, {"visitMethodInsn": 8, "MethodInstantiater": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/ByteCodeMethodVisitor.java": [8, 3, {"ByteCodeMethodVisitor": 7, "visitMethodInsn": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [5, 5, {"TaskVarCodeGen": 4, "MutableTaskVarCodeGen": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/ByteCodeAnnotationVisitor.java": [4, 5, {"ByteCodeAnnotationVisitor": 4, "visitArray": 2, "visitAnnotation": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java": [4, 5, {"Instantiater": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/ByteCodeVisitor.java": [5, 1, {"ByteCodeVisitor": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java": [2, 4, {"FortressForeignAdapter": 4}],
+    "build.xml": [4, 1, {}],
+    "ProjectFortress/test": [2, 2, {}],
+    "ProjectFortress/testText": [2, 2, {}],
+    "bin/debugOpt": [2, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/ByteCodeFieldVisitor.java": [2, 1, {"ByteCodeFieldVisitor": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [2, 1, {"functionalForwardingMethod": 2}],
+    "bin/fortress.bat": [1, 1, {}],
+    "bin/fortress_classpath": [1, 1, {}],
+    "bin/runOptCollect": [1, 1, {}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path uses bytecode library ASM 9.10.1 instead of 3.1",
+     "since": "The code generator, run time and bytecode optimizer are written against the ASM 9 API, and the build and launch scripts list four ASM jars instead of `asm-all-3.1.jar`; a few old scripts still name 3.1. ASM's `ClassWriter` can no longer be overridden as before, so `ManglingClassWriter`, which encodes Fortress names for the JVM, is now a `ClassVisitor` that passes its calls to an inner `ClassWriter`; in InstantiatingClassloader.java every line shows as changed, but the commit message names only the matching parameter type of the three `forwardingMethod`s. Generated class files stay at version 1.6 and the Java source/target at 1.8, though the new library would allow raising them.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "ManglingClassWriter.java", "in": ["ManglingClassWriter", "toByteArray", "getCommonSuperClass", "visitNoMangleMethod"]},
+      {"file": "CodeGenMethodVisitor.java", "in": ["CodeGenMethodVisitor", "getText", "visitMethodInsn"]},
+      {"file": "MethodInstantiater.java", "in": ["MethodInstantiater", "visitMethodInsn"]},
+      {"file": "build.xml", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/8",
+   "title": "Scala 2.13.18",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-19",
+   "commits": ["668e689f78"],
+   "subject": "Rung 8 WIP: migrate toolchain from Scala 2.12.20 to 2.13.18",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"2ed045233b": 1, "ac517a5ce6": 1, "2f1fdbf2e2": 1},
+   "files": {
+    "build.xml": [39, 25, {}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/ASTGenHelper.scala": [3, 3, {"scalaify": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/Iterators.scala": [3, 3, {"wrapIterator": 2, "wrapIterable": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/Lists.scala": [3, 3, {"toList": 2, "toListFromImmutable": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/TypeParser.scala": [3, 3, {"TypeParser": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala": [2, 2, {"checkFunctions": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/Maps.scala": [2, 2, {"toMap": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/Sets.scala": [2, 2, {"toSet": 2}],
+    "bin/fortress_classpath": [2, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [1, 1, {"iterator": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [1, 1, {"walk": 2}],
+    "ProjectFortress/test": [1, 1, {}],
+    "ProjectFortress/testText": [1, 1, {}],
+    "bin/debugOpt": [1, 1, {}],
+    "bin/fortress.bat": [1, 1, {}],
+    "bin/runOptCollect": [1, 1, {}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Fortress builds with Scala 2.13.18 instead of 2.12.20",
+     "since": "The build and `bin/fortress_classpath` use the bundled Scala 2.13.18 jars, where they used 2.12.20; five other scripts, among them `bin/fortress.bat` and `ProjectFortress/test`, still named 2.9.0 or 2.7.4 and now name 2.13.18 too. Scala 2.13 no longer ships the `<scalac>` task for Ant, so `build.xml` starts the Scala compiler (`scala.tools.nsc.Main`) as a Java program; as before, it reads the Java sources along with the Scala ones, and `javac` compiles the Java sources afterwards. Nine Scala source files were adapted only so that they compile under 2.13.",
+     "effect": "work",
+     "seen": "none",
+     "where": [{"file": "build.xml", "in": []}, {"file": "fortress_classpath", "in": []}],
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "modernization/9",
+   "title": "JDK 25",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-21",
+   "commits": ["13b5a92d19"],
+   "subject": "Drop -Xfuture from launcher scripts: JDK 25 removed the flag",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "bin/BytecodeOptimize": [1, 1, {}],
+    "bin/comp/frun": [1, 1, {}],
+    "bin/comp/rewrite": [1, 1, {}],
+    "bin/comp/tlink": [1, 1, {}],
+    "bin/debugOpt": [1, 1, {}],
+    "bin/run": [1, 1, {}],
+    "bin/runCollect": [1, 1, {}],
+    "bin/runOpt": [1, 1, {}],
+    "bin/runOptCollect": [1, 1, {}]
+   },
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Launcher scripts no longer pass -Xfuture, so they start on JDK 25",
+     "since": "Nine scripts under bin, among them run and comp/frun, start Java without -Xfuture. On JDK 25 the Java they started died with \"Unrecognized option: -Xfuture\", which failed the run step of compiled-code tests; interpreter tests that run inside the test's own Java process were not affected.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["caches and build", "demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "run", "in": []}, {"file": "frun", "in": []}, {"file": "runOpt", "in": []}, {"file": "tlink", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "modernization/10",
+   "title": "Java source and target level 25",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-08-21",
+   "commits": ["561064bb19"],
+   "subject": "Rung 10: raise javac -source/-target from 1.8 to 25",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"72716e6b03": 1},
+   "files": {"build.xml": [1, 1, {}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The build compiles Fortress's own Java sources for Java 25, not 1.8.",
+     "since": "All javac tasks in the build now use source and target 25, so building needs JDK 25 or later and the resulting implementation classes don't run on older JVMs. This also ends javac's warning that value 8 is obsolete. The class files generated from Fortress programs don't change and stay at Java 6 format (V1_6).",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "This also retires the \"source/target value 8 is obsolete\" javac warning carried since the JDK 21 rung."}],
+     "where": [{"file": "build.xml", "in": []}]
+    }
+   ]
+  }
+ ]
+}

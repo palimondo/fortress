@@ -1,0 +1,281 @@
+{
+ "batch": "6.5",
+ "theme": {
+  "theme": "Compiled generic code stops crashing at run time; the specification gains the decided integer rules",
+  "aim": "It was the first half of a repair batch for what the reviews of earlier batches had found, to be done before the next phase. The compiled-path defects went first because microGPT's parallel compiled run and the move onto the one library would meet them; beside them, the specification was brought up to date with integer rules already decided.",
+  "came": "Compiled programs no longer die when threads load the same class at once, when a parallel task uses a type parameter of the code around it, when a `typecase` or `catch` clause uses the name it binds, or in certain calls to overloaded generic top-level functions; some of those calls now choose a different declaration, so their answer can change. The specification now states the rules for `narrow`, the shifts, and `GCD` and `LCM`, and its coercion example runs on both paths. `cast[\\ZZ32\\](0)` still throws when compiled, because a compiled numeral is not a `ZZ32`.",
+  "left": "Still open were the same dispatch defects in generic methods and in functions with size or operator parameters, parallel tasks that declare a local variable and then read one from outside, and `LCM` on `NN32` and `NN64`, which the specification now says must throw when the result does not fit but which neither path does.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md",
+  "record": "explorations/compile-ladder/climb-batch-6.5/RECORD.md",
+  "review": "explorations/reviews/batch-6.5-review.md"
+ },
+ "units": [
+  {
+   "unit": "6.5/G",
+   "title": "Generics at run time: a loading race, tasks, dispatch, typecase",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["fd5cb48648"],
+   "subject": "The compiled run's generics: the first load takes the JDK's lock, tasks are generic, arms are dispatched at the template's parameters, and clause names are bound",
+   "slug": "rung-generic-runtime",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md:172",
+    "report": "explorations/compile-ladder/rung-generic-runtime/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-6.5/RECORD.md:19"]
+   },
+   "rows": [351, 417, 419, 420, 426],
+   "decisions": [],
+   "over": {"d846e3644c": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [46, 3, {"invokeArmAtTemplateParams": 16, "atTemplateParams": 14, "generateCall": 13, "templateStaticParams": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [31, 8, {"delegate": 13, "bindAndGenerateClauseBody": 10, "forTypecase": 8, "forTry": 5, "genParallelExprs": 3}],
+    "Library/FortressLibrary.fss": [12, 4, {"additiveIdentity": 6, "multiplicativeIdentity": 6, "cast": 4}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [7, 0, {"loadClass": 6, "loadClassHoldingLock": 1}]
+   },
+   "tests": [
+    "ArrowClauseBindRungG",
+    "CastBindRungG",
+    "ClauseBindingRungB",
+    "ClauseBindingRungBLink",
+    "DispatchMethodArmRungGLink",
+    "DispatchRenamedArmRungG",
+    "DispatchRenamedArmRungGLink",
+    "DispatchSwappedArmRungG",
+    "DispatchSwappedArmRungGLink",
+    "DispatchZZ32ArmRungG",
+    "DispatchZZ32ArmRungGLink",
+    "FirstLoadThreadsRungG",
+    "NatRtMethBoth",
+    "NatRtMethBothLink",
+    "NatRtTask",
+    "NatRtTaskLink",
+    "TaskArmLocalSlotLink",
+    "TypecaseBindRungG",
+    "WitnessIdentityRungG",
+    "XXXClauseBindingRungB",
+    "XXXDispatchMethodArmRungG",
+    "XXXNatRtMethBoth",
+    "XXXNatRtTask",
+    "XXXTaskArmLocalSlot"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Compiled tasks inside generic declarations can name the declaration's static parameters",
+     "since": "A compiled parallel task, such as a block of `do ... also` or an operand evaluated in parallel, may use `T` or a size of the generic function, method or object around it. Before, a task that needed such a parameter when it ran died with `NoClassDefFoundError`; the same code outside a task worked. A task that declares a local variable and then reads a variable from outside the task can still fail.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "static parameters", "JVM classes"],
+     "rows": [419, 420],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["delegate", "genParallelExprs"]}]
+    },
+    {
+     "short": "Compiled code reads names bound by typecase and catch clauses",
+     "since": "The body of a compiled `typecase` or `catch` clause may use the name that the clause binds; before, a program that did so died. The compiler library's `cast[\\T\\](x)` died for this reason and now returns a value whose type matches, but `cast[\\ZZ32\\](0)` still throws, because a compiled numeral is not a `ZZ32`. Such a clause still fails inside a `do ... also` block if its body then reads a variable from outside the block, and a name bound within a clause's type pattern, such as `i` in `Leaf(i)`, stays unbound.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["typecase", "exceptions and exits", "names"],
+     "rows": [351, 426],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["bindAndGenerateClauseBody", "forTypecase", "forTry"]}]
+    },
+    {
+     "short": "Compiled programs no longer die when several threads first need the same class",
+     "since": "When several threads first needed the same class, such as one instantiation of a generic function inside a parallel `for`, a compiled run could die with `NullPointerException` or `LinkageError`. The class loader for compiled code now holds a lock while it loads a class, the one that the JDK's own `loadClass` takes. Runs on one thread were not affected.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "JVM classes"],
+     "rows": [417],
+     "earlier": [],
+     "where": [{"file": "InstantiatingClassloader.java", "in": ["loadClass", "loadClassHoldingLock"]}]
+    },
+    {
+     "short": "Compiled calls to some overloaded generic functions no longer die with ClassCastException",
+     "since": "A compiled call to an overloaded generic function could die with `ClassCastException` if the chosen declaration named its type parameters differently from the most general one (`U` beside `T`), or if its type parameter was found to be `ZZ32` only when the program ran. Both are mended for top-level functions, where the chosen and the most general declaration have equally many static parameters and all of these are types. Generic methods, size or operator parameters, and overloads whose most general declaration is not generic are not covered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "number types"],
+     "rows": [493, 494],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["generateCall", "atTemplateParams", "invokeArmAtTemplateParams", "templateStaticParams"]}]
+    },
+    {
+     "short": "Compiled calls give overloaded generic functions their type arguments by position, changing some answers",
+     "since": "When a compiled program calls an overloaded generic function, the declarations are now tested and run with the type arguments of the call, taken in order. Before, each declaration's type arguments were worked out from the argument values, so for some pairs of declarations another one runs now and the answer differs. This holds for top-level functions, for each declaration with as many static parameters as the most general one, if all of these are types.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["atTemplateParams", "generateCall"]}]
+    },
+    {
+     "short": "The one library's ZZ32 and RR64 identities pass typed values to cast",
+     "since": "In `additiveIdentity` and `multiplicativeIdentity`, the `ZZ32` and `RR64` cases bind 0 or 1 to a typed variable before `cast[\\T\\]`; before, they passed the numeral, which compiled code does not treat as a `ZZ32` or `RR64`. The compiled path does not yet use these functions.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["generators and reductions", "numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["additiveIdentity", "multiplicativeIdentity"]}]
+    }
+   ]
+  },
+  {
+   "unit": "6.5/P",
+   "title": "The integer rules and other owed text in the specification",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["581356f32b"],
+   "subject": "The specification states the integer rules of 2026-09-22 and 24, gives the coercion example its exclusions, and names the rational type's library algebra",
+   "slug": "rung-spec-integer-rules",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-6.5.md:132",
+    "report": "explorations/compile-ladder/rung-spec-integer-rules/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-6.5/RECORD.md:69"]
+   },
+   "rows": [333, 334, 335, 346, 380, 381, 394, 440, 443],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     207,
+     0,
+     {
+      "Shifts and narrowing on the integer types": 69,
+      "The greatest common divisor and the least common multiple": 50,
+      "The algebra of the rational trait": 45,
+      "The example of coercion resolution": 43
+     }
+    ],
+    "Specification/basic-lib/basic-integers.tex": [48, 6, {"Integers": 29, "\\EXP{\\KWD{opr": 19, "\\EXP{\\VAR{shift": 6}],
+    "Specification/basic/conversions-coercions.tex": [20, 6, {"Coercion Resolution": 26}],
+    "Specification/basic-lib/numbers.tex": [12, 2, {"Rational Numbers": 14}],
+    "Specification/basic/operators/opr-overview.tex": [14, 0, {"GCD, LCM, and CHOOSE Operators": 10, "Logical Operators": 4}],
+    "Library/FortressLibrary.fsi": [2, 2, {}],
+    "Library/FortressLibrary.fss": [2, 2, {}]
+   },
+   "tests": [
+    "CoercionBindRungC",
+    "FixedWidthOverflowRungB",
+    "FlatTowerRungF",
+    "IntLiteralWrapRepairR2",
+    "IntSemanticsRungB",
+    "IntSemanticsRungI",
+    "IntegralOpsRungN",
+    "MaybeRungM",
+    "ResultBoundsRungB",
+    "RoundHalfEvenRungR",
+    "WrapOperatorsRungD",
+    "XXXCoercionStaticNarrowRungC",
+    "XXXCoercionStaticRungC",
+    "XXXCoercionTupleOverloadRungC",
+    "XXXFortToStringRungS",
+    "XXXNumeralFloatRungP",
+    "XXXQQPowerExponent",
+    "XXXRR32MixedRungF",
+    "XXXRadixTenPointNumeral",
+    "XXXRationalUnorderedRungP",
+    "XXXRoundNearTieNumeral",
+    "XXXShiftDeclRungI",
+    "XXXTupleSeparatorRungS",
+    "XXXTupleSevenRungS",
+    "XXXUnionMethodRungS"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "The specification states what narrow, LSHIFT, RSHIFT and large shifts give",
+     "since": "The specification now says that `narrow` keeps the low 32 bits, and that `LSHIFT` and `RSHIFT` on fixed-size integers lose the bits shifted out without overflow, give 0 or -1 for a count at or beyond the width, and shift the other way for a negative count; before, it named none of the three. For `shift`, which it already defined, it adds that the result is exact for a count of any size and that one too large to represent throws IntegerOverflow. Only the text changes: walk follows these rules, but the compiled path declares `LSHIFT` and `RSHIFT` on ZZ32 and ZZ64 alone, with a count of the same type, and has neither `shift` nor `narrow` on ZZ.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "operators"],
+     "rows": [],
+     "earlier": [
+      {"unit": "3.5", "how": "finishes", "words": "The integer rules climb batches 3.5 and 4 built were written in no specification text"},
+      {"unit": "4", "how": "finishes", "words": "The integer rules climb batches 3.5 and 4 built were written in no specification text"}
+     ],
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "opr-overview.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification gives `0 GCD -4` as 4; oversized GCD or LCM throws IntegerOverflow",
+     "since": "The specification now says that GCD with 0, and LCM with 1, give the absolute value of the other argument; before, it called the results always nonnegative and yet said that they equal the other argument, which fails for a negative one. It also says now that a GCD or LCM that a fixed-size type cannot hold throws IntegerOverflow. Only the text changes: ZZ32 and ZZ64 do this on both paths, but under walk an LCM on NN32 or NN64 that is too large wraps, and the compiled path's own library declares no GCD or LCM for these two types.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "operators"],
+     "rows": [],
+     "earlier": [
+      {"unit": "3.5", "how": "finishes", "words": "The integer rules climb batches 3.5 and 4 built were written in no specification text"},
+      {"unit": "4", "how": "finishes", "words": "The integer rules climb batches 3.5 and 4 built were written in no specification text"}
+     ],
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "opr-overview.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification's coercion-resolution example gets the excludes clauses that make it valid",
+     "since": "The example now declares that ZZ32 excludes ZZ64 and ZZ128, and ZZ64 excludes ZZ128, and both walk and the compiled path run it. As written before, both refused it.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["coercion", "exclusion and comprises", "overloading and dispatch"],
+     "rows": [394],
+     "earlier": [{"unit": "5/S", "how": "finishes", "words": "The row was handed to rung S and never revised."}],
+     "where": [{"file": "conversions-coercions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification's QQ listing names the order, group and ring traits it extends",
+     "since": "The listing of QQ extended Number alone; it now also names StandardPartialOrder, StandardMinMax, AdditiveGroup and MultiplicativeRing, as the one library already declares. A new sentence says their laws need not hold where 0/0 or an infinity takes part.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "6/T", "how": "replaces", "words": "This undoes part of rung T's decision 2, \"nothing replaces them\""}],
+     "where": [{"file": "numbers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "A library comment on array-with-scalar operators no longer proposes per-shape declarations",
+     "since": "The comment above the eight operators that combine an array with a scalar, such as `+`, now ends by saying that a static checker loses a sized argument's rank and size in the result. In that place it had said that sized arrays under a compiler need further declarations for each shape. The rest of the comment stays, and no declaration changes.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["arrays", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressLibrary.fsi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+abc99d5126",
+   "title": "Climb batch 6.5: the judge's repair of the merged-diff review",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["abc99d5126"],
+   "subject": "Climb batch 6.5: the judge's repair of the merged-diff review",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "TryInArmRungGLink",
+    "WitnessIdentityRungG",
+    "XXXDispatchRenamedArmWalkRungG",
+    "XXXDispatchSwappedArmWalkRungG",
+    "XXXNNGcdLcmRungP",
+    "XXXNNShiftRungP",
+    "XXXTryInArmRungG",
+    "XXXTupleClauseSpreadRungG",
+    "XXXTypecaseBodyCoerceRungG",
+    "XXXZZNarrowRungP"
+   ],
+   "changes": null
+  }
+ ]
+}

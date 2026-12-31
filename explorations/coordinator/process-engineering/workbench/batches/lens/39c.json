@@ -1,0 +1,520 @@
+{
+ "batch": "39c",
+ "theme": {
+  "theme": "Transactions on both paths skip needless checks and nest correctly; overloading rules repaired in checker and walk",
+  "aim": "The head of the project had asked that egregious errors found by reviews be fixed in the next batch, beside the drive to run microGPT. This run took the transaction repairs for both paths together, as asked, and the overloading defects that the triage of the review queue had settled, along with the unstable choice between tied inherited methods in compiled code.",
+  "came": "Mutable locals that no other task can reach now mostly go without transaction bookkeeping on both paths, and under walk nested `atomic` and `tryatomic` blocks no longer lose updates. The checker and walk accept several overloads they wrongly refused and refuse some they wrongly let through, and compiled code picks the same method on every compile where two declarations tie. All four rungs landed and 16 of 18 planned defects were closed, but 17 new ones were recorded, so the open count stayed at 617.",
+  "left": "When two inherited methods tie, compiled code takes the first by place in the source, which can still be an abstract method, and the compiled path still prints the names of the library's internal objects where walk now prints `String` or `QQ`.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-39.md",
+  "record": "explorations/compile-ladder/climb-batch-39c/RECORD.md",
+  "review": "explorations/reviews/batch-39c-review.md"
+ },
+ "units": [
+  {
+   "unit": "39c/D",
+   "title": "The transaction check dropped where nothing captures, and numerals",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["1232ddc856"],
+   "subject": "Compiled path: no transaction check at an uncaptured local, one value for a numeral at a generic place, IntegerOverflow for a wide size, a bridge's tie by place, and the ranges' own every and atMost",
+   "slug": "rung-compiled-transaction-numerals",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1127",
+    "report": "explorations/compile-ladder/rung-compiled-transaction-numerals/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39c/RECORD.md:141", "explorations/compile-ladder/climb-batch-39c/RECORD.md:344"]
+   },
+   "rows": [387, 641, 957, 962, 996, 1130, 1280, 1329, 1368, 1369, 1371, 1382, 1384],
+   "decisions": [40, 102, 103, 161, 173, 176, 180],
+   "over": {"42d51c474f": 4, "6798813cd3": 2, "d56eb8a882": 1, "c27be39363": 1, "d6d3485bea": 1, "a26e74f5c8": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     162,
+     7,
+     {
+      "genericNumeralPlace": 38,
+      "compare": 19,
+      "CodeGen": 11,
+      "negatedGenericNumeral": 11,
+      "overrideBridges": 7,
+      "byPlace": 7,
+      "mutableLocalUses": 7,
+      "names": 7,
+      "forAtomicExpr": 5,
+      "for_RewriteFnApp": 4,
+      "defaultDoFirst": 4,
+      "forDo": 4,
+      "forBlock": 4,
+      "forOpExpr": 4,
+      "laterSupertraitBridges": 3,
+      "tupleElementsMethods": 3,
+      "narrowingBridges": 3,
+      "forLocalVarDecl": 3,
+      "forFnExpr": 3,
+      "forFnDecl": 3,
+      "forAtomicBlock": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [95, 52, {"assignValue": 61, "pushValue": 55, "LocalMutableVar": 23, "access": 7, "cell": 1}],
+    "Library/RangeInternals.fss": [28, 0, {"every": 8, "atMost": 8, "combine2D": 6, "combine3D": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java": [19, 0, {"visit": 7, "CodeGenClassWriter": 4, "className": 4, "isInterface": 4}],
+    "Library/RangeInternals.fsi": [16, 0, {"every": 8, "atMost": 8}],
+    "Specification/appendices/changes.tex": [4, 7, {"The numeral types, their conversion and their default": 9, "The inference of a call's static arguments": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32.java": [3, 2, {"FZZ32": 3, "makeSize": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenMethodVisitor.java": [3, 0, {"CodeGenMethodVisitor": 3}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [1, 1, {"visitMethodInsn": 2}],
+    "Specification/basic/expressions/ranges.tex": [1, 1, {"Ranges": 2}]
+   },
+   "tests": [
+    "BridgeTieByPlaceCompiled",
+    "LocalRevertsInAtomicCompiled",
+    "LocalTransactionCheckJUTest",
+    "NumeralGenericPlaceCompiled",
+    "NumeralGenericPlaceCompiledLink",
+    "OneLibraryRunRangeAtMost",
+    "OneLibraryRunRangeAtMostLink",
+    "OneLibraryRunRangeEvery",
+    "OneLibraryRunRangeEveryLink",
+    "OneLibraryVarargsNumeralsWide",
+    "SizeAsValueOverflowCompiled",
+    "XXXNumeralAtFnExprReturnWalk",
+    "XXXNumeralGenericPlaceCompiled",
+    "XXXOneLibraryRunRangeEvery",
+    "XXXPairOfNumeralsEqualsPair"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled code skips the transaction check at most uncaptured mutable locals",
+     "since": "The compiled path asked whether it was in a transaction at every read and write of a mutable local; now a local that no closure, local function or parallel task names mostly goes without, so a `while` loop over an array runs faster. Captured locals (such as a `for` loop's accumulator), top-level variables and `var` fields keep the check, as does a local named in an `atomic` block, when accessed outside such blocks.",
+     "effect": "faster",
+     "seen": "compiled",
+     "topics": ["speed", "atomic and tasks", "variables"],
+     "rows": [641],
+     "earlier": [],
+     "where": [
+      {"file": "VarCodeGen.java", "in": ["LocalMutableVar", "access", "pushValue", "assignValue"]},
+      {"file": "CodeGen.java", "in": ["mutableLocalUses", "forLocalVarDecl", "forAtomicBlock"]},
+      {"file": "CodeGenMethodVisitor.java", "in": []}
+     ]
+    },
+    {
+     "short": "The one library's bounded 2D and 3D ranges define their own `every` and `atMost`",
+     "since": "`LeftRange2D`, `RightRange2D`, `FullRange2D` and their 3D counterparts now define both methods, with bounded result types such as `BoundedRange2D` and `FullRange2D`. Before, `LeftRange2D` had only the bodies of the general `Range2D`, with a wider result type, beside the abstract declarations of `BoundedRange`. So in compiled code a call of `atMost` on a `LeftRange2D` through the type `Range` could, depending on the compile, reach the abstract method and die; walk already answered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["ranges", "overloading and dispatch", "traits and objects"],
+     "rows": [1280],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["every", "atMost"]}, {"file": "RangeInternals.fsi", "in": ["every", "atMost"]}]
+    },
+    {
+     "short": "A compiled numeral at a generic-typed place is coerced once per static argument",
+     "since": "Let a trait `Gen[\\T\\]` declare a coercion from a numeral, and `object Box[\\T\\]` a method `m(): Gen[\\T\\] = 3`. Compiled code now runs the coercion at the first evaluation and keeps the value, one for all objects of type `Box[\\ZZ32\\]` and another for `Box[\\String\\]`; before, it ran the coercion at every evaluation, which a coercion that prints would show. It still runs every time where the code generator puts the numeral's code into a Java interface.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "static parameters", "coercion"],
+     "rows": [957],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["genericNumeralPlace", "negatedGenericNumeral", "for_RewriteFnApp", "forOpExpr"]},
+      {"file": "CodeGenClassWriter.java", "in": ["visit", "className", "isInterface"]}
+     ]
+    },
+    {
+     "short": "A compiled size of 2^31 or more, read as a value, raises IntegerOverflow",
+     "since": "With `object Box[\\nat k\\](x: ZZ32) end` and `sz64[\\nat k\\](b: Box[\\k\\]): ZZ64 = k`, the call `sz64(Box[\\2147483648\\](0))` now raises `IntegerOverflow`, which a `catch` can take; before, the compiled program died with a Java error that no `catch` saw. The checker still does not refuse it statically, and walk still gives a `ZZ64`.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["static parameters", "exceptions and exits", "number types"],
+     "rows": [962],
+     "earlier": [],
+     "where": [{"file": "FZZ32.java", "in": ["makeSize"]}]
+    },
+    {
+     "short": "Compiled code reaches the same method on every compile where two inherited declarations tie",
+     "since": "The code generator writes extra methods so that a call through a supertype reaches the right declaration. Where two declarations tie for such a method, it now takes the first by file, line and column; before, the choice followed the JVM's hash order, so two compiles of one source could run different methods, or one could die. The first by position can still be an abstract method.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "JVM classes", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "mends", "words": "The bridge pass that takes a tie's candidates by place is the revival's own code."}],
+     "where": [{"file": "CodeGen.java", "in": ["byPlace", "narrowingBridges", "overrideBridges", "laterSupertraitBridges", "tupleElementsMethods"]}]
+    }
+   ]
+  },
+  {
+   "unit": "39c/O",
+   "title": "The checker's overloading, from the triage",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["1821603602"],
+   "subject": "Checker: overloads whose bounds exclude, a self-typed method redeclared on a second path, a where clause read as a bound, and a numeral's call that cannot fix a size refused; ExclusionOracle deleted",
+   "slug": "rung-checker-overloading-triage",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1161",
+    "report": "explorations/compile-ladder/rung-checker-overloading-triage/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39c/RECORD.md:153", "explorations/compile-ladder/climb-batch-39c/RECORD.md:360"]
+   },
+   "rows": [446, 786, 871, 1037, 1314, 1366, 1373, 1381, 1389, 1395],
+   "decisions": [40, 46, 48, 148, 151, 157, 173, 180, 181],
+   "over": {"64fa505c4e": 3, "53a6074ed7": 3, "70d5486f99": 2, "500cfd04c1": 1, "fb99b32ee9": 1, "59b1d0a4d2": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExclusionOracle.scala": [
+     0,
+     278,
+     {"excludes": 146, "ExclusionOracle": 23, "isClosedType": 22, "tySubst": 17, "transitivelyExcludes": 10, "saSubst": 4, "spSubst": 4, "miSubst": 3, "errors": 2}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     59,
+     8,
+     {
+      "boundedStaticParameters": 20,
+      "OverloadingChecker": 12,
+      "checkOverloading": 6,
+      "withDeclaredReceiver": 6,
+      "toMethodArrowsWithReceivers": 5,
+      "toFunctionArrows": 4,
+      "declaredReceiverArrow": 4,
+      "ownStaticParamsApart": 4,
+      "lowerByReceiver": 4,
+      "checkProvider": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [9, 7, {"Overloading with static parameters": 10, "Passages not yet revised": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [6, 7, {"recurOnArgs": 8, "checkApplicableWithInference": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [10, 1, {"noInstance": 6, "TypeSchemaAnalyzer": 3, "emptyWithBounds": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java": [0, 1, {}]
+   },
+   "tests": [
+    "ExclusionExcludingBoundsBox",
+    "InferO2Pos",
+    "LiteralDefaultCompiled",
+    "OneLibraryNumeralPowerTie",
+    "OverloadingJUTest",
+    "TraitMethodDiamondRedeclaredGenericCompiled",
+    "WhereBoundBesideUnboundedCompiled",
+    "WhereBoundMethodOverloadCompiledLink",
+    "WhereBoundOverloadCompiled",
+    "XXXExclusionExcludingBoundsBox",
+    "XXXSizedArmUnfixableRefused",
+    "XXXWhereBoundMethodOverloadCompiled"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "The checker compares generic overloads also by the bounds in their where clauses",
+     "since": "`f[\\T\\](x: T): ZZ32 where { T extends A }` is now more specific than `f[\\U\\](x: U): ZZ32`, and two such declarations whose where clauses name traits that exclude each other are valid. The checker refused both pairs as multiple declarations, because it read a where condition as a bound at a call and not when it compared declarations. This covers only a function's or method's own static parameters, not a trait's parameters or variables that the where clause introduces; for a pair of methods the tests show only that it compiles and links.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["boundedStaticParameters", "toFunctionArrows", "ownStaticParamsApart"]}],
+     "topics": ["where clauses", "overloading and dispatch", "static parameters"],
+     "rows": [871],
+     "earlier": []
+    },
+    {
+     "short": "The checker accepts overloads on `Box[\\T\\]` whose bounds for `T` exclude each other",
+     "since": "`tint[\\T extends Red\\](x: Box[\\T\\])` beside `tint[\\U extends Blue\\](x: Box[\\U\\])`, with `Red`, `Blue` and `Box` objects, was refused as an invalid overloading and now passes the checker, since no type argument can satisfy both bounds. Where the parameter's type is `T` itself, and not a type that holds `T`, the checker read the bounds before. A pair whose two bounds have an object in common is still refused, and the code generator still stops if the two static parameters have the same name.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "TypeSchemaAnalyzer.scala", "in": ["noInstance", "emptyWithBounds"]}],
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [786],
+     "earlier": []
+    },
+    {
+     "short": "The checker accepts an object inheriting a self-typed trait's method and its redeclaration",
+     "since": "A self-typed trait is here a generic trait `Top[\\O\\]` whose `self` also has the type `O`. An object may now inherit a dotted method of such a trait along two paths, one of them through a lower trait that declares the method again; the lower declaration runs. The checker refused this as multiple declarations with the same parameter type, though it already accepted the same shape without a self type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["lowerByReceiver", "toMethodArrowsWithReceivers", "checkOverloading", "withDeclaredReceiver", "checkProvider"]}],
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [1037],
+     "earlier": []
+    },
+    {
+     "short": "Checker refuses a numeral call whose best declaration has an unknown size",
+     "since": "With `ee[\\nat n\\](x: ZZ32)` beside `ee(x: Any)`, the call `ee(5)` is now refused because `n` cannot be inferred. Before, the checker passed over the sized declaration and the compiled program died at run time with a NumberFormatException. This change settles only the call with a numeral, not one with an argument of type `Any`.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals", "static parameters", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["checkApplicableWithInference", "recurOnArgs"]}]
+    },
+    {
+     "short": "The unused checker class ExclusionOracle is deleted",
+     "since": "`ExclusionOracle.scala` held a separate test of whether two types exclude each other. No code constructed the class, so it is gone with the imports that named it, and no program behaves differently.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "ExclusionOracle.scala", "in": ["excludes", "isClosedType", "transitivelyExcludes"]}],
+     "topics": ["exclusion and comprises"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Appendix I describes how the checker treats bounds that exclude each other",
+     "since": "The specification's appendix now says that the checker, like walk, accepts two overloads on `Box[\\T\\]` whose bounds for `T` are two different object types; it said that the checker refuses them. It adds that the code generator stops where the two static parameters share a name. It also says that inside a static argument the checker reads only whether a parameter's bounds meet at BottomType alone; it said that the checker read no bound there.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["exclusion and comprises", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "39c/T",
+   "title": "Walk's transactions",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["b8b4a41d3b"],
+   "subject": "Walk: a nested atomic block's reads kept at the outer commit, tryatomic inside atomic as a nested transaction, and no transaction bookkeeping for a local that one thread alone reaches",
+   "slug": "rung-walk-transactions",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1192",
+    "report": "explorations/compile-ladder/rung-walk-transactions/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39c/RECORD.md:160", "explorations/compile-ladder/climb-batch-39c/RECORD.md:366"]
+   },
+   "rows": [952, 985],
+   "decisions": [125, 180],
+   "over": {"754a0f29d8": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/UncapturedLocals.java": [
+     123,
+     0,
+     {"defaultDoFirst": 18, "Frame": 16, "Scanner": 14, "scan": 13, "isUncaptured": 11, "isSequential": 11, "UncapturedLocals": 9, "isAtomic": 5, "defaultCase": 5}
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/ReferenceCell.java": [66, 1, {"Local": 16, "ReferenceCell": 13, "assignValue": 12, "settled": 10, "getValue": 7, "addReaderFor": 7, "cleanup": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/transactions/Transaction.java": [39, 0, {"Transaction": 15, "answerForReadsAtParent": 13, "recordRead": 7, "commit": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/BaseTask.java": [21, 4, {"giveUpTransaction": 9, "BaseTask": 8, "leaveTransaction": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BaseEnv.java": [12, 3, {"variableCell": 8, "putVariable": 6, "BaseEnv": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [5, 6, {"forTryAtomicExpr": 10}]
+   },
+   "tests": ["AtomicNestedReadsKeptWalk", "LocalRevertsInAtomicWalk", "TryAtomicInsideAtomicWalk", "XXXAtomicNestedReadsKeptWalk", "nestedTransactions3"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk no longer loses updates after a nested atomic block reads a variable",
+     "since": "Under walk, what a nested `atomic` block read now still counts against the enclosing block after the inner one commits or an exception leaves it, so another block's write in between makes the enclosing block start again. Before, such writes could be lost. If another block's write aborted the nested block before it threw, the nested block now starts again instead of passing on the exception.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["atomic and tasks"],
+     "rows": [985, 1004],
+     "earlier": [],
+     "where": [
+      {"file": "Transaction.java", "in": ["answerForReadsAtParent", "recordRead", "commit"]},
+      {"file": "ReferenceCell.java", "in": ["addReaderFor", "getValue"]},
+      {"file": "BaseTask.java", "in": ["leaveTransaction", "giveUpTransaction"]}
+     ]
+    },
+    {
+     "short": "walk runs tryatomic inside atomic as a nested transaction that can fail",
+     "since": "Under walk, a `tryatomic` inside `atomic` now throws `TryAtomicFailure` on a conflict or `abort()`, and an exception that leaves it discards its writes. Before, it ran as plain code of the outer block: parallel loop iterations lost updates, such writes were kept, and `abort()` reran the outer block without end.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [952],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forTryAtomicExpr"]}]
+    },
+    {
+     "short": "walk skips transaction bookkeeping for many mutable locals that one thread reaches",
+     "since": "Under walk, reading or assigning such a local, as in `x: ZZ32 := 0; while x < 9 do x := x + 1 end`, now goes straight to its value, also in programs without `atomic`; before, each access went through the records that `atomic` needs. An `atomic` block that does not enclose the declaration still keeps these records for the local, so it reverts on failure. Every access also keeps them if a closure (such as the body of a `for`), a local function, a spawned thread, an arm of `do ... also do` or an `atomic` block that may run beside other code names the local, or if its scope holds an object expression; top-level variables and fields are unchanged.",
+     "effect": "faster",
+     "seen": "walk",
+     "topics": ["atomic and tasks", "speed", "variables"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "UncapturedLocals.java", "in": ["isUncaptured", "scan", "defaultDoFirst", "isSequential"]},
+      {"file": "ReferenceCell.java", "in": ["Local", "settled", "getValue", "assignValue"]},
+      {"file": "BaseEnv.java", "in": ["variableCell", "putVariable"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "39c/V",
+   "title": "Walk's load checks and names",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["e3c1f54137"],
+   "subject": "Walk: refuse a top-level generic more specific than a functional method, read where clauses and written bounds, choose coercion-only candidates by declared domain, name strings and QQ by their traits, and pass a pair as one index",
+   "slug": "rung-walk-overloading-names",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1218",
+    "report": "explorations/compile-ladder/rung-walk-overloading-names/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39c/RECORD.md:147", "explorations/compile-ladder/climb-batch-39c/RECORD.md:348"]
+   },
+   "rows": [323, 713, 871, 894, 1023, 1174, 1314, 1358, 1359, 1367, 1385, 1388],
+   "decisions": [45, 151, 156, 157, 167, 180],
+   "over": {"5c31f2b68a": 2, "b628871a26": 2, "5262a2412a": 1, "14e91723f2": 1, "0416821881": 1, "f36a651243": 1, "8f7e183d49": 1, "12292add28": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     175,
+     11,
+     {
+      "OverloadedFunction": 59,
+      "withinWhere": 28,
+      "boundsMeetNoValue": 24,
+      "bestMatchWithCoercion": 15,
+      "mostSpecificThroughOthers": 15,
+      "coercedMoreSpecific": 13,
+      "topLevelInsideMethod": 12,
+      "traitMethodPairValid": 4,
+      "declaredStrictlyBelow": 4,
+      "ruleFailure": 3,
+      "DomainReading": 2,
+      "excludesAtMeet": 2,
+      "instanceHolding": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [63, 3, {"boundsHold": 22, "genericOverloadsAt": 16, "DottedMethodApplication": 13, "sameDomain": 6, "typeApply": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [35, 3, {"takesOneIndex": 22, "forSubscriptExpr": 8, "LHSEvaluator": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/LanguageTypes.java": [9, 7, {"LanguageTypes": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/ObjectPrims.java": [8, 3, {"ObjectPrims": 5, "ilk": 5}],
+    "Specification/appendices/changes.tex": [3, 3, {"Overloading with static parameters": 4, "Passages not yet revised": 2}]
+   },
+   "tests": [
+    "CoercedTieGenericInstanceWalk",
+    "ExportAlignedMembersWalk",
+    "FlatTowerRungF",
+    "GenericInsideTraitMethodRefusedWalk",
+    "GenericInsideTraitMethodWalk",
+    "GenericMethodWrittenBoundBrokenWalk",
+    "GenericMethodWrittenBoundsWalk",
+    "GenericWhereBesideUnboundedWalk",
+    "ObjectIlkAtTraitOneLibraryLink",
+    "OverloadTwoBoundsClosedTraitExclusionWalk",
+    "RatioReadAtQQWalk",
+    "StringIlkWalk",
+    "StringMembersPromisedWalk",
+    "StringPieces",
+    "StringTests",
+    "SubscriptAssignTupleIndexWalk",
+    "XXXGenericInsidePlainTraitMethodRefusedWalk",
+    "XXXGenericMethodWrittenBoundsWalk",
+    "XXXGenericWhereBesideUnboundedWalk",
+    "XXXGenericWrittenBoundsTopLevelWalk",
+    "XXXObjectIlkAtTraitOneLibrary",
+    "XXXPlainInsideTraitMethodRefusedWalk",
+    "XXXRankThreeLiteralOrderWalk",
+    "XXXSubscriptAssignTupleIndexWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk refuses a top-level generic function more specific than a generic trait's functional method",
+     "since": "Walk now refuses at load a top-level generic function that is more specific than a functional method of the same name in a trait with static parameters, also within one component. It loaded such a pair before, unless the pair broke another overloading rule, such as the one on return types. Two cases that the specification forbids as well still load: a top-level function without static parameters, and a functional method whose trait has none.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects", "static parameters"],
+     "rows": [894],
+     "earlier": [{"unit": "", "how": "finishes", "words": "the revival's first such check loaded this shape"}],
+     "where": [{"file": "OverloadedFunction.java", "in": ["traitMethodPairValid", "topLevelInsideMethod", "ruleFailure"]}]
+    },
+    {
+     "short": "under walk, a string's ilk prints String and a QQ value's prints QQ",
+     "since": "The ilk is the name of a value's type, as `\"Hello\".ilkName` gives it. Walk printed there the library object that holds the value, such as `FlatString`, `CatString` or `Ratio`; it now prints the trait, and with `object Cell[\\T\\](x: T) end` and `q: QQ`, `Cell(q)` is now a `Cell[\\QQ\\]` and no longer a `Cell[\\Ratio\\]`. A `typecase` can still tell `FlatString` from `CatString`; the compiled path on the one library still prints the objects' names.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "number types", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "LanguageTypes.java", "in": []}, {"file": "ObjectPrims.java", "in": ["ilk"]}]
+    },
+    {
+     "short": "walk runs m[i, j] := v where the subscript assignment takes one tuple index",
+     "since": "With `opr[t: (ZZ32, ZZ32)] := (e: ZZ32)`, the assignment `Cells[5, 6] := 7` now passes `(5, 6)` as the one index, as reading `Cells[5, 6]` already did. It stopped with a wrong number of arguments before. A declaration that takes the indices separately, or a varargs one, still receives them separately.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "operators", "tuples"],
+     "rows": [],
+     "earlier": [{"unit": "39/K", "how": "finishes", "words": "the compiled half was run 1's rung K's, R-1174"}],
+     "where": [{"file": "LHSEvaluator.java", "in": ["forSubscriptExpr", "takesOneIndex"]}]
+    },
+    {
+     "short": "walk runs the plain declaration where coercion ties it with a generic instance",
+     "since": "Take `pick[\\T extends Number\\](x: T, b: Box[\\T\\])` beside `pick(x: RR64, b: Box[\\RR64\\])`, called with a `ZZ32` and a `Box[\\RR64\\]`. Walk stopped with 'Ambiguous coercion'; it now compares the declared parameter types and runs the plain declaration.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "overloading and dispatch", "static parameters"],
+     "rows": [1359],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["bestMatchWithCoercion", "coercedMoreSpecific", "mostSpecificThroughOthers"]}]
+    },
+    {
+     "short": "walk checks type bounds when a dotted method call writes static arguments",
+     "since": "For a call such as `x.m[\\T\\](y)`, walk now drops a generic method whose declared bound `T` breaks, and refuses the call if none is left. Of two methods with the same parameter types at `T`, the one with the narrower declared parameters runs. Before, walk could run a method whose bound was broken, or the less specific one. This is for dotted method calls, not top-level functions.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["static parameters", "overloading and dispatch", "traits and objects"],
+     "rows": [1358],
+     "earlier": [],
+     "where": [
+      {"file": "DottedMethodApplication.java", "in": ["typeApply", "genericOverloadsAt", "boundsHold", "sameDomain"]},
+      {"file": "OverloadedFunction.java", "in": ["declaredStrictlyBelow"]}
+     ]
+    },
+    {
+     "short": "walk loads two overloads that a type parameter's bounds and a comprises clause separate",
+     "since": "Take `f[\\T extends {K, R[\\T\\]}\\](x: T)` beside `f(x: Z)`, where `K` comprises `{A, B, C}`, `Z` excludes `A` and `B`, and `C` extends `Z` but not `R`: no value fits both declarations. Walk refused the pair at load as failing the Meet Rule; it now loads and runs it, as the compiled path does. Walk finds this only where a type parameter has at least two bounds and one of them is a trait whose `comprises` clause has no ellipsis.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [713],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["excludesAtMeet", "boundsMeetNoValue"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "walk accepts a where-bounded generic function beside the same function without bound",
+     "since": "`f[\\T\\](x: T) where { T extends A }` beside `f[\\U\\](x: U)` was refused under walk as a duplicate. It now loads, and a call with a value of `A` runs the bounded one. The change reads `T extends S` constraints in the function's own `where` clause, under walk only.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["where clauses", "overloading and dispatch", "static parameters"],
+     "rows": [1314],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["instanceHolding", "withinWhere"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+c0bf6d90ad",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["c0bf6d90ad"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [387, 1384, 1396, 1397, 1398],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [5, 1, {"The numeral types, their conversion and their default": 6}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Specification appendix lists walk leaving a function expression's numeral body unconverted",
+     "since": "Appendix I now records this departure: for `fn (u: ZZ32): RR64 => 8`, walk answers the ZZ32 8, while the compiled path answers an RR64. The appendix did not list it before. Only the text changes; walk behaves as it did, and the gap stays open as R-1384.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

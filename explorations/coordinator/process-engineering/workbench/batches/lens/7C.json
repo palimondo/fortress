@@ -1,0 +1,120 @@
+{
+ "batch": "7C",
+ "theme": {
+  "theme": "The compiled path's checker and the specification take the 2012 reading of `comprises` clauses",
+  "aim": "The one library's `AnyIntegral` lists the five integer types but not the generic `Integral`, which sits between them, so the checker refused the clause and stopped checking the library's api there. The head of the project chose to have the checker accept such a generic child when every type known under it is below a listed type, and to have this land on its own before batch N.",
+  "came": "The checker now accepts `AnyIntegral`'s clause, and the traits chapter states the same rule, with the original note kept in the appendix. The library's api still does not check: it now fails the overloading and return-type checks that come next, and the plan predicted that the error count would rise from 10 to about 75 as these errors came into view. Nothing changed under walk, which does not check these clauses.",
+  "left": "The checker's verdict can still depend on how type parameters are named, it finds extending types by bare name so that an unrelated trait of the same name counts too, and a wrong integer type declared in another component is not refused.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-7C.md",
+  "record": "explorations/compile-ladder/climb-batch-7C/RECORD.md",
+  "review": "explorations/reviews/batch-7C-review.md"
+ },
+ "units": [
+  {
+   "unit": "7C/Y",
+   "title": "The checker reads a comprises clause as the team's 2012 texts do",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["079f54ea91"],
+   "subject": "The compiled checker accepts a generic subtrait of a closed trait whose known extenders are all below a listed type",
+   "slug": "rung-comprises-checker",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7C.md:69",
+    "report": "explorations/compile-ladder/rung-comprises-checker/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7C/RECORD.md:22"]
+   },
+   "rows": [354, 407, 459],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [22, 1, {"everyKnownSubtypeListed": 14, "TypeHierarchyChecker": 7, "isEligibleToExtend": 2}]
+   },
+   "tests": ["ComprisesGenericSubtrait", "XXXComprisesGenericRenamed", "XXXComprisesGenericUnlisted"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Checker accepts a closed trait's unlisted generic subtrait if its extenders extend listed types",
+     "since": "With `trait S comprises { A } end`, `trait A extends S end`, `trait B[\\X\\] extends S end` and `trait D extends { A, B[\\ZZ32\\] } end`, the checker of the compiled path now accepts `B`, which it refused before as \"not eligible to extend\" `S`; walk never checked this. At least one trait or object that directly extends `B` must be known, and each known one must be a subtype of a listed type; an unlisted trait that is not generic and has no comprises clause of its own is still refused. The one library's `AnyIntegral`, which does not list the generic `Integral`, now passes this check, but the library's api still fails the overloading and return-type checks that follow; two gaps remain: if the closed trait is itself generic, the verdict can depend on how type parameters are named, and extenders are looked up by the trait's name without its api, so those of an unrelated trait of the same name count too.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "traits and objects", "static parameters"],
+     "rows": [459],
+     "earlier": [],
+     "where": [
+      {"file": "TypeHierarchyChecker.scala", "in": ["isEligibleToExtend", "everyKnownSubtypeListed"]},
+      {"file": "ComprisesGenericSubtrait", "in": []},
+      {"file": "XXXComprisesGenericUnlisted", "in": []},
+      {"file": "XXXComprisesGenericRenamed", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "7C/X",
+   "title": "The same reading in the specification",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["d8e0cd28ec"],
+   "subject": "The specification reads a comprises clause as the later Types chapter does, and a trait with static parameters may stand unlisted below a closed trait",
+   "slug": "rung-spec-comprises",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7C.md:122",
+    "report": "explorations/compile-ladder/rung-spec-comprises/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7C/RECORD.md:61"]
+   },
+   "rows": [354, 407, 459],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [94, 0, {"The traits that extend a closed trait": 94}], "Specification/basic/traits.tex": [32, 4, {"Trait Declarations": 36}]},
+   "tests": ["XXXFlatStringSplitRungL", "XXXTupleVarFieldCompiledRungC"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification lets a generic trait extend a closed trait without being listed",
+     "since": "A draft note said that a comprises clause lists exactly the traits that directly extend the closed trait; the text now says that every value of the closed trait is a value of a listed type. So `Integral[\\I\\]` may extend `AnyIntegral comprises { ZZ, ZZ64, ZZ32, NN64, NN32 }` unlisted, because at least one type extends it and all that do are subtypes of listed types; a trait without static parameters may be unlisted only if it is a subtype of a listed type, or has a comprises clause of its own whose listed types each meet the same requirement. Only the text changes here: walk checks no comprises clauses, and the compiled checker does not refuse a wrong type below such a generic trait if it is declared in another component.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "traits.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+f052e82f56",
+   "title": "Climb batch 7C: the review's repair, the Effect's sentence on row 490 made exact and row 492 gated on both paths",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["f052e82f56"],
+   "subject": "Climb batch 7C: the review's repair, the Effect's sentence on row 490 made exact and row 492 gated on both paths",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [1, 1, {"The traits that extend a closed trait": 2}]},
+   "tests": ["XXXComprisesMeetCompiled", "XXXComprisesMeetWalk"],
+   "changes": [
+    {
+     "short": "Specification: extending a same-named trait from another API counts as extending a closed trait",
+     "since": "Appendix I of the specification describes how the compiled path's checker decides which types extend a trait with a `comprises` clause: it compares names. If one API declares a closed trait `T` and another API has its own trait `T`, an object that extends the second `T` is counted as an extender of the first. The sentence said before that the second `T` itself was counted. Only the text changed: the checker still does this, and walk does not check `comprises` clauses.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": ["The traits that extend a closed trait"]}],
+     "topics": ["exclusion and comprises", "names"],
+     "rows": [],
+     "earlier": [{"unit": "7C", "how": "mends", "words": "Climb batch 7C: the review's repair, the Effect's sentence on row 490 made exact"}]
+    }
+   ],
+   "mended": {"mended": 1}
+  }
+ ]
+}

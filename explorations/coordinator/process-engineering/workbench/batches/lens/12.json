@@ -1,0 +1,570 @@
+{
+ "batch": "12",
+ "theme": {
+  "theme": "Type errors cleared from the one library's arrays, ranges and reductions; walk's load checks tightened",
+  "aim": "The compiled path can take over the one library only when the checker finds no errors in it, and 207 were left. Most of those waited on a decision by the head of the project, so the batch took the ones that did not, or that had just been answered, and beside them made walk refuse at load some ill-formed programs it used to run.",
+  "came": "The checker's errors in the one library fell from 207 to 153, one more than expected, because a repair in the ranges uncovered an error hidden behind it; all five rungs landed. Walk now refuses at load an object that leaves an inherited abstract method without a body, an `override` that overrides nothing, and some generic types that inherit two clashing methods; two demos that used to run, `BirdCount1z` and `BirdCount2a`, are refused for a missing body. Some answers changed too: narrowing a range of rank 2 or 3 checks each coordinate, and rounding a rational such as `1/0` throws `DivisionByZero`.",
+  "left": "Most of the 153 errors still wait on decisions: 67 on the design of the arrays, 30 on how to type bodies that use their own type, 40 on other open questions to the head of the project; and it is undecided whether covering an abstract method through a trait's `comprises` clause counts as defining it.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-12.md",
+  "record": "explorations/compile-ladder/climb-batch-12/RECORD.md",
+  "review": "explorations/reviews/batch-12-review.md"
+ },
+ "units": [
+  {
+   "unit": "12/W",
+   "title": "Three load checks of walk",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["fdd377ead9"],
+   "subject": "Walk refuses at load an inherited abstract method left without a body, an override that overrides nothing and a generic type that breaks the Meet Rule for Functional Methods, and binds object expressions before top-level variables",
+   "slug": "rung-walk-load-checks",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-12.md:174",
+    "report": "explorations/compile-ladder/rung-walk-load-checks/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-12/RECORD.md:118"]
+   },
+   "rows": [570, 591, 592, 612, 614, 615, 616, 618, 647, 648, 649, 650, 653],
+   "decisions": [],
+   "over": {"369982d850": 10},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [
+     128,
+     17,
+     {
+      "Constructor": 40,
+      "checkOverrides": 23,
+      "definedBelow": 21,
+      "finishInitializing": 13,
+      "providedByTrait": 11,
+      "unreadable": 10,
+      "overriddenInTraits": 8,
+      "checkForDef": 5,
+      "hasBody": 5,
+      "declaredBy": 4,
+      "checkTraitOverrides": 4,
+      "declaredIn": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [
+     67,
+     5,
+     {
+      "BuildEnvironments": 24,
+      "symbolicInstance": 24,
+      "ComprisesCheck": 8,
+      "declaresOverride": 5,
+      "checkGenericFunctionalMethodMeets": 5,
+      "forTraitDecl3": 3,
+      "checkFunctionalMethodMeets": 3
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/CUWrapper.java": [20, 2, {"initVars": 8, "CUWrapper": 8, "initObjectExprs": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/SingleFcn.java": [3, 3, {"createSymbolicInstantiation": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/Driver.java": [4, 0, {"evalComponent": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java": [1, 0, {"registerObjectExprs": 1}]
+   },
+   "tests": [
+    "AbstractMethodUndefinedObjectExpressionWalk",
+    "AbstractMethodUndefinedWalk",
+    "AbstractOverrideUndefinedWalk",
+    "FunctionalMethodMeetGenericObjectExpressionWalk",
+    "FunctionalMethodMeetGenericProviderWalk",
+    "FunctionalMethodMeetGenericTraitWalk",
+    "ObjectExpressionImportedVariableWalk",
+    "ObjectExpressionSingletonFieldWalk",
+    "ObjectExpressionTopLevelVariableWalk",
+    "ObjectExpressionVariableLib",
+    "OverrideNothingInTraitWalk",
+    "OverrideNothingWalk",
+    "XXXAbstractMethodPartlyDefinedWalk",
+    "XXXAbstractMethodUndefinedGenericObjectExpressionWalk",
+    "XXXAbstractMethodUndefinedGenericWalk",
+    "XXXAbstractMethodUndefinedWalk",
+    "XXXComprisesLibraryTraitUnlistedExtender",
+    "XXXDottedMethodMeetInheritedWalk",
+    "XXXFunctionalMethodMeetGenericProviderWalk",
+    "XXXObjectExpressionTopLevelVariableWalk",
+    "XXXOverrideNothingGenericTraitWalk",
+    "XXXOverrideNothingGenericWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk refuses at load an object leaving an inherited abstract method undefined",
+     "since": "`object O extends S end`, where trait `S` declares `tag(self, x: ZZ32): ZZ32` without a body, now stops at load, as does such an object expression; before, the program loaded and failed when `tag` was called. Generic objects and object expressions in generic functions are not checked, and a body with narrower parameter types still counts as a definition.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["traits and objects"],
+     "rows": [649],
+     "earlier": [{"unit": "10", "how": "mends", "words": "R-614's repair reaches the case anew"}],
+     "where": [{"file": "Constructor.java", "in": ["checkForDef", "definedBelow", "hasBody", "finishInitializing"]}]
+    },
+    {
+     "short": "walk refuses at load some generic types that break the functional-method Meet Rule",
+     "since": "A generic trait or object, or an object expression in a generic function, that extends two non-generic traits `A` and `B`, each declaring `pick(self)`, and declares no `pick` of its own is now refused at load; before, it loaded and a call ran one of the two. Not checked are functional methods whose parameter types mention a static parameter, those that come from a supertype mentioning one, such as `A[\\T\\]`, and types with an `opr` parameter.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [647],
+     "earlier": [
+      {
+       "unit": "10",
+       "how": "finishes",
+       "words": "Batch 10's check ran over the traits and objects without static parameters, and batch 11's over the object expressions without them"
+      },
+      {
+       "unit": "11",
+       "how": "finishes",
+       "words": "Batch 10's check ran over the traits and objects without static parameters, and batch 11's over the object expressions without them"
+      }
+     ],
+     "where": [
+      {"file": "BuildEnvironments.java", "in": ["symbolicInstance", "checkFunctionalMethodMeets", "checkGenericFunctionalMethodMeets"]},
+      {"file": "ComponentWrapper.java", "in": ["registerObjectExprs"]}
+     ]
+    },
+    {
+     "short": "walk refuses at load an `override` method that overrides no inherited method",
+     "since": "`override f(x: String)` in an object whose trait declares only `f(x: ZZ32)` is now refused at load; before, it loaded and ran. Only an inherited declaration with equal parameter types counts as overridden; generic methods and instances of generic objects are not checked, a generic trait only when a non-generic object extends it, and the compiled path does not refuse this through this change.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Constructor.java", "in": ["checkOverrides", "providedByTrait", "checkTraitOverrides", "finishInitializing"]},
+      {"file": "BuildEnvironments.java", "in": ["forTraitDecl3", "declaresOverride"]}
+     ]
+    },
+    {
+     "short": "walk runs a top-level variable initialized with an object expression",
+     "since": "`zz = object extends A end` at top level now loads, and so does a program whose top-level variable reads such a variable or object expression of an imported component. Before, loading stopped with `Missing value: *objectexpr_ObjectExpr`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["variables", "apis and linking", "traits and objects"],
+     "rows": [648],
+     "earlier": [],
+     "where": [{"file": "CUWrapper.java", "in": ["initVars", "initObjectExprs"]}, {"file": "Driver.java", "in": ["evalComponent"]}]
+    }
+   ]
+  },
+  {
+   "unit": "12/C",
+   "title": "The checker's expected type at a label, and a crash",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["054c4bcfd9"],
+   "subject": "The compiled checker gives an expected type to a repeated operator and to a label body and its exits' with values, and checks a written static argument's bound with the written arguments put in",
+   "slug": "rung-checker-contexts",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-12.md:208",
+    "report": "explorations/compile-ladder/rung-checker-contexts/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-12/RECORD.md:78"]
+   },
+   "rows": [455, 560, 577, 627, 642, 644, 650, 651, 653],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [57, 14, {"The contexts that give a call an expected type": 71}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [23, 6, {"checkExprMisc": 17, "checkExpr": 5, "AtomicChecker": 2, "LabelExitTypes": 1}],
+    "Specification/basic/inference.tex": [17, 6, {"The Static Arguments of a Call": 17, "A Numeral Whose Conversions Tie": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [9, 3, {"checkExprOperators": 12}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [9, 3, {"argMatchesParam": 7, "staticArgsMatchStaticParams": 3, "staticArgsMatchStaticParamsForApp": 2}]
+   },
+   "tests": [
+    "InferRepeatedOperatorContext",
+    "InferResultOnlyLabelBody",
+    "MethodStaticArgsBoundNamesOther",
+    "MethodStaticArgsBoundNamesOtherSameName",
+    "XXXInferRepeatedOperatorContext",
+    "XXXInferResultOnlyLabelBody",
+    "XXXInferTightJuxtContext",
+    "XXXMethodStaticArgsBoundNamesOther",
+    "XXXMethodStaticArgsBoundNamesOtherSameName",
+    "XXXSpawnInAtomicExitValue"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Checker passes the expected type to an operator repeated over three or more operands",
+     "since": "Compiled, `y: BoxV[\\ZZ64\\] = 1 OPLUS 2 OPLUS 3`, with `opr OPLUS[\\T\\](a: Any, b: ZZ32): BoxV[\\T\\]`, now checks. Before, it was refused because `T` became `Object`. This holds for a multifix declaration and for left-to-right binary applications; a tight juxtaposition of non-functions, as `a(b)`, still gets no expected type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "operators"],
+     "rows": [644],
+     "earlier": [],
+     "where": [{"file": "Operators.scala", "in": ["checkExprOperators"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Checker accepts written method type arguments whose bounds name another static parameter",
+     "since": "A dotted method call such as `O.gen[\\String, Box[\\String\\]\\](Box[\\String\\]())`, where the second parameter's bound is `Box[\\R\\]` and `R` is the first, now compiles and runs. Before, the checker stopped with 'R is not in the kind env'. An argument that does not meet its bound is refused with 'No such method O.gen.'.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "overloading and dispatch"],
+     "rows": [651],
+     "earlier": [{"unit": "11/E", "how": "mends", "words": "Since rung E's renaming (R-627), the same-name shape stopped there too, with 'G$1 is not in the kind env'."}],
+     "where": [{"file": "STypesUtil.scala", "in": ["staticArgsMatchStaticParamsForApp", "argMatchesParam"]}]
+    },
+    {
+     "short": "Checker gives a label's body and exit values the label's expected type",
+     "since": "In a function returning `ZZ32`, a `label` body or `exit ... with` value ending in a generic `stop(s)`, whose type parameter only its result names, now checks; before, it was typed `Any` and refused. This removes one checker error in the one library (`String.fss`). The code generator still cannot compile `label`, so such a program does not yet run compiled.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["inference", "control"],
+     "rows": [642],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc", "LabelExitTypes"]}, {"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Checker refuses `spawn` inside `atomic` also where it expects a certain type",
+     "since": "The checker refuses a `spawn` inside an `atomic` expression whether or not the place where it stands has an expected type. Before, it made this test only where there was no expected type, and skipped it elsewhere. The value in `exit ... with` was refused before too, and still is, though it now takes the expected type of its `label`.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["AtomicChecker", "checkExpr"]}]
+    }
+   ]
+  },
+  {
+   "unit": "12/R",
+   "title": "The ranges' last generic bodies",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["abe8b03427"],
+   "subject": "The ranges' bounds check and narrowToRange move to the ZZ32 kinds of rank 1 to 3, comparing corner by corner at rank 2 and 3; the open range's five methods fail; a prefix set's index-value pairs have indices, and ImmutableArray1 reads r'.left.get",
+   "slug": "rung-range-kinds",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-12.md:236",
+    "report": "explorations/compile-ladder/rung-range-kinds/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-12/RECORD.md:108"]
+   },
+   "rows": [577, 599, 600, 608, 634, 654, 655, 656, 657, 658, 659],
+   "decisions": [],
+   "over": {"b872d65a16": 1},
+   "files": {
+    "Library/RangeInternals.fss": [101, 4, {"narrowToRange": 57, "errorPrintln": 4, "checkSelection": 2, "checkSelection2D": 2, "checkSelection3D": 2}],
+    "Library/FortressLibrary.fss": [18, 13, {"narrowToRange": 12, "fail": 5, "opr[r": 2, "checkSelection": 2, "truncL": 2, "truncR": 2, "every": 2, "imposeStride": 2, "atMost": 2}],
+    "Library/RangeInternals.fsi": [26, 1, {"narrowToRange": 21, "checkSelection": 3, "checkSelection2D": 2, "checkSelection3D": 1}],
+    "Library/FortressLibrary.fsi": [5, 3, {"narrowToRange": 8}],
+    "Library/PrefixSet.fss": [1, 1, {"indices": 2}]
+   },
+   "tests": [
+    "ArrayRangeCornerBounds",
+    "ImmutableArrayRangeSubscript",
+    "PrefixSetIndices",
+    "RangeKindBodies",
+    "RangeNarrowKinds",
+    "TrivialOpenRangeAtMostStop",
+    "TrivialOpenRangeEveryStop",
+    "TrivialOpenRangeImposeStrideStop",
+    "TrivialOpenRangeTruncLStop",
+    "TrivialOpenRangeTruncRStop"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Narrowing a 2D or 3D range checks bounds separately on every axis",
+     "since": "((0,0):(9,9)).narrowToRange((2,-1):(5,5)) now raises IndexOutOfBounds; it answered (2,0):(5,5), because corners were compared as tuples in lexicographic order. Range subscripts and subarrays of arrays of rank 2 and 3 now raise for such ranges too; rank 1 is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "arrays", "tuples"],
+     "rows": [657],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["checkSelection2D", "checkSelection3D", "narrowToRange"]},
+      {"file": "RangeInternals.fsi", "in": ["checkSelection2D", "checkSelection3D"]},
+      {"file": "ArrayRangeCornerBounds", "in": []},
+      {"file": "RangeKindBodies", "in": []}
+     ]
+    },
+    {
+     "short": "Five methods of the open range (:) now fail instead of answering",
+     "since": "On (:), the methods truncL, truncR, every, imposeStride and atMost now stop with a message naming the open range; (:).truncL(3), for example, used to answer a range. The expressions (:):3 and (:)#3 reach two of these methods, so they stop too.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "error messages"],
+     "rows": [656],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["truncL", "truncR", "every", "imposeStride", "atMost"]},
+      {"file": "TrivialOpenRangeTruncLStop", "in": []},
+      {"file": "TrivialOpenRangeImposeStrideStop", "in": []},
+      {"file": "TrivialOpenRangeAtMostStop", "in": []}
+     ]
+    },
+    {
+     "short": "walk answers indices on a prefix set's index-value pairs instead of stopping",
+     "since": "For a prefix set ps, ps.indexValuePairs.indices now gives 0#|ps|. Before, walk stopped on every prefix set because it found no method indices on the set.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["collections", "ranges"],
+     "rows": [658],
+     "earlier": [],
+     "where": [{"file": "PrefixSet.fss", "in": ["indices"]}, {"file": "PrefixSetIndices", "in": []}]
+    },
+    {
+     "short": "The checker accepts narrowToRange and its bounds check in the one library",
+     "since": "The bounds check behind narrowToRange compared bounds with > and < on any index type I, which declares neither, so the checker refused it; it also refused FullRange's narrowing to an open range such as (::2), whose body had a wider type than declared. The bodies that check bounds now stand in the range traits over ZZ32 and over pairs and triples of ZZ32, and the generic traits Range, BoundedRange and FullRange declare that narrowToRange abstract. Other errors that the checker finds in the one library remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["ranges", "traits and objects", "overloading and dispatch"],
+     "rows": [654, 655],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["narrowToRange", "checkSelection", "checkSelection2D", "checkSelection3D"]},
+      {"file": "FortressLibrary.fss", "in": ["narrowToRange"]},
+      {"file": "FortressLibrary.fsi", "in": ["narrowToRange"]},
+      {"file": "RangeInternals.fsi", "in": ["narrowToRange", "checkSelection", "checkSelection2D", "checkSelection3D"]}
+     ]
+    },
+    {
+     "short": "ImmutableArray1's range subscript reads the range's lower bound through left",
+     "since": "The one library's range subscript on ImmutableArray1 asked a full range for lower, which its type does not declare; it now reads left, as Array1 does. walk gives the same value as before, and the checker now reports another error in that method that this one hid.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "ranges"],
+     "rows": [608],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr[r"]}, {"file": "ImmutableArrayRangeSubscript", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "12/G",
+   "title": "The reductions typed at the element type",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["aadd02f236"],
+   "subject": "The identity-less reductions are typed at their element type: simpleJoin at R, every lift at R and the lifted type Maybe[\\R\\] where AnyMaybe stood",
+   "slug": "rung-reduction-types",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-12.md:274",
+    "report": "explorations/compile-ladder/rung-reduction-types/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-12/RECORD.md:98"]
+   },
+   "rows": [424, 425, 433, 436, 473, 577, 628, 631, 645],
+   "decisions": [],
+   "over": {"0ae526b31a": 4, "d846e3644c": 4, "a9b9933e66": 1},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     44,
+     44,
+     {
+      "__bigOperatorSugar": 16,
+      "Comprehension": 12,
+      "lift": 8,
+      "simpleJoin": 6,
+      "join": 4,
+      "Just": 4,
+      "unlift": 4,
+      "distribute": 4,
+      "BigReduction": 4,
+      "AssociativeReduction": 2,
+      "LiftedCommutativeMonoidReduction": 2,
+      "empty": 2,
+      "MaxSumReductionPair": 2,
+      "MinSumReductionPair": 2,
+      "opr BIG MIN[\\T extends StandardMin[\\T\\]\\]()": 2,
+      "opr BIG MAX[\\T extends StandardMax[\\T\\]\\]()": 2,
+      "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()": 2,
+      "opr BIG MIN_MIN[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MIN_MAX[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MAX_MIN[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MAX_MAX[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG //()": 2
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     13,
+     13,
+     {
+      "AssociativeReduction": 2,
+      "join": 2,
+      "simpleJoin": 2,
+      "lift": 2,
+      "unlift": 2,
+      "opr BIG MIN[\\T extends StandardMin[\\T\\]\\]()": 2,
+      "opr BIG MAX[\\T extends StandardMax[\\T\\]\\]()": 2,
+      "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()": 2,
+      "opr BIG MIN_MIN[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MIN_MAX[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MAX_MIN[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG MAX_MAX[\\T extends StandardMinMax[\\T\\],U extends StandardMinMax[\\U\\]\\]()": 2,
+      "opr BIG //()": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [5, 4, {"The inference of a call's static arguments": 5, "Reductions whose element type nothing fixes": 4}],
+    "Library/Set.fss": [3, 3, {"opr BIG INTERSECTION[\\R extends StandardTotalOrder[\\R\\]\\]()": 2, "BigReduction": 2, "__bigOperatorSugar": 2}],
+    "Specification/basic/inference.tex": [3, 3, {"A Numeral Whose Conversions Tie": 6}],
+    "Library/Generator22D.fss": [1, 1, {"efficientImplDistributiveImpl": 2}],
+    "Library/Set.fsi": [1, 1, {"opr BIG INTERSECTION[\\R extends StandardTotalOrder[\\R\\]\\]()": 2}]
+   },
+   "tests": [
+    "GeneratorDeclarations",
+    "HeapShakedown",
+    "HeapTest",
+    "OpenTupleDispatchWalk",
+    "RangePrototype",
+    "UnwrittenBigMinMaxWalk",
+    "UnwrittenBigOperatorsWalk",
+    "UnwrittenTupleMinMaxWalk",
+    "XXXUnwrittenBigMinMaxWalk",
+    "XXXUnwrittenSetBigOperatorsWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk runs BIG MINMAX and the tuple MIN/MAX reductions without static arguments",
+     "since": "Under walk, `BIG MINMAX[i <- 0#4] i` gives (0, 3), and `BIG MIN_MIN`, `MIN_MAX`, `MAX_MIN` and `MAX_MAX` also answer without static arguments; before, they stopped at a `simpleJoin` with no body. The set reductions `BIG UNION` and `BIG INTERSECTION` still stop without static arguments, and the compiled checker still refuses reductions written that way.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "inference", "tuples"],
+     "rows": [473],
+     "earlier": [{"unit": "", "how": "finishes", "words": "R-473's open half fixed"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["AssociativeReduction", "simpleJoin", "lift", "join", "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()"]},
+      {"file": "FortressLibrary.fsi", "in": ["AssociativeReduction", "simpleJoin"]}
+     ]
+    },
+    {
+     "short": "Reductions without an identity join at their element type and lift to Maybe[\\R\\]",
+     "since": "In the one library, `AssociativeReduction[\\R\\]` now declares `simpleJoin(a:R, b:R): R` and lifts to `Maybe[\\R\\]`, where it had `simpleJoin(a:Any, b:Any): Any` and `AnyMaybe`; the big operators `MIN`, `MAX`, `MINMAX`, the four tuple forms such as `MIN_MAX`, `//` and set `INTERSECTION` declare the new lifted type. Under walk, a program's own reduction of this kind now stops if its `simpleJoin` takes `Any` or parameters without types, and code that gave `AnyMaybe` to `generate` as its static argument must name the `Maybe` type, such as `Maybe[\\ZZ32\\]`. The trait `AnyMaybe` still exists.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["generators and reductions", "type forms"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["AssociativeReduction", "LiftedCommutativeMonoidReduction", "simpleJoin", "lift", "BigReduction"]},
+      {"file": "FortressLibrary.fsi", "in": ["AssociativeReduction", "simpleJoin", "lift"]},
+      {"file": "Set.fss", "in": ["opr BIG INTERSECTION[\\R extends StandardTotalOrder[\\R\\]\\]()"]}
+     ]
+    },
+    {
+     "short": "Checker no longer reports 13 errors in the one library's reduction declarations",
+     "since": "Eight reductions, those of `BIG MIN`, `BIG MAX`, `BIG MINMAX`, the four tuple forms such as `BIG MIN_MAX`, and `BIG //`, no longer count as leaving `simpleJoin` unimplemented. In `AssociativeReduction` and `LiftedCommutativeMonoidReduction`, the conditions `if av <- a` in `join` and `if res <- r` in `unlift` now bind from a `Maybe`, where `AnyMaybe` was refused as no `Condition`; `MonoidReduction`'s `lift` now takes `R`, as its api says, and passes. Other checker errors in the library remain, and compiled programs see no difference.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["generators and reductions", "traits and objects"],
+     "rows": [628],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["simpleJoin", "join", "unlift", "lift", "LiftedCommutativeMonoidReduction"]},
+      {"file": "FortressLibrary.fsi", "in": ["AssociativeReduction", "simpleJoin", "join", "unlift"]}
+     ]
+    },
+    {
+     "short": "Specification: set reductions, not BIG MINMAX, stop under walk without static arguments",
+     "since": "Three passages on walk's inference for reductions said that `BIG MINMAX` without static arguments stops. They now say that the library's `BIG UNION` and `BIG INTERSECTION` over sets, written without static arguments, stop at their first element.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["generators and reductions", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "12/S",
+   "title": "28 slips of the arrays, and String and QQ",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["74b28e9d4a"],
+   "subject": "The one library's storing objects, immutable factory and subarray, matrix product and transpose and SUFFIX_SUM answer their declared types, String's left and right answer Just, and QQ's rounding throws DivisionByZero at the infinities and 0/0",
+   "slug": "rung-library-slips",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-12.md:305",
+    "report": "explorations/compile-ladder/rung-library-slips/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-12/RECORD.md:88"]
+   },
+   "rows": [330, 437, 577, 606, 608, 635],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [57, 0, {"The rounding of an infinite or indefinite rational": 57}],
+    "Library/FortressLibrary.fss": [
+     32,
+     17,
+     {
+      "mma": 12,
+      "mm": 12,
+      "ceiling": 2,
+      "truncate": 2,
+      "__DefaultVector": 2,
+      "__immutableFactory1": 2,
+      "__DefaultMatrix": 2,
+      "TransposedMatrix": 2,
+      "add": 2,
+      "subtract": 2,
+      "negate": 2,
+      "left": 2,
+      "right": 2,
+      "opr SUFFIX_SUM(x": 2,
+      "put": 1
+     }
+    ],
+    "Specification/basic-lib/numbers.tex": [8, 2, {"\\EXP{\\VAR{truncate": 10}],
+    "Library/FortressLibrary.fsi": [1, 1, {"__immutableFactory1": 2}]
+   },
+   "tests": ["IntegerOrderNumerals", "NumberOrderListDeclarations", "StringPieces", "TransposedMatrixAndFreeze"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "QQ rounding throws DivisionByZero at +infinity, -infinity and 0/0",
+     "since": "Under walk, `floor`, `ceiling`, `round`, `truncate` and both rounding brackets of a QQ such as `1/0` or `0/0` throw DivisionByZero. Before, `round` stopped the program and the others returned the QQ itself, although they declare ZZ; the specification now says they throw, and the rounding of floating-point types is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [635],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["ceiling", "truncate"]}, {"file": "numbers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "String's own left and right getters answer Just(c), not the bare character",
+     "since": "Under walk, a string that takes these getters from the trait String, such as a concatenated one, now answers `Just` of its first or last character, as the declared `Maybe[\\Char\\]` says. Before, it answered the character itself; an empty string still answers Nothing.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "getters and fields"],
+     "rows": [606],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["left", "right"]}]
+    },
+    {
+     "short": "add, subtract and negate on a transposed matrix run instead of dying",
+     "since": "Under walk, the methods `add`, `subtract` and `negate` of the library's TransposedMatrix (what `t()` of a matrix gives) now compute with Matrix's `+`, `-` and prefix `-`. Before, they called methods that Matrix does not declare, so `add` for example stopped with \"Cannot find definition for method add\"; `add` still takes only another transposed matrix.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["add", "subtract", "negate", "TransposedMatrix"]}]
+    },
+    {
+     "short": "The checker reports 32 fewer errors in the one library's arrays, String and QQ",
+     "since": "Before, these places broke a declared bound, returned another type than declared, or called a method that does not exist; 162 errors in the component FortressLibrary remain. Now the library's default vector, default matrix and transposed matrix declare `T extends Number` as their traits do, the factory `__immutableFactory1` declares ImmutableArray1 instead of ReadableArray1, Matrix's `mul` writes its parallel halves as `do ... also do`, SUFFIX_SUM loops over a reversed range, and the immutable subarray's unusable `put` is removed; the repairs to String's `left` and `right`, QQ's rounding and the transposed matrix's `add`, `subtract` and `negate` count too. Still refused are, among others, the factories `vector` and `matrix`, the arithmetic on T in the matrix products, and the body of `__immutableFactory1`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["__DefaultMatrix", "__immutableFactory1", "mma", "mm", "opr SUFFIX_SUM(x"]},
+      {"file": "FortressLibrary.fsi", "in": ["__immutableFactory1"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

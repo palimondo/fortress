@@ -1,0 +1,352 @@
+{
+ "batch": "18",
+ "theme": {
+  "theme": "The checker enforces `where` conditions; walk reads trait generic methods' bounds where they are declared",
+  "aim": "The checker reported an error on the one library's comparison of lists, because every list was declared ordered whether or not its elements were; a type was now to extend another only where its `where` condition holds. Beside that, the checker was to test `where` conditions it had ignored, and walk was to stop giving quietly wrong type arguments to generic methods declared in traits.",
+  "came": "All three rungs landed, and the checker's errors on the one library fell from 35 to 34, the list comparison being the one that went. The checker now refuses types and calls whose `where` condition fails, though not yet where a constraint's bound names a where-clause variable, and walk now picks the same type arguments for a trait's generic method as for an object's. A repair after the review stopped the checker from taking an `extends` entry's condition as given in the rest of a declaration's header.",
+  "left": "A member that needs the condition can still be called where it fails, walk and compiled type tests still take the condition as true, and for the checker a list of floats or of pairs now has no order.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-18.md",
+  "record": "explorations/compile-ladder/climb-batch-18/RECORD.md",
+  "review": "explorations/reviews/batch-18-review.md"
+ },
+ "units": [
+  {
+   "unit": "18/W",
+   "title": "Walk reads a method's bounds where the trait declares them",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-18",
+   "commits": ["5262a2412a"],
+   "subject": "Walk reads a trait's generic method's bounds and coercion targets where the trait declares them, and names the overloading rule that refuses a generic pair",
+   "slug": "rung-walk-trait-method-bounds",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-18.md:84",
+    "report": "explorations/compile-ladder/rung-walk-trait-method-bounds/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-18/RECORD.md:110", "explorations/compile-ladder/climb-batch-18/RECORD.md:270"]
+   },
+   "rows": [21, 364, 539, 765, 766, 772],
+   "decisions": [45, 46, 48, 74, 124],
+   "over": {"6d187d0697": 9, "8f7e183d49": 8, "9879d43860": 5, "669b77d03d": 3, "0416821881": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [73, 24, {"OverloadedFunction": 29, "validOnDeclaredDomains": 23, "ruleFailure": 21, "genericPairValid": 16, "returnTypeRule": 5, "DomainReading": 3}],
+    "Specification/appendices/changes.tex": [19, 8, {"The inference of a call's static arguments": 21, "Overloading with static parameters": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [15, 4, {"inferWithCoercionOrFail": 7, "EvaluatorBase": 6, "declarationEnv": 4, "boundAtInstances": 2}],
+    "Specification/basic/inference.tex": [4, 11, {"The Static Arguments of a Call": 12, "A Numeral Whose Conversions Tie": 3}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java": [12, 0, {"GenericMethod": 8, "getTypeEnv": 4}]
+   },
+   "tests": [
+    "GenericBesidePlainNoMeetWalk",
+    "GenericBesidePlainReturnRuleWalk",
+    "GenericBoundsNoMeetWalk",
+    "GenericOverloadInstancesApartWalk",
+    "GenericReturnRuleInvariantWalk",
+    "GenericReturnRuleOuterParamWalk",
+    "InheritedGenericFunctionalMethodBesidePlain",
+    "NoDuplicatesRuleSizeWalk",
+    "NoDuplicatesRuleWalk",
+    "TraitGenericMethodInference",
+    "XXXGenericFunctionalMethodsNestedWalk",
+    "XXXGenericTraitFunctionalMethodsNestedWalk",
+    "XXXInheritedGenericFunctionalMethodBesidePlain",
+    "XXXTraitGenericMethodInference"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk infers a trait's generic method's type arguments by its bounds and coercions",
+     "since": "With `wrap[\\T\\](a: T, b: T): Box[\\T\\]` declared in a trait, a ZZ32 and a ZZ64 now give `Box[\\ZZ64\\]` with the ZZ32 converted, not `Box[\\AnyIntegral\\]`. A call `make()` of a trait's `make[\\T extends Number\\](): Empty[\\T\\]` now gives `Empty[\\Number\\]`, not `Empty[\\BottomType\\]`; the same methods declared in an object already did both. Only walk; a call outside the bound still fails with another error than an object's method gives.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "static parameters", "traits and objects"],
+     "rows": [766],
+     "earlier": [],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["declarationEnv", "inferWithCoercionOrFail", "boundAtInstances"]},
+      {"file": "GenericMethod.java", "in": ["getTypeEnv"]},
+      {"file": "TraitGenericMethodInference", "in": []}
+     ]
+    },
+    {
+     "short": "walk runs an inherited generic functional method beside an object's plain one",
+     "since": "A trait declares `describe[\\T extends Shape\\](self, x: T)`, and an object that inherits it declares `describe(self, x: Circle)`. A call with a Square, another Shape, now runs the generic one; before, it died with \"Failed to find any matching overload\". Two generic functional methods, where one takes only a part of what the other takes, can still be refused at load or fail at the call.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "inference", "traits and objects"],
+     "rows": [765],
+     "earlier": [],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["declarationEnv", "boundAtInstances", "inferWithCoercionOrFail"]},
+      {"file": "GenericMethod.java", "in": ["getTypeEnv"]},
+      {"file": "InheritedGenericFunctionalMethodBesidePlain", "in": []}
+     ]
+    },
+    {
+     "short": "walk's refusal of a generic overloading pair says which overloading rule fails",
+     "since": "Refusing at load a pair with static parameters, walk now reports a failed Return Type Rule or Meet Rule by name, or that the parameter lists have the same types (No Duplicates). Before, it said \"at least one pair of parameters must have excluding types\". Which pairs load is unchanged, and pairs that walk cannot compare on their declared parameter types, such as those with rest parameters, keep the old message.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["error messages", "overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "a pair refused there still gets the message of the rule P-45 removed"}],
+     "where": [{"file": "OverloadedFunction.java", "in": ["ruleFailure", "validOnDeclaredDomains", "genericPairValid", "DomainReading"]}]
+    }
+   ]
+  },
+  {
+   "unit": "18/X",
+   "title": "A trait that extends another under a condition",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-18",
+   "commits": ["372b9bf6a3"],
+   "subject": "The compiled checker reads conditional extension, and a list is ordered where its elements are totally ordered",
+   "slug": "rung-checker-conditional-extension",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-18.md:121",
+    "report": "explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-18/RECORD.md:79", "explorations/compile-ladder/climb-batch-18/RECORD.md:242"]
+   },
+   "rows": [17, 634, 701, 752],
+   "decisions": [27, 42, 124, 148, 151],
+   "over": {"24db899faa": 2, "7fd8fddc86": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [99, 0, {"Conditional extension": 99}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [
+     57,
+     6,
+     {
+      "conditionalParents": 16,
+      "TypeAnalyzer": 15,
+      "withConditionalParents": 8,
+      "condition": 8,
+      "pSubInner": 7,
+      "parents": 4,
+      "throughParent": 2,
+      "isConditional": 2,
+      "openWhereSizes": 1
+     }
+    ],
+    "Specification/basic/trait-parameters.tex": [26, 0, {"Where Clauses": 26}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala": [25, 0, {"withExtendsConditions": 10, "KindEnv": 8, "extendsConditions": 6, "lookupOpened": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [18, 4, {"walk": 22}],
+    "Library/List.fss": [7, 1, {"List": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [6, 2, {"checkDecls": 8}],
+    "Library/List.fsi": [5, 1, {"List": 6}],
+    "Library/FortressLibrary.fss": [1, 2, {"LexicographicOrder": 2, "ActualReduction": 1}],
+    "Library/PureList.fss": [2, 1, {"List": 3}],
+    "Library/FortressLibrary.fsi": [1, 1, {"LexicographicOrder": 2}]
+   },
+   "tests": ["CondExtendChecker", "CondExtendInheritedMember", "XXXCondExtendRefuseChecker", "XXXCondExtendUnconditionalEntryChecker", "XXXConditionalExtensionTypeTestWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The checker refuses a value as its conditional supertype where the `where` condition fails",
+     "since": "With `trait Shows end`, `trait Ord[\\E\\] end` and `object Box[\\E\\](x: E) extends { Shows where { E extends Ord[\\E\\] } }`, the checker now refuses a `Box[\\String\\]` where a `Shows` is expected; before, it took every `Box` for a `Shows`. This holds only for a `where` clause on an `extends` entry that binds no new variable and holds only constraints of the form `X extends T`. A member that needs the condition can still be called where the condition fails, and type tests, in walk and in compiled code, still take the condition as true.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "TypeAnalyzer.scala", "in": ["parents", "conditionalParents", "withConditionalParents", "pSubInner", "isConditional"]},
+      {"file": "KindEnv.scala", "in": ["extendsConditions"]}
+     ]
+    },
+    {
+     "short": "The compiled checker checks a conditionally extending declaration's members under its condition",
+     "since": "In a trait or object with `extends { T where { E extends Ord[\\E\\] } }`, the members and that `extends` entry are now checked knowing that `E` extends `Ord[\\E\\]`, so a member may use `Ord`'s methods on an `E`; before, the checker reported errors such as 'No such method E.lt'. The other `extends` entries do not get the condition. Clauses that bind a new variable or hold other kinds of constraint are read as before.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["where clauses", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Decls.scala", "in": ["checkDecls"]},
+      {"file": "KindEnv.scala", "in": ["withExtendsConditions", "extendsConditions"]},
+      {"file": "TypeWellFormedChecker.scala", "in": ["walk"]}
+     ]
+    },
+    {
+     "short": "The one library declares lists ordered only where their elements are totally ordered",
+     "since": "`LexicographicOrder` now requires elements that extend `StandardTotalOrder`, and `List` (also in `PureList`) extends it only under that condition; before, every list was declared ordered, and the checker refused the library's own `CMP` of two elements. For the checker a list of pairs or of `RR64` now has no order. `List.fss`, but not `PureList`, therefore gives every list an element-by-element `=` of its own. Walk ignores the condition, so it orders and compares lists as before.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "where clauses", "operators"],
+     "rows": [634],
+     "earlier": [{"unit": "13/O", "how": "finishes", "words": "the tuple half was built in climb batch 13, rung O"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["LexicographicOrder"]},
+      {"file": "List.fss", "in": ["List"]},
+      {"file": "List.fsi", "in": ["List"]},
+      {"file": "PureList.fss", "in": ["List"]}
+     ]
+    },
+    {
+     "short": "The specification now says what a `where` clause on an `extends` entry means",
+     "since": "The \"Where Clauses\" section and a new Appendix I entry say that, for a clause with only trait constraints and no new variable, the type extends the entry only where the constraints hold. Before, the grammar allowed the clause but the text gave it no meaning. The appendix also records that walk and compiled type tests do not yet follow this.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "trait-parameters.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "18/K",
+   "title": "Where conditions checked where they apply",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-18",
+   "commits": ["396e4ed8da"],
+   "subject": "The compiled checker checks a where clause's constraints where they apply: at a dotted call, at a call through a where-clause variable, at a type's use, and in a comprises clause's opening and extender check",
+   "slug": "rung-checker-where-checks",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-18.md:168",
+    "report": "explorations/compile-ladder/rung-checker-where-checks/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-18/RECORD.md:94", "explorations/compile-ladder/climb-batch-18/RECORD.md:252"]
+   },
+   "rows": [470, 677, 701, 748, 749, 750, 753, 754, 771],
+   "decisions": [148, 151],
+   "over": {"24db899faa": 12, "7fd8fddc86": 6, "079f54ea91": 3, "2b1cd8e639": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [58, 0, {"unmetWhere": 28, "getCandidatesForMethod": 19, "walk": 6, "selfArgs": 4, "finder": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [30, 17, {"TypeHierarchyChecker": 28, "isEligibleToExtend": 7, "everyKnownSubtypeListed": 5, "atArgs": 4, "comprisesContains": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [21, 14, {"openWhereSizes": 19, "whereSizes": 9, "TypeAnalyzer": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [31, 0, {"walk": 30, "finder": 1}],
+    "Specification/appendices/changes.tex": [15, 8, {"The traits that extend a closed trait": 23}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [18, 1, {"makeArrowFromFunctional": 19}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [8, 1, {"slv": 9}]
+   },
+   "tests": [
+    "ComprisesWhereBoundExtenderChecker",
+    "OpenTypeWhereConstraintChecker",
+    "OpenTypeWhereSelfBoundChecker",
+    "WhereBoundDottedCallChecker",
+    "WhereVariableBoundCallChecker",
+    "XXXComprisesWhereBoundExtenderChecker",
+    "XXXComprisesWhereConstraintExtenderChecker",
+    "XXXOpenTypeWhereConstraintChecker",
+    "XXXStaticArgBoundNestedCall",
+    "XXXWhereBoundDottedCallChecker",
+    "XXXWhereBoundDottedCallWalk",
+    "XXXWhereConstraintExtendsChecker",
+    "XXXWhereConstraintTypeUseChecker",
+    "XXXWhereVariableBoundCall",
+    "XXXWhereVariableScopeWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled checker refuses dotted method calls whose receiver breaks the method's where constraint",
+     "since": "With `showIt(): String where { T extends Shows }` in `Holder[\\T\\]`, the checker now refuses `Holder[\\String\\](\"s\").showIt()`; before, it accepted the call. An overload that fails the constraint is passed over for another. A constraint whose bound names the method's own static parameters or a where-clause variable is still not checked, and walk still runs such calls.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "overloading and dispatch"],
+     "rows": [748],
+     "earlier": [{"unit": "17/L", "how": "finishes", "words": "climb batch 17 built the checker's reading of a constraint as a bound (rung L, F-250)"}],
+     "where": [{"file": "Functionals.scala", "in": ["getCandidatesForMethod", "unmetWhere"]}]
+    },
+    {
+     "short": "Compiled checker refuses types and constructor calls that break a declaration's where constraint",
+     "since": "For `object Wrap[\\T\\](x: T) where { T extends Shows }`, the type `Wrap[\\String\\]` and the call `Wrap(\"s\")` are now refused as ill-formed, as is extending such a trait at a wrong type; before, the checker accepted them. A constraint whose bound names a where-clause variable is still not checked.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "static parameters"],
+     "rows": [750],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["walk"]}]
+    },
+    {
+     "short": "Compiled checker refuses an extender outside the bound of a comprises clause's where variable",
+     "since": "With `trait AnyNumBox comprises { NBox[\\E\\] } where [\\E extends Number\\]`, the checker now refuses `object NBox[\\E extends Object\\](item: E) extends AnyNumBox` and still accepts it with `E extends Number`. Before, it accepted both, because it ignored the bound on the clause's `E`. A bound written as a constraint, `where [\\E\\] { E extends Foo }`, counts too. Walk's check at load still ignores the bound.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "where clauses"],
+     "rows": [753],
+     "earlier": [],
+     "where": [{"file": "TypeHierarchyChecker.scala", "in": ["comprisesContains", "atArgs"]}, {"file": "TypeAnalyzer.scala", "in": ["whereSizes"]}]
+    },
+    {
+     "short": "Compiled checker infers where-clause variables named in a function's type-parameter bounds",
+     "since": "Take `g[\\U, V\\](u: U, v: V) where [\\nat n\\]{U extends X[\\n\\], V extends Y[\\n\\]}`, with `O` an `X[\\1\\]` and `P` a `Y[\\1\\]`. The checker now accepts `g(O, P)`; before, it refused the call. If `P` is a `Y[\\2\\]`, no `n` fits both and the call stays refused, though walk runs it. An accepted call still does not run compiled, because the code generator stops on it.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "inference", "static parameters"],
+     "rows": [749],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["makeArrowFromFunctional"]}, {"file": "Formula.scala", "in": ["slv"]}]
+    },
+    {
+     "short": "Compiled checker uses where constraints to bound types from a comprises clause",
+     "since": "When a value of a trait declared `comprises { List[\\E\\] } where [\\E\\] { E extends Foo }` is passed where a `List` is expected, the checker now knows that its `E` extends `Foo`. Before, it refused calls that needed this bound, which walk ran. The change is shown for type checking only, not for a compiled run.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "exclusion and comprises", "inference"],
+     "rows": [771],
+     "earlier": [{"unit": "17/A", "how": "finishes", "words": "the opening of a type where-clause variable at a call (rung A, F-251), and left the checks of this rung as rows"}],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["whereSizes"]}]
+    },
+    {
+     "short": "Checker accepts a call where a comprises clause's variable has a bound naming itself",
+     "since": "With `trait AnyBox comprises { Box[\\E\\] } where [\\E extends StandardTotalOrder[\\E\\]\\]`, the compiled path's checker now accepts an `AnyBox` value passed to a function that takes a `Box[\\T\\]` and needs that bound on `T`. Before, the checker stopped with `E is not in the kind env`. With the bound written as a constraint, `where [\\E\\] { E extends StandardTotalOrder[\\E\\] }`, it refused the call. This is about type checking only, not a compiled run.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "exclusion and comprises", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "17/A", "how": "mends", "words": "the binding form had failed so since climb batch 17's rung A"}],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["openWhereSizes", "whereSizes"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+5b11849c6f",
+   "title": "Climb batch 18's repair after the merged-diff review: a declaration's header is checked without a conditional extension's conditions",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-18",
+   "commits": ["5b11849c6f"],
+   "subject": "Climb batch 18's repair after the merged-diff review: a declaration's header is checked without a conditional extension's conditions",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"372b9bf6a3": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [25, 9, {"walk": 34}],
+    "Specification/appendices/changes.tex": [14, 6, {"Conditional extension": 20}],
+    "Specification/basic/trait-parameters.tex": [7, 4, {"Where Clauses": 11}]
+   },
+   "tests": ["XXXCondExtendComprisesChecker", "XXXCondExtendExcludesChecker", "XXXCondExtendExcludesWhereChecker", "XXXCondExtendParamBoundChecker"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Checker refuses excludes, comprises and bounds valid only under a conditional extends entry's condition",
+     "since": "With `trait S end`, `trait Q end` and `trait Needs[\\T extends S\\] end`, the compiled checker now refuses `trait Box[\\E\\] extends { Q where { E extends S } } excludes { Needs[\\E\\] } end`: Box exists for every E, and the condition belongs to the entry Q alone; before, the checker took the condition as given there and accepted it. The same holds for a trait's `comprises` clause, and for the static parameter bounds and the own `where` clause of a trait or an object. The entry itself, an object's value parameters and the members are still checked with the condition, and `throws` clauses and contracts of traits and objects are still not checked at all.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "static parameters", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "18",
+       "how": "mends",
+       "words": "Climb batch 18's repair after the merged-diff review: a declaration's header is checked without a conditional extension's conditions"
+      }
+     ],
+     "where": [
+      {"file": "TypeWellFormedChecker.scala", "in": ["walk"]},
+      {"file": "trait-parameters.tex", "in": []},
+      {"file": "changes.tex", "in": []},
+      {"file": "XXXCondExtendExcludesChecker", "in": []}
+     ]
+    }
+   ]
+  }
+ ]
+}

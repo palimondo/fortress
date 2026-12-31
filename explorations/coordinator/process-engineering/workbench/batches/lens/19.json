@@ -1,0 +1,203 @@
+{
+ "batch": "19",
+ "theme": {
+  "theme": "Exclusion between generic declarations read over all parameters together; three String errors in the one library",
+  "aim": "The head of the project had decided that walk and the checker should both judge whether two generic declarations exclude each other by reading their parameter lists as a whole, as the type group's 2011 paper does. That and the three String errors were taken because they were already decided and measured, while the other candidates waited on open questions or later work, or were not ready.",
+  "came": "Both paths now accept pairs of generic declarations that exclude each other only when all parameters are read together, though they still differ on some pairs, such as those with `where` clauses or those excluded only by their type parameters' bounds. The checker's errors on the one library fell from 34 to 31, all three through the String fixes, and an object or trait declared `extends Any` now counts as an `Object`. Both changes landed.",
+  "left": "Walk still refuses some pairs with `where` clauses that the checker now accepts, the specification contradicts itself on its own types declared `extends Any`, such as `Tuple`, and most of the 31 remaining errors, 21 of them about arrays, wait on decisions by the head of the project.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-19.md",
+  "record": "explorations/compile-ladder/climb-batch-19/RECORD.md",
+  "review": "explorations/reviews/batch-19-review.md"
+ },
+ "units": [
+  {
+   "unit": "19/P",
+   "title": "Exclusion read over the whole parameter type",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-20",
+   "commits": ["14e91723f2"],
+   "subject": "Walk and the compiled checker read exclusion between two declarations with static parameters over the whole parameter type, by existential reduction",
+   "slug": "rung-existential-reduction",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-19.md:88",
+    "report": "explorations/compile-ladder/rung-existential-reduction/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-19/RECORD.md:68", "explorations/compile-ladder/climb-batch-19/RECORD.md:193"]
+   },
+   "rows": [159, 539, 740, 741, 759, 779, 780],
+   "decisions": [1, 2, 3, 4, 26, 45, 124, 148, 152],
+   "over": {"9879d43860": 3},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     172,
+     12,
+     {
+      "domainsExcludeTogether": 88,
+      "OverloadedFunction": 53,
+      "excludesAtMeet": 28,
+      "meetParams": 7,
+      "validOnDeclaredDomains": 3,
+      "genericPairValid": 3,
+      "genericMeetCovered": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [46, 7, {"Overloading with static parameters": 53}],
+    "Specification/advanced/overloading.tex": [18, 4, {"Declarations with Static Parameters": 22}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [14, 1, {"TypeSchemaAnalyzer": 9, "emptyED": 4, "reduceED": 2}],
+    "Specification/appendices/future.tex": [4, 3, {"Functions and Overloading": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [1, 1, {"excludes": 2}]
+   },
+   "tests": [
+    "GenericPairExcludesTogether",
+    "GenericPairExcludesTogetherWalk",
+    "GenericPairForcedObjectApartWalk",
+    "GenericPairFreeArgumentWalk",
+    "GenericPairObjectSupertypeOverlapWalk",
+    "GenericPairSharedSupertypeExclusion",
+    "XXXGenericBoundObjectOverlapWalk",
+    "XXXGenericObjectInstanceBesidePlainWalk",
+    "XXXGenericPairExcludesTogetherWalk",
+    "XXXGenericPairFreeArgument",
+    "XXXGenericPairSharedSupertypeExclusion",
+    "XXXGenericPairWhereExcludesTogetherWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Walk and checker accept generic overloads whose parameter types exclude only taken together",
+     "since": "`o[\\T\\](x: Q[\\T\\], b: Box[\\T\\])` beside `o[\\T\\](x: P[\\T\\], b: Box[\\T\\])` is accepted where `P` and `Q` exclude each other only at the same static argument, which `b` forces; before, walk refused the pair at load and the checker called it an invalid overloading. One of the two may have no static parameters. Walk does not do this for functions with `where` clauses or varargs, nor for functional methods of generic traits or objects; the checker accepts such a pair with a `where` clause, but the code generator does not compile it.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [740],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["domainsExcludeTogether", "excludesAtMeet", "genericPairValid", "validOnDeclaredDomains", "meetParams"]},
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["emptyED"]},
+      {"file": "OverloadingOracle.scala", "in": ["excludes"]}
+     ]
+    },
+    {
+     "short": "Checker accepts generic overloads that exclude through one shared generic supertype",
+     "since": "`copyOf[\\T\\](a: Frozen[\\T\\])` beside `copyOf[\\T\\](a: Thawed[\\T\\])` now compiles and runs, where `Frozen[\\E\\]` and `Thawed[\\E\\]` exclude each other and both extend `Readable[\\E\\]`. Walk already loaded this pair; the checker refused it. A pair that excludes only through its static parameters' bounds (`T extends Red` beside `T extends Blue`, both taking `Box[\\T\\]`) is still refused by the checker and loaded by walk.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [741],
+     "earlier": [],
+     "where": [{"file": "TypeSchemaAnalyzer.scala", "in": ["emptyED"]}, {"file": "OverloadingOracle.scala", "in": ["excludes"]}]
+    },
+    {
+     "short": "Specification reads generic exclusion through supertypes and tuple elements",
+     "since": "Two generic parameter types that are or extend instances of one generic trait, or whose tuple elements at one position do, can meet only where those instances have the same static arguments, operator arguments aside; before, the text said so only where both types mentioned that trait. The appendix of changes also states where walk and the checker still differ: `where` clauses, exclusion by the static parameters' bounds only, and a generic declaration with no written bound beside a plain one that takes `Any`.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "The revival's text of 30~September 2026 read"}],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "future.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "19/S",
+   "title": "Three sites of String",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-20",
+   "commits": ["4190069c4d"],
+   "subject": "An object or trait whose extends clause names Any alone extends Object, String's two || members over Any convert by the library's own way, and FlatString's api states its component's header",
+   "slug": "rung-string-conversion",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-19.md:130",
+    "report": "explorations/compile-ladder/rung-string-conversion/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-19/RECORD.md:94", "explorations/compile-ladder/climb-batch-19/RECORD.md:209"]
+   },
+   "rows": [374, 585, 611, 726, 743],
+   "decisions": [91, 124],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreDisambiguationDesugaringVisitor.java": [17, 4, {"namesOnlyAny": 9, "PreDisambiguationDesugaringVisitor": 8, "rewriteExtendsClause": 2}],
+    "Library/FortressLibrary.fss": [2, 2, {"opr ||(a": 2, "opr ||(self, b": 2}],
+    "Library/FlatString.fsi": [1, 2, {"FlatString": 2, "opr ||(a": 1}]
+   },
+   "tests": ["ConcatAnyOnLeftWalk", "DuplicateExtendsEntryLink", "ExtendsAnyIsObject", "ExtendsAnyIsObjectWalk", "XXXDuplicateExtendsEntry"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "An object or trait declared `extends Any` is now also an Object",
+     "since": "With `object Inf extends Any end`, a typecase on Inf now takes the Object branch, and Inf has Object's methods such as asString. Before, it took the else branch, and asking an Inf without its own asString for one failed. This holds for objects and traits on both paths; for object expressions it is stated only for walk.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["traits and objects", "type forms"],
+     "rows": [743],
+     "earlier": [],
+     "where": [{"file": "PreDisambiguationDesugaringVisitor.java", "in": ["rewriteExtendsClause", "namesOnlyAny", "PreDisambiguationDesugaringVisitor"]}]
+    },
+    {
+     "short": "walk concatenates a tuple or () standing to the left of a string",
+     "since": "`(1,2) || \"x\"` now gives a string, as a tuple to the right of a string already did. Before, walk stopped with ProgramError, because the library called asString on the tuple. This is in the one library. A tuple of seven or more elements, or a function, still fails beside a string.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}]
+    },
+    {
+     "short": "walk reports CastError for a function or 7-tuple concatenated with a string",
+     "since": "Using `||` between a string and a function, or a tuple of seven or more elements, still fails under walk, but now with CastError where it was ProgramError. This comes from the new bodies of String's two `||` members that take an Any.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["strings and characters", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}]
+    },
+    {
+     "short": "Checker accepts String's two `||` members over Any and FlatString's api",
+     "since": "The checker no longer refuses these three places in the one library: the two `||` bodies called asString on an Any, and api FlatString did not match its component. The api now says FlatString also extends DelegatedIndexed[\\Char, ZZ32\\], and no longer declares `||(a:FlatString, self)`, which the component never declared. Other checker errors in the library remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["strings and characters", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FlatString.fsi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+cf4ec59ea0",
+   "title": "Climb batch 19's repair after the merged-diff review: row 788 named in Appendix I's Effect of \"Overloading with static parameters\"",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-20",
+   "commits": ["cf4ec59ea0"],
+   "subject": "Climb batch 19's repair after the merged-diff review: row 788 named in Appendix I's Effect of \"Overloading with static parameters\"",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [11, 0, {"Overloading with static parameters": 11}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The specification now says walk accepts some ambiguous overloadings over generic object types",
+     "since": "Appendix I, under \"Overloading with static parameters\", says that walk loads `g[\\T\\](x: Box[\\T\\], y: ZZ32)` beside `g(x: Box[\\ZZ32\\], y: Any)`, where `Box` is an object type, and runs the first when both apply; the compiled checker refuses the pair. Before, the appendix left this difference out. Only the text changes: walk still loads such pairs.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [{"unit": "19", "how": "mends", "words": "Climb batch 19's repair after the merged-diff review: row 788 named in Appendix I's Effect"}],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

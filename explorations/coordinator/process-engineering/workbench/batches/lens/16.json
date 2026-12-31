@@ -1,0 +1,389 @@
+{
+ "batch": "16",
+ "theme": {
+  "theme": "The checker made faster and its output repeatable; wrong programs refused on both paths",
+  "aim": "None of the 49 errors the checker still found in the one library was free to fix: each waited on an answer from the head of the project, a language feature not yet built, or a larger checker project. So the batch moved none on purpose, and instead made the checker faster, made its output the same from run to run, and repaired faults outside that list on both paths.",
+  "came": "Checking the one library fell from 437 s to 97 s, and the order of the checker's messages no longer changes from run to run, though one error can still come and go. The compiled path now refuses duplicate declarations and inherited abstract methods left without a valid definition, and walk refuses overlapping generic declarations and an `if` on a value that is neither a `Boolean` nor a `Maybe`. All four rungs landed, and the error list stayed at 49, as planned.",
+  "left": "The one error that still comes and goes, because an omitted return type is taken from whichever api declaration of that name comes first, was left to repair, as was walk's loading of a generic declaration beside a plain one at its bound.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-16.md",
+  "record": "explorations/compile-ladder/climb-batch-16/RECORD.md",
+  "review": "explorations/reviews/batch-16-review.md"
+ },
+ "units": [
+  {
+   "unit": "16/S",
+   "title": "The checker's solver reuses its answers",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-10-16",
+   "commits": ["ee6bfcb8d4"],
+   "subject": "The compiled checker reduces each formula once and answers repeated exclusions and type lookups from memos; a test guards the build's long methods",
+   "slug": "rung-solver-speed",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-16.md:103",
+    "report": "explorations/compile-ladder/rung-solver-speed/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-16/RECORD.md:83", "explorations/compile-ladder/climb-batch-16/RECORD.md:273"]
+   },
+   "rows": [488, 577, 681, 688, 730],
+   "decisions": [148],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [
+     85,
+     6,
+     {
+      "dExc": 24,
+      "reduced": 12,
+      "TypeAnalyzer": 9,
+      "walk": 9,
+      "renamedApart": 7,
+      "definitelyExcludes": 6,
+      "removeSelfAsSubtype": 5,
+      "renamedVar": 5,
+      "same_id": 4,
+      "make": 3,
+      "pSubInner": 2,
+      "hashCode": 2,
+      "Renamed": 1,
+      "toString": 1,
+      "renamer": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [43, 1, {"typeCons": 14, "declaredTypeCons": 10, "TraitTable": 9, "findDeclared": 3, "ground": 3, "shareExclusion": 3, "lookUpTypeCons": 1, "sharedExclusion": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [10, 1, {"reduce": 6, "nImplies": 2, "openedSizeName": 1, "openedSizeCount": 1, "reduceOnce": 1}]
+   },
+   "tests": ["ExclusionMemoJUTest", "MethodSizeJUTest", "ReductionMemoJUTest", "TraitTableMemoJUTest"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The checker reuses more answers and checks the one library over four times faster",
+     "since": "Checking the one library on the compiled path took 437 s and now takes 97 s; the times are of that library, not of ordinary programs, and no checking rule changes. The checker now keeps three more kinds of answers: its simplified constraints on types, whether two types exclude each other, and which declaration a type's name means. Before, it simplified the same constraints and searched for the same names each time, and worked out an exclusion again when only its placeholder for an unknown type argument was a new one; the properties `fortress.analyzer.reduce.cache`, `fortress.analyzer.exclusion.cache` and `fortress.analyzer.typecons.cache` switch the reuse off.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [
+      {"file": "TypeAnalyzer.scala", "in": ["dExc", "reduced", "renamedApart", "pSubInner"]},
+      {"file": "Formula.scala", "in": ["reduce", "openedSizeCount"]},
+      {"file": "TraitTable.scala", "in": ["typeCons", "declaredTypeCons", "sharedExclusion", "shareExclusion"]}
+     ],
+     "topics": ["speed", "exclusion and comprises", "inference"],
+     "rows": [736],
+     "earlier": []
+    },
+    {
+     "short": "A test fails on any compiled method over 8,000 bytes that its list lacks",
+     "since": "`MethodSizeJUTest` reads every class file of the implementation's own build and fails on a method over 8,000 bytes of bytecode, the size past which the JVM by default never compiles a method to machine code. Before, a test guarded only `Walker`, the generated class that walks syntax trees. The twelve methods that were already too long are listed as allowed and stay long; the test also fails when a listed one disappears or drops under the limit.",
+     "effect": "work",
+     "seen": "none",
+     "where": [{"file": "MethodSizeJUTest", "in": []}],
+     "topics": ["JVM classes", "demos and tests", "speed"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "16/H",
+   "title": "The checker's output the same from run to run",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-10-16",
+   "commits": ["d2fe4e1d97"],
+   "subject": "Syntax tree nodes hash from their class's name, not the JVM's identity hash, so the checker's output keeps one order",
+   "slug": "rung-ast-hashes",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-16.md:140",
+    "report": "explorations/compile-ladder/rung-ast-hashes/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-16/RECORD.md:93", "explorations/compile-ladder/climb-batch-16/RECORD.md:291"]
+   },
+   "rows": [430, 488, 577, 730],
+   "decisions": [124, 148],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeHash.java": [37, 0, {"of": 13, "NodeHash": 7}],
+    "build.xml": [19, 0, {}],
+    "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java": [1, 1, {"writeGenerateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/astgen/TemplateGapClass.java": [1, 1, {"writeGenerateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/astgen/TransformationNode.java": [1, 1, {"writeGenerateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/_WrappedFValue.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Equal.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Higher.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Left.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Loose.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/LooseChain.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/LooseInfix.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Lower.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/None.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Postfix.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Prefix.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/RealExpr.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/RealType.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Right.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/Tight.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/TightChain.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/TightInfix.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/TypeLoose.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_opexpr/TypeTight.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/useful/Cons.java": [1, 1, {"generateHashCode": 2}],
+    "ProjectFortress/src/com/sun/fortress/useful/Empty.java": [1, 1, {"generateHashCode": 2}]
+   },
+   "tests": ["NodeHashJUTest", "XXXOmittedReturnTypeFromApi"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker takes apis and prints a union's members in a repeatable order",
+     "since": "Syntax tree nodes and their optional fields now compute their hashes from class names, and the build rewrites the generated node classes to do so. Before, the hashes came from numbers that the JVM gives to objects while it runs, so an error for the same source could print a union as OR(O0,I0) in one run and as OR(I0,O0) in another. Some variation is left: one checker error, tied to an omitted return type that is taken from the api, can still come and go (R-737), the variables of type inference still hash the old way, and walk's own orders are unchanged.",
+     "effect": "message",
+     "seen": "compiled",
+     "where": [
+      {"file": "build.xml", "in": []},
+      {"file": "NodeHash.java", "in": ["of"]},
+      {"file": "TemplateGapClass.java", "in": ["writeGenerateHashCode"]},
+      {"file": "EllipsesNode.java", "in": ["writeGenerateHashCode"]}
+     ],
+     "topics": ["error messages", "type forms", "caches and build"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "16/K",
+   "title": "Duplicate declarations refused, a broken bound told at the call",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-16",
+   "commits": ["c23b85fdc2"],
+   "subject": "The compiled checker reads a type's abstract functional methods, and reports a broken bound at each call",
+   "slug": "rung-checker-abstract-callsite",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-16.md:174",
+    "report": "explorations/compile-ladder/rung-checker-abstract-callsite/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-16/RECORD.md:103", "explorations/compile-ladder/climb-batch-16/RECORD.md:302"]
+   },
+   "rows": [373, 433, 572, 577, 584, 696, 707, 720, 726, 727],
+   "decisions": [26, 95, 96, 148, 149],
+   "over": {"70d5486f99": 10},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [83, 1, {"check": 27, "error": 23, "TypeWellFormedChecker": 10, "walk": 7, "outside": 6, "Placed": 3, "within": 3, "le": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [4, 17, {"declaredInUnit": 8, "toFunctionArrows": 7, "toFunctionalMethodArrows": 5, "paramsWithoutSelf": 1}],
+    "Specification/appendices/changes.tex": [7, 5, {"Overloading with static parameters": 12}]
+   },
+   "tests": [
+    "XXXAbstractFunctionalMethodReturnType",
+    "XXXDottedMethodMeetAbstractSibling",
+    "XXXFunctionalMethodMeetAbstractSibling",
+    "XXXFunctionalMethodMeetAbstractSiblingNarrower",
+    "XXXIllFormedTypeAtDeclarationOnce",
+    "XXXNoDuplicatesRuleAbstract",
+    "XXXNoDuplicatesRuleAbstractSelfPositions",
+    "XXXStaticArgBoundAtCall",
+    "XXXStaticArgBoundAtCallNotAtUse",
+    "XXXStaticArgBoundAtCallOnce",
+    "XXXStaticArgBoundAtEachCall"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Checker refuses an abstract functional method beside a concrete one, same parameters",
+     "since": "On the compiled path, a trait declaring both `f(self, y: S): ZZ32` and `f(self, y: S): ZZ32 = 2` is refused with 'multiple declarations', also when `self` stands in different positions. Before, the checker passed it and the code generator stopped. Operators with symbolic names are still not checked, and walk already refused such pairs.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [727],
+     "earlier": [{"unit": "8", "how": "replaces", "words": "That was the judge's reading (b) of climb batch 8"}],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["toFunctionalMethodArrows", "declaredInUnit"]},
+      {"file": "XXXNoDuplicatesRuleAbstract", "in": []},
+      {"file": "XXXNoDuplicatesRuleAbstractSelfPositions", "in": []},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "Checker refuses objects inheriting a functional method abstract from one trait, concrete from another",
+     "since": "With trait `A` declaring an abstract `pick(self)`, an unrelated trait `B` a concrete one, and `object O extends {A, B}` declaring none, the compiled path now refuses `O` with 'Invalid overloading', also where the two return types differ. Before, `O` compiled and ran `B`'s body; dotted methods and walk already refused this shape. If `B` extends `A`, its method still implements the abstract one, and operators with symbolic names are still not checked.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [572, 734],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["toFunctionalMethodArrows"]},
+      {"file": "XXXFunctionalMethodMeetAbstractSibling", "in": []},
+      {"file": "XXXFunctionalMethodMeetAbstractSiblingNarrower", "in": []}
+     ]
+    },
+    {
+     "short": "Checker refuses a functional method whose return type contradicts the abstract one's",
+     "since": "An object's `f(self): String` that defines its trait's abstract `f(self): ZZ32` is now refused by the compiled checker, because the return type must be a subtype. Before, it compiled and the run failed with 'java.lang.VerifyError: Bad return type'. The same mistake with dotted methods was already refused.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["toFunctionalMethodArrows"]}, {"file": "XXXAbstractFunctionalMethodReturnType", "in": []}]
+    },
+    {
+     "short": "Checker reports a call's broken type bound at the call, not the callee",
+     "since": "When a call's static argument breaks a bound in the callee's result type, the compiled checker's 'Ill-formed type' error now names the calling line, once for each such call. Before, it named the callee's declaration. A type that is ill-formed where it is written is still reported there.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "static parameters"],
+     "rows": [720],
+     "earlier": [],
+     "where": [
+      {"file": "TypeWellFormedChecker.scala", "in": ["error", "check", "walk", "outside", "within"]},
+      {"file": "XXXStaticArgBoundAtCall", "in": []},
+      {"file": "XXXStaticArgBoundAtEachCall", "in": []},
+      {"file": "XXXStaticArgBoundAtCallNotAtUse", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "16/W",
+   "title": "Walk's check of generic pairs, and its if",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-16",
+   "commits": ["9879d43860"],
+   "subject": "Walk reads two generic declarations each over its own instances, takes an if clause only as a Boolean or a Maybe, and reads a user big operator's result through its BigOperator supertype",
+   "slug": "rung-walk-overload-if",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-16.md:208",
+    "report": "explorations/compile-ladder/rung-walk-overload-if/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-16/RECORD.md:113", "explorations/compile-ladder/climb-batch-16/RECORD.md:335"]
+   },
+   "rows": [373, 433, 444, 549, 577, 673, 697, 716, 718],
+   "decisions": [26, 45, 48, 124],
+   "over": {"20474c1449": 8, "8f7e183d49": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     436,
+     8,
+     {
+      "OverloadedFunction": 129,
+      "meetParams": 72,
+      "genericMeetCovered": 47,
+      "matchApart": 21,
+      "genericPairValid": 19,
+      "of": 17,
+      "oneInstance": 17,
+      "mayBeEqual": 17,
+      "mayInstantiate": 14,
+      "mentions": 13,
+      "mentionsSymbolic": 13,
+      "Apart": 11,
+      "excludesOverInstances": 10,
+      "instancesMayCoincide": 8,
+      "argsMayBeEqual": 8,
+      "root": 7,
+      "withSupertypes": 7,
+      "sameGeneric": 6,
+      "validOnDeclaredDomains": 4,
+      "OverloadComparisonResult": 3,
+      "reset": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [56, 11, {"libraryBigResult": 28, "EvaluatorBase": 19, "resultArgOf": 11, "bareName": 6}],
+    "Specification/appendices/changes.tex": [24, 14, {"Overloading with static parameters": 20, "Reductions whose element type nothing fixes": 10, "The inference of a call's static arguments": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/SymbolicNat.java": [28, 0, {"unifyStaticArg": 14, "SymbolicNat": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [13, 1, {"Evaluator": 6, "maybeType": 6, "forIf": 2}],
+    "Specification/basic/inference.tex": [5, 5, {"A Numeral Whose Conversions Tie": 10}]
+   },
+   "tests": [
+    "GenericBoundsNoMeetWalk",
+    "GenericFBoundsMeetWalk",
+    "GenericOverloadInstancesApartWalk",
+    "GenericPairExcludingWalk",
+    "GenericSizePairNestedWalk",
+    "IfClauseNumberWalk",
+    "IfClauseObjectWalk",
+    "IfClauseStringWalk",
+    "NoDuplicatesRuleSizeWalk",
+    "NoDuplicatesRuleWalk",
+    "UserBigOperatorResultTraitWalk",
+    "XXXGenericBoundsNoMeetWalk",
+    "XXXGenericPairExcludesTogetherWalk",
+    "XXXGenericPairSharedSupertypeExclusion",
+    "XXXIfClauseObjectWalk",
+    "XXXNoDuplicatesRuleWalk",
+    "XXXUserBigOperatorResultTraitWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk refuses more pairs of generic overloads whose parameter types can share a value",
+     "since": "With `trait Q[\\T\\] end` and `trait P[\\T\\] excludes { Q[\\T\\] } end`, walk now refuses at load `o[\\T\\](x: P[\\T\\])` beside `o[\\T\\](x: Q[\\T\\])`, since one object may extend `P[\\ZZ32\\]` and `Q[\\String\\]`; before, it compared the two at one and the same `T`, loaded them and ran one. It also refuses two generic functions over one generic object type, as `dup[\\T\\](x: Box[\\T\\])` beside `dup[\\U\\](x: Box[\\U\\])` with `object Box[\\T\\](v: T) end`, unless one is more specific and its result type fits, or a third declaration covers the overlap. A generic declaration beside a plain one at its bound still loads wrongly, and walk now also refuses some pairs it used to run whose parameter types exclude only together, through a type argument that another parameter fixes.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "static parameters"],
+     "rows": [373],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["OverloadComparisonResult", "genericPairValid", "excludesOverInstances", "genericMeetCovered", "validOnDeclaredDomains"]},
+      {"file": "SymbolicNat.java", "in": ["unifyStaticArg"]}
+     ]
+    },
+    {
+     "short": "walk refuses an if condition that is neither Boolean nor Maybe",
+     "since": "In walk, `if 1 then ... end` or an `if` on a string is now refused with \"If clause did not return boolean\"; before, any object not named `Just` counted as false, and any object named `Just` as true. A library `Maybe` is still accepted, `Just` as true whatever it holds and `Nothing` as false; this concerns `if` clauses without a binding.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["control"],
+     "rows": [673],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forIf", "maybeType"]}]
+    },
+    {
+     "short": "walk infers type arguments of a big operator whose result trait extends BigOperator",
+     "since": "With `trait CatOperator[\\T\\] extends BigOperator[\\List[\\T\\],List[\\T\\],List[\\T\\],List[\\T\\]\\]`, a reduction over a user's `opr BIG CATOP[\\T\\](): CatOperator[\\T\\]` now takes `T` from its elements in walk, so lists of `ZZ32` give `T` = `ZZ32`. Before, walk did this only where the declared result was itself `BigOperator`, `BigReduction` or `Comprehension`; here `T` became `Any`, and the program died with a `CastError` at an element that the operator at `Any` does not admit. A result trait that extends `BigReduction` or `Comprehension` is read in the same way; the compiled checker still refuses this form of big operator.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "inference", "operators"],
+     "rows": [718],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "finishes",
+       "words": "walk reads a big operator's declared result for that only where it is named BigReduction, Comprehension or BigOperator (F-228)"
+      }
+     ],
+     "where": [{"file": "EvaluatorBase.java", "in": ["resultArgOf", "libraryBigResult", "bareName"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+464159846f",
+   "title": "Climb batch 16's repair after the merged-diff review: Appendix I's two sentences on walk's generic pairs, and walk's loading of a generic declaration beside one at its bounds recorded",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-16",
+   "commits": ["464159846f"],
+   "subject": "Climb batch 16's repair after the merged-diff review: Appendix I's two sentences on walk's generic pairs, and walk's loading of a generic declaration beside one at its bounds recorded",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [7, 5, {"Overloading with static parameters": 12}]},
+   "tests": ["XXXGenericBesideGenericSameDomain"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Specification says walk loads generic functions beside plain or generic ones taking their bound",
+     "since": "Given `trait Wide end`, walk loads `tie[\\T extends Wide\\](a: T, b: T)` beside `tie(a: Wide, b: Wide)` or beside `tie[\\U\\](a: Wide, b: Wide)`, and runs one of the two; Appendix I now describes both forms in general words, where before its wording spoke of two generic declarations although the known case was a generic one beside a plain one. It also corrects how walk compares the parameter types of two generic declarations: it reads each with its own static parameters left open, shared only where both declare the same ones, and not both at one instantiation as the text said before. Walk itself is unchanged, and the pair of two generic declarations is newly recorded as a gap in walk.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "16", "how": "mends", "words": "Climb batch 16's repair after the merged-diff review"}],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "XXXGenericBesideGenericSameDomain", "in": []}]
+    }
+   ]
+  }
+ ]
+}

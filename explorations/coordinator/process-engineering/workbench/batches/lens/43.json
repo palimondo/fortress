@@ -1,0 +1,919 @@
+{
+ "batch": "43",
+ "theme": {
+  "theme": "Numerals take the neighbouring value's type, one general `=`, and compiled calls choose like walk",
+  "aim": "It was to land six patches that were already finished: the head of the project's decisions on numerals and on `=`, compiled calls that pick the most specific declaration in any file as walk does, and a faster checker and class loader. The disk caches were to follow as a second run, so that `fortress run` runs the program just compiled.",
+  "came": "`f = 0.1` is now true for an RR32 `f` set to 0.1, one general `=` replaces the library's 82 comparisons between number types, and compiled calls reach better declarations in other files. Checking the one library took 152 s instead of 450 s in one timed pair and 205 s instead of 344 s in another, not the fifth that was planned; the first array of a new length costs about half as much, and eleven more test programs pass compiled, not seventeen. The deletion of 19 unused files was taken back the same day, and the second run never ran; its work came in batch 44.",
+  "left": "Compiled generic code now silently gets false for `b = 0` when `b` is a ZZ64 or ZZ32 zero, so the head of the project was asked whether `=` may compare two numbers by value, and compiled `println(<|(1, 2), (3, 4)|>[1])` prints 4 instead of (3,4).",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-43.md",
+  "record": "explorations/compile-ladder/climb-batch-43/RECORD.md",
+  "review": "explorations/reviews/batch-43-review.md"
+ },
+ "units": [
+  {
+   "unit": "43/Q",
+   "title": "The checker's repeated comparisons",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["b82bca83f0"],
+   "subject": "The checker asks its repeated questions once: a reference compares only types of one outline, and a judgement on two types is computed once",
+   "slug": "rung-checker-answers-asked-once",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:129",
+    "report": "explorations/compile-ladder/rung-checker-answers-asked-once/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:274"]
+   },
+   "rows": [1673, 1674],
+   "decisions": [148],
+   "over": {"64fa505c4e": 2, "5ef54866ad": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [
+     41,
+     28,
+     {
+      "removeDuplicates": 17,
+      "TypeSchemaAnalyzer": 10,
+      "outline": 10,
+      "subtypeUA": 9,
+      "subtypeED": 9,
+      "subtypeEDInner": 6,
+      "syntacticEqGeneric": 4,
+      "meetEmptyWithBounds": 2,
+      "subtypeEDGeneric": 1,
+      "all": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [28, 0, {"answered": 21, "dExc": 4, "TypeAnalyzer": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [19, 0, {"memoCoercionArrows": 9, "shareAnswer": 5, "TraitTable": 2, "shareExclusion": 1, "sharedAnswer": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [10, 7, {"checkCoercionTrait": 4, "getCoercionsTo": 3, "coercesTo": 3, "whereHolds": 3, "moreSpecific": 2, "instantiateArrow": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [9, 1, {"satisfiesReturnTypeRule": 5, "equiv": 3, "lteq": 1, "returnTypeRuleHolds": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala": [2, 2, {"addOverloadings": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [4, 0, {"inferStaticParams": 3, "insertStaticParams": 1}]
+   },
+   "tests": ["AnswersMemoJUTest", "SizeConditionCoercionTwoScopes", "TypeSchemaAnalyzerJUTest", "XXXReferenceBesideArgument", "XXXSizeConditionCoercionTwoScopes"],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "The checker reuses repeated answers about types, so checking the library is faster",
+     "since": "At every use of a name the checker worked out again which of its declarations are alike, which coercions a type has, and which of a call's candidates is more specific; now it reuses many of these answers and skips needless comparisons, and the answers are the same. Checking the library took 450 s before and 152 s after in one timed pair, and 344 s and 205 s in another, both on a busy machine. This concerns the checker of the compiled path, not walk, and the times are for the library, not for a user's own program.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["removeDuplicates", "outline", "subtypeED", "subtypeUA", "meetEmptyWithBounds"]},
+      {"file": "TypeAnalyzer.scala", "in": ["answered"]},
+      {"file": "CoercionOracle.scala", "in": ["getCoercionsTo", "coercesTo", "moreSpecific", "checkCoercionTrait"]},
+      {"file": "OverloadingOracle.scala", "in": ["satisfiesReturnTypeRule", "equiv"]}
+     ],
+     "topics": ["speed", "overloading and dispatch", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The checker keeps yes-or-no answers about two types in one shared cache",
+     "since": "TypeAnalyzer.answered now keeps the answers to six questions about two types, among them whether one coerces to the other, which is more specific, and whether two declarations satisfy the return type rule. Three of the six had a map of their own in each TypeSchemaAnalyzer before; now an answer that does not depend on the static parameters in scope is shared by all analyzers that use the same trait table. The property fortress.analyzer.answers.cache, set to false, turns this cache off; the cache for exclusion between types stays separate.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "TypeAnalyzer.scala", "in": ["answered"]},
+      {"file": "TraitTable.scala", "in": ["sharedAnswer", "shareAnswer"]},
+      {"file": "TypeSchemaAnalyzer.scala", "in": ["subtypeUA", "subtypeED", "meetEmptyWithBounds"]},
+      {"file": "CoercionOracle.scala", "in": ["moreSpecific", "coercesTo", "whereHolds"]}
+     ],
+     "topics": ["caches and build", "speed"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "43/D",
+   "title": "A compiled call reaches another file's better declaration",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["75f4ac8e29"],
+   "subject": "A compiled call reaches another component's functional method and its generic declaration, as walk does",
+   "slug": "rung-compiled-call-reaches-functional-method",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:154",
+    "report": "explorations/compile-ladder/rung-compiled-call-reaches-functional-method/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:278"]
+   },
+   "rows": [537, 854, 1212, 1307, 1587, 1635, 1662, 1663, 1664, 1665, 1666, 1675],
+   "decisions": [181],
+   "over": {"aa0f065bd9": 12, "5de6ed842d": 11, "fd5cb48648": 3, "472524637b": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [
+     70,
+     27,
+     {
+      "STypesUtil": 30,
+      "reachedOverloadings": 29,
+      "leftOut": 8,
+      "mayMeet": 7,
+      "reached": 5,
+      "Visible": 4,
+      "belowDeclared": 3,
+      "atOrBelow": 3,
+      "runs": 3,
+      "receiverRuns": 2,
+      "owner": 1,
+      "varargs": 1,
+      "selfPlace": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [
+     61,
+     12,
+     {
+      "atTemplateParams": 14,
+      "staticParametersOf": 14,
+      "AmongApis": 12,
+      "boundsHold": 9,
+      "callersTables": 8,
+      "generateClosureTableName": 6,
+      "tabledByCaller": 4,
+      "generateClosureTableOwner": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [23, 10, {"forwardToMember": 15, "forComponent": 14, "RewrittenSet": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java": [8, 10, {"OverloadRewriteVisitor": 9, "hasOneGenericMember": 4, "hasGenericMember": 3, "nameSet": 2}],
+    "Specification/appendices/changes.tex": [6, 5, {"Overloading with static parameters": 11}],
+    "Specification/advanced/overloading.tex": [4, 1, {"Declarations with Static Parameters": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [1, 1, {"lteq": 2}]
+   },
+   "tests": [
+    "CrossComponentDispatchGenericBelow",
+    "CrossComponentDispatchGenericCover",
+    "CrossComponentDispatchMethod",
+    "CrossComponentDispatchMethodLink",
+    "CrossComponentDispatchOwnGenericBelow",
+    "CrossDispCoverA",
+    "CrossDispCoverT",
+    "CrossDispGenBelow",
+    "EqualityNegationTwoNumberTypes",
+    "FunctionalMethodOverloadSelfPlaces",
+    "MethodNarrowedAtTraitParameterLink",
+    "OverloadExistentialMeet",
+    "OverloadExistentialMeetLink",
+    "OverloadGenericArmBoundUnmet",
+    "OverloadTwoGenericBare",
+    "OverloadTwoGenericBareLink",
+    "XXXCrossComponentDispatchMethod",
+    "XXXMethodNarrowedAtTraitParameter",
+    "XXXOverloadExistentialMeet",
+    "XXXOverloadTwoGenericBare"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "A compiled call runs another component's more specific functional method, as walk does",
+     "since": "With `choose(s: S)` in one api and `trait V extends S` declaring `choose(self)` in another, compiled `choose(s)` at a `V` held as an `S` now runs `V`'s method; before, it silently ran `choose(s: S)`. So `a = r` and `a =/= r` are no longer both true for a `ZZ16` 3 and an `RR64` 3.0 with the one library. Only functional methods of traits that the caller imports are reached.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "apis and linking", "traits and objects"],
+     "rows": [1307],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["reachedOverloadings", "leftOut", "runs", "receiverRuns"]},
+      {"file": "CrossComponentDispatchMethod", "in": []},
+      {"file": "EqualityNegationTwoNumberTypes", "in": []}
+     ]
+    },
+    {
+     "short": "A compiled call runs another component's more specific generic declaration, as walk does",
+     "since": "With the caller's own `gb(x: Any)` and an api's `gb[\\X extends Object\\](x: X)`, compiled `gb(s)` at a string held as an `Any` now runs the generic one; before, it silently ran the plain one. The same holds with the generic one in the caller and the plain one in an api. Missed were generic declarations whose static parameters cannot be told from the static types at the call; declarations with varargs parameters and calls of dotted methods stay as they were.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "apis and linking"],
+     "rows": [1635],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["reachedOverloadings", "reached", "mayMeet", "atOrBelow"]},
+      {"file": "OverloadSet.java", "in": ["callersTables", "tabledByCaller", "generateClosureTableName", "atTemplateParams"]},
+      {"file": "CodeGen.java", "in": ["forComponent"]},
+      {"file": "CrossComponentDispatchGenericBelow", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled dispatch tests a generic declaration's bound before it runs that declaration",
+     "since": "With `name[\\T extends Shape\\](x: T)` and `name[\\U extends Round\\](x: U)` in one component, compiled `name(s)` at a `Square` held as a `Shape` ran the declaration bounded by `Round`, although `Square` is no `Round`. It now runs the one bounded by `Shape`. A bound that a `where` clause gives is tested too.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "where clauses"],
+     "rows": [1663],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["atTemplateParams", "boundsHold", "staticParametersOf"]}, {"file": "OverloadGenericArmBoundUnmet", "in": []}]
+    },
+    {
+     "short": "Compiled dispatch orders functional methods that have `self` at different places",
+     "since": "Where two functional methods of one name have `self` at different parameter positions, they are now compared by their whole parameter lists, with `self` in its place. Before, compiled code found neither more specific and could run the less specific one with no error.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [1662],
+     "earlier": [],
+     "where": [{"file": "OverloadingOracle.scala", "in": ["lteq"]}, {"file": "FunctionalMethodOverloadSelfPlaces", "in": []}]
+    },
+    {
+     "short": "A compiled call runs where two generic declarations both apply to its argument",
+     "since": "With `name[\\T extends Shape\\](x: T)` beside `name[\\U extends Round\\](x: U)`, where `Round` extends `Shape`, a compiled call at an argument of static type `Round` died with `NoClassDefFoundError`; it now runs the second. If the bounds differ, the static parameters must have different names: with one shared name the code generator still fails. A set of generic declarations of which none is less specific than all the others still dies when first called.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadRewriteVisitor.java", "in": ["hasGenericMember", "nameSet"]},
+      {"file": "OverloadSet.java", "in": ["atTemplateParams"]},
+      {"file": "OverloadTwoGenericBare", "in": []},
+      {"file": "OverloadExistentialMeet", "in": []}
+     ]
+    },
+    {
+     "short": "A compiled call runs an api's plain declaration that only a generic one implements",
+     "since": "An api may list a plain declaration, as `cv` over two `S`, for which its component has no method of its own, because a more general generic declaration stands for it. A compiled call from another component that chose the plain one died with `NoSuchMethodError` if the call's other candidates all had another number of parameters. It now runs the generic declaration.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "overloading and dispatch", "static parameters"],
+     "rows": [1664],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forwardToMember"]}, {"file": "CrossComponentDispatchGenericCover", "in": []}]
+    },
+    {
+     "short": "The specification says which sets of generic declarations still fail compiled",
+     "since": "The overloading chapter and the appendix of changes now name two sets that the compiled path fails on: generic declarations with different bounds whose static parameters share a name, and generic declarations of which none is less specific than all the others. Before, the appendix said that it failed wherever the bounds differ, and on a published example of 2019 that overloads a method over an array list and a list, which it now runs. The chapter gave no reason why its own pair fails.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "43/N",
+   "title": "A numeral beside a value, one general =",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["82a6177fb4"],
+   "subject": "A numeral beside a value takes the value's type at every call, and one generic = replaces the library's 82 between number types",
+   "slug": "rung-numeral-beside-value-generic-equals",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:182",
+    "report": "explorations/compile-ladder/rung-numeral-beside-value-generic-equals/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:288"]
+   },
+   "rows": [506, 528, 1016, 1017, 1166, 1277, 1444, 1449, 1541, 1566, 1628, 1661, 1669, 1672],
+   "decisions": [165, 173],
+   "over": {
+    "e143d45f00": 84,
+    "a97d60dc60": 44,
+    "b190b8eb25": 14,
+    "c870dfca0c": 12,
+    "53a6074ed7": 10,
+    "2a969fed6e": 8,
+    "8dc1a74d97": 4,
+    "6a63980bb1": 2,
+    "a26e74f5c8": 2,
+    "f3babe81a6": 2,
+    "3de571bac7": 2,
+    "b628871a26": 1
+   },
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     290,
+     44,
+     {
+      "Functionals": 47,
+      "select": 27,
+      "decided": 23,
+      "resolvedApplication": 19,
+      "asConverted": 14,
+      "check": 12,
+      "besideValues": 11,
+      "takes": 11,
+      "tupleMeeting": 11,
+      "fromWritten": 10,
+      "typedApplicationOfChecked": 9,
+      "atOneType": 9,
+      "converted": 9,
+      "combosOf": 8,
+      "checkApplicableWithCoercion": 7,
+      "counted": 7,
+      "walk": 7,
+      "resolvedWith": 7,
+      "named": 6,
+      "numeralReading": 6,
+      "applicable": 6,
+      "onlyNumerals": 5,
+      "moreSpecific": 4,
+      "declared": 4,
+      "open": 4,
+      "fits": 4,
+      "alone": 4,
+      "below": 4,
+      "isNumeral": 4,
+      "isOwn": 4,
+      "candidatesOf": 3,
+      "preDefault": 3,
+      "sameDeclaration": 3,
+      "into": 3,
+      "ownParams": 3,
+      "schema": 3,
+      "finder": 2,
+      "tried": 2,
+      "Beside": 2,
+      "byInstance": 2
+     }
+    ],
+    "Specification/appendices/changes.tex": [
+     255,
+     39,
+     {
+      "A numeral beside a value": 120,
+      "The general equality of the library": 82,
+      "The numeral types, their conversion and their default": 38,
+      "The conversion into a float, the getter \\VAR{asRR64": 33,
+      "The type of an integer numeral": 21
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     166,
+     14,
+     {
+      "bestMatchForNumerals": 48,
+      "OverloadedFunction": 38,
+      "bestMatchPlaced": 37,
+      "belowByNumerals": 20,
+      "atOneType": 11,
+      "bestMatchAtDefaults": 10,
+      "ownParameterAt": 9,
+      "bestMatchInternal": 6
+     }
+    ],
+    "Library/FortressLibrary.fss": [19, 69, {"assert": 14, "deny": 14, "QQ": 9, "ZZ": 9, "ZZ32": 8, "ZZ64": 8, "fail": 6, "RR64": 6, "NN64": 5, "debugText": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [61, 3, {"taking": 17, "besideValues": 16, "Numerals": 10, "Beside": 9, "integer": 5, "takes": 5, "wholeTypeParam": 2}],
+    "Library/FortressLibrary.fsi": [6, 49, {"QQ": 9, "ZZ": 9, "ZZ32": 8, "ZZ64": 8, "RR64": 6, "NN64": 5, "assert": 3, "deny": 3}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [0, 37, {"NN8": 9, "NN16": 8, "ZZ16": 7, "NN32": 6, "ZZ8": 6, "RR32": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [0, 37, {"NN8": 9, "NN16": 8, "ZZ16": 7, "NN32": 6, "ZZ8": 6, "RR32": 1}],
+    "Specification/basic/conversions-coercions.tex": [37, 0, {"Principles of Coercion": 30, "Coercion Resolution": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [23, 1, {"CoercedCall": 9, "convert": 7, "targetOf": 4, "fixupArgCount": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java": [11, 8, {"numberAsNN64": 4, "numberAsZZ32": 3, "numberAsZZ64": 3, "numberAsNN32": 3, "inRange": 3, "FZZ": 1}],
+    "Specification/basic/inference.tex": [13, 5, {"The Static Arguments of a Call": 9, "A Numeral Whose Conversions Tie": 9}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [15, 0, {"integerDefault": 9, "Naming": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [4, 6, {"forIntLiteralExpr": 10}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [3, 7, {"integerDefaultName": 5, "defaultName": 2, "numeralOutOfRange": 2, "NumeralConversion": 1}],
+    "Specification/basic/expressions/literals.tex": [5, 0, {"Literals": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java": [2, 2, {"integer": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [2, 1, {"sizesReadAsValues": 3}]
+   },
+   "tests": [
+    "InferManyLoneParameters",
+    "NumberEqualityOwnTypeWalk",
+    "NumberMixedEqualityWalk",
+    "NumeralEqualsNumberWalk",
+    "NumeralEqualsRR32CompiledLink",
+    "NumeralMeetingRuleWalk",
+    "NumeralMostSpecificCompiled",
+    "NumeralMostSpecificWalk",
+    "OneLibraryFixedWidthOverflowRungB",
+    "OneLibraryIfBranchConvertedLink",
+    "RR32SiblingRungV",
+    "SmallIntegerTypes",
+    "XXXInferComboCap",
+    "XXXNumeralBesideAnyWalk",
+    "XXXNumeralBesideTypeParameterWalk",
+    "XXXNumeralEqualsRR32Compiled",
+    "XXXOneLibraryFixedWidthOverflowRungB",
+    "XXXOneLibraryIfBranchConverted",
+    "XXXOneLibraryShiftNN64ByNumeral",
+    "XXXOverloadReturnEveryInstance"
+   ],
+   "mended": {"mended": 8, "added": 2},
+   "changes": [
+    {
+     "short": "A numeral beside a value takes its type where both parameters have one type",
+     "since": "For `x: RR32 = 0.1`, `x = 0.1` is now true, and for `r: RR64 = 3000000000`, `r = 3000000001` is now false; before, the first numeral was read as an RR64 and the second as an RR32. With `f(a: ZZ64, b: ZZ64)` beside `f(a: ZZ64, b: ZZ32)`, `f(n, 7)` for `n: ZZ64` now runs the first, and before the second. This holds only where the chosen declaration takes both at one type, so `10^n` keeps a ZZ32 base and `n SEQV 7` stays false for `n: ZZ64 = 7`; compiled, `w LSHIFT 3` for `w: NN64` is still refused.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["numerals", "overloading and dispatch", "coercion"],
+     "rows": [1628, 1444, 1566],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "besideValues", "atOneType", "resolvedApplication"]},
+      {"file": "OverloadedFunction.java", "in": ["bestMatchForNumerals", "atOneType", "bestMatchPlaced"]},
+      {"file": "Numerals.java", "in": ["besideValues", "taking"]},
+      {"file": "conversions-coercions.tex", "in": []}
+     ]
+    },
+    {
+     "short": "One generic `=` replaces the library's `=` declarations between number types",
+     "since": "The one library now declares `opr =[\\T\\](a: T, b: T)`, and both operands are converted to the narrowest type that takes both, also element by element in tuples; it replaces an `=` over Any and 82 declarations that covered 41 pairs of number types. So `i = u` for a ZZ32 1 and an NN32 1 is now true, as for the other pairs that meet only at a third type; before, these were false, while a ZZ32 and a ZZ64 already compared by value. It stays false with no error where no type takes both, as for a ZZ64 and an RR64; a program's own number type now needs only an `=` for two of its own values.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["number types", "operators", "coercion"],
+     "rows": [1661],
+     "earlier": [{"unit": "", "how": "replaces", "words": "The revival had patched it for 41 pairs of types, by 82 declarations"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": []},
+      {"file": "FortressLibrary.fsi", "in": []},
+      {"file": "FortressBuiltin.fss", "in": []},
+      {"file": "Functionals.scala", "in": ["tupleMeeting", "asConverted", "moreSpecific"]}
+     ]
+    },
+    {
+     "short": "Compiled, `=` no longer converts numbers typed Any, Number or a type parameter",
+     "since": "Compiled with the one library, `a = i` is now false for `a: Any` holding the ZZ64 7 and `i: ZZ32 = 7`; before, it was true by one of the library's `=` declarations between two number types, which are gone, and walk still says true. Where `b` has the type `AnyIntegral`, or a type parameter `T extends Integral[\\T\\]`, the 0 of `b = 0` is a ZZ, so the answer is now false for a ZZ64 zero, as for a zero of any type but ZZ.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "static parameters", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressBuiltin.fss", "in": []}]
+    },
+    {
+     "short": "`assert` and `deny` of two values are generic and convert numbers like `=`",
+     "since": "In the one library, `assert(x, y)` and `deny(x, y)` now take both values at one type `T`, where they took both as Any. So `assert(f, 0.1)` for `f: RR32 = 0.1` now passes, and before it failed; two numbers that no type takes both, as a ZZ64 and an RR64, still count as unequal. The form with a failure message is now a declaration of its own.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["number types", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["assert", "deny", "debugText"]}, {"file": "FortressLibrary.fsi", "in": ["assert", "deny"]}]
+    },
+    {
+     "short": "`g(5)` runs `g(x: NN32)` beside a generic `g[\\T\\](x: T)`, on both paths",
+     "since": "A numeral with no value beside it now goes to the more specific declaration that it can be converted for, also where the other declaration takes it at a type parameter without a bound. Before, both walk and the compiled path ran the generic `g` for `g(5)`, with `T` as ZZ32.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["overloading and dispatch", "numerals", "static parameters"],
+     "rows": [1017],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["belowByNumerals", "bestMatchAtDefaults", "bestMatchInternal"]},
+      {"file": "Functionals.scala", "in": ["open", "declared"]}
+     ]
+    },
+    {
+     "short": "Compiled, `300 + c` for an NN8 `c` no longer overflows",
+     "since": "With `c: NN8 = 200`, `300 + c` is now a ZZ32 sum, because a value whose type cannot hold the numeral does not give it its type. Before, the compiled program raised IntegerOverflow.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["besideValues", "typedApplicationOfChecked"]}, {"file": "CoercionOracle.scala", "in": ["numeralOutOfRange"]}]
+    },
+    {
+     "short": "`x^3` for an RR64 `x` runs the power with the float exponent 3.0",
+     "since": "A numeral exponent now takes the type of an RR64 or RR32 base, on both paths; so `e^2.5` for an RR32 `e` is an RR32. Compiled with the prelude, `x^3` for an RR64 `x` now equals `x^y` for `y: RR64 = 3.0`; before, it equalled `x (x x)`, which `x^three` for a ZZ32 `three` still does.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["numerals", "number types", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["typedApplicationOfChecked", "atOneType"]},
+      {"file": "OverloadedFunction.java", "in": ["bestMatchForNumerals", "atOneType"]},
+      {"file": "NumeralMostSpecificCompiled", "in": []},
+      {"file": "RR32SiblingRungV", "in": []}
+     ]
+    },
+    {
+     "short": "The checker accepts some generic calls with over 64 type-argument combinations",
+     "since": "Such a call was refused. Now types that the arguments cannot convert into are dropped first, and if over 64 combinations remain, each type parameter that has a narrowest candidate takes only that one; a call still over 64 after that is refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters"],
+     "rows": [506],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["combosOf"]}, {"file": "InferManyLoneParameters", "in": []}]
+    },
+    {
+     "short": "An integer numeral's default type is decided in one method",
+     "since": "`Naming.integerDefault` picks ZZ32, ZZ64 or ZZ by the numeral's size for the checker, the code generator and walk. Before, each of them tested the size itself.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Naming.java", "in": ["integerDefault"]},
+      {"file": "CoercionOracle.scala", "in": ["integerDefaultName", "defaultName"]},
+      {"file": "Numerals.java", "in": ["integer"]},
+      {"file": "CodeGen.java", "in": ["forIntLiteralExpr"]}
+     ]
+    },
+    {
+     "short": "The specification states the numeral-beside-value rule and the generic `=`",
+     "since": "The chapters on coercion, inference and literals now say how a numeral beside a value is typed. Appendix I has two new entries, one for that rule and one for the library's general equality.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "coercion", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "conversions-coercions.tex", "in": []}, {"file": "inference.tex", "in": []}, {"file": "literals.tex", "in": []}]
+    },
+    {
+     "short": "With the prelude, `c = 0` for an RR32 `c` compiles and overflows the stack",
+     "since": "For `c: RR32 = 0`, the checker refused `c = 0` with the prelude; now the 0 takes the type RR32, so the program compiles and dies when it runs, as `c = c` did already. The prelude's `=` at RR32 calls `SEQV`, which calls `=` again. With the one library `c = 0` is true.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["besideValues", "typedApplicationOfChecked"]},
+      {"file": "XXXNumeralEqualsRR32Compiled", "in": []},
+      {"file": "NumeralEqualsRR32CompiledLink", "in": []}
+     ]
+    },
+    {
+     "short": "The checker finds a type parameter that a numeral and a value fix together",
+     "since": "With `pick[\\T\\](a: T, b: T)`, `pick(k, 2.5)` for `k: ZZ32` is now instantiated at RR64, the numeral's default, though QQ takes both too. Before, the checker settled such a tie by the numeral's default only for a type parameter that numerals alone fix.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "numerals", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["select"]}, {"file": "inference.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "43/T",
+   "title": "Seventeen test programs run compiled",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["61ab61cfa9"],
+   "subject": "Seventeen test programs ask an Any for no asString, and one names its array a vector, so the compiled path runs them",
+   "slug": "rung-tests-else-clause-compiled",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:211",
+    "report": "explorations/compile-ladder/rung-tests-else-clause-compiled/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:319"]
+   },
+   "rows": [339, 661, 1277, 1293, 1653, 1676, 1677, 1678, 1679],
+   "decisions": [165],
+   "over": {},
+   "files": {},
+   "tests": [
+    "ArrayFactoryNumberTypes",
+    "InferCoercionRungK",
+    "InferExpectedTypeCall",
+    "InferVarargs",
+    "IntSemanticsRungI",
+    "IntegerConversionsWalk",
+    "IntegerMaxNumMinNum",
+    "IntegerMinMaxRungM",
+    "IntegerOrderNumerals",
+    "IntegerPowerContractWalk",
+    "NatValueZZ32Walk",
+    "NativeHelperShiftPowerWalk",
+    "NumeralLeftOfRR32Walk",
+    "NumeralWithNN32",
+    "RR32SiblingRungV",
+    "StringAvFlat",
+    "WrapOperatorsRungD",
+    "XXXOneLibraryStringStatsAvFlat",
+    "XXXVoidArgumentAtAnyCompiled",
+    "ZZ32BigEndsWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Eleven more test programs, several on integer operations, now run in the compiled suite",
+     "since": "Seventeen tests ended a `typecase` over a `v: Any` with `else => v.asString || ...`, and one wrote `b DOT b` on an array not typed as a vector; the checker refuses both, so none of the eighteen ran compiled. The tests now write `else => \"\" || v || ...`, which gives the same text, and name the array a vector in a `typecase`; eleven pass compiled with the one library and are on the list of compiled tests that must pass. Only tests changed, so the checker refuses both old forms as before; the other seven did not pass compiled in this change, three of them because they shift a `ZZ64` or `NN64` by a numeral.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "number types"],
+     "rows": [1293, 1653],
+     "earlier": [{"unit": "42d", "how": "finishes", "words": "no gated compiled test held the integer operations of climb batch 42d"}],
+     "where": [
+      {"file": "ArrayFactoryNumberTypes", "in": []},
+      {"file": "IntegerConversionsWalk", "in": []},
+      {"file": "IntegerMaxNumMinNum", "in": []},
+      {"file": "InferVarargs", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "43/X",
+   "title": "Nineteen unused files deleted",
+   "kind": "structure",
+   "landed": "landed, taken back the same day",
+   "date": "2026-12-23",
+   "commits": ["6d3792ba92"],
+   "subject": "Nineteen source files that nothing uses, and two cache folders that no code reads, are deleted",
+   "slug": "rung-dead-files-deleted",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:235",
+    "report": "explorations/compile-ladder/rung-dead-files-deleted/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:323"]
+   },
+   "rows": [1680],
+   "decisions": [],
+   "over": {"0b73ed09d9": 2, "2f1fdbf2e2": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala": [
+     0,
+     296,
+     {
+      "desugarAssignment": 92,
+      "AssignmentDesugarer": 37,
+      "makeCompoundDecl": 30,
+      "makeEvaledLhses": 26,
+      "makeRhsVarsAndDecl": 18,
+      "makeAssignments": 18,
+      "makeLhsVarsAndDecl": 14,
+      "appendLhsDecls": 12,
+      "walk": 10,
+      "isCompound": 7
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala": [
+     0,
+     293,
+     {
+      "walk": 172,
+      "replaceAtUse": 30,
+      "findNames": 28,
+      "replaceAtDecl": 17,
+      "HygienicRenamer": 11,
+      "enclosingExports": 2,
+      "findExportedNames": 2,
+      "constituentImports": 1,
+      "constituentExports": 1,
+      "enclosingImports": 1,
+      "findImportedNames": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java": [0, 246, {"JavaDBRepository": 177, "connect": 16, "disconnect": 15, "printSQLException": 13, "isForeign": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala": [
+     0,
+     157,
+     {
+      "checkFunctions": 41,
+      "checkMethods": 13,
+      "getFunctions": 11,
+      "isArrow": 9,
+      "isDeclaredName": 6,
+      "OverloadingChecker": 5,
+      "checkOverloadingRules": 5,
+      "isImportStar": 5,
+      "extend": 3,
+      "returnTypeRule": 3,
+      "check": 2,
+      "noNewFunctionalMethods": 2,
+      "noDuplicatesRule": 1,
+      "meetRule": 1,
+      "checkGetterSetters": 1,
+      "checkAbstractMethods": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/DottedMethodRewriteVisitor.java": [0, 117, {"makeMethodInvocationFrom": 26, "for_RewriteFnApp": 21, "forJuxt": 15, "DottedMethodRewriteVisitor": 12, "forObjectDecl": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java": [0, 84, {"visitMethod": 29, "FortressForeignAdapter": 17, "visit": 12}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FValueHandle.java": [0, 73, {"checkValue": 20, "FieldFValueHandle": 20, "LocalFValueHandle": 9, "FValueHandle": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/Common.java": [0, 68, {"Common": 44, "getEnv": 4}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionRecord.java": [0, 68, {"TransactionRecord": 20, "validate": 15, "TXBegin": 6, "checkValue": 5, "TXAbort": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/SParallelismAnalyzer.scala": [0, 67, {"walk": 13, "isComputeIntensiveArg": 9, "tallyArgs": 9, "printTable": 5, "SParallelismAnalyzer": 4, "debug": 4, "worthParallelizing": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/SpanGetterVisitor.java": [
+     0,
+     62,
+     {"SpanGetterVisitor": 6, "forRealExpr": 4, "forRealType": 4, "forLeft": 4, "forRight": 4, "forTightInfix": 4, "forLooseInfix": 4, "forPrefix": 4, "forPostfix": 4}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/KindEnvWalker.scala": [0, 55, {"KindEnvWalker": 15, "walk": 8, "withStaticParams": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/ReturnTypeChecker.java": [0, 47, {"ReturnTypeChecker": 9, "forFnDecl": 9, "getErrors": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalGetterSetterEnv.java": [0, 47, {"LocalGetterSetterEnv": 11, "unambiguousFunctionNames": 9, "explicitFunctionNames": 8}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeSpanEquals.java": [0, 41, {"equals": 9, "NodeSpanEquals": 8, "getNode": 5, "hashCode": 4}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/ArrowTypeTail.java": [0, 38, {"ArrowTypeTail": 10, "getRange": 4, "getEffect": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintResult.java": [0, 20, {"nativePrintZZ32": 4, "simplePrintResult": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintArgs.java": [0, 19, {"nativePrintZZ32": 4, "simplePrintArgs": 2}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/HasSomeExtraState.java": [0, 16, {"HasSomeExtraState": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java": [0, 11, {"transform": 11}],
+    "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java": [0, 4, {"ProjectProperties": 4}]
+   },
+   "tests": ["MethodSizeJUTest"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "19 unused Java and Scala source files, about 1,800 lines, are deleted",
+     "since": "Nothing called these files, so programs and commands behave as before. Among them were a rewriter of compound and tuple assignments (AssignmentDesugarer), a renamer for merging the parts of a compound component (HygienicRenamer), a start at a repository in a Derby database (JavaDBRepository), a placeholder for transactions (TransactionRecord), and an unfinished second OverloadingChecker under scala_src/overloading/; the one in use, under scala_src/typechecker/, stays. A tree built before this change needs `ant clean` once, because the build keeps the classes of deleted sources and the unit test for overlong methods, MethodSizeJUTest, then fails on an old one.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "HygienicRenamer.scala", "in": []},
+      {"file": "OverloadingChecker.scala", "in": []},
+      {"file": "AssignmentDesugarer.scala", "in": []},
+      {"file": "JavaDBRepository.java", "in": []}
+     ],
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Fortress no longer creates the unused presyntax_cache and syntax_cache folders",
+     "since": "Every caches folder used to get these two folders, which no code read or wrote. They are no longer made, and the settings for their places, `fortress.presyntax.cache` and `fortress.syntax.cache`, are no longer read. The other cache folders are made as before.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "ProjectProperties.java", "in": ["ProjectProperties"]}],
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "43/K",
+   "title": "The class loader's ten slow lines",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["5e3fcaed6d"],
+   "subject": "The class loader's ten slow lines: names spelled without regular expressions, loaded names kept in a set",
+   "slug": "rung-loader-ten-slow-lines",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-43.md:259",
+    "report": "explorations/compile-ladder/rung-loader-ten-slow-lines/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-43/RECORD.md:327"]
+   },
+   "rows": [],
+   "decisions": [],
+   "over": {"2f1fdbf2e2": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [9, 9, {"mangleIdentifier": 18}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [2, 2, {"InstantiatingClassloader": 2}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs make classes faster at run time, such as for new array lengths",
+     "since": "A compiled program makes and loads its classes in less time. Before, the class loader compiled nine regular expressions for each name that it spelled for the JVM, and searched a list of all loaded names from its start at every load; now it uses plain text replacement and a hash set. In one run with the one library, the first arrays of 200 different lengths took 11.7 s instead of 22.6 s, so each new length still costs about 59 ms; names, classes and results are the same.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [{"file": "Naming.java", "in": ["mangleIdentifier"]}, {"file": "InstantiatingClassloader.java", "in": ["InstantiatingClassloader"]}],
+     "topics": ["speed", "JVM classes", "arrays"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "43/S",
+   "title": "Each kept result knows what it was made from",
+   "kind": "tools",
+   "landed": "43b never ran; came in 44 in the team's design",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-43.md:283"},
+   "rows": [342, 757, 1540, 1576, 1610, 1611, 1612, 1619, 1668, 1680],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "+52f9d66b0b",
+   "title": "Climb batch 43, run 1, the gate's repair: the expected failure that R-1681 owes, and the record that names it",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["52f9d66b0b"],
+   "subject": "Climb batch 43, run 1, the gate's repair: the expected failure that R-1681 owes, and the record that names it",
+   "slug": null,
+   "sources": {},
+   "rows": [1681],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXDivRemNarrowerIntegerFirstWalk"],
+   "changes": null
+  },
+  {
+   "unit": "+54323c51ee",
+   "title": "The nineteen source files that climb batch 43's rung X deleted are back, with the two cache folders",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-23",
+   "commits": ["54323c51ee"],
+   "subject": "The nineteen source files that climb batch 43's rung X deleted are back, with the two cache folders",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala": [
+     296,
+     0,
+     {
+      "desugarAssignment": 92,
+      "AssignmentDesugarer": 37,
+      "makeCompoundDecl": 30,
+      "makeEvaledLhses": 26,
+      "makeRhsVarsAndDecl": 18,
+      "makeAssignments": 18,
+      "makeLhsVarsAndDecl": 14,
+      "appendLhsDecls": 12,
+      "walk": 10,
+      "isCompound": 7
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala": [
+     293,
+     0,
+     {
+      "walk": 172,
+      "replaceAtUse": 30,
+      "findNames": 28,
+      "replaceAtDecl": 17,
+      "HygienicRenamer": 11,
+      "enclosingExports": 2,
+      "findExportedNames": 2,
+      "constituentImports": 1,
+      "constituentExports": 1,
+      "enclosingImports": 1,
+      "findImportedNames": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java": [246, 0, {"JavaDBRepository": 177, "connect": 16, "disconnect": 15, "printSQLException": 13, "isForeign": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala": [
+     157,
+     0,
+     {
+      "checkFunctions": 41,
+      "checkMethods": 13,
+      "getFunctions": 11,
+      "isArrow": 9,
+      "isDeclaredName": 6,
+      "OverloadingChecker": 5,
+      "checkOverloadingRules": 5,
+      "isImportStar": 5,
+      "extend": 3,
+      "returnTypeRule": 3,
+      "check": 2,
+      "noNewFunctionalMethods": 2,
+      "noDuplicatesRule": 1,
+      "meetRule": 1,
+      "checkGetterSetters": 1,
+      "checkAbstractMethods": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/DottedMethodRewriteVisitor.java": [117, 0, {"makeMethodInvocationFrom": 26, "for_RewriteFnApp": 21, "forJuxt": 15, "DottedMethodRewriteVisitor": 12, "forObjectDecl": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java": [84, 0, {"visitMethod": 29, "FortressForeignAdapter": 17, "visit": 12}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FValueHandle.java": [73, 0, {"checkValue": 20, "FieldFValueHandle": 20, "LocalFValueHandle": 9, "FValueHandle": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/Common.java": [68, 0, {"Common": 44, "getEnv": 4}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionRecord.java": [68, 0, {"TransactionRecord": 20, "validate": 15, "TXBegin": 6, "checkValue": 5, "TXAbort": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/SParallelismAnalyzer.scala": [67, 0, {"walk": 13, "isComputeIntensiveArg": 9, "tallyArgs": 9, "printTable": 5, "SParallelismAnalyzer": 4, "debug": 4, "worthParallelizing": 2}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/SpanGetterVisitor.java": [
+     62,
+     0,
+     {"SpanGetterVisitor": 6, "forRealExpr": 4, "forRealType": 4, "forLeft": 4, "forRight": 4, "forTightInfix": 4, "forLooseInfix": 4, "forPrefix": 4, "forPostfix": 4}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/KindEnvWalker.scala": [55, 0, {"KindEnvWalker": 15, "walk": 8, "withStaticParams": 8}],
+    "ProjectFortress/src/com/sun/fortress/compiler/ReturnTypeChecker.java": [47, 0, {"ReturnTypeChecker": 9, "forFnDecl": 9, "getErrors": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalGetterSetterEnv.java": [47, 0, {"LocalGetterSetterEnv": 11, "unambiguousFunctionNames": 9, "explicitFunctionNames": 8}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeSpanEquals.java": [41, 0, {"equals": 9, "NodeSpanEquals": 8, "getNode": 5, "hashCode": 4}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/ArrowTypeTail.java": [38, 0, {"ArrowTypeTail": 10, "getRange": 4, "getEffect": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintResult.java": [20, 0, {"nativePrintZZ32": 4, "simplePrintResult": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintArgs.java": [19, 0, {"nativePrintZZ32": 4, "simplePrintArgs": 2}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/HasSomeExtraState.java": [16, 0, {"HasSomeExtraState": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java": [11, 0, {"transform": 11}],
+    "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java": [4, 0, {"ProjectProperties": 4}]
+   },
+   "tests": ["MethodSizeJUTest"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Nineteen uncalled Java and Scala source files, deleted earlier, are back",
+     "since": "The tree again holds 19 source files of the original team that nothing calls, among them OverloadingChecker.scala, AssignmentDesugarer.scala, HygienicRenamer.scala and TransactionRecord.java; they were deleted earlier in the same batch and are kept now to show that team's way. A commented-out block in FortressTransformer.java is back too. Fortress again creates the folders `presyntax_cache` and `syntax_cache` among its caches when it starts, though no code uses them.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": [{"unit": "43/X", "how": "replaces", "words": "The nineteen source files that climb batch 43's rung X deleted are back, with the two cache folders"}],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": []},
+      {"file": "AssignmentDesugarer.scala", "in": []},
+      {"file": "HygienicRenamer.scala", "in": ["walk"]},
+      {"file": "ProjectProperties.java", "in": ["ProjectProperties"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

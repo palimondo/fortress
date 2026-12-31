@@ -1,0 +1,276 @@
+{
+ "batch": "36b",
+ "theme": {
+  "theme": "Small known defects: the getter asRR64, boolean operators, walk's tryatomic, and compiled programs' run-time faults",
+  "aim": "It was the second half of climb batch 36: easy known defects were to be cleared before the compiled path moves onto the one library, among them the head's own decision that a number becomes a float by x.asRR64. It ran separately because the disk held only four rungs at a time, and because the asRR64 change rewrites library lines next to ones that batch 36 had to change first.",
+  "came": "All four rungs landed and six known defects were closed. x.asRR64 replaces asFloat on the one library's eight number types, OPLUS, NAND, NOR and majority work on booleans under walk and compiled with the one library, and an exit or exception now leaves walk's tryatomic properly. Programs compiled with the one library now run asString in generic functions, report uncaught exceptions by their own text, and catch the IntegerOverflow object itself instead of a copy; the checker's count stayed at 0.",
+  "left": "The compiled path still cannot compile tryatomic, and the prelude keeps its own a.asRR64() and has no majority until the compiled path moves onto the one library.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-36.md",
+  "record": "explorations/compile-ladder/climb-batch-36b/RECORD.md",
+  "review": "explorations/reviews/batch-36b-review.md"
+ },
+ "units": [
+  {
+   "unit": "36b/F",
+   "title": "The getter asRR64",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-29",
+   "commits": ["dad1b1c96f"],
+   "subject": "Convert each number type into RR64 by its own getter asRR64, in place of asFloat",
+   "slug": "rung-as-rr64-getter",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:579",
+    "report": "explorations/compile-ladder/rung-as-rr64-getter/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36b/RECORD.md:118", "explorations/compile-ladder/climb-batch-36b/RECORD.md:243"]
+   },
+   "rows": [],
+   "decisions": [37, 46, 74, 79, 160, 161, 165],
+   "over": {"a97d60dc60": 9, "f6e24650e7": 8, "d846e3644c": 5, "d2501afefe": 2, "3de571bac7": 1, "1e176516cf": 1, "e455ccd98f": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     40,
+     18,
+     {
+      "The conversion into a float, the getter \\VAR{asRR64": 36,
+      "The conversion into a float, declared by each number type": 14,
+      "The numeral types, their conversion and their default": 4,
+      "The number types": 2,
+      "A native binding that names a static helper": 2
+     }
+    ],
+    "Library/FortressLibrary.fss": [26, 26, {"opr ||[\\nat k\\] me": 14, "opr ^(self, b": 10, "asFloat": 8, "asRR64": 7, "builtinPrimitive": 6, "coerce": 4, "opr |self|": 2, "strToFloat": 1}],
+    "Library/FortressLibrary.fsi": [10, 10, {"asFloat": 6, "asRR64": 6, "QQ": 2, "opr |self|": 2, "ZZ32": 2, "ZZ64": 2}],
+    "Specification/basic-lib/numbers.tex": [7, 6, {"Rational Numbers": 13}],
+    "Library/Timing.fss": [3, 3, {"secs": 2, "msecs": 2, "usecs": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [3, 3, {"asFloat": 2, "opr ^(self, b": 2, "asRR64": 2}],
+    "Library/QuickCheck.fss": [2, 2, {"asFloat": 2, "generate": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [2, 2, {"asFloat": 2, "asRR64": 2}],
+    "Library/Random.fss": [1, 1, {"random": 2}],
+    "Library/String.fss": [1, 1, {"avFlat": 2}]
+   },
+   "tests": [
+    "AnyNativesIntrinsicWalk",
+    "ArrayListLong",
+    "ArrayListQuick",
+    "AsRR64GetterWalk",
+    "BiCGSTAB",
+    "BiCGSTAB2",
+    "BirdCount1m",
+    "BirdCount1n",
+    "BirdCount1o",
+    "CovCollTest",
+    "DemoGenerator22D",
+    "FlatTowerRungF",
+    "FloatNextUpSignedZeroWalk",
+    "HeapShakedown",
+    "Integrate2",
+    "IntegrationStats",
+    "LanguageTypeInstancesWalk",
+    "NativeHelperFamilyAsFloatWalk",
+    "NativeHelperFamilyFloatBitsWalk",
+    "NativeHelperFamilyFloatWalk",
+    "NativeHelperFamilyUnsignedWalk",
+    "NativeHelperFamilyZZ32Walk",
+    "NativeHelperFloatCarriedWalk",
+    "NativeHelperFloatMixedWalk",
+    "NativeHelperRationalArgumentWalk",
+    "NumberEqualityOwnTypeWalk",
+    "NumberMixedEqualityWalk",
+    "NumberOwnTypeArrayWalk",
+    "NumberOwnTypeNoAsFloatWalk",
+    "NumberTypeExtendRefusedWalk",
+    "NumeralFoldedConstantLibraryWalk",
+    "NumeralTypesWalk",
+    "OneLibraryAsRR64Getter",
+    "OneLibraryDot",
+    "OneLibraryOpenRangeSubscript",
+    "PureListLong",
+    "PureListQuick",
+    "RR32MixedRungF",
+    "RR32SiblingRungV",
+    "ReflectiveQuickCheckTest",
+    "SatEx",
+    "StrictEquivalenceRuleWalk",
+    "WordCountSmall",
+    "XXXComprisesLibraryTraitUnlistedExtender",
+    "XXXOneLibraryRoundNumeral",
+    "XXXOneLibraryRunOpenRangeSubscript",
+    "aStar",
+    "buffons",
+    "expTest",
+    "mg",
+    "npbft",
+    "sequivTest",
+    "simpleBig",
+    "testRR32",
+    "wordcount",
+    "wordcount2"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The one library converts numbers to RR64 by x.asRR64; asFloat(x) is gone",
+     "since": "ZZ32, ZZ64, NN32, NN64, ZZ, QQ, RR32 and RR64 each declare the getter asRR64, written x.asRR64 without parentheses; before, one wrote asFloat(x), which the one library no longer declares, not even as an alias. A numeral has no such getter (write y: RR64 = 2.5), and the compiler's prelude still has only the method x.asRR64(), on ZZ32 and NN32.",
+     "effect": "gone",
+     "seen": "both",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["asRR64", "asFloat"]},
+      {"file": "FortressLibrary.fsi", "in": ["asRR64", "asFloat"]},
+      {"file": "FortressBuiltin.fss", "in": ["asRR64", "asFloat"]},
+      {"file": "FortressBuiltin.fsi", "in": ["asRR64", "asFloat"]}
+     ],
+     "topics": ["number types", "getters and fields"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "It builds P-160's second step and P-165, but for P-165's name: the types declare `asFloat`, not the getter `asRR64`"}]
+    }
+   ]
+  },
+  {
+   "unit": "36b/Y",
+   "title": "Three run-time differences on the one library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-29",
+   "commits": ["4939f0f149"],
+   "subject": "Raise a compiled helper's exception object as the object itself, and give the one library's run time its asString and its report",
+   "slug": "rung-one-library-run-time-names",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:603",
+    "report": "explorations/compile-ladder/rung-one-library-run-time-names/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36b/RECORD.md:125", "explorations/compile-ladder/climb-batch-36b/RECORD.md:249"]
+   },
+   "rows": [1101, 1102, 1103, 1140],
+   "decisions": [],
+   "over": {"f6469d96ec": 11},
+   "files": {
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FException.java": [61, 5, {"errorString": 24, "FException": 12, "printStackTrace": 10, "errorText": 8, "toString": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/Utility.java": [24, 5, {"Utility": 15, "singletonException": 12}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FValue.java": [16, 7, {"toString": 7, "FValue": 5, "asString": 4}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/MutableFValue.java": [3, 3, {"asString": 4}],
+    "ProjectFortress/src-one/fortress/FortressLibrary.java": [6, 0, {"String": 5, "FortressLibrary": 1}]
+   },
+   "tests": [
+    "HelperRaiseSingletonCompiled",
+    "OneLibraryGenericAsString",
+    "OneLibraryRunGenericAsString",
+    "OneLibraryRunHelperRaiseSingleton",
+    "OneLibraryThrowRunsNoAsString",
+    "OneLibraryUncaughtAsStringFails",
+    "OneLibraryUncaughtLongFail",
+    "OneLibraryUncaughtRaise",
+    "XXXOneLibraryRunGenericAsString",
+    "XXXOneLibraryRunHelperRaiseSingleton"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled with the one library, u.asString runs for a type parameter bounded by ZZ32",
+     "since": "In a compiled generic function such as f[\\U extends ZZ32\\](u: U): () = println(u.asString), the call now gives the text of the number, as under walk. Before, the program compiled, and the run died at the call with NoSuchMethodError; this is shown for the bounds ZZ32 and ZZ64. The call now also runs with the bounds RR64, Boolean, Char, NN32 and String. Only programs compiled with the one library are concerned, not those with the compiler's prelude.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "FValue.java", "in": ["asString"]}, {"file": "FortressLibrary.java", "in": ["String"]}],
+     "topics": ["strings and characters", "static parameters", "JVM classes"],
+     "rows": [1101],
+     "earlier": []
+    },
+    {
+     "short": "Compiled with the one library, uncaught exceptions are reported by their own asString",
+     "since": "The report of an uncaught exception now shows its asString, for example 'Integer Overflow', instead of 'Bogus value from FValue.asString()'. A throw does not run asString; it runs only when the report asks for the text, and if it throws, the report says so. The report with the compiler's prelude is unchanged.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "error messages"],
+     "rows": [1102],
+     "earlier": [],
+     "where": [{"file": "FException.java", "in": ["errorString", "errorText", "toString", "printStackTrace"]}, {"file": "FValue.java", "in": ["toString", "asString"]}]
+    },
+    {
+     "short": "Compiled, an exception object raised by the run time's Java code is the object itself",
+     "since": "When the Java code behind a compiled library operation raises an exception object without value parameters, such as IntegerOverflow, a program now catches that one object: in catch e IntegerOverflow => ..., e SEQV IntegerOverflow is true, as under walk. Before, the Java code made a second instance of the object, and the comparison was false. This holds with the one library and with the compiler's prelude. Exceptions that are made with a message are still new objects.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [{"file": "Utility.java", "in": ["singletonException"]}],
+     "topics": ["exceptions and exits", "traits and objects", "natives"],
+     "rows": [1103],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "36b/B",
+   "title": "More operators on booleans",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-29",
+   "commits": ["8b4f8167fa"],
+   "subject": "Declare the exclusive or, the nand, the nor and majority of booleans in the one library",
+   "slug": "rung-boolean-operators-one-library",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:630",
+    "report": "explorations/compile-ladder/rung-boolean-operators-one-library/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36b/RECORD.md:131", "explorations/compile-ladder/climb-batch-36b/RECORD.md:255"]
+   },
+   "rows": [1121],
+   "decisions": [37],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fsi": [4, 0, {"opr OPLUS(a": 1, "opr NAND(a": 1, "opr NOR(a": 1, "majority": 1}],
+    "Library/FortressLibrary.fss": [4, 0, {"opr OPLUS(a": 1, "opr NAND(a": 1, "opr NOR(a": 1, "majority": 1}]
+   },
+   "tests": ["BooleanOplusNandNorMajorityWalk", "OneLibraryBooleanOplusNandNorMajority", "XXXBooleanOplusNandNorMajorityWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The one library declares OPLUS, NAND, NOR and majority over booleans",
+     "since": "`a OPLUS b`, `a NAND b`, `a NOR b` (also written ⊕, ⊼, ⊽) and `majority(a, b, c)` run under walk, and on the compiled path with the one library; before, both refused them as not defined. All four are top-level declarations, not methods of `Boolean` as the specification writes them, and `a NOR b` is `NOT (a OR b)`. The prelude is unchanged: it had the three operators already, and it still has no `majority`.",
+     "effect": "new",
+     "seen": "both",
+     "topics": ["operators"],
+     "rows": [1121],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr OPLUS(a", "opr NAND(a", "opr NOR(a", "majority"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr OPLUS(a", "opr NAND(a", "opr NOR(a", "majority"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "36b/T",
+   "title": "Walk's tryatomic lets an exit through",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-29",
+   "commits": ["95e32419c2"],
+   "subject": "Pass an exit and an exception out of walk's tryatomic unwrapped, as its atomic block does",
+   "slug": "rung-walk-tryatomic-rethrow",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-36.md:653",
+    "report": "explorations/compile-ladder/rung-walk-tryatomic-rethrow/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-36b/RECORD.md:136", "explorations/compile-ladder/climb-batch-36b/RECORD.md:261"]
+   },
+   "rows": [1110, 1111],
+   "decisions": [],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [3, 0, {"forTryAtomicExpr": 3}]},
+   "tests": ["ExitOutOfTryAtomicWalk", "ThrowOutOfTryAtomicWalk", "XXXExitOutOfTryAtomicWalk", "XXXThrowOutOfTryAtomicWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk's tryatomic lets exits reach their label and its body's exceptions a catch",
+     "since": "Under walk, an `exit` or a Fortress exception that leaves the body of a `tryatomic` block not enclosed in an `atomic` block now behaves as with `atomic`: the exit reaches its label and keeps the block's writes, and a `catch` around the block takes the exception after the writes are discarded. Before, both arrived wrapped in a Java `RuntimeException` and the program died; only `TryAtomicFailure`, which the block itself throws when its transaction is aborted, already came out unwrapped. The compiled path still cannot compile `tryatomic`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [1110, 1111],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forTryAtomicExpr"]}, {"file": "ExitOutOfTryAtomicWalk", "in": []}, {"file": "ThrowOutOfTryAtomicWalk", "in": []}]
+    }
+   ]
+  }
+ ]
+}

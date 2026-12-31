@@ -1,0 +1,490 @@
+{
+ "batch": "30",
+ "theme": {
+  "theme": "Parallel arms, call arguments and `atomic` blocks repaired on the compiled path; written numbers' leftovers closed",
+  "aim": "A review of parallelism had found defects in how the compiled path runs parallel parts and `atomic` blocks, and the head of the project's go that day brought this work forward from after the compiled path's move to the one library. Beside it, the batch was to close what batch 29b had left open on numerals, the numbers written in a program.",
+  "came": "All three rungs landed: a compiled call may now run its arguments in parallel, an exception waits for the parallel parts already started, and an `atomic` block undoes its changes when an exception leaves it and no longer restarts forever after reading its own write. `x: RR64 = 3` now compiles, and under walk a parallel range is no longer split below chunks of at most 16 elements. The planned second run, 30b, with the other forms of `atomic` and the numerals' leftovers in the parser, checker and code generator, never ran; parts of it came in batches 31 and 31b.",
+  "left": "The chunk size of 16 is provisional until it can be measured on compiled code after the move to the one library, and the work of 30b was left to later batches.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-30.md",
+  "record": "explorations/compile-ladder/climb-batch-30/RECORD.md",
+  "review": "explorations/reviews/batch-30-review.md"
+ },
+ "units": [
+  {
+   "unit": "30/N",
+   "title": "The numerals' leftovers under walk and in the prelude",
+   "kind": "leftover",
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["f36a651243"],
+   "subject": "The numerals' leftovers: the prelude's RR64 and RR32 take an integer numeral, a compiled program's component classes are initialized in a root task before run, and walk's three numeral departures are repaired",
+   "slug": "rung-numeral-leftovers",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-30.md:397",
+    "report": "explorations/compile-ladder/rung-numeral-leftovers/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-30/RECORD.md:112", "explorations/compile-ladder/climb-batch-30/RECORD.md:183"]
+   },
+   "rows": [442, 957, 958, 960, 963, 966, 967, 971, 973, 974, 979],
+   "decisions": [12, 37, 173, 174, 176],
+   "over": {"3de571bac7": 61, "b52a32ac2d": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [
+     63,
+     65,
+     {
+      "Numerals": 32,
+      "infiniteAt": 14,
+      "object": 11,
+      "fieldValue": 11,
+      "isNumeralObject": 8,
+      "sameValue": 7,
+      "roundsToInfinityAsItIs": 6,
+      "rr32Type": 6,
+      "field": 4,
+      "intField": 4,
+      "fractionDigits": 4,
+      "inRange": 4,
+      "Site": 3,
+      "rangeKey": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java": [72, 0, {"componentClasses": 37, "componentJar": 14, "topLevelName": 12, "InstantiatingClassloader": 9}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [10, 37, {"withNumeralObjects": 18, "Coercions": 15, "CoercedCall": 6, "convert": 4, "coerceToDeclared": 4}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressExecutable.java": [43, 0, {"initializeInRootTask": 30, "FortressExecutable": 13}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [35, 5, {"mostSpecificThroughOthers": 22, "OverloadedFunction": 9, "bestMatchForNumerals": 4, "bestMatchWithCoercion": 4, "bestMatchForNumeralsInternal": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [36, 0, {"checkNumeralTypesWritten": 20, "refuseNumeralType": 9, "BuildEnvironments": 7}],
+    "Specification/appendices/changes.tex": [20, 16, {"The numeral types, their conversion and their default": 31, "The single-precision floating-point type": 5}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java": [32, 2, {"initializeInRootTask": 18, "main": 9}],
+    "Specification/basic/conversions-coercions.tex": [3, 3, {"Principles of Coercion": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java": [4, 1, {"typeMatch": 4}],
+    "Library/CompilerLibrary.fsi": [2, 2, {}],
+    "Library/CompilerLibrary.fss": [2, 2, {}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [2, 0, {"coerce": 2}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [2, 0, {"coerce": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [1, 1, {"forLValue": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FOrdinaryObject.java": [0, 2, {"seqv": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/Driver.java": [1, 0, {"evalComponent": 1}]
+   },
+   "tests": [
+    "NumeralCoercionFoldJUTest",
+    "NumeralCoercionSpawnCompiled",
+    "NumeralCoercionSpawnCompiledLink",
+    "NumeralCoercionSpawnImported",
+    "NumeralCoercionSpawnImportedApi",
+    "NumeralFoldFloats",
+    "NumeralFoldedRoundsToInfinityWalk",
+    "NumeralLeftOfRR32Walk",
+    "NumeralNaturalAtFloatCompiled",
+    "NumeralPointRoundsToInfinityAtParameterWalk",
+    "NumeralPointRoundsToInfinityWalk",
+    "NumeralRoundsToInfinityWalk",
+    "NumeralTypeExtendedWalk",
+    "NumeralTypeStaticArgumentWalk",
+    "NumeralTypeWrittenWalk",
+    "XXXNumeralCoercionSpawnCompiled",
+    "XXXNumeralLeftOfRR32Walk",
+    "XXXNumeralRoundsToInfinityWalk",
+    "XXXNumeralTypeComprisedWalk",
+    "XXXNumeralTypeWrittenWalk",
+    "XXXRadixPointLeadingZerosWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled programs no longer fail or hang when a numeral coercion starts a task",
+     "since": "A program's own type can coerce from a numeral with a body that starts tasks, for example an operator applied to two function calls. Compiled, such a program failed at its start if the numeral stood in its main component, and could hang if it stood in an imported one. These coercions now run before the program's `run`, on a single thread of their own, so the tasks they start run one after another.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "numerals", "apis and linking"],
+     "rows": [971, 979],
+     "earlier": [],
+     "where": [
+      {"file": "FortressExecutable.java", "in": ["initializeInRootTask"]},
+      {"file": "MainWrapper.java", "in": ["initializeInRootTask", "main"]},
+      {"file": "InstantiatingClassloader.java", "in": ["componentClasses", "componentJar", "topLevelName"]}
+     ]
+    },
+    {
+     "short": "Compiled programs initialize imported components' classes before run, not at first use",
+     "since": "What a numeral coercion in an imported component prints now appears before the program's first line; before, it appeared at first use. This covers components whose declarations the program's classes use, directly or through another component. Top-level variables' initializers still run at first use, and a compiled program's start was measured about 40 ms slower.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["apis and linking", "JVM classes", "variables"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "InstantiatingClassloader.java", "in": ["componentClasses"]},
+      {"file": "MainWrapper.java", "in": ["initializeInRootTask", "main"]},
+      {"file": "FortressExecutable.java", "in": ["initializeInRootTask"]}
+     ]
+    },
+    {
+     "short": "Compiled programs accept an integer numeral where RR64 or RR32 is expected",
+     "since": "`x: RR64 = 3`, or `3` passed to an RR64 parameter, was refused by the compiled path's checker, while walk bound 3.0. The compiler's own small library now declares both coercions from integer numerals, rounding the exact value once. It still declares no coercion into RR64 from an integer type such as ZZ32.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "29b",
+       "how": "finishes",
+       "words": "Climb batch 29b built the static numerals on both paths. Its post-batch review lists where the two paths still answer differently"
+      }
+     ],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["coerce"]}, {"file": "CompilerBuiltin.fsi", "in": ["coerce"]}]
+    },
+    {
+     "short": "walk refuses a numeral that rounds to infinity where RR32 or RR64 is declared",
+     "since": "In `x: RR32 = 1000000000000000000000000000000000000000` (1 and 39 zeros), walk silently bound infinity. It now refuses the numeral, as written or folded, but only when that place runs, not when the program loads. The refusal reads like the one for an integer numeral out of range.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "number types"],
+     "rows": [967],
+     "earlier": [
+      {
+       "unit": "29b",
+       "how": "finishes",
+       "words": "Climb batch 29b built the static numerals on both paths. Its post-batch review lists where the two paths still answer differently"
+      }
+     ],
+     "where": [
+      {"file": "Numerals.java", "in": ["inRange", "infiniteAt", "roundsToInfinityAsItIs", "rangeKey"]},
+      {"file": "FType.java", "in": ["typeMatch"]},
+      {"file": "Coercions.java", "in": ["coerceToDeclared"]},
+      {"file": "LHSEvaluator.java", "in": ["forLValue"]}
+     ]
+    },
+    {
+     "short": "walk runs RR32's operator when a radix-point numeral stands left of an RR32",
+     "since": "With `a: RR32`, `2.5 + a` ran RR64's `+` under walk and gave an RR64; it now gives an RR32, as `a + 2.5` already did. This holds for operators that RR32 itself declares over two RR32 values. The same repair lets some calls without numerals run that stopped with 'Ambiguous coercion': those where declaration A is more specific than B, and B than C, but walk finds no direct order between A and C.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "numerals", "coercion"],
+     "rows": [958],
+     "earlier": [
+      {
+       "unit": "29b",
+       "how": "finishes",
+       "words": "Climb batch 29b built the static numerals on both paths. Its post-batch review lists where the two paths still answer differently"
+      }
+     ],
+     "where": [{"file": "OverloadedFunction.java", "in": ["mostSpecificThroughOthers", "bestMatchWithCoercion"]}]
+    },
+    {
+     "short": "walk refuses at load a numeral type as a supertype or static argument",
+     "since": "A program that wrote `NaturalNumeral` or `RadixPointNumeral`, the library's types of written numbers, in an `extends` clause or as a static argument loaded and ran under walk; it is now refused at load. Only these two forms are refused there. The checker refuses such a type everywhere except as a parameter's type, while walk still runs a program that names one in a `comprises` clause.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "traits and objects", "static parameters"],
+     "rows": [974],
+     "earlier": [],
+     "where": [{"file": "BuildEnvironments.java", "in": ["checkNumeralTypesWritten", "refuseNumeralType"]}]
+    },
+    {
+     "short": "walk's unused code for numeral objects with fields is deleted",
+     "since": "The interpreter no longer has code that turned a numeral into a `NaturalNumeral` or `RadixPointNumeral` object, read its fields or compared two such objects. It was dead: no value of a numeral type exists when a program runs.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["numerals"],
+     "rows": [],
+     "earlier": [{"unit": "29b", "how": "finishes", "words": "Its post-batch review lists where the two paths still answer differently and where the field numerals' code stays"}],
+     "where": [
+      {"file": "Numerals.java", "in": ["object", "isNumeralObject", "sameValue", "field"]},
+      {"file": "Coercions.java", "in": ["withNumeralObjects", "convert"]},
+      {"file": "OverloadedFunction.java", "in": ["bestMatchForNumerals"]},
+      {"file": "FOrdinaryObject.java", "in": ["seqv"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "30/P",
+   "title": "Parallel arms and arguments of a compiled call",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["76b21f4981"],
+   "subject": "Compiled path: every forked arm is joined before a group completes abruptly, a task arm keeps its own slot, a call's arguments fork; the one library's parallel range stops at a grain size",
+   "slug": "rung-forked-arguments",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-30.md:438",
+    "report": "explorations/compile-ladder/rung-forked-arguments/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-30/RECORD.md:124", "explorations/compile-ladder/climb-batch-30/RECORD.md:197"]
+   },
+   "rows": [322, 497, 640, 888, 934, 947, 951],
+   "decisions": [125, 175],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [78, 9, {"joinForkedArms": 35, "evalArg": 18, "CodeGen": 12, "genParallelExprs": 8, "generateTaskCompute": 8, "forLocalVarDecl": 6}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [20, 0, {"joinIfForked": 16, "BaseTask": 4}],
+    "Library/RangeInternals.fss": [8, 0, {"CompactFullSeqScalarRange": 2, "generate": 1, "lop": 1}]
+   },
+   "tests": [
+    "AlsoArmThrowsJoinsCompiled",
+    "AtomicBlockLaterArgumentLink",
+    "AtomicEndsArmCompiled",
+    "CallArgumentsForkCompiled",
+    "ForkedArgumentsStackOverflowCompiled",
+    "LocalBindingForkedNumeralCompiled",
+    "ParRangeGrainWalk",
+    "TaskArmLocalSlot",
+    "TaskArmLocalSlotLink",
+    "TryInArmRungG",
+    "TryInArmRungGLink",
+    "XXXAtomicBlockLaterArgument",
+    "XXXTaskArmLocalSlot",
+    "XXXTryInArmRungG"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled code may run a call's arguments in parallel, not left to right",
+     "since": "In `f(g(), h())`, with `g` and `h` functions of the program, the compiled path may now run `g()` and `h()` at once, so their side effects can come in either order; before, they ran left to right, while walk already ran them in parallel. This holds for function and dotted method calls where at least two arguments are calls of the program's named functions; calls written inside the prelude still do not fork, so its `SUM` still runs one body at a time.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "functions and closures", "speed"],
+     "rows": [951],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["evalArg"]}]
+    },
+    {
+     "short": "A compiled parallel group that throws first waits for the tasks it started",
+     "since": "In `do a() also do b() end`, if `a()` throws, the exception now leaves the block only after `b()` has finished, if `b()` was started as a task of its own; before, `b()` could still be running after the `catch`. The same holds for the elements of a tuple and the operands of an operator where they run as tasks, and for a call's arguments, which run in parallel only since this change. A part that was never started as a task is not run, and a JVM error such as a stack overflow still leaves without waiting.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [947],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["joinForkedArms", "genParallelExprs"]}, {"file": "BaseTask.java", "in": ["joinIfForked"]}]
+    },
+    {
+     "short": "Compiled blocks after `also` may hold locals, typecase, try and atomic blocks",
+     "since": "A local variable, a `typecase`, a `try` or an `atomic` block inside a block after `also`, as in `do a() also do atomic do b() end end`, now runs on the compiled path; before, the generated class failed the JVM's verification with a `VerifyError`. An `atomic` block or a `try` written as a later argument of a call still fails this way where the arguments do not run in parallel.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "JVM classes", "exceptions and exits"],
+     "rows": [497],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateTaskCompute"]}]
+    },
+    {
+     "short": "The one library's parallel ZZ32 range runs chunks of 16 or fewer in sequence",
+     "since": "Under walk, a parallel `for` over `0#16` now runs its bodies one after another in index order, and longer ranges are split only down to chunks of at most 16 elements; before, they were split to single elements that could run in any order. This covers the unstrided range's loops and reductions; the strided parallel range still splits to single elements, and a program cannot change the 16.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "generators and reductions", "speed"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["generate", "lop"]}]
+    },
+    {
+     "short": "Compiled locals named `n`, `r` or `v` may take values computed in parallel",
+     "since": "A local variable named `n`, `r` or `v` may now be bound on the compiled path to a tuple or an operator expression whose parts run as parallel tasks and whose later element or operand holds a numeral; before, the generated class failed the JVM's verification. The code generator had made the new variable known before its right-hand side was evaluated, so a task there could try to read it before it was set; now it does so afterwards. No scope rule of the language changes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["variables", "JVM classes", "atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forLocalVarDecl"]}]
+    }
+   ]
+  },
+  {
+   "unit": "30/X",
+   "title": "The compiled transaction",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["594da41299"],
+   "subject": "The compiled transaction: a block's own writes, the sets its threads share, a nested block's view, handlers in order, an exception out of a block",
+   "slug": "rung-compiled-transaction",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-30.md:467",
+    "report": "explorations/compile-ladder/rung-compiled-transaction/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-30/RECORD.md:136", "explorations/compile-ladder/climb-batch-30/RECORD.md:208"]
+   },
+   "rows": [324, 466, 888, 933, 934, 937, 948, 949, 950],
+   "decisions": [169],
+   "over": {"42d51c474f": 18, "a6c884cd80": 16},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java": [
+     120,
+     97,
+     {
+      "handOver": 39,
+      "TXCommit": 38,
+      "TXReadLocation": 36,
+      "Transaction": 35,
+      "TXValidateHelperNestedTransaction": 18,
+      "TXValidateHelperTopLevelTransaction": 15,
+      "TXValidate": 12,
+      "validateReads": 10,
+      "TXValidateHelper": 6,
+      "TXLeave": 5,
+      "TXAbort": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [38, 11, {"leaveTransaction": 23, "cleanupTransaction": 11, "startTransaction": 11, "throwOn": 3, "printStatistics": 1}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionAbortException.java": [31, 2, {"TransactionAbortException": 23, "transaction": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [15, 10, {"forAtomicBlock": 17, "forTry": 4, "forAtomicBlockHelper": 3, "CodeGen": 1}]
+   },
+   "tests": [
+    "AlsoArmThrowsJoinsCompiled",
+    "ArrayStoreJUTest",
+    "AtomicNestedReadsKeptCompiled",
+    "AtomicNestedSameBodyCompiled",
+    "AtomicNestedViewCompiled",
+    "AtomicOwnWriteNestedCompiled",
+    "AtomicSharedReadsCompiled",
+    "AtomicThrowRevertsCompiled",
+    "NestedAtomicAbortCompiled",
+    "NestedAtomicAbortCompiledLink",
+    "NestedTryInnerCatch",
+    "NestedTryInnerCatchLink",
+    "XXXAtomicNestedReadsKeptWalk",
+    "XXXNestedAtomicAbortCompiled",
+    "XXXNestedTryInnerCatch"
+   ],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled code discards an atomic block's writes when an exception leaves it",
+     "since": "With `g` at 100, `atomic do g := 7; throw Boom end` now leaves `g` at 100 once caught; before, the compiled path left 7 and kept the transaction open. A throw from a nested block that the outer block catches keeps the outer block's own writes. Walk already did this.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "exceptions and exits"],
+     "rows": [324],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forAtomicBlock"]},
+      {"file": "BaseTask.java", "in": ["leaveTransaction"]},
+      {"file": "Transaction.java", "in": ["TXLeave"]},
+      {"file": "AtomicThrowRevertsCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled nested atomic blocks in one body handle aborts innermost first",
+     "since": "With `atomic do atomic do d := d + 1 end end` written in one body, a conflict or `abort()` now goes to the inner block's handler first; before, the outer block's handler took it. A parallel loop of 400 such increments could end with `d` = 395.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks"],
+     "rows": [934, 937],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forAtomicBlock", "forAtomicBlockHelper"]},
+      {"file": "AtomicNestedSameBodyCompiled", "in": []},
+      {"file": "NestedAtomicAbortCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled nested try in one body matches the inner catch first",
+     "since": "When a `try` is written inside another `try` in the same body and both can catch an exception, the inner `catch` clause now takes it. Before, the compiled path ran the outer clause.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["exceptions and exits"],
+     "rows": [888],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forTry"]}, {"file": "NestedTryInnerCatch", "in": []}]
+    },
+    {
+     "short": "A compiled atomic block no longer restarts because it read its own write",
+     "since": "In `atomic do x := x + 1; y := x; atomic do w := w + 1 end end` the block reads the `x` that it has just written. Before, the compiled path later compared that read with the value of `x` outside the block. Once another block or a nested one had committed, the block restarted for nothing, and around a nested block that writes it never ended.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Transaction.java", "in": ["TXReadLocation", "validateReads"]}, {"file": "AtomicOwnWriteNestedCompiled", "in": []}],
+     "topics": ["atomic and tasks"],
+     "rows": [933],
+     "earlier": []
+    },
+    {
+     "short": "Compiled nested atomic blocks check the reads of their enclosing blocks too",
+     "since": "Say an outer block has read `x`, and another task's block then changes `x` and `y` together. A nested block that reads `y` now makes the outer block restart. Before, the nested block went on with the new `y` beside the outer block's old `x`.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [
+      {"file": "Transaction.java", "in": ["TXValidate", "validateReads", "TXAbort"]},
+      {"file": "BaseTask.java", "in": ["leaveTransaction"]},
+      {"file": "TransactionAbortException.java", "in": ["TransactionAbortException", "transaction"]},
+      {"file": "AtomicNestedViewCompiled", "in": []}
+     ],
+     "topics": ["atomic and tasks"],
+     "rows": [950],
+     "earlier": []
+    },
+    {
+     "short": "Compiled parallel loops inside an atomic block no longer crash on shared reads",
+     "since": "The threads of one `atomic` block, such as the iterations of a `for` inside it, share its record of reads and writes, which is now locked. Before, a loop reading top-level variables there, beside another committing task, could die with Java's `ConcurrentModificationException`. Plain writes beside a block are not addressed.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks"],
+     "rows": [949],
+     "earlier": [],
+     "where": [{"file": "Transaction.java", "in": ["TXReadLocation", "validateReads", "handOver"]}, {"file": "AtomicSharedReadsCompiled", "in": []}]
+    },
+    {
+     "short": "Two compiled transactions can no longer both initialize one empty array element",
+     "since": "A compiled transaction now records that it read an element as empty. When two atomic blocks initialize the same element, exactly one `init` answers true; before, both sometimes did. A Java test of the array store checks this, not a Fortress program.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Transaction.java", "in": ["TXReadLocation", "validateReads"]}, {"file": "ArrayStoreJUTest", "in": []}]
+    },
+    {
+     "short": "Compiled outer atomic blocks recheck what a nested block without writes has read",
+     "since": "If a nested block only reads `y` and another task then changes `y`, the outer block now restarts when it commits writes of its own. Before, only a nested block that wrote something passed its reads to the outer block; now one that an exception leaves does so too. An outer block without any writes is still not checked at its end, and walk still fails the matching test.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [
+      {"file": "Transaction.java", "in": ["TXCommit", "TXLeave", "handOver"]},
+      {"file": "BaseTask.java", "in": ["leaveTransaction"]},
+      {"file": "AtomicNestedReadsKeptCompiled", "in": []}
+     ],
+     "topics": ["atomic and tasks"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "30/Y",
+   "title": "atomic in its other forms",
+   "kind": "hole",
+   "landed": "30b never ran; part of it came in 31's A",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-30.md:499"},
+   "rows": [319, 322, 353, 875, 948, 952],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "30/C",
+   "title": "The numerals' leftovers in parser, checker and code generator",
+   "kind": "leftover",
+   "landed": "30b never ran; part of it came in 31b's E",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-30.md:524"},
+   "rows": [957, 960, 963, 966, 973],
+   "decisions": [148, 173, 174, 176],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  }
+ ]
+}

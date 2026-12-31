@@ -1,0 +1,351 @@
+{
+ "batch": "ladder",
+ "theme": {
+  "theme": "Names, operators and variables that compiled programs lacked are added; two run-time slowdowns are removed",
+  "aim": "The plan is not among the sources, so its stated reason and timing are not known. Judging by the changes, the batch was meant to let the compiled path run ordinary programs that walk already ran, and to remove wasted work around RR64 numbers.",
+  "came": "Compiled programs can now use Equality, HasRank, mutable top-level variables, comparing forms of assert and deny, String's //, SUM over ZZ32, and comparisons and basic arithmetic on numerals without a declared type. A loop of 20 million RR64 steps fell from 8.82 s to 0.73 s because a debug text is no longer built at every call; numerals with a decimal point are also no longer turned into text and parsed again. Programs that import List still do not compile, and the sources give no figure for microGPT or the checker's count.",
+  "left": "Numerals too wide for 32 bits are still cut short, so compiled comparisons and sums can silently differ from walk's, and List's missing names, PROD, BIG MIN and user-declared reductions are still to be added.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "ladder/0",
+   "title": "A debug text no longer built at each access; float literals parsed once",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["53362cb88c"],
+   "subject": "Runtime: guard the inATransaction debug string, parse float literals once (ledger 302, 303)",
+   "slug": "rung0",
+   "sources": {"report": "explorations/compile-ladder/rung0/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FFloatLiteral.java": [14, 5, {"FFloatLiteral": 11, "asRR32": 4, "toString": 2, "asRR64": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [1, 1, {"inATransaction": 2}]
+   },
+   "tests": [],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled programs run faster: the test for `atomic` builds no unused debug text",
+     "since": "In compiled programs, the run time's test for being inside `atomic` (`inATransaction`) builds its debug message only when debugging is on; before, it built the message at every call and threw it away. A loop of 20 million RR64 steps, with its numerals bound to variables beforehand, fell from 8.82 s to 0.73 s. The similar message in `getCurrentTransaction`, which is called far less often there, is still built each time.",
+     "effect": "faster",
+     "seen": "compiled",
+     "topics": ["speed", "atomic and tasks"],
+     "rows": [302],
+     "earlier": [],
+     "where": [{"file": "BaseTask.java", "in": ["inATransaction"]}]
+    },
+    {
+     "short": "Compiled float numerals become RR64 without a detour through decimal text",
+     "since": "In compiled code, a numeral with a decimal point is handed to the run time as a double, and that double is now kept and used directly as the RR64 value. Before, the run time turned it into decimal text and parsed that text again at every conversion to RR64. In a loop of 20 million steps with two such numerals in its body, this cost about 4.2 s.",
+     "effect": "faster",
+     "seen": "compiled",
+     "topics": ["numerals", "speed"],
+     "rows": [303],
+     "earlier": [],
+     "where": [{"file": "FFloatLiteral.java", "in": ["FFloatLiteral", "asRR64"]}]
+    },
+    {
+     "short": "Compiled float numerals converted to RR32 may round differently in rare cases",
+     "since": "Where the run time holds a float numeral only as a double, conversion to RR32 now narrows that double directly; before, it parsed the double's decimal text. In rare double-rounding cases the two results differ in their bits.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FFloatLiteral.java", "in": ["asRR32", "FFloatLiteral"]}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/1",
+   "title": "Equality into the compiler's prelude",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["b014ff80d1", "1bd8d3ad14"],
+   "subject": "Ladder rung 1 (Equality): refused by the stop condition, recorded; test parked in not_working_library_tests",
+   "slug": "rung1",
+   "sources": {"report": "explorations/compile-ladder/rung1/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [8, 4, {"walk": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TopLevelEnv.java": [7, 0, {"filterApis": 7}],
+    "ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java": [1, 1, {"useCompilerLibraries": 2}]
+   },
+   "tests": ["EqualityRung1", "MaybeTest9"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled programs can name Equality without importing CompilerAlgebra",
+     "since": "A compiled program can write `object O extends Equality[\\O\\]` with its own `opr =` and run; before, it was refused with \"Equality is undefined\". The whole prelude api CompilerAlgebra, which also declares StandardTotalOrder, is now imported implicitly; names such as ImmutableArray and Maybe are still undefined on the compiled path.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "names", "traits and objects"],
+     "rows": [311],
+     "earlier": [{"unit": "", "how": "finishes", "words": "the `.test` was parked in `not_working_library_tests/` by the refused run"}],
+     "where": [{"file": "TopLevelEnv.java", "in": ["filterApis"]}, {"file": "WellKnownNames.java", "in": ["useCompilerLibraries"]}, {"file": "EqualityRung1", "in": []}]
+    },
+    {
+     "short": "A compiled component's own trait Equality now collides with the implicit one",
+     "since": "A compiled component that declares its own `trait Equality[\\T\\]` now clashes with the trait of that name in the prelude's api CompilerAlgebra, which every compiled program imports implicitly. Before, such a component compiled, because CompilerAlgebra's trait was not visible without an import. One library test had declared the trait itself for that reason, and its declaration was deleted.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["names", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TopLevelEnv.java", "in": ["filterApis"]}, {"file": "MaybeTest9", "in": []}]
+    },
+    {
+     "short": "The well-formedness check of types reads only a function reference's written static arguments",
+     "since": "The checker has a step that tests whether the types in a program are well-formed. At a reference to a function or operator, this step now looks only at the static arguments written there. Before, it also walked the types of all overloaded declarations of that name, which the checker attaches to the reference; with CompilerAlgebra's Equality implicitly imported, that crashed the checker on a use of `=` in one existing test. Method calls still have their attached overload type walked and could fail the same way, though no test does.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["static parameters", "overloading and dispatch", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["walk"]}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/2",
+   "title": "HasRank into the prelude",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["cee79d3f1c"],
+   "subject": "Ladder rung 2: rung2-hasrank",
+   "slug": "rung2",
+   "sources": {"report": "explorations/compile-ladder/rung2/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/CompilerLibrary.fsi": [14, 0, {"rank": 3, "HasRank": 1}], "Library/CompilerLibrary.fss": [14, 0, {"rank": 3, "HasRank": 1}]},
+   "tests": ["HasRankRung2"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Compiled programs can now use the rank marker trait HasRank",
+     "since": "A compiled program can extend `HasRank`, write `excludes { HasRank }` or declare `rankOf(x: HasRank): ZZ32 = x.rank()`; before, this failed with \"HasRank is undefined\". Only the compiler's prelude changed: no array type there extends it, it excludes `Number` but no `Maybe` types, and its `=` compares identity, where the one library's answers false. Programs that import `List` still do not compile, because it needs further missing names.",
+     "effect": "new",
+     "seen": "compiled",
+     "topics": ["traits and objects", "arrays", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerLibrary.fss", "in": []}, {"file": "CompilerLibrary.fsi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/3",
+   "title": "Mutable variables at the top level compiled",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["4d419c9e8c"],
+   "subject": "Ladder rung 3: rung3-mutable-toplevel-var",
+   "slug": "rung3",
+   "sources": {"report": "explorations/compile-ladder/rung3/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [32, 0, {"MutableStaticBinding": 7, "VarCodeGen": 6, "outOfScope": 6, "assignValue": 5, "pushValue": 4, "toString": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [14, 8, {"forVarDeclPrePass": 14, "generateVarDeclInnerClass": 8}]
+   },
+   "tests": ["MutableTopLevelVar"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path now compiles top-level mutable variables and assignments to them.",
+     "since": "A component with `var counter: ZZ32 = 0` or `other: ZZ32 := 10` at top level now compiles, and its functions can assign to these, also with `+=`; before, code generation refused the declaration, although mutable local variables worked. Assigning to a mutable variable imported from another component would still be refused, and so is a top-level declaration that binds several variables at once as a tuple.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["forVarDeclPrePass", "generateVarDeclInnerClass"]},
+      {"file": "VarCodeGen.java", "in": ["MutableStaticBinding", "pushValue", "assignValue"]}
+     ],
+     "topics": ["variables"],
+     "rows": [312],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "ladder/4",
+   "title": "assert and deny that compare",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["b52a32ac2d"],
+   "subject": "Ladder rung 4: rung4-assert-comparison",
+   "slug": "rung4",
+   "sources": {"report": "explorations/compile-ladder/rung4/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/CompilerLibrary.fss": [43, 10, {"fail": 24, "assert": 11, "deny": 7}], "Library/CompilerLibrary.fsi": [20, 0, {"assert": 7, "deny": 4}]},
+   "tests": ["AssertRung4"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can call assert and deny on two ZZ32, String or Character values",
+     "since": "With `n: ZZ32 = 3`, the compiled path now accepts `assert(n, 4, \"n is not 4\")`, which fails and prints `3 =/= 4; n is not 4`; before, the prelude had only the forms that take a Boolean, and the checker refused the call. `assert` compares two ZZ32 or two String values with or without a String message, but two Character values only with one; `deny` compares two values of these three types only with a message. Other types are still refused, and so is a message of several arguments, as in `assert(n, 4, \"a \", \"b\")`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["contracts", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": [{"unit": "ladder/3", "how": "finishes", "words": "The largest block that is not behind a fork is the one rung 3 costed and left."}],
+     "where": [{"file": "CompilerLibrary.fss", "in": ["assert", "deny"]}, {"file": "CompilerLibrary.fsi", "in": ["assert", "deny"]}, {"file": "AssertRung4", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/5",
+   "title": "String's // operator",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["9373985b4e"],
+   "subject": "Ladder rung 5: rung5-line-concat",
+   "slug": "rung5",
+   "sources": {"report": "explorations/compile-ladder/rung5/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [1, 0, {"opr //(self, b": 1}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [1, 0, {"opr //(self, b": 1}]
+   },
+   "tests": ["LineConcatRung5"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The compiled path accepts `s // x`: a String, a newline, then x",
+     "since": "In the compiled path, `\"a\" // 5` now gives \"a\", a newline and \"5\"; before, it was refused with \"Operator // is not defined.\" The left operand must be a String; the prefix and postfix forms of `//`, and `///`, are not added.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["strings and characters", "operators"],
+     "rows": [316],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["opr //(self, b"]}, {"file": "CompilerBuiltin.fsi", "in": ["opr //(self, b"]}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/6",
+   "title": "Comparisons of integer literals",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["54861b62ad"],
+   "subject": "Ladder rung 6: rung6-intliteral-comparisons",
+   "slug": "rung6",
+   "sources": {"report": "explorations/compile-ladder/rung6/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [8, 8, {"opr <(self, other": 2, "opr <": 2, "opr >(self, other": 2, "opr >": 2, "opr MIN(self, other": 2, "opr MAX(self, other": 2}]
+   },
+   "tests": ["IntLiteralRung6"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can compare two numerals held in variables without declared types",
+     "since": "With `a = 4` and `b = 9` and no declared types, `a < b`, `<=`, `>`, `>=`, `=`, `=/=`, `a MIN b` and `a MAX b` now run compiled; before, each threw CompilerFailureDetectedAtRunTime. Arithmetic on two such variables, juxtaposition included, still throws, as does MINMAX, and comparing a numeral of 2^64 or more still fails at run time. Some smaller numerals, such as 4294967295 and 18446744073709551615, are stored as -1 by the code generator, so a comparison with them can now silently give the opposite of walk's answer, where it threw before.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "operators", "number types"],
+     "rows": [80],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["opr <", "opr >"]}]
+    }
+   ]
+  },
+  {
+   "unit": "ladder/7",
+   "title": "Arithmetic of integer literals",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["2027f519b9"],
+   "subject": "Ladder rung 7: rung7-intliteral-arithmetic",
+   "slug": "rung7",
+   "sources": {"report": "explorations/compile-ladder/rung7/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntLiteralArith.java": [54, 0, {"fromBigInteger": 5, "add": 5, "sub": 5, "mul": 5, "neg": 5, "toBigInteger": 4, "simpleIntLiteralArith": 2}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [9, 4, {"opr -(self)": 2, "opr +(self, other": 2, "opr -(self, other": 2, "opr juxtaposition(self, other": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [2, 0, {"fortressTypeForForeignJavaType": 2}]
+   },
+   "tests": ["IntLiteralArithRung7"],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled programs run +, -, negation and juxtaposition on IntLiteral values",
+     "since": "In `a = 3; b = 4; println(a + b)`, where `a` and `b` have no declared type and so are of type IntLiteral, the compiled program now prints 7; before, it compiled and then threw at run time. The same holds for binary and unary `-` and for juxtaposition (multiplication), but `DOT`, `CROSS`, `DIV`, `|x|`, the bit operators and some others still throw; the comparisons, `MIN` and `MAX` worked already. A numeral too wide for 32 bits is still cut to 32 bits before the operator sees it, so `a = 4294967295; b = 1` gives `a + b` as 0 where walk gives 4294967296.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "operators", "natives"],
+     "rows": [],
+     "earlier": [{"unit": "ladder/6", "how": "finishes", "words": "The three files rung 6 left behind go from the run-time throw to a clean run"}],
+     "where": [
+      {"file": "CompilerBuiltin.fss", "in": ["opr +(self, other", "opr -(self, other", "opr -(self)", "opr juxtaposition(self, other"]},
+      {"file": "simpleIntLiteralArith.java", "in": ["add", "sub", "neg", "mul"]},
+      {"file": "NamingCzar.java", "in": ["fortressTypeForForeignJavaType"]}
+     ]
+    },
+    {
+     "short": "Compiled path: `import java` accepts Java methods that take or return IntLiteral",
+     "since": "A Fortress component on the compiled path can now import a static Java method whose parameters or result are IntLiteral; before, the compiler stopped with the error \"Unhandled case in import of native method\". The Java method must name the generated interface `fortress.CompilerBuiltin.IntLiteral` in its signature. With the implementation class `FIntLiteral` there instead, it compiles and then fails at run time with a NoSuchMethodError.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "NamingCzar.java", "in": ["fortressTypeForForeignJavaType"]}, {"file": "simpleIntLiteralArith.java", "in": []}],
+     "topics": ["natives", "numerals"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "ladder/8",
+   "title": "BIG + in the prelude",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-17",
+   "commits": ["40216550c1"],
+   "subject": "Ladder rung 8: rung8-big-sum",
+   "slug": "rung8",
+   "sources": {"report": "explorations/compile-ladder/rung8/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/CompilerLibrary.fsi": [3, 0, {"opr BIG +(g": 2, "opr BIG +()": 1}], "Library/CompilerLibrary.fss": [3, 0, {"opr BIG +(g": 2, "opr BIG +()": 1}]},
+   "tests": ["BigSumRung8"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The compiled path accepts SUM over ZZ32 generators, such as ranges",
+     "since": "A compiled program can now write `SUM[i <- 0#n] i`, with or without a filter, or apply SUM directly to a ZZ32 generator; an empty one gives 0. Before, it stopped with \"Operator BIG + is not defined\", although walk ran it. Only ZZ32 sums are added, not PROD, BIG MIN or user-declared reductions over arbitrary element types, and SUM over a varargs parameter is still refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["generators and reductions", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerLibrary.fss", "in": []}, {"file": "CompilerLibrary.fsi", "in": []}]
+    }
+   ]
+  }
+ ]
+}

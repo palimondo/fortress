@@ -1,0 +1,266 @@
+{
+ "batch": "3.5",
+ "theme": {
+  "theme": "Integer shifts, narrowing, GCD/LCM and arithmetic on zero, corrected across walk and compiled path",
+  "aim": "To build the four integer decisions Pavol made on 2026-09-22: shifts, GCD and LCM in walk, zero on the compiled path, and narrowing a number that does not fit. It was done before batch 4 so that the compiled path's move onto the one library would start with the same integer answers on both paths.",
+  "came": "On both paths a negative shift count now shifts the other way, a count at or beyond the width shifts all bits out, and `narrow` from ZZ64 keeps the low 32 bits. Compiled ZZ64 code no longer throws on `0 · 5` or `3 REM 5`; in walk, GCD and LCM are never negative, and on ZZ32 and ZZ64 a result too large throws an IntegerOverflow that a program can catch. Both rungs landed, and walk also gained `shift(x, k)`, which is x times 2^k rounded down.",
+  "left": "The compiled path does not have `shift`, overflow in walk's ZZ32 exponentiation still ends the run, and two known faults were recorded as expected-failure tests.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-3.5.md", "record": "explorations/compile-ladder/climb-batch-3.5/RECORD.md"},
+ "units": [
+  {
+   "unit": "3.5/B",
+   "title": "Shifts, zero and narrow on the compiled path as decided",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-24",
+   "commits": ["ce0c7f4537"],
+   "subject": "Compiled ZZ32 and ZZ64 shifts saturate and reverse, zero no longer overflows, narrow keeps the low 32 bits",
+   "slug": "rung-int-semantics-compiled",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.5.md:25",
+    "report": "explorations/compile-ladder/rung-int-semantics-compiled/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3.5/RECORD.md:11"]
+   },
+   "rows": [333, 334, 335, 346],
+   "decisions": [],
+   "over": {"d928b9a54e": 4, "d980244258": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [25, 30, {"simpleLongArith": 52, "longRightShiftByLongMod64": 1, "longBitLeftShift": 1, "longBitRightShift": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [17, 6, {"simpleIntArith": 20, "intRightShiftByLongMod32": 1, "intBitLeftShift": 1, "intBitRightShift": 1}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [10, 6, {"opr LSHIFT(self, other": 4, "opr RSHIFT(self, other": 4, "narrow": 4}]
+   },
+   "tests": ["IntConversionsRungW", "IntSemanticsRungB", "IntegralOpsRungN"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled ZZ64 multiplication with a zero factor gives 0 instead of overflowing",
+     "since": "Compiled, with `z: ZZ64 = 0` and `f: ZZ64 = 5`, `z DOT f`, `z CROSS f` and `z f` give 0, where they threw IntegerOverflow, and the saturating `z DOTCROSS f` gives 0, where it gave the ZZ64 minimum. Before, zero was multiplied rightly only by 0 or 1; ZZ32 multiplication is not changed. `REM`, `MOD`, `GCD` and `LCM` on ZZ64 multiply by a quotient, so `a REM f` with `a: ZZ64 = 3` threw too and now gives 3; and -2^32 times 2^31, exactly the ZZ64 minimum, is returned where it threw.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [378],
+     "earlier": [],
+     "where": [{"file": "simpleLongArith.java", "in": ["simpleLongArith"]}]
+    },
+    {
+     "short": "Compiled negation and absolute value of zero, and zero DIV -1, no longer overflow",
+     "since": "Compiled, with `z: ZZ32 = 0` or `z: ZZ64 = 0`, `-z`, `|z|` and `z DIV -1` give 0, where they threw IntegerOverflow; the saturating negation `DOTMINUS z` gives 0, where it gave the type's maximum. Zero divided by other numbers was right before, as were `-` and `|..|` on a written 0, and a division by zero still throws. The type's minimum still overflows, or saturates for `DOTMINUS`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [333],
+     "earlier": [],
+     "where": [{"file": "simpleIntArith.java", "in": ["simpleIntArith"]}, {"file": "simpleLongArith.java", "in": ["simpleLongArith"]}]
+    },
+    {
+     "short": "Compiled LSHIFT and RSHIFT saturate at large counts and reverse on negative ones",
+     "since": "Compiled, on ZZ32 and ZZ64, a count of 32 or 64 (the width) or more gives 0 for `LSHIFT` and 0 or -1, by the sign, for `RSHIFT`; a negative count shifts the other way. Before, the count wrapped around the width, so ZZ32 `3 LSHIFT 32` gave 3. `<<`, `>>` and `<<<` are unchanged, and walk still differs on negative counts.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CompilerBuiltin.fss", "in": ["opr LSHIFT(self, other", "opr RSHIFT(self, other"]},
+      {"file": "simpleIntArith.java", "in": ["intBitLeftShift", "intBitRightShift"]},
+      {"file": "simpleLongArith.java", "in": ["longBitLeftShift", "longBitRightShift"]}
+     ]
+    },
+    {
+     "short": "Compiled `narrow` on ZZ64 and NN64 keeps the low 32 bits without throwing",
+     "since": "Compiled, `narrow` of a ZZ64 holding 2^32 gives 0, and of an NN64 holding 2^64-1 gives 4294967295; both threw IntegerOverflow before. The getter `asZZ32` still throws. NN64 has no checked narrowing to NN32 left on the compiled path, and walk is not changed.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "`narrow` on `ZZ64` and `NN64` leaves rung W's convention that a plainly named member takes the Overflowing native"}],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["narrow"]}]
+    }
+   ]
+  },
+  {
+   "unit": "3.5/I",
+   "title": "Shifts, GCD, LCM and narrow under walk as decided",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-24",
+   "commits": ["d6faad28ff"],
+   "subject": "The interpreter's shifts reverse on a negative count, ZZ shifts are exact, GCD and LCM are nonnegative, narrow truncates",
+   "slug": "rung-int-semantics-walk",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-3.5.md:39",
+    "report": "explorations/compile-ladder/rung-int-semantics-walk/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-3.5/RECORD.md:33"]
+   },
+   "rows": [334, 335, 336, 346, 347],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/RangeInternals.fss": [51, 51, {"shiftRight": 46, "shiftLeft": 44, "LeftRange3D": 4, "RightRange3D": 4, "StridedFullRange2D": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java": [44, 5, {"shiftCount": 13, "lcm": 12, "f": 11, "overflow": 5, "applyMethod": 2, "gcd": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/BigNum.java": [25, 3, {"shiftLeft": 13, "f": 10, "toB": 3, "applyMethod": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Long.java": [17, 6, {"f": 11, "applyMethod": 5, "LC2L": 3, "LShift": 2, "RShift": 2}],
+    "Library/RangeInternals.fsi": [8, 8, {"shiftLeft": 8, "shiftRight": 8}],
+    "Library/FortressLibrary.fss": [
+     8,
+     6,
+     {
+      "shiftLeft": 4,
+      "shiftRight": 4,
+      "opr << (self, shift": 1,
+      "opr >> (self, shift": 1,
+      "shift": 1,
+      "builtinPrimitive": 1,
+      "opr << (self, amount": 1,
+      "opr >> (self, amount": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [12, 2, {"applyMethod": 5, "UC2U": 3, "LShift": 2, "RShift": 2, "f": 2}],
+    "Library/FortressLibrary.fsi": [5, 4, {"shiftLeft": 2, "shiftRight": 2, "opr << (self, shift": 1, "opr >> (self, shift": 1, "shift": 1, "opr << (self, amount": 1, "opr >> (self, amount": 1}],
+    "Library/List.fss": [2, 2, {"fill": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [3, 1, {"applyMethod": 2, "f": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java": [1, 0, {"WellKnownNames": 1}]
+   },
+   "tests": ["IntSemanticsRungI", "RangePrototype"],
+   "changes": [
+    {
+     "short": "walk's LSHIFT and RSHIFT on fixed-width integers reverse on a negative count",
+     "since": "Under walk, `3 LSHIFT -1` on a ZZ32 is now 1, where it was 0. This holds for ZZ32, ZZ64, NN32 and NN64, and counts at or beyond the width still shift all bits out; a ZZ32 shifted by a ZZ, NN32 or NN64 count still answers at width 64.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [335],
+     "earlier": [],
+     "where": [
+      {"file": "Int.java", "in": ["shiftCount", "f", "applyMethod"]},
+      {"file": "Long.java", "in": ["f", "applyMethod", "LC2L"]},
+      {"file": "UnsignedLong.java", "in": ["f", "applyMethod", "UC2U"]},
+      {"file": "NN32.java", "in": ["f", "applyMethod"]}
+     ]
+    },
+    {
+     "short": "walk's GCD and LCM on signed integers are nonnegative, and 0 LCM 0 is 0",
+     "since": "Under walk, on ZZ32 and ZZ64 `0 GCD -4` is now 4, where it was -4, and `-4 LCM 6` is 12, where it was -12. On the unbounded ZZ only LCM changed; its GCD was nonnegative already. `0 LCM 0` is now 0 on these three types, where it ended the run; on NN32 and NN64 it still ends the run.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [334],
+     "earlier": [],
+     "where": [{"file": "Int.java", "in": ["lcm", "gcd", "f"]}, {"file": "Long.java", "in": ["f"]}, {"file": "BigNum.java", "in": ["f"]}]
+    },
+    {
+     "short": "walk throws a catchable IntegerOverflow when a ZZ32 or ZZ64 GCD/LCM overflows",
+     "since": "Under walk, a result too large for the type, such as `100000 LCM 99999` on ZZ32 or `0 GCD` of the smallest ZZ32, now throws IntegerOverflow, which `catch` sees. Such cases could give a wrapped, wrong value before; the unsigned types are unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Int.java", "in": ["overflow", "lcm", "f"]}, {"file": "Long.java", "in": ["f"]}, {"file": "WellKnownNames.java", "in": ["WellKnownNames"]}]
+    },
+    {
+     "short": "walk's narrow on ZZ64 keeps the low 32 bits instead of ending the run",
+     "since": "Under walk, `narrow` of a ZZ64 that does not fit in ZZ32 now returns its low 32 bits: 2^32 gives 0 and 2^31 gives -2147483648. Before, it ended the run.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [346],
+     "earlier": [],
+     "where": [{"file": "Long.java", "in": ["f"]}]
+    },
+    {
+     "short": "walk's shifts on unbounded ZZ no longer cut the count to 32 bits",
+     "since": "Under walk, `big(3) LSHIFT -4294967297` is now 0, where it was 1, and RSHIFT likewise uses the whole count. A left shift of a nonzero value whose result is too large for Java's BigInteger throws a catchable IntegerOverflow before allocating it.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "BigNum.java", "in": ["shiftLeft", "f", "applyMethod"]}, {"file": "Int.java", "in": ["shiftCount", "overflow"]}]
+    },
+    {
+     "short": "walk has the specification's shift(x, k) on integers, with an unbounded ZZ result",
+     "since": "`shift(x, k)` is x times 2^k rounded down, so with `x: ZZ32 = 3`, `shift(x, 33)` is 25769803776 and `shift(x, -1)` is 1. It is declared on trait ZZ of the one library; the compiled path does not have it.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressLibrary.fsi", "in": []}, {"file": "BigNum.java", "in": ["toB"]}]
+    },
+    {
+     "short": "Range and List code in the library renames variables called shift to amount",
+     "since": "The parameters of `shiftLeft`, `shiftRight`, `<<` and `>>` on ranges, and one local in ArrayList, are now called `amount`. The new library function `shift` required this under the rule against shadowing; the method names stay.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["names", "ranges", "collections"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["shiftLeft", "shiftRight"]},
+      {"file": "RangeInternals.fsi", "in": ["shiftLeft", "shiftRight"]},
+      {"file": "FortressLibrary.fss", "in": ["shiftLeft", "shiftRight"]},
+      {"file": "List.fss", "in": ["fill"]}
+     ]
+    },
+    {
+     "short": "walk's Java natives can throw the library's IntegerOverflow through Int.overflow()",
+     "since": "`Int.overflow()` fetches the library's IntegerOverflow object and wraps it in a FortressError; a native throws that, and a program's `catch` sees it. Before, no native of walk raised a Fortress exception, and `catch` did not see the overflow error that a native reported. GCD and LCM on ZZ32 and ZZ64 and the shifts on the unbounded ZZ use it; the two exponentiation natives that check for ZZ32 overflow still end the run.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "Int.java", "in": ["overflow"]}, {"file": "WellKnownNames.java", "in": ["WellKnownNames"]}],
+     "topics": ["natives", "exceptions and exits"],
+     "rows": [],
+     "earlier": []
+    }
+   ],
+   "mended": {"mended": 1, "added": 1}
+  },
+  {
+   "unit": "+c9faa7df4b",
+   "title": "Two expected-failure tests placed for rows 379 and 383 on the judge's ruling, rows 385 and 386 repaired; testSystem 395 and the compiler track 678 expected",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-24",
+   "commits": ["c9faa7df4b"],
+   "subject": "Two expected-failure tests placed for rows 379 and 383 on the judge's ruling, rows 385 and 386 repaired; testSystem 395 and the compiler track 678 expected",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [8, 1, {"shiftLeft": 9}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [1, 0, {"f": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [1, 0, {"f": 1}]
+   },
+   "tests": ["IntSemanticsRungB", "IntSemanticsRungI", "XXXFixedWidthOverflowRungB", "XXXShiftDeclRungI"],
+   "changes": [
+    {
+     "short": "Compiled ZZ `<<<` throws a catchable IntegerOverflow on an unrepresentably large left shift",
+     "since": "In compiled code, a `<<<` on a ZZ whose result would be too large to represent now throws IntegerOverflow, which the program can catch. Before, the run-time method passed every shift straight to Java's BigInteger with no such check; this changes nothing in walk, and a large result within BigInteger's limit can still exhaust memory.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [386],
+     "earlier": [],
+     "where": [{"file": "simpleArbitraryPrecisionArith.java", "in": ["shiftLeft"]}, {"file": "IntSemanticsRungB", "in": []}]
+    },
+    {
+     "short": "walk's lcm of two zeros returns 0 on NN32 and NN64",
+     "since": "Under walk, `lcm(0, 0)` on two NN32 or two NN64 values now returns 0. Before, it divided by the gcd of the two arguments, which is zero. With only one zero argument the result was 0 already.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "natives"],
+     "rows": [385],
+     "earlier": [],
+     "where": [{"file": "NN32.java", "in": ["f"]}, {"file": "UnsignedLong.java", "in": ["f"]}, {"file": "IntSemanticsRungI", "in": []}]
+    }
+   ],
+   "mended": {"mended": 1}
+  }
+ ]
+}

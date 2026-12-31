@@ -1,0 +1,624 @@
+{
+ "batch": "41",
+ "theme": {
+  "theme": "The three microGPT programs compile and run on the one library, without needless run-time costs",
+  "aim": "The head of the project had asked for all three microGPT programs to run compiled and reasonably fast, with the defects that blocked them removed. Probes of 11 December had just traced where each program stopped and which costs of the compiled step served no purpose, so the batch landed those fixes, along with one setting for how finely parallel work is split and two library decisions: the name `CONVERSE` and repeatable random numbers.",
+  "came": "All six rungs landed, and the three programs pass their quick checks compiled on the one library, 7 of 7 each, with no workaround. Needless task objects, tables rebuilt at every call and the matrix product's splitting down to single numbers are gone; probes of the same fixes put the compiled step at about 10 to 14 ms at one thread, against 20 to 27 ms before, but the landed code itself was not timed. Four threads, which were to beat one for the first time, were still slower in those probes.",
+  "left": "The steady speed of the landed programs was still to be measured, and the one library's `SYMMETRIC_PARTIAL` still had to be renamed to the prelude's `SQCAP`.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-41.md",
+  "record": "explorations/compile-ladder/climb-batch-41/RECORD.md",
+  "review": "explorations/reviews/batch-41-review.md"
+ },
+ "units": [
+  {
+   "unit": "41/K",
+   "title": "An overload through a later supertrait, a table at every call",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["c731a53553"],
+   "subject": "Compiled path: a class dispatches to a more specific overload that comes through a later supertrait, and a call at an opened size keeps its instance table",
+   "slug": "rung-compiled-later-supertrait-dispatch",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:404",
+    "report": "explorations/compile-ladder/rung-compiled-later-supertrait-dispatch/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:266"]
+   },
+   "rows": [1307, 1435, 1455, 1457, 1460, 1463, 1464],
+   "decisions": [41, 87, 180],
+   "over": {"c27be39363": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     198,
+     4,
+     {
+      "laterSupertraitOverloadNames": 50,
+      "openedSizeTable": 39,
+      "CodeGen": 24,
+      "computedSizeReference": 23,
+      "namesOnlySizeParameters": 9,
+      "sizeParameterNames": 8,
+      "mentionsTypeVariableOtherThan": 8,
+      "openedSizeCall": 7,
+      "dumpOverloadedMethodChaining": 5,
+      "forVarType": 4,
+      "generateTypeReference": 3,
+      "is": 1
+     }
+    ],
+    "explorations/apl/mg/MicroGptAplCheck.fss": [1, 1, {"run": 2}],
+    "explorations/run-c4/src/MicroGptFlatCheck.fss": [1, 1, {"run": 2}]
+   },
+   "tests": [
+    "ExtendsClauseSizeArithCompiled",
+    "GenericMethodNarrowedBySubtraitLink",
+    "OneLibraryRunMatrixBoundsEquality",
+    "OneLibraryRunMatrixBoundsEqualityLink",
+    "OpenedSizeTableJUTest",
+    "OverloadLaterWide",
+    "OverloadLaterWideGeneric",
+    "OverloadThroughLaterSupertrait",
+    "OverloadThroughLaterSupertraitGeneric",
+    "OverloadThroughLaterSupertraitGenericLink",
+    "XXXGenericMethodNarrowedBySubtrait",
+    "XXXOneLibraryRunMatrixBoundsEquality"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled code runs a more specific functional method inherited through a later supertrait",
+     "since": "Say a component knows only the trait `Wide` and calls a functional method of it on an object whose first supertrait is `Wide` and whose later supertrait brings a narrower overload: compiled, the narrower one now runs, as under walk, where the body from `Wide` ran before. So two 2-D or 3-D ranges of the one library with equal bounds now compare equal compiled, and `m[:] := n` for two matrices of one size no longer fails there. The type may be generic, but overloads that have static parameters of their own, operators that are themselves a static parameter, and parameter types that name a static parameter of anything but the inheriting type are left as before.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "ranges"],
+     "rows": [1435, 1457],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["laterSupertraitOverloadNames", "dumpOverloadedMethodChaining", "mentionsTypeVariableOtherThan"]}]
+    },
+    {
+     "short": "Compiled calls sized at run time reuse their instances of generic functions",
+     "since": "A compiled call of a generic function with a size known only when the program runs now keeps a table of that function's instances for that place in the code. Before, every such call made an empty table and asked the class loader again, which took 21 % of the step time of the flat microGPT program; a call inside a trait's interface class still does so.",
+     "effect": "faster",
+     "seen": "compiled",
+     "topics": ["speed", "static parameters", "JVM classes"],
+     "rows": [1460],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["openedSizeTable", "openedSizeCall"]}]
+    },
+    {
+     "short": "The compiled path accepts size arithmetic on a type's own sizes in `extends`",
+     "since": "With a trait `Sized[\\nat n\\]`, `object Padded[\\nat p\\]() extends Sized[\\p + 2\\]` or `object Blocks[\\nat p, nat r\\]() extends Sized[\\p r\\]` now compiles and runs, as under walk. Before, only a bare size parameter or a numeral could stand there, and code generation stopped at a computed size with 'Only emitting RTTI for types right now'. This covers sums, differences, products and powers of numerals and the type's own size parameters.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "JVM classes"],
+     "rows": [1455],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateTypeReference", "computedSizeReference", "namesOnlySizeParameters", "sizeParameterNames"]}]
+    },
+    {
+     "short": "The flat and APL microGPT full checks discard the value of an `if` clause with `ignore`",
+     "since": "In both check programs, `if s = 0 then g0.assign(...) end` now wraps the call in `ignore(...)`, because the compiled checker refuses an `if` without `else` whose clause returns a value; the checked values are unchanged. The flat program's full check now passes 40 of 40 compiled, while the APL program's check still stops at other gaps on the compiled path.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["model program", "control"],
+     "rows": [1463],
+     "earlier": [],
+     "where": [{"file": "MicroGptFlatCheck.fss", "in": ["run"]}, {"file": "MicroGptAplCheck.fss", "in": ["run"]}]
+    }
+   ]
+  },
+  {
+   "unit": "41/C",
+   "title": "A static parameter's name captured",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["cd55a35733"],
+   "subject": "Checker: a generic functional method's static parameters kept apart from its type's and its receiver's by name, and a static argument written at a top-level call checked against its bounds",
+   "slug": "rung-checker-static-name-capture",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:434",
+    "report": "explorations/compile-ladder/rung-checker-static-name-capture/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:272"]
+   },
+   "rows": [470, 627, 1436, 1458, 1465, 1466, 1467],
+   "decisions": [148, 180],
+   "over": {"f3032eed83": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [
+     185,
+     34,
+     {
+      "STypesUtil": 47,
+      "walk": 29,
+      "staticInstantiation": 28,
+      "inferStaticParamsHelper": 21,
+      "renameStaticParamsApart": 20,
+      "unmetStaticArgBound": 18,
+      "isDynamicallyApplicable": 16,
+      "staticInstantiationLiftedAndUnlifted": 8,
+      "unmetWrittenStaticArgBound": 8,
+      "applied": 7,
+      "namesUnfixed": 5,
+      "makeConstraint": 3,
+      "sargToVal": 2,
+      "inferLiftedStaticParams": 2,
+      "replaceStaticParams": 2,
+      "names": 1,
+      "collect": 1,
+      "binders": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [18, 3, {"checkExprFunctionals": 15, "rewriteOverloading": 6}]
+   },
+   "tests": [
+    "GenericFunctionalMethodReceiverArgOwnName",
+    "GenericObjectFunctionalMethodCompiled",
+    "StaticArgBoundTopLevelCall",
+    "StaticArgWhereTopLevelCall",
+    "XXXStaticArgBoundAtCall",
+    "XXXStaticArgBoundNestedCall",
+    "XXXStaticArgBoundTopLevelCall",
+    "XXXStaticArgBoundTopLevelWalk",
+    "XXXStaticArgWhereTopLevelCall"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled functional-method calls run whose static argument is named like the type's parameter",
+     "since": "Let `glue[\\nat e\\]` be a functional method of `Bx[\\nat p, nat r\\]`. The call `glue(a, b)` inside a function with a static parameter `r` of its own, where the checker infers that `r` for `e`, now runs compiled. Before, it compiled and died when run with 'Unable to read serialized data'; C5, a version of microGPT, died so and now passes its 7 quick checks compiled with the one library. The checker also keeps such a name apart where the call writes it, as in `glue[\\r\\](a, b)`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "model program"],
+     "rows": [1436],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["isDynamicallyApplicable", "staticInstantiationLiftedAndUnlifted", "replaceStaticParams", "renameStaticParamsApart"]},
+      {"file": "Functionals.scala", "in": ["checkExprFunctionals", "rewriteOverloading"]}
+     ]
+    },
+    {
+     "short": "Checker accepts functional-method calls whose receiver's static argument reuses a method's parameter name",
+     "since": "With `glue[\\nat e\\]` a functional method of `Bx[\\nat p, nat r\\]`, the call `glue(a, b)` inside `glueAt[\\nat e, nat m\\](a: Bx[\\e,m\\], b: Bx[\\m,4\\])` now compiles, although the caller's `e` has the same name as the method's own. Before, the checker refused it as 'not applicable to an argument of type ...', while walk ran it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "inference", "traits and objects"],
+     "rows": [1458],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["inferStaticParamsHelper", "renameStaticParamsApart", "inferLiftedStaticParams"]}]
+    },
+    {
+     "short": "Checker refuses a written type argument that breaks its bound in top-level calls",
+     "since": "The checker refuses `n[\\String\\](\"d\")` for `n[\\T extends Number\\](s: String): T` with 'Ill-formed call of n', also for a function's own `where` constraint; before, only the argument's kind was matched, and some such calls were refused later with another message. A bound naming a static parameter that the call does not write is still unchecked, and walk still runs such top-level calls.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "where clauses", "error messages"],
+     "rows": [470],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["unmetStaticArgBound", "unmetWrittenStaticArgBound", "staticInstantiation"]},
+      {"file": "Functionals.scala", "in": ["checkExprFunctionals", "rewriteOverloading"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "41/A",
+   "title": "The APL program's grammar under the checker",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["1c23053c82"],
+   "subject": "Grammars compiled: the checker leaves a grammar api's templates to their expansions, and the expansion keeps a template's parentheses and reads a name through an Id gap",
+   "slug": "rung-grammar-templates-compiled",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:463",
+    "report": "explorations/compile-ladder/rung-grammar-templates-compiled/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:280"]
+   },
+   "rows": [202, 286, 288, 290, 291, 1063, 1177, 1202, 1287, 1435, 1441, 1468],
+   "decisions": [30, 148, 180],
+   "over": {"53a6074ed7": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java": [13, 1, {"forVarRef": 6, "forTemplateGapOnly": 4, "defaultTransformationNodeCase": 4}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java": [4, 2, {"for_SyntaxTransformationExpr": 4, "forTemplateGapExpr": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [4, 1, {"walk": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [2, 0, {"walk": 2}]
+   },
+   "tests": [
+    "GrammarApiTemplates",
+    "GrammarApiTemplatesUse",
+    "GrammarIdGapRead",
+    "GrammarIdGapReadUse",
+    "GrammarParenGap",
+    "GrammarParenGapUse",
+    "GrammarWholeTemplate",
+    "GrammarWholeTemplateUse"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled checker no longer checks a grammar's templates before they are expanded",
+     "since": "With the one library, an api now compiles if its grammar has a template with a placeholder for a name (`i` in `fn i => b`, where `i` is a parameter of type `Id`) or a function expression with written types (`fn (w: ZZ32): ZZ32 => (a) + w`). Before, the compiled checker crashed on the first, and failed on the second because the template's type names were not yet bound. With the prelude, any grammar still fails, for another reason.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["syntax", "apis and linking"],
+     "rows": [1063, 1202],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["walk"]}, {"file": "STypesUtil.scala", "in": ["walk"]}, {"file": "GrammarApiTemplatesUse", "in": []}]
+    },
+    {
+     "short": "Grammar expansion keeps the parentheses that a template writes around a placeholder",
+     "since": "With the one library, a macro with the template `<[ (a) ]>`, where `a` stands for an expression from the macro's use, can now be a function's argument on the compiled path; before, the expansion dropped the parentheses and the compiled checker said 'Argument to function must be parenthesized.' It is still refused when the grammar's api is read back from the cache of analyzed files, which loses the mark. Because the checker also stopped crashing on grammar templates, microGPT's APL version now links, but it still fails when it runs, at an indexed assignment with bounds.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["syntax", "functions and closures", "model program"],
+     "rows": [1441, 291],
+     "earlier": [],
+     "where": [{"file": "Transform.java", "in": ["forTemplateGapOnly"]}, {"file": "ExprFactory.java", "in": ["forTemplateGapExpr"]}, {"file": "GrammarParenGapUse", "in": []}]
+    },
+    {
+     "short": "A grammar macro's use written in parentheses keeps them after expansion",
+     "since": "With a macro `bare` whose template is `<[ 42 ]>`, the call `same(bare⦇ ⦈)` now compiles with the one library. Before, the compiled checker refused it with 'Argument to function must be parenthesized.'",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["syntax", "functions and closures"],
+     "rows": [290],
+     "earlier": [],
+     "where": [
+      {"file": "Transform.java", "in": ["defaultTransformationNodeCase"]},
+      {"file": "ExprFactory.java", "in": ["for_SyntaxTransformationExpr"]},
+      {"file": "GrammarWholeTemplateUse", "in": []}
+     ]
+    },
+    {
+     "short": "A grammar template can read a variable whose name the macro's use passes in",
+     "since": "If a macro has a parameter `n` of type `Id`, its template can now read the variable that `n` names: `<[ ((fn k => (f n))(0)) ]>`, used with the program's `k`, reads the program's `k` and not the template's own. Before, `n` was never replaced in such a place, and both walk and the compiled path crashed on it. On the compiled path this works only with the one library, since any grammar still fails with the prelude.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["syntax", "names"],
+     "rows": [1177],
+     "earlier": [],
+     "where": [{"file": "Transform.java", "in": ["forVarRef"]}, {"file": "GrammarIdGapReadUse", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "41/T",
+   "title": "A task made only where a fork can pay",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["2afa479882"],
+   "subject": "Compiled run time: a group's later arm runs in line where nothing forks, in its place in the pedigree, its task made only where it may fork",
+   "slug": "rung-compiled-arms-in-line",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:494",
+    "report": "explorations/compile-ladder/rung-compiled-arms-in-line/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:306"]
+   },
+   "rows": [640, 1461, 1475],
+   "decisions": [175, 176, 180, 187],
+   "over": {"1232ddc856": 7, "a26e74f5c8": 5, "76b21f4981": 3, "70c26e3fd5": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     204,
+     29,
+     {
+      "genParallelExprs": 54,
+      "runArmInLine": 29,
+      "CodeGen": 25,
+      "numeralSite": 21,
+      "joinForkedArms": 20,
+      "genericNumeralPlace": 15,
+      "generateTaskTraceName": 9,
+      "mayRunInLine": 8,
+      "NumeralCoercionSite": 8,
+      "placeOf": 6,
+      "forBlock": 5,
+      "emitErasedClassFor": 4,
+      "readPlace": 4,
+      "as": 1,
+      "delegate": 1,
+      "emitNumeralCoercionSites": 1,
+      "emitNumeralSiteInitializers": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [
+     90,
+     0,
+     {
+      "BaseTask": 30,
+      "takeFrom": 11,
+      "enterArmInLine": 9,
+      "traceName": 8,
+      "ArmInLine": 7,
+      "leaveArmInLine": 6,
+      "armInLine": 5,
+      "compute": 5,
+      "childGamma": 5,
+      "callerClassName": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressTaskRunner.java": [21, 0, {"pushArmInLine": 12, "FortressTaskRunner": 5, "popArmInLine": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java": [1, 1, {"printTaskTrace": 2}]
+   },
+   "tests": ["ArmInLineJUTest", "ArmInLineNumeralOnceCompiled", "ArmInLinePedigreeCompiled"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "compiled path mostly makes no task object for parallel work that would not fork",
+     "since": "Compiled, `do f() also do g() end` makes a task object for `g()` only where another thread may take it; otherwise, and always at one thread, `g()` runs in place, while before the object was made first, run by the same thread and dropped, which cost 10 to 12 % of a step of two microGPT versions at one thread. The same holds for tuple elements and arguments that are evaluated in parallel, and for the one library's splitting of ranges and its matrix product. A part after the first that contains `try`, `label` or `atomic` still always gets its task; results and random draws stay the same, and walk is unchanged.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["genParallelExprs", "runArmInLine", "mayRunInLine", "joinForkedArms", "placeOf"]},
+      {"file": "BaseTask.java", "in": ["armInLine", "childGamma", "enterArmInLine", "leaveArmInLine"]},
+      {"file": "FortressTaskRunner.java", "in": ["pushArmInLine", "popArmInLine"]}
+     ],
+     "topics": ["atomic and tasks", "speed", "model program"],
+     "rows": [1461],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "41/P",
+   "title": "CONVERSE and the random numbers from the prelude",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["7bb4fe9fc9"],
+   "subject": "One library: the comparison's flip named CONVERSE everywhere, and drandom and drandomZZ32 declared there and run on both paths, walk's tasks keeping a pedigree",
+   "slug": "rung-library-prelude-designs",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:527",
+    "report": "explorations/compile-ladder/rung-library-prelude-designs/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:286"]
+   },
+   "rows": [1462, 1469, 1473],
+   "decisions": [1, 2, 180, 187, 188],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/BaseTask.java": [69, 1, {"BaseTask": 24, "Pedigree": 14, "makeNewRandom": 9, "enterChildPlace": 6, "name": 5, "child": 5, "primordial": 4, "leaveChildPlace": 2}],
+    "Library/FortressLibrary.fsi": [14, 6, {"opr INVERSE(self)": 6, "opr CONVERSE(self)": 6, "drandomZZ32": 2, "drandom": 1}],
+    "Library/FortressLibrary.fss": [
+     12,
+     8,
+     {
+      "opr INVERSE(self)": 6,
+      "opr CONVERSE(self)": 6,
+      "opr CMP(self, other": 2,
+      "opr FORWARD_CMP(self, other": 2,
+      "drandom": 1,
+      "drandomZZ32": 1,
+      "__drandomBetween": 1,
+      "builtinPrimitive": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [15, 1, {"evalExprListParallel": 16}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/TaskPedigree.java": [13, 0, {"TaskPedigree": 5}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/DeterministicRandom.java": [9, 2, {"deterministicRandomDouble": 11}],
+    "Library/Relation.fss": [4, 4, {"opr INVERSE(self)": 2, "symmetricClosure": 2, "println": 2, "opr CONVERSE(self)": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java": [7, 1, {"makeNewRandom": 4, "FortressTaskRunner": 3}],
+    "Specification/appendices/changes.tex": [3, 2, {"A native binding that names a static helper": 5}],
+    "Library/FlatString.fss": [2, 2, {"opr CMP(self, other": 2, "opr CASE_INSENSITIVE_CMP(self, other": 2}],
+    "Library/Relation.fsi": [1, 1, {"opr INVERSE(self)": 1, "opr CONVERSE(self)": 1}]
+   },
+   "tests": [
+    "Compiled17ee",
+    "DrandomRangeWalk",
+    "DrandomScheduleFreeWalk",
+    "DrandomSpawnWalk",
+    "ExclusionRemainderRungH",
+    "FunctionalMethodLookup",
+    "OneLibraryComparisonConverse",
+    "OneLibraryRunDrandomScheduleFree",
+    "OneLibraryRunDrandomScheduleFreeLink",
+    "OneLibraryRunRangeAgainstLeftRangeLink",
+    "RangeTest",
+    "SetTest",
+    "XXXComparisonSqcapWalk",
+    "XXXOneLibraryRunRangeAgainstLeftRange",
+    "XXXStaticParameterNamedSelf"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk has drandom and drandomZZ32, random draws that don't depend on task scheduling",
+     "since": "The one library now declares `drandom(i: RR64): RR64` and `drandomZZ32(x: ZZ32): ZZ32`, which draw a number at least 0 and less than the argument, the same at every run and with any number of threads. Before, walk had only `random` and `randomZZ32`, whose numbers differ from run to run; compiled programs had the two new ones from the prelude, and now also have them with the one library. Walk and compiled code can still draw different numbers for the same program, and a draw in an `atomic` block that runs again after a conflict can still depend on the schedule.",
+     "effect": "new",
+     "seen": "both",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["drandom", "drandomZZ32", "__drandomBetween"]},
+      {"file": "BaseTask.java", "in": ["BaseTask", "child", "makeNewRandom", "enterChildPlace"]},
+      {"file": "Evaluator.java", "in": ["evalExprListParallel"]},
+      {"file": "DeterministicRandom.java", "in": ["deterministicRandomDouble"]}
+     ],
+     "topics": ["files and system", "atomic and tasks", "natives"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The one library's comparison flip operator INVERSE is now named CONVERSE",
+     "since": "The operator that turns the result of `a CMP b` into that of `b CMP a` is now written `CONVERSE (a CMP b)` in the one library, as the prelude already wrote it; before, it was `INVERSE (a CMP b)`. The operator of the library's `Relation` that swaps each pair is renamed in the same way. A program that applies `INVERSE` to a comparison or a `Relation` must now write `CONVERSE`; the values are unchanged, and an `INVERSE` that a program declares for its own types is not affected.",
+     "effect": "gone",
+     "seen": "both",
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["opr CONVERSE(self)"]},
+      {"file": "FortressLibrary.fss", "in": ["opr CONVERSE(self)"]},
+      {"file": "Relation.fsi", "in": ["opr CONVERSE(self)"]},
+      {"file": "Relation.fss", "in": ["opr CONVERSE(self)"]}
+     ],
+     "topics": ["operators", "names", "collections"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "41/G",
+   "title": "One grain knob for ranges and the matrix product",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["47804212ca"],
+   "subject": "One grain knob, FORTRESS_LOOP_CHUNK, for the one library's ranges, strided ranges and matrix product; an implicit strided subscript completed from the left end, and a wide strided range built",
+   "slug": "rung-library-grain-knob",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-41.md:556",
+    "report": "explorations/compile-ladder/rung-library-grain-knob/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-41/RECORD.md:295"]
+   },
+   "rows": [522, 609, 986, 1474],
+   "decisions": [26, 30, 37, 175, 180, 186],
+   "over": {"abe8b03427": 6, "3be1fecd7f": 1, "413f36ac05": 1},
+   "files": {
+    "Library/RangeInternals.fss": [
+     63,
+     14,
+     {
+      "narrowToRange": 27,
+      "stridesBetween": 11,
+      "imposeStride": 6,
+      "lop": 4,
+      "StridedFullSeqScalarRange": 4,
+      "check": 2,
+      "fullScalarRange": 2,
+      "size": 2,
+      "leftCompleted": 2,
+      "bounded1Range": 2,
+      "grainKnob": 1,
+      "combine2D": 1,
+      "combine3D": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [35, 2, {"leaf": 20, "mma": 3, "mm": 3, "mul": 3, "matrixGrainKnob": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/LoopChunk.java": [24, 0, {"read": 7, "LoopChunk": 6}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/FortressExecutable.java": [1, 7, {"getLoopChunk": 6, "FortressExecutable": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java": [5, 2, {"runtime": 2}]
+   },
+   "tests": [
+    "GrainKnobDefaultCompiled",
+    "GrainKnobDefaultWalk",
+    "MatrixProductLeafWalk",
+    "MutableTopLevelVarInLoop",
+    "OneLibraryRunMatrixProductLeaf",
+    "OneLibraryRunMatrixProductLeafLink",
+    "ParRangeGrainWalk",
+    "RangePrototype",
+    "RuntimeOwnOperationsCompiled",
+    "StridedGrainWalk",
+    "StridedSpanWalk",
+    "SubscriptImplicitStridedRange",
+    "XXXStridedRangeWideMembersWalk",
+    "XXXStridedSpanWalk",
+    "XXXSubscriptImplicitStridedRange",
+    "atomic4",
+    "nestedTransactions1",
+    "nestedTransactions2"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The one library's matrix product multiplies small blocks in plain sequential loops",
+     "since": "The product of two matrices (`Matrix.mul`) stops splitting into tasks once a block has at most 16 elements in each of its three dimensions, or as many as FORTRESS_LOOP_CHUNK says; larger blocks still split, and before, the splitting went down to single elements. The products are added in the same order, so the values stay the same to the last bit. A trial version with a fixed limit made microGPT's step about twice as fast under walk and 1.3 to 2.9 times as fast compiled.",
+     "effect": "faster",
+     "seen": "both",
+     "where": [{"file": "FortressLibrary.fss", "in": ["mul", "leaf", "mm", "mma", "matrixGrainKnob"]}],
+     "topics": ["arrays", "speed", "model program"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "FORTRESS_LOOP_CHUNK now also sets how finely the one library splits ranges and matrix products",
+     "since": "On walk and compiled, this environment variable now gives the largest piece that the one library runs in sequence and does not split into tasks: that many elements of a ZZ32 range, with or without a stride, or that many in each dimension of a matrix product. Unset it means 16, and a value below 1 counts as 1. Before, only the parallel loops of the compiler's prelude read it; the one library used a fixed 16 for ranges without a stride, and split strided ranges and matrix products down to single elements.",
+     "effect": "new",
+     "seen": "both",
+     "where": [
+      {"file": "LoopChunk.java", "in": ["read"]},
+      {"file": "RangeInternals.fss", "in": ["grainKnob"]},
+      {"file": "FortressLibrary.fss", "in": ["matrixGrainKnob"]},
+      {"file": "runtime.java", "in": ["runtime"]}
+     ],
+     "topics": ["generators and reductions", "atomic and tasks", "speed"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled prelude loops over at most 17 elements now run sequentially by default",
+     "since": "With the compiler's own library and FORTRESS_LOOP_CHUNK unset, a parallel `for` over a range now runs blocks of up to 17 elements in sequence, so `for i <- 0#4` makes no tasks, and a longer loop splits only down to such blocks. Before, the default was 1 and loops split down to blocks of two. A program that needs a short loop to run in parallel must use a longer range or set the variable to 1.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [{"file": "LoopChunk.java", "in": ["read"]}, {"file": "runtime.java", "in": ["runtime"]}, {"file": "FortressExecutable.java", "in": ["getLoopChunk"]}],
+     "topics": ["atomic and tasks", "generators and reductions"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The one library's strided ranges run small blocks in sequence",
+     "since": "A parallel strided range, in loops and reductions, now stops splitting at blocks of at most the grain (16 by default) and runs each block in the stride's order. Before, it split down to single elements.",
+     "effect": "faster",
+     "seen": "both",
+     "topics": ["ranges", "speed", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["lop"]}]
+    },
+    {
+     "short": "An implicit strided subscript `[:b:c]` now starts at the axis's left end",
+     "since": "`\"abcdef\"[:3:2]` is `\"ac\"`, as the specification's `l:b:c` says; before, the range was counted back from `b`. This holds for array and string subscripts of ranks 1 to 3, through the one library's `narrowToRange`, which can now raise a bounds error for such a range.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "arrays"],
+     "rows": [609],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["leftCompleted", "narrowToRange"]}]
+    },
+    {
+     "short": "A strided range whose bounds differ by more than ZZ32 holds now builds",
+     "since": "A range from the least to the greatest ZZ32 in steps of 3 can now be built, and it answers its size, as long as the number of its elements fits in ZZ32. Before, building it raised `IntegerOverflow`, though each of its elements fits. Some other operations on such a wide range still overflow.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "RangeInternals.fss", "in": ["imposeStride", "stridesBetween", "size", "check"]}],
+     "topics": ["ranges", "number types"],
+     "rows": [522],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+4bde7cd573",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-12",
+   "commits": ["4bde7cd573"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [661, 1476],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [3, 2, {"A native binding that names a static helper": 5}]},
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification's list of Java-backed library functions names two more, for splitting parallel work",
+     "since": "The specification's appendix of changes has an entry on native bindings, the declarations of the one library whose body is Java. It now says that 377 of the 405 bindings name a static helper method, where it said 375 of 403. Its list adds two private functions that read the run time's setting for how finely parallel work is split, one for parallel ranges and one for the matrix product. Only the text changes here; the two functions came with an earlier change of the same batch.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["natives", "atomic and tasks"],
+     "rows": [],
+     "earlier": [{"unit": "41/G", "how": "mends", "words": "rung G's two private bindings of the grain knob make the count 377 of the 405 bindings, and its list names them"}]
+    }
+   ]
+  }
+ ]
+}

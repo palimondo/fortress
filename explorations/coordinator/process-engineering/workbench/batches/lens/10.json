@@ -1,0 +1,596 @@
+{
+ "batch": "10",
+ "theme": {
+  "theme": "Repairs of known defects in walk's load checks, the compiled checker and the one library",
+  "aim": "Batches 8 and 9 had left a list of defects on both paths and many one-off type errors in the one library. The batch was to make walk refuse at load what the specification's overloading chapter refuses, repair the checker, and correct the library's slips, so that the one library comes closer to passing the checker before the compiled path moves onto it.",
+  "came": "All four rungs landed: walk refuses more invalid overloads at load, the checker handles varargs parameters and several inherited-method cases it got wrong, and the errors that a wider check of the one library reports fell from 340 to 253. The checker's count stayed at 1, as expected. Varargs are only checked, not yet compiled, and under the prelude a function that uses its varargs parameter is now refused; walk's new check skips symbolic operators, so `String`'s four operator families still load.",
+  "left": "Of the 253 errors, about 95 concern arrays, 36 ranges, 30 bodies typed by the self type and 18 tuple comparisons, several waiting on the head of the project's answers; the two microGPT checks under walk were not run on the landed code.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-10.md",
+  "record": "explorations/compile-ladder/climb-batch-10/RECORD.md",
+  "review": "explorations/reviews/batch-10-review.md"
+ },
+ "units": [
+  {
+   "unit": "10/W",
+   "title": "Walk's Meet Rule at load",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["833420ce48"],
+   "subject": "Walk refuses at load the functional methods the Meet Rule refuses per providing type and a single parameter written bounded by Any, and instantiates a type parameter bounded only from above at its upper end",
+   "slug": "rung-walk-meet",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-10.md:86",
+    "report": "explorations/compile-ladder/rung-walk-meet/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-10/RECORD.md:85"]
+   },
+   "rows": [424, 425, 534, 544, 549, 555, 584, 585, 587, 588, 589, 591, 592],
+   "decisions": [],
+   "over": {"669b77d03d": 5, "7ed2a83878": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     290,
+     0,
+     {
+      "meetProvided": 54,
+      "OverloadedFunction": 38,
+      "providedBy": 28,
+      "inherited": 26,
+      "paramTypes": 24,
+      "singleParameterBoundAny": 21,
+      "meetNeeded": 18,
+      "check": 17,
+      "Provided": 16,
+      "add": 12,
+      "toString": 10,
+      "FunctionalMethodMeets": 10,
+      "checkedName": 6,
+      "finishInitializingSecondPart": 5
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [65, 11, {"EvaluatorBase": 25, "polarities": 20, "boundedOnlyAbove": 14, "instanceOf": 8, "inferWithCoercionOrFail": 3, "inferByUnification": 3}],
+    "Specification/appendices/changes.tex": [45, 15, {"The inference of a call's static arguments": 38, "Reductions whose element type nothing fixes": 18, "Passages not yet revised": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [17, 2, {"checkFunctionalMethodMeets": 9, "checkComprisesClauses": 5, "BuildEnvironments": 4, "ComprisesCheck": 1}],
+    "Specification/basic/inference.tex": [13, 4, {"The Static Arguments of a Call": 17}],
+    "Specification/basic/expressions/reductions.tex": [10, 5, {"Summations and Other Reduction Expressions": 15}]
+   },
+   "tests": [
+    "FunctionalMethodMeetInherited",
+    "FunctionalMethodMeetProvided",
+    "FunctionalMethodOverrideOtherPathWalk",
+    "InferContravariantWalk",
+    "InferLoneBoundMentionsParamWalk",
+    "OverloadDottedSingleParamBoundAnyLink",
+    "OverloadSingleParamBoundAny",
+    "OverloadSingleParamUnbounded",
+    "XXXFunctionalMethodMeetCoverWithoutSelf",
+    "XXXFunctionalMethodMeetInherited",
+    "XXXFunctionalMethodMeetObjectExpressionWalk",
+    "XXXFunctionalMethodMeetOperator",
+    "XXXInferAboveBoundMentionsParamWalk",
+    "XXXInferAboveTwoBoundsWalk",
+    "XXXInferContravariantWalk",
+    "XXXOverloadDottedSingleParamBoundAny",
+    "XXXOverloadSingleParamBoundAny",
+    "XXXOverrideFunctionalMethodWiden",
+    "XXXOverrideInTraitWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk refuses at load a type whose functional methods overlap with no deciding declaration",
+     "since": "If open traits A and B each declare `tag(self)` and `trait C extends {A, B}` declares no `tag`, walk now refuses the program at load, as the compiled checker does; before, it loaded and ran. Walk had refused such a pair, declared or inherited, only in an object and only where the parameters besides self were unrelated; now it checks traits too, and accepts the pair if the type has a declaration for the overlap or several that cover it. The new check skips symbolic operators, generic traits and objects, object expressions, and methods whose parameter types walk cannot read, such as generic or varargs methods.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [544],
+     "earlier": [
+      {"unit": "9", "how": "finishes", "words": "Batch 9 held the repair back until the one library's range types and `Just` declared their meets, which its rung R did."}
+     ],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["check", "providedBy", "meetProvided", "meetNeeded", "inherited"]},
+      {"file": "BuildEnvironments.java", "in": ["checkComprisesClauses", "checkFunctionalMethodMeets"]}
+     ]
+    },
+    {
+     "short": "walk refuses at load overloading a one-parameter function generic over `T extends Any`",
+     "since": "Walk now refuses `f[\\T extends Any\\](x: T): ZZ32` overloaded with `f(x: ZZ32, y: ZZ32): ZZ32`, as the compiled checker does; before, it loaded and ran the set. This holds only for functions, not dotted or functional methods, and only where the bound `Any` is written: a plain `[\\T\\]` is still accepted.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [534],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["singleParameterBoundAny", "finishInitializingSecondPart"]}]
+    },
+    {
+     "short": "walk infers `T` from a function argument's domain in `g: T -> ZZ32`",
+     "since": "With `object BoxU[\\T\\]() end` and `co[\\T\\](g: T -> ZZ32): BoxU[\\T\\] = BoxU[\\T\\]()`, the call `co(fn (x: ZZ32): ZZ32 => x)` now gives a `BoxU[\\ZZ32\\]` under walk, as on the compiled path; before, it gave a `BoxU[\\BOTTOM\\]`. This reaches only a type parameter that the parameter types mention in the domain of an arrow and nowhere else, not even inside a type such as `List[\\T\\]`; a declared bound is intersected with the function's domain. Walk still takes BottomType for big operators, for a bound that mentions a static parameter and for several declared bounds that it cannot intersect, and the call still fails where two function arguments have domains that it cannot intersect.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "static parameters", "functions and closures"],
+     "rows": [588],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["instanceOf", "boundedOnlyAbove", "polarities"]}, {"file": "inference.tex", "in": []}]
+    },
+    {
+     "short": "The specification says the checker takes a big operator's declared bound, not BottomType",
+     "since": "The note on reductions and Appendix I said that both walk and the compiled checker take BottomType for a big operator's element type when no argument fixes it. They now say that only walk does; the compiled checker, when it checks the one library, takes the bound declared for the operator's static parameter, and refuses the reduction where that bound mentions the parameter itself, as for `SUM`. Only the text changed here, not the checker.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["generators and reductions", "inference"],
+     "rows": [],
+     "earlier": [{"unit": "8/I", "how": "mends", "words": "Since batch 8's rung I the compiled checker takes the bound there"}],
+     "where": [{"file": "reductions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "10/C",
+   "title": "The checker's defects after batch 8, varargs among them",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["aa07efb310"],
+   "subject": "The compiled checker types a varargs parameter as the team's ImmutableArray and applies a varargs declaration by the expansion rule, renames an inherited method's own static parameters apart, and reads object expressions against comprises clauses",
+   "slug": "rung-checker-defects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-10.md:129",
+    "report": "explorations/compile-ladder/rung-checker-defects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-10/RECORD.md:115"]
+   },
+   "rows": [375, 543, 546, 551, 561, 563, 574, 593, 597, 604, 605],
+   "decisions": [],
+   "over": {"f3032eed83": 6},
+   "files": {
+    "Specification/appendices/changes.tex": [72, 1, {"The type of a varargs parameter": 65, "The traits that extend a closed trait": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [38, 0, {"walk": 17, "within": 7, "checkObjectExprComprises": 6, "TypeHierarchyChecker": 4, "finder": 2, "checkAcyclicHierarchy": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [26, 8, {"slv": 30, "boundOnly": 2, "waits": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala": [27, 2, {"domainApart": 20, "AbstractMethodChecker": 7, "checkObjectDeclaration": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [18, 5, {"checkExprMisc": 23}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [11, 4, {"makeArrowFromFunctional": 15}],
+    "Specification/basic/functions.tex": [13, 0, {"Function Declarations": 13}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [7, 5, {"checkDecls": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Types.java": [7, 1, {"immutableHeapSeqName": 4, "makeVarargsParamType": 3, "Types": 1}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java": [7, 1, {"getParamType": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [4, 1, {"checkOverloading": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [4, 0, {"checkCoercion": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/VarianceChecker.scala": [3, 1, {"verifyTraitDeclaration": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala": [3, 1, {"extractNodeBindings": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java": [3, 0, {"typeAndParamsToArrow": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [2, 0, {"equalParams": 2}]
+   },
+   "tests": [
+    "FieldBesideInheritedGetter",
+    "FieldBesideInheritedGetterObjectExpression",
+    "InferDependentBound",
+    "InferDependentBoundLink",
+    "InheritedAbstractMethodStaticParamSameName",
+    "InheritedAbstractOperatorTraitParamSameName",
+    "ObjectExpressionListedExtender",
+    "VarargsArgumentCounts",
+    "VarargsExportMethod",
+    "VarargsMethodCall",
+    "VarargsNoTrailingArgument",
+    "VarargsNumeralArguments",
+    "VarianceVarargsMethod",
+    "XXXFieldBesideInheritedGetter",
+    "XXXFunctionalMethodDuplicateSelfSecond",
+    "XXXInferDependentBound",
+    "XXXInheritedAbstractMethodBoundSameName",
+    "XXXInheritedAbstractMethodStaticParamSameName",
+    "XXXLocalFunctionUntypedParam",
+    "XXXLocalFunctionUntypedParamAndReturn",
+    "XXXLocalFunctionUntypedParamInLoop",
+    "XXXObjectExpressionUnlistedExtender",
+    "XXXTypecaseUndeclaredType",
+    "XXXVarargsBodyIterates",
+    "XXXVarargsCodeGeneration",
+    "XXXVarargsContractUse",
+    "XXXVarargsFunctionExpressionUse",
+    "XXXVarargsMethodCodeGeneration",
+    "XXXVarargsNoTrailingArgument",
+    "XXXVarargsParamNotItsElement"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "compiled: a bare field name reads the field, not an inherited getter",
+     "since": "In `object Box(size: ZZ32) extends Sized`, where `Sized` has a getter `size`, `size + size` inside the object now passes the compiled checker. It was refused, because the bare `size` was typed as the getter, `()->ZZ32`; walk already read the field. The checker now reads the fields of an object expression the same way, but compiled programs do not yet run object expressions.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "names"],
+     "rows": [605],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkDecls"]}, {"file": "Misc.scala", "in": ["checkExprMisc"]}]
+    },
+    {
+     "short": "compiled: an inherited abstract method's static parameter may share the object's parameter name",
+     "since": "An object that implements an inherited abstract generic method was refused with \"has no concrete implementation\" if the method's static parameter had the same name as one of the object's; the checker now keeps the two apart. The same goes for an inherited functional method, such as `+`, of a generic trait whose own static parameter has the name of one of the object's. Still not repaired: a method with a further static parameter whose bound mentions the one with the shared name.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects"],
+     "rows": [563],
+     "earlier": [],
+     "where": [{"file": "AbstractMethodChecker.scala", "in": ["domainApart", "checkObjectDeclaration"]}]
+    },
+    {
+     "short": "compiled: inference uses a bound that mentions another static parameter, at its inferred type",
+     "since": "With `depS[\\S extends Number, U extends BoxU[\\S\\]\\](s: S): BoxU[\\S\\]`, a call on a `ZZ32` now gives `BoxU[\\ZZ32\\]`. Before, the checker ignored the bound of `U`, which no argument fixes, and so only `Number` was left for `S` and the call gave `BoxU[\\Number\\]`. A bound that mentions its own parameter, and the bounds of parameters that mention each other, are still ignored there.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters"],
+     "rows": [593],
+     "earlier": [{"unit": "8/I", "how": "mends", "words": "leaving out every bound that mentions an inference variable (`Formula.scala:537-538` at `9c9e823d5`, batch 8's rung I)"}],
+     "where": [{"file": "Formula.scala", "in": ["slv", "boundOnly", "waits"]}]
+    },
+    {
+     "short": "compiled checker accepts varargs calls with any number of varargs arguments",
+     "since": "For `g(x: Any, y: Any, rest: Any...)`, the checker now accepts a call with no, one or many arguments for `rest`, each of the parameter's type or convertible to it. Before, when plain parameters stood before `rest`, it read `rest` as one more plain parameter and refused a call that passed nothing or more than one argument there. This is checking only: the code generator still cannot compile a function with a varargs parameter.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "functions and closures"],
+     "rows": [604],
+     "earlier": [],
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["makeArrowFromFunctional"]},
+      {"file": "NodeUtil.java", "in": ["getParamType"]},
+      {"file": "CoercionOracle.scala", "in": ["checkCoercion"]}
+     ]
+    },
+    {
+     "short": "compiled checker types a varargs parameter as an array, not one element",
+     "since": "Inside `k(rest: String...)`, `rest` now has type `ImmutableArray[\\String, ZZ32\\]`; before, it had type `String`. The compiled path's prelude declares no `ImmutableArray`, so under it every use of a varargs parameter, in a body, a contract or a function expression, is refused with a message naming the type.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["functions and closures", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "STypeEnv.scala", "in": ["extractNodeBindings"]},
+      {"file": "Misc.scala", "in": ["checkExprMisc"]},
+      {"file": "Types.java", "in": ["immutableHeapSeqName", "makeVarargsParamType"]}
+     ]
+    },
+    {
+     "short": "compiled checker refuses object expressions that break a comprises clause",
+     "since": "An object expression that extends a trait with a `comprises` clause, directly or through other traits, must now be a subtype of a type that the clause lists; otherwise the checker refuses it. Before, the checker compared only declared traits and objects with such clauses, and code generation could stop with an internal error on such an object expression. Compiled programs do not yet run any object expression, and walk is unchanged.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeHierarchyChecker.scala", "in": ["checkObjectExprComprises", "finder", "within"]}]
+    },
+    {
+     "short": "compiled checker accepts varargs methods in traits and varargs declarations matching their api",
+     "since": "A trait method with a varargs parameter no longer crashes the check of how a trait's static parameters may vary, as the library's trait `Stream` did. The check of a component against its api now accepts a varargs parameter that is the same in both; before, it took two such parameters as different even when they were alike. This is checking only: the code generator still cannot compile a function or method with a varargs parameter.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "traits and objects"],
+     "rows": [623],
+     "earlier": [],
+     "where": [{"file": "VarianceChecker.scala", "in": ["verifyTraitDeclaration"]}, {"file": "ExportChecker.scala", "in": ["equalParams"]}]
+    },
+    {
+     "short": "compiled: duplicate functional method errors show the parameter types without self",
+     "since": "The error \"There are multiple declarations of f with the same parameter type\" now leaves out `self` wherever it stands among a functional method's parameters. Before, it always dropped the first parameter, so it could print the self type in place of the first parameter's type.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "overloading and dispatch"],
+     "rows": [574],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading"]}]
+    },
+    {
+     "short": "specification notes that varargs parameters are ImmutableArray, not HeapSequence",
+     "since": "A note in the Function Declarations section and a new Appendix I entry say that no library declares `HeapSequence` and that both paths use `ImmutableArray[\\T, ZZ32\\]`; the original sentence stays. Appendix I's entry on closed traits now also says that the compiled checker checks object expressions.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["functions and closures", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "functions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "10/G",
+   "title": "Slips of the generators and reductions",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["a9b9933e66"],
+   "subject": "The one library's generator, condition, reduction and generator-of-generators slips are repaired in the library's own spelling",
+   "slug": "rung-generator-slips",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-10.md:174",
+    "report": "explorations/compile-ladder/rung-generator-slips/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-10/RECORD.md:65"]
+   },
+   "rows": [433, 488, 563, 577],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     31,
+     29,
+     {
+      "cond": 12,
+      "fn": 5,
+      "theorems": 4,
+      "theoremsFiltered": 4,
+      "__loop": 2,
+      "__whileCond": 2,
+      "opr BIG SQCAP[\\T\\](g": 2,
+      "opr BIG SQCUP[\\T\\](g": 2,
+      "empty": 2,
+      "opr BIG MIN[\\T extends StandardMin[\\T\\]\\](g": 2,
+      "opr BIG MINNUM(g": 2,
+      "opr BIG MAXNUM(g": 2,
+      "opr BIG AND[\\T\\](g": 2,
+      "opr BIG ||[\\T\\](g": 2,
+      "opr BIG //[\\T\\](g": 2,
+      "MIMapReduceReduction": 2,
+      "naiveImplFiltered": 2,
+      "seed": 2,
+      "relationalPredicate": 2,
+      "g0": 1,
+      "ivmap": 1,
+      "g": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [5, 5, {"__whileCond": 2, "MIMapReduceReduction": 2, "theorems": 2, "theoremsFiltered": 2, "relationalPredicate": 2}]
+   },
+   "tests": ["GeneratorDeclarations"],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "walk runs nest and cross on a Condition such as a Boolean instead of stopping",
+     "since": "`nest` and `cross` that a type such as `Boolean` inherits from `Condition` now answer under walk; before, walk stopped because their bodies called `cond` with the wrong static argument. `map`, `ivmap`, `indexValuePairs` and subscripting by a range had the same slip in the one library and are corrected too, but they answered already.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["cond"]}],
+     "topics": ["generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk answers seed and theorems of a filtered generator of generators",
+     "since": "On a filtered `Generator2`, `seed` and `theorems` now answer under walk; before, `seed` called a getter with `()` and `theorems` gave the wrong number of static arguments. `naiveImplFiltered` also reads `holds` as a getter now.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "getters and fields"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["seed", "theorems", "naiveImplFiltered"]}]
+    },
+    {
+     "short": "walk runs ivmap on a mapped Indexed and reverse on a nested generator",
+     "since": "A program that used `ivmap` on the library's `SimpleMappedIndexed`, or `reverse` on a `NestedGenerator`, stopped under walk and now gets its answer. The first called its field `g0` as `g0()`, and the second called its function field as a method, `self.f(e)` instead of `(self.f)(e)`. The sequential counterpart, `SimpleMappedSeqIndexed`, already read `g0` correctly.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["ivmap", "g"]}],
+     "topics": ["generators and reductions", "getters and fields"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "MIMapReduceReduction declares its identity z with type R, not Any",
+     "since": "In the one library, `MIMapReduceReduction[\\R\\](j, z)` takes the identity `z` at the type `R` that `j` returns, in component and api. Before, `z` was declared `Any`, although `empty()` hands it back as an `R`. Under walk a program that uses this reduction can get another value than before.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["MIMapReduceReduction"]}, {"file": "FortressLibrary.fsi", "in": ["MIMapReduceReduction"]}],
+     "topics": ["generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Eight big operators of the one library now declare their return types",
+     "since": "The forms of `BIG SQCAP`, `SQCUP`, `MIN`, `MINNUM`, `MAXNUM`, `AND`, `||` and `//` that take a generator now state in the component the return type that the api already stated; before, the component left it out. The checker had reported an error for only three of them, `MIN`, `MINNUM` and `//`; the other five were changed to match.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {
+       "file": "FortressLibrary.fss",
+       "in": ["opr BIG MIN[\\T extends StandardMin[\\T\\]\\](g", "opr BIG MINNUM(g", "opr BIG //[\\T\\](g", "opr BIG AND[\\T\\](g", "opr BIG ||[\\T\\](g"]
+      }
+     ],
+     "topics": ["generators and reductions", "operators"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Wrong declared types in the one library's generators and conditions are corrected",
+     "since": "`__whileCond`, which a `while` with a binding is turned into, is declared to answer `Boolean` and not `()`; `theorems` and `theoremsFiltered` of `Generator2` answer `ZeroIndexed` and not `Generator`; `relationalPredicate` answers a function of a `Generator[\\E\\]` and not of an `E`. A filtered `Generator2` now declares its getter `g` as a `Generator2`. The checker still reports other errors in the library's generators and reductions.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["__whileCond", "theorems", "theoremsFiltered", "relationalPredicate", "__loop"]},
+      {"file": "FortressLibrary.fsi", "in": ["__whileCond", "theorems", "theoremsFiltered", "relationalPredicate"]}
+     ],
+     "topics": ["generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Rewritten nested big operators in the library pass their new reductions to generate2",
+     "since": "`__bigOperator2`, the library function for one big operator inside another, can rewrite the pair and run it through `generate2`. In that case it now passes the outer and inner reductions that the rewrite gave; before, it passed the original two. The checker still reports an error in this case.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "FortressLibrary.fss", "in": []}],
+     "topics": ["generators and reductions"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "10/N",
+   "title": "Slips of numbers, orderings, List and natives",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["a1b5c253d1"],
+   "subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
+   "slug": "rung-number-order-slips",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-10.md:211",
+    "report": "explorations/compile-ladder/rung-number-order-slips/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-10/RECORD.md:46"]
+   },
+   "rows": [425, 560, 577, 582, 590, 602, 604],
+   "decisions": [],
+   "over": {"de22fd9285": 2},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     35,
+     18,
+     {"assert": 10, "deny": 10, "asString": 6, "fail": 2, "simplestRationalBetween": 2, "even": 2, "signed": 2, "MatchFailure": 2, "partition": 2, "__thrower": 2}
+    ],
+    "Library/List.fsi": [
+     13,
+     12,
+     {
+      "split": 4,
+      "AnyList": 2,
+      "extractLeft": 2,
+      "extractRight": 2,
+      "opr ||(self, other": 2,
+      "addLeft": 2,
+      "addRight": 2,
+      "take": 2,
+      "drop": 2,
+      "concat": 2,
+      "opr BIG <|[\\T extends Object\\]|>": 1,
+      "opr [n": 1,
+      "opr BIG <|[\\T\\]|>": 1
+     }
+    ],
+    "Library/List.fss": [
+     15,
+     10,
+     {
+      "opr ||(self, other": 6,
+      "List": 2,
+      "concat": 2,
+      "Concat": 2,
+      "indices": 2,
+      "leftSpace": 2,
+      "rightSpace": 2,
+      "enlargeLeft": 2,
+      "enlargeRight": 2,
+      "opr BIG <|[\\T extends Object\\]|>": 1,
+      "fill": 1,
+      "opr BIG <|[\\T\\]|>": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [5, 5, {"MatchFailure": 6, "fail": 2, "signed": 2}],
+    "Library/RangeInternals.fss": [10, 0, {"StridedFullRange3D": 6, "shiftLeft": 2, "shiftRight": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [4, 4, {"builtinPrimitive": 2, "BigNum": 2, "val": 2, "ready": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [3, 3, {"builtinPrimitive": 2, "zero": 2, "one": 2}],
+    "Library/Writer.fsi": [1, 1, {"BufferedWriter": 2}]
+   },
+   "tests": [
+    "NumberOrderListDeclarations",
+    "ShouldRaiseNoExceptionWalk",
+    "StridedRange3DShiftWalk",
+    "TypecaseNoMatchUncheckedWalk",
+    "XXXExportPrivateAbstractMember",
+    "XXXExportPrivateAbstractMemberApi",
+    "XXXMethodStaticArgReceiverSameName",
+    "XXXStridedRange3DShiftWalk",
+    "XXXTypecaseNoMatchUncheckedWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk's shouldRaise throws ForbiddenException when its expression raises nothing",
+     "since": "Under walk, `shouldRaise[\\DivisionByZero\\](fn () => ())` now throws a `ForbiddenException` whose chain is `TestFailure`, also when the named type is `Exception`, `UncheckedException` or `ForbiddenException`. Before, the library threw the constructor `ForbiddenException` itself and walk died with a Java `ClassCastException`; the internal `__thrower` had the same bare throw and now passes `CallerViolation`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["exceptions and exits", "contracts"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["__thrower"]}, {"file": "ShouldRaiseNoExceptionWalk", "in": []}]
+    },
+    {
+     "short": "The one library's MatchFailure is now an unchecked exception, not a checked one",
+     "since": "Under walk, the `MatchFailure` of a `typecase` with no matching clause is now an `UncheckedException`, as the specification says, so `catch e CheckedException` no longer catches it. The compiler's own library already declared it unchecked.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["exceptions and exits", "typecase"],
+     "rows": [590],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["MatchFailure"]},
+      {"file": "FortressLibrary.fsi", "in": ["MatchFailure"]},
+      {"file": "TypecaseNoMatchUncheckedWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk can shift a strided three-dimensional range with shiftLeft and shiftRight",
+     "since": "`StridedFullRange3D` now defines `shiftLeft` and `shiftRight`, each taking a triple of `ZZ32`. Before, calling either on such a range stopped walk with an internal error.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [602],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["StridedFullRange3D", "shiftLeft", "shiftRight"]}, {"file": "StridedRange3DShiftWalk", "in": []}]
+    },
+    {
+     "short": "fail, builtinPrimitive and List's empty comprehension lose their `extends Object` bound",
+     "since": "The result-only type parameter of `fail`, `builtinPrimitive` and `opr BIG <|[\\T\\]|>` is unbounded again, so where `()` is expected the checker can take `T` as `()`. This clears 18 checker errors on the one library of the form \"Function body has type Object, but declared return type is ()\"; 11 related errors stay, needing a checker change.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["inference", "static parameters", "type forms"],
+     "rows": [],
+     "earlier": [{"unit": "7/B", "how": "replaces", "words": "written by batch 7's rung B (`de22fd928`) to reach `Bottom` under the old solver"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["fail"]},
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]},
+      {"file": "List.fss", "in": ["opr BIG <|[\\T\\]|>"]},
+      {"file": "FortressLibrary.fsi", "in": ["fail"]}
+     ]
+    },
+    {
+     "short": "The checker finds fewer errors in the one library's number and assertion declarations",
+     "since": "`NN64`'s `signed` is now declared to return `ZZ64`, where it said `NN64`; the component's `partition` takes a `ZZ32`, as its api already said, and not any `Integral`; `assert` and `deny` ask for `asDebugString` only where the value is an `Object`, and before asked it of any value. Smaller type errors in `simplestRationalBetween`, `Integral`'s `even` and `UnsignedLong`'s `zero` and `one` are repaired too. Other errors stay, among them the tuples' `<` and `CMP` and `QQ`'s `ceiling` and `truncate`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["number types", "natives"],
+     "rows": [345, 439, 469],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["assert", "deny", "simplestRationalBetween", "even", "partition"]},
+      {"file": "FortressBuiltin.fss", "in": ["zero", "one"]},
+      {"file": "FortressLibrary.fsi", "in": ["signed"]}
+     ]
+    },
+    {
+     "short": "The checker accepts more of the one library's List, whose api changes",
+     "since": "`List`'s api now marks as `abstract` the members that the component's trait leaves without a body, such as `addLeft`, `take` and `split`, and it declares the indexing `opr [n:ZZ32]`, which was missing. Its `concat` takes an `Indexed` of lists, as the component's already did, and no longer a `List` of lists. `AnyList` in the api and `List` in the component now exclude `String`, the component's `Concat` is no longer private, and several type errors in `ArrayList` are repaired; some checker errors in `List.fss`, such as `AnyList`'s, remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "apis and linking", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fsi", "in": ["AnyList", "extractLeft", "split", "opr [n", "concat"]}, {"file": "List.fss", "in": ["List", "concat", "Concat", "enlargeLeft"]}]
+    },
+    {
+     "short": "The apis of Thread, BigNum and BufferedWriter now match their components",
+     "since": "In the one library's apis, `Thread`'s `val` and `ready` are now methods, `BigNum` is a `value object`, and `BufferedWriter` has the parameters `(under: WriteStream, size: ZZ32)`. Before, the apis declared two getters, a plain `object` and the single parameter `under: Writer`, and the checker reported that the components did not provide what their apis declare. The components themselves did not change in this.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "natives", "files and system"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fsi", "in": ["val", "ready", "BigNum"]}, {"file": "Writer.fsi", "in": ["BufferedWriter"]}]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "batch": "25",
+ "theme": {
+  "theme": "The one library's number functions move onto Java helpers both paths can call; three code-generator refusals",
+  "aim": "The compiled path is to move onto the one library, but 276 of that library's 449 Java-bodied functions still named classes only walk can call; this batch was to move the 115 that nothing blocked, most of them needing a new helper. Beside that, it was to remove three of the code generator's refusals before the later batch on how the compiled path names the one library's types.",
+  "came": "All seven rungs landed: 288 of the 449 now name helpers, and the checker's count stayed at 0. Under walk, REM or MOD by zero now throws DivisionByZero instead of ending the run; compiled programs print large unsigned integers correctly, and compile a try with a forbid clause, a function declared test, and a type that extends a generic trait at Any. Compiled programs do not yet use the one library's versions of these functions.",
+  "left": "161 functions still name walk-only classes, among them those over strings, numerals and I/O objects, and the code generator still refuses the library's two largest parts whole, because it cannot generate the wrappers for the helper classes.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-25.md",
+  "record": "explorations/compile-ladder/climb-batch-25/RECORD.md",
+  "review": "explorations/reviews/batch-25-review.md"
+ },
+ "units": [
+  {
+   "unit": "25/D",
+   "title": "Natives: Float's bits and roundings",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["17b9f6b58b"],
+   "subject": "Float's bit and rounding operations and fromRawBits call 28 new simpleDoubleArith helpers that both paths can run",
+   "slug": "rung-natives-float-bits",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:109",
+    "report": "explorations/compile-ladder/rung-natives-float-bits/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:145"]
+   },
+   "rows": [672],
+   "decisions": [29, 39, 58],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleDoubleArith.java": [
+     112,
+     0,
+     {
+      "doubleIsNaN": 4,
+      "doubleIsInfinite": 4,
+      "doubleRawBits": 4,
+      "doubleNextUp": 4,
+      "doubleNextDown": 4,
+      "doubleToFloat": 4,
+      "doubleNE": 4,
+      "doubleMin": 4,
+      "doubleMax": 4,
+      "doubleAddUpNoNaN": 4,
+      "doubleSubUpNoNaN": 4,
+      "doubleMulUpNoNaN": 4,
+      "doubleDivUpNoNaN": 4,
+      "doubleSqrtUp": 4,
+      "doubleAddDownNoNaN": 4,
+      "doubleSubDownNoNaN": 4,
+      "doubleMulDownNoNaN": 4,
+      "doubleDivDownNoNaN": 4,
+      "doubleSqrtDown": 4,
+      "doubleAddUp": 4,
+      "doubleSubUp": 4,
+      "doubleMulUp": 4,
+      "doubleDivUp": 4,
+      "doubleAddDown": 4,
+      "doubleSubDown": 4,
+      "doubleMulDown": 4,
+      "doubleDivDown": 4,
+      "doubleFromRawBits": 4
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [27, 27, {"builtinPrimitive": 54}],
+    "Library/FortressLibrary.fss": [1, 1, {"fromRawBits": 2}]
+   },
+   "tests": ["FloatNextUpSignedZeroWalk", "NativeHelperFamilyFloatBitsCompiled", "NativeHelperFamilyFloatBitsWalk"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "28 Float and fromRawBits bindings of the one library name static Java helpers",
+     "since": "Float's isNaN, isInfinite, rawBits, nextUp, nextDown, narrow, =/=, MIN, MAX and directed-rounding operators, and fromRawBits, now call helpers in simpleDoubleArith instead of interpreter-only classes, with the same values under walk. A compiled program's own builtinPrimitive can now name these helpers, but this does not give compiled programs the one library's Float methods. Float's ^ with an RR32 or integer exponent, atan2, floor and ceiling brackets, and RR32's bindings did not move.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "simpleDoubleArith.java", "in": ["doubleAddUpNoNaN", "doubleAddUp", "doubleIsNaN", "doubleToFloat", "doubleFromRawBits"]},
+      {"file": "FortressBuiltin.fss", "in": []},
+      {"file": "FortressLibrary.fss", "in": ["fromRawBits"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "25/P",
+   "title": "Natives: RR32's 49",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["43f1300228"],
+   "subject": "RR32's 49 bindings call 46 new helpers of a new class, simpleFloatArith, that both paths can run",
+   "slug": "rung-natives-rr32",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:141",
+    "report": "explorations/compile-ladder/rung-natives-rr32/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:149"]
+   },
+   "rows": [330, 528, 529, 672],
+   "decisions": [1, 38, 39, 58],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleFloatArith.java": [
+     194,
+     0,
+     {
+      "floatToString": 4,
+      "floatIsNaN": 4,
+      "floatIsInfinite": 4,
+      "floatRawBits": 4,
+      "floatNextUp": 4,
+      "floatNextDown": 4,
+      "floatAbs": 4,
+      "floatEQ": 4,
+      "floatNE": 4,
+      "floatLT": 4,
+      "floatLE": 4,
+      "floatGT": 4,
+      "floatGE": 4,
+      "floatMin": 4,
+      "floatMax": 4,
+      "floatNeg": 4,
+      "floatAdd": 4,
+      "floatSub": 4,
+      "floatMul": 4,
+      "floatDiv": 4,
+      "floatSQRT": 4,
+      "floatAddUpNoNaN": 4,
+      "floatSubUpNoNaN": 4,
+      "floatMulUpNoNaN": 4,
+      "floatDivUpNoNaN": 4,
+      "floatSQRTUp": 4,
+      "floatAddDownNoNaN": 4,
+      "floatSubDownNoNaN": 4,
+      "floatMulDownNoNaN": 4,
+      "floatDivDownNoNaN": 4,
+      "floatSQRTDown": 4,
+      "floatAddUp": 4,
+      "floatSubUp": 4,
+      "floatMulUp": 4,
+      "floatDivUp": 4,
+      "floatAddDown": 4,
+      "floatSubDown": 4,
+      "floatMulDown": 4,
+      "floatDivDown": 4,
+      "floatPow": 4
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [49, 49, {"builtinPrimitive": 98}]
+   },
+   "tests": ["FloatNextUpSignedZeroWalk", "NativeHelperFamilyRR32Compiled", "NativeHelperFamilyRR32Walk"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "49 native RR32 bindings in the one library call Java static helpers",
+     "since": "49 of RR32's members, among them asString, comparisons, arithmetic, directed rounding and floor, now name static helpers in the new class simpleFloatArith instead of interpreter-only classes, and walk gives the same values. The compiled path can call these helpers from a declaration that names one, but compiled programs do not yet use the one library's RR32. RR32's asFloat and its ^ with a Float exponent stay interpreter-only.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "simpleFloatArith.java", "in": ["floatToString", "floatAdd", "floatMul", "floatLT"]}, {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}]
+    }
+   ]
+  },
+  {
+   "unit": "25/A",
+   "title": "Natives: five asFloats",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["d2501afefe"],
+   "subject": "The asFloats of Int, RR32, NN32, Long and BigNum answer RR64 and call static helpers, two of them new",
+   "slug": "rung-natives-asfloat",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:172",
+    "report": "explorations/compile-ladder/rung-natives-asfloat/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:153"]
+   },
+   "rows": [],
+   "decisions": [58, 76],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [10, 10, {"asFloat": 10, "builtinPrimitive": 10}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [5, 0, {"toDouble": 4, "simpleArbitraryPrecisionArith": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [5, 0, {"longToDouble": 4, "simpleLongArith": 1}]
+   },
+   "tests": ["NativeHelperFamilyAsFloatCompiled", "NativeHelperFamilyAsFloatWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The one library's asFloat on ZZ32, ZZ64, NN32, RR32, ZZ declares RR64",
+     "since": "These five `asFloat` methods now declare the result `RR64`, as the library's trait `Number` does, and call static Java methods that compiled code can call too; two of these are new, for ZZ64 and ZZ. Before, they declared `Float`, the interpreter's own float object, and called Java classes of the interpreter; the declared type had to change too, because the checker takes a Java `double` as `RR64` and refuses it where `Float` is declared. Walk gives the same values as before, and the `asFloat` of UnsignedLong, of Float and of the two numeral types did not move.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [{"unit": "23", "how": "finishes", "words": "Climb batch 23's fork 12, which left the declared type open with two ways named"}],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["asFloat"]},
+      {"file": "simpleLongArith.java", "in": ["longToDouble"]},
+      {"file": "simpleArbitraryPrecisionArith.java", "in": ["toDouble"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "25/R",
+   "title": "Natives: REM and MOD",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["41830b90cf"],
+   "subject": "REM and MOD by zero on ZZ32, ZZ64, NN32, NN64 and ZZ throw DivisionByZero under walk, through ten new helpers (rows 336 and 848)",
+   "slug": "rung-natives-remainders",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:203",
+    "report": "explorations/compile-ladder/rung-natives-remainders/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:163"]
+   },
+   "rows": [1, 336, 848, 881],
+   "decisions": [58, 76],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [8, 8, {"builtinPrimitive": 16}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [13, 0, {"mod": 6, "rem": 5, "simpleArbitraryPrecisionArith": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [12, 0, {"intRem": 5, "intMod": 5, "simpleIntArith": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [12, 0, {"longRem": 5, "longMod": 5, "simpleLongArith": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedIntArith.java": [11, 0, {"unsignedIntRem": 5, "unsignedIntMod": 5, "simpleUnsignedIntArith": 1}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java": [11, 0, {"unsignedLongRem": 5, "unsignedLongMod": 5, "simpleUnsignedLongArith": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [2, 2, {"builtinPrimitive": 4}]
+   },
+   "tests": [
+    "NN32RemainderByZeroWalk",
+    "NN64RemainderByZeroWalk",
+    "NativeHelperFamilyRemainderCompiled",
+    "NativeHelperFamilyRemainderWalk",
+    "XXXDivRemDivModWalk",
+    "XXXNN32RemainderByZeroWalk",
+    "XXXZZ64RemainderByZeroWalk",
+    "ZZ32RemainderByZeroWalk",
+    "ZZ64RemainderByZeroWalk",
+    "ZZRemainderByZeroWalk"
+   ],
+   "mended": {"added": 1},
+   "changes": [
+    {
+     "short": "walk throws a catchable DivisionByZero for REM and MOD by zero",
+     "since": "Under walk, `x REM 0` or `x MOD 0` on ZZ32, ZZ64, NN32, NN64 or ZZ now throws DivisionByZero, as DIV already did; before, the run ended with a Java ArithmeticException that no `catch` saw. Other remainders keep their values. The remainder operators of IntLiteral, the type of numerals, were not changed.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [336, 848],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]},
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]},
+      {"file": "simpleIntArith.java", "in": ["intRem", "intMod"]},
+      {"file": "simpleArbitraryPrecisionArith.java", "in": ["rem", "mod"]}
+     ]
+    },
+    {
+     "short": "The one library's REM and MOD call static Java methods usable by compiled code",
+     "since": "In the one library, the bodies of REM and MOD on ZZ32, ZZ64, NN32, NN64 and ZZ now name ten new static methods in the Java package nativeHelpers, such as simpleLongArith.longRem, which compiled code can call too. Before, they named classes of the interpreter, such as Long$Rem. GCD and LCM on these types, and DIV, REM and MOD on IntLiteral, the type of numerals, still name such interpreter classes after this change.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]},
+      {"file": "simpleLongArith.java", "in": ["longRem", "longMod"]},
+      {"file": "simpleUnsignedIntArith.java", "in": ["unsignedIntRem", "unsignedIntMod"]},
+      {"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongRem", "unsignedLongMod"]}
+     ],
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "25/U",
+   "title": "Natives: the unsigned helpers mended",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["f7a33b97bc"],
+   "subject": "The compiled path prints NN32 and NN64 unsigned and negates NN64 by wrapping; UnsignedLong's three, NN64's prefix DOTMINUS and NN32's CHOOSE call helpers (rows 326 and 860)",
+   "slug": "rung-natives-unsigned",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:239",
+    "report": "explorations/compile-ladder/rung-natives-unsigned/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:173"]
+   },
+   "rows": [326, 849, 860, 861, 865, 866, 873],
+   "decisions": [58],
+   "over": {"ab914b6e07": 1, "b71495ca44": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java": [9, 2, {"unsignedLongToString": 4, "unsignedLongToDouble": 3, "unsignedLongWrappingNeg": 2, "simpleUnsignedLongArith": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [5, 5, {"builtinPrimitive": 8, "asFloat": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN32.java": [2, 2, {"FNN32": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java": [2, 1, {"transfer": 3}],
+    "Library/FortressLibrary.fss": [1, 1, {"builtinPrimitive": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FNN64.java": [1, 1, {"FNN64": 2}]
+   },
+   "tests": [
+    "NN64WrappingNegationHelperCompiled",
+    "NN64WrappingNegationHelperCompiledLink",
+    "NativeHelperFamilyUnsignedCompiled",
+    "NativeHelperFamilyUnsignedWalk",
+    "ObjectExtendsZZ32CompiledLink",
+    "UnsignedLongToStringHelperCompiled",
+    "UnsignedLongToStringHelperCompiledLink",
+    "UnsignedPrintingCompiled",
+    "UnsignedPrintingCompiledLink",
+    "XXXNN64WrappingNegationHelperCompiled",
+    "XXXNativeHelperLocalFunctionCompiled",
+    "XXXNativeHelperOverloadedNN32Compiled",
+    "XXXNativeHelperOwnCharCompiled",
+    "XXXNativeHelperOwnUnsignedLongCompiled",
+    "XXXObjectExtendsZZ32Compiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path prints large NN32 and NN64 values as unsigned, not negative",
+     "since": "Compiled, `n: NN32 = 4294967295` now prints 4294967295, where it printed -1. NN64 values of 2^63 or more likewise print unsigned; walk already printed both this way.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "strings and characters", "natives"],
+     "rows": [326],
+     "earlier": [],
+     "where": [{"file": "FNN32.java", "in": ["FNN32"]}, {"file": "FNN64.java", "in": ["FNN64"]}, {"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongToString"]}]
+    },
+    {
+     "short": "Compiled prefix BOXMINUS on NN64 negates with wraparound instead of returning its operand",
+     "since": "On the compiled path with its own small library, BOXMINUS of the NN64 value 1 now gives 2^64-1; before, it gave 1. Walk's values do not change.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "operators", "natives"],
+     "rows": [860],
+     "earlier": [],
+     "where": [{"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongWrappingNeg"]}]
+    },
+    {
+     "short": "Five NN32 and NN64 operations of the one library call shared static Java methods",
+     "since": "In the one library, asString, asExprString and asFloat of UnsignedLong (walk's object for NN64 values), NN64's prefix DOTMINUS and NN32's CHOOSE named Java classes of the interpreter; they now name static Java methods that the compiled path can call too, and walk's values stay the same. For this, UnsignedLong's asFloat is declared RR64 instead of Float, and the compiled path's step that turns such library declarations into Java calls converts an argument declared UnsignedLong as it does an NN64. NN64's CHOOSE and NN32's asFloat did not move here.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types", "apis and linking"],
+     "rows": [873],
+     "earlier": [
+      {
+       "unit": "24",
+       "how": "finishes",
+       "words": "climb batch 24's fork 18 left UnsignedLong's two string getters, NN64's prefix DOTMINUS and NN32's CHOOSE on glue classes"
+      }
+     ],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["builtinPrimitive", "asFloat"]},
+      {"file": "BuiltinPrimitiveRewriter.java", "in": ["transfer"]},
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]},
+      {"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongToDouble"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "25/N",
+   "title": "Natives: the divisors and nanoTime",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["d85bac271c"],
+   "subject": "GCD, LCM, partitionL, NN64's and ZZ's CHOOSE, ZZ's cmp and nanoTime call 18 new nativeHelpers helpers; Appendix I's Effect states the batch's 288 bindings on helpers",
+   "slug": "rung-natives-divisors",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:284",
+    "report": "explorations/compile-ladder/rung-natives-divisors/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:183"]
+   },
+   "rows": [855],
+   "decisions": [58, 70, 73],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [21, 21, {"A native binding that names a static helper": 42}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java": [39, 1, {"unsignedLongOverflowingChoose": 16, "unsignedLongGcd": 9, "unsignedLongLcm": 6, "unsignedLongPartition": 5, "simpleUnsignedLongArith": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [36, 0, {"choose": 15, "lcm": 10, "gcd": 4, "cmp": 4, "simpleArbitraryPrecisionArith": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [32, 0, {"longLcm": 14, "longGcd": 7, "longPartition": 4, "longNanoTime": 4, "simpleLongArith": 3}],
+    "Library/FortressLibrary.fss": [15, 15, {"builtinPrimitive": 28, "nanoTime": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [21, 0, {"intLcm": 9, "intGcd": 6, "intPartition": 4, "intToDouble": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedIntArith.java": [20, 0, {"unsignedIntLcm": 10, "unsignedIntGcd": 4, "unsignedIntPartition": 4, "simpleUnsignedIntArith": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [3, 3, {"builtinPrimitive": 6}]
+   },
+   "tests": ["NativeHelperFamilyDivisorsCompiled", "NativeHelperFamilyDivisorsWalk", "XXXChooseZZOutOfRangeWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "GCD, LCM, partitionL, NN64/ZZ CHOOSE, ZZ cmp and nanoTime use static helpers",
+     "since": "In the one library, 18 native bindings now name Java static helpers, which compiled code can call, instead of interpreter-only classes: GCD and LCM on ZZ32, ZZ64, NN32, NN64 and ZZ, partitionL on the first four, CHOOSE on NN64 and ZZ, ZZ's cmp, and nanoTime. walk gives the same values as before, including ZZ's CHOOSE answering 1 when k < 0 or k > n; compiled programs do not yet run these library bindings.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["builtinPrimitive", "nanoTime"]},
+      {"file": "simpleUnsignedLongArith.java", "in": ["unsignedLongGcd", "unsignedLongLcm", "unsignedLongOverflowingChoose", "unsignedLongPartition"]},
+      {"file": "simpleArbitraryPrecisionArith.java", "in": ["gcd", "lcm", "choose", "cmp"]},
+      {"file": "simpleLongArith.java", "in": ["longGcd", "longLcm", "longPartition", "longNanoTime"]}
+     ]
+    },
+    {
+     "short": "The specification's Appendix I counts 288 of 449 library bindings on static helpers",
+     "since": "The appendix entry on native bindings now says that 288 of the one library's 449 bindings name a Java static helper, which compiled code can call, and that 161 still name an interpreter-only class; before, it said 173 and 276. Only 18 of the newly counted bindings moved in this change, the others in neighbouring changes. The entry also says now that under walk REM and MOD by zero on ZZ32, ZZ64, ZZ, NN32 and NN64 throw DivisionByZero, where it said that they end the run with a Java exception; this change corrects only that text, and the behaviour itself came with another change.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "25/C",
+   "title": "Three refusals of the code generator",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-03",
+   "commits": ["8833d89c5f"],
+   "subject": "The code generator compiles an extends clause at Any, a try with a forbid clause and a function declared test (rows 820, 821 and 823)",
+   "slug": "rung-codegen-walls",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-25.md:316",
+    "report": "explorations/compile-ladder/rung-codegen-walls/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-25/RECORD.md:187"]
+   },
+   "rows": [81, 304, 315, 540, 624, 733, 818, 819, 820, 821, 822, 823],
+   "decisions": [33],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [61, 6, {"throwForbiddenException": 30, "forTry": 22, "generateTypeReference": 7, "CodeGen": 6}]
+   },
+   "tests": [
+    "ExtendsGenericAtAnyCompiled",
+    "ExtendsGenericAtAnyWalk",
+    "FinallyOnEscapeLink",
+    "FinallyOnEscapeWalk",
+    "ForbidClauseCompiled",
+    "ForbidClauseWalk",
+    "NestedTryInnerCatchLink",
+    "NestedTryInnerCatchWalk",
+    "TestModifierCompiled",
+    "TestModifierWalk",
+    "TryFinallyNoCatchLink",
+    "TryFinallyNoCatchWalk",
+    "XXXExtendsGenericAtTupleOfAny",
+    "XXXFinallyOnEscape",
+    "XXXNestedTryInnerCatch",
+    "XXXTryFinallyNoCatch"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can use a try with a forbid clause",
+     "since": "In `try throw Boom forbid Boom end`, with `object Boom extends UncheckedException end`, the compiled path now throws a `ForbiddenException` whose `chain` is `Boom`, unless a catch clause of the same try takes `Boom` first; an unlisted exception passes on unchanged. Before, the code generator refused any forbid clause, though walk ran it. Two older faults of compiled code remain: where one try stands inside another in the same function, the outer one's clauses are matched first, and a finally clause is skipped when an exception leaves its try.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forTry", "throwForbiddenException"]}, {"file": "ForbidClauseCompiled", "in": []}],
+     "topics": ["exceptions and exits"],
+     "rows": [821],
+     "earlier": []
+    },
+    {
+     "short": "Compiled programs can extend a generic trait at Any",
+     "since": "`object AnyHolder extends Holder[\\Any\\]`, with `trait Holder[\\T extends Any\\]`, now compiles and runs as under walk; before, the code generator refused it. A tuple that holds Any as the static argument in an extends clause is still not compiled, and the change does not add BottomType there.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "static parameters", "type forms"],
+     "rows": [820],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateTypeReference"]}, {"file": "ExtendsGenericAtAnyCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled programs can declare a function with the modifier test",
+     "since": "A component with `test twiceOfTwo(): () = ...` beside `run` now compiles, links and runs; before, the code generator refused the declaration, though walk ran it. The function is compiled as an ordinary one: what `fortress test` runs is unchanged, and a call of a test from a non-test is still refused by neither path.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["contracts", "functions and closures"],
+     "rows": [823],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["CodeGen"]}, {"file": "TestModifierCompiled", "in": []}]
+    }
+   ]
+  }
+ ]
+}

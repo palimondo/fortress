@@ -1,0 +1,202 @@
+{
+ "batch": "beside 2026-09",
+ "theme": null,
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "+a0fcf0a966",
+   "title": "The batch workflow generalised, the gate's thread count pinned, run_out_WIcontains implemented",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["a0fcf0a966"],
+   "subject": "The batch workflow generalised, the gate's thread count pinned, run_out_WIcontains implemented",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"e0f550094e": 1},
+   "files": {"build.xml": [5, 1, {}]},
+   "tests": ["FileTests"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "ant testFast now always runs its tests with one Fortress thread",
+     "since": "In build.xml, each parallel track of testFast now sets FORTRESS_THREADS=1, as the testSystem shards already did. Before, the thread count of testFast could come from the shell that called ant.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "atomic and tasks", "demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}]
+    },
+    {
+     "short": "The test harness now implements run_out_WIcontains, an expectation about a test program's printed output",
+     "since": "A developer can write run_out_WIcontains in the description of a test, to name a text that the output of the program's run must contain. Before, the test harness did not implement this expectation. It concerns only how tests are judged, not what Fortress programs do.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FileTests", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+8bc7a164e6",
+   "title": "Remove Oracle copyright headers from files the revival wrote; the team's and derived files keep theirs",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-21",
+   "commits": ["8bc7a164e6"],
+   "subject": "Remove Oracle copyright headers from files the revival wrote; the team's and derived files keep theirs",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntLiteralArith.java": [0, 11, {}]},
+   "tests": [
+    "AssertRung4",
+    "AtomicTopLevelObjectVar",
+    "AtomicTopLevelVar",
+    "BigSumRung8",
+    "BoxDotSpellingsRungWLink",
+    "ClauseBindingRungBLink",
+    "EqualityRung1",
+    "ExportVarRungX",
+    "ExportVarRungXApi",
+    "ExportVarRungXLib",
+    "ExportVarRungXLibApi",
+    "HasRankRung2",
+    "IntConversionsRungW",
+    "IntLiteralArithRung7",
+    "IntLiteralRung6",
+    "IntLiteralWrapRepairR2",
+    "IntegralOpsRungN",
+    "LineConcatRung5",
+    "MaybeRungM",
+    "MutableTopLevelVar",
+    "MutableTopLevelVarInLoop",
+    "RR64FunctionsRungF",
+    "TimingRungT",
+    "TryAtomicRungB",
+    "XXXBoxDotSpellingsRungW",
+    "XXXClauseBindingRungB",
+    "XXXExportVarRungXFrozen",
+    "XXXExportVarRungXLinked",
+    "XXXTryAtomicCodegenRungB"
+   ],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Files the revival wrote from scratch no longer carry Oracle copyright headers",
+     "since": "Tests and the native helper simpleIntLiteralArith.java that were written from scratch in the revival no longer have the Oracle header they had picked up by copying; no code line changed. The team's files and the copies derived from team source keep their headers.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["demos and tests", "natives"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "mends", "words": "had picked up a neighbour's ten-line header by copying"}],
+     "where": [{"file": "simpleIntLiteralArith.java", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+7bc8177a37",
+   "title": "Move experiment/ under explorations/, executable references re-pointed",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-24",
+   "commits": ["7bc8177a37"],
+   "subject": "Move experiment/ under explorations/, executable references re-pointed",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "explorations/apl/mg/MicroGptAplCheck.fss": [1, 1, {}],
+    "explorations/apl/microgpt/MicroGptAplCheck.fss": [1, 1, {}],
+    "explorations/run-c4/src/MicroGptFlatCheck.fss": [1, 1, {}]
+   },
+   "tests": ["AtomicTopLevelVar"],
+   "changes": [
+    {
+     "short": "The folder experiment/ now lives at explorations/experiment/",
+     "since": "The folder holds the written instructions for the project's experiment runs, the scripts env.sh and setup.sh, and the reference values that the check programs of microGPT compare against. It stood at the top level of the repository before. By the commit message, the workflow scripts, the scripts under explorations/ that load env.sh and the documents still in use that name the path follow the move, while older records and reports still cite the old path. In the microGPT check programs only a comment changes.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "model program"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "MicroGptFlatCheck.fss", "in": []}, {"file": "MicroGptAplCheck.fss", "in": []}]
+    }
+   ],
+   "mended": {"mended": 1}
+  },
+  {
+   "unit": "+eb2d7e1e6a",
+   "title": "The calculi of Appendix A get a revision callout each (option 1)",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["eb2d7e1e6a"],
+   "subject": "The calculi of Appendix A get a revision callout each (option 1)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [61, 11, {"The calculi": 60, "Passages not yet revised": 10, "Where-clause variables in extends clauses": 2}],
+    "Specification/appendices/calculi/acffd/calculus.tex": [14, 0, {"\\acffdcore": 14}],
+    "Specification/appendices/calculi/where/calculus.tex": [11, 0, {"\\wherecore": 11}],
+    "Specification/appendices/calculi/basic/calculus.tex": [9, 0, {"\\basiccore": 9}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Three core calculi in the specification now note programs they admit but Fortress forbids",
+     "since": "The specification forbids a type to extend two different instantiations of one generic trait, but three calculi of Appendix A are older than that rule, and until now only Appendix I said so, as a question still to be decided. Each now opens with a note naming what it admits and Fortress forbids: in Basic Core, an object that extends two instantiations of a generic trait without methods; in the calculus with where clauses, a where-clause variable in a supertype; in the one with an acyclic type hierarchy, a trait such as `trait T[\\X extends Object\\] extends T[\\Object\\] end`. The rules of the calculi and their soundness claims are unchanged, so they still admit these programs.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "calculus.tex", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["exclusion and comprises", "where clauses", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "Pavol's decision of 2026-09-26 on rung S's stop (decision record section 4.2; POSITIONS, last entry)"}]
+    }
+   ]
+  },
+  {
+   "unit": "+09d8dd4a13",
+   "title": "Core Fortress with Overloading gets the calculi's revision callout",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["09d8dd4a13"],
+   "subject": "Core Fortress with Overloading gets the calculi's revision callout",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [13, 6, {"The calculi": 19}], "Specification/appendices/calculi/overloading/calculus.tex": [10, 0, {"\\overloadingcore": 10}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Specification notes that a fourth core calculus predates instantiation exclusion",
+     "since": "Appendix A's Core Fortress with Overloading now opens with a note, as three other calculi do: it accepts an object extending two instantiations of a trait that declares no method, which Fortress refuses. Appendix I's entry \"The calculi\" now counts four. The calculus's rules and soundness claim are unchanged, as are the language and both implementations.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "That paragraph did not name \\overloadingcore, whose box was added after"}],
+     "where": [{"file": "calculus.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

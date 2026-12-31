@@ -1,0 +1,395 @@
+{
+ "batch": "38c",
+ "theme": {
+  "theme": "Compiled calls choose among all components' declarations; checker and walk apply where clauses to parents and functions",
+  "aim": "It was the last of three runs that worked off the defects left by batches 36 to 37b. It also carried out two decisions of the head of the project: the order of declarations never decides a call, and a component's wider function may stand for a narrower one its interface declares.",
+  "came": "A compiled call of a plain function now runs the most specific declaration from any component, as walk does, and compiled printing of numbers against the one library no longer dies. The checker counts a parent declared under a where clause only where the clause holds, and walk refuses a function call that breaks its where clause. All three rungs landed and closed 15 of 17 defects; the checker's count stayed at 0.",
+  "left": "Compiled calls still miss some more specific declarations in other components when methods, generic functions or functions with a variable number of arguments are involved, a compiled call with written type arguments can still run the plain function, and walk still fails on an object whose operator parameter names its own operator method.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-38.md",
+  "record": "explorations/compile-ladder/climb-batch-38c/RECORD.md",
+  "review": "explorations/reviews/batch-38c-review.md"
+ },
+ "units": [
+  {
+   "unit": "38c/D",
+   "title": "A compiled call sees every visible declaration",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["aa0f065bd9"],
+   "subject": "On the compiled path, dispatch a call over every visible declaration below the one the checker names, whichever component declares it, and call an api's uncovered declaration in place of one that the api's cover drops; strike the one library api's prints at Number and Boolean",
+   "slug": "rung-compiled-dispatch-components",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:951",
+    "report": "explorations/compile-ladder/rung-compiled-dispatch-components/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38c/RECORD.md:115", "explorations/compile-ladder/climb-batch-38c/RECORD.md:249"]
+   },
+   "rows": [448, 724, 744, 770, 1098, 1106, 1130, 1140, 1141, 1143, 1146, 1159, 1170, 1255, 1257, 1265, 1266, 1273, 1275, 1276, 1277, 1278, 1280, 1281, 1290, 1300],
+   "decisions": [26, 60, 148, 180, 181, 182],
+   "over": {"bb39251566": 6},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     107,
+     1,
+     {
+      "forwardToMember": 22,
+      "apiDeclarationAbove": 18,
+      "callStaticSingleOrOverloaded": 16,
+      "CodeGen": 15,
+      "coveredApiCallTarget": 13,
+      "for_RewriteFnOverloadDecl": 9,
+      "plainForCover": 7
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [57, 6, {"ExportChecker": 20, "uncoveredAbove": 12, "uncoveredDeclarations": 7, "coveredBy": 7, "returnBelow": 7, "uncoveredIn": 7, "place": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [54, 1, {"reachedOverloadings": 16, "STypesUtil": 15, "rewriteApplicand": 9, "assumesType": 6, "varargs": 4, "key": 4, "owner": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [40, 3, {"invokeParticularMethod": 18, "makeSubset": 4, "CallTargets": 4, "AmongApis": 4, "setCallTargets": 4, "getA": 3, "getF": 1}],
+    "Specification/appendices/changes.tex": [2, 7, {"The type of a varargs parameter": 5, "The features not yet supported, in the preface and the introduction": 4}],
+    "Library/FortressLibrary.fsi": [0, 6, {"print": 2, "println": 2, "errorPrintln": 2}]
+   },
+   "tests": [
+    "CallerOverloadArm",
+    "CallerOverloadArmApi",
+    "CallerOverloadArmCovered",
+    "CallerOverloadArmCoveredApi",
+    "CoverWiderApi",
+    "CoverWiderArm",
+    "CoverWiderCall",
+    "CoverWiderOtherApi",
+    "CrossComponentCoveredTie",
+    "CrossComponentCoveredTieSwapped",
+    "CrossComponentDispatch",
+    "CrossComponentDispatchArity",
+    "CrossComponentDispatchAssumption",
+    "CrossComponentDispatchGeneric",
+    "CrossComponentDispatchGenericReachLink",
+    "CrossComponentDispatchMethodLink",
+    "CrossComponentDispatchTupleParamLink",
+    "CrossComponentDispatchWalk",
+    "CrossDispA",
+    "CrossDispArityA",
+    "CrossDispB",
+    "CrossDispFnA",
+    "CrossDispFnTraits",
+    "CrossDispGenA",
+    "CrossDispGenB",
+    "CrossDispQa",
+    "CrossDispQb",
+    "CrossDispTraits",
+    "CrossDispTupC",
+    "CrossDispTupD",
+    "CrossDispWalkA",
+    "CrossDispWalkB",
+    "CrossDispWalkTraits",
+    "DottedStaticArgsPlainBesideGenericCompiledLink",
+    "ImportsReturnRuleA",
+    "ImportsReturnRuleB",
+    "OneLibraryCrossComponentVarargs",
+    "OneLibraryCrossComponentVarargsReachLink",
+    "OneLibraryCrossVarargsA",
+    "OneLibraryCrossVarargsB",
+    "OneLibraryRunHalf",
+    "OneLibraryRunVarargs",
+    "StaticArgsPlainBesideGenericCompiledLink",
+    "XXXCrossComponentDispatchGenericReach",
+    "XXXCrossComponentDispatchMethod",
+    "XXXCrossComponentDispatchTupleParam",
+    "XXXDottedStaticArgsPlainBesideGenericCompiled",
+    "XXXExportCoverWiderReturn",
+    "XXXImportsReturnRuleWalk",
+    "XXXOneLibraryCrossComponentVarargsReach",
+    "XXXOneLibraryRunHalf",
+    "XXXOneLibraryRunVarargs",
+    "XXXStaticArgsPlainBesideGenericCompiled",
+    "XXXVarargsBesidePlainWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled calls dispatch to more specific function declarations from other components",
+     "since": "With `trait S`, `object Vo extends V`, `V` below `S`, and `choose(s: S)` and `choose(v: V)` declared in two components, a compiled `choose(s)` at `s: S = Vo` now runs the body at `V`, as walk does. Before, the body at `S` ran, since the call looked for narrower declarations only in the component of the one the checker chose. Where declarations of two components tied and a `comprises` clause made the pair valid, the order of the apis' file names chose the body; now the argument's run-time type does. Only functions are reached, no methods; calls keep the old choice if the chosen declaration has static parameters, an applicable one has a varargs parameter, or an argument is written with `asif`, and some generic, varargs and tuple-parameter declarations of other components are still missed.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [
+      {"file": "STypesUtil.scala", "in": ["reachedOverloadings", "rewriteApplicand", "assumesType"]},
+      {"file": "CodeGen.java", "in": ["forwardToMember", "for_RewriteFnOverloadDecl"]}
+     ],
+     "topics": ["overloading and dispatch", "apis and linking"],
+     "rows": [1141, 1143],
+     "earlier": []
+    },
+    {
+     "short": "Compiled printing of numbers and booleans against the one library now runs",
+     "since": "A compiled `println(3)` against the one library died with `NoSuchMethodError`, where walk printed it. The library's api no longer declares `print`, `println` and `errorPrintln` at `Number` and `Boolean`, so such calls run the declarations at `Any`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "strings and characters", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": []}, {"file": "OneLibraryRunHalf", "in": []}, {"file": "OneLibraryRunVarargs", "in": []}]
+    },
+    {
+     "short": "Compiled calls to an api declaration implemented only by a wider one run",
+     "since": "If an api declares `pick(x: Object): ZZ32` and `pick(k: ZZ32): ZZ32`, and its component defines only the wider one, a compiled `pick(k)` with `k: ZZ32 = 3` now runs that one, as walk does. Before, it died with `NoSuchMethodError`. This holds only for calls of plain functions: not for functional methods, generic or varargs declarations, a pair of which one takes a tuple and the other a single value, or a function used as a value.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["coveredApiCallTarget", "apiDeclarationAbove", "callStaticSingleOrOverloaded", "plainForCover"]},
+      {"file": "OverloadSet.java", "in": ["invokeParticularMethod", "CallTargets", "makeSubset"]},
+      {"file": "ExportChecker.scala", "in": ["uncoveredAbove", "uncoveredIn", "coveredBy"]}
+     ],
+     "topics": ["apis and linking", "overloading and dispatch"],
+     "rows": [1098],
+     "earlier": []
+    },
+    {
+     "short": "Compiled cross-component dispatch runs the other component's narrower declarations too",
+     "since": "When a compiled caller dispatched among declarations from several components, it could call another component's single body and skip that component's narrower overloads: `q(Any)` ran where walk runs `q(Narrow)`. Some such calls died with `NoSuchMethodError`; now each branch calls the component's own dispatching method or its one body.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "apis and linking"],
+     "rows": [1265],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["invokeParticularMethod"]}, {"file": "CallerOverloadArm", "in": []}, {"file": "CallerOverloadArmCovered", "in": []}]
+    },
+    {
+     "short": "The checker refuses a component whose wider function returns more than the api's narrower one",
+     "since": "If an api declares `f(x: Object): Object` and `f(x: ZZ32): ZZ32`, a component that defines only `f(x: Object): Object` is now refused, with the message that it does not define all declarations of the api. Before, the api's wider declaration excused the narrower one whatever it returned, so the component compiled. A wider function whose return type is a subtype of the narrower one's still serves for both, and the return type is compared only where neither declaration has static parameters.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "ExportChecker.scala", "in": ["coveredBy", "returnBelow", "uncoveredDeclarations"]}, {"file": "XXXExportCoverWiderReturn", "in": []}],
+     "topics": ["apis and linking", "overloading and dispatch"],
+     "rows": [1266],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "38c/C",
+   "title": "The checker's conditional parents",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["fb99b32ee9"],
+   "subject": "In the compiled checker, read a conditional parent where its where clause holds in a type's ancestors, its inherited excludes clauses and a provider's inherited declarations, refuse a reference object below a value trait, and read an abbreviated array type in an extends clause",
+   "slug": "rung-checker-conditional-parents",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:985",
+    "report": "explorations/compile-ladder/rung-checker-conditional-parents/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38c/RECORD.md:122", "explorations/compile-ladder/climb-batch-38c/RECORD.md:261"]
+   },
+   "rows": [115, 918, 1087, 1107, 1240, 1252, 1259, 1260, 1286, 1292, 1302, 1304],
+   "decisions": [148, 151, 180],
+   "over": {"500cfd04c1": 2, "372b9bf6a3": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [68, 3, {"checkProvider": 40, "reach": 25, "conditionsClause": 4, "present": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [
+     29,
+     7,
+     {
+      "TypeAnalyzer": 10,
+      "cEC": 4,
+      "checkEC": 4,
+      "pExcInner": 4,
+      "holds": 3,
+      "heldConditionalParents": 3,
+      "checkP": 2,
+      "condition": 2,
+      "ancestors": 2,
+      "excludesClause": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [10, 1, {"TypeHierarchyChecker": 11}],
+    "Specification/appendices/changes.tex": [6, 2, {"Conditional extension": 8}]
+   },
+   "tests": [
+    "AbbreviatedArrayExtendsOneLibrary",
+    "ConditionalParentExcludesChecker",
+    "ConditionalParentExclusionChecker",
+    "NonValueBelowValueTraitChecker",
+    "OverloadConditionalExtensionChecker",
+    "OverloadConditionalExtensionTwoPathsRefused",
+    "XXXConditionalParentExcludesChecker",
+    "XXXConditionalParentExclusionChecker",
+    "XXXNonValueBelowValueTraitChecker",
+    "XXXOverloadConditionalExtensionChecker",
+    "XXXOverloadConditionalExtensionTwoPathsRefused"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled exclusion test sees a conditional parent where its condition holds",
+     "since": "Given `trait P[\\T\\] extends G[\\ZZ32\\] where { T extends Yes }`, the checker's exclusion test now counts `G[\\ZZ32\\]` among the parents of `P[\\Yes\\]`. So `f(x: P[\\Yes\\])` may stand beside `f` on another instance of `G`, such as `G[\\String\\]`; before, the checker refused the pair as an invalid overloading, though its subtype test already read the condition. A condition that the checker cannot decide, as on a type still being inferred, leaves the parent out.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["where clauses", "exclusion and comprises", "overloading and dispatch"],
+     "rows": [1240],
+     "earlier": [{"unit": "", "how": "finishes", "words": "these readers complete it"}],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["ancestors", "heldConditionalParents", "holds"]}]
+    },
+    {
+     "short": "Compiled checker inherits a conditional parent's excludes only where its condition holds",
+     "since": "Given `trait P[\\T\\] extends A where { T extends Yes }`, with `A` excluding `B`, `P[\\String\\]` no longer excludes `B`; before, the checker refused a program with 'Types P[\\String\\] and B exclude each other.' `P[\\Yes\\]` still excludes `B`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["where clauses", "exclusion and comprises"],
+     "rows": [1252],
+     "earlier": [{"unit": "", "how": "finishes", "words": "these readers complete it"}],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["excludesClause", "checkEC", "cEC"]}]
+    },
+    {
+     "short": "Compiled overloading check reads conditionally inherited declarations under their conditions",
+     "since": "With `f(x: T)` in `A[\\T\\]`, `trait G[\\T\\] extends A[\\T\\] where { T extends ZZ32 }` may now declare `f(x: String)`; before, the checker refused it as an invalid overloading in `G`, though walk ran it. This is about the declarations a type provides: a call of a conditional member on an instance that fails the condition is still accepted.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["where clauses", "overloading and dispatch", "traits and objects"],
+     "rows": [1302],
+     "earlier": [{"unit": "", "how": "finishes", "words": "these readers complete it"}],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkProvider", "reach", "conditionsClause", "present"]}]
+    },
+    {
+     "short": "Compiled checker refuses a non-value trait or object extending a value trait",
+     "since": "`object O extends T`, where `T` is a `value trait` and `O` is not declared `value`, is now refused with 'non-value subtype of value type', as walk already refused it at load. Before, it compiled and ran. An object expression below a value trait is still not refused.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["traits and objects"],
+     "rows": [1259],
+     "earlier": [],
+     "where": [{"file": "TypeHierarchyChecker.scala", "in": ["TypeHierarchyChecker"]}]
+    },
+    {
+     "short": "Compiled checker accepts an abbreviated array type inside an extends clause's arguments",
+     "since": "Given `trait Holder[\\T\\] end`, `object O extends Holder[\\RR64[3]\\] end` now compiles and runs with the one library, as under walk; before, the checker refused it with 'Type O excludes Holder but it extends Holder.' The same type written out, `Holder[\\Array1[\\RR64,0,3\\]\\]`, already worked. With the compiler's prelude, which declares no array types, such a clause crashes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["arrays", "traits and objects", "type forms"],
+     "rows": [1260],
+     "earlier": [],
+     "where": [{"file": "TypeHierarchyChecker.scala", "in": ["TypeHierarchyChecker"]}]
+    },
+    {
+     "short": "Specification appendix says which checker parts honour conditional extension's conditions",
+     "since": "The appendix on conditional extension now says that the compiled checker applies the condition to a type's ancestors, inherited `excludes` clauses and overloading of provided declarations. It also says that inherited members and the acyclicity and `comprises` checks still treat the parent as extended at every instance.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "38c/E",
+   "title": "Walk's where clauses, and the export rule's text",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["d371fc0b91"],
+   "subject": "Under walk, apply a postfix operator after a subscripted element's power, build an array literal inside a typed tuple, check and key a generic function's where clause, and refuse an argument outside a generic's bound with a type error; state the export rule's cover in the specification",
+   "slug": "rung-walk-evaluator-where",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:1014",
+    "report": "explorations/compile-ladder/rung-walk-evaluator-where/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38c/RECORD.md:128", "explorations/compile-ladder/climb-batch-38c/RECORD.md:271"]
+   },
+   "rows": [471, 769, 770, 777, 834, 841, 1006, 1098, 1105, 1146, 1147, 1157, 1163, 1247, 1248, 1256, 1266, 1267, 1268, 1269, 1270, 1271, 1272, 1287, 1289, 1291, 1315],
+   "decisions": [26, 45, 96, 151, 180, 182],
+   "over": {"b628871a26": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [92, 0, {"A wider declaration that satisfies an exported function": 92}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrMethod.java": [43, 0, {"compareWhere": 13, "GenericComparer": 8, "extendsOf": 8, "whereOf": 5, "compare": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java": [38, 4, {"checkWhere": 27, "getSymbolic": 7, "FGenericFunction": 7, "make": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [22, 3, {"Coercions": 11, "arrayAt": 9, "coerceTuple": 3}],
+    "Specification/basic/components/source-code.tex": [19, 0, {"Export Statements": 19}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericConstructor.java": [8, 5, {"getSymbolic": 9, "getWhere": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [9, 1, {"EvaluatorBase": 5, "joinPut": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [2, 6, {"forMathPrimary": 8}]
+   },
+   "tests": [
+    "GenericBoundObjectTupleRefusedWalk",
+    "GenericMethodBoundObjectRefusedWalk",
+    "GenericWhereOverloadsSameParamNameWalk",
+    "PostfixAfterSubscriptPower",
+    "TypedTupleArrayLiteralWalk",
+    "WhereBoundFunctionCallWalk",
+    "XXXGenericWhereBesideUnboundedWalk",
+    "XXXGenericWhereOverloadsSameParamNameWalk",
+    "XXXPostfixAfterSubscriptPower",
+    "XXXTypedTupleArrayLiteralWalk",
+    "XXXWhereBoundFunctionCallWalk",
+    "XXXWhereBoundOwnParamMethodCallWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk refuses a call that breaks a generic function's own where clause",
+     "since": "With `f[\\T\\](x: T): ZZ32 where {T extends A}` and an object Ob that does not extend A, walk refuses f(Ob) with 'Ob must subtype A', as the compiled path's checker already did; before, walk ran the body. Where f is overloaded, walk skips this declaration and another one can run. Only `T extends S` constraints on the function's own type parameters are checked, not a where clause that introduces variables of its own, and not a method's where clause.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["where clauses", "static parameters", "overloading and dispatch"],
+     "rows": [1256],
+     "earlier": [],
+     "where": [{"file": "FGenericFunction.java", "in": ["checkWhere", "make"]}]
+    },
+    {
+     "short": "walk loads two generic function overloads whose where clauses set different bounds",
+     "since": "Two declarations `f[\\T\\](x: T)`, one with `where {T extends A}` and one with `where {T extends B}`, were refused at load as having the same parameter types; now they load, and a call runs the body whose clause admits the argument. Walk compares only the `T extends S` constraints of the clauses. A declaration with such a clause beside one whose type parameter has no bound is still a known failure.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["where clauses", "overloading and dispatch", "static parameters"],
+     "rows": [1248],
+     "earlier": [],
+     "where": [
+      {"file": "GenericFunctionOrMethod.java", "in": ["compare", "compareWhere", "extendsOf", "whereOf"]},
+      {"file": "GenericConstructor.java", "in": ["getSymbolic", "getWhere"]}
+     ]
+    },
+    {
+     "short": "walk builds an array literal inside a tuple that has a declared tuple type",
+     "since": "`t: (ZZ32[2], ZZ32) = ([1 2], 3)` stopped walk at load with a type mismatch; now the literal is built as that array. The same conversion serves other places where a tuple meets a tuple type, such as a parameter or an assignment.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "tuples", "coercion"],
+     "rows": [1105],
+     "earlier": [],
+     "where": [{"file": "Coercions.java", "in": ["coerceTuple", "arrayAt"]}]
+    },
+    {
+     "short": "walk applies a postfix operator after a subscripted element's power, as in a[1]^2!",
+     "since": "Walk refused `a[1]^2!` as a syntax error; it now computes `(a[1]^2)!`, as the compiled path does. A subscript or a second exponent directly after an exponent is still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["operators", "syntax"],
+     "rows": [1163],
+     "earlier": [{"unit": "37b/W", "how": "finishes", "words": "take that refusal out, as climb batch 37b's rung W took R-1006's out of `forOpExpr`"}],
+     "where": [{"file": "Evaluator.java", "in": ["forMathPrimary"]}]
+    },
+    {
+     "short": "walk reports a type error, not an internal bug, for arguments outside generic bounds",
+     "since": "Calling an object's generic method, or a generic top-level function, with a ZZ32 where its type parameter T extends the trait Shape stopped with '** bug! Meet(ZZ32, Shape) not a singleton'. Walk now says 'Cannot unify ZZ32 with Shape, the bound of T'; the same method declared in a trait already gave a 'Cannot unify' error. The new message comes only where the argument's type and the bound have no common subtype.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["error messages", "static parameters", "inference"],
+     "rows": [1247],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["joinPut"]}]
+    },
+    {
+     "short": "The specification lets a wider declaration satisfy an exported top-level function",
+     "since": "The text now says that a component's function with a wider parameter type satisfies an exported one if its return type is a subtype of the exported one's, and if the api also declares an overload of that name whose parameter type is at least as wide as the component's. Before, only a draft note said so, though the compiled path's export check had been built on that rule since 2009. No code changes: that check still departs from the text in places (it refuses several declarations whose parameter types only together make up the exported one's), and walk does not check exports.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "source-code.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}
