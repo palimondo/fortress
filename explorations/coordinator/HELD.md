@@ -38,6 +38,10 @@
   - The rungs' reading lists stand in no batch record since climb batch 43: step 4 of `prompt-layers-2026-12-30/REPORT.md` brings them back beside each section.
   - A question that Fable wrote for him on 29 November and that never went to him, whether another run may leave the open rows of its files unmended: it is part of review-queue item 727 now (who may let a defect wait, on what ground, until when).
 - **To tell him with the next message on the breakdown by part** (he heard the first numbers at 04:28 on 12-30; mended since, `70fb29d099`): the two paths differ in 263 open rows and not 230 (the fault in the compiled path in 152, in the interpreter in 93, in shared parts in 18), both are wrong alike in 155 and not 148, and 122 tell of one path only, not 162. The compiled path has 251 rows, its checker 143 with 70 of ours.
+- **12-31, about 06:55: he holds the coordinator's plan back, as a draft: `process-engineering/next-steps-2026-12-31/DRAFT.md`, with his objections. Nothing of it starts.** Also from this message:
+  - "This isn't our first process improvement rodeo. I feel like each post-mortem placates my immediate worry but ultimately results in partial solution to poorly understood problem. During the current round, after we built the conversation and annotations we have a new tool at our disposal. Have we used it enough here?" And how often since climb batch 46 the coordinator, its clones and workers went back to earlier process documents. A clone counts it.
+  - **His order:** "We should map the timeline of these inter-climb-batch kaizen phases, what their triggers were, how we analyzed them, what root causes we discovered and what our proposed corrective measures were, how we implemented them, how effective they proved to be from evidence." A worker does it, from the earlier studies first: `process-engineering/kaizen-timeline-2026-12-31/`.
+  - "I want to retell you from my recollection of how things came to be and what my mental model of the entire work process looks like." The coordinator listens first, and holds the timeline until then.
 
 ## Held in chat (2026-12-26)
 
