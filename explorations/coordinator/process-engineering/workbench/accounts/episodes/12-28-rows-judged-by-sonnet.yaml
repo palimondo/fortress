@@ -22,11 +22,11 @@ wrong: >-
   team's: a bug of the team's that the revival had written in again when it
   wrote the code anew, a case left out of a new feature, and a check that stops
   a valid program. The next version put beside this rule a second question,
-  whether the old tree had the gap already, and the curator called that
-  lawyering.
+  whether the original tree, as the team left it, had the gap already, and the
+  curator called that lawyering.
 
   In the first round of the trial Sonnet was wrong on 6 of 40 rows. The limit,
-  set before the trial, was 4.
+  set before the trial, was at most 4 wrong rows of the 40.
 why: >-
   All six errors were one. Sonnet called "missing" a check that is there and
   passes over a case. The brief allowed that, since it called missing what
@@ -43,9 +43,10 @@ method: >-
   filed, the lines of code, the reports, the program that shows the gap, how
   that program ends on the team's last commit, and the transcript of whoever
   found it. All of it was there for 74 percent of 1,457 rows. The judge prints
-  it with one command, `packet.py N` in the study's folder `tools/`, and runs a
-  program only where reading leaves a doubt. The idea was the curator's, so
-  that paid work is not paid for twice.
+  it with one command, `packet.py N` in `tools/` of the study's folder,
+  `process-engineering/ledger-origins-2026-12-28` below
+  `explorations/coordinator/`, and runs a program only where reading leaves a
+  doubt. The idea was the curator's, so that paid work is not paid for twice.
 
   2. The measure became one question, by the curator's rule: the line with the
   bug decides. If it still stands as the team wrote it, the bug is the team's,

@@ -16,13 +16,13 @@ matter: >-
   detailed plan or the terse brief.
 wrong: >-
   It was a detailed plan. A rung is one change of a batch. Its worker's prompt
-  had 54K characters in climb batch 42d and some 30K since 23 December. The
-  planner's section for the rung names the causes, the repairs, the methods and
-  lines, and what not to touch. All 142 prompts of climb batches 36b to 46 put
-  themselves above the skill, and all called the section the whole of what is
-  asked. The workers loaded the skill all the same and saw what it knows, such
-  as the open rows of the gap ledger in their files. But no prompt asked them
-  to mend these.
+  had 54K characters in climb batch 42d, the fourth run of batch 42, and some
+  30K since 23 December. The planner's section for the rung names the causes,
+  the repairs, the methods and lines, and what not to touch. All 142 prompts of
+  climb batches 36b to 46 put themselves above the skill, and all called the
+  section the whole of what is asked. The workers loaded the skill all the same
+  and saw what it knows, such as the open rows of the gap ledger in their
+  files. But no prompt asked them to mend these.
 why: >-
   The prompts are older than the skill and were never cut back to lean on it.
   In August a prompt had some 4K characters. After the first run of the batch
@@ -38,11 +38,12 @@ why: >-
   that they opened the whole plan of the batch to find their section. The
   coordinator briefed the next planner to put into the prompt what a rung
   needs. The planner wrote that the section "is the whole of what the record
-  asks of this rung", so that nobody need open the record, which is the batch's
-  plan. A remedy against too much reading had become a limit on the work. The
-  redesign of 8 October dropped the half sentence on reading. When the prompts
-  moved on 23 December into role files, one text for each kind of agent in a
-  batch, "what the record asks of this rung" became "what is asked".
+  asks of this rung", so that nobody need open the record. "The record" meant
+  there the plan of the batch, and not the project's notes. A remedy against
+  too much reading had become a limit on the work. The redesign of 8 October
+  dropped the half sentence on reading. When the prompts moved on 23 December
+  into role files, one text for each kind of agent in a batch, "what the record
+  asks of this rung" became "what is asked".
 
   "Where they differ, they hold" was typed on 8 October, first as "the brief
   holds", by the worker who designed the shorter prompts. No reason for it was
@@ -79,8 +80,9 @@ method: >-
   more, less or something else, or is there no word of his under it?" If a
   document stood between, the worker had to show the step at which the meaning
   changed. The first sentence was bent, and under the second there was nothing
-  to bend. The search took a strong model twelve minutes. A command built the
-  next day, `workbench.py --origin 'WORDS'`, gives such a chain in seconds.
+  to bend. The search took a strong model twelve minutes. A command of the
+  coordinator's skill, built the next day, `workbench.py --origin 'WORDS'`,
+  gives such a chain in seconds.
 
   3. What may go? Each of the 70 paragraphs that a rung's worker or its skeptic
   gets in every batch was set beside the fault that had brought it in, and
@@ -93,14 +95,15 @@ done: >-
   On 31 December the curator had no capacity for the details and told the
   coordinator to settle the open points from the curator's own words, by
   sharpening principles and without if-then rules. The sentences that rank a
-  prompt above the skill went, and a third one with them, in the role file of
-  the gate. In their place the skill says once that no brief stands above it. A
-  brief can ask for less if it names the rule, the reason and who does that
-  work instead. One that goes against a rule and gives no reason holds a
-  mistake: the worker does what the rule is for and says so in its report. The
-  five contradictions were settled in the same pass, since without the ranking
-  a worker would have had no rule for them. Three fresh readers read the texts,
-  and their flags were mended.
+  prompt above the skill went, and with them a third one in the role file for
+  the gate, the full run of the tests before a landing: "Where the two differ,
+  this file holds." In their place the skill says once that no brief stands
+  above it. A brief can ask for less if it names the rule, the reason and who
+  does that work instead. One that goes against a rule and gives no reason
+  holds a mistake: the worker does what the rule is for and says so in its
+  report. The five contradictions were settled in the same pass, since without
+  the ranking a worker would have had no rule for them. Three fresh readers
+  read the texts, and their flags were mended.
 not_taken: >-
   To cut the long prompts down at once, since they had answered real faults
   which could come back. That is why each paragraph was set beside its fault.

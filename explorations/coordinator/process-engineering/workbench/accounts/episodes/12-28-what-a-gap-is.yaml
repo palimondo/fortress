@@ -47,13 +47,13 @@ method: >-
   part. Then the texts of the day are laid against it, place by place. That
   gave the list of eight.
 
-  4. The coordinator gave all of the list but the rows on what works to one
-  worker, the skill writer. These were restorations of what the curator had
-  ordered, and so waited for no yes. The task was to look first why a rule was
-  missing, and to go by the messages and not by the report's retelling. The
-  definition stands once, in `records.md`, and the other places point there.
-  The file with the skill's sources names the messages for each part, and says
-  that the wording is not the curator's.
+  4. The coordinator gave seven of the eight places to one worker, the skill
+  writer, and kept the eighth, the rows on what works, for itself. These were
+  restorations of what the curator had ordered, and so waited for no yes. The
+  task was to look first why a rule was missing, and to go by the messages and
+  not by the report's retelling. The definition stands once, in `records.md`,
+  and the other places point there. The file with the skill's sources names the
+  messages for each part, and says that the wording is not the curator's.
 
   5. A fresh reader read the changed texts. The curator got the definition word
   for word, with the request to name any sentence that was not meant so.
@@ -76,27 +76,27 @@ done: >-
 
   At the curator's order the rows on what works were closed, after 109 of their
   old programs had been run again. Two of the 129 stayed open, since each held
-  a question. The status for such rows is gone, and the tool refuses it, so
-  that none can come in. This last step went beyond the order, by the choice of
-  the coordinator's side.
+  a question. The status that marked such a row, `POSITIVE-VERIFIED`, is gone
+  from the rules, and the tool refuses it, so that none can come in. This last
+  step went beyond the order, by the choice of the coordinator's side.
 
-  On 29 December the curator read the definition and found a hole. It went on
-  to say that a gap gets a row unless it is repaired at once, and it said
-  nothing of a test. So a small fault that is mended in passing could come back
-  unseen. The instructions for a batch's workers had asked for a test only if
-  the worker did not mend the gap. Now each gap that a program can show leaves
-  this program in the suite for good, and the worker sees it fail before the
-  repair.
+  On 29 December the curator read the definition and found a hole. After the
+  sentences that stand here under `definition` it said "Each gap that the work
+  meets and a run shows gets a row, unless it is repaired at once", and nothing
+  of a test. So a small fault that is mended in passing could come back unseen.
+  The instructions for a batch's workers had asked for a test only if the
+  worker did not mend the gap. Now each gap that a program can show leaves this
+  program in the suite for good, and the worker sees it fail before the repair.
 worked: >-
   The curator read the definition in the chat, and it was there that the
   missing test was seen, after a fresh reader had passed the text. Whether
   workers follow the new rules nobody could see, since no batch ran in these
   days.
 open: >-
-  The commits name what the review of the next batch has to count: whether each
-  defect left for later has its row, whether the open rows and the unplanned
-  defects are accounted for, and whether each repair made in passing left a
-  test that had failed first.
+  The messages of the commits `af119126ac` and `74bf564037` name what the
+  review of the next batch has to count: whether each defect left for later has
+  its row, whether the open rows and the unplanned defects are accounted for,
+  and whether each repair made in passing left a test that had failed first.
 
   The curator's decision (P-180) speaks of the rows that cite an edited file,
   and the new text of those whose fault lies in it. The curator had been told
@@ -106,7 +106,7 @@ from:
   wrong: 25febdcd-ca4e.3 2a5d8ef7-bffb.2,3,4,7
   why: 2a5d8ef7-bffb.1
   method: >-
-    edb167b4-064d.1,5 f1a1b120-65a6.1,2 2a5d8ef7-bffb.5,6 1ba746ec-cdde.1,2,4
+    edb167b4-064d.1,5 f1a1b120-65a6.1,2 2a5d8ef7-bffb.5,6,7 1ba746ec-cdde.1,2,4
   definition: 1ba746ec-cdde.3
   done: >-
     1ba746ec-cdde.5,6 94df3e10-4eee.1 aa51b9fb-69a1.1,2,4 4a814875-fdac.1
@@ -115,7 +115,8 @@ from:
   open: 1ba746ec-cdde.8,9 b9b5cc94-baeb.6
 commits: >-
   ff545eb811 the ledger by the curator's words, 34dca5443f the 127 rows,
-  bdc9ec3713 the status refused, 10beef906f the test of a repaired gap
+  bdc9ec3713 the status refused, 10beef906f the test of a repaired gap,
+  af119126ac 74bf564037 what to count
 workers: >-
   a7c59cef470d77670 how the ledger came about, a885e5dabc25e7dc0 the texts,
   a83c77912588ec8c0 the rows on what works, a1331be6f2c9711fb the test of a

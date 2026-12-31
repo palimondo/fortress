@@ -6,17 +6,17 @@ episode: >-
   waited two days for the curator to confirm how it was understood
 when: 2026-12-29 to 2026-12-31
 matter: >-
-  Both skills had been rewritten as principles on 25 December, and on the 23rd
-  the batch's role files, the texts that tell each kind of agent in a batch its
-  job. On 28 December two losses had come to light by accident: the order to
-  read `records.md` before the record is used, and the order to mend the open
-  rows of the gap ledger in the edited files. The second, as was found on the
-  30th, had never stood in the rewritten texts. On the 29th the curator said
-  that the rewrite had been meant to clear away a tangle of rules, and not to
-  strike essential parts of how work is done here. The order: check which parts
-  of the process were dropped, and restore them, written as motivation and
-  process and not as "if this, then that". The coordinator was to say the order
-  back first.
+  Both skills, the coordinator's and the workers' `fortress-repo`, had been
+  rewritten as principles on 25 December, and on the 23rd the batch's role
+  files, the texts that tell each kind of agent in a batch its job. On 28
+  December two losses had come to light by accident: the order to read
+  `records.md` before the record is used, and the order to mend the open rows
+  of the gap ledger in the edited files. The second, as was found on the 30th,
+  had never stood in the rewritten texts. On the 29th the curator said that the
+  rewrite had been meant to clear away a tangle of rules, and not to strike
+  essential parts of how work is done here. The order: check which parts of the
+  process were dropped, and restore them, written as motivation and process and
+  not as "if this, then that". The coordinator was to say the order back first.
 wrong: >-
   An earlier restoring had failed. On 25 December eight lost rules had come
   back within the hour as extra clauses. The curator called that spaghetti code
@@ -47,8 +47,15 @@ method: >-
   conversation, first looked up which eight rules were meant and what had
   become of each. The curator remembered having reverted something and then
   taken that back, and it turned out that this had decided none of them. Four
-  rules were settled. For the other four the copy said in plain words what each
-  was for and what does its work today.
+  rules were settled: the curator hears what the stop button has hit, and hears
+  of a lowered effort before the go; every worker is told what a report holds;
+  and nothing is deleted unasked that is the curator's to decide. The other
+  four were those that stood in no text: no worker watches its own token spend;
+  an update of a document does not grow by what the curator did not ask for;
+  the coordinator saves a report that a worker could not write to a file; and a
+  second coordinating session runs no batch and leaves the order of the plan
+  alone. For each of these the copy said in plain words what it was for and
+  what does its work today.
 
   2. The curator then handed it over whole: settle it from the curator's words,
   and let the guiding principle be to sharpen a principle and not to add rules.
@@ -56,9 +63,9 @@ method: >-
   section and hold each principle against the curator's own orders, not against
   the text before it. "Where something of his is missing, ask which principle
   it is a case of, and sharpen that one until a reader would act so in this
-  case and in the next that nobody foresaw." No clause for one case, no
-  exception with a number, nothing said twice, and no longer than today in sum,
-  so what a sharpened sentence covers goes.
+  case and in the next that nobody foresaw." No clause for one case, nothing
+  said twice, and the texts in sum no longer than before: an old sentence that
+  a sharpened one covers is struck.
 
   3. The orders came from the marks in the talk that readers had set on the
   curator's messages, and from the studies on lost orders of the same week, and
@@ -69,17 +76,21 @@ method: >-
   stayed as it was and was named.
 
   5. Only the nine places that change who decides, or how the curator is asked
-  and told, went into a short file, old beside new, for a later look.
+  and told, went into a short file, old beside new, for a later look:
+  `next-steps-2026-12-31/skills-settled.md` in
+  `explorations/coordinator/process-engineering/`.
 done: >-
-  An example of the way. The lost rule said that a second coordinating session
-  runs no batch and leaves the order of the plan alone. In its place the
-  opening of the coordinator's skill now says: "One session decides, and all
-  the others hand their work to it", since two that decide would act on two
-  pictures. That covers copies of the coordinator, workers and sessions that
-  make prototypes. The rule that no worker watches its own token spend became a
-  sentence on whose job the watching is. The rule that an update of a document
-  does not grow by what the curator did not ask for became: the job is the
-  change that was asked for, and all the rest stays as the curator knows it.
+  The four rules that stood in no text each follow from a principle now. In
+  place of the one on a second session the opening of the coordinator's skill
+  now says: "One session decides, and all the others hand their work to it",
+  since two that decide would act on two pictures. That covers copies of the
+  coordinator, workers and sessions that make prototypes. The rule that no
+  worker watches its own token spend became a sentence on whose job the
+  watching is. The rule that an update of a document does not grow by what the
+  curator did not ask for became: the job is the change that was asked for, and
+  all the rest stays as the curator knows it. A report that stands only in a
+  message the coordinator puts into a file, since what lies only with the
+  coordinator is lost.
 
   In the same pass the sentences that ranked a prompt above the skill went. The
   brief for the review after a batch got a point that the curator had ordered
@@ -88,11 +99,11 @@ done: >-
   settled, and the pages say so at their head.
 worked: >-
   Both skills and the role files together ended no longer than before, apart
-  from a passage on a tool that had just come in, a list of what each batch had
-  changed. The curator had to read nothing before it landed. Whether somebody
-  acts by a sharpened principle where the old rule would have told them to,
-  nobody had seen. The words that were mended after the cold read had no second
-  reader.
+  from a passage on `batches`, a tool that had just come in and lists what each
+  batch changed. The curator had to read nothing before it landed. Whether
+  somebody acts by a sharpened principle where the old rule would have told
+  them to, nobody had seen. The words that were mended after the cold read had
+  no second reader.
 open: >-
   Three questions that the curator's words do not settle: whether a changed
   prompt needs a yes or only has to be visible, whether a worker may leave a

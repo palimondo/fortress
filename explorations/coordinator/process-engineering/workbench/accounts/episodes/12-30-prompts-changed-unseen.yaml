@@ -12,26 +12,29 @@ matter: >-
   curator's process. That meant above all the climb batch, the record landing,
   which brings the project's notes in line after a batch, and the clarity
   workflow, which rewrites these notes so that a newcomer can follow them. The
-  curator ordered an analysis and a report first.
+  curator ordered an analysis and a report first. The report is
+  `prompt-layers-2026-12-30/REPORT.md` in
+  `explorations/coordinator/process-engineering/`.
 wrong: >-
   Several texts had changed, and no message was found that told the curator.
-  Two things left the plan of climb batch 43 in the night to 23 December. The
-  coordinator had asked its planner for a much shorter one, and the first draft
-  no longer had the reading list of each rung, that is the numbers of the
+  Two things were dropped from the plan of climb batch 43 in the night to 23
+  December. One was the reading list of each rung, that is the numbers of the
   facts, decisions and gaps that its worker reads first. It had stood in the
-  plans of climb batches 27 to 42, with a reason for each entry. When the
-  curator then asked for a smaller batch, the line went by which each rung
-  reports the open gaps that it leaves. Two sentences that put a prompt above
-  the skill had been in use since October. One web page had shown the curator
-  the role files of the batch, as they stood on 23 December. 32 commits had
-  changed them since, and no page showed that. The briefs that the coordinator
-  types for a planner and for the reviews, 3K to 4K characters each, stood in
-  no file.
+  plans of climb batches 27 to 42, with a reason for each entry. The
+  coordinator had asked the planner for a much shorter plan, and the first
+  draft no longer had the list. The other was the line that asked each rung to
+  report the open gaps that it leaves. It was dropped when the curator then
+  asked for a smaller batch. Two sentences that put a prompt above the skill
+  had been in use since October. One web page had shown the curator the role
+  files of the batch, the texts that tell each kind of agent in it its job, as
+  they stood on 23 December. 32 commits had changed them since, and no page
+  showed that. The briefs that the coordinator types for a planner and for the
+  reviews, 3K to 4K characters each, stood in no file.
 
   The coordinator did not know the state itself. It told the curator that an
   old reading list can only be found in git. That was wrong: since the end of
   September nearly every batch has a file of its own for the lists,
-  `compile-ladder/plan-N/manifest/listsN.py`.
+  `explorations/compile-ladder/plan-N/manifest/listsN.py`.
 why: >-
   Lying in files did not help by itself. The workflows in use had 285K
   characters of standing text in files and only 27K in scripts. The batch's own
@@ -44,10 +47,10 @@ why: >-
   rule was lost in this way. And the same thing stands in several texts, which
   drift apart. That a worker runs no whole test suite stood in five places.
   When the rule was put back into the skill on 22 December, the script of the
-  running batch still asked for whole suites, and four skeptics had started by
-  it. The programs that put the prompts together and check them are copied for
-  each plan, 43 copies of each so far, so a line lives on only as long as
-  somebody copies it.
+  running batch still asked for whole suites, and four skeptics, the agents
+  that attack a rung's change after its worker, had started by it. The programs
+  that put the prompts together and check them are copied for each plan, 43
+  copies of each so far, so a line lives on only as long as somebody copies it.
 method: >-
   1. For each workflow every text that tells an agent what to do was listed
   with its place, its size, who may change it and who sees a change.
@@ -67,14 +70,14 @@ method: >-
   of the files that an agent has to read, and the form of a result.
 test: >-
   The report proposed a comparison before each launch. Its author had tried it
-  with a script, `told-diff.py`. The script puts together what each worker will
-  get from all layers, holds it against the batch before, and picks from the
-  difference the sentences that forbid, limit, rank one text above another or
-  name a decision. This short list goes into the message that asks for the
-  curator's go. It was tried on 58 past runs, climb batches 9 to 46. At three
-  moments in that time a text was known to have changed unseen, on 8 October,
-  with climb batch 43 and on 23 December. Each time the short list showed the
-  sentences in question, four in all.
+  with a script, `told-diff.py` in the report's folder `evidence/`. The script
+  puts together what each worker will get from all layers, holds it against the
+  batch before, and picks from the difference the sentences that forbid, limit,
+  rank one text above another or name a decision. This short list goes into the
+  message that asks for the curator's go. It was tried on 58 past runs, climb
+  batches 9 to 46. At three moments in that time a text was known to have
+  changed unseen, on 8 October, with climb batch 43 and on 23 December. Each
+  time the short list showed the sentences in question, four in all.
 
   A second reader found that the trial proves little. Whoever built the filter
   had known the four sentences and put their own words into it. With general
@@ -101,6 +104,8 @@ open: >-
   files that can be read and shared between workflows, while small workflows
   for one use stay as they are. The coordinator had said the order back, with
   the limit that the texts first move word for word, and waited for the yes.
+  None had come, nothing had been moved, and the move was put off behind the
+  work that was running.
 
   Whether a changed prompt needs the curator's yes or only has to be visible is
   open: on 19 December the curator had called the change of these prompts fully
@@ -117,6 +122,7 @@ from:
   open: >-
     1dd3c67f-11e1.4 f933eb72-e13d.3 5d99a077-0a69.10,11,15,17
     6c3ab1aa-e02e.2,3,12 ac255df2-8712.1,7 9e4695bd-067e.4 36368c81-6b2b.4
+    16aeb427-f1d4.7
 commits: >-
   b81a4e33d7 the plan of climb batch 43, 43105fe553 the report, 6b7f7f21f9 the
   reading lists, 47215da2ed the report corrected, d431442f39 the rule in the

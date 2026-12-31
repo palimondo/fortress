@@ -33,21 +33,23 @@ why: >-
   what gets filed. That this rule "alone keeps the ledger growing" was the
   coordinator's addition, without evidence.
 
-  The skill. Only the main page of a skill loads by itself, and an agent opens
-  a part only if that page or its brief sends it there. Until 25 December the
-  main page said "Every task needs `records.md`, for its queries and its
-  report". The rewrite of that day dropped the sentence. The loss was noticed
-  the same day, noted as one to repair, and not repaired. The curator suspected
-  this, and a copy of the coordinator, a worker that starts with its whole
-  conversation, counted over the transcripts, for workers whose brief did not
-  name the part: 135 of 221 had opened it before the rewrite, and 25 of 55
-  since. Of those that used the ledger it was 129 of 173, and 22 of 42. Of
-  eleven parts that were counted only this one fell clearly. The old sentence
-  was no guarantee either: before the rewrite 39 percent had not opened the
-  part.
+  The skill. Only the main page of a skill, its `SKILL.md`, loads by itself,
+  and an agent opens a part only if that page or its brief sends it there.
+  Until 25 December the main page said "Every task needs `records.md`, for its
+  queries and its report". The rewrite of that day dropped the sentence. The
+  loss was noticed the same day, noted as one to repair, and not repaired. The
+  curator suspected this, and a copy of the coordinator, a worker that starts
+  with its whole conversation, counted over the transcripts, for workers whose
+  brief did not name the part: 135 of 221 had opened it before the rewrite, and
+  25 of 55 since. Of those that used the ledger it was 129 of 173, and 22 of
+  42. Of eleven parts that were counted only this one fell clearly. The old
+  sentence was no guarantee either: before the rewrite 39 percent had not
+  opened the part.
 method: >-
-  1. At the curator's word all that followed from the review was undone in git,
-  the right points too, and the plan stood at its first version again.
+  1. The curator ordered what had been changed after the review undone, and the
+  review done again with the rules read. So the plan was put back to its first
+  version in git. Points that were right went too, since they had been built on
+  that review.
 
   2. Fable reviewed that first version a second time. The new brief gave the
   order of reading: first `records.md`, the part on how a defect is recorded,
@@ -78,15 +80,17 @@ worked: >-
   If the new sentence in the skill sends more workers to the part, nobody had
   seen yet.
 open: >-
-  To be counted after the next batch: at least 75 percent of the agents that
-  use the ledger should open `records.md`.
+  To be counted after the next batch: of the agents that use the ledger without
+  a word on `records.md` in their brief, at least 75 percent should open it, as
+  many as before the rewrite (129 of 173). If fewer do, the new sentence has
+  not helped, and their briefs are to name the part.
 from:
   matter: b4654ac0-e4b9.1,5 ade25df8-4ef1.1 f0e4af63-787d.1 1961366d-f5e6.1
   wrong: 25febdcd-ca4e.1 dd473f39-aa6f.1
   why: >-
     dd473f39-aa6f.2,3 194eb9fb-6208.1,2 739a885a-bce2.3,4 24b9e1c2-1db2.6
     47c64684-033d.1,2,3,4
-  method: 739a885a-bce2.1,2 24b9e1c2-1db2.1,3,4,8,9,10 a7d85fe0-8f04.1,8
+  method: 739a885a-bce2.1,2 24b9e1c2-1db2.1,2,3,4,8,9,10 a7d85fe0-8f04.1,8
   done: 47c64684-033d.5 194eb9fb-6208.3 1ba746ec-cdde.7
   worked: a7d85fe0-8f04.1,3
   open: 47c64684-033d.6

@@ -60,35 +60,40 @@ found: >-
   choice weighed and a second reader has checked it; what can be taken back,
   but a choice of weight has to be brought to the curator's attention; obvious
   errors; orders of the curator's that got lost; the record; the workers'
-  skill; the review after each batch; commits and pushes. Deletions too, within
-  limits: code of the original team only if its idea lives on in what replaced
-  it, an entry of the record only if it would change nothing for anybody, and
-  no branches, which the curator deletes.
+  skill; the review after each batch; commits and pushes, since everything is
+  public. Deletions too, within limits: code of the original team only if its
+  idea lives on in what replaced it, an entry of the record only if it would
+  change nothing for anybody, and no branches, which the curator deletes.
 
   Never said: from which size a run needs a permission, whether a changed
-  prompt needs a yes, and how long a question waits before the coordinator's
-  own choice takes effect.
+  prompt needs a yes, how long a question waits before the coordinator's own
+  choice takes effect, and, of what is published, who decides what the README
+  and the public web pages show.
 done: >-
   The curator had no capacity to review the corrections and told the
   coordinator to land them at once and to be shown them afterwards. All seven
-  landed within the hour, after two fresh readers. A line of microGPT no longer
-  waits: the curator sees the old line, the new one and the reason, and only
-  what reads worse or runs slower comes first. A conflict between sources that
-  leaves one answer is settled and reported. A new page or report needs no go.
-  A large run outside a batch waits for one. When the rungs of a batch are
-  chosen, the curator hears what it is for and why it has these. What goes
-  beyond the original team's specification counts as a matter of weight. What a
+  landed within the hour, after two fresh readers. A changed line of microGPT
+  no longer waits for the curator, who is shown the old line, the new one and
+  the reason afterwards. Only a change by which the program would read worse or
+  run slower is put to the curator before it is made. A conflict between
+  sources that leaves one answer is settled and reported. A new page or report
+  needs no go. A large run outside a batch waits for one. When the rungs of a
+  batch are chosen, the curator hears what it is for and why it has these. The
+  coordinator's skill lists what counts as a choice of weight, and what goes
+  beyond the original team's specification stands in that list now. What a
   workflow's agents are told goes into files beside its script. For the later
   look the old and the new words stand side by side in
-  `who-decides-what-old-and-new.md`.
+  `next-steps-2026-12-31/who-decides-what-old-and-new.md` in
+  `explorations/coordinator/process-engineering/`.
 worked: >-
   Asked by kinds the record gave an answer to nearly everything, where the
   general question had given a sentence. The coordinator had told the curator
   the same morning, from its skill, which decisions are the curator's, and by
   the worker's account two of the seven departures stood in that message too.
 open: >-
-  The three things that the curator has never said. The texts decide none of
-  them.
+  From which size a run needs a permission, whether a changed prompt needs a
+  yes, and how long a question waits. The curator has never said it, and the
+  texts decide none of the three.
 from:
   matter: 5fb96fd3-7963.12 03e68d48-e1e4.1,2
   wrong: 5fb96fd3-7963.8 821d339e-8331.1,2,3

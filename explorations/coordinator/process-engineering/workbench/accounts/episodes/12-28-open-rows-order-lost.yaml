@@ -58,18 +58,20 @@ why: >-
 
   The checks. The review by Fable, the largest model, did hold the plan of
   batch 37 against the curator's decisions, but as the coordinator had written
-  them down, and by the way out the ban passed as the order carried out. The
-  review after each landing asked whether the rungs had kept to the plan. For
-  batch 43 no Fable review was found.
+  them down, with the way out. The way out was half of the order in that
+  wording, and by this half the review judged that the ban carries the order
+  out and does not bend it. The review after each landing asked whether the
+  rungs had kept to the plan. For batch 43 no Fable review was found.
 method: >-
   How the right cause was found, in four minutes, by one copy of the
   coordinator, that is a worker that starts with the coordinator's whole
   conversation:
 
-  1. The share was split by batch, and by run where a batch had several. It
-  stood at 21, 10, 9 and 15 percent in the four runs of batch 42. Then it was
-  47 percent in batch 43, 69 and 65 in the two runs of 44, 50 in 45 and 32 in
-  46. So the jump lay between batches 42 and 43.
+  1. The share of the gaps that nobody had mentioned was split by batch, and by
+  run where a batch had several. It stood at 21, 10, 9 and 15 percent in the
+  four runs of batch 42. Then it was 47 percent in batch 43, 69 and 65 in the
+  two runs of 44, 50 in 45 and 32 in 46. So the jump lay between batches 42 and
+  43.
 
   2. Beside each batch went what its planner, workers and skeptics had been
   given: role files, plan and brief, each by commit and time against the
@@ -83,10 +85,10 @@ method: >-
   that half of them were no longer mentioned.
 
   Where the ban came from was searched by hand on 30 December, and that search
-  ended at the planner of batch 37. The next day a new command, `workbench.py
-  --origin 'WORDS'`, followed the sentence in seconds and went one step further
-  back, to the words in the coordinator's own brief from which the planner had
-  made it.
+  ended at the planner of batch 37. The next day a new command of the
+  coordinator's skill, `workbench.py --origin 'WORDS'`, followed the sentence
+  in seconds and went one step further back, to the words in the coordinator's
+  own brief from which the planner had made it.
 done: >-
   The order came into the role files on 28 December, before its way was
   understood. A worker mends the open rows whose fault lies in the files that
@@ -103,8 +105,9 @@ done: >-
   says why it stays. The review after a batch goes through the open rows whose
   fault lies in a method that the batch changed. It names each that somebody
   kept on purpose, with the reason. One that nobody looked at goes on the list
-  for the next batch, with who should have brought it to the rung. The curator
-  had ordered this on 29 December. The sentence that a rung's section is the
+  for the next batch, with who should have brought it to the rung. That the
+  review tells these two kinds apart, kept on purpose or not looked at, the
+  curator had ordered on 29 December. The sentence that a rung's section is the
   whole of what is asked was struck.
 worked: >-
   The line in the plans had an effect on what was written down, and hardly on

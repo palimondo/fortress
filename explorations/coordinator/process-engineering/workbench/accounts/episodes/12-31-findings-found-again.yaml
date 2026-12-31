@@ -30,8 +30,9 @@ wrong: >-
   as the result of a study, that a planner should hand each rung the open rows
   of its files. A review of 23 November had said that, and nobody had opened
   it. And three copies of the coordinator measured the prompts of 343 rungs to
-  see whether they stand above the skill, before anybody opened two maps of 19
-  December that said so.
+  see whether they stand above the skill, before anybody opened two surveys of
+  19 December, one of all processes and one of the rules on tests, that said
+  so.
 why: >-
   The rule was there. The coordinator's skill said the whole time to look first
   whether a thing is known. It spoke of what stands on record, and did not say
@@ -62,10 +63,11 @@ method: >-
   3. For each finding a few short searches were put to INDEX, as somebody would
   who does not know the report.
 done: >-
-  The list of the earlier studies, `workbench/STUDIES.md`, begins since that
-  day with the questions that one asks, such as how the work gets chosen or
-  what the workers are told. Under each stand the findings in a line and the
-  report. A study counts as finished only when its line stands there.
+  The list of the earlier studies, `workbench/STUDIES.md`, got a new first part
+  that day. It is ordered by the questions that one asks, such as how the work
+  gets chosen or what the workers are told, and under each stand the findings
+  in a line and the report. A study counts as finished only when its line
+  stands there.
 
   The coordinator's skill names the moments at which the past of the project's
   own work is asked: when the curator asks about it, before somebody is sent to
@@ -74,7 +76,9 @@ done: >-
   map of the conversation by its phases (`workbench/phases/map.py`), then the
   marks (`marks.py`), then the messages, and a search by words last. The way
   down through the conversation goes to a worker, with the found studies named
-  in the brief.
+  in the brief. The folder `workbench/` lies in
+  `explorations/coordinator/process-engineering/`, and `marks.py` in
+  `scripts/annotate/` of the coordinator's skill.
 
   The map was built the same morning. The annotations already held 2,212 chains
   of messages, each on one matter, and no command had ever shown them. A new
@@ -86,8 +90,8 @@ worked: >-
   The coordinator had put seven questions on the past to the curator, who
   answered that most of the answers were on file in the curator's own words.
   With the new map and the older marks a worker found an answer to each of the
-  seven in about 25 searches, only one of them by words. Before the map three
-  could have been answered and two in half.
+  seven in about 25 searches, only one of them by words. Before the map, three
+  of the seven could have been answered, two by half, and two not at all.
 
   The new text of the skill was tried on two questions. For each, one fresh
   session worked by the old text and one by the new. The two with the new text
@@ -98,10 +102,11 @@ worked: >-
   comparison of how good they are was not found. Whether the next round of such
   work finds less a second time nobody could see yet.
 open: >-
-  The commits say what to count at the next round: how many agents open the
-  list of studies or ask the marks before they search by words, against 14 and
-  3 of 55, and how many findings are made twice, against seven of nine. INDEX
-  still does not name the findings of a report.
+  The messages of the commits `665afb809b` and `b05e0fd6b2` say what to count
+  at the next round of such work: how many agents open the list of studies or
+  ask the marks before they search by words, against 14 and 3 of 55, and how
+  many findings are made twice, against seven of nine. INDEX still does not
+  name the findings of a report.
 from:
   matter: 27eff5cf-4f2c.1,5,6,7,8,9
   wrong: 2d4fe543-2360.1,2,4,5 e9732cad-390c.6,7
