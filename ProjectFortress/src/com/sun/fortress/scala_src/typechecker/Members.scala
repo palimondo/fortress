@@ -233,8 +233,10 @@ object Members {
    * their parameter types are the same).
    */
   final class Named(val provided: List[Declaration], val replaced: List[(Declaration, Declaration, Boolean)]) {
-    /** Whether a declaration of a lower type takes the arguments of d in its place. */
-    def isBehind(d: Declaration): Boolean = replaced.exists { case (_, p, equal) => equal && (p._1 eq d._1) }
+    /** Whether a declaration of a lower type takes the arguments of d in its place: one that the
+     *  type provides, or that itself is behind such a one. */
+    def isBehind(d: Declaration): Boolean = replaced.exists { case (o, p, equal) =>
+      equal && (p._1 eq d._1) && (provided.exists(_._1 eq o._1) || isBehind(o)) }
     /** The provided declarations that a call can run. */
     def running: List[Declaration] = provided.filterNot(isBehind)
   }
