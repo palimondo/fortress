@@ -1,7 +1,8 @@
-# The commits of the branch probe/test-tracks that turn.py takes, by rung, in the order in which they go.
+# The commits that turn.py takes, by rung, in the order in which they go: those of the branch probe/test-tracks, and
+# behind them its reader's, of wip/read-test-tracks (READER.md).
 start     d1bbbfa4ca
 G         e765f38b9d
-T         c963ab5822 bd019de8d7
-H         e4e761b280 63c7fb2c28
+T         c963ab5822 bd019de8d7 bb4250800d 5197f956e8 4f7367db1e 9d072604e7 6b4647ea04
+H         e4e761b280 63c7fb2c28 fdbcb9d840 fcea1d46a6 aad8c96c32 f00dfe8b36
 # The state on which the tracks ran, each once whole.
 verified  63c7fb2c28

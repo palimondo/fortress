@@ -6,13 +6,13 @@ The brief is `explorations/coordinator/probes-2026-12-31/test-tracks.md`; the de
 
 ## 1. What the branch brings
 
-Three rungs. Each lands without the next.
+Three rungs. Each lands without the next. The table names the commits of the probe; its reader added a few to T and H, and `commits.txt` has them all (READER.md).
 
 | rung | what is true after it | commits |
 |---|---|---|
 | G, the failures that are gone | 26 expected failures that the prelude alone causes are plain tests in `one_library_tests/` | `e765f38b9d`, tests only |
 | T, the tracks turn | the compiler, othercompiler and library tracks compile against the one library; `prelude_tests/`, with a track of its own, holds the 12 test files that need the prelude | `c963ab5822` tests, `bd019de8d7` code |
-| H, the harness reads what a test says | a key of a `.test` file that nothing reads is a failing test, a check of a step that the file does not ask for too; a program that `tests=` names by a path is run (R-1153, R-1560) | `e4e761b280` tests, `63c7fb2c28` code |
+| H, the harness reads what a test says | a key of a `.test` file that nothing reads is a failing test, a check of a step that the file does not ask for too; `compile_out_equals=`, which 266 files hold, is checked: the compile prints nothing; a program that `tests=` names by a path is run (R-1153, R-1560) | `e4e761b280` tests, `63c7fb2c28` code |
 
 H is no part of the design. The two rows' fault lies in `FileTests.java`, which T edits, so they were repaired with it.
 
@@ -26,13 +26,13 @@ In a built worktree of the later `main`, on a branch of its own. The script star
 
 It takes the commits of `commits.txt` by `git cherry-pick -x`, respells the test files that `main` has added or changed since `d1bbbfa4ca`, prints what it cannot decide, builds, and runs the tests that these files reach, in one JVM. For one rung: `turn.py take G`, then `T`, then `H`. For each test that fails it names one of four cases, and its head says what to do with each. For the commonest, a failure that is gone, `turn.py promote XXXname.test` does it.
 
-**Tried on three later trees.** On `origin/main` at `a01b4ecb08` all commits apply without a conflict, and no test file is new. On `origin/probe/members`, at `c9aba6ece8`, which adds or changes 32 test files of the four folders, they apply too, and `respell` finds nothing in them; its tests were not run. On a made-up `main` with ten new or changed test files, it stopped at the one line that both had changed (`library_tests/Integer.test`), went on after the usual `git cherry-pick --continue`, respelled `makeCharacter`, printed the lines with `JavaString`, and named the three tests that failed rightly: a name, a message, and one that `promote` then moved and that passed there.
+**Tried on three later trees.** On `origin/main` at `a01b4ecb08` all commits apply without a conflict, and no test file is new. On `origin/probe/members`, at `c9aba6ece8`, which adds or changes 32 test files of the four folders, they apply too, and `respell` finds nothing in them. The reader ran them against the one library, and those of `probe/dispatch`: all green (READER.md, "The script"). On a made-up `main` with ten new or changed test files, it stopped at the one line that both had changed (`library_tests/Integer.test`), went on after the usual `git cherry-pick --continue`, respelled `makeCharacter`, printed the lines with `JavaString`, and named the three tests that failed rightly: a name, a message, and one that `promote` then moved and that passed there.
 
 What a person does besides: `record.md` into the record.
 
 ## 3. What became of each test file
 
-`table.tsv` has a line for each file of the four folders at the start commit, with its new place, the test files that take it in, and their verdict in the tracks' runs. `turn.py table` wrote it, and stops if a file is not accounted for or if no test reaches one that a test reached before.
+`table.tsv` has a line for each file of the four folders at the start commit, as it is at `63c7fb2c28`, with its new place, the test files that take it in, and their verdict in the tracks' runs. `turn.py table` wrote it, and stops if a file is not accounted for or if no test reaches one that a test reached before.
 
 | what became of it | `.test` files | programs and apis |
 |---|---:|---:|
@@ -84,7 +84,7 @@ One after another, by their targets, on `63c7fb2c28`, beside three other workers
 | `testPrelude` | 17 | 0 | 50 | 13 |
 | `testOneLibrary` | 1,044 | 0 | 1,250 | 9 |
 
-Together 3,367 cases, against 3,293 in climb batch 46's gate, so `gate_compare` sees no fall of the sum.
+Together 3,367 cases, against 3,293 in climb batch 46's gate, so `gate_compare` sees no fall of the sum. But 56 of them are the one library's fourteen components, compiled once more in each of four tracks, so the sum would also hide the loss of 74 tests. What the batch's gate has to reach, counted from the `.test` files, are the numbers of this table, with 1,045 in `testOneLibrary` for the reader's test, and the batch's own new tests besides.
 
 **The expected failures.** `expected-failures.sh` ran each expected failure once on the final code: 3 cases against the prelude, 752 against the one library, 192 under walk, all as expected. So none is left to promote.
 
@@ -114,7 +114,7 @@ What each expected failure said on the start commit against the prelude was comp
 | `gate_compare` | batch 46's summary against one with a `fast-prelude` row and 14 cases fewer in the compiler track | the sum is compared, exit 0 |
 | `expected-failures.sh` | whole | section 5 |
 
-The reader ran two more, each on a small set (READER.md, "The tools"): the byte oracle and the tree check. **Not run after its change:** the class plan's `compare.sh`; its change is the two lists of programs, 6 and 2,101. Also not run: `testFast`, `testQuick`, `testUntil` and `testCruiseControl` as wholes.
+The reader ran the other three, each on a small set (READER.md, "The tools"): the byte oracle, the tree check and the class plan's `compare.sh`. **Not run:** `testFast`, `testQuick`, `testUntil` and `testCruiseControl` as wholes.
 
 ## 7. The time of testFast
 
@@ -159,7 +159,7 @@ Of the five tracks' 50 minutes, 27 are the 1,001 runs of programs and 13 are the
 
 **Open:** items 663, 667 and 692 are with the curator, as the brief says, and `prelude_tests/Shift.test` waits for the first. For the repair of R-144: `Compiled4`, the team's program, needs `(strToInt(args[0]))!` then.
 
-**Defects.** None new. The branch repairs two rows of the harness, and three test files that they had hidden (section 4).
+**Defects.** None new. R-1799, the checker's own workings on standard output, has a test now, `compiler_tests/XXX6an.test` and `XXX6m.test`: the team's keys there say that the compile prints nothing. The branch repairs two rows of the harness, and three test files that they had hidden (section 4).
 
 **Sentences of the specification made false.** None.
 
