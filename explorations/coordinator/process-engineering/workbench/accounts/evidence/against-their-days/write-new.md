@@ -25,7 +25,7 @@ An episode is some days in which the curator and the coordinator worked one topi
 - What is better seen by itself, such as a method in steps, a test, or a row of tries with their numbers, gets a field of its own after `course`, under the name that another episode gave to the like (`episode.py --list` shows them).
 - `from` gives for each field the points of the talk on which it rests, by their full IDs, such as `449d8d7d-2135.2` or `40232056-ea12.1,2`, with a space between them. `commits` and `workers` (agent IDs) have a few words each on what they were, `docs` the reports as paths below `explorations/`, `phases` the numbers of `map.py`, and `kind` one or two words from each of the lists `ABOUT` and `SORT` at the head of `episode.py`.
 
-A page or two is enough for most. What is dropped to be short is the move, and not the way.
+The curator hears it in five minutes, so all fields of text together have some 1,000 words, also where much happened. What goes first is what a report under `docs` holds and what would change nothing for somebody with the like work: the numbers beside the one that decided, the trials beside the one that taught something, what each of several workers did. What leads from one step to the next stays.
 
 **How to get there.** Read the days before you write, the talk and what lay under it.
 - `python3 /home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py N --episodes` shows what lies in phase N, and `map.py ID` the points of a chain of messages. `python3 /home/user/fortress/.claude/skills/coordinator/scripts/workbench.py FROM TO --who both` prints the talk of a stretch of time, and `ID -C 3` a message with its neighbours.
