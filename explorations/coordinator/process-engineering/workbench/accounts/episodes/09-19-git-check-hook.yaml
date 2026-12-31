@@ -1,29 +1,43 @@
 episode: The platform's reminder to commit, and how it was switched off
 when: 2026-09-19 to 2026-10-19
 matter: >-
-  The cloud platform puts a program of its own into the session, `~/.claude/stop-hook-git-check.sh`. It runs when a turn ends. If it
-  finds files not committed or commits not pushed, it tells the session to commit and push, and forces a further turn.
+  The cloud platform puts a program of its own into the session,
+  `~/.claude/stop-hook-git-check.sh`. It runs when a turn ends. If it finds
+  files not committed or commits not pushed, it tells the session to commit and
+  push, and forces a further turn.
 wrong: >-
-  While workers and batches run, such files and commits are normal, and to push them would put untested work on GitHub. The reminder
-  came 779 times from 8 September to 19 October, 114 times on one day, and each cost a turn. The coordinator explained in the talk
-  why it did not comply, until the curator ordered silence on 19 September; then it answered with a dot.
+  While workers and batches run, such files and commits are normal, and to push
+  them would put untested work on GitHub. The reminder came 779 times from 8
+  September to 19 October, 114 times on one day, and each cost a turn. The
+  coordinator explained in the talk why it did not comply, until the curator
+  ordered silence on 19 September; then it answered with a dot.
 why: >-
-  The script is the platform's, which writes it anew at each start of the session's process: about every 13 hours, and after each
-  restart of the machine. From 29 September it was emptied by hand and came back each time. The automatic permission check refused
-  to let the coordinator do this alone, so the curator put the session on manual approval for it seven times until 16 October.
+  The script is the platform's, which writes it anew at each start of the
+  session's process: about every 13 hours, and after each restart of the
+  machine. From 29 September it was emptied by hand and came back each time.
+  The automatic permission check refused to let the coordinator do this alone,
+  so the curator put the session on manual approval for it seven times until 16
+  October.
 done: >-
-  On 19 October the curator asked for a script, once more under manual approval. The hook `.claude/hooks/git-check-off.sh` runs at
-  each start and at the end of each turn, gives the platform's script an empty body and keeps the original beside it. The skill
-  `cloud-container` describes it in `references/hooks.md`.
+  On 19 October the curator asked for a script, once more under manual
+  approval. The hook `.claude/hooks/git-check-off.sh` runs at each start and at
+  the end of each turn, gives the platform's script an empty body and keeps the
+  original beside it. The skill `cloud-container` describes it in
+  `references/hooks.md`.
 worked: >-
-  Yes. The coordinator's transcripts from then to 31 December hold no such reminder.
+  Yes. The coordinator's transcripts from then to 31 December hold no such
+  reminder.
 open: >-
-  The platform's script of 31 December skips its check by itself while a worker or a workflow runs. So the switch may no longer be
-  needed.
+  The platform's script of 31 December skips its check by itself while a worker
+  or a workflow runs. So the switch may no longer be needed.
 from:
   matter: 2d6cfcc7-73e2.1
-  wrong: 7250ab52-4103.1 65870b0d-c302.1 1512a282-90af.1,2 27471c05-e42c.2 2d6cfcc7-73e2.1
-  why: 9bff78aa-f0a4.1,2 e71333e6-6dfc.1 010d4a42-4544.1 eb7e26aa-f791.2 5d14813e-86a4.2 4f008503-69f2.2
+  wrong: >-
+    7250ab52-4103.1 65870b0d-c302.1 1512a282-90af.1,2 27471c05-e42c.2
+    2d6cfcc7-73e2.1
+  why: >-
+    9bff78aa-f0a4.1,2 e71333e6-6dfc.1 010d4a42-4544.1 eb7e26aa-f791.2
+    5d14813e-86a4.2 4f008503-69f2.2
   done: cafb1de5-9197.2 f453aafe-6709.3 e98654d7-be8e.2 47dafc79-993d.2
   worked: 0199b33a-fe4b.2
 commits: 02ac0fb152 the hook

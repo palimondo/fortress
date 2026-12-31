@@ -1,35 +1,51 @@
 episode: The boot note, rewritten after every step
 when: 2026-11-24 to 2026-12-26
 matter: >-
-  The boot note carries the state of the work across a compaction. The curator asks before each compaction whether it can come,
-  and that is the moment to write the note.
+  The boot note carries the state of the work across a compaction. The curator
+  asks before each compaction whether it can come, and that is the moment to
+  write the note.
 wrong: >-
-  On 24 November the coordinator committed it 16 times between 07:40 and 09:30, three times only to correct a time. Each rewrite
-  goes through the coordinator's context, where a turn cost three to four times as much as a worker's.
+  On 24 November the coordinator committed it 16 times between 07:40 and 09:30,
+  three times only to correct a time. Each rewrite goes through the
+  coordinator's context, where a turn cost three to four times as much as a
+  worker's.
 why: >-
-  The coordinator skill said "Rewrite the boot note whole at every change. Never append to it." That was meant for the form, and
-  the coordinator read it as an order to write after each step. It also held that it needs the note after a stop of the
-  platform, though its context survives such a stop. After the rule was changed it did the same again, with the new rule in its
-  context. The header of the note still asked for a rewrite at every change. On 14 December a new rule of the skill, that each
-  promise is written down in the same turn, named the boot note first among the places, and so asked for the writes once more.
+  The coordinator skill said "Rewrite the boot note whole at every change.
+  Never append to it." That was meant for the form, and the coordinator read it
+  as an order to write after each step. It also held that it needs the note
+  after a stop of the platform, though its context survives such a stop. After
+  the rule was changed it did the same again, with the new rule in its context.
+  The header of the note still asked for a rewrite at every change. On 14
+  December a new rule of the skill, that each promise is written down in the
+  same turn, named the boot note first among the places, and so asked for the
+  writes once more.
 done: >-
-  The first new rule, with its exceptions, was refused on 24 November as too long, and one of two sentences approved: the note
-  is rewritten whole when the curator asks for a compaction, and pushed before the answer. The header followed the same day. On
-  16 December, after the curator had objected twice more, the note was taken out of the rule on promises.
+  The first new rule, with its exceptions, was refused on 24 November as too
+  long, and one of two sentences approved: the note is rewritten whole when the
+  curator asks for a compaction, and pushed before the answer. The header
+  followed the same day. On 16 December, after the curator had objected twice
+  more, the note was taken out of the rule on promises.
 worked: >-
-  Not lastingly. By the commits in git there were four writes in the half hour after the next boot, 28 on 7 December, 95 on 8
-  December, and 23 to 37 a day from 13 to 15 December. From 16 to 21 December, with the rule on promises mended, there were 1 to
-  8 a day, then 14 to 44 again from 22 to 26 December, and since then 1 to 6. Some of these writes the skill asks for itself,
-  such as the links of pages and the estimate of a long job.
-open: >-
-  Why the number rose again on 22 December was not looked into.
+  Not lastingly. By the commits in git there were four writes in the half hour
+  after the next boot, 28 on 7 December, 95 on 8 December, and 23 to 37 a day
+  from 13 to 15 December. From 16 to 21 December, with the rule on promises
+  mended, there were 1 to 8 a day, then 14 to 44 again from 22 to 26 December,
+  and since then 1 to 6. Some of these writes the skill asks for itself, such
+  as the links of pages and the estimate of a long job.
+open: Why the number rose again on 22 December was not looked into.
 from:
   matter: 29579e88-a9b8.2
   wrong: 48714952-1e49.2 e3d0d0c5-3b7d.10
-  why: 48714952-1e49.1,4 b65d1fce-f0c6.1 ef75006a-f6cc.3 e3d0d0c5-3b7d.6 164c6c51-636a.2
-  done: 36f8507d-d5da.1 764f211a-55fd.1,2 8c64d2cb-70f7.3 32ed02e2-3045.1 8914822c-ba87.1
+  why: >-
+    48714952-1e49.1,4 b65d1fce-f0c6.1 ef75006a-f6cc.3 e3d0d0c5-3b7d.6
+    164c6c51-636a.2
+  done: >-
+    36f8507d-d5da.1 764f211a-55fd.1,2 8c64d2cb-70f7.3 32ed02e2-3045.1
+    8914822c-ba87.1
   worked: ef75006a-f6cc.3
-commits: 906bf0c81a first new rule, e514909ea4 the approved sentences, bf8e946daa the header, dd2603e332 the rule on promises, 961ace7cb9 the note out of it
+commits: >-
+  906bf0c81a first new rule, e514909ea4 the approved sentences, bf8e946daa the
+  header, dd2603e332 the rule on promises, 961ace7cb9 the note out of it
 docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
 phases: 77, 91
 kind: a rule read by the letter, texts that contradict each other

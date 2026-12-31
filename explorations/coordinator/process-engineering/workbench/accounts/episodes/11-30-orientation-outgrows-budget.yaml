@@ -1,35 +1,57 @@
-episode: The part of the worker skill that every worker reads whole outgrows its budget
+episode: >-
+  The part of the worker skill that every worker reads whole outgrows its
+  budget
 when: 2026-11-30 to 2026-12-31
 matter: >-
-  The orientation, `revival-changes.md` in the worker skill, tells where revived Fortress differs from what a model expects.
-  Nearly every worker reads it whole. A reviewer had set a target of 8K to 12K characters for it in October, and on 30 November
-  the curator decided that it stays small and guarded against growth.
+  The orientation, `revival-changes.md` in the worker skill, tells where
+  revived Fortress differs from what a model expects. Nearly every worker reads
+  it whole. A reviewer had set a target of 8K to 12K characters for it in
+  October, and on 30 November the curator decided that it stays small and
+  guarded against growth.
 wrong: >-
-  It had grown from 15.8K to 34.5K characters in five weeks. By a sentence count 23 percent described defects and the way around
-  them, with 41 open rows of the gap ledger. About 9.6K served one area only, such as the checker. Five passages were false.
+  It had grown from 15.8K to 34.5K characters in five weeks. By a sentence
+  count 23 percent described defects and the way around them, with 41 open rows
+  of the gap ledger. About 9.6K served one area only, such as the checker. Five
+  passages were false.
 why: >-
-  The update after a landing did what its briefs said. A workaround passed the test for admission, since the worker who had met
-  the defect counted as the proof. The update could write only this one part, so a correction for one area had no other place.
-  New facts were tested, but not whether a passage already in it is still needed, and a closed ledger row was no input. The
-  target stood in the brief of the one-time consolidation, and nothing held an update for its size. The coordinator's first
-  proposal was a limit of 12K alone, which treats none of these causes, and the curator refused it as not thought through.
+  The update after a landing did what its briefs said. A workaround passed the
+  test for admission, since the worker who had met the defect counted as the
+  proof. The update could write only this one part, so a correction for one
+  area had no other place. New facts were tested, but not whether a passage
+  already in it is still needed, and a closed ledger row was no input. The
+  target stood in the brief of the one-time consolidation, and nothing held an
+  update for its size. The coordinator's first proposal was a limit of 12K
+  alone, which treats none of these causes, and the curator refused it as not
+  thought through.
 done: >-
-  Agreed on 1 December: a correction enters only if it concerns all areas, one for a single area goes into the part for that
-  area, and a defect into the ledger, with one line of warning where it fails silently. A passage that rests on a closed row
-  goes at the next landing. The size becomes an alarm, whose value is set after a consolidation. A test with six Opus readers
-  for each passage was refused for its price. The consolidation of 7 December brought the orientation from 34.2K to 17.6K.
+  Agreed on 1 December: a correction enters only if it concerns all areas, one
+  for a single area goes into the part for that area, and a defect into the
+  ledger, with one line of warning where it fails silently. A passage that
+  rests on a closed row goes at the next landing. The size becomes an alarm,
+  whose value is set after a consolidation. A test with six Opus readers for
+  each passage was refused for its price. The consolidation of 7 December
+  brought the orientation from 34.2K to 17.6K.
 worked: >-
-  The size did not hold. It grew more slowly than before, but at nearly each landing, to 24.2K on 24 December. By a study of the
-  next day the update of this one part takes 48 of the 146 minutes of a landing and 27 percent of its cost.
+  The size did not hold. It grew more slowly than before, but at nearly each
+  landing, to 24.2K on 24 December. By a study of the next day the update of
+  this one part takes 48 of the 146 minutes of a landing and 27 percent of its
+  cost.
 open: >-
-  The value for the alarm was never set, and no script measures the size. The held list names the decision of 30 November as not
-  met, and owes a second consolidation.
+  The value for the alarm was never set, and no script measures the size. The
+  held list names the decision of 30 November as not met, and owes a second
+  consolidation.
 from:
   matter: 613622e9-93a7.2,4 267e4a70-2414.4 fc3e1b46-38ae.1,3
   wrong: 813f3c50-3021.2,4,13
   why: f14ad248-d73b.11,12,13,14 798463b2-2794.2 0895175b-3cc4.1
-  done: f14ad248-d73b.15 b247175e-0d65.2,3,5,6 d98ab605-56e9.1 efddfaad-e61d.4 de701052-fdb0.2
-commits: a97c2762ae admission by area, 42a8627827 consolidation, c1b5926e02 its cold read
-docs: coordinator/process-engineering/orientation-growth-2026-11-30.md, coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+  done: >-
+    f14ad248-d73b.15 b247175e-0d65.2,3,5,6 d98ab605-56e9.1 efddfaad-e61d.4
+    de701052-fdb0.2
+commits: >-
+  a97c2762ae admission by area, 42a8627827 consolidation, c1b5926e02 its cold
+  read
+docs: >-
+  coordinator/process-engineering/orientation-growth-2026-11-30.md,
+  coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
 phases: 79, 80
 kind: a text that grows back, a limit that nothing enforces

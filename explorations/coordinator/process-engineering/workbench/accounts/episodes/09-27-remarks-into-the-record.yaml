@@ -1,35 +1,54 @@
-episode: The coordinator on Opus wrote each remark into the record, and the protocol became six principles
+episode: >-
+  The coordinator on Opus wrote each remark into the record, and the protocol
+  became six principles
 when: 2026-09-25 to 2026-10-13
 matter: >-
-  On 25 September the coordinator went from Fable to Opus 5.5, on trial. Protocol and record stayed the same. The curator found
-  Opus plainer to talk to, but more literal and with less judgement, and saw it first in the record.
+  On 25 September the coordinator went from Fable to Opus 5.5, on trial.
+  Protocol and record stayed the same. The curator found Opus plainer to talk
+  to, but more literal and with less judgement, and saw it first in the record.
 wrong: >-
-  In 26 hours Opus added 43 clauses of the sort "Corrected ..." beside wrong lines, against 10 by Fable in the ten days before. It
-  appended to the boot note 79 times, from 13 to 54 KB, and never wrote it anew. The remark that check-ins need no chat became a
-  dated decision, the correction of a misheard word an addition in brackets, and the curator was told of each such edit.
+  In 26 hours Opus added 43 clauses of the sort "Corrected ..." beside wrong
+  lines, against 10 by Fable in the ten days before. It appended to the boot
+  note 79 times, from 13 to 54 KB, and never wrote it anew. The remark that
+  check-ins need no chat became a dated decision, the correction of a misheard
+  word an addition in brackets, and the curator was told of each such edit.
 why: >-
-  Two instructions stood side by side: entries are never deleted, only added to (15 September), and the boot files hold a clean
-  current state (24 September). By Fable's comparison both models had both. Fable served the purpose, Opus followed the letter of
-  the first. The curator held that there were too many and too narrow rules. The comparison names the pace of 26 September, when
-  two batches landed, but does not weigh it.
+  Two instructions stood side by side: entries are never deleted, only added to
+  (15 September), and the boot files hold a clean current state (24 September).
+  By Fable's comparison both models had both. Fable served the purpose, Opus
+  followed the letter of the first. The curator held that there were too many
+  and too narrow rules. The comparison names the pace of 26 September, when two
+  batches landed, but does not weigh it.
 done: >-
-  Fable drafted a protocol of six principles and a few hard rules, 7 KB in place of 16. It opens with: follow the purpose of a
-  rule, not its wording. A wrong line is corrected in place. A remark changes the conduct and not the record. A go is written
-  nowhere. The boot note says what is in flight, and is written whole each time. The curator could not judge the text, and chose a
-  page to restart from over the coordinator's offer to try it on fresh workers with past cases.
+  Fable drafted a protocol of six principles and a few hard rules, 7 KB in
+  place of 16. It opens with: follow the purpose of a rule, not its wording. A
+  wrong line is corrected in place. A remark changes the conduct and not the
+  record. A go is written nowhere. The boot note says what is in flight, and is
+  written whole each time. The curator could not judge the text, and chose a
+  page to restart from over the coordinator's offer to try it on fresh workers
+  with past cases.
 worked: >-
-  Partly. A pass on 27 September took such clauses in FACTS from 18 to one. The curator called the trial of Opus a success on 11
-  October; its main aim had been plainer language. On 13 October the opposite fault came up: agreements had not reached the
-  record. That day the protocol went over into the `coordinator` skill. Reading by the letter came back: on 16 December the
-  coordinator, on Opus 5.5, wanted to leave swapped operators in the tests because of the rule against repairs in the compiler's
-  own library, whose purpose was another.
+  Partly. A pass on 27 September took such clauses in FACTS from 18 to one. The
+  curator called the trial of Opus a success on 11 October; its main aim had
+  been plainer language. On 13 October the opposite fault came up: agreements
+  had not reached the record. That day the protocol went over into the
+  `coordinator` skill. Reading by the letter came back: on 16 December the
+  coordinator, on Opus 5.5, wanted to leave swapped operators in the tests
+  because of the rule against repairs in the compiler's own library, whose
+  purpose was another.
 from:
   matter: ec06db23-2585.1 ec06db23-2585.3
   wrong: d21ed831-6b26.2 5c5f650b-4342.1 d79e8800-d272.1 3f5f3a3a-865d.5
   why: 3f5cd290-ba76.2 c97cd212-42d0.2 433ddfba-8f6d.4
-  done: e8a991a4-604c.1 db7d6477-c891.1 ef18497d-662d.1 5d4d317f-4b52.3 301105f0-f12c.1
-  worked: 4e8a0e16-7fc9.8 4e8a0e16-7fc9.9 51196cfd-8c29.1 74aafbfb-2529.4 dbe15dbc-a6d3.4
+  done: >-
+    e8a991a4-604c.1 db7d6477-c891.1 ef18497d-662d.1 5d4d317f-4b52.3
+    301105f0-f12c.1
+  worked: >-
+    4e8a0e16-7fc9.8 4e8a0e16-7fc9.9 51196cfd-8c29.1 74aafbfb-2529.4
+    dbe15dbc-a6d3.4
 commits: 9e7d12c753 the protocol, f0958b4db1 the clauses in FACTS
-docs: coordinator/postmortem-2026-09-27-record-keeping-REPORT.md, coordinator/record-keeping-proposal.md
+docs: >-
+  coordinator/postmortem-2026-09-27-record-keeping-REPORT.md,
+  coordinator/record-keeping-proposal.md
 phases: 26
 kind: rule followed by its letter, difference between models

@@ -9,7 +9,7 @@ An episode is one matter in the way the revival of Fortress is worked on: someth
 **The form is YAML,** as in `episodes/11-08-static-numerals.yaml`, which the curator approved:
 - `episode` names the matter so that a search finds it, `when` its days.
 - `matter`, `wrong`, `why`, `done`, `worked` and `open` hold the substance, in plain, literal sentences. They are there for what the episode has. A field for which it has nothing is left out. If a cause was looked for and not found, or named by one and doubted by another, `why` says that. If something needs a field of its own, it gets one.
-- `from` gives for each field the points of the conversation on which it rests, by their full ID: twelve digits, a dot and the number of the point, such as `449d8d7d-2135.2`. Several points of one message share its ID, as in `40232056-ea12.1,2`. The IDs stand in one line, with a space between them. A claim that rests on a report and not on the talk has the report under `docs`.
+- `from` gives for each field the points of the conversation on which it rests, by their full ID: twelve digits, a dot and the number of the point, such as `449d8d7d-2135.2`. Several points of one message share its ID, as in `40232056-ea12.1,2`. The IDs have a space between them. A claim that rests on a report and not on the talk has the report under `docs`.
 - `commits`, `docs` (paths below `explorations/`), `phases` (the numbers of `map.py`), and `kind`: what sort of matter it was, in a few plain words, so that a script can bring together the episodes of one sort. More than one is allowed, with commas.
 
 About 2,000 characters are enough for most, and 3,000 are the most. Say what one can say with certainty, and what a report concluded as its conclusion.
@@ -20,4 +20,4 @@ About 2,000 characters are enough for most, and 3,000 are the most. Say what one
 - Read the reports of the stretch, each by itself and whole, and look what became of the measures: in git, in later reviews, in the same trouble coming back. `workbench/STUDIES.md` begins with what was found on many of these matters.
 - If the stretch holds several matters, write a file for each. If a matter reaches beyond it, follow it.
 
-**Then check it:** `python3 .../accounts/check_episode.py FILE` says what is wrong with the form, the IDs, the commits and the paths. Write to `episodes/MM-DD-short-name.yaml`, by the day on which it began. Commit nothing.
+**Then let the script write it.** You type the fields as YAML into `episodes/MM-DD-short-name.yaml`, by the day on which the matter began, with lines of any length. `python3 .../accounts/episode.py FILE` writes the file anew with every line under 80 characters, since the curator reads it on a phone, and says what is wrong with the fields, the IDs, the commits and the paths. Run it after each change of the file. Commit nothing.
