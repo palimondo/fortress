@@ -1,0 +1,81 @@
+episode: >-
+  Rules loaded and still broken: with the rules on searching the record and on
+  reading the clock in its context, the coordinator measured anew what a report
+  held and wrote "an hour" for three minutes; more copies had not helped, so
+  each rule was put once and tied to the act before which it is needed
+when: 2026-10-12 to 2026-10-13
+matter: >-
+  Two rules of the coordinator's stood in several files each that are read at
+  every start: don't ask or measure again what the record holds, and read the
+  clock before writing a time. The second stood in seven places.
+wrong: >-
+  On 12 October the curator wanted to know how long the entries of FACTS and
+  POSITIONS are, by median, quartiles and outliers. The coordinator wrote a
+  script and measured. A report of two days before held the numbers. The
+  coordinator had read its line in INDEX, the list of all notes, three minutes
+  earlier, and its own boot note named the very section. Explaining this to the
+  curator, it wrote that it had read the line "an hour before". The curator had
+  the time looked up.
+
+  In the 18 hours after that the coordinator wrote nine more clock times from
+  feel, nearly all into its boot note, such as 02:45 when it was 02:41. Each
+  was put right within minutes, from the transcript, the commit or the clock.
+why: >-
+  By the coordinator's account the rule on the record asks whether a fact is on
+  file, and a list of wanted numbers did not look like that question. It looked
+  like an order to measure. For the time, a model has no feel. It takes the
+  amount of text between two events for the time between them, and a start with
+  much reading feels like an hour.
+
+  Four of the nine wrong times were written in the very command that read the
+  clock, so the text was finished before the clock had answered.
+
+  That the rules were not known was not the cause. The one on the clock stood
+  in four files that were in the context. A scout had traced on that day how
+  copies of such rules come about. Nine copies had been written after a
+  failure, and four of these nine repeated a rule that already stood in a file
+  read at each start.
+
+  A first explanation did not hold, that only Fable needs the rule on the
+  clock. It rested on an interview of both models about their habits, in which
+  Opus had named the clock and Fable had not. But that interview had been run
+  twice, and in the second run Fable had named it too. And all wrong times of
+  13 October were written by Opus.
+done: >-
+  No further copy was written. The new skill of the coordinator has each rule
+  once, in a form that says before which act it applies. Before asking the
+  curator anything, or measuring anything, search the record; so a wish for
+  numbers goes to the record first. Before writing any time, read the clock,
+  "in a call of its own". Take the time of a past event from the commit, the
+  transcript or the log. Place no event from feel, such as "yesterday". The
+  cases with their times went to the writer of the skill as the reason for the
+  rules.
+open: >-
+  Whether the new wording works. A fresh reader who started by the new skill
+  described the right steps, but the skill had not been in use. For the clock
+  there was reason to doubt it: the boot note had said since 6 October "Read
+  the clock before writing any time", and all ten wrong times, the "hour"
+  included, were written with this sentence in the context. New were only the
+  call of its own and the sources for past times.
+from:
+  matter: b06809a1-2552.5 c1eecf08-1441.1
+  wrong: >-
+    b54ec207-0063.2,3 d57038dc-f9b9.1,2 5144ca2a-b7fd.1,2 a94d86d0-e0f3.3
+    1367ff23-2441.1 90e02ef3-8013.1,2 e669384e-d298.5
+  why: a94d86d0-e0f3.2 d67a7bb2-abb4.1 c1eecf08-1441.1,2,3 b06809a1-2552.2
+  done: a94d86d0-e0f3.4 90e02ef3-8013.3 d67a7bb2-abb4.2
+  open: ec40a8cc-1b03.1 c1eecf08-1441.1,2
+commits: >-
+  45c6412258 5d93ab1225 the wrong times put right, 44972dd061 one that a
+  command wrote before the clock had answered, 7b434aae52 f6bc1aa753 the new
+  skill
+workers: >-
+  ae2692ef967693f90 the copies of the rules, a31368baf41291624 the plan with
+  the failures, ac10d07077cfb9726 the trial start
+docs: >-
+  coordinator/process-engineering/coordinator-shape.md,
+  coordinator/process-engineering/duplicated-rules-evidence.md,
+  coordinator/process-engineering/coordinator-rewrite-plan.md,
+  coordinator/baseline-interview/README.md
+phases: 47, 48
+kind: a rule that is loaded and not followed

@@ -1,0 +1,112 @@
+episode: >-
+  Boot note and held list, where "persist" writes to: what the session was
+  doing stood in five overlapping places, the boot note on line 7 of an old
+  post-mortem's file; the two got files of their own, BOOT.md and HELD.md, and
+  the log that had grown in a handover note was closed
+when: 2026-10-10 to 2026-10-13
+matter: >-
+  When the curator says "persist", the coordinator writes down what is in
+  flight, so that it can go on after a compaction or in a new container. The
+  curator no longer knew where that goes, and wanted a home for such light
+  things, apart from the heavy record of what the project knows.
+wrong: >-
+  The state of the work stood in five places. The boot note was one line of 9K
+  characters in a file of the post-mortem of September. The held list, the
+  curator's remarks that wait for an answer, was the rest of that file, 26K.
+  The first section of a handover note had 41K, of which 27K told of landed
+  batches that the batches' own records told as well. The other two were the
+  review queue, the list of all that waits for the curator's review, with 99K,
+  and PLAN with 467K, whose own section on the state of the work was two weeks
+  old. The README and the coordinator's skill disagreed on whether the held
+  list is read at a start.
+why: >-
+  Each place had arisen for one occasion and stayed. The note and the list were
+  written on 20 September to get over one compaction, in the folder of what was
+  going on that day. The handover's section was the one text on the state of
+  things that each landing added to. None of them had ever been chosen as the
+  home of this kind of text.
+method: >-
+  1. Sort by how often a thing changes, not by its subject. What the project
+  knows changes at a landing or a decision, and is read whole. What the session
+  is doing changes every hour, fits into one small file, and is written anew
+  each time, never added to. Fable and Opus, interviewed that morning on their
+  habits, had both described such a file as what they would keep by themselves.
+  "Persist" then means one thing: rewrite this file and push it.
+
+  2. `explorations/coordinator/BOOT.md` holds what runs, the question that
+  waits on the curator, when the cloud platform will next stop the session's
+  process, as it does about every 13 hours, and what to do next.
+
+  3. `HELD.md` stays apart from it, since it lives differently: it fills and
+  empties within a day. Each point is one line in the coordinator's words, with
+  the time of the curator's message, by which the exact words are found in the
+  transcript.
+
+  4. The handover's section went. The present state became five lines at the
+  top of PLAN, the old text went word for word into a history file, and the
+  handover takes nothing more. Leaving both sections would have kept two that
+  were each half wrong.
+
+  5. Both files lie beside FACTS and POSITIONS and in no folder of an occasion.
+  The commit that moved them also changed the README's order of reading and, in
+  `.claude/settings.json`, the hook that fires after a compaction, so that the
+  next start went by the new places. The coordinator's skill still named the
+  old ones, until it was written anew the next day.
+
+  6. Get the yes on files and not on an idea. For three hours the coordinator
+  asked four times for a yes or no to "the light boot file", and got no answer.
+  The curator then asked what "lighter" means and what there was to approve.
+  The coordinator concluded that there was nothing to approve, since the
+  curator had said two days before that each kind of record gets one home. The
+  curator did not agree: that much was clear, but how it is all organized had
+  to be approved. The next message named each file and its folder, what it
+  holds, what is retired and the new order of reading, and to these files the
+  curator said yes. Before that yes they had been put once more, after a
+  compaction, each with "stays where it is" as the only other option, and the
+  curator found that no choice at all.
+not_taken: >-
+  One file for both, since they have different lives. A name for the files that
+  only the coordinator uses: "the desk" was refused, and no other was found.
+worked: >-
+  The same evening the session was compacted and moved to another model, and it
+  took up the work from the new files. Two faults showed soon.
+
+  A line in the new section of PLAN said that a check of microGPT was still
+  owed since batch 10. Each of the four landings since had passed it, and only
+  the fact-check of another text found the line false: the state had been moved
+  without a check of its lines.
+
+  On 13 October a fresh reader started by the new skill as a trial. It could
+  not tell from the boot note whether a check-in was set that would look after
+  the running work, and it found two times for the next stop of the process,
+  one of them out of date. The skill now lists what the note holds: each run
+  with its ID and its estimate, what to do when it ends, one next stop of the
+  process, the check-ins that are set, by name.
+open: >-
+  Whether the top of PLAN is the right place for the state of the work. The
+  curator doubted it, and the coordinator settled it and said so.
+from:
+  matter: 249f157c-379a.2,4,5,6 6929a091-e254.1,2,3 86956080-1d45.2,3
+  wrong: 3d7f139a-7c07.1,2,3 7d40ab26-fe37.2 a1dfea0a-77a1.3
+  why: 86956080-1d45.2 2ca4de62-553f.1,5
+  method: >-
+    3d7f139a-7c07.4 aa666b40-3798.2,3,4,5,6 f75b99c4-9f5e.2 a1dfea0a-77a1.1,2,3
+    561030f5-4717.3 873d59e8-b27d.3 dfbf310c-82d5.8 026b5c00-f071.1,3
+    6929a091-e254.4,5 2ca4de62-553f.3 83ad477f-495a.3,4,5,6 07935988-bc61.1,3,4
+  not_taken: aa666b40-3798.3 07935988-bc61.5,6
+  worked: 6703adb7-72f2.1 0f2b475d-cdaa ec40a8cc-1b03.3
+  open: 07935988-bc61.7,8 a1dfea0a-77a1.2,4
+commits: >-
+  cc3e59618a the move, 3e48ac019a the false line in PLAN, 050ae4f4c0 the note
+  and the list of 20 September, f6bc1aa753 the skill on what the note holds
+workers: >-
+  a826f7eb7afd0ed87 the count of the places, a5ba5847976de8d6a their origins,
+  ac10d07077cfb9726 the trial start
+docs: >-
+  coordinator/process-engineering/coordinator-shape.md,
+  coordinator/process-engineering/record-origins-evidence.md,
+  coordinator/baseline-interview/README.md
+phases: 47, 48
+kind: >-
+  homes for the state of a session, one thing in many places, a yes on an idea
+  without its files

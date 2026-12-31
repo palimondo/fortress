@@ -1,0 +1,129 @@
+episode: >-
+  Curator's rule lost by paraphrase on its way into a worker's brief: the
+  measure for cutting FACTS was retold four times in nine hours and lost the
+  words that made it cut, so seven workers hardly cut; since then a decision
+  goes on record at once, and a brief quotes such a rule whole, with its limit
+  and its example
+when: 2026-10-12 to 2026-10-13
+matter: >-
+  What the curator wants from a piece of work passes through many hands: from
+  the talk into the boot note, in which the coordinator writes down for its
+  next start what is in flight, through a compaction, into a question to the
+  curator and into the brief of a worker. The curator dictates, and does not
+  want these words kept as they were spoken. So they are always put in other
+  words, and the curator asked how one can tell when that has lost something.
+wrong: >-
+  In the night to 13 October seven workers were to cut FACTS, the file of what
+  is true of the tree, and it hardly got smaller. In the morning the
+  coordinator traced the wording back through its own texts.
+
+  12 October, 16:43, a reply to the curator, who had asked for a principle of
+  what belongs in FACTS: an entry keeps "the one number a decision rests on
+  now", and a sentence that changes no decision goes out. An example showed an
+  entry of 9K characters cut to four lines. The curator did not answer this
+  proposal, since another matter came between.
+
+  21:07, the boot note: the example is gone.
+
+  21:22, the boot note after a compaction and a change of model: "the one
+  number" is "the number", "goes out" is gone, and the whole is called the
+  curator's own.
+
+  13 October, 01:34, the question to the curator whether the work may start:
+  the same weak wording, and the curator said yes to it in the middle of the
+  night.
+
+  01:47, the brief: on top of it the order to keep paths, line numbers and test
+  names, and the sentence that applying the principle evenly matters more than
+  any size.
+why: >-
+  By the coordinator's account each version left out what looked like mere
+  wording, and that had been the measure. The rule stood only in notes that are
+  written anew each time, and never in POSITIONS, the file of the curator's
+  decisions. The full context and the compaction were not the cause by
+  themselves: the first loss came without a compaction, the larger one right
+  after a fresh start. And a soft rule loses to habit. Asked whether a decision
+  could rest on a detail, a model says yes to almost any, and it keeps things
+  when it rewrites. The coordinator gave this last point as its own reading and
+  not as something measured.
+
+  Two guards were missing as well. The rule was a proposal of the
+  coordinator's, and without a yes it became the curator's on the way. And the
+  first of the seven workers' pieces was to be read by the curator before the
+  others began, but in the night the curator left that to a reviewer on Fable,
+  the largest model. The reviewer's brief asked first of all whether something
+  had been lost. It gave no size and no example by which it would have shown
+  that too little was cut.
+done: >-
+  The coordinator drew these rules from it on the same morning.
+
+  1. A decision about the project goes into POSITIONS with the next commit
+  after it was said, and not into a note first. Rules on how the coordinator
+  works wait on the held list, the file of the curator's open remarks, until
+  the skill has them.
+
+  2. It is condensed, but four things stay: the decision; its measure or an
+  example; the words that set its scope, such as only, one, never, every; and
+  the reason in a phrase. The short text is compared with the spoken words
+  before it is written, and the spoken words go to the history file with their
+  time.
+
+  3. A brief quotes the rule whole, with its limit and its example, and never
+  tells it in its own words.
+
+  4. A proposal of the coordinator's stays marked as one until the curator says
+  yes.
+
+  5. A new kind of work starts with a sample and a measure, and whoever checks
+  it gets the measure too.
+
+  The test for a recorded rule: somebody who was not in the talk and has only
+  the entry decides a real case as the curator would.
+
+  Rules 1, 3 and 4 went into the coordinator's new skill the same night, and of
+  rule 2 that the part of the rule that cuts must stay and that the text is
+  checked against the words. The list of the four things and rule 5 did not get
+  in. But that day was already worked by rule 5: ten entries first, with a size
+  and a test, then two groups of entries, and the test again.
+not_taken: >-
+  To have the curator approve each brief: it costs more than it finds, and the
+  first brief of a new kind of work would have been enough here. To read each
+  recorded sentence back to the curator: the skill has the coordinator only say
+  "noted". To write all this into POSITIONS, as the coordinator had proposed:
+  the curator refused, since that file is about the project, and how the two
+  work together belongs in the skill.
+worked: >-
+  The brief of the same morning quoted the curator's own words with their
+  times, and the coordinator's sentences of 16:43 with the example, marked as a
+  proposal that the curator had never answered. It also set a size, about 600
+  characters an entry, and said that the default is to cut. The ten largest
+  entries went from 36K to 6K characters. How much of this the quoting did and
+  how much the size cannot be told apart. In the evening each brief quoted the
+  curator's goal for the whole.
+
+  Condensing stayed a risk. When the rules of work were written into the new
+  skill that night, a check against the full texts found ten that had changed
+  in meaning.
+from:
+  matter: 51196cfd-8c29.1,3,4,7,8 3d8da3e2-fe96.1,5
+  wrong: >-
+    b54ec207-0063.6 c71862a3-57c1.7,9 a1dfea0a-77a1.13 6703adb7-72f2.9
+    7add3c26-4246.3 7cdb30de-3b22.1 f1cb2c2d-63e8.1,2
+  why: 7cdb30de-3b22.1,2,3,4 f1cb2c2d-63e8.1,3
+  done: >-
+    7cdb30de-3b22.8,9 de8dddac-d401.3,5,6,7 ee0e38a2-c0a4.13 8049506e-a484.7
+    cc435238-0e88.10
+  not_taken: 7cdb30de-3b22.7 de8dddac-d401.4 04810d95-7af0.1,2 ee0e38a2-c0a4.8
+  worked: 8049506e-a484.9 752eb5fe-00f9.2 9380cce9-c699.1
+commits: >-
+  e8be8fa592 the boot note of 21:22, 7bb5114b26 the trial with the curator's
+  words, 66bc307fd2 the points on the held list, 7b434aae52 f6bc1aa753 the new
+  skill
+workers: >-
+  a94630f916fe0b92a the first of the seven, a37d628c43d000e03 the reviewer,
+  a90a875dfd3414069 the trial, a3b680abef7bedc00 the check of the skill
+docs: >-
+  coordinator/process-engineering/record-rule-draft.md, coordinator/HELD.md,
+  coordinator/process-engineering/coordinator-writer-task.md
+phases: 47, 48
+kind: the curator's word that gets lost, a brief that retells

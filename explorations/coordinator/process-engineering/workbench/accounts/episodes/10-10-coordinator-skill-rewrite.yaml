@@ -1,0 +1,179 @@
+episode: >-
+  Coordinator skill rewrite of October, the protocol retired: 73 rules of work
+  that stood in 249 places got one home each, by an outline made first, a
+  writer who did not see the old skill, and a check of the draft against the
+  full old texts; a first try had dropped the rules that a model says it
+  follows by itself
+when: 2026-10-10 to 2026-10-13
+matter: >-
+  How the coordinator works stood in the protocol (`explorations/protocol.md`,
+  the oldest file of such rules), in POSITIONS (what the curator decided), in
+  FACTS (what is true of the tree), in the README of the coordinator's folder,
+  in the boot note (what is in flight) and in the skill `coordinator`. The
+  curator wanted one home for it, the protocol retired, and a start that costs
+  less than 300K tokens. Nothing that worked was to be lost, and the new text
+  was to be a few principles that lean on what the model does by itself, not
+  hundreds of small rules.
+wrong: >-
+  An Opus worker counted before anything was designed: 73 rules in 249 places.
+  71 of them had two homes or more. How a stopped run is resumed stood in eight
+  places. Three rules said different things in different files, one of them on
+  how FACTS is read at a start.
+why: >-
+  A Sonnet scout took ten of these rules and traced how each of their 46 copies
+  had come about. 23 were moves that had left the old text standing: the
+  protocol was rewritten, the skills were drawn from it, and no old home was
+  retired. 13 followed a request of the curator's, and 9 a failure. For one no
+  cause was found. The curator had supposed that a rule is copied because it
+  was broken, and this held for the 9. In four of them the broken rule already
+  stood in a file that is read at each start, and all that followed was that it
+  was written down once more.
+first_try: >-
+  The first plan dropped each rule that restates what a model does anyway.
+  Fresh sessions of Fable and Opus had answered eighteen questions about the
+  job. The coordinator, then on Fable, and an Opus worker each sorted the 73
+  rules by these answers. They dropped 14 and 15 of them.
+
+  The curator wrote 19 comments on the coordinator's list and stopped past the
+  middle. There were two faults. First, both lists showed not the rules but the
+  short names that the counting worker had given them. "He decides what is
+  committed; a bare go starts background work only" was such a name, for a rule
+  of five sentences. The curator could neither recognise the rule nor judge it,
+  and a fresh model could not have followed it either. Second, an interview
+  tells what a model says that it would do. The record tells what it did, and
+  the two differed on just the rules that were broken most: read the clock
+  before naming a time, don't ask again what is decided. The curator remembered
+  a reason for nearly every rule that was to go.
+
+  The list of rules to drop was withdrawn. From then on a rule stayed if the
+  failure that it guards against was on record. That kept nearly all of them,
+  and what was to make the text lighter was one home for each rule.
+method: >-
+  1. State the goals back to the curator and have them corrected. Then count
+  what is there, by a worker who may propose nothing: kinds of content, where
+  each stands, who reads it and when, its size, and for each rule all its
+  places by file and line.
+
+  2. Make the outline before anything moves: a core that is always loaded, and
+  six parts, each loaded for one kind of work. An Opus worker went through
+  every entry of FACTS and POSITIONS and every open remark of the curator's.
+  Whatever was not about the project was assigned its new home on paper, a
+  section of the outline or another skill, with a reason where it could go
+  either way. FACTS and POSITIONS were being shortened in those days, and these
+  entries were left out of that: they stayed as they stood until the new skill
+  held them.
+
+  3. Have the outline attacked. A Fable reviewer looked for rules misplaced,
+  lost or wrongly moved, and found three that had no home, because they stood
+  only in the protocol and in no entry. It also found the order wrong. The
+  entries were to leave the record as soon as the draft was there, and then no
+  file that is read at a start would have held them until the new skill was in
+  use. So the old homes were cleared last, in step 6.
+
+  4. Give the writer sources, and no retelling. The task names for each section
+  the texts to read, by number and line, the rules to keep, the failures behind
+  them, and the facts to state in place of rules, such as that the curator
+  reads on a phone. It gives a limit: no longer than the old skill. The writer
+  was a fresh Opus session. The folder of the old skill was emptied first, and
+  the task forbade its text in git too.
+
+  5. Check the draft by three readers at once. One goes through the rules and
+  says where each stands, or that it is lost, or what changed in its meaning,
+  by the measure "a rule kept in name but without the part that cuts is a
+  loss". It holds the draft against the old texts themselves and not only
+  against the list in the task. One starts as the coordinator by the new skill
+  alone and answers twelve questions, such as what to reply to "start batch
+  14". One reads cold and flags what it cannot follow. The writer gets all
+  three results in one task.
+
+  6. Take an entry out of the old home only after a search has found its rule
+  in the skill. Those that were not there stayed until the rule was added. The
+  protocol became a page that says where each rule now stands.
+not_taken: >-
+  To arrange the skill by the coordinator's six roles and their eleven kinds of
+  work: the curator found that such a grouping does not tell which rules have
+  to be written down at all. To revise the old skill instead of writing a new
+  one: it had been drawn from the protocol by a model, and the curator did not
+  want its text carried on. To have Fable and Opus each design the skill, as
+  the coordinator proposed three times: on the morning of 11 October a trial of
+  the models that the coordinator had designed and launched had to be stopped,
+  and after it the curator let no model design alone. To wait for the curator's
+  answers to the 25 decisions that the plan listed: the curator had skipped
+  them, so each was taken at the default that stood beside it, and the writer's
+  task names them.
+worked: >-
+  The new skill was as long as the old one, 41K characters, 15K of them the
+  core. It now also held its share of the protocol and of the 62 entries that
+  left FACTS and POSITIONS for the three skills, and all three together grew by
+  8K.
+
+  The plan had drawn the 73 rules together into a list of 40 for this skill.
+  All 40 were in the draft, so by the list alone no rule was missing. Held
+  against the old texts, seven clauses were gone and ten had changed in
+  meaning. One of the seven had not even been among the 73, though a failure
+  stood behind it: that the curator sees only the last text of a turn. The cold
+  read flagged 90 passages, most of them terms that nobody had defined, or one
+  word for several things: "stop" had four meanings. The reader who started by
+  the new skill answered all twelve questions and found four gaps.
+
+  In one round the writer restored the lost clauses and nine of the ten
+  meanings, and mended all but the lightest flags. The tenth change it had made
+  on purpose. Its work on all three skills cost some 0.6M tokens. The curator
+  skimmed the skill the same night and approved it.
+open: >-
+  A quarter of an hour later the curator met two rules of the new skill that do
+  not fit together. By one, a question to the curator says what a yes commits
+  to and what a no costs. By the other, a few lines below, no option may be to
+  do nothing, and a no is just that. None of the three readers had shown it,
+  and none of their briefs had asked for rules that clash.
+
+  The start had been tried with the new skill only, and not against the old
+  one, as had been planned at first. INDEX, the list of all notes, was now the
+  largest part of what is read at a start. A profile of what the curator knows,
+  wanted in a file of its own, was not begun.
+from:
+  matter: b262eef1-0187.2,4,5,9 4e8a0e16-7fc9.12,13 f6e9b448-ce0c.4
+  wrong: 981ab1f6-4fec.2,3,4 d8e01500-eff2.1,3
+  why: 252b47a0-6032.1,2 b06809a1-2552.2,3,4
+  first_try: >-
+    b75197b1-729d.6,14,15 62896d98-d3cb.6,7,8 6ab52783-1c75.2 77bbcb09-5a8d.2,3
+    16ea13e4-054e.3 bb6e1e70-08f8.3,4 4151ba49-8883.2,3,4 558ae364-4189.1
+    168b2bd4-643b.6 dfbf310c-82d5.1,2,3,4
+  method: >-
+    b262eef1-0187.7,14 d8e01500-eff2.5,7 e0cadaf4-325d.1,2
+    7e446739-11b9.5,12,13,14 31696bc0-729e.1,2 763071ad-6ce9.2,3
+    d43b8d89-678e.4 1659b617-5257.1,2 1ba69788-1604.2 3f075a05-9da7
+  not_taken: >-
+    b75197b1-729d.3,9 31696bc0-729e.1,4 160e2038-41d5.3 7add3c26-4246.10
+    83025a87-55bf.11
+  worked: >-
+    ec40a8cc-1b03.1,2,3 1ba69788-1604.1 c21ea1a6-ca7f d9db7058-7a3c
+    97c408c6-d85c.3,4
+  open: >-
+    7176cccb-1f64.1 a4a61b8b-2a18.1,2 f6e9b448-ce0c.12 b6679f2e-77c4.1,3
+    529d2359-b1d3.2,6 026b5c00-f071.6
+commits: >-
+  c8f0e20af6 the count, da0de32821 4eb2cbe614 the two lists, 7f72067527 the
+  copies traced, d84be672f0 the outline, 65ef2e72b2 its review, 912228df2f the
+  writer's task, 7b434aae52 the draft, f6bc1aa753 the mended text, 1632b5dfa7
+  fe4dcc1e4e the old homes, e019c094dc the two rules that do not fit
+workers: >-
+  a826f7eb7afd0ed87 the count, a461696f9c27c6cde the second list,
+  ae2692ef967693f90 the copies, a31368baf41291624 the plan, a9b6051344f4acd5d
+  the outline, adc905e38f70ae9f1 its review, a3c03ff009e2a3a88 the writer's
+  task, a3b680abef7bedc00 the check against the old texts, ac10d07077cfb9726
+  the trial start, a2a96fa6831366238 the cold read, a2cc5d7714e8ca943 the old
+  homes
+docs: >-
+  coordinator/process-engineering/coordinator-shape.md,
+  coordinator/process-engineering/rule-sort.md,
+  coordinator/process-engineering/rule-sort-b.md,
+  coordinator/process-engineering/duplicated-rules-evidence.md,
+  coordinator/process-engineering/coordinator-rewrite-plan.md,
+  coordinator/process-engineering/coordinator-skill-outline.md,
+  coordinator/process-engineering/coordinator-skill-outline-review.md,
+  coordinator/process-engineering/coordinator-writer-task.md
+phases: 47, 48
+kind: >-
+  many rules with many copies, a text written anew without loss, a judgement by
+  short names
