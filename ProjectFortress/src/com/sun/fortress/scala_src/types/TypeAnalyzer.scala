@@ -1091,6 +1091,10 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
       case x => Set(x)
     }
 
+  /* Its ancestors that are instances of traits, in one order. */
+  def ancestorsInOrder(t: TraitType): java.util.List[TraitType] =
+    toJavaList(ancestors(t).toList.collect { case s: TraitType => s }.sortBy(_.toString))
+
   def comprisedTypes(t: TraitType): Option[Set[BaseType]] = {
     val STraitType(_, n, a, _) = t
     typeCons(n) match {

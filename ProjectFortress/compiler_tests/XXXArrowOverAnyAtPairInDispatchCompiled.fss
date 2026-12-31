@@ -1,0 +1,17 @@
+(* A function over Any is an argument of a generic declaration that asks for a function of two values of one type, since a pair of these is of the type Any, compiled (types-vals-vars.tex, section "Arrow Types"). *)
+component XXXArrowOverAnyAtPairInDispatchCompiled
+export Executable
+
+pair[\T extends Object\](f: (T, T) -> ZZ32): String = "pair"
+pair(x: Any): String = "any"
+
+run(): () = do
+    f: Any = fn (x: Any): ZZ32 => 1
+    g: Any = fn (x: Object, y: Object): ZZ32 => 2
+    assert(pair(g), "pair", "a function of two values")
+    println("REACHED")
+    assert(pair(f), "pair", "a function on Any")
+    println("PASS")
+  end
+
+end
