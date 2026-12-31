@@ -85,3 +85,11 @@
 {"id": "48ee5a50-f302", "file": "explorations/perf-probes/start-one-library/NOTES.md", "version": "eb904a01dac7", "at": "origin/probe/session", "how": "read", "part": "part"}
 {"id": "e52631e0-fd8d", "file": "explorations/coordinator/PLAN.md", "version": "c7a60ace1a63", "how": "read", "part": "318-331, filtered"}
 {"id": "9e9d0ad7-6749", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "6702f4e6f766", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "89af0ee0-af25", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "version": "9961b8e7e919", "how": "read"}
+{"id": "89af0ee0-af25", "file": "explorations/coordinator/process-engineering/workbench/accounts/write.md", "version": "7b00fed9b75e", "how": "read", "part": "part"}
+{"id": "89af0ee0-af25", "file": "explorations/coordinator/process-engineering/workbench/accounts/settle.md", "version": "ce636226b19f", "how": "read"}
+{"id": "89af0ee0-af25", "file": "explorations/coordinator/process-engineering/workbench/accounts/README.md", "version": "392e5b4864bd", "how": "searched", "part": "9-9", "words": "trial\\|ids"}
+{"id": "c005f58c-2436", "file": "explorations/coordinator/process-engineering/context-2026-12-31/REPORT.md", "version": "4b7ab2a4b2e5", "how": "searched", "part": "15-15 82-82 84-84 93-93 95-95 147-147, filtered", "words": "usage page\\|%.*week\\|points"}
+{"id": "4e987b26-5bfb", "file": "explorations/coordinator/process-engineering/workbench/accounts/later.yaml", "version": "c2feba3b249d", "how": "read", "part": "1-20"}
+{"id": "4e987b26-5bfb", "file": "explorations/coordinator/process-engineering/workbench/accounts/episode.py", "version": "29ffa4eebaa5", "how": "searched", "part": "1-1 67-67 115-116, filtered", "words": "later"}
+{"id": "492b0112-8312", "file": "episode.py", "how": "read", "part": "67-96, filtered"}
