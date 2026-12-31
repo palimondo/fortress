@@ -1,0 +1,26 @@
+component CondLines
+export Executable
+trait Num end
+trait Ord end
+object One extends { Num, Ord } end
+object OnlyNum extends Num end
+object OnlyOrd extends Ord end
+object Neither end
+trait Top
+  kind(x: Object): String = "Top"
+end
+trait A extends Top
+  kind(x: Object): String = "A"
+end
+trait B extends Top
+  other(): String = "B"
+end
+trait C[\T extends Any\] extends { A where { T extends Ord } } end
+object Bag[\E extends Any\](e: E) extends { Top, A where { E extends Num }, B where { E extends Ord }, C[\E\] } end
+kindOf[\E extends Any\](b: Bag[\E\]): String = b.kind("x")
+run(): () = do
+  println(Bag[\One\](One).kind("x") " " Bag[\OnlyNum\](OnlyNum).kind("x") " " Bag[\OnlyOrd\](OnlyOrd).kind("x") " " Bag[\Neither\](Neither).kind("x"))
+  println(kindOf[\One\](Bag[\One\](One)) " " kindOf[\Neither\](Bag[\Neither\](Neither)))
+  println(Bag[\OnlyOrd\](OnlyOrd).other())
+end
+end

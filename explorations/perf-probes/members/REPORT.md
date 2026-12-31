@@ -166,7 +166,7 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 - **The checks read under the type's own `where` clause now,** as its body does. Before, the overloading check read a declaration without it. No gated program shows a difference.
 - **`Members.has` says yes where it does not know** that the argument's type lies below the declaring trait. So a functional method that a conversion or a wider bound brings stays a candidate.
 - **`Members` compares parameters once for a declared type, not at each instance.** Two declarations that become equal only at an instance are both provided, as before.
-- **What I tried with one program each:** a union, an intersection and a type variable over an imported trait and one of the program's own (`programs/NearUnion.fss` with `FarTraits`), and a type that reaches one trait along three lines under different conditions. Both paths answer alike. No gated test holds them.
+- **What I tried with one program each:** a union, an intersection and a type variable over an imported trait and one of the program's own (`programs/NearUnion.fss` with `FarTraits`), and a type that reaches one trait along three lines under different conditions (`programs/CondLines.fss`). Both paths answer alike. No gated test holds them.
 
 ## For FACTS, the skills, the specification
 
