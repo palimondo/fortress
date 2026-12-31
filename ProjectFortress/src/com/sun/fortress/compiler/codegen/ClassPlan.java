@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.Types;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
 import com.sun.fortress.compiler.index.HasSelfType;
@@ -184,7 +185,7 @@ public final class ClassPlan {
         final boolean own;
         final int self;
         /** The name by which declarations overload each other: the declaration's, an operator parameter's at the instance. */
-        final String overloadName;
+        private String overloadName;
         /** Its static parameters, renamed by their places, with their bounds at the instance. */
         final List<StaticParam> places;
         /** The type of its parameters at the instance, its static parameters renamed by their places (Signature.besideSelf). */
@@ -246,6 +247,15 @@ public final class ClassPlan {
             return generic() && plain != o.plain;
         }
 
+        /** Whether it takes values as a getter does, none, or as a setter does, one. */
+        private boolean accessor(int values) {
+            return !generic() && varargs == null && plain == values && !(functional instanceof FunctionalMethod);
+        }
+
+        private Type result() {
+            return instance.replaceIn(functional.getReturnType().unwrap());
+        }
+
         /** Whether some call hands over a number of values that both it and o take. */
         boolean meets(Member o) {
             int n = least(), its = o.least();
@@ -292,7 +302,7 @@ public final class ClassPlan {
         }
 
         private String resultDesc() {
-            return NamingCzar.jvmTypeDesc(instance.replaceIn(functional.getReturnType().unwrap()), api, Flatten.Role.RESULT);
+            return NamingCzar.jvmTypeDesc(result(), api, Flatten.Role.RESULT);
         }
 
         private String desc;
@@ -429,10 +439,30 @@ public final class ClassPlan {
             if (group == null) byName.put(m.overloadName, group = new ArrayList<Member>());
             group.add(m);
         }
+        for (List<Member> group : new ArrayList<List<Member>>(byName.values())) settersApart(group);
         reach(type, Collections.<WhereConstraint>emptyList());
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
                  CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
             if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
+    }
+
+    /**
+     * Takes the setters out of the declarations of one name.  They are methods with the name of
+     * their getter by now (DesugaringVisitor), and do not overload it: an assignment of () runs
+     * the setter.  What tells the two is that no overloads are so: the getter, which () reaches
+     * too, does not return the setter's ().
+     */
+    private void settersApart(List<Member> group) {
+        boolean read = false;
+        for (Member m : group) read |= m.accessor(0) && !analyzer.lteq(m.result(), Types.VOID);
+        if (!read) return;
+        List<Member> setters = new ArrayList<Member>();
+        for (Member m : group)
+            if (m.accessor(1) && analyzer.equiv(m.result(), Types.VOID)) setters.add(m);
+        if (setters.isEmpty()) return;
+        group.removeAll(setters);
+        for (Member m : setters) m.overloadName += " :=";
+        byName.put(setters.get(0).overloadName, setters);
     }
 
     /* The relations between two declarations of one name. */
