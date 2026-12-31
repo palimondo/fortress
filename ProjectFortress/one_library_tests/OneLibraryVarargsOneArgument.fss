@@ -1,4 +1,4 @@
-(* Under the one library's selection, the one argument of a call of a function, a method or an operator with a varargs parameter gives no value where its type is (), and a tuple's elements where each branch of it makes a tuple (functions.tex, section "Function Applications"). *)
+(* Under the one library's selection, the one argument of a call of a function, a method or an operator with a varargs parameter gives no value where its type is (), and a tuple's elements where each branch of it makes a tuple (functions.tex, section "Function Applications"). An argument of the type Any that is a tuple or () when the call runs hands over its elements too, since the declaration's expansion to that many parameters is the more specific one (basic/overloading.tex, sections "Applicability to Named Functional Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
 component OneLibraryVarargsOneArgument
 export Executable
 
@@ -19,6 +19,26 @@ opr {/ xs: Shape... /}: ZZ32 = |xs|
 opr {// xs: ZZ32... //}: ZZ32 = |xs|
 two(xs: Any...): String = "Any... " || |xs|
 two(a: ZZ32, xs: ZZ32...): String = "ZZ32... " || |xs|
+after(x: Any, xs: Any...): ZZ32 = |xs|
+numbers(x: Any, xs: ZZ32...): ZZ32 = |xs|
+each[\T\](xs: T...): ZZ32 = |xs|
+eachAfter[\T\](x: Any, xs: T...): ZZ32 = |xs|
+countWithin[\S\](x: S): ZZ32 = countAny(x)
+eachWithin[\S\](x: Any, s: S): ZZ32 = eachAfter[\S\](x)
+object Box[\T\](v: T) end
+object Sized[\nat n, bool b\] end
+pairs(x: Any, xs: (ZZ32, ZZ32)...): ZZ32 = |xs|
+arrows(x: Any, xs: (ZZ32 -> ZZ32)...): ZZ32 = |xs|
+boxes[\T\](x: Any, xs: Box[\T\]...): ZZ32 = |xs|
+sizes[\nat n\](x: Any, xs: Sized[\n, true\]...): ZZ32 = |xs|
+sizesWithin[\nat n\](x: Any, s: Sized[\n, true\]): ZZ32 = sizes[\n\](x)
+twice(x: ZZ32): ZZ32 = 2 x
+trait Holder[\S\]
+    after(x: Any, xs: S...): ZZ32 = |xs|
+    within(x: Any): ZZ32 = self.after(x)
+end
+object Numbers extends Holder[\ZZ32\] end
+opr {/// xs: Any... ///}: ZZ32 = |xs|
 rest(x: Any, xs: Any...): String = "Any, Any..."
 rest(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
 rest(): String = "nothing"
@@ -26,6 +46,9 @@ object Counter
     two(xs: Any...): String = "Any..."
     two(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
     count(xs: Shape...): ZZ32 = |xs|
+    countAny(xs: Any...): ZZ32 = |xs|
+    each[\T\](xs: T...): ZZ32 = |xs|
+    beside(self, xs: Any...): ZZ32 = |xs|
 end
 
 var ran: ZZ32 = 0
@@ -53,6 +76,42 @@ run(): () = do
     assert(rest(t), "ZZ32, ZZ32", "a pair held at Any, for a plain parameter and the varargs one")
     assert(rest(u), "nothing", "and ()")
     assert(Counter.two(t), "ZZ32, ZZ32", "a pair held at Any, for a method")
+    w: Any = (n, "s")
+    a: Any = n
+    assert(countAny(t), 2, "a pair held at Any, one declaration")
+    assert(countAny(u), 0, "(), one declaration")
+    assert(countAny(a), 1, "a number held at Any, one declaration")
+    assert(countAny(t, u), 2, "two values, each one element")
+    assert(after(t), 1, "a pair held at Any, a plain parameter before")
+    assert(after(a), 0, "a number held at Any, a plain parameter before")
+    assert(numbers(t), 1, "a pair held at Any, a plain parameter before numbers")
+    assert(two(w), "Any... 2", "a pair held at Any, whose elements the more specific function does not take")
+    assert(two(u), "Any... 0", "(), which the more specific function does not take")
+    assert(each[\Any\](t), 2, "a pair held at Any, a generic function")
+    assert(eachAfter[\ZZ32\](t), 1, "a pair held at Any, a generic function with a plain parameter")
+    assert(countWithin[\Any\](t), 2, "a pair at a type parameter that is Any")
+    assert(countWithin[\(ZZ32, ZZ32)\]((n, n)), 2, "a pair at a type parameter that is its type")
+    assert(countWithin[\ZZ32\](n), 1, "a number at a type parameter")
+    assert(eachWithin[\ZZ32\](t, n), 1, "a pair, for a varargs parameter of a type parameter's type")
+    assert({/// t ///}, 2, "a pair held at Any, an operator")
+    assert({/// u ///}, 0, "(), an operator")
+    assert(Counter.countAny(t), 2, "a pair held at Any, a method")
+    assert(Counter.each[\Any\](t), 2, "a pair held at Any, a generic method")
+    assert(beside(Counter, t), 1, "a pair beside the receiver of a functional method is one value")
+    p: Any = (n, (n, n))
+    f: Any = (n, twice)
+    o: Any = (n, Box[\ZZ32\](n))
+    z: Any = (n, Sized[\3, true\])
+    assert(pairs(p), 1, "for further values of a tuple type")
+    assert(arrows(f), 1, "for further values of an arrow type")
+    assert(boxes[\ZZ32\](o), 1, "for further values of a type at a type parameter")
+    assert(sizes[\3\](z), 1, "for further values of a type at a size")
+    assert(sizesWithin[\3\](z, Sized[\3, true\]), 1, "for further values of a type at a size parameter around")
+    assert(Numbers.within(t), 1, "for further values of the type of a trait's parameter")
+    assert(countAny(if b then (n, n) else "s" end), 2, "at two branches, of which one makes a pair")
+    assert(countAny(if b then "s" else (n, n) end), 1, "at two branches, of which the other makes a pair")
+    assert(each(if b then (n, n) else "s" end), 2, "a generic function, at two branches, of which one makes a pair")
+    assert(each(if b then "s" else (n, n) end), 1, "a generic function, at two branches, of which the other makes a pair")
     println("PASS")
   end
 

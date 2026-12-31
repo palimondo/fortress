@@ -1,0 +1,34 @@
+(* Under the one library's selection, one argument of the type Any that is a tuple or () when the call runs, where the varargs declaration's expansion to that many parameters does not take its elements: the expansion with one parameter takes it whole (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). An argument with two branches gives a generic function's type parameter the union of their types. *)
+component OneLibraryVarargsTakesWhole
+export Executable
+
+numbers(x: Any, xs: ZZ32...): ZZ32 = |xs|
+after(x: Any, xs: Any...): ZZ32 = |xs|
+each[\T\](x: Any, xs: T...): ZZ32 = |xs|
+beside(x: Any, xs: ZZ32...): String = "Any, ZZ32... " || |xs|
+beside(a: String, b: ZZ32): String = "String, ZZ32"
+besideEach[\T\](x: Any, xs: T...): String = "Any, T... " || |xs|
+besideEach[\T\](a: String, b: T): String = "String, T"
+which[\T\](xs: T...): String = "T... " || |xs|
+which(a: String): String = "String"
+
+run(): () = do
+    w: Any = ("a", "b")
+    v: Any = ("a", 3)
+    u: Any = ()
+    assert(numbers(w), 0, "a pair whose second element is no number")
+    assert(after(u), 0, "() for a plain parameter")
+    assert(each[\ZZ32\](w), 0, "a pair, at a generic function's written argument")
+    assert(beside(w), "Any, ZZ32... 0", "a pair that neither of two functions takes as two values")
+    assert(beside(v), "String, ZZ32", "a pair that one of them takes so")
+    assert(besideEach[\ZZ32\](w), "Any, T... 0", "a pair that neither of two generic functions takes as two values")
+    assert(besideEach[\ZZ32\](v), "String, T", "a pair that one of them takes so")
+    n: ZZ32 = 3
+    b = n = 3
+    assert(which("s", n), "T... 2", "two values of two types")
+    assert(which(if b then (n, n) else "s" end), "T... 2", "two branches, of which one makes a pair")
+    assert(which(if b then "s" else (n, n) end), "String", "two branches, of which the other makes a pair")
+    println("PASS")
+  end
+
+end
