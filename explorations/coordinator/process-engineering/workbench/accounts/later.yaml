@@ -14,27 +14,8 @@
       REPORT.md"
   2026-10-13:
     what: >-
-      FACTS went from 302K to 90K characters in two passes; the stretch
-      10-10-the-great-cut has them. In the night seven Opus workers cut it
-      slice by slice to what a decision needs, to 258K, since most of what they
-      cut they wrote back. In the evening an entry was defined anew, Sonnet
-      scouts gathered what belongs to each, and Opus writers rewrote nine
-      groups of FACTS and POSITIONS with the default to cut and a bound of 600
-      characters an entry. Line numbers, lists of tests and measurements stayed
-      in the reports, the earlier text of each entry went to FACTS-history, and
-      27 entries with rules of work moved into the skills. Readers decided as
-      well from the new record as from the old, 30 points against 28.
-    from: >-
-      7add3c26-4246.3 839ac6a2-9fa1.7 14654070-22c8.1,2 9380cce9-c699.4
-      ff2e8c8e-795d.1 72ea489f-b248.1,2
-    commits: >-
-      3072a043a3 to 1558a22ede the night, 55f1a1352d to f29f7273c7 the evening,
-      1632b5dfa7 out to the skills, b67abe3d26 at 90K
-    docs:
-      "coordinator/process-engineering/record-consolidations-2026-12-23/\
-      REPORT.md,
-      coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
-      pilot-review/b-size.md"
+      FACTS was cut from 258K to 90K characters. The episode
+      10-12-record-consolidation has this.
   2026-11-16:
     what: The boot no longer reads INDEX, which is only searched since.
     commits: 8b16560989
@@ -148,6 +129,28 @@
     what: >-
       `record.py check` compares the old and the new text of FACTS and
       POSITIONS before each commit.
+10-12-record-consolidation:
+  2026-10-22:
+    what: >-
+      The curator found the short entries "overly compressed", since they
+      needed the talk that they came from to be understood. A rewrite for
+      clarity took FACTS from 139K to 222K characters, with no bound for a
+      group, and the curator accepted the growth as the price of clarity. The
+      test of decisions was not run on it.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+  2026-11-24:
+    what: >-
+      FACTS stood at 427K characters, mostly by new entries at the length at
+      which they were first written, 339 in place of 157. The rule for a good
+      entry had reached the coordinator's skill and never the batch script. The
+      episode 11-24-facts-grew-back goes on from there.
+    docs:
+      "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+      pilot-review/b-size.md,
+      coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
 10-16-haiku-as-coordinator:
   2026-10-23:
     what: >-

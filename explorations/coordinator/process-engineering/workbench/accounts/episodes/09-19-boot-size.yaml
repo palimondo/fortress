@@ -1,6 +1,7 @@
 episode: >-
-  Boot size: FACTS, cut three times in September, grew back, as each rung wrote
-  its findings into it
+  Boot size: FACTS was cut six times in two weeks and grew back within days, as
+  each rung wrote its whole finding into it and no rule bounded an entry before
+  the last cut
 when: 2026-09-19 to 2026-10-02
 matter: >-
   The boot is what the coordinator reads after each compaction: the protocol,
@@ -9,41 +10,78 @@ matter: >-
   memory, and accepted 125K tokens for that. But the curator also held that the
   model works worse as its context fills.
 wrong: >-
-  FACTS was cut on 19, 20 and 24 September and grew back within days: 53 KB on
-  the 20th, 155 on the 26th, 333 on the 29th. The boot went from 124K tokens
-  (without INDEX) to 245K and 310K.
+  The boot went from 124K tokens on 20 September to 245K on the 27th and 310K
+  on the 29th. FACTS drove it, with 53 KB on the 20th, 155 on the 26th and 333
+  on the 29th.
 why: >-
-  The batches. Each rung's worker wrote its whole finding into FACTS as well as
-  into its report, since the rule was "at the length it takes". By the count of
-  2 October batches had added 244 KB, workers with probes 98, the coordinator
-  44. Consolidations folded new text in: of ten from 27 to 29 September eight
-  left the file larger.
-done: >-
-  What no longer governs the work moved word for word into history files. On 30
-  September a Fable worker rewrote FACTS and POSITIONS as what is true now,
-  without dates and origins: POSITIONS from 99 to 63 KB, FACTS from 328 to 284.
-  On 2 October 65 rung entries were cut to the fact, its source and its test
-  (311 to 219 KB), and the batch script asked for entries of a few lines.
+  New text came in faster than any cut took old text out. Each landed batch
+  added about 14 KB: every rung's worker wrote its whole finding into FACTS and
+  once more into its report. The rule asked for no less, a fact "at the length
+  it takes". From 15 September to 2 October batches brought 244 KB, workers
+  with probes 98, the coordinator 44. FACTS was also consolidated before each
+  batch, but that meant folding the new text in: of ten such passes from 27 to
+  29 September eight left the file larger, one by 28 KB.
+cuts: >-
+  19 and 20 September, sorting out. A worker moves whole entries into a history
+  file, word for word, and a script proves that nothing else changed. What goes
+  describes a state that the tree no longer has, a measurement that a later one
+  replaced, or the course of finished rungs. 102 to 71 KB, and a day later 108
+  to 53. So much goes only while old entries stand in the file.
+
+  24 September, condensing. 19 entries become the fact or rule as it stands,
+  and the sections follow the areas of the tree and not the events. 100 to 79
+  KB.
+
+  29 September, by the rules on file. The brief says "When unsure whether a
+  detail is still relevant, keep it", and wants no size. 333 to 326 KB.
+
+  30 September, a rewrite by Fable as what is true now, in the curator's
+  picture an optimized build beside the debug build of the history. Dates,
+  origins, the course of counts and stories of incidents go. POSITIONS 99 to 63
+  KB, but FACTS only 328 to 284: its 160 entries were nearly all current. So
+  the next question was scope and not provenance, said the coordinator: which
+  numbers and details belong in FACTS, and which in the report.
+
+  2 October, detail to the report. The brief names for the 65 entries from
+  rungs what stays (title, what is true now, the place in the code, tests, open
+  rows, source) and what goes (how it was measured, the numbers of the run, the
+  skeptic's story, timings, all that the cited report holds), and a size, a few
+  hundred bytes. What no report holds stays. These entries went from 158 to 66
+  KB, the file from 311 to 219.
+
+  The same day, the source. The batch script asks each rung for the fact, its
+  source and its test in a few hundred bytes, and the stage that merges cuts a
+  longer one.
 not_taken: >-
   Targets of 25K and 40K tokens: the curator wanted relevance and fidelity to
-  decide. A second agent that holds the record: it answers only what somebody
-  thinks of asking, said the coordinator.
+  decide. INDEX out of the boot, as the coordinator proposed: the curator
+  wanted all three files in its context. A second agent that holds the record
+  and answers: it answers only what somebody thinks of asking, said the
+  coordinator, and what had gone wrong before had come from questions that
+  nobody knew to ask.
 worked: >-
-  In part. The cuts of September held for days, by the sizes above. That of 2
-  October took the boot from 285K to 250K tokens, nearly all of it from the
-  shorter FACTS.
+  In part. No cut of September held for more than some days. The boot after the
+  last one took 250K tokens and not 285K, nearly all of it from the shorter
+  FACTS.
+open: >-
+  Whether the new rule for entries keeps FACTS small. INDEX, at 45K tokens now
+  the second largest part of the boot.
 from:
   matter: 7d274d97-5f26.3 be40d9ec-41a1.1 3f5f3a3a-865d.3
   wrong: b7287502-928b.1 be47e002-1d40.1 fcf5e1f2-158c.3 0eda9ce1-8134.2
-  why: 083ff15d-78fe.1 91f936b9-bb16.2
-  done: >-
-    cf8610ca-10df.4 71e1948e-7063.10 6022233b-f92d.5 f21f9ac0-a4b9.1
-    acd0f5d6-228a.2
-  not_taken: 3f5f3a3a-865d.2 71621760-4ce5.8 f302b58e-8f82.3
+  why: 083ff15d-78fe.1,5 91f936b9-bb16.2
+  cuts: >-
+    cf8610ca-10df.4 71e1948e-7063.1,10,12 71621760-4ce5.8 6022233b-f92d.5,9
+    083ff15d-78fe.5,6 f21f9ac0-a4b9.1 acd0f5d6-228a.2
+  not_taken: 3f5f3a3a-865d.2 71621760-4ce5.8 f302b58e-8f82.3 b88eb4b5-6647.1
   worked: 887a3ea4-fbe8.2
 commits: >-
-  ea1b769928 93eda3889f 2f105225a8 first cuts, d11dfaf43b rewrite, d4ddb06c4e
-  6a9661477e short entries
+  ea1b769928 93eda3889f sorting out, 2f105225a8 condensing, 18f5482346 by the
+  rules, d11dfaf43b the rewrite, d4ddb06c4e to the report, 6a9661477e the batch
+  script
+workers: >-
+  a7cf542dd3ba6505c 20 September, a0925d5d7932e6f85 by the rules,
+  a7e710d0fa314ac70 to the report
 docs:
   "coordinator/process-engineering/record-growth/README.md,
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\

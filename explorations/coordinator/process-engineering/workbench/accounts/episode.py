@@ -4,7 +4,7 @@ import glob, json, os, re, subprocess, sys
 import yaml
 WIDTH = 79                                 # the curator reads the files on a phone
 ROOT = '/home/user/fortress'; STORE = '/home/user/fortress-transcripts-blinded/workbench/'
-FIELDS = ['episode', 'when', 'matter', 'wrong', 'why', 'done', 'worked', 'open', 'from', 'commits', 'docs', 'phases', 'kind']
+FIELDS = ['episode', 'when', 'matter', 'wrong', 'why', 'done', 'worked', 'open', 'from', 'commits', 'workers', 'docs', 'phases', 'kind']
 NEED = ['episode', 'when', 'matter', 'from', 'phases', 'kind']
 ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}(\.\d+(,\d+)*)?$')
 def read(s): return yaml.load(s, Loader=yaml.BaseLoader)      # every value as the text that stands there: a day stays a day, phase 69 stays 69
@@ -59,6 +59,8 @@ def sources_bad(d):                        # the commits and the documents that 
     for p in [x.strip() for x in str(d.get('docs') or '').split(',') if x.strip()]:
         if not os.path.exists(os.path.join(ROOT, 'explorations', p)): bad.append('no such file below explorations/: ' + p)
     return bad
+def workers_bad(text):                     # the workers that a text names by their agent ID
+    return ['no such worker: ' + a for a in re.findall(r'\ba[0-9a-f]{16}\b', text) if subprocess.run(['grep', '-rqF', a, STORE + 'workers']).returncode]
 def speaks(text):
     said = sorted(set(re.findall(r"\b(I|we|We|our|Our|us|you|You|your|Your|my|My)\b", text)))
     return ['speaks to or for somebody: ' + ', '.join(said)] if said else []
@@ -83,7 +85,7 @@ def check(f):
     if not isinstance(d, dict) or any(not isinstance(v, str) for k, v in d.items() if k != 'from'): return ['a field holds one text, and only from holds fields of its own']
     bad += ['field missing: ' + k for k in NEED if not d.get(k)]
     size = len(' '.join(s.split()))        # the breaks and the indentation don't count
-    if size > 3000: bad.append('%d characters, at most 3000' % size)
+    if size > 5000: bad.append('%d characters: are these two matters, each with a file of its own?' % size)
     src = d.get('from') or {}
     if not isinstance(src, dict) or any(not isinstance(v, str) for v in src.values()): return bad + ['from: for each field its IDs, with a space between them']
     new = form(d)
@@ -91,7 +93,7 @@ def check(f):
     if new != s: open(f, 'w', encoding='utf-8').write(new)
     bad += ['from names a field that is not there: ' + k for k in src if k not in d] + ids_bad(src)
     text = ' '.join(str(d.get(k) or '') for k in d if k not in ('from', 'commits', 'docs', 'phases'))
-    return bad + speaks(text) + sources_bad(d)
+    return bad + speaks(text) + sources_bad(d) + workers_bad(d.get('workers') or '')
 if __name__ == '__main__':
     if sys.argv[1:] == ['--list']: [print('%s  %s' % (os.path.basename(f)[:-5], read(open(f, encoding='utf-8').read())['episode'])) for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml')))]; sys.exit()
     any_bad = 0
