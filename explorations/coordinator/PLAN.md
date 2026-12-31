@@ -69,7 +69,7 @@ The phase carries out P-37: one library, the interpreter's, becomes the library 
 
 **Step 2. Climb batch 39: the walls under the one library on microGPT's path, to the first milestone.** His word of 18:1x UTC on 2026-12-07: the batch after climb batch 38's three runs "must focus on progressing through the walls on one library on the path to MicroGPT".
 
-- After each landing, the ladder runs again; its results, reported to him, show how far the batch reached. The model's lines that the checker asks are his, as a diff (`compile-ladder/plan-40/model-diff.md`), and a loader's line is a worker's fix that he is told of (P-87).
+- After each landing, the ladder runs again; its results, reported to him, show how far the batch reached. The model's lines that the checker asks are shown to him, old and new, with the reason (`compile-ladder/plan-40/model-diff.md`), and a loader's line is a worker's fix that he is told of (P-87).
 
 The step's other walls, after the target and not in it (`compile-ladder/plan-39/probes/ladder.md`, section 3):
 

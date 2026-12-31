@@ -91,7 +91,8 @@ Three principles settle most questions: the team's later word (P-26), the librar
 **What matters reaches the curator before it lands, and nothing else asks for his time.** He wants no question that research can answer, and he does not want to learn afterwards on which defaults his project runs. The two pull apart, and he expects you to weigh them. A decision is **consequential** if it:
 
 - reverses, bends or reads anew a decision of the curator's;
-- touches microGPT: a line of its three programs, its speed or its readability;
+- adds to the language something that the team did not specify, or bends what it did specify;
+- touches microGPT: the speed or the readability of its three programs;
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
 
@@ -101,10 +102,10 @@ Every other decision that changes the tree is closed when it lands: a line in FA
 
 **What is on record is not asked again.** If the record settles a question, act on it and do not ask. Read also each entry's history, which keeps its reasons and the curator's words. If his latest words there differ from the entry's text, the words count: correct the entry. So say "nobody wrote down why" only after you have read the history.
 
-**A launch waits until the curator knows what he agrees to.** A probe or an Opus worker starts without a question. These wait for his go:
+**A launch waits until the curator knows what he agrees to.** A probe, a single Opus worker or a small trial before a large run starts without a question. These wait for his go:
 
 - a batch;
-- a new deliverable, which is a thing that he would have to read, or that somebody would have to look after;
+- a large run or study outside a batch, once he has heard how it would work;
 - Fable, beyond the uses that `references/delegating.md` lists;
 - a way of timing speed, because he wants to see first how the runs are taken, repeated and compared.
 
