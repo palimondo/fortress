@@ -1,9 +1,9 @@
-# Makes rounds.json: the stretches of our work on our own way of working that get a told account, each from one or more phases of the lens `phases`
-# (../phases/map.py N shows a phase). The grouping is the coordinator's, of 31 December 2026; a teller may tell it in another shape and say so.
+# Makes rounds.json: the stretches of our work on our own way of working that get an episode, each from one or more phases of the lens `phases`
+# (../phases/map.py N shows a phase). The grouping is the coordinator's, of 31 December 2026; a writer may cut it otherwise and say so.
 import json, os, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open('/home/user/fortress-transcripts-blinded/workbench/phases/phases.json'))['phases']
-KEEP = [('11-08-the-static-numerals', [70], None), ('11-23-the-record-grew-back', [76, 77, 79], None)]   # told in the trial
+KEEP = [('11-08-static-numerals', [70], None)]   # written by the coordinator as the example
 GROUPS = [
  ('08-21-first-rules', [2, 4, 6, 7], ['navigation-retrospective.md']), ('08-30-claims-and-fair-runs', [9, 10], []),
  ('09-17-the-first-batches', [14, 15, 16, 17, 18], ['coordinator/postmortem-2026-09-19/REPORT.md']),
@@ -16,6 +16,7 @@ GROUPS = [
  ('10-20-whose-decisions', [57, 58, 59, 61], ['coordinator/postmortem-2026-10-20-record/REPORT.md', 'coordinator/postmortem-2026-10-28/REPORT.md']),
  ('10-29-rules-pages-and-landing', [62, 64, 65, 67, 68], []), ('11-16-rules-loaded-not-followed', [72], ['coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md']),
  ('11-18-is-it-the-model', [74, 78, 88], []), ('11-23-dead-ends-and-ritual', [75, 92], ['reviews/process-dead-ends-2026-11-23.md', 'reviews/p102-test-first-2026-12-18.md']),
+ ('11-23-the-record-grew-back', [76, 77, 79, 80], ['coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md', 'coordinator/postmortem-2026-11-30-row-932/REPORT.md']),
  ('12-01-the-landing-corrected', [81], []), ('12-07-a-lost-decision', [82, 83, 84, 85], ['coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md', 'reviews/register-regression-2026-12-08.md']),
  ('12-11-claims-that-come-back', [86], []), ('12-14-how-to-measure', [90], ['reviews/jvm-benchmarking-method-2026-12-14.md']), ('12-14-promises-in-the-chat', [91], []),
  ('12-16-settled-from-the-sources', [93, 96], ['reviews/process-map-2026-12-19.md']), ('12-18-context-and-copies', [95, 97, 101], ['reviews/copy-practice-2026-12-24.md', 'reviews/clone-hook-2026-12-25.md']),
