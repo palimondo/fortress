@@ -18,7 +18,30 @@ name[\T extends Object\](x: Named[\true, T\]): String = "" x.v
 boxed[\T\](x: Box[\T\], y: Lamp): String = "a lamp"
 boxed[\T\](x: Box[\T\], y: Flag[\true\]): String = "true"
 
+(* Two methods of a type with a bool static parameter, its own or inherited at the type's parameter or at true. *)
+object Switch[\bool b\]()
+  kind(x: Object): String = "any"
+  kind(x: String): String = "string"
+  flag(x: Lamp): String = "a lamp"
+  flag(x: Flag[\b\]): String = "the switch's flag"
+end
+trait Lit[\bool b\]
+  kind(x: Object): String = "any"
+  kind(x: String): String = "string"
+  flag(x: Lamp): String = "a lamp"
+  flag(x: Flag[\b\]): String = "the type's flag"
+end
+object Table[\T extends Object, bool c\]() extends { Lamp, Lit[\c\] } end
+object Fixed extends { Lamp, Lit[\true\] } end
+
+(* Two functions with a bool static parameter, which a call has to write. *)
+written[\bool b\](x: Object): String = "any"
+written[\bool b\](x: String): String = "string"
+
 lamp(x: Lamp): Lamp = x
+kindGeneric[\bool c\](x: Lit[\c\], y: Object): String = x.kind(y)
+flagGeneric[\bool c\](x: Lit[\c\], y: Lamp): String = x.flag(y)
+writtenGeneric[\bool c\](x: Object): String = written[\c\](x)
 pickGeneric[\S extends Lamp\](x: S): ZZ32 = pick(x)
 pickFlag[\bool c\](x: Flag[\c\]): ZZ32 = pick(x)
 nameGeneric[\S extends Lamp\](x: S): String = name(x)
@@ -38,6 +61,23 @@ run(): () = do
     assert(boxed(b, lamp(Flag[\true\]())), "true", "beside a generic declaration, at true")
     assert(boxed(b, lamp(Flag[\false\]())), "a lamp", "beside a generic declaration, at false")
     assert(boxedGeneric[\ZZ32\](b, Flag[\true\]()), "true", "beside a generic declaration, from a generic function")
+    s: Object = "s"
+    f: Lamp = Flag[\false\]()
+    t: Lamp = Flag[\true\]()
+    assert(Switch[\true\]().kind(s), "string", "a method of a type with a bool static parameter")
+    assert(Switch[\false\]().flag(f), "the switch's flag", "a method at the type's own bool static argument")
+    assert(Switch[\false\]().flag(t), "a lamp", "a method at the other bool static argument")
+    assert(Table[\String, false\]().kind(s), "string", "an inherited method")
+    assert(Table[\String, false\]().flag(f), "the type's flag", "an inherited method at the type's own bool static argument")
+    assert(Table[\String, false\]().flag(t), "a lamp", "an inherited method at the other bool static argument")
+    assert(Fixed.kind(s), "string", "a method inherited at true")
+    assert(Fixed.flag(t), "the type's flag", "a method inherited at true, at true")
+    assert(Fixed.flag(f), "a lamp", "a method inherited at true, at false")
+    assert(kindGeneric[\true\](Table[\String, true\](), s), "string", "an inherited method, from a generic function")
+    assert(flagGeneric[\true\](Table[\String, true\](), t), "the type's flag", "an inherited method at the type's own bool static argument, from a generic function")
+    assert(flagGeneric[\true\](Table[\String, true\](), f), "a lamp", "an inherited method at the other bool static argument, from a generic function")
+    assert(written[\true\](s), "string", "a bool static argument written")
+    assert(writtenGeneric[\false\](s), "string", "a bool static argument written, from a generic function")
     println("PASS")
   end
 
