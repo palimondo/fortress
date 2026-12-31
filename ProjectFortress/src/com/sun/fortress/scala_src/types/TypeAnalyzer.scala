@@ -1080,6 +1080,12 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
   def heldConditionalParents(t: TraitType): List[BaseType] =
     conditionalParents(t).collect { case (p, conds) if holds(conds) => p }
 
+  /* The instance of the trait of the name given that every value of t belongs to, t itself
+   * where it is one; null where t's declaration gives none. */
+  def instanceAbove(t: TraitType, name: Id): TraitType =
+    if (t.getName == name) t
+    else parents(t).toList.collect { case p: TraitType => instanceAbove(p, name) }.find(_ != null).orNull
+
   /* t's ancestors: its parents and its conditional parents whose conditions hold at t,
    * and their ancestors. */
   def ancestors(t: TraitType): Set[BaseType] =
