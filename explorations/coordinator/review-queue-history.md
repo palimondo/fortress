@@ -4,7 +4,7 @@
 
 ## (a) Settled or stale: these leave the lists
 
-### Settled on 2026-12-23, found still in the queue on 2026-12-29 (1)
+### Settled on 2026-12-31 (1)
 
 - **728, which of its own members a type has where the condition of its conditional `extends` fails (R-773).** Settled 2026-12-31 at 18:44 UTC by the curator, in the probe session (`transcripts-probes`, `d6d0a08f-0616`), on the way that its author states the condition at the member: "That's what team sketched and also makes most sense to me. Decision taken. No need to ask me again". Home: P-151; the rung is built on `probe/members`. The item as it stood:
   728. **Which of its own members does a type have where the condition of its conditional `extends` fails (R-773)?** `object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }` is ordered only if its elements are. Its `lt` is checked as if the condition held (P-151), but it can be called on a list of functions too, and then the program dies.
@@ -15,6 +15,9 @@
      - Both change P-151's sentence that "its members are checked with the condition holding", so it is his to decide.
      - Home: R-773; `explorations/perf-probes/members/REPORT.md` on `probe/members`, "R-773: what the curator has to decide", with both ways tried on the same tests; POSITIONS P-151
      - Needed by: the rung that takes R-773. The rest of the methods probe lands without it. He knows from the probe session that the question is coming.
+
+### Settled on 2026-12-23, found still in the queue on 2026-12-29 (1)
+
 - **674, Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** Settled 2026-12-23, 18:05 UTC, by the curator: not built. What he asked for in its place, the number of rungs in flight in the state file that exists, is built. It had left the list by what needs it and not the queue itself.
    - The item as it stood: 674. **Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** The widget handover of 2026-12-15 proposes `docs/revival-story/now.json`, written with the boot note: what runs now and the asks that wait on him, the first the one to take first. The state file changes only at a landing, so between landings the widget's one fresh value is the latest commit. The handover itself says that it is one more file to keep true at every boot note, and to leave it out if that costs more than it gives. Opened 2026-12-15 at the boot-gap fixes.
    - Answered, 2026-12-23, 18:05 UTC: not built. "Nah… That sounds like a lot of work for a little benefit. Like, do we at least have indication that the run is in progress? Maybe we should just say somewhere there the number of rungs in flight or something like that. And that would be enough." So the launch of a run writes the batch and its number of rungs into the state file that exists, `docs/revival-story/state.json`, and the landing takes them out; built with the new workflow, on `main` since the evening of that day.
