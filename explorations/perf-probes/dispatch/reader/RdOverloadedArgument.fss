@@ -1,0 +1,9 @@
+(* An overloaded name with a generic declaration as an argument of a call.  Walk: any; the compile stops, "T is not in the kind env", at the declaration (or at a line of FortressLibrary.fsi where the other argument is a numeral). *)
+component RdOverloadedArgument
+export Executable
+object Pair[\T extends Object\](a: T, b: T) end
+tag(x: Any): String = "any"
+tag[\T extends Object\](x: Pair[\T\]): String = "pair"
+app(f: Any -> String, x: Any): String = f(x)
+run(): () = println(app(tag, "s"))
+end

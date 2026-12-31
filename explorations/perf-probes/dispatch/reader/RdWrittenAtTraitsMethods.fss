@@ -1,0 +1,12 @@
+(* Static arguments written at a functional method of a generic trait that has two declarations which take them.  The compile stops: "Number of args does not equal number of parameters in StaticTypeReplacer".  Walk: Shape. *)
+component RdWrittenAtTraitsMethods
+export Executable
+trait Shape end
+object Circle extends Shape end
+trait Top[\E\]
+  op[\S1 extends Object\](self, x: S1): String = "Object"
+  op[\S2 extends Shape\](self, x: S2): String = "Shape"
+end
+object Leaf[\E\] extends Top[\E\] end
+run(): () = println(op[\Shape\](Leaf[\ZZ32\], Circle))
+end

@@ -1169,10 +1169,10 @@ members.get(0) + "\n" +
         private final List<Type> taken;
         /* The place of the principal member's varargs array among the count parameters; -1 where it has none. */
         final int array;
+        /* Whether the first value, where a call gives no other, can be a tuple or (): it hands over its elements, and () none. */
+        private final boolean oneIsMore;
         /* Whether the method ends with the call of that member, which takes what the method took. */
         final boolean callsPrincipal;
-        /* Whether the one value that the array and the parameters before it hold can be a tuple, whose elements are then the values. */
-        private final boolean spreads;
         /* Locals: the values as one array, where their number is only known at a run, a counter, and the first free one. */
         private final int list, counter, free;
 
@@ -1191,12 +1191,18 @@ members.get(0) + "\n" +
             } else
                 taken = domain;
             array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
-            callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
-            spreads = (array == 0 || array == 1) && selfIndex() == Naming.NO_SELF &&
+            /* Beside self a value is one of two, and hands over itself. */
+            oneIsMore = (array == 0 || array == 1) && selfIndex() == Naming.NO_SELF &&
                 Signature.canHoldTuple(array == 1 ? taken.get(0) : varargsOf(principalMember.tagF));
+            callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
-            free = counter + 1;
+            boolean lists = array >= 0;
+            for (TaggedFunctionName f : specificDispatchOrder) {
+                TaggedFunctionName run = getFunctionToCall(f);
+                lists |= !takesAsGiven(run, f) || takesTogether(run, f);
+            }
+            free = lists ? counter + 1 : first + count;
         }
 
         /* The place of self in what run takes, which is f or the closure that a call of f reaches; NO_SELF where it takes none. */
@@ -1209,42 +1215,60 @@ members.get(0) + "\n" +
          * that f takes; run is f, or the closure that they call for a generic method.
          */
         List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
-            boolean closure = run != f;
             Signature signature = signature(run, f);
-            Type varargs = signature.varargsType().unwrap(null);
-            List<Type> asked = new ArrayList<Type>(signature.parameterTypes());
-            if (receiver(closure) != Naming.NO_SELF) asked.remove(receiver(closure));
-            int least = asked.size();
-            Type only = varargs == null && least == 1 ? asked.get(0) : null;
-            /* A closure takes self beside the others, so it takes no value as the tuple of them. */
-            boolean fits = varargs != null ? !oneCanBeMore() : !closure || least == count || only instanceof TupleType;
             List<Arm> arms = new ArrayList<Arm>();
-            /* Beside the values one by one, a varargs declaration can take them all as one tuple. */
-            boolean together = receiver(closure) == Naming.NO_SELF && count != 0 && signature.takesTogether();
-            if (array < 0 && fits) {
+            boolean together = takesTogether(run, f);
+            if (array < 0 && takesAsGiven(run, f)) {
                 arms.add(arm(run, f, signature, dispatched, null));
-                if (together && count != 1) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
+                if (together) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
                 return arms;
             }
+            Type varargs = signature.varargsType().unwrap(null);
+            List<Type> asked = ownTypes(run, f, signature);
+            int least = asked.size();
+            Type only = varargs == null && least == 1 ? asked.get(0) : null;
             /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
             if (varargs == null) {
                 int n = only instanceof TupleType ? ((TupleType) only).getElements().size() : least;
                 /* One that answers a declaration which it overrides takes each call of it. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
-                    arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
-                else if (spreads || n >= array)
-                    arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false, free)));
+                    arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
+                else if (n >= array || oneIsMore)
+                    arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false)));
                 return arms;
             }
             /* Of the further values each finds the static arguments that the first one has found. */
-            int n = spreads ? least : Math.max(array, least);
+            int n = Math.max(oneIsMore ? 0 : array, least);
             boolean generic = staticParametersOf(run.tagF) != null;
             for (int more = 0; more < (generic ? 2 : 1); more++)
-                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false, free)));
-            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true, free)));
-            if (together) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
+                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false)));
+            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true)));
+            if (together) arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
             return arms;
+        }
+
+        /* Whether run, a varargs declaration, can take all the values as one tuple too, beside taking them one by one. */
+        private boolean takesTogether(TaggedFunctionName run, TaggedFunctionName f) {
+            boolean takesOneAsGiven = array < 0 && count == 1 && takesAsGiven(run, f);
+            return receiver(run != f) == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(run, f).takesTogether();
+        }
+
+        /* The types of the parameters of run beside its receiver. */
+        private List<Type> ownTypes(TaggedFunctionName run, TaggedFunctionName f, Signature signature) {
+            List<Type> types = new ArrayList<Type>(signature.parameterTypes());
+            int receiver = receiver(run != f);
+            if (receiver != Naming.NO_SELF) types.remove(receiver);
+            return types;
+        }
+
+        /* Whether run takes the values as this method has them, where none of them is a varargs array. */
+        private boolean takesAsGiven(TaggedFunctionName run, TaggedFunctionName f) {
+            Signature signature = signature(run, f);
+            if (signature.varargsType().isSome()) return !oneCanBeMore();
+            List<Type> own = ownTypes(run, f, signature);
+            /* A closure takes self beside the others, so it takes no value as the tuple of them. */
+            return run == f || own.size() == count || own.size() == 1 && own.get(0) instanceof TupleType;
         }
 
         /* Whether this method takes one value that can be a tuple, or (). */
@@ -1260,7 +1284,7 @@ members.get(0) + "\n" +
             if (listed != null) {
                 List<Type> each = new ArrayList<Type>();
                 for (int i = 0; i < listed.count; i++)
-                    each.add(array < 0 || spreads || listed.together ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
+                    each.add(array < 0 || oneIsMore || listed.together ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
                 values = each;
             }
             // the type of a closure's self is the value's to tell
@@ -1281,7 +1305,7 @@ members.get(0) + "\n" +
                                    boolean leftOpen = !argumentsWritten && !f.equals(principalMember) && sp.getKind() instanceof KindType;
                                    return leftOpen ? null : calledWith(run, sp);
                                }
-                           }, argumentsWritten, listed);
+                           }, argumentsWritten, listed, free);
         }
 
         /*
@@ -1301,21 +1325,34 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ASTORE, list);
             } else if (array < 0) {
                 mv.visitVarInsn(Opcodes.ALOAD, first);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + Naming.internalToDesc(NamingCzar.internalObject) + ")" + LIST_DESC);
-                mv.visitVarInsn(Opcodes.ASTORE, list);
-            } else
+                emitValuesOfOne();
+            } else {
                 CodeGen.emitValuesOfArray(mv, varargsOf(principalMember.tagF), first, array, list, counter, principalMember.tagA);
-            if (spreads) {
-                mv.visitVarInsn(Opcodes.ALOAD, list);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + LIST_DESC + ")" + LIST_DESC);
-                mv.visitVarInsn(Opcodes.ASTORE, list);
+                if (oneIsMore) {
+                    Label several = new Label();
+                    mv.visitVarInsn(Opcodes.ALOAD, list);
+                    mv.visitInsn(Opcodes.ARRAYLENGTH);
+                    mv.visitInsn(Opcodes.ICONST_1);
+                    mv.visitJumpInsn(Opcodes.IF_ICMPNE, several);
+                    mv.visitVarInsn(Opcodes.ALOAD, list);
+                    mv.visitInsn(Opcodes.ICONST_0);
+                    mv.visitInsn(Opcodes.AALOAD);
+                    emitValuesOfOne();
+                    mv.visitLabel(several);
+                }
             }
+        }
+
+        /* Puts the values that the one on the stack hands over into the list. */
+        private void emitValuesOfOne() {
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + Naming.internalToDesc(NamingCzar.internalObject) + ")" + LIST_DESC);
+            mv.visitVarInsn(Opcodes.ASTORE, list);
         }
 
         /* The local of the value that the arm's test j is of. */
         private int local(Arm arm, int j, boolean closure) {
             int self = receiver(closure);
-            return j == self ? 0 : (arm.listed != null ? arm.listed.first : first) + (self != Naming.NO_SELF && j > self ? j - 1 : j);
+            return j == self ? 0 : (arm.listed != null ? free : first) + (self != Naming.NO_SELF && j > self ? j - 1 : j);
         }
 
         private void loadFromList(int index, int local) {
@@ -1348,18 +1385,25 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 emitTuple();
                 mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.ANY_TYPE_CLASS);
-                mv.visitVarInsn(Opcodes.ASTORE, listed.first);
+                mv.visitVarInsn(Opcodes.ASTORE, free);
             } else if (listed != null) {
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitInsn(Opcodes.ARRAYLENGTH);
                 mv.visitLdcInsn(listed.count);
                 mv.visitJumpInsn(listed.open ? Opcodes.IF_ICMPLT : Opcodes.IF_ICMPNE, lookahead);
-                for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, listed.first + j);
+                for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, free + j);
                 if (listed.open) {
+                    for (Arm.Unknown u : arm.chosen)
+                        if (u.leastOfAll != 0) {
+                            mv.visitInsn(Opcodes.ACONST_NULL);
+                            mv.visitVarInsn(Opcodes.ASTORE, u.leastOfAll);
+                            mv.visitInsn(Opcodes.ACONST_NULL);
+                            mv.visitVarInsn(Opcodes.ASTORE, u.joinOfAll);
+                        }
                     mv.visitLdcInsn(listed.count - 1);
                     mv.visitVarInsn(Opcodes.ISTORE, counter);
                     mv.visitLabel(again);
-                    loadFromList(-1, listed.first + listed.count - 1);
+                    loadFromList(-1, free + listed.count - 1);
                 }
             }
 
@@ -1373,7 +1417,6 @@ members.get(0) + "\n" +
                 }
 
             if (arm.isInferred()) emitStaticArguments(mv, arm, lookahead);
-            if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
 
             if (listed != null && listed.open) {
                 mv.visitIincInsn(counter, 1);
@@ -1381,7 +1424,10 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitInsn(Opcodes.ARRAYLENGTH);
                 mv.visitJumpInsn(Opcodes.IF_ICMPLT, again);
+                for (Arm.Unknown u : arm.chosen)
+                    if (u.leastOfAll != 0) emitNotEmpty(mv, u, lookahead);
             }
+            if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
 
             if (arm.missing != null) {
                 mv.visitLdcInsn(NodeUtil.nameString(declaration.tagF.name()));
@@ -1674,8 +1720,10 @@ members.get(0) + "\n" +
         }
         if (arm.missing == null)
             for (Arm.Unknown u : arm.chosen) {
-                emitChosen(mv, u, arm, otherwise);
+                if (u.leastOfAll != 0) emitOfAll(mv, u, otherwise);
+                emitChosen(mv, u, arm);
                 mv.visitVarInsn(Opcodes.ASTORE, u.local);
+                if (u.leastOfAll == 0) emitNotEmpty(mv, u, otherwise);
             }
         for (Arm.Cap cap : arm.caps) {
             mv.visitVarInsn(Opcodes.ALOAD, cap.place);
@@ -1708,21 +1756,35 @@ members.get(0) + "\n" +
         }
     }
 
+    /* Has the types of one more value say what they say of the argument of u; goes to otherwise where one below it does not lie below each one above it. */
+    private static void emitOfAll(MethodVisitor mv, Arm.Unknown u, Label otherwise) {
+        emitFold(mv, u.leastOfAll, u.above, "least");
+        emitFold(mv, u.joinOfAll, u.lowers(), "join");
+        if (!u.above.isEmpty() && !u.lowers().isEmpty()) emitBelow(mv, u.joinOfAll, u.leastOfAll, otherwise);
+    }
+
+    private static void emitFold(MethodVisitor mv, int into, List<Integer> places, String helper) {
+        for (int place : places) {
+            mv.visitVarInsn(Opcodes.ALOAD, into);
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            emitOneOf(mv, helper);
+            mv.visitVarInsn(Opcodes.ASTORE, into);
+        }
+    }
+
     /*
-     * Pushes the argument of u, which no value fixes: the one that the call tells, or the least
-     * of the upper bounds.  Where no type is the least of them, the argument would be an
-     * intersection, which has no class: it is the join of the types below it, one of them, or
-     * the type of () where no value has a say in it.
+     * Pushes the argument of u, which no value fixes: the one that the call tells, or the
+     * greatest type below its upper bounds.  Where that is an intersection, the join of the
+     * types below it stands in for it, if it is one of them (RTHelpers.argument).
      */
-    private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm, Label otherwise) {
+    private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm) {
         if (u.given != null) {
             emitDescriptor(mv, u.given, null);
             return;
         }
-        Label have = new Label();
-        List<Integer> lowers = u.lowers();
+        boolean ofAll = u.leastOfAll != 0;
         int n = 0;
-        for (int place : u.above) {
+        for (int place : ofAll && !u.above.isEmpty() ? Useful.list(u.leastOfAll) : u.above) {
             mv.visitVarInsn(Opcodes.ALOAD, place);
             if (n++ > 0) emitOneOf(mv, "least");
         }
@@ -1734,30 +1796,26 @@ members.get(0) + "\n" +
             emitDescriptor(mv, t, null);
             if (n++ > 0) emitOneOf(mv, "least");
         }
-        if (n > 1) {
-            mv.visitInsn(Opcodes.DUP);
-            mv.visitJumpInsn(Opcodes.IFNONNULL, have);
-            mv.visitInsn(Opcodes.POP);
-            if (!lowers.isEmpty()) {
-                emitJoin(mv, lowers);
-                mv.visitInsn(Opcodes.DUP);
-                mv.visitJumpInsn(Opcodes.IFNONNULL, have);
-                mv.visitInsn(Opcodes.POP);
-            }
-            if (lowers.isEmpty() && u.above.isEmpty())
-                mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.VOID_RTTI_CONTAINER_TYPE, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
-            else
-                mv.visitJumpInsn(Opcodes.GOTO, otherwise);
+        List<Integer> lowers = u.lowers();
+        if (lowers.isEmpty() || n == 1 && !ofAll) return;
+        int k = 0;
+        for (int place : ofAll ? Useful.list(u.joinOfAll) : lowers) {
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            if (k++ > 0) emitOneOf(mv, "join");
         }
-        mv.visitLabel(have);
+        emitOneOf(mv, "argument");
     }
 
-    /* Pushes the one of the types in places that the others lie below, null where none is. */
-    private static void emitJoin(MethodVisitor mv, List<Integer> places) {
-        for (int i = 0; i < places.size(); i++) {
-            mv.visitVarInsn(Opcodes.ALOAD, places.get(i));
-            if (i > 0) emitOneOf(mv, "join");
-        }
+    /*
+     * Goes to otherwise where the argument of u is the intersection of types that values place
+     * above it, and no value shows a type below: they can exclude each other, and no static
+     * argument is BottomType (overloading.tex, section "Overloading Resolution").
+     */
+    private static void emitNotEmpty(MethodVisitor mv, Arm.Unknown u, Label otherwise) {
+        if (u.given != null || u.above.isEmpty() || !u.lowers().isEmpty()) return;
+        mv.visitVarInsn(Opcodes.ALOAD, u.local);
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "isIntersection", "(" + Naming.RTTI_CONTAINER_DESC + ")Z");
+        mv.visitJumpInsn(Opcodes.IFNE, otherwise);
     }
 
     private static void emitOneOf(MethodVisitor mv, String helper) {
@@ -1811,11 +1869,11 @@ members.get(0) + "\n" +
                 String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, Flatten.Role.CLASS);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
             }
-        } else if (open && t instanceof TupleType) {
+        } else if (t instanceof TupleType && !((TupleType) t).getElements().isEmpty()) {
             List<Type> es = ((TupleType) t).getElements();
             for (Type e : es) emitDescriptor(mv, e, arm);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(es.size())), Naming.RTTI_FACTORY, Naming.rttiFactorySig(es.size()));
-        } else if (open && t instanceof ArrowType) {
+        } else if (t instanceof ArrowType) {
             emitDescriptor(mv, ((ArrowType) t).getDomain(), arm);
             emitDescriptor(mv, ((ArrowType) t).getRange(), arm);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(2)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(2));

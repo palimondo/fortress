@@ -48,6 +48,11 @@ end
 by[\T\](s: Sized[\T\], n: ZZ32): String =
   s.size() || ", " || s.size(n) || ", " || how(s, n) || ", " || how(s, "x") || ", " || s.wide(n) || ", " || s.own(n, n)
 
+said(x: Object): String = typecase x of
+    s: String => s
+    else => "no String"
+  end
+
 run(): () = do
   n: ZZ32 = 3
   assert(by[\Word\](Leaf[\Word\](Word), n), "middle, sized one, middle, middle's string, middle, middle", "the trait's members where the clause holds")
@@ -65,11 +70,11 @@ run(): () = do
   assert(t.size(), "always", "a member without a condition below them")
   byTop: Counted = Narrow[\Plain\](Plain)
   byMiddle: Counts[\Plain\] = Narrow[\Plain\](Plain)
-  assert(byTop.count(), "counts", "a narrower return type, where the clause does not hold, by the trait without a body")
-  assert(byMiddle.count(), "counts", "and by the trait with one")
-  assert(Narrow[\Plain\](Plain).count(), "counts", "and by the object")
+  assert(said(byTop.count()), "counts", "a narrower return type, where the clause does not hold, by the trait without a body")
+  assert(said(byMiddle.count()), "counts", "and by the trait with one")
+  assert(said(Narrow[\Plain\](Plain).count()), "counts", "and by the object")
   top: Counted = Narrow[\Word\](Word)
-  assert(top.count(), "narrow", "where the clause holds, by the trait without a body")
+  assert(said(top.count()), "narrow", "where the clause holds, by the trait without a body")
   assert(Narrow[\Word\](Word).count() || "", "narrow", "and by the object")
   println("PASS")
 end

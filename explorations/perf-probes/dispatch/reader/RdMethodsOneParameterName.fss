@@ -1,0 +1,15 @@
+(* Two generic methods of one trait whose static parameters have one name and different bounds.  The compile stops: ZipException, duplicate entry (R-1212, there of functions).  Walk: Shape Object. *)
+component RdMethodsOneParameterName
+export Executable
+trait Shape end
+object Circle extends Shape end
+trait Top
+  h[\S extends Object\](x: S): String = "Object"
+  h[\S extends Shape\](x: S): String = "Shape"
+end
+object Leaf extends Top end
+run(): () = do
+  c: Object = Circle
+  println(Leaf.h(c) " " Leaf.h("s"))
+end
+end

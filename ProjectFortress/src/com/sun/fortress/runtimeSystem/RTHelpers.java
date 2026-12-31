@@ -11,6 +11,8 @@ import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -237,16 +239,95 @@ public class RTHelpers {
         return loadClosureClass(t, stem, params);
     }
 
-    /** The one of a and b that lies below the other; null where neither does, or where one is null. */
+    /** The greatest type below a and b: one of them, or their intersection.  One that is null has no say. */
     public static RTTI least(RTTI a, RTTI b) {
-        if (a == null || b == null) return null;
-        return b.runtimeSupertypeOf(a) ? a : a.runtimeSupertypeOf(b) ? b : null;
+        if (a == null || b == null) return a == null ? b : a;
+        if (!(a instanceof Meet || b instanceof Meet))
+            return b.runtimeSupertypeOf(a) ? a : a.runtimeSupertypeOf(b) ? b : Meet.of(new RTTI[] { a, b });
+        List<RTTI> types = new ArrayList<RTTI>(Arrays.asList(members(a)));
+        for (RTTI t : members(b)) {
+            boolean above = false;
+            for (RTTI u : types) above |= t.runtimeSupertypeOf(u);
+            if (above) continue;
+            for (Iterator<RTTI> i = types.iterator(); i.hasNext();)
+                if (i.next().runtimeSupertypeOf(t)) i.remove();
+            types.add(t);
+        }
+        return types.size() == 1 ? types.get(0) : Meet.of(types.toArray(new RTTI[0]));
     }
 
-    /** The one of a and b that lies above the other; null where neither does, or where one is null. */
+    private static RTTI[] members(RTTI t) {
+        return t instanceof Meet ? ((Meet) t).types : new RTTI[] { t };
+    }
+
+    /** The one of a and b that lies above the other, or what lies below each type that both lie below.  One that is null has no say. */
     public static RTTI join(RTTI a, RTTI b) {
-        if (a == null || b == null) return null;
-        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : null;
+        if (a == null || b == null) return a == null ? b : a;
+        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : new Join(a, b);
+    }
+
+    /**
+     * The static argument below which joined lies, the join of some types, and which least is
+     * the greatest type below the bounds of.  An intersection has no descriptor that a class
+     * can read, so joined stands in for it where it is one type.
+     */
+    public static RTTI argument(RTTI least, RTTI joined) {
+        return least instanceof Meet && !(joined instanceof Join) ? joined : least;
+    }
+
+    /** Whether t is an intersection, which can be of types that exclude each other. */
+    public static boolean isIntersection(RTTI t) {
+        return t instanceof Meet;
+    }
+
+    /** The intersection of types of which none lies below another. */
+    private static final class Meet extends RTTI {
+        private static final ConcurrentHashMap<List<RTTI>, Meet> made = new ConcurrentHashMap<List<RTTI>, Meet>();
+        final RTTI[] types;
+
+        private Meet(RTTI[] types) {
+            super(Meet.class);
+            this.types = types;
+        }
+
+        /* One for the same types, since the closures of an instance are kept by the serial numbers. */
+        static Meet of(RTTI[] types) {
+            Arrays.sort(types, new Comparator<RTTI>() {
+                public int compare(RTTI a, RTTI b) {
+                    return a.className().compareTo(b.className());
+                }
+            });
+            Meet one = new Meet(types), before = made.putIfAbsent(Arrays.asList(types), one);
+            return before == null ? one : before;
+        }
+
+        @Override
+        public boolean runtimeSupertypeOf(RTTI other) {
+            for (RTTI t : types)
+                if (!t.runtimeSupertypeOf(other)) return false;
+            return true;
+        }
+
+        /* As the code generator names the type (NamingCzar.makeBoxedIntersectionName). */
+        @Override
+        public String className() {
+            return CompiledName.spell(Naming.INTERSECTION, classNames(types));
+        }
+    }
+
+    /** Two types that a third lies above. */
+    private static final class Join extends RTTI {
+        private final RTTI[] types;
+
+        Join(RTTI... types) {
+            super(Join.class);
+            this.types = types;
+        }
+
+        @Override
+        public RTTI[] unionMembers() {
+            return types;
+        }
     }
 
     /** The number that the static argument of a size's descriptor is. */
@@ -338,11 +419,6 @@ public class RTHelpers {
         return values;
     }
 
-    /** The values that a call hands over as these: of one alone, its values. */
-    public static Object[] values(Object[] values) {
-        return values.length == 1 ? values(values[0]) : values;
-    }
-
     /** The one value that values are together, a tuple of the types that they have now, () of none, or one value itself. */
     public static Object tuple(Object[] values) {
         if (values.length == 0) return FVoid.make();
@@ -399,8 +475,8 @@ public class RTHelpers {
                 Class<?> elem = put.type().parameterType(2);
                 CompiledName.Kind kind = CompiledName.ofClass(elem.getName()).kind();
                 /* as InstantiatingClassloader.generalizedCastTo casts it */
-                Method cast = kind == CompiledName.Kind.TUPLE ? method(elem.getClassLoader().loadClass(InstantiatingClassloader.CONCRETE_ + elem.getName()), InstantiatingClassloader.CAST_TO, 1)
-                    : kind == CompiledName.Kind.ARROW ? elem.getClassLoader().loadClass(InstantiatingClassloader.ABSTRACT_ + elem.getName()).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
+                Method cast = kind == CompiledName.Kind.TUPLE ? method(ofValues(InstantiatingClassloader.CONCRETE_, elem), InstantiatingClassloader.CAST_TO, 1)
+                    : kind == CompiledName.Kind.ARROW ? ofValues(InstantiatingClassloader.ABSTRACT_, elem).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
                     : null;
                 if (cast != null) put = MethodHandles.filterArguments(put, 2, MethodHandles.publicLookup().unreflect(cast));
                 return put.asType(MethodType.methodType(void.class, Object.class, FZZ32.class, Object.class));
@@ -409,6 +485,12 @@ public class RTHelpers {
             }
         }
     };
+
+    /* The class of the values of the tuple or arrow type of the class type, whose name begins with prefix. */
+    private static Class<?> ofValues(String prefix, Class<?> type) throws ClassNotFoundException {
+        String name = prefix + CompiledName.ofClass(type.getName()).text();
+        return MainWrapper.icl.loadClass(Naming.sepToDot(Naming.mangleFortressIdentifier(name)));
+    }
 
     /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest. */
     private static Method method(Class<?> c, String name, int parameters) {

@@ -1,0 +1,23 @@
+(* A generic declaration that a call reaches only at run time runs at the intersection of its type parameter's bounds where these have no least one, and no other declaration answers in its place (overloading.tex, section "Overloading Resolution"). *)
+component XXXIntersectionInstanceInDispatch
+export Executable
+
+trait A end
+trait B end
+object C extends {A, B} end
+object D extends {A, B} end
+
+both[\T extends {A, B}\](x: T, y: T): String = "both"
+both(x: Any, y: Any): String = "any"
+
+run(): () = do
+  c: Any = C
+  d: Any = D
+  n: Any = 3
+  println(both(c, c) || " " || both(c, n))
+  println("REACHED")
+  assert(both(c, d), "both", "two values within two bounds, of no common type")
+  println("PASS")
+end
+
+end

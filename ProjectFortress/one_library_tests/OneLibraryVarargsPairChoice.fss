@@ -16,6 +16,29 @@ object Box[\T extends Object\](v: T) end
 boxes(xs: Any...): String = "Any..."
 boxes[\T extends Object\](x: Box[\T\], xs: Box[\T\]...): String = "boxes " || |xs|
 
+(* Elements of a tuple type and of an arrow type. *)
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Tag[\T\]() end
+
+pairs(a: ZZ32, xs: (ZZ32, String)...): String = "pairs " || |xs|
+pairs(xs: Any...): String = "Any..."
+functions(a: ZZ32, fs: (ZZ32 -> ZZ32)...): String = "functions " || |fs|
+functions(xs: Any...): String = "Any..."
+keyed[\T extends Object\](a: ZZ32, xs: (T, String)...): String = "keyed " || |xs|
+keyed(xs: Any...): String = "Any..."
+takes[\T extends Shape\](a: ZZ32, fs: (T -> ZZ32)...): Any = Tag[\T\]()
+takes(xs: Any...): Any = "Any..."
+
+ofShape(x: Shape): ZZ32 = 1
+ofCircle(x: Circle): ZZ32 = 2
+taken(x: Any): String = typecase x of
+    Tag[\Shape\] => "at Shape"
+    Tag[\Circle\] => "at Circle"
+    else => "Any..."
+  end
+
 hWithin[\T extends Object\](a: ZZ32, x: T, y: T): String = h(a, x, y)
 boxesWithin[\T extends Object\](x: Object, y: T, z: T): String = boxes(x, y, z)
 
@@ -48,6 +71,20 @@ run(): () = do
     assert(boxes(i), "boxes 0", "at one box")
     assert(boxes(), "Any...", "at none")
     assert(boxesWithin[\Object\](i, i, i), "boxes 2", "within a generic function")
+    z: Any = n
+    p: Any = (n, s)
+    assert(pairs(z, p, p), "pairs 2", "pairs")
+    assert(pairs(z, p, p, z), "Any...", "pairs and a number")
+    f: Any = fn (y: ZZ32): ZZ32 => y + 1
+    assert(functions(z, f, f, f), "functions 3", "functions")
+    assert(keyed(z, p, p), "keyed 2", "pairs whose first type the values tell")
+    shape: Shape -> ZZ32 = ofShape
+    circle: Circle -> ZZ32 = ofCircle
+    fs: Any = shape
+    fc: Any = circle
+    assert(taken(takes(z, fs, fs, fs)), "at Shape", "functions of any shape")
+    assert(taken(takes(z, fs, fs, fc)), "at Circle", "one that takes circles alone, the last")
+    assert(taken(takes(z, fs, fs, fc, fs)), "at Circle", "and before the last")
     println("PASS")
   end
 

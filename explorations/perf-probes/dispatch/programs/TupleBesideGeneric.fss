@@ -1,0 +1,30 @@
+(* A declaration at a pair beside a generic one of two parameters: walk runs the generic one, though the pair is the more specific. *)
+component TupleBesideGeneric
+export Executable
+trait S end
+trait V extends S end
+object Vo extends V end
+object So extends S end
+(* a generic one of two parameters beside a tuple one *)
+f[\X extends Object\](x: X, y: X): String = "generic"
+f(p: (V, V)): String = "tuple"
+(* the same with two parameters each *)
+g[\X extends Object\](x: X, y: X): String = "generic"
+g(x: V, y: V): String = "plain"
+(* all three *)
+h[\X extends Object\](x: X, y: X): String = "generic"
+h(x: S, y: S): String = "two S"
+h(p: (V, V)): String = "tuple"
+(* without a generic one *)
+k(x: S, y: S): String = "two S"
+k(p: (V, V)): String = "tuple"
+run(): () = do
+    a: S = Vo
+    b: S = So
+    v: V = Vo
+    println("" || f(a, a) || " " || f(v, v) || " " || f(b, b))
+    println("" || g(a, a) || " " || g(v, v) || " " || g(b, b))
+    println("" || h(a, a) || " " || h(v, v) || " " || h(b, b))
+    println("" || k(a, a) || " " || k(v, v) || " " || k(b, b))
+  end
+end

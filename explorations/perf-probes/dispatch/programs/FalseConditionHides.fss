@@ -1,0 +1,22 @@
+(* A method whose where clause is false at an instance, over an inherited method of the same parameter type: which one runs there? *)
+component FalseConditionHides
+export Executable
+trait Shape end
+object Sq extends Shape end
+trait Base
+  kind(x: Object): String = "base"
+end
+trait Holder[\T extends Object\] extends Base
+  kind(x: Object): String where { T extends Shape } = "shape"
+end
+object H[\T extends Object\]() extends Holder[\T\] end
+object K[\T extends Object\]() extends Base
+  kind(x: Object): String where { T extends Shape } = "shape"
+end
+viaB(b: Base): String = b.kind(1)
+viaH[\T extends Object\](b: Holder[\T\]): String = b.kind(1)
+run(): () = do
+  println(viaB(H[\Sq\]()) || " " || viaB(H[\String\]()) || " " || viaB(K[\Sq\]()) || " " || viaB(K[\String\]()))
+  println(viaH[\Sq\](H[\Sq\]()) || " " || viaH[\String\](H[\String\]()))
+end
+end

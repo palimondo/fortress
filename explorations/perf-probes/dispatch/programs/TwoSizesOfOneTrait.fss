@@ -1,0 +1,7 @@
+(* An object below two instances of one trait at different sizes: the checker refuses it, walk runs it. *)
+component TwoSizesOfOneTrait
+export Executable
+trait Vec[\nat k\] end
+object O extends { Vec[\2\], Vec[\3\] } end
+run(): () = println("ran")
+end
