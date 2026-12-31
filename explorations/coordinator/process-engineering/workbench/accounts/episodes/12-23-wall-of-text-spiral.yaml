@@ -140,8 +140,12 @@ open: >-
   explanation has failed twice, and what may start meanwhile. They had not been
   talked about. So the skill still had the rule to hold everything, while the
   coordinator had undertaken to answer each point in the length that it needs.
-  The least sure point of the study is whether a question in the middle of a
-  reading needed its answer at once, since a transcript cannot show that.
+  In the afternoon of 24 December the curator asked for one more study of the
+  spiral, on the marks that models were then setting on the whole conversation,
+  since these could also find the remarks that carry no exact quote. It went on
+  the held list. The least sure point of the study of ten days is whether a
+  question in the middle of a reading needed its answer at once, since a
+  transcript cannot show that.
 from:
   matter: >-
     8de89394-173f.1 6e2a6085-85eb.2,3 a2c29a11-b6d8.4,5,6 34cec61e-64f7.5,6
@@ -159,10 +163,13 @@ from:
   worked: >-
     3cc696fc-0a3a.3,4 21ce6724-fdfe.1 4346de23-0698.1,2
     e07659dd-1f77.1,2,3,4,5,6,7,17 a568769e-f1d5.1 4ef485a7-2c46.1
-  open: 5f3b871d-dc66.6,7 56e7664c-7483.4,5
+  open: >-
+    5f3b871d-dc66.6,7 56e7664c-7483.4,5 3d637d92-a077.1,2,3,4
+    e15306c8-3fa4.1,2,3
 commits: >-
   10cd43d13e the study into the repository, f6bc1aa753 the edit of 13 October,
-  ebfa86725b the sentence on reports
+  ebfa86725b the sentence on reports, 3fdca81d17 the further study on the held
+  list
 workers: >-
   aac10f24f6dee4187 the history of the name and the rule, a83c8a90126dd647f the
   study
