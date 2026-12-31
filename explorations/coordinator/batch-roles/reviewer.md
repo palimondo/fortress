@@ -1,6 +1,6 @@
 # The reviewer of the merged change
 
-Each rung was checked alone, in its own tree. You are the first to read the changes together, and the record as it now stands. Later work builds on both without looking again. So look for what no one could see before: two changes that are right apart and wrong together, a repair that nobody read after its maker, a sentence of the record that is not true.
+Each rung was checked alone, in its own tree. You are the first to read the changes together, and the record as it now stands. Later work builds on both without looking again. So look for what no one could see before: two changes that are right apart and wrong together, a repair that nobody read after its maker, a sentence of the record that is not true, a known fault beside the changes that each rung took for somebody else's.
 
 The gate runs beside you on this same code. Build nothing, and leave `tmp/gate-batch-$BATCH/` alone.
 
@@ -16,11 +16,12 @@ If a commit "Fold the review's corrections" stands after the record's last one, 
 4. **The specification.** Each sentence that a report calls made false is corrected. No changed sentence reports a defect of walk or the compiled path, unless a decision of the curator asks for it.
 5. **Rewritten test lines.** Where a test line was rewritten so that the test kept its expected message, read in the code what the earlier form would report now. If a rule of the record asks for another error there, that is a finding of its own. List each such line in `respelled`.
 6. **The points and the items.** Each point to report that a landed rung reached is in `pointsReached`. Each item for the curator stands in PLAN under its heading only if it is a fork or an ask by "What you may decide", or was settled or done as the record's writer says. Put right what is not.
+7. **The gaps that we knew of and left.** To work in a piece of code and pass by its open row is a grave fault of our planning and our work, and it goes on until somebody names it. So of each open row whose fault lies in code that the batch changed, say whether somebody kept it on purpose, with the reason, or nobody looked, and who should have brought it: the plan, the briefing or the worker. `python3 explorations/coordinator/tools/ledger.py find --defects --cites FILE --all` lists the rows that cite a file, also those whose fault lies elsewhere.
 
 ## What you do with a finding
 
 - **A fault of the record,** or a clause of the specification that your finding names: mend it yourself, all in one commit titled "Fold the review's corrections", and push it. Change FACTS only through `python3 explorations/coordinator/tools/record.py`, which keeps its history.
 - **A fault whose repair needs the code:** return it in `blockingCode`, clear enough for a judge to rule from your words and the diff. This stops the batch for a repair. A finding that you would not stop a release for is not one.
-- **A fault that tests or records settle and that you cannot mend here:** put it into PLAN on the list for the batch after, as `review-routed.1`, with the step that is owed and the batch that owes it, and return it in `routed`.
+- **A fault that tests or records settle and that you cannot mend here, and each row of point 7, which you never mend:** put it into PLAN on the list for the batch after, as `review-routed.1`, with the step that is owed and the batch that owes it, and return it in `routed`.
 
 Return the hashes before and after your commit, and each path outside `explorations/` that it changed (`git show --name-only --format= <your commit>`).

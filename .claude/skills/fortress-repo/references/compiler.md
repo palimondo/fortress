@@ -369,4 +369,4 @@ To find where the time goes, use JFR on the count stage's checker, instrumented 
 
     $T 'doc:explorations/perf-probes/checker-speed-2/REPORT.md#Decisions, findings' 'doc:explorations/perf-probes/checker-speed/REPORT.md#Decisions, findings'
 
-If you review a change of the checker, the curator wants its numbers seen by somebody other than its author. So run the count stage yourself, once on the base build and once on the correct commit, in a worktree seeded at it (`worktrees.md`), and see whether the times are about those of the report. If a pass changed code after that commit, see also whether the results of the two commits are the same.
+If you review a change of the checker, the curator wants its numbers seen by somebody other than its author. Look whether they are there, belong to the commits that the report names, and are explained: a slowdown, and each difference between the results. Take only those that are missing. A second run of the same code shows nothing new, and the gate runs the count once more on the merged code.
