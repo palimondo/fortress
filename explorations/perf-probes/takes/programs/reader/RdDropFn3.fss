@@ -1,0 +1,9 @@
+component RdDropFn3
+export Executable
+idg[\T\](x: T): T = x
+run(): () = do
+  n: ZZ32 = 3
+  (a, b) = idg(n, fn (y) => y)
+  println(a + 1)
+end
+end

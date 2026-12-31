@@ -1,0 +1,11 @@
+component RdBad6
+export Executable
+trait Tr
+  fm[\T\](self, x: T, y: T): String = "fm"
+  fone[\T\](self, x: T): String = "fone"
+end
+object Ob extends Tr end
+run(): () = do
+  println(fone(Ob, 3, 4))
+end
+end

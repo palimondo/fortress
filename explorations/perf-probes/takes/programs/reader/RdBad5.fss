@@ -1,0 +1,8 @@
+component RdBad5
+export Executable
+object Bx[\T\](x: T, y: T) end
+run(): () = do
+  b = Bx(3)
+  println("made")
+end
+end

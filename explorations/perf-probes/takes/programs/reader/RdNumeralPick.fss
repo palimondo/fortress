@@ -1,0 +1,37 @@
+component RdNumeralPick
+export Executable
+a1(x: Any): String = "any"
+a1(a: ZZ32, b: ZZ32): String = "two ZZ32"
+a2(x: Any): String = "any"
+a2(a: NN32, b: NN32): String = "two NN32"
+g1[\T\](x: T): String = "generic"
+g1(a: ZZ32, b: ZZ32): String = "two ZZ32"
+g2[\T\](x: T): String = "generic"
+g2(a: NN32, b: NN32): String = "two NN32"
+p1(x: Any): String = "any"
+p1(a: (ZZ32, ZZ32)): String = "pair ZZ32"
+g3[\T\](x: T): String = "generic"
+g3(a: NN32): String = "one NN32"
+trait D
+  d1[\T\](x: T): String = "generic"
+  d1(a: ZZ32, b: ZZ32): String = "two ZZ32"
+  d2(x: Any): String = "any"
+  d2(a: NN32, b: NN32): String = "two NN32"
+end
+object Dob extends D end
+run(): () = do
+  n: ZZ32 = 3
+  println("a1(5, 6) " a1(5, 6))
+  println("a1((5, 6)) " a1((5, 6)))
+  println("a1(n, 6) " a1(n, 6))
+  println("a2(5, 6) " a2(5, 6))
+  println("g1(5, 6) " g1(5, 6))
+  println("g1(n, 6) " g1(n, 6))
+  println("g2(5, 6) " g2(5, 6))
+  println("g3(5) " g3(5))
+  println("p1(5, 6) " p1(5, 6))
+  println("d1(5, 6) " Dob.d1(5, 6))
+  println("d1(n, 6) " Dob.d1(n, 6))
+  println("d2(5, 6) " Dob.d2(5, 6))
+end
+end

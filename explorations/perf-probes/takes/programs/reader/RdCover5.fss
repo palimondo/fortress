@@ -1,0 +1,13 @@
+component RdCover5
+export Executable
+trait T
+  abstract z(self): String
+end
+object O extends T
+  z(self, xs: ZZ32...): String = "zv"
+end
+run(): () = do
+  println("REACHED")
+  println(z(O))
+end
+end

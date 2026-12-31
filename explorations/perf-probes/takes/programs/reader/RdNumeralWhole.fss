@@ -1,0 +1,28 @@
+component RdNumeralWhole
+export Executable
+kind(x: Any): String = typecase x of
+    (a: ZZ64, b: ZZ64) => "64 64"
+    (a: ZZ64, b: ZZ32) => "64 32"
+    (a: ZZ32, b: ZZ32) => "32 32"
+    else => "other"
+  end
+par[\T\](x: T): String = kind(x)
+trait H
+  dot[\T\](x: T): String = kind(x)
+  dotAny(x: Any): String = kind(x)
+  fm[\T\](self, x: T): String = kind(x)
+end
+object Ho extends H end
+run(): () = do
+  k: ZZ64 = widen(4)
+  println("kind(k, 5) " kind(k, 5))
+  println("kind((k, 5)) " kind((k, 5)))
+  println("par(k, 5) " par(k, 5))
+  println("par((k, 5)) " par((k, 5)))
+  println("dot(k, 5) " Ho.dot(k, 5))
+  println("dot((k, 5)) " Ho.dot((k, 5)))
+  println("dotAny(k, 5) " Ho.dotAny(k, 5))
+  println("fm(Ho,(k, 5)) " fm(Ho, (k, 5)))
+  println("par(5, 5) " par(5, 5))
+end
+end

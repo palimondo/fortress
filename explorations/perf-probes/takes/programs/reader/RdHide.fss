@@ -1,0 +1,16 @@
+component RdHide
+export Executable
+trait T
+  z(self): String = "T.z"
+end
+object O extends T
+  z(self, xs: ZZ32...): String = "O.z"
+end
+atT(t: T): String = z(t)
+run(): () = do
+  println("REACHED")
+  println(z(O))
+  println(z(O, 3))
+  println(atT(O))
+end
+end

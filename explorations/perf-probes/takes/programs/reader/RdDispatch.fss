@@ -1,0 +1,33 @@
+component RdDispatch
+export Executable
+object Circle end
+object Square end
+twice[\T\](x: T): T = do println("generic"); x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do println("two"); (x, y) end
+three[\T\](x: T): String = "generic"
+three(x: Circle, y: Any, z: Circle): String = "three"
+in1[\S\](s: S): Any = twice(s, s)
+in2[\S\](s: S): Any = twice(s)
+in3[\S\](s: S): String = three(s, 3, s)
+anyIn(a: Any): Any = twice(a, a)
+trait Dt[\E\]
+  tw[\T\](x: T): String = "generic"
+  tw(x: E, y: E): String = "two"
+end
+object DtO[\E\]() extends Dt[\E\] end
+in4[\S\](d: Dt[\S\], s: S): String = d.tw(s, s)
+in5(d: Dt[\Circle\], s: Any): String = d.tw(s, s)
+run(): () = do
+  ignore(twice(Circle, Circle))
+  ignore(in1(Circle))
+  ignore(in1(Square))
+  ignore(in2((Circle, Circle)))
+  ignore(in2(Circle))
+  ignore(anyIn(Circle))
+  println(in3(Circle))
+  println(in3(Square))
+  println(in4(DtO[\Circle\](), Circle))
+  println(in5(DtO[\Circle\](), Circle))
+  println(in5(DtO[\Circle\](), Square))
+end
+end

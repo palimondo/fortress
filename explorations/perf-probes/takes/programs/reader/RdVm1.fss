@@ -1,0 +1,30 @@
+component RdVm1
+export Executable
+trait Tr[\E\]
+  v[\T\](a: String, xs: T...): String = a " " |xs|
+  w[\T, U\](a: T, b: U, xs: E...): String = "w " |xs|
+  first[\T\](d: T, xs: T...): T = d
+  viaSelf[\T\](x: T): String = self.v("self", x, x, x)
+  bounded[\T extends Object\](xs: T...): String = "bounded " |xs|
+end
+object Ob[\E\]() extends Tr[\E\]
+  v[\T\](a: String, xs: T...): String = "Ob " a " " |xs|
+end
+object Plain extends Tr[\ZZ32\] end
+gen[\S\](t: Tr[\S\], s: S): () = do
+  println("gen " t.v("a", s, s))
+  println("gen " t.v[\S\]("a"))
+  println("gen " t.w(s, "b", s, s))
+  println("gen " t.viaSelf(s))
+end
+run(): () = do
+  n: ZZ32 = 3
+  o = Ob[\ZZ32\]()
+  println(o.v("a", n, n)); println(Plain.v("a", n, n)); println(Plain.v[\ZZ32\]("a"))
+  println(o.w("x", 'c', n)); println(o.w("x", 'c'))
+  println(o.first(n)); println(o.first(n, 4, 5)); println(o.first("a", "b"))
+  println(o.viaSelf("s")); println(Plain.viaSelf(n))
+  println(o.bounded(n, n)); println(o.bounded("a"))
+  gen(o, n); gen(Plain, n)
+end
+end

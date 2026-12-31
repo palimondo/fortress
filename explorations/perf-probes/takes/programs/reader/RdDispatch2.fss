@@ -1,0 +1,22 @@
+component RdDispatch2
+export Executable
+object Circle end
+object Square end
+three[\T\](x: T): String = "generic"
+three(x: Circle, y: Any, z: Circle): String = "three"
+in3[\S\](s: S): String = three(s, 3, s)
+trait Dt[\E\]
+  tw[\T\](x: T): String = "generic"
+  tw(x: E, y: E): String = "two"
+end
+object DtO[\E\]() extends Dt[\E\] end
+in4[\S\](d: Dt[\S\], s: S): String = d.tw(s, s)
+in5(d: Dt[\Circle\], s: Any): String = d.tw(s, s)
+run(): () = do
+  println(in3(Circle))
+  println(in3(Square))
+  println(in4(DtO[\Circle\](), Circle))
+  println(in5(DtO[\Circle\](), Circle))
+  println(in5(DtO[\Circle\](), Square))
+end
+end

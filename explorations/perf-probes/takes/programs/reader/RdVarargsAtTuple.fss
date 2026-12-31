@@ -1,0 +1,28 @@
+component RdVarargsAtTuple
+export Executable
+import List.{...}
+anys(xs: Any...): ZZ32 = |xs|
+gen[\E\](xs: E...): ZZ32 = |xs|
+viaAny[\T\](x: T): ZZ32 = anys(x)
+viaGen[\T\](x: T): ZZ32 = gen(x)
+viaTwo[\T\](x: T): ZZ32 = gen(x, x)
+listOf[\T\](x: T): ZZ32 = |<|x|>|
+trait V[\E\]
+  m(xs: Any...): ZZ32 = |xs|
+  own(x: E): ZZ32 = self.m(x)
+end
+object Vob[\E\]() extends V[\E\] end
+run(): () = do
+  n: ZZ32 = 3
+  p = (n, n)
+  println("anys(p) " anys(p))
+  println("viaAny(p) " viaAny(p))
+  println("viaAny(n, n) " viaAny(n, n))
+  println("gen(p) " gen(p))
+  println("viaGen(p) " viaGen(p))
+  println("viaTwo(p) " viaTwo(p))
+  println("listOf(p) " listOf(p))
+  println("own(p) " (Vob[\(ZZ32, ZZ32)\]()).own(p))
+  println("viaAny(()) " viaAny(()))
+end
+end

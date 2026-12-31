@@ -1,0 +1,23 @@
+component RdLibX
+export RdLibX
+object Cx end
+kindOf(x: Any): String = typecase x of
+    (a: ZZ32, b: ZZ32) => "pair"
+    (a: Any, b: Any) => "tuple2"
+    a: ZZ32 => "ZZ32"
+    else => "other"
+  end
+xone[\T\](x: T): String = "one " kindOf(x)
+xany(x: Any): String = "any " kindOf(x)
+xmany[\T\](xs: T...): String = "many " |xs|
+xbound[\T extends Object\](x: T): String = "bound " kindOf(x)
+xtwo[\T\](x: T, y: T): String = "two"
+object Xb[\T\](x: T) end
+trait Xt[\E\]
+  m[\T\](x: T): String = "m " kindOf(x)
+  v[\T\](xs: T...): String = "v " |xs|
+  fm[\T\](self, x: T): String = "fm " kindOf(x)
+  fv[\T\](self, xs: T...): String = "fv " |xs|
+end
+object Xo[\E\]() extends Xt[\E\] end
+end

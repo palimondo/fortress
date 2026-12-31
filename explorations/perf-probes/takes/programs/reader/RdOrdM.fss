@@ -1,0 +1,90 @@
+component RdOrdM
+export Executable
+trait Tt
+  c1[\T\](x: T): String = "m c1 #1"
+  c1(x: Any, y: Any): String = "m c1 #2"
+  c2(x: Any): String = "m c2 #1"
+  c2[\T\](x: T, y: T): String = "m c2 #2"
+  c4(x: (ZZ32, Any)): String = "m c4 #1"
+  c4(x: ZZ32, y: ZZ32): String = "m c4 #2"
+  c5[\T\](x: T): String = "m c5 #1"
+  c5[\A, B\](p: (A, B)): String = "m c5 #2"
+  c5(x: ZZ32, y: ZZ32): String = "m c5 #3"
+  c6(x: Any): String = "m c6 #1"
+  c6(x: Object, y: Object): String = "m c6 #2"
+  c6(p: (ZZ32, Object)): String = "m c6 #3"
+  c6(x: ZZ32, y: ZZ32): String = "m c6 #4"
+  c7[\T\](x: T): String = "m c7 #1"
+  c7(x: Any, y: Any, z: Any): String = "m c7 #2"
+  c7(x: ZZ32, y: Any): String = "m c7 #3"
+end
+object Oo extends Tt end
+run(): () = do
+  n: ZZ32 = 3
+  s: String = "s"
+  println("Oo.c1(n): " Oo.c1(n))
+  println("Oo.c1(s): " Oo.c1(s))
+  println("Oo.c1(n, n): " Oo.c1(n, n))
+  println("Oo.c1((n, n)): " Oo.c1((n, n)))
+  println("Oo.c1(n, s): " Oo.c1(n, s))
+  println("Oo.c1((n, s)): " Oo.c1((n, s)))
+  println("Oo.c1(s, n): " Oo.c1(s, n))
+  println("Oo.c1((s, n)): " Oo.c1((s, n)))
+  println("Oo.c1(s, s): " Oo.c1(s, s))
+  println("Oo.c1((s, s)): " Oo.c1((s, s)))
+  println("Oo.c1(n, n, n): " Oo.c1(n, n, n))
+  println("Oo.c1((n, n, n)): " Oo.c1((n, n, n)))
+  println("Oo.c2(n): " Oo.c2(n))
+  println("Oo.c2(s): " Oo.c2(s))
+  println("Oo.c2(n, n): " Oo.c2(n, n))
+  println("Oo.c2((n, n)): " Oo.c2((n, n)))
+  println("Oo.c2(n, s): " Oo.c2(n, s))
+  println("Oo.c2((n, s)): " Oo.c2((n, s)))
+  println("Oo.c2(s, n): " Oo.c2(s, n))
+  println("Oo.c2((s, n)): " Oo.c2((s, n)))
+  println("Oo.c2(s, s): " Oo.c2(s, s))
+  println("Oo.c2((s, s)): " Oo.c2((s, s)))
+  println("Oo.c2(n, n, n): " Oo.c2(n, n, n))
+  println("Oo.c2((n, n, n)): " Oo.c2((n, n, n)))
+  println("Oo.c4(n, n): " Oo.c4(n, n))
+  println("Oo.c4((n, n)): " Oo.c4((n, n)))
+  println("Oo.c4(n, s): " Oo.c4(n, s))
+  println("Oo.c4((n, s)): " Oo.c4((n, s)))
+  println("Oo.c5(n): " Oo.c5(n))
+  println("Oo.c5(s): " Oo.c5(s))
+  println("Oo.c5(n, n): " Oo.c5(n, n))
+  println("Oo.c5((n, n)): " Oo.c5((n, n)))
+  println("Oo.c5(n, s): " Oo.c5(n, s))
+  println("Oo.c5((n, s)): " Oo.c5((n, s)))
+  println("Oo.c5(s, n): " Oo.c5(s, n))
+  println("Oo.c5((s, n)): " Oo.c5((s, n)))
+  println("Oo.c5(s, s): " Oo.c5(s, s))
+  println("Oo.c5((s, s)): " Oo.c5((s, s)))
+  println("Oo.c5(n, n, n): " Oo.c5(n, n, n))
+  println("Oo.c5((n, n, n)): " Oo.c5((n, n, n)))
+  println("Oo.c6(n): " Oo.c6(n))
+  println("Oo.c6(s): " Oo.c6(s))
+  println("Oo.c6(n, n): " Oo.c6(n, n))
+  println("Oo.c6((n, n)): " Oo.c6((n, n)))
+  println("Oo.c6(n, s): " Oo.c6(n, s))
+  println("Oo.c6((n, s)): " Oo.c6((n, s)))
+  println("Oo.c6(s, n): " Oo.c6(s, n))
+  println("Oo.c6((s, n)): " Oo.c6((s, n)))
+  println("Oo.c6(s, s): " Oo.c6(s, s))
+  println("Oo.c6((s, s)): " Oo.c6((s, s)))
+  println("Oo.c6(n, n, n): " Oo.c6(n, n, n))
+  println("Oo.c6((n, n, n)): " Oo.c6((n, n, n)))
+  println("Oo.c7(n): " Oo.c7(n))
+  println("Oo.c7(s): " Oo.c7(s))
+  println("Oo.c7(n, n): " Oo.c7(n, n))
+  println("Oo.c7((n, n)): " Oo.c7((n, n)))
+  println("Oo.c7(n, s): " Oo.c7(n, s))
+  println("Oo.c7((n, s)): " Oo.c7((n, s)))
+  println("Oo.c7(s, n): " Oo.c7(s, n))
+  println("Oo.c7((s, n)): " Oo.c7((s, n)))
+  println("Oo.c7(s, s): " Oo.c7(s, s))
+  println("Oo.c7((s, s)): " Oo.c7((s, s)))
+  println("Oo.c7(n, n, n): " Oo.c7(n, n, n))
+  println("Oo.c7((n, n, n)): " Oo.c7((n, n, n)))
+end
+end

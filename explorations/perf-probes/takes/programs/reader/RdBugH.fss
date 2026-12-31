@@ -1,0 +1,10 @@
+component RdBugH
+export Executable
+trait Taker[\E\]
+  h[\U\](self, x: ZZ32): String
+end
+object Keeper extends Taker[\ZZ32\]
+  h[\U\](self, x: ZZ32): String = "ping"
+end
+run(): () = println(h(Keeper, 3))
+end

@@ -1,0 +1,7 @@
+component RdBad1
+export Executable
+one[\T extends Object\](x: T): String = "one"
+two[\T\](x: T, y: T): String = "two"
+gen2[\S\](s: S): String = two(s)
+run(): () = println(gen2((3, 4)))
+end

@@ -1,0 +1,12 @@
+component RdIdx3
+export Executable
+f(x: Any): Any = "any"
+f(x: ZZ32, y: ZZ64): ZZ32 = 1
+f(x: ZZ64, y: ZZ32): ZZ32 = 2
+f(x: ZZ32, y: ZZ32): ZZ32 = 3
+f(x: ZZ32, y: ZZ32, z: ZZ32): ZZ32 = 4
+run(): () = do
+  r: ZZ32 = f(5, 6)
+  println(r)
+end
+end

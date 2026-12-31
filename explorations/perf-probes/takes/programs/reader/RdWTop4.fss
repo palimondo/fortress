@@ -1,0 +1,13 @@
+component RdWTop4
+export Executable
+trait Tr
+  first[\T\](d: T, xs: T...): T = d
+  viaSelf[\T\](x: T): T = self.first(x, x, x)
+end
+object Ob extends Tr end
+run(): () = do
+  n: ZZ32 = 3
+  println(Ob.first(n, 4))
+  println(Ob.viaSelf(n))
+end
+end
