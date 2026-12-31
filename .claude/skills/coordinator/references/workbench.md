@@ -53,7 +53,7 @@ On trial:
 - `screens`, by script: which numbers stood on the usage and context screens that the curator pasted? `workbench.py --week`
 - `flow`, by script: who told, read, wrote and gave back what, from the curator to the workers and back? `workbench.py --origin`, `--agent`, `--touched`, `--up`, `--down`
 
-What was launched and landed, and which commits changed a text that steers the work, `map.py` works out at each call.
+`map.py` works out at each call what was launched and landed, and which commits changed a text that steers the work.
 
 When a lens is finished, the skill writer adds its line here, with its command, before its branch lands on `main`. A lens without a line here is not found.
 

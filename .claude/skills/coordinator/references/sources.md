@@ -1053,3 +1053,4 @@ The curator's order of 2026-12-31 on lenses for agentic work sessions, as the co
 
 - `references/workbench.md`, "The lenses": the line of `flow`, on trial. The coordinator. That launches and commits are "stored in no lens" is cut, since `flow` stores them: the skill writer.
 - `references/analysis.md`, "Finding out what happened": `--agent` at the level of a worker; a level for a sentence, a report, a file or a commit, with what its answer cannot tell; `--raw` for a worker's record. The coordinator. That the level stands under the worker's, that the coordinating session asks for one sentence itself, and that the last level searches the talk of the two alone: the skill writer.
+- Both parts, the same day: the cold read, eleven flags upheld by the coordinator. From it: `--origin` and `--up` told apart, what is always "inferred", and that `--all` prints a shortened answer whole. That `--up` is not offered for a file: the skill writer, from `up` in `trace_flow.py`.

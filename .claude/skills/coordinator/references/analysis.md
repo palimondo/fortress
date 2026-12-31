@@ -28,7 +28,7 @@ This is for a question on how we work and what we did. What was found out about 
 - `explorations/coordinator/process-engineering/workbench/STUDIES.md`, "By what one asks": what the studies found, and the timeline of our attempts to work better.
 - `explorations/coordinator/INDEX.md`, by several words for the same thing. A report's line there seldom names each of its findings.
 
-**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single message, one question to the marks, or where one sentence comes from, it asks itself.
+**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single question it asks itself: on a message, to the marks, or on the way of one sentence, report, file or commit.
 
 **Begin at the level of the question, and go down.** The commands below stand by level. Each answer gives the numbers or the IDs that the next level takes, and at the bottom stand the messages. Go by the message: the readers who marked the talk were right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.
 
@@ -91,24 +91,24 @@ One message, or one moment:
 One worker, or a batch's run:
 
     $W --workers 2026-12-22                   a line for each worker
-    $W --agent a18717b01acbdde99              what it was told and by whom, had in hand, wrote and reported, and what of its words went on; of a run (wf_...), a line for each worker
+    $W --agent a18717b01acbdde99              what it was told and by whom, had in hand, wrote and reported, and who took over its words; of a run (wf_...), a line for each worker
     $W --inside a18717b01acbdde99 --short     what a worker, or a run, did, step by step
     $W --brief ID, --report ID                the whole text of what a worker was told, and of what it gave back
 
-One sentence, report, file or commit, on its way from hand to hand. A sentence in a brief or a skill steers many workers. The curator wants to know whose it is, and whether he was told. You once called such a sentence your own, and a worker had typed it. Ask here too where a number in a report comes from, and what became of a report. The answer is short and takes 1 to 8 seconds:
+Where one sentence, report, file or commit came from, and who got it. A sentence in a brief or a skill steers many workers. The curator asks whose it is, and whether he was told. You once called such a sentence your own, and a worker had typed it. Ask here too where a number in a report comes from, by the sentence that holds it. The answer takes 1 to 8 seconds:
 
-    $W --origin 'WORDS OF A SENTENCE'         who first typed it, by whose launch, up to the curator's message; then each wording: its commits and briefs, who took it over, and whether you wrote it to him in the chat
-    $W --origin FILE:LINE                     the same for a line on main
-    $W --up X                                 step by step to where X came from, up to the curator's message where there is one
-    $W --down X                               who received X
-    $W --touched FILE                         who wrote a file, or a commit, and who read it afterwards
+    $W --origin 'WORDS' or FILE:LINE          the life of one sentence, wording after wording: its earliest typing in the transcripts, the launches above it, its commits and briefs, who took it over, and whether you wrote it to him in the chat
+    $W --up 'WORDS'                           from text to text: the nearest text that the writer had in hand, that one's writer, and so on, as from a number in a summary to the worker's report behind it
+    $W --up ID, or a worker or a commit       the launches above it, and the curator's last message before them
+    $W --down 'WORDS', or any of these        who received it
+    $W --touched FILE, or a commit            who wrote it, and who read it afterwards
 
-`X` is words, the ID of a message or a record, a worker, a file or a commit. For a number, give the sentence that holds it. `--all` leaves nothing out, also with `--agent`. "inferred" marks a link that rests on equal words or on the time alone, and everything else is recorded in a transcript or in git. The answer cannot tell:
+The answer is shortened, and `--all` prints it whole, also with `--agent`. "inferred" marks a link that rests on equal words or on the time alone, as the nearest text and the curator's last message always do. Every other link is recorded. The answer cannot tell:
 
 - whether the curator was told in other words, or read a linked file: "never, in the chat" means these words only;
-- why somebody wrote something: it names the nearest text that the writer had in hand, and below some 60 % of the words that is mostly chance;
-- which message of the curator's stood behind a launch: it names the last one before it, by the time alone;
-- that an older wording belongs to the sentence, if the two share too few words: the later one shows as a new sentence.
+- why somebody wrote something. Look at the share of the words that is printed beside the nearest text: below some 60 % it is mostly chance;
+- whether the curator's last message before a launch is the one that led to it;
+- whether a sentence that looks new has an older wording with few of the same words.
 
 Sums, and lines for a script:
 
