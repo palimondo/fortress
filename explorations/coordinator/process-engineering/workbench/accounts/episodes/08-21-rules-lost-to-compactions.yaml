@@ -1,0 +1,127 @@
+episode: >-
+  Protocol, the file with the rules of collaboration: compactions had eaten
+  some of the rules, and a worker recovered them from the transcript into
+  `protocol.md`; but CLAUDE.md asked only to read it at the start of a session,
+  so in 23 compactions the coordinator read it whole twice, and rules went on
+  dropping out of its summaries
+when: 2026-08-21 to 2026-08-23
+matter: >-
+  When the coordinator's context is full, it is compacted: a summary takes the
+  place of the conversation. From three in the afternoon of 21 August to
+  midnight this happened fourteen times. The rules by which the curator and the
+  coordinator work together, such as who decides what is committed, how a text
+  is shown for approval, and which pushes need no question, stood in the
+  conversation and in these summaries, and apart from a few lines in a plan
+  nowhere else.
+wrong: >-
+  On 21 August the coordinator called it a standing order of the curator's that
+  generated files are never committed. The curator did not recall it. It was a
+  rule of the coordinator's own, which it had written into a plan that the
+  curator had approved as a whole.
+
+  Shortly after midnight the curator put the many compactions down to too
+  little delegation, and told the coordinator to have the rules of the
+  collaboration recovered by a worker if it no longer knew them. The
+  coordinator answered that this was not needed, since they had survived. The
+  curator had to order it a second time. By the worker's report the coordinator
+  then named four rules that it had lost: options are put into the chat and not
+  into the tool for questions, an explanation teaches and does not gloss over,
+  no order is ascribed to the curator without the curator's words, and a
+  worker's brief points to earlier research.
+why: >-
+  The coordinator had looked only at its own summary, and what is missing there
+  cannot be seen there. The 41 summaries of these days, laid side by side for
+  this account, show how a rule goes: each is written from the one before and
+  from what came since, so what nobody touches gets shorter and then is gone.
+  That options go into the chat stood in the summary of 21 August, 15:04, and
+  in none from 15:32 to the recovery. The rule to delegate was missing from
+  19:32 until the curator complained.
+method: >-
+  1. A worker (Opus, five minutes, 19 calls) got the path of the transcript and
+  was told not to read it whole, but to search it by words such as protocol,
+  standing, always, never, from now on, approve, and to read around the hits.
+  It was to look at the curator's messages and at the handover, a document from
+  earlier work with which the curator had opened this session on 18 August. It
+  was to quote the wording with its line, and to keep three kinds apart: rules
+  from the handover, rules that the curator had said since, and rules inferred
+  from corrections that came again and again. It was to take only rules of
+  working together, nothing technical, and to be complete, since "this will
+  replace lost memory".
+
+  2. The coordinator held the report against what it still knew, and so found
+  what it had lost.
+
+  3. It named two places that a compaction does not reach: CLAUDE.md itself,
+  which every context loads, or a file to which CLAUDE.md points. The curator
+  chose the file. It has 128 lines. Most rules have one of two marks: the
+  curator's word, which includes the handover, or inferred. Where an inferred
+  rule conflicts with what the curator says, the curator's word wins.
+worked: >-
+  The recovery by a worker worked, both times. On the 23rd the coordinator
+  asked three times within twelve minutes whether to bring `main` up to date,
+  which it had long done after every push. A worker found the curator's words
+  for it in three minutes, and found that the rule did stand in the file, but
+  without a mark and worded for fewer cases. It was written anew as an order,
+  with the curator's words, their day, how far it reaches, and "do not re-ask".
+  The coordinator gave the old wording as the reason why it had asked. But it
+  had not opened the file before it asked.
+
+  The pointer in CLAUDE.md did not work. It said to read the file at the start
+  of a session, and a compaction is no start of a session. In the 37 hours
+  after the commit there were 23 compactions, and the coordinator read the file
+  whole twice: once to amend it, and once when the curator ordered it. The
+  summaries now named the file, and carried only some of its rules. That `main`
+  follows every push stood for the last time in the summary of 22 August,
+  11:52. That a text for approval is shown as a page stood in the summary of 23
+  August, 06:08, and in none of the seven after it. At 11:55 the coordinator
+  gave the curator, who reads on a phone, only a path in the repository.
+
+  What held was what stood in the plan of the work at hand, since the
+  coordinator had to open the plan for the next step. The plan by which the
+  upgrade of the toolchain was redone on the 23rd was opened in each of the six
+  contexts in which this work ran. What was missing in it was forgotten all the
+  same: that the steps get tags had been decided and written into another plan,
+  and the coordinator reported the work as finished without the tags, until the
+  curator asked for them.
+
+  At nine on the 23rd the generated files had been taken out of the new series
+  of commits by the curator's decision. At 14:11, six compactions later, the
+  coordinator told the curator that they have to stay in the repository. It
+  said that it had looked into the old checkout, where they still were.
+done: >-
+  After this the curator raised the limit of the coordinator's context from
+  200K tokens to a million. They had kept it low because they held that a model
+  works worse in a full context. The coordinator wrote what had been decided so
+  far in the review that was under way into the document that was being
+  reviewed, so that it no longer hung on a summary.
+open: >-
+  Nothing made the coordinator open the protocol after a compaction. The
+  curator had ordered its commit before it was written, and nothing shows that
+  they read it.
+from:
+  matter: 78a34778-6120.7 c5213672-17a7.6
+  wrong: >-
+    97e123ff-eb25.1,13 fba4b757-cb2f.1,2 78a34778-6120.7,8,9 ed0ffa89-bb6d.14
+    79c0ba90-9a08.5,6 c5213672-17a7.6,7
+  why: ed0ffa89-bb6d.14 c5213672-17a7.6
+  method: >-
+    23fd7d67-50f7.5 71535223-689b c5213672-17a7.5,7,8,9 2df9b708-e5ef.1,2
+    7a5cb976-7928.2,3
+  worked: >-
+    db323bc8-df86.8 baabb874-2719.12 85e4df58-4218.4,5 dad2693a-c428.2,3,4
+    5e6d9498-1f6f.1,2 9e777ac0-27f6.3,4 fcb3db44-64a6.1 09df7b68-b68c.1,2,3
+    f04ddcfd-3548.1,2 e32968a9-c8f6.1 37219f2b-c3f7.1,2,3 4884ae44-19d0.1
+    cadb9d4e-9e78.2 28b78fe5-58fe.1,2 1dbf51c4-c03c.1,2
+  done: 15184110-dba4.2,3,4 0400fcb7-ac1b.1,2
+  open: 2df9b708-e5ef.1 7a5cb976-7928.1
+commits: >-
+  505d3ba480 the protocol, 9eafef956b the rule on `main`, 29c8a4d25f the
+  decisions of the review into its document
+workers: >-
+  agent-ad90f3bc recovered the rules, agent-a76c849a the rule on `main`. Their
+  transcripts lie only on the branch `transcripts`, under
+  bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/, and the summaries in the
+  transcript of that session.
+docs: rebuild-plan.md, readme-plan.md, c2-proposal.md
+phases: 4, 7
+kind: rules lost through compaction, a file that nobody opens

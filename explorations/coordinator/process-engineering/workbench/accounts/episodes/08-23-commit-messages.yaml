@@ -1,0 +1,111 @@
+episode: >-
+  Commit messages: 21 of them, full of test counts, timings and mishaps since
+  the plan and the briefs had asked for that as the project's log, were
+  rewritten in three rounds to what changed and why; a list of what to strip
+  took out little, a named reader took out the process, and only a limit halved
+  the length
+when: 2026-08-23
+matter: >-
+  The upgrade of the toolchain was being done again as a clean series of
+  commits, to be shown to strangers like a piece in a museum. The curator read
+  the messages on GitHub while the work went on, found them full of notes on
+  the process, and decided at once that the workers go on as before and that
+  all messages are gone through once at the end, before the branch becomes
+  `main`.
+wrong: >-
+  The 21 messages had 40,000 characters. They told which old commit a change
+  came from, what had deviated from the first upgrade, which errors had come up
+  on the way, how many tests had run and for how long. Some spoke of steps of
+  the plan by letters that nobody outside can know, and one of a commit that
+  had since been dropped. Two commits were empty and only recorded that a test
+  run had passed.
+why: >-
+  The workers had done what they were told. The plan for the first upgrade,
+  which the coordinator had written and the curator had approved as a whole,
+  had the rule that messages "carry the full reasoning (they are the project
+  log)". The plan for the new series took it over, and added that the results
+  of the test runs go into the message. The first briefs repeated the rule, and
+  the others asked for the numbers of the test runs in the message. So one text
+  had to serve as the record of the work and as the history for a stranger.
+method: >-
+  1. A document for the curator before anything is changed: each message in
+  full, what becomes of each commit, and the order of the steps. At first the
+  coordinator gave only the document's path in the repository. The curator
+  reads on a phone and could do nothing with it, so it became a page.
+
+  2. The coordinator's first version followed a list of its own of what is
+  stripped and what stays. The names of steps, the old commits, the deviations
+  and the timings went. The result of the test runs stayed in each message, as
+  proof that every step had passed. The two empty commits were dropped, and
+  four messages stayed as they were. Some 34,000 characters.
+
+  3. The curator then named the reader: somebody who looks at the repository as
+  a historic exhibit, without patience, and wants to see what was changed, and
+  nothing of the process of the upgrade. In the second version each word about
+  test runs, steps and mishaps went. A failed test stayed only where it is the
+  sign of the fault that the commit repairs, and numbers only in the commit
+  that makes the tests faster, where they are the point. Some 30,000
+  characters.
+
+  4. The curator set the limit: only the essential of what happened and why,
+  and fewer commits than the 19 that were left. The third version had 14
+  messages with 15,000 characters. Commits that make one act were joined, and
+  each repair of a fault kept its own.
+
+  5. Then single sentences. A flowery one was first put plainly, and when the
+  curator asked whether it belongs there at all, deleted. The same with a
+  paragraph on jars and scripts: it was made fluent, the curator said that this
+  had not been the point and asked what it was meant to tell. The coordinator
+  then found nothing in it that the change itself does not show, and deleted
+  it.
+done: >-
+  Lines are no longer broken by hand at 72 characters. The coordinator had done
+  so out of habit. A phone breaks the text at its own width, and the breaks
+  made by hand come on top. Only the title stays short.
+
+  What was taken out has a place of its own: the results of the test runs went
+  into the messages of eight tags, one for each version of the JDK, of Scala
+  and of ASM that the series passes through, and the course of the work stays
+  on the old branch.
+
+  The review had also changed the content of four files. A script built the
+  series anew, and a comparison of its last state with that of the old series
+  showed these four changes and nothing else.
+worked: >-
+  The curator found the descriptions of the third version "generally
+  excellent", but for the paragraph on jars, and approved the whole when that
+  was gone, nine hours after the first remark. The finished series has 14
+  commits.
+open: >-
+  The rule for the next commit message. The decision stands in the document for
+  this series, and the protocol, with the rules for all work, was not changed.
+  The tags had to be pushed and the branch renamed by the curator, from another
+  machine.
+from:
+  matter: 482ca594-e7a8.2,3,4 e4c8db06-5a09.2,3,4
+  wrong: 482ca594-e7a8.2 6a239e87-2ce2.2 fcb3db44-64a6.3,4 c40abfcf-b05b.2,3
+  why: e4c8db06-5a09.3
+  method: >-
+    37219f2b-c3f7.5,6,7 09df7b68-b68c.1 fcb3db44-64a6.2,4,5 6a239e87-2ce2.1,2
+    747f499c-b48b.2,3 992976d5-f400.1,2,4,6 c40abfcf-b05b.4,5,6,7,8,9,10,11
+    1ce06cf4-e006.1,2 002ecd2b-3988.1,2 15f7a021-6a16.1,3 3fd2b926-e1b4.2
+    ebcc35cd-073f.1 494401db-1a3e.1 a070ed65-7323.2 453b5aca-b004.1
+    77c6bdb6-2129.2,3 4e11099a-f7c5.1,2,3 2b82c0a4-57f0.1
+  done: >-
+    a92c4972-7b24.1,4,6 3acfdb3d-1a82.1,2,4,5 747f499c-b48b.2
+    94449d5a-1169.1,2,3
+  worked: a070ed65-7323.1,2 bfdb02f8-b43b.1
+  open: 94449d5a-1169.5,7
+commits: >-
+  d9ee1a3ddb the plan with the rule, d6c2b132fc c50820244e e722de2b6f the three
+  versions, 4de175ca4d the paragraph deleted, 8332bd34fa the last commit of the
+  finished series
+workers: >-
+  agent-a582f0fd and agent-a3bff516, two of the workers whose briefs ask for
+  the process in the message. Their transcripts lie only on the branch
+  `transcripts`, under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
+docs: modernization-plan.md, rebuild-plan.md, c2-proposal.md
+phases: 7
+kind: >-
+  text for a reader, a rule carried on from other work, deleting instead of
+  rewording

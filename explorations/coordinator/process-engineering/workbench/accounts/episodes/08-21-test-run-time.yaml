@@ -1,0 +1,112 @@
+episode: >-
+  Test suite speedup in August: testFast and testSystem, both run for each
+  change to the toolchain, cut from 13 to 7.5 minutes; an old log showed where
+  the time went, the compiled library was wiped and built twice in one run for
+  nothing, and then the big suites ran at the same time, each with a cache of
+  its own
+when: 2026-08-21 to 2026-08-23
+matter: >-
+  For each change to the build or the toolchain two test runs had to pass:
+  testFast, 1,377 tests, most of them for the compiler, and testSystem, 382
+  programs on the interpreter. On 21 August the curator asked whether they
+  could be faster. The upgrade of the toolchain was to be done a second time,
+  as a clean series of commits, and nearly each step of it needed both runs, so
+  each minute saved would count some ten times.
+wrong: >-
+  testFast took 11 minutes and testSystem 2, on a machine with four CPUs. That
+  afternoon a testFast with 223 failures had also been run a second time in
+  full, since the command had kept only the last 30 lines of its output and the
+  names of the failing tests were gone. From then on the whole output went into
+  a log file.
+why: >-
+  Found by the coordinator and a worker, from the log of a run and the code
+  that runs the tests. 97 percent of testFast was three big suites, one after
+  the other: CompilerJUTest, LibraryJUTest and OtherCompilerJUTest. The first
+  two each began by wiping the cache in which the compiled Fortress library
+  lies, and then compiled the library anew, for 99 and 120 seconds. With the
+  cache kept, the same step takes 20 at most. The wipe protects against a cache
+  that is out of date. The second one threw away what the same run had just
+  built.
+method: >-
+  1. Measure without a run. The log of the last run held the time of each
+  suite, and one line of shell sorted them. So the question could be looked
+  into while the curator read, and nothing was run for it.
+
+  2. Send a worker that only reads (Opus). It got those times and was asked
+  what each suite does, what the suites share, which ways to run them at the
+  same time are safe and what forbids each, with a gain and a risk for each
+  remedy. After twelve minutes there were four remedies, and three ways that
+  lead nowhere, each with its reason: threads inside one JVM (each test swaps
+  the global output stream), running the compiled programs without a child
+  process (the class loader refuses a second instance of itself, and at most 45
+  seconds could be won), one JVM for all suites (starting a JVM costs next to
+  nothing here, and settings would leak from suite to suite).
+
+  3. The coordinator put in the smallest remedy by itself: testFast wipes the
+  cache once at its start, and a setting, `fortress.junit.reset`, keeps the
+  suites from wiping it again. A suite that is run alone still wipes. The proof
+  was testFast twice in a row, both times with the same number of tests and no
+  failure, since the wipe has to give the second run the same start as the
+  first.
+
+  4. Only then, when the curator wanted the other remedies too, did it let
+  tests run at the same time, and gave each group a cache of its own, by the
+  setting `FORTRESS_CACHES`. Before that, four scripts and one Java method that
+  had the path of the cache written into them had to take it from this setting.
+  Otherwise a suite with its own cache would still have read or wiped the
+  shared one. testFast became four tracks, one for each big suite and one for
+  all the others, and testSystem four parts.
+not_taken: >-
+  An early place for the speedup in the clean series, which the curator had
+  asked for on 21 August, so that each later step would be faster. In the first
+  outline of the series the coordinator forgot it, and the curator had to ask
+  where it was. It then got its place after the last repair of the old tests,
+  since its own proof needs a run without a failure to compare with. When the
+  first steps had run at the old speed, the curator asked on 23 August whether
+  this order was a mistake. The coordinator kept to it, and gave another
+  reason: the first run without a failure should come from the test code of
+  2012, so that nobody can say that a faster one had swallowed something. By
+  its estimate this cost 45 to 50 minutes of slow runs.
+worked: >-
+  Step 3 brought testFast to 8 minutes 53, step 4 to 5 minutes 23. Both runs
+  together went from some 13 minutes to 7.5. In the clean series, with JDK 8,
+  testFast went from 12:59 to 6:35 and testSystem from 3:08 to 2:30, each
+  measured once. The number of tests stayed the same.
+
+  The gains of the two steps did not add up. With a cache of its own each track
+  compiles the library anew, so LibraryJUTest, which step 3 had brought from
+  201 to 88 seconds, took 243 after step 4. Running at the same time made up
+  for it. testFast now lasts as long as its longest suite, OtherCompilerJUTest,
+  with 321 seconds.
+
+  Splitting testSystem brought nothing on the day it was made, 2:08 as before.
+  The proposal had promised 40 to 60 seconds. But the interpreter spreads its
+  own work over the CPUs: the single run used some 404 seconds of CPU time in
+  its two minutes, so more than three of the four CPUs were busy already. This
+  stands only in the results, not in the proposal. The split stayed, since with
+  it a test run no longer touches the cache that lies in the repository.
+open: >-
+  A full compile still wipes the interpreter's cache. testFast gets shorter
+  only if its longest suite is itself split.
+from:
+  matter: c7fbd2b7-0ef5.1 a53411a9-59bf.5,6 cb8068b2-af1c.1
+  wrong: b2af9a27-a887.1,2 6cf6bfe6-49ef.2
+  why: be01c22c-45a8.1,3
+  method: >-
+    0475e4a2-ab26.1 be01c22c-45a8.3,4,5,6,7,8 cb8068b2-af1c.2,3
+    5c8951c7-9652.1,2,3,4 5ec1aae7-5949.1 02ad3c04-b45a.5
+  not_taken: >-
+    a53411a9-59bf.6 33dbcea6-f4dd.7 73462146-0299.8,9,10 3057592f-35ea.1,2
+    5ac56710-eb79.1,2
+  worked: 5c8951c7-9652.2 02ad3c04-b45a.2,3 e5c90a36-ee89.1 dc782185-07f1.2
+  open: 02ad3c04-b45a.4
+commits: >-
+  6aaf238e81 what the worker found, 4b1e500ca9 one wipe, e0f550094e four
+  tracks, 002e997b84 both in the clean series
+workers: >-
+  agent-a6a81729 looked into the test code, agent-a9c4230e put the speedup into
+  the clean series. Their transcripts lie only on the branch `transcripts`,
+  under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
+docs: test-suite-speedup.md, rebuild-plan.md
+phases: 2, 5
+kind: test runs that take too long, finding where time goes
