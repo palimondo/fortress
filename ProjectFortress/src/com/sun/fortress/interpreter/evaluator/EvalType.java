@@ -209,12 +209,17 @@ public class EvalType extends NodeAbstractVisitor<FType> {
 	}
     }
 
-    /** The sizes that env binds, as a map that SizeConditions reads by name; a name bound to no number reads null. */
+    /**
+     * The sizes and the booleans that env binds, as a map that SizeConditions reads by name; a name
+     * bound to neither reads null.
+     */
     public static java.util.Map<String, java.math.BigInteger> sizesOf(final Environment env) {
         return new java.util.AbstractMap<String, java.math.BigInteger>() {
             @Override public java.math.BigInteger get(Object k) {
                 Number n = env.getNatNull((String) k);
-                return n == null ? null : java.math.BigInteger.valueOf(n.longValue());
+                if (n != null) return java.math.BigInteger.valueOf(n.longValue());
+                Boolean b = env.getBoolNull((String) k);
+                return b == null ? null : SizeConditions.valueOf(b);
             }
             @Override public java.util.Set<java.util.Map.Entry<String, java.math.BigInteger>> entrySet() {
                 return java.util.Collections.emptySet();
