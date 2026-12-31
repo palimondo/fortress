@@ -1,0 +1,33 @@
+(* A condition between two static parameters of a trait, below which a type gives one argument for both: the condition holds, and the type's method is chosen beside the conditional parent's, also from another generic function and on a type variable, and where two conditions name each other (trait-parameters.tex, section "Where Clauses"). *)
+component ConditionBetweenOneArgument
+export Executable
+
+trait Top
+    kind(x: Object): String = "Top"
+end
+trait Low[\T extends Object, S extends Object\] extends { Top where { S extends T } } end
+object Both[\T extends Object\]() extends Low[\T, T\]
+    kind(x: T): String = "Both"
+end
+
+trait Alike[\T extends Object, S extends Object\] extends { Top where { S extends T, T extends S } } end
+object Two[\T extends Object, S extends Object\]() extends Alike[\T, S\]
+    kind(x: T): String = "Two"
+end
+
+inGeneric[\U extends Object\](b: Both[\U\], x: U, y: Object): String = b.kind(x) || " " || b.kind(y)
+inGenericOfTwo[\U extends Object\](x: U, y: Object): String = Two[\U, U\]().kind(x) || " " || Two[\U, U\]().kind(y)
+throughBound[\U extends Object, B extends Both[\U\]\](b: B, x: U): String = b.kind(x)
+
+run(): () = do
+    s: Object = "s"
+    t: Object = 1
+    assert(Both[\String\]().kind(s) || " " || Both[\String\]().kind(t), "Both Top", "a string, a number")
+    assert(inGeneric[\String\](Both[\String\](), "s", t), "Both Top", "from a generic function")
+    assert(throughBound[\String, Both[\String\]\](Both[\String\](), "s"), "Both", "on a type variable")
+    assert(Two[\String, String\]().kind(s) || " " || Two[\String, String\]().kind(t), "Two Top", "two conditions")
+    assert(inGenericOfTwo[\String\]("s", t), "Two Top", "two conditions, from a generic function")
+    println("PASS")
+end
+
+end
