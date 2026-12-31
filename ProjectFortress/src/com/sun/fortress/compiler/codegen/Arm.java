@@ -302,8 +302,8 @@ public final class Arm {
      * none is known.  at are the static arguments where f is the declaration that the call
      * names, else null.  self is the place of self among f's parameters where the dispatch
      * method takes it as its receiver.  called gives a parameter the argument that the call has
-     * at its place, and written says that the call writes it.  listed is null, or says for how
-     * many values this arm is.
+     * at its place, or null, which leaves it to its bounds, and written says that the call
+     * writes it.  listed is null, or says for how many values this arm is.
      */
     public Arm(Call call, Functional f, Signature signature, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
                int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed) {
@@ -591,7 +591,6 @@ public final class Arm {
         private final List<StaticParam> statics;
         private final F<StaticParam, StaticArg> called;
         private final boolean written;
-        private final List<Type> parameters = new ArrayList<Type>(), taken;
         /* By a static parameter's name: the argument that the values' static types fix and that
            the call's fixes, and the upper bounds that the call's places on it. */
         private final Map<String, StaticArg> byValues = new HashMap<String, StaticArg>(), byResult = new HashMap<String, StaticArg>();
@@ -607,12 +606,10 @@ public final class Arm {
             this.statics = statics;
             this.called = called;
             this.written = written;
-            this.taken = taken;
             Set<String> names = names(statics);
             List<Type> below = new ArrayList<Type>();
             for (int i = 0; i < taken.size(); i++) {
                 Type t = declared(asked.get(i));
-                parameters.add(t);
                 see(t, TypeStructure.COVARIANT, names, below);
                 if (taken.get(i) != null) match(t, declared(taken.get(i)), byValues, null);
             }
@@ -752,10 +749,7 @@ public final class Arm {
             StaticArg a = byValues.get(name);
             if (a == null && !inValues.contains(name)) {
                 a = byResult.get(name);
-                if (a == null) {
-                    a = called.apply(sp);
-                    if (a != null && !(sp.getKind() instanceof KindOp) && !takesWhatTheCallHas(sp, a)) a = null;
-                }
+                if (a == null) a = called.apply(sp);
                 if (a == null) {
                     if (sp.getKind() instanceof KindType) {
                         List<Type> least = upper(sp, true);
@@ -775,22 +769,6 @@ public final class Arm {
                 for (BaseType b : p.getExtendsClause())
                     if (names(b, Collections.singleton(name))) return true;
             return false;
-        }
-
-        /* Whether the declaration takes the values of every call at the call's own argument a for sp. */
-        private boolean takesWhatTheCallHas(StaticParam sp, StaticArg a) {
-            if (!(a instanceof TypeArg)) return true;
-            for (int i = 0; i < parameters.size(); i++)
-                if (parameter(parameters.get(i)) == sp
-                    && (taken.get(i) == null || !call.scope.lteq(taken.get(i), ((TypeArg) a).getTypeArg()))) return false;
-            for (StaticParam p : statics)
-                for (BaseType b : p.getExtendsClause())
-                    if (p != sp && parameter(b) == sp) {
-                        StaticArg below = argument(p);
-                        if (!(below instanceof TypeArg) || !call.scope.lteq(((TypeArg) below).getTypeArg(), ((TypeArg) a).getTypeArg()))
-                            return false;
-                    }
-            return withinBounds(sp, a);
         }
 
         private boolean withinBounds(StaticParam sp, StaticArg a) {

@@ -71,6 +71,7 @@ import com.sun.fortress.nodes.IntConstraint;
 import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.KindOp;
+import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.Op;
 import com.sun.fortress.nodes.OpArg;
 import com.sun.fortress.nodes.Param;
@@ -1253,7 +1254,7 @@ members.get(0) + "\n" +
         }
 
         /* What the member f of this set asks of a call. */
-        private Arm arm(final TaggedFunctionName run, TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed) {
+        private Arm arm(final TaggedFunctionName run, final TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed) {
             boolean closure = run != f;
             List<Type> values = new ArrayList<Type>(taken);
             if (selfIndex() != Naming.NO_SELF) values.remove(selfIndex());
@@ -1277,7 +1278,9 @@ members.get(0) + "\n" +
                            },
                            new F<StaticParam, StaticArg>() {
                                public StaticArg apply(StaticParam sp) {
-                                   return calledWith(run, sp);
+                                   /* A type that a call does not write is an argument of the declaration that the static call chose, and of no other. */
+                                   boolean leftOpen = !argumentsWritten && !f.equals(principalMember) && sp.getKind() instanceof KindType;
+                                   return leftOpen ? null : calledWith(run, sp);
                                }
                            }, argumentsWritten, listed);
         }
