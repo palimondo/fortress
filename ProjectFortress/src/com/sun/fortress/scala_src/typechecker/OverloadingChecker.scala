@@ -918,13 +918,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // A varargs declaration's expansion to one parameter takes a call's
                            // arguments as one tuple too (ofOneTuple), so it is read beside each other
                            // declaration at each number of arguments but one, which is read above.
+                           // Where the varargs one has the other's parameters at that number, its
+                           // receiver makes it the more specific there, and no call is left to the two.
                            for (v <- signatures; w <- v.ofOneTuple(isMethod); p <- signatures; if !(p eq v)) {
                              val single = if (isMethod) 2 else 1
                              val others = p.least match {
                                case Some(l) => (l to past).toList.flatMap(p.at(_))
                                case None => List(p)
                              }
-                             others.filter(_.size != single).exists(pa =>
+                             def inPlaceOf(va: Declared, pa: Declared) = isMethod &&
+                               (oracle.lteq(va.arrow, pa.arrow) || lowerByReceiver(va, pa, oracle)) &&
+                               oracle.lteq(withoutSelf(pa.arrow, 0), withoutSelf(va.arrow, 0))
+                             others.filter(pa => pa.size != single && !v.at(pa.size).exists(inPlaceOf(_, pa))).exists(pa =>
                                if (oracle.equiv(w.arrow, pa.arrow)) { duplicateError(name, w, pa, isMethod); true }
                                else refused(w, pa))
                            }
