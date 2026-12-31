@@ -240,7 +240,7 @@ public class ProjectProperties {
         "fortress.compile.desugar.getset", "fortress.compile.desugar.objexpr", "fortress.compile.macro",
         "fortress.compile.predesugar.assignment", "fortress.compile.predesugar.extendsobject", "fortress.compile.testcoercion",
         "fortress.compile.typecheck", "fortress.compile.usescala",
-        "fortress.disable.contravariance", "fortress.schema.subtype.cache");
+        "fortress.schema.subtype.cache");
 
     /** The switches that change nothing that is kept: they print or verify beside the work, or are read by a run or a test. */
     private static final List<String> OTHER_SWITCHES = List.of(
@@ -391,9 +391,6 @@ public class ProjectProperties {
     public final static String API_TREE_SUFFIX = "tfi";
 
     public final static boolean leakCheck = getBoolean("fortress.test.leaks", false);
-
-    public static final boolean DISABLE_CONTRAVARIANCE =
-        getBoolean("fortress.disable.contravariance", true);
 
     public static final boolean DEBUG_METHOD_TAGGING = 
         getBoolean("fortress.debug.method.tagging", false);
