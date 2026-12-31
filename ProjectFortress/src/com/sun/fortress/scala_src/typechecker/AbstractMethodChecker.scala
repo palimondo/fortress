@@ -37,7 +37,6 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil
-import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Iterators._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -51,8 +50,7 @@ import com.sun.fortress.useful.Debug
  * with compatible signatures and modifiers.
  */
 class AbstractMethodChecker(component: ComponentIndex,
-                            unitAnalyzer: TypeAnalyzer)
-    extends ExpressionWalker {
+                            unitAnalyzer: TypeAnalyzer) {
   implicit var typeAnalyzer = unitAnalyzer
   var errors = List[StaticError]()
   val componentName = component.ast.getName
@@ -66,8 +64,6 @@ class AbstractMethodChecker(component: ComponentIndex,
                  case _ =>
                }
     }
-    // check object expressions
-    walk(component.ast)
     errors
   }
 
@@ -80,6 +76,9 @@ class AbstractMethodChecker(component: ComponentIndex,
     val oldTypeAnalyzer = typeAnalyzer
     val members = Members.of(NU.getName(od).asInstanceOf[Id], typeAnalyzer.traits).get
     var checked = Set[JavaFunctional]()
+    if (ObjectExpressions.isName(NU.getName(od)))
+      for ((f: JavaFunctionalMethod, _, _) <- toListFromImmutable(members.all) ; if members.all(f.name).forall(members.isOwn(_)))
+        error(f.getSpan, "Object expressions should not define any new functional methods.")
     // The methods that the object provides, also where the conditions of its conditional extends entries hold.
     for (reading <- members.readings) {
       typeAnalyzer = reading.analyzer
@@ -123,7 +122,7 @@ class AbstractMethodChecker(component: ComponentIndex,
 	  }
 	  error(NU.getSpan(od),
 		"The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
-		"\n    has no concrete implementation in the object " + tth.getName +
+		"\n    has no concrete implementation in the " + ObjectExpressions.kindAndName(tth.getName) +
 		" in component " + componentName + ".")
         }
       }
@@ -187,51 +186,6 @@ class AbstractMethodChecker(component: ComponentIndex,
       if (i == n) cs.exists(c => inside(chosen.reverse, c))
       else ps(i).forall(p => all(i + 1, p :: chosen))
     all(0, Nil)
-  }
-
-  private def traceObjectExprMethods(o: ObjectExpr, ms: List[Members.Declaration]) = {
-    println(ms.size + " method" + (if (ms.size == 1) "" else "s") + " for object expression " + o)
-    for { (meth, _, tt) <- ms } println(tt + ": " + meth)
-  }
-
-  // This doesn't work, but the eventual plan is to lift all object expressions to become top-level objects with generated names.
-  private def checkObjectExpression(oe: ObjectExpr, members: Members) = {
-    // An object expression does not have static parameters, so no need to make a new TypeAnalyzer.
-    val tth = oe.getHeader
-    val methods = toListFromImmutable(members.all)
-    // traceObjectExprMethods(oe, methods)
-    // If any method inherited and not overridden is abstract,
-    // then there was a failure to provide a concrete definition.
-    for ((meth, _, tt) <- methods) {
-      if (isAbstractMethod(meth, tt)) {
-// TODO: Unfortunately, this code does not work properly.  The typechecker needs for object expression types to have names.
-//         error(NU.getSpan(oe),
-//               "The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
-//               "\n    has no concrete implementation in the object expression in component " + componentName + ".")
-      }
-    }
-  }
-
-  override def walk(node:Any):Any = {
-    node match {
-      case o@SObjectExpr(SExprInfo(span, _, _),
-                         STraitTypeHeader(_, _, name, _, _, _, extendsC, _, decls),
-                         _) => {
-        val members = Members.ofExpression(IndexBuilder.buildObjectExprIndex(o), typeAnalyzer)
-        checkObjectExpression(o, members)
-        val inheritedNames: Set[IdOrOpOrAnonymousName] = members.names.filter(members.all(_).exists(!members.isOwn(_))).toSet
-        for {
-          d <- decls;
-          if d.isInstanceOf[FnDecl];
-          val f = d.asInstanceOf[FnDecl];
-          if NU.isFunctionalMethod(NU.getParams(f));
-          if !inheritedNames.contains(NU.getName(f))
-        } error(NU.getSpan(d),
-                "Object expressions should not define any new functional methods.")
-      }
-      case _ => super.walk(node)
-    }
-    node
   }
 
   private def isAbstractMethod(meth: JavaFunctional, tt: TraitType): Boolean = {

@@ -25,7 +25,6 @@ import com.sun.fortress.compiler.Types
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
-import com.sun.fortress.nodes_util.NodeFactory
 import com.sun.fortress.nodes_util.NodeUtil
 import com.sun.fortress.scala_src.disambiguator.SelfParamDisambiguator
 import com.sun.fortress.scala_src.nodes._
@@ -33,7 +32,6 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil._
 import com.sun.fortress.scala_src.useful.Errors._
-import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SNodeUtil
@@ -62,45 +60,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
       checkDeclComprises(typ, errors, analyzer)
       checkDeclSelfParams(typ, errors, analyzer)
     }
-    if (!isApi) checkObjectExprComprises(compilation_unit.ast, errors, analyzer)
-    if (!isApi) checkObjectExprSelfParams(compilation_unit.ast, errors, analyzer)
     toJavaList(removeDuplicates(toListFromImmutable(errors)))
-  }
-
-  /* An object expression that extends a trait with a comprises clause, explicitly or
-   * through the traits it extends, must be a subtype of a listed type, as the trait's
-   * extenders together must be: an object expression has no static parameters and no
-   * comprises clause of its own, and the trait table does not know it. */
-  private def checkObjectExprComprises(ast: Node,
-                                       errors: JavaList[StaticError],
-                                       analyzer: TypeAnalyzer): Unit = {
-    object finder extends ExpressionWalker {
-      var scope = analyzer
-      private def within(sparams: JavaList[StaticParam], node: Any): Any = {
-        val outer = scope
-        scope = scope.extend(toListFromImmutable(sparams), None)
-        super.walk(node)
-        scope = outer
-        node
-      }
-      override def walk(node: Any): Any = node match {
-        case d: TraitObjectDecl => within(NodeUtil.getStaticParams(d), node)
-        case f: FnDecl => within(NodeUtil.getStaticParams(f), node)
-        case o: ObjectExpr =>
-          val extended = toListFromImmutable(o.getHeader.getExtendsClause).map(_.getBaseType).collect {
-            case t: TraitType => t }
-          val self = NodeFactory.makeMaybeIntersectionType(toJavaList(extended))
-          val closed = (extended ++ extended.flatMap(t => scope.ancestors(t).collect { case a: TraitType => a })).distinct
-          for (t <- closed; listed <- scope.comprisedTypes(t))
-            if (!comprisesContains(listed.map(_.asInstanceOf[NamedType]).toSet, self, scope))
-              error(errors, "Invalid comprises clause: " + t.getName +
-                    " has a comprises clause\n    but an object expression that extends it" +
-                    " is not a subtype of a type it lists.", o)
-          super.walk(node)
-        case _ => super.walk(node)
-      }
-    }
-    finder(ast)
   }
 
   /* A trait with no comprises clause whose type parameter X_k is its self parameter
@@ -115,13 +75,13 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
     STypesUtil.getTypes(decl, globalEnv, compilation_unit) match {
       case ti:TraitIndex => toOption(ti.typeOfSelf) match {
         case Some(self_type) =>
-          val named = SNodeUtil.getTraitType(self_type).getOrElse(self_type)
+          val named = SNodeUtil.getTraitType(self_type).getOrElse(self_type).toString
           val new_analyzer = analyzer.extend(toListFromImmutable(ti.staticParameters), None)
           for (extension <- toListFromImmutable(ti.extendsTypes)) extension match {
             case STraitTypeWhere(_, st@STraitType(_, name, args, _), _) =>
               selfParamArg(name, args) match {
                 case Some(a) if !new_analyzer.lteq(self_type, a) =>
-                  error(errors, named + " extends " + st + ", whose self parameter is " + a +
+                  error(errors, (if (ObjectExpressions.isName(decl)) "An " + named else named) + " extends " + st + ", whose self parameter is " + a +
                         ", but " + named + " is not a subtype of " + a + ".", extension)
                 case _ =>
               }
@@ -131,41 +91,6 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
       }
       case _ =>
     }
-  }
-
-  /* An object expression that extends an instantiation C[\A_1, ..., A_n\] of a trait
-   * whose self parameter is X_k must be an A_k, as a declaration must. */
-  private def checkObjectExprSelfParams(ast: Node,
-                                        errors: JavaList[StaticError],
-                                        analyzer: TypeAnalyzer): Unit = {
-    object finder extends ExpressionWalker {
-      var scope = analyzer
-      private def within(sparams: JavaList[StaticParam], node: Any): Any = {
-        val outer = scope
-        scope = scope.extend(toListFromImmutable(sparams), None)
-        super.walk(node)
-        scope = outer
-        node
-      }
-      override def walk(node: Any): Any = node match {
-        case d: TraitObjectDecl => within(NodeUtil.getStaticParams(d), node)
-        case f: FnDecl => within(NodeUtil.getStaticParams(f), node)
-        case o: ObjectExpr =>
-          val extended = toListFromImmutable(o.getHeader.getExtendsClause).map(_.getBaseType).collect {
-            case t: TraitType => t }
-          val self = NodeFactory.makeMaybeIntersectionType(toJavaList(extended))
-          for (st@STraitType(_, name, args, _) <- extended)
-            selfParamArg(name, args) match {
-              case Some(a) if !scope.lteq(self, a) =>
-                error(errors, "An object expression extends " + st + ", whose self parameter is " + a +
-                      ", but the object expression is not a subtype of " + a + ".", o)
-              case _ =>
-            }
-          super.walk(node)
-        case _ => super.walk(node)
-      }
-    }
-    finder(ast)
   }
 
   /* The static argument at the self parameter's position, when the named trait has one. */
@@ -312,7 +237,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
 		  // every subtrait and object of a value trait is a value type (traits.tex,
 		  // "Value Traits"), as walk refuses it at load (FTraitOrObject.enforceValueness)
 		  if ( si.ast.getHeader.getMods.isValue && !ti.ast.getHeader.getMods.isValue )
-		    error(errors, decl.getText + ": non-value subtype of value type " + st, extension)
+		    error(errors, decl + ": non-value subtype of value type " + st, extension)
 		  if ( new_analyzer.definitelyExcludes(tt, st) ) {
 		      error(errors, "Type " + tt + " excludes " + name +
 			    " but it extends " + name + ".", extension)
@@ -349,8 +274,10 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
 		    error(errors, "Invalid comprises clause: " +
                           "a trait with a comprises ...,\n    such as " + name +
 			  ", should not be extended.", ti.ast)
-		case _ => error(errors, "Invalid type in extends clause: " +
-				extension.getBaseType, extension)
+		// what an object expression extends that is no trait its check refuses (Misc)
+		case _ => if (!ObjectExpressions.isName(decl))
+			    error(errors, "Invalid type in extends clause: " +
+				  extension.getBaseType, extension)
 	      }
 	    case _ => error(errors, "Invalid type in extends clause: " +
 			    extension.getBaseType, extension)

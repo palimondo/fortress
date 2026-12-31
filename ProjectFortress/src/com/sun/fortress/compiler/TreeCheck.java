@@ -266,6 +266,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         if (n instanceof CaseExpr || n instanceof AsExpr) return Shell.getCompiledExprDesugaring();
         if (n instanceof CoercionInvocation) return Shell.getCoercionDesugaring();
         if (n instanceof FieldRef) return Shell.getGetterSetterDesugaring();
+        if (n instanceof ObjectExpr) return Shell.getObjExprDesugaring();
         return n instanceof DummyExpr;
     }
 

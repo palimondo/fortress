@@ -18,6 +18,7 @@ import edu.rice.cs.plt.collect.CollectUtil
 import edu.rice.cs.plt.iter.IterUtil
 import edu.rice.cs.plt.tuple.{Pair => JPair}
 import com.sun.fortress.compiler.NamingCzar
+import com.sun.fortress.compiler.disambiguator.DelegatingNameEnv
 import com.sun.fortress.compiler.disambiguator.LocalFnEnv
 import com.sun.fortress.compiler.disambiguator.LocalVarEnv
 import com.sun.fortress.compiler.disambiguator.NameEnv
@@ -359,6 +360,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         extendWithFields(vars)
         extendWithAccessors(span, gettersAndSetters, provided, vars)
         extendWithMethods(inheritedMs ++ fns, vars)
+        extendWithFunctionalMethods(decls)
         val old_inTraitOrObject = inTraitOrObject
         inTraitOrObject = true
         val new_decls = walkFieldsInOrder(decls)
@@ -770,6 +772,20 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         case id: Id if id.getApiName.isNone && definedDecls.exists(named(_, id.getText)) =>
           toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
         case _ => super.unambiguousFunctionNames(name)
+      }
+    }
+  }
+
+  /* An object expression's functional methods stand in it beside the top-level declarations of
+   * their names, among which those of a declared object are found. */
+  private def extendWithFunctionalMethods(decls: List[Decl]): Unit = {
+    val functional = decls.collect { case d: FnDecl if NU.isFunctionalMethod(NU.getParams(d)) => d }
+    if (!functional.isEmpty) env = new DelegatingNameEnv(env) {
+      override def unambiguousFunctionNames(name: IdOrOp): JSet[IdOrOp] = {
+        val found = toSet(super.unambiguousFunctionNames(name))
+        if (toSet(_env.unambiguousFunctionNames(name)).exists(found(_)))
+          toJavaSet(found ++ functional.filter(NU.getName(_) == name).map(_.getUnambiguousName))
+        else toJavaSet(found)
       }
     }
   }

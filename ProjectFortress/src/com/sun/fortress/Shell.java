@@ -437,6 +437,7 @@ public final class Shell {
             case "build":
                 useCompilerLibraries();
                 setTypeChecking(true);
+                setObjExprDesugaring(true);
                 setPhaseOrder( PhaseOrder.compilerPhaseOrder );
                 break;
             case "typecheck":

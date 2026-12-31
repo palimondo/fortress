@@ -17,6 +17,7 @@ import edu.rice.cs.plt.tuple.OptionVisitor;
 
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.typechecker.ObjectExpressions;
 import com.sun.fortress.useful.*;
 
 public class ErrorMsgMaker extends NodeAbstractVisitor<String> {
@@ -158,7 +159,7 @@ public class ErrorMsgMaker extends NodeAbstractVisitor<String> {
     }
 
     public String forId(Id node) {
-        return hashCodify(node, NodeUtil.nameString(node));
+        return hashCodify(node, ObjectExpressions.isName(node) ? ObjectExpressions.said(node) : NodeUtil.nameString(node));
     }
 
     public String forOp(Op node) {
@@ -355,6 +356,7 @@ public class ErrorMsgMaker extends NodeAbstractVisitor<String> {
     }
 
     public String forTraitType(TraitType node) {
+        if (ObjectExpressions.isName(node.getName())) return forId(node.getName());
         String constructorName = hashCodify(node.getName(), NodeUtil.shortNameString(node.getName()));
         if (node.getArgs().isEmpty()) {
             return constructorName;
