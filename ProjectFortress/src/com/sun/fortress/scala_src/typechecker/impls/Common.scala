@@ -18,9 +18,6 @@ import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.exceptions.StaticError.errorMsg
 import com.sun.fortress.nodes._
-import com.sun.fortress.nodes_util.NodeUtil
-import com.sun.fortress.nodes_util.NodeFactory
-import com.sun.fortress.useful.NI
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.typechecker._
 import com.sun.fortress.scala_src.useful.Lists._
@@ -47,38 +44,7 @@ trait Common { self: STypeChecker =>
                                             receiverType: Type)
                                             : Set[Method] = {
 
-    val traitTypes = traitTypesCallable(receiverType)
-    val ttAsWheres = traitTypes.map(NodeFactory.makeTraitTypeWhere)
-    val allMethods = commonInheritedMethods(ttAsWheres, analyzer.traits).groupBy(_.name)
-    allMethods.getOrElse(methodName, List[Method]()).toSet
-  }
-
-  /**
-   * Given a type, which could be a VarType, Intersection or Union, return the TraitTypes
-   * that this type could be used as for the purposes of calling methods and fields.
-   */
-  protected def traitTypesCallable(typ: Type): Set[TraitType] = typ match {
-    case t:TraitSelfType => traitTypesCallable(t.getNamed)
-    case t@SObjectExprType(_, extended) => Set(extended.flatMap(traitTypesCallable):_*)
-    case t:TraitType => Set(t)
-
-    // Combine all the trait types callable from constituents.
-    case typ:IntersectionType =>
-      conjuncts(typ).filter(NodeUtil.isTraitType).flatMap(traitTypesCallable)
-
-    // Get the trait types callable from the upper bounds of this parameter.
-    case SVarType(_, name, _) => toOption(analyzer.env.staticParam(name)) match {
-      case Some(s@SStaticParam(_, _, _, ts, _, _, _, SKindType(_), _)) =>      // TODO: variance needs to be addressed
-        Set(ts:_*).filter(NodeUtil.isTraitType).flatMap(traitTypesCallable)
-      case _ => Set.empty[TraitType]
-    }
-
-    case SUnionType(_, ts) =>
-      NI.nyi("You should be able to call methods on this type," + typ +
-                           "but this is not yet implemented.")
-      Set.empty[TraitType]
-
-    case _ => Set.empty[TraitType]
+    Members.dotted(receiverType, methodName, analyzer).toSet
   }
 
 }

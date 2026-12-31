@@ -26,9 +26,8 @@ import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
-import com.sun.fortress.scala_src.useful.Lists;
+import com.sun.fortress.scala_src.typechecker.Members;
 import com.sun.fortress.scala_src.useful.STypesUtil;
-import com.sun.fortress.scala_src.useful.Sets;
 import com.sun.fortress.useful.Useful;
 
 import edu.rice.cs.plt.tuple.Option;
@@ -191,10 +190,11 @@ public final class ClassPlan {
         final Type schema;
         final boolean hasBody;
 
-        Member(Functional f, StaticTypeReplacer instance, TraitType owner, boolean own, Set<String> taken) {
+        Member(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> declaration, boolean own) {
+            Functional f = declaration._1();
             this.functional = f;
-            this.instance = instance;
-            this.owner = owner;
+            this.instance = declaration._2();
+            this.owner = declaration._3();
             this.own = own;
             this.self = ((HasSelfType) f).selfPosition();
             this.overloadName = NodeUtil.nameString(instance.replaceIn(f.name())) + (f instanceof FunctionalMethod ? " self " + self : "");
@@ -216,7 +216,7 @@ public final class ClassPlan {
             }
             this.places = renamed;
             this.domain = instance.replaceIn(byPlace.replaceIn(withoutSelf()));
-            scala.Option<Type> s = STypesUtil.paramsWithoutSelfApart(f, instance, taken(taken));
+            scala.Option<Type> s = has.parameters(declaration);
             this.schema = s.isDefined() ? s.get() : null;
         }
 
@@ -374,13 +374,10 @@ public final class ClassPlan {
         return new StaticTypeReplacer(sps, places);
     }
 
-    @SuppressWarnings("unchecked")
-    private static scala.collection.immutable.Set<String> taken(Set<String> names) {
-        return Sets.toSet(names);
-    }
-
     final TraitType type;
     final boolean isTrait;
+    /** Which methods the type has. */
+    final Members has;
     private final TypeAnalyzer analyzer;
     private final APIName api;
     /** The class that holds the type's own code, and the interface or class by which its value's methods are called. */
@@ -401,23 +398,16 @@ public final class ClassPlan {
         this.plain = new View(inside);
         this.api = api;
         this.codeClass = codeClass;
-        Set<String> taken = new java.util.HashSet<String>();
-        for (StaticArg a : type.getArgs()) taken.add(a.toString());
-        TypeConsIndex index = inside.traits().typeCons(type.getName()).unwrap();
-        for (StaticParam p : index.staticParameters()) taken.add(NodeUtil.nameString(p.getName()));
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t :
-                 CodeGen.byPlace(STypesUtil.allMethods(type, inside).secondSet())) {
-            if (!(t._1() instanceof HasSelfType)) continue;
-            Member m = new Member(t._1(), t._2(), t._3(), inside.equiv(t._3(), type), taken);
+        this.has = Members.of(type.getName(), inside.traits()).get();
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t : CodeGen.byPlace(has.all())) {
+            Member m = new Member(t, has.isOwn(t));
             members.add(m);
             List<Member> group = byName.get(m.overloadName);
             if (group == null) byName.put(m.overloadName, group = new ArrayList<Member>());
             group.add(m);
         }
-        reach(type, Collections.<WhereConstraint>emptyList());
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
-                 CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
-            if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
+        for (scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object> h : CodeGen.overriddenByPlace(has))
+            if (!overriddenBy.containsKey(h._2()._1())) overriddenBy.put(h._2()._1(), h._1()._1());
     }
 
     /* The relations between two declarations of one name. */
@@ -501,34 +491,14 @@ public final class ClassPlan {
 
     private final View plain;
     private final Map<String, View> views = new java.util.HashMap<String, View>();
-    /** The conditions under which the type extends each of its supertypes, by the supertype's name; none for one that it extends in any case. */
-    private final Map<String, List<WhereConstraint>> conditions = new TreeMap<String, List<WhereConstraint>>();
-
-    private void reach(TraitType t, List<WhereConstraint> under) {
-        String name = t.getName().toString();
-        List<WhereConstraint> known = conditions.get(name);
-        if (known != null && known.size() <= under.size()) return;
-        conditions.put(name, under);
-        if (!(analyzer.traits().typeCons(t.getName()).unwrap() instanceof TraitIndex)) return;
-        for (BaseType p : Sets.toJavaSet(analyzer.parents(t)))
-            if (p instanceof TraitType) reach((TraitType) p, under);
-        for (scala.Tuple2<BaseType, scala.collection.immutable.List<scala.Tuple2<Type, BaseType>>> p : Lists.toJavaList(analyzer.conditionalParents(t))) {
-            if (!(p._1() instanceof TraitType)) continue;
-            List<WhereConstraint> with = new ArrayList<WhereConstraint>(under);
-            for (scala.Tuple2<Type, BaseType> c : Lists.toJavaList(p._2()))
-                if (c._1() instanceof VarType && analyzer.env().staticParam(((VarType) c._1()).getName()).isDefined())
-                    with.add(new WhereExtends(NodeFactory.makeSpanInfo(NodeUtil.getSpan(c._1())), ((VarType) c._1()).getName(), Useful.list(c._2())));
-            reach((TraitType) p._1(), with);
-        }
-    }
-
     /** What is known where a value of the type is held by the type that declares m. */
     private View at(Member m) {
         String name = m.owner.getName().toString();
-        List<WhereConstraint> under = conditions.get(name);
-        if (under == null || under.isEmpty()) return plain;
         View v = views.get(name);
-        if (v == null) views.put(name, v = new View(where(under)));
+        if (v == null) {
+            List<WhereConstraint> under = has.conditionsTo(m.owner.getName());
+            views.put(name, v = under.isEmpty() ? plain : new View(where(under)));
+        }
         return v;
     }
 
@@ -543,10 +513,7 @@ public final class ClassPlan {
      * specific than another only where its type extends the other's.
      */
     TypeAnalyzer underItsConditions() {
-        Map<String, WhereConstraint> all = new LinkedHashMap<String, WhereConstraint>();
-        for (List<WhereConstraint> under : conditions.values())
-            for (WhereConstraint c : under) all.put(c.toString(), c);
-        return all.isEmpty() ? analyzer : where(new ArrayList<WhereConstraint>(all.values()));
+        return has.inside().analyzer();
     }
 
     /** Whether a's type extends b's, by the extends clauses, whatever condition one of them has. */
@@ -565,7 +532,7 @@ public final class ClassPlan {
     }
     private final Map<String, Set<String>> supertypes = new java.util.HashMap<String, Set<String>>();
 
-    /** Whether o, declared by a type below p's, keeps the type from inheriting p: at p's parameter types, and at each of p's static arguments. */
+    /** Whether o takes p's arguments in its place, by the receiver: it is declared by a type below p's, at p's parameter types, and at each of p's static arguments. */
     private boolean replaces(Member o, Member p, View v) {
         return o != p && declaredBelow(o, p) && v.sameParameters(o, p) && v.boundsWithin(p, o);
     }

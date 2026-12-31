@@ -14,10 +14,8 @@ package com.sun.fortress.scala_src.typechecker
 import _root_.java.util.ArrayList
 import _root_.java.util.{List => JavaList}
 import _root_.java.util.{Set => JavaSet}
-import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.tuple.{Option => JavaOption}
 import edu.rice.cs.plt.tuple.{Pair => JavaPair}
-import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.IndexedRelation
 import com.sun.fortress.compiler.GlobalEnvironment
 import com.sun.fortress.compiler.NamingCzar
@@ -29,13 +27,11 @@ import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.ProperTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
-import com.sun.fortress.compiler.index.TypeConsIndex
 import com.sun.fortress.compiler.index.{Function => JavaFunction}
 import com.sun.fortress.compiler.index.{Functional => JavaFunctional}
 import com.sun.fortress.compiler.index.{FunctionalMethod => JavaFunctionalMethod}
 import com.sun.fortress.compiler.index.{Method => JavaMethod}
 import com.sun.fortress.compiler.index.{Variable => JavaVariable}
-import com.sun.fortress.compiler.index.{HasSelfType => JavaHasSelfType}
 import com.sun.fortress.compiler.index.DeclaredFunction
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.exceptions.InterpreterBug
@@ -59,7 +55,6 @@ import com.sun.fortress.scala_src.useful._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.STypesUtil._
-import com.sun.fortress.scala_src.useful.SNodeUtil.alphaRename
 import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.nodes._
 
@@ -149,42 +144,24 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def isAbstract(a: (ArrowType,Option[Int],Option[JavaFunctional])) =
         a._3.exists(f => isFunctionalMethod(f) && f.body.isNone)
       if (!onlyConcrete || !arrows.exists(isAbstract)) return arrows
-      // each functional method's declaring trait or object, and the traits that it extends
-      // at any depth, read on the declarations themselves, with no instance of their
-      // static parameters
-      def declarer(f: JavaFunctional): Option[TypeConsIndex] =
-        toOption(typeAnalyzer.traits.typeCons(f.asInstanceOf[JavaFunctionalMethod].declaringTrait))
-      def above(d: TypeConsIndex): List[TypeConsIndex] = d match {
-        case di: TraitIndex =>
-          typeAnalyzer.extend(toListFromImmutable(di.staticParameters), None)
-                      .ancestors(STypesUtil.declToTraitType(di.ast)).toList.flatMap {
-            case at: TraitType => toOption(typeAnalyzer.traits.typeCons(at.getName)).toList
-            case _ => Nil }
-        case _ => Nil }
-      val declared = arrows.map(a => {
-        val d = a._3.filter(isFunctionalMethod).flatMap(declarer)
-        (a, d, d.map(above).getOrElse(Nil)) })
       // an abstract one that a functional method of a trait or object extending its
-      // declarer implements with the same parameter types
-      def implemented(a: (ArrowType,Option[Int],Option[JavaFunctional]), ad: Option[TypeConsIndex]) =
-        isAbstract(a) && ad.isDefined &&
-        declared.exists { case (c, cd, cabove) =>
-          !(c._1 eq a._1) && c._2 == a._2 && cd.isDefined && !(cd.get eq ad.get) &&
-          cabove.exists(_ eq ad.get) && globalOracle.equiv(a._1, c._1) }
-      declared.filter { case (a, ad, _) => !implemented(a, ad) }.map(_._1)
+      // declarer implements with the same parameter types: that type has replaced it
+      def implements(c: JavaFunctional, a: JavaFunctional) = c match {
+        case m: JavaFunctionalMethod => Members.of(m.declaringTrait, typeAnalyzer.traits).exists(
+          _.inside.named(m.name).replaced.exists { case (o, p, equal) => equal && (o._1 eq c) && (p._1 eq a) })
+        case _ => false }
+      arrows.filterNot(a => isAbstract(a) && arrows.exists(c =>
+        implements(c._3.get, a._3.get) && globalOracle.equiv(a._1, c._1)))
     }
 
-    // for functional methods: every one the type provides, abstract ones included, as
-    // toMethodArrows reads dotted ones; but an abstract one implemented by a declaration
-    // of a subtype with the same parameter types
-    private def toFunctionalMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)],
-                                         oracle: OverloadingOracle):
-        List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
-      val arrows = set.filter(p => p match { case (f, _, _) => isFunctionalMethod(f)})
-         .toList.sortWith(providedBefore).map(p => p match { case (f, replacer, tt) =>
+    // for functional methods, as toMethodArrows reads dotted ones
+    private def toFunctionalMethodArrows(set: Iterable[Members.Declaration]):
+        List[(ArrowType,Option[Int],Option[JavaFunctional])] =
+      set.filter(p => p match { case (f, _, _) => isFunctionalMethod(f)})
+         .toList.sortWith(providedBefore).map(p => p match { case (f, replacer, _) =>
               //TODO: Figure out whether I should get the lifted parameters or not. The original code DID.  I think the answer is NO. 2/21/2012
               val (sparams, apart) = ownStaticParamsApart(f)
-              ((selfTyped(NF.makeArrowType(f.getSpan,
+              (selfTyped(NF.makeArrowType(f.getSpan,
                                 replacer.replaceIn(apart(paramsToType(f.parameters, f.getSpan))),
                                 replacer.replaceIn(apart(f.getReturnType.unwrap)),
 				sparams), f,
@@ -193,33 +170,12 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 replacer.replaceIn(apart(f.getReturnType.unwrap)),
                                 sparams)),
                Some(f.asInstanceOf[JavaFunctionalMethod].selfPosition),
-	       Some(f)), tt)})
-      def implemented(a: (ArrowType,Option[Int],Option[JavaFunctional]), tt: TraitType) =
-        a._3.get.asInstanceOf[JavaFunction].body.isNone &&
-        arrows.exists(p => p match { case (c, ctt) =>
-          !(c._1 eq a._1) && c._2 == a._2 && typeAnalyzer.lteq(ctt, tt) && !typeAnalyzer.lteq(tt, ctt) &&
-          oracle.equiv(a._1, c._1) })
-      arrows.filter(p => !implemented(p._1, p._2)).map(_._1)
-    }
-
-    /* A declaration's parameter types without self, as the trait or object being checked
-     * has them, over the method's own static parameters renamed apart (ownStaticParamsApart):
-     * what STypesUtil.providedMethods compares. */
-    private def paramsWithoutSelf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Option[Type] = d match {
-      case (f, replacer, _) =>
-        val ps = toListFromImmutable(f.parameters)
-        val kept = f match {
-          case m: JavaFunctionalMethod => ps.zipWithIndex.filter(_._2 != m.selfPosition).map(_._1)
-          case _ => ps }
-        STypesUtil.paramsToType(kept, f.getSpan).map { t =>
-          val (sparams, apart) = ownStaticParamsApart(f)
-          replacer.replaceIn(insertStaticParams(apart(t), sparams)) }
-    }
+	       Some(f))})
 
     // for dotted methods
     // a getter or setter is a dotted method too (traits.tex, "Method Declarations"): its
     // receiver and, for a setter, its one parameter, as a declared method's are read
-    private def toMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
+    private def toMethodArrows(set: Iterable[Members.Declaration])
                            : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
       set.filter(p => p match { case (f, _, _) =>
                    isDeclaredMethod(f) || ((isGetter(f) || isSetter(f)) && f.getReturnType.isSome) })
@@ -291,7 +247,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * type (traits.tex, "Method Declarations"); their return types are read so too
      * (lowerByReceiver). */
     private val declaredArrows = new java.util.IdentityHashMap[ArrowType, (ArrowType,Option[Int],Option[JavaFunctional])]()
-    private def toMethodArrowsWithReceivers(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
+    private def toMethodArrowsWithReceivers(set: Iterable[Members.Declaration])
                                            : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
       set.toList.sortWith(providedBefore).flatMap(d => toMethodArrows(Set(d)).headOption.map { m =>
         declaredArrows.put(m._1, withDeclaredReceiver(m, d))
@@ -322,30 +278,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* An inherited method's own static parameters, each whose name is a static parameter
      * of the trait or object being checked renamed apart, so that the arguments the
      * replacer puts in place of the declaring trait's parameters are not captured. */
-    private def ownStaticParamsApart(f: JavaFunctional): (JavaList[StaticParam], Type => Type) = {
-      val own = toListFromImmutable(boundedStaticParameters(f, false))
-      val env = typeAnalyzer.env
-      val taken = own.map(_.getName.getText).toSet
-      val clash = own.filter(p => env.contains(p.getName))
-      if (clash.isEmpty) return (toJavaList(own), (t: Type) => t)
-      val subst: List[(IdOrOp, IdOrOp)] = clash.map { p =>
-        val n = p.getName
-        val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                            .find(m => !env.contains(m) && !taken.contains(m.getText)).get
-        (n, fresh) }
-      def apart(t: Type): Type = alphaRename(subst, t).asInstanceOf[Type]
-      // every own parameter's bounds are renamed, so that a bound naming a renamed parameter names it still
-      val renamed = own.map(p => {
-        def bounds = toJavaList(toListFromImmutable(p.getExtendsClause).map(b => alphaRename(subst, b).asInstanceOf[BaseType]))
-        subst.find(_._1 == p.getName) match {
-          case Some((_, m)) => NF.makeStaticParam(p, m.asInstanceOf[Id], bounds)
-          case None => p.getName match {
-            case n: Id if !p.getExtendsClause.isEmpty => NF.makeStaticParam(p, n, bounds)
-            case _ => p }
-        } })
-      (toJavaList(renamed), apart)
-    }
-
+    private def ownStaticParamsApart(f: JavaFunctional): (JavaList[StaticParam], Type => Type) =
+      STypesUtil.ownStaticParamsApart(f, typeAnalyzer.env.contains(_))
 
     /* Whether the on-demand import i of the api index imports a functional or variable
      * whose name has the text name: once for the api, though several of its names have
@@ -516,7 +450,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         // All inherited abstract methods in objects should have implementations.
         if ( compilation_unit.isInstanceOf[ComponentIndex] )
           errors = errors ::: new AbstractMethodChecker(compilation_unit.asInstanceOf[ComponentIndex],
-                                                        globalEnv).check()
+                                                        typeAnalyzer).check()
 
         // Now check trait and object declarations.
         val typesInComp = compilation_unit.typeConses
@@ -529,13 +463,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             typeAnalyzer = typeAnalyzer.extend(toListFromImmutable(traitOrObject.staticParameters),
                                                None)
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
-            val oracle = new OverloadingOracle()(typeAnalyzer)
             checkSetters(traitOrObject)
             checkFieldAccessors(traitOrObject, Nil)
-
-            val tt = STypesUtil.declToTraitType(traitOrObject.ast)
-	        // the methods the trait or object provides, by the traits chapter's inheritance
-	        checkProvider(traitKindAndName, tt, allMethods(tt, typeAnalyzer), None, oracle)
+            checkProvider(traitKindAndName, Members.of(t, typeAnalyzer.traits).get)
             typeAnalyzer = oldTypeAnalyzer
             staticParamsInScope = Nil
         }
@@ -550,10 +480,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             val oi = IndexBuilder.buildObjectExprIndex(oe)
             checkSetters(oi)
             checkFieldAccessors(oi, wheres)
-            val tt = STypesUtil.declToTraitType(oi.ast)
-            objectExprChecked = Some(tt)
-            checkProvider("object expression", tt, allMethodsOfObjectExpr(oi, typeAnalyzer), Some(oi),
-                          new OverloadingOracle()(typeAnalyzer))
+            val members = Members.ofExpression(oi, wheres.foldLeft(typeAnalyzer)((a, w) => a.extend(Nil, Some(w))))
+            objectExprChecked = Some(members.tt)
+            checkProvider("object expression", members)
             objectExprChecked = None
             typeAnalyzer = oldTypeAnalyzer
             staticParamsInScope = Nil
@@ -616,96 +545,55 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             }
     }
 
-    /* The overloading, return type and override checks of the methods that the trait or
-     * object tt provides, of the gathered methods; self, tt's index where the trait table does
-     * not know tt, as for an object expression. */
-    private def checkProvider(kindAndName: String, tt: TraitType,
-                              methods: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)],
-                              self: Option[TraitIndex], oracle: OverloadingOracle): Unit = {
-	        val (methodsR, overridden) = providedAndOverridden(tt, methods, typeAnalyzer, paramsWithoutSelf, self)
-
-	        // A declaration that tt inherits through a conditional extends entry is provided only
-	        // where the entry's conditions hold (trait-parameters.tex, "Where Clauses"). So the
-	        // declarations of a name are checked in readings: for each set of conditions under
-	        // which tt reaches a declarer, the declarations that tt provides there, checked
-	        // together with the conditions holding, as providedAndOverridden reads an override.
-	        // reached: each type that tt reaches, by name, with each set of conditions under which
-	        // it does, a condition named by its text; a condition on a type variable that the
-	        // analyzer does not bind is not held, as providedAndOverridden leaves it.
-	        import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.substitute
-	        val condOf = scala.collection.mutable.Map[String, (Id, BaseType)]()
-	        val reached = scala.collection.mutable.Map[String, Set[Set[String]]]()
-	        def reach(t: TraitType, conds: Set[String]): Unit = {
-	          val k = NU.nameString(t.getName)
-	          val at = reached.getOrElse(k, Set[Set[String]]())
-	          if (at.contains(conds)) return
-	          reached(k) = at + conds
-	          val index = if (self.isDefined && k == NU.nameString(tt.getName)) self
-	                      else toOption(typeAnalyzer.traits.typeCons(t.getName))
-	          index match {
-	            case Some(ti: TraitIndex) =>
-	              val params = toListFromImmutable(ti.staticParameters)
-	              val args = toListFromImmutable(t.getArgs)
-	              for (tw <- toListFromImmutable(ti.extendsTypes)) tw.getBaseType match {
-	                case p: TraitType =>
-	                  val cs = KindEnv.extendsConditions(tw).flatMap { case SWhereExtends(_, x, bs) =>
-	                    substitute(args, params, NF.makeVarType(NU.getSpan(x), x)) match {
-	                      case SVarType(_, id, _) if typeAnalyzer.env.staticParam(id).isDefined =>
-	                        bs.map(b => { val bt = substitute(args, params, b).asInstanceOf[BaseType]
-	                                      val c = id.getText + " extends " + bt
-	                                      condOf(c) = (id, bt); c })
-	                      case _ => Nil } }
-	                  reach(substitute(args, params, p).asInstanceOf[TraitType], conds ++ cs)
-	                case _ => }
-	            case _ =>
-	          }
-	        }
-	        reach(tt, Set())
-	        def conditionsClause(conds: Set[String]): WhereClause =
-	          NF.makeWhereClause(NU.getSpan(tt), toJavaList(List[WhereBinding]()),
-	                             toJavaList(conds.toList.sorted.map(c => condOf(c) match { case (id, b) =>
-	                               new WhereExtends(NF.makeSpanInfo(NU.getSpan(id)), id, toJavaList(List(b))): WhereConstraint })))
-	        def present(d: (JavaFunctional, StaticTypeReplacer, TraitType), conds: Set[String]) =
-	          reached.getOrElse(NU.nameString(d._3.getName), Set(Set[String]())).exists(_.subsetOf(conds))
-	        val readings = reached.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c))
-	        for (f <- toSet(methodsR.firstSet) ; if isCheckedName(f) ) {
-                  val all = toSet(methodsR.matchFirst(f))
-                  // a reading is skipped where one whose conditions it holds provides the same declarations
-                  val sets = readings.toList.sortBy(_.size).map(c => (c, all.filter(present(_, c)))).
-                               foldLeft(List[(Set[String], Set[(JavaFunctional, StaticTypeReplacer, TraitType)])]())(
-                                 (kept, r) => if (kept.exists(k => k._2 == r._2 && k._1.subsetOf(r._1))) kept else kept :+ r)
-                  for ((conds, mset) <- sets) {
-                    val before = errors
-                    val outerAnalyzer = typeAnalyzer
-                    val outerParams = staticParamsInScope
-                    val o = if (conds.isEmpty) oracle else {
-                      typeAnalyzer = typeAnalyzer.extend(Nil, Some(conditionsClause(conds)))
-                      staticParamsInScope = staticParamsInScope.map(p => typeAnalyzer.env.staticParam(p.getName).getOrElse(p))
-                      new OverloadingOracle()(typeAnalyzer) }
-	              val dottedMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
-	      	      		  		     	     	      m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
-	              // getters, setters and the other dotted methods of the name, each kind as its own
-	              // set: the kinds never share a name in a valid program (traits.tex:555, :573)
-	              for (kindSet <- List(dottedMethods.filter(d => isGetter(d._1)),
-	                                   dottedMethods.filter(d => isSetter(d._1)),
-	                                   dottedMethods.filter(d => !isGetter(d._1) && !isSetter(d._1)))
-	                   if kindSet.nonEmpty)
-	                checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(kindSet), o)
-	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
-	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
-                    typeAnalyzer = outerAnalyzer
-                    staticParamsInScope = outerParams
-                    // a pair refused in an earlier reading is reported once
-                    if (!conds.isEmpty) {
-                      val seen = before.map(_.toString).toSet
-                      errors = before ++ errors.drop(before.size).filterNot(e => seen(e.toString))
-                    }
-                  }
-	        }
-	        // a declaration and one it keeps from being inherited: their return types
-	        for ((f, o, p, equal) <- overridden ; if isCheckedName(f))
-	          checkOverridingReturnType(f, o, p, equal, oracle)
-	        checkOverridesSomething(kindAndName, tt, methods, overridden, oracle)
+    /* The overloading, return type and override checks of the methods that a trait, an object
+     * or an object expression provides. What it inherits through a conditional extends entry it
+     * provides only where the entry's conditions hold (trait-parameters.tex, "Where Clauses"). So
+     * the declarations of a name are checked in each reading of the type's members, together with
+     * what holds there. */
+    private def checkProvider(kindAndName: String, members: Members): Unit = {
+      val (outerAnalyzer, outerParams) = (typeAnalyzer, staticParamsInScope)
+      // the pairs (o, p) of which o has replaced p, each checked once
+      var overridden = List[(Members.Declaration, Members.Declaration, Boolean)]()
+      for (reading <- members.readings) {
+        val before = errors
+        typeAnalyzer = reading.analyzer
+        staticParamsInScope = outerParams.map(p => typeAnalyzer.env.staticParam(p.getName).getOrElse(p))
+        val oracle = new OverloadingOracle()(typeAnalyzer)
+        val names = members.names.toList.filter(isCheckedName(_))
+        for (f <- names) {
+          val named = reading.named(f)
+          // a reading is skipped where an earlier one, whose conditions it holds, provides the same declarations
+          def same(r: members.Reading) = r.isWithin(reading) && r.named(f).provided.map(_._1).toSet == named.provided.map(_._1).toSet
+          if (!members.readings.takeWhile(_ ne reading).exists(same)) {
+            val dottedMethods = named.provided.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
+                                  m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
+            // getters, setters and the other dotted methods of the name, each kind as its own
+            // set: the kinds never share a name in a valid program (traits.tex:555, :573)
+            for (kindSet <- List(dottedMethods.filter(d => isGetter(d._1)),
+                                 dottedMethods.filter(d => isSetter(d._1)),
+                                 dottedMethods.filter(d => !isGetter(d._1) && !isSetter(d._1)))
+                 if kindSet.nonEmpty)
+              checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(kindSet), oracle)
+            // abstract ones included, but one behind another declaration, which implements it
+            val functionalMethods = named.provided.filter(d => d._1.isInstanceOf[JavaFunction] &&
+                                                               !(d._1.body.isNone && named.isBehind(d)))
+            checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods), oracle)
+          }
+        }
+        // a declaration and one it keeps from being inherited: their return types
+        for (f <- names ; r@(o, p, equal) <- reading.named(f).replaced ;
+             if !overridden.exists(x => (x._1 eq o) && (x._2 eq p) && x._3 == equal)) {
+          overridden = r :: overridden
+          checkOverridingReturnType(f, o, p, equal, oracle) }
+        // a pair refused in an earlier reading is reported once
+        if (!(reading eq members.readings.head)) {
+          val seen = before.map(_.toString).toSet
+          errors = before ++ errors.drop(before.size).filterNot(e => seen(e.toString))
+        }
+      }
+      typeAnalyzer = outerAnalyzer
+      staticParamsInScope = outerParams
+      checkOverridesSomething(kindAndName, members, overridden)
     }
 
     /* The where clause under which the members of a trait or object are checked. */
@@ -789,18 +677,15 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             (p.getName.getText, op.getText, !around(op.getText)) }
     }
 
-    /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
-     * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
-     * own name where the unit declares it, else by its name qualified with the api that declares
-     * it, as an instance names an imported api's trait. */
-    private def providedBy(ti: TraitIndex): List[(JavaFunctional, StaticTypeReplacer, TraitType)] = {
-      val ta = typeAnalyzer.extend(toListFromImmutable(ti.staticParameters), None)
-      val own = STypesUtil.declToTraitType(ti.ast)
-      val tt = if (toOption(typeAnalyzer.traits.typeCons(own.getName)).exists(_ eq ti)) own
-               else toSet(globalEnv.apis.keySet).find(a => globalEnv.lookup(a).typeConses.get(own.getName) eq ti) match {
-                 case Some(api) => NF.makeTraitType(NF.makeId(api, own.getName), own.getArgs)
-                 case None => own }
-      toSet(allMethods(tt, ta).secondSet).toList
+    /* What the trait or object ti provides (Members), where all its conditions hold. ti is named
+     * as the unit's trait table finds it: by its own name where the unit declares it, else by its
+     * name qualified with the api that declares it, as an instance names an imported api's trait. */
+    private def membersOf(ti: TraitIndex): Members = {
+      val own = NU.getName(ti.ast).asInstanceOf[Id]
+      Members.of(if (toOption(typeAnalyzer.traits.typeCons(own)).exists(_ eq ti)) own
+                 else toSet(globalEnv.apis.keySet).find(a => globalEnv.lookup(a).typeConses.get(own) eq ti) match {
+                   case Some(api) => NF.makeId(api, own)
+                   case None => own }, typeAnalyzer.traits).get
     }
 
     /* An operator method whose name is an opr parameter of its trait or object must satisfy the
@@ -856,7 +741,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
           if (instances.isEmpty) List((None, unitOperators))
           else instances.flatMap(i => passedOperators(i).filter(_._1 == param.getName.getText).map {
                  case (_, actual, fixed) => (Some((i._2, i._4)), if (fixed) List(actual) else unitOperators) })
-        lazy val own = providedBy(owner).map(d => key(d._1)).toSet
+        lazy val own = toListFromImmutable(membersOf(owner).all).map(d => key(d._1)).toSet
         for ((instance, names) <- readings ; n <- names) {
           val op = NF.makeOp(m.name.asInstanceOf[Op], n)
           val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
@@ -879,16 +764,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * for two of its opr parameters, the operators passed for them differ; 2) where T declares or
      * inherits an operator method for an opr parameter and one of the same fixity for an operator
      * that is not an opr parameter, the operator passed for the parameter is not that operator.
-     * An inherited method's name is the one T gives it (StaticTypeReplacer.replaceIn), and a
+     * An inherited method's name is the one T gives it (Members.names), and a
      * method's fixity is that of its operator name. */
     private def checkOprInstances(): Unit = {
       val methodsOf = scala.collection.mutable.Map[String, List[(String, Class[_])]]()
       for (instance@(ti, _, at, _) <- oprInstances) {
         val tn = NU.nameString(NU.getName(ti.ast))
-        val ops = methodsOf.getOrElseUpdate(tn, providedBy(ti).flatMap {
-          case (f, replacer, _) => replacer.replaceIn(f.name) match {
-            case op: Op => List((op.getText, op.getFixity.getClass: Class[_]))
-            case _ => Nil } }.distinct)
+        val ops = methodsOf.getOrElseUpdate(tn, membersOf(ti).names.toList.collect {
+          case op: Op => (op.getText, op.getFixity.getClass: Class[_]) })
         val params = oprParameterTexts(ti.staticParameters)
         def fixities(n: String) = ops.filter(_._1 == n).map(_._2).toSet
         val passed = passedOperators(instance)
@@ -1382,7 +1265,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* The return types of a declaration o and of a declaration p that it keeps the type
-     * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
+     * declaring it from inheriting (Members.Named.replaced). Where their parameter
      * types are the same, the two are checked as the pair of an overloading was, o being the
      * more specific, two getters among them, a dotted method's receiver read as the type that
      * declares it (declaredReceiverArrow) (overloading.tex, "Declarations with Static
@@ -1396,7 +1279,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                           equal: Boolean,
                                           oracle: OverloadingOracle): Unit = {
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
-        if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
+        if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(List(d)).headOption
         else declaredReceiverArrow(d)
       (arrow(o), arrow(p)) match {
         case (Some(oa), Some(pa)) =>
@@ -1424,29 +1307,20 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Each declaration with the modifier override that the trait or object tt declares must
      * override some inherited declaration: one of its name and kind, with self at the same
      * position, whose parameter types without self are strictly below its own, the pairs that
-     * keep tt's walk from inheriting (STypesUtil.providedAndOverridden). It is a static error
+     * a type's own declaration has replaced (Members.Named.replaced). It is a static error
      * if it overrides none, so also where the parameter types are equal (traits.tex, "Method
      * Declarations"). A declaration whose own parameter types, or those of an inherited
      * declaration of its name, kind and self position, have a missing type is not judged:
      * that type has its own error. */
-    private def checkOverridesSomething(kindAndName: String, tt: TraitType,
-                                        methods: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)],
-                                        overridden: List[(IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType),
-                                                          (JavaFunctional, StaticTypeReplacer, TraitType), Boolean)],
-                                        oracle: OverloadingOracle): Unit = {
-      val owner = NU.nameString(tt.getName)
-      def selfAt(f: JavaFunctional): Int = f match { case h: JavaHasSelfType => h.selfPosition; case _ => -1 }
-      def sameKind(o: JavaFunctional, p: JavaFunctional) =
-        o.isInstanceOf[JavaFunctionalMethod] == p.isInstanceOf[JavaFunctionalMethod] && selfAt(o) == selfAt(p)
-      // a declaration is gathered under its own name (STypesUtil.declaredMethods)
-      for (d@(o, _, ot) <- toSet(methods.secondSet) ;
-           if o.mods.isOverride && NU.nameString(ot.getName) == owner &&
-              !overridden.exists(x => (x._2._1 eq o) && !x._4) &&
-              paramsWithoutSelf(d).isDefined &&
-              !toSet(methods.matchFirst(o.name)).exists(p => !(p._1 eq o) && NU.nameString(p._3.getName) != owner &&
-                                                             sameKind(o, p._1) && paramsWithoutSelf(p).isEmpty)) {
+    private def checkOverridesSomething(kindAndName: String, members: Members,
+                                        overridden: List[(Members.Declaration, Members.Declaration, Boolean)]): Unit =
+      for (d@(o, _, _) <- toListFromImmutable(members.all).sortWith(providedBefore) ;
+           if o.mods.isOverride && members.isOwn(d) &&
+              !overridden.exists(x => (x._1 eq d) && !x._3) &&
+              members.parameters(d).isDefined &&
+              !members.all(o.name).exists(p => !members.isOwn(p) && Members.sameKind(o, p._1) && members.parameters(p).isEmpty)) {
         val shown =
-          (if (isFunctionalMethod(o)) toFunctionalMethodArrows(Set(d), oracle).headOption
+          (if (isFunctionalMethod(o)) toFunctionalMethodArrows(List(d)).headOption
            else toMethodArrows(Set(d)).headOption) match {
             case Some((a, _, _)) => typeAndSpanToString(a)
             case None => o.toString }
@@ -1454,7 +1328,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
               "Invalid override of " + o.name + " in " + kindAndName + ":\n    " + shown +
               " has the modifier override and does not override any inherited declaration.")
       }
-    }
 
     private def returnTypeCheck(name: IdOrOpOrAnonymousName,
     	    			first: (ArrowType,Option[Int],Option[JavaFunctional]),
@@ -1604,7 +1477,7 @@ object OverloadingChecker {
    * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
    * where condition on a function's or a method's own static parameters bounds them (P-151);
    * a constraint on a trait's parameter, or on a where clause's own variable, is not read; the
-   * abstract-method check reads them so too (AbstractMethodChecker.domainApart). */
+   * members of a type are read so too (STypesUtil.ownStaticParamsApart). */
   def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
     val all = getStaticParameters(f, lifted)
     val where = f match {

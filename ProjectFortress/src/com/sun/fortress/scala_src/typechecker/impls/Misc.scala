@@ -439,7 +439,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       // that will now be in scope as regular functions
       val oi = IndexBuilder.buildObjectExprIndex(o)
       val omethods = toSet(oi.asInstanceOf[ObjectTraitIndex].dottedMethods.secondSet)
-      val imethods = commonInheritedMethods(extendsC, analyzer.traits)
+      val imethods = Members.ofExpression(oi, analyzer).inherited
       val methods = (omethods.toList ++ imethods)
       method_checker = method_checker.extendWithListOfFunctions(methods)
       method_checker = method_checker.extendWithFunctions(oi.asInstanceOf[ObjectTraitIndex].functionalMethods)

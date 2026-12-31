@@ -186,6 +186,7 @@ import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
+import com.sun.fortress.scala_src.typechecker.Members;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.Lists;
@@ -560,10 +561,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             List <StaticParam>  tci_sps = tci.staticParameters();
             if (! staticParamsIncludeOpr(tci_sps)) {
                 TraitObjectDecl tci_decl = (TraitObjectDecl) tci.ast();
-                /* The methods that the type inherits are those that its class dispatches among (ClassPlan). */
-                TypeAnalyzer tci_ta = STypesUtil.analyzerInside(tci_decl.getHeader(), typeAnalyzer);
-                Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-		    toConsider = STypesUtil.properlyInheritedMethodsNotIdenticallyCovered(id, tci_ta);
+                Members has = Members.of(id, typeAnalyzer.traits()).get();
                 /* This tci has no opr params; we need 
                  * to look at all the functional methods
                  * that it inherits, and if any of them come
@@ -575,18 +573,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                  * method, both for its declaration and for
                  * purposes of overloading.
                  */
-                for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,
-                        scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                assoc : toConsider) {
-                    IdOrOpOrAnonymousName n = assoc.first();
-                    scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
-                    
+                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup : byPlace(has.inside().running())) {
                     Functional fnl = tup._1();
-                    if (! (fnl instanceof FunctionalMethod))
+                    if (! (fnl instanceof FunctionalMethod) || has.isOwn(tup))
                         continue;
                     StaticTypeReplacer inst = tup._2();
-                    TraitType tupTrait = tup._3();
-                    
+                    IdOrOp n = fnl.name();
                     IdOrOp nn = (IdOrOp) (inst.replaceIn(n));
                     
                     if (! n.equals(nn)) {
@@ -1029,21 +1021,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return declaring.getName().getApiName().isSome() && !fnl.mods().isAbstract();
     }
 
-    /* STypesUtil.overriddenNotProvided's list by the places of the declarations kept from being
-     * inherited, then by those of the overrides (PLACE_ORDER). */
-    static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
-            List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
-        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
-        Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
-            public int compare(scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> a, scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> b) {
-                int c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._1(), a._2(), a._3()),
-                                            new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._1(), b._2(), b._3()));
-                if (c == 0) c = PLACE_ORDER.compare(new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(a._4(), a._2(), a._5()),
-                                                    new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(b._4(), b._2(), b._5()));
-                return c;
-            }
-        });
-        return byPlaceHidden;
+    /* The pairs (o, p) of which o, with the modifier override, has replaced p in the type that has
+     * these members, which does not provide p, the types of p's parameters below those of o's: by
+     * the places of the declarations p, then by those of o (PLACE_ORDER). */
+    static List<scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object>> overriddenByPlace(Members has) {
+        List<scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object>> pairs = new ArrayList<scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object>>(has.inside().overridden());
+        Collections.sort(pairs, Comparator.comparing((scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object> h) -> h._2(), PLACE_ORDER).thenComparing(h -> h._1(), PLACE_ORDER));
+        return pairs;
     }
 
     /*
@@ -1139,11 +1123,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
         if (payloadObjectSuper == null && !extendsClause.isEmpty() && extendsClause.get(0).getBaseType() instanceof TraitType)
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
-                     STypesUtil.allMethods((TraitType) extendsClause.get(0).getBaseType(), typeAnalyzer).secondSet())
+                     Members.of(((TraitType) extendsClause.get(0).getBaseType()).getName(), typeAnalyzer.traits()).get().all())
                 viaFirst.add(f._1());
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
-                 hiddenByPlace(STypesUtil.overriddenNotProvided(plan.type, typeAnalyzer)))
-            if (!viaFirst.contains(h._4())) checkOverrideCompilable(h._1(), h._2(), h._4());
+        for (scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object> h : overriddenByPlace(plan.has))
+            if (!viaFirst.contains(h._1()._1())) checkOverrideCompilable(h._2()._1(), h._2()._2(), h._1()._1());
         ClassPlan.Member varargs = plan.varargsBesideAnother(viaFirst);
         if (varargs != null)
             throw sayWhat((ASTNode) varargs.functional().name(), "Can't compile a varargs method beside another of its name with as many parameters yet, " +
@@ -2885,13 +2868,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!(receiverType instanceof TraitType)) return schemaName;
         /* The declarations by place, so that where two give schemaName, as a declaration and
          * the receiver's own declaration again at the instance, one compile names the same
-         * finder as another: allMethods holds them in a set that iterates in the order of the
-         * Functionals' identity hashes (R-996).  The receiver's class has both finders. */
+         * finder as another.  The receiver's class has both finders. */
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType>
-                 decl : byPlace(STypesUtil.allMethods((TraitType) receiverType, typeAnalyzer).secondSet())) {
+                 decl : byPlace(Members.providedOf((TraitType) receiverType, method, typeAnalyzer))) {
             Functional f = decl._1();
-            if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount ||
-                !f.name().getText().equals(method.getText()))
+            if (!(f instanceof HasSelfType) || f.staticParameters().size() != sargCount)
                 continue;
             int self_index = ((HasSelfType) f).selfPosition();
             String declared = genericMethodName(f, self_index);
@@ -7053,23 +7034,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return tt;
     }
 
-    /* The methods that trait t has or inherits under name, at self position selfIndex. */
+    /* The methods of the name that a call of t's method, with self at the position selfIndex, can run (Members.running). */
     private List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
         methodsNamed(TraitType t, IdOrOp name, int selfIndex) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> result =
             new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> all =
-            STypesUtil.allMethodsNotIdenticallyCovered(t, typeAnalyzer);
-        String text = name.getText();
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : all) {
-            Functional fnl = assoc.second()._1();
-            if (!(fnl instanceof HasSelfType)) continue;
-            if (((HasSelfType) fnl).selfPosition() != selfIndex) continue;
-            IdOrOpOrAnonymousName n = fnl.name();
-            if (n instanceof IdOrOp && ((IdOrOp) n).getText().equals(text))
-                result.add(assoc.second());
-        }
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : Members.running(t, name, typeAnalyzer))
+            if (((HasSelfType) m._1()).selfPosition() == selfIndex) result.add(m);
         return result;
     }
 
@@ -7302,12 +7273,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             range_type = exprType(x);
         }
 
-        Type receiverType = exprType(obj);
-        receiverType = sanitizePossibleStupidIntersectionType(receiverType);
-        /* An intersection that none of its conjuncts lies below: the call goes to the
-           method's owner among the conjuncts. */
-        if (receiverType instanceof IntersectionType)
-            receiverType = intersectionMethodOwner(x, (IntersectionType) receiverType, method, chosen);
+        Type receiverType = sanitizePossibleStupidIntersectionType(exprType(obj));
+        /* An intersection that none of its conjuncts lies below, and a union: the call goes to
+           the method's owner among the types whose methods the value has.  So does a call of a
+           method that self's trait has only from the types that it comprises. */
+        if (receiverType instanceof IntersectionType || receiverType instanceof UnionType)
+            receiverType = methodOwner(x, receiverType, method, chosen);
+        else if (receiverType instanceof TraitType && obj.getInfo().getExprType().unwrap() instanceof TraitSelfType &&
+                 methodsNamed((TraitType) receiverType, method, Naming.NO_SELF).isEmpty())
+            receiverType = methodOwner(x, obj.getInfo().getExprType().unwrap(), method, chosen);
         /* A type variable: the call goes to the method's owner among the variable's
            bounds.  Where only a trait that names a
            where-clause variable has the method, no class has the owner's name: the call goes
@@ -7554,30 +7528,27 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The trait to which a dotted call casts a receiver whose static type is an
-     * intersection that none of its conjuncts lies below, as a call typed by the
-     * intersection of its candidates' return types is: the conjunct that declares or
-     * inherits the called method, the most specific where several do.  The checker
-     * finds the method among the methods of the conjuncts that are trait types; where
-     * its arrow names the trait that declares the method, only the conjuncts that have
+     * The trait to which a dotted call casts a receiver whose static type t is no trait
+     * type, as that of a call typed by the intersection of its candidates' return types:
+     * of the types whose methods a value of t has, the one that declares or inherits the
+     * called method, the most specific where several do.  The checker
+     * finds the method among the methods of the types that Members.types names; where
+     * its arrow names the trait that declares the method, only the types that have
      * that declaration qualify, so that the JVM finds the method at the call's
      * signature; a getter's or setter's call carries the arrow too, which the checker
-     * records on the field access.  Of several conjuncts
+     * records on the field access.  Of several types
      * that neither lies below the other, each has that declaration and the object's
      * class runs its own: the first is taken.
      */
-    private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
-                                              Option<Overloading> chosen) {
-        List<TraitType> conjuncts = new ArrayList<TraitType>();
-        traitConjuncts(it, conjuncts);
-        TraitType owner = methodOwner(conjuncts, method, chosen);
+    private TraitType methodOwner(ASTNode x, Type t, IdOrOp method, Option<Overloading> chosen) {
+        TraitType owner = methodOwner(Members.typesOf(t, typeAnalyzer), method, chosen);
         if (owner == null)
-            throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
+            throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the types whose methods " + t + " has");
         return owner;
     }
 
-    /* The one of the types conjuncts that intersectionMethodOwner takes; null where none has the method. */
-    private TraitType methodOwner(List<TraitType> conjuncts, IdOrOp method, Option<Overloading> chosen) {
+    /* The one of the types that methodOwner takes; null where none has the method. */
+    private TraitType methodOwner(List<TraitType> types, IdOrOp method, Option<Overloading> chosen) {
         Id declaring = null;
         if (chosen.isSome()) {
             Option<MethodInfo> omi = chosen.unwrap().getType().unwrap().getMethodInfo();
@@ -7588,7 +7559,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         }
         List<TraitType> owners = new ArrayList<TraitType>();
-        for (TraitType c : conjuncts)
+        for (TraitType c : types)
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(c, method, Naming.NO_SELF))
                 if (declaring != null && sameTraitName(m._3().getName(), declaring)) {
                     owners.add(c);
@@ -7607,10 +7578,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * The trait to which a dotted call casts a receiver whose static type is a type
      * variable: the variable's bound that declares or inherits the called method, the most
-     * specific where several do, chosen as intersectionMethodOwner chooses among the
-     * conjuncts of an intersection.  The bounds are those of the kind environment, a where
+     * specific where several do, chosen as methodOwner chooses among the types that an
+     * intersection names.  The bounds are those of the kind environment, a where
      * clause's among them; a bound that is not a trait type is not a candidate, as the
-     * checker finds no method through one (Common.traitTypesCallable).  A bound that names a
+     * checker finds no method through one (Members.types).  A bound that names a
      * where-clause variable, as X[\n\] in where [\nat n\]{U extends {X[\n\]}}, gives way to
      * its nearest supertypes that name none: a template is instantiated at the declaration's
      * own static parameters alone, so no class has the bound's name.  Where they lack the
@@ -7618,10 +7589,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
                                               Option<Overloading> chosen) {
-        scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
-        List<TraitType> bounds = new ArrayList<TraitType>();
-        if (sp.isDefined())
-            for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
+        List<TraitType> bounds = Members.typesOf(v, typeAnalyzer);
         if (bounds.isEmpty())
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
         List<TraitType> named = new ArrayList<TraitType>();
@@ -7630,18 +7598,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (!named.contains(t)) named.add(t);
         TraitType owner = methodOwner(named, method, chosen);
         if (owner != null) return owner;
-        return intersectionMethodOwner(x, NodeFactory.makeIntersectionType(NodeUtil.getSpan(v),
-                                                                           new ArrayList<Type>(bounds)),
-                                       method, chosen);
-    }
-
-    /* The trait types among the conjuncts of t, nested intersections opened, in their order. */
-    private static void traitConjuncts(Type t, List<TraitType> into) {
-        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
-        if (t instanceof IntersectionType)
-            for (Type e : ((IntersectionType) t).getElements()) traitConjuncts(e, into);
-        else if (t instanceof TraitType && !into.contains(t))
-            into.add((TraitType) t);
+        return methodOwner(x, v, method, chosen);
     }
 
     /* Whether two trait names are one, the api compared where both name one. */
