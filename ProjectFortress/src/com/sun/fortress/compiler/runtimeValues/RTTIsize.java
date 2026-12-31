@@ -1,5 +1,6 @@
 package com.sun.fortress.compiler.runtimeValues;
 
+import java.math.BigInteger;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -14,6 +15,7 @@ public final class RTTIsize extends RTTI {
         new ConcurrentHashMap<String, RTTIsize>();
 
     private final String size;
+    private BigInteger value;
 
     private RTTIsize(String size) {
         // A size has no Java class; Object is a placeholder that the
@@ -31,6 +33,12 @@ public final class RTTIsize extends RTTI {
                 d = fresh;
         }
         return d;
+    }
+
+    /** The number that a size is. */
+    public BigInteger value() {
+        if (value == null) value = new BigInteger(size);
+        return value;
     }
 
     public boolean runtimeSupertypeOf(RTTI other) {

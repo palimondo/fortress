@@ -41,6 +41,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.ConcatenatedList;
 import com.sun.fortress.useful.DeletedList;
@@ -103,7 +104,8 @@ public class FnNameInfo {
 
     /** A declaration in the tree: of the type declarer, or at the top level, where declarer is null. */
     public FnNameInfo(FnDecl x, TraitObjectDecl declarer, APIName ifNone) {
-        this(x.getHeader().getStaticParams(), staticParamsOf(declarer), x.getHeader().getReturnType().unwrap(),
+        this(Signature.bounded(x.getHeader().getStaticParams(), x.getHeader().getWhereClause()), staticParamsOf(declarer),
+             x.getHeader().getReturnType().unwrap(),
              NodeUtil.getParamType(x), x.getHeader().getParams().size(),
              NodeUtil.selfParameterIndex(x.getHeader().getParams()),
              declarer == null ? null : STypesUtil.declToTraitType(declarer), declarer instanceof ObjectDecl,
@@ -154,7 +156,7 @@ public class FnNameInfo {
 
     private FnNameInfo(Functional x, List<StaticParam> trait_static_params, TraitType type, boolean typeIsObject,
                        APIName ifNone) {
-        this(x instanceof Constructor ? Collections.<StaticParam>emptyList() : x.staticParameters(),
+        this(x instanceof Constructor ? Collections.<StaticParam>emptyList() : Signature.boundedParameters(x),
              x instanceof Constructor ? x.staticParameters() : trait_static_params,
              x.getReturnType().unwrap(), fndeclToType(x, Naming.NO_SELF).getDomain(), x.parameters().size(),
              x instanceof HasSelfType ? ((HasSelfType) x).selfPosition() : Naming.NO_SELF,

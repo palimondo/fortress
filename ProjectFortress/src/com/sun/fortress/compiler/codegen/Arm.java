@@ -60,11 +60,18 @@ import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes.TypeArg;
 import com.sun.fortress.nodes.VarType;
+import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.Condition;
+import com.sun.fortress.scala_src.overloading.ExtendsCondition;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
+import com.sun.fortress.scala_src.overloading.SizeCondition;
+import com.sun.fortress.scala_src.overloading.UnreadCondition;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.F;
@@ -86,6 +93,9 @@ import com.sun.fortress.useful.Useful;
  * Where the static types of the call tell every static argument, the declaration is called at
  * them, and each value is tested against its parameter's type there.  A call that writes the
  * static arguments gives them itself, and the declaration applies only where it takes them.
+ * The variables of a where clause are found as the static parameters are, and what the clause
+ * asks beside their bounds is held against the arguments found (trait-parameters.tex, section
+ * "Where Clauses").
  */
 public final class Arm {
 
@@ -122,7 +132,7 @@ public final class Arm {
     /** The static arguments, in the declaration's order, where the static types of the call tell them all; else null. */
     public final List<StaticArg> instance;
 
-    /** The static parameters, where the static types do not tell every argument; else empty. */
+    /** The static parameters, and after them the variables of the where clause, where the static types do not tell every argument; else empty. */
     public final List<Unknown> unknowns = new ArrayList<Unknown>();
 
     /** What the dispatch method finds of their arguments in the values, in order. */
@@ -131,8 +141,14 @@ public final class Arm {
     /** Those that no value fixes, in the order in which their arguments are chosen after that. */
     public final List<Unknown> chosen = new ArrayList<Unknown>();
 
-    /** Whether the declaration needs a static argument that neither a value nor the call tells, as a size: then it applies to no call. */
-    public final boolean lacksArgument;
+    /** What is left of the condition once the bounds are taken out and what the static types tell of it: each has to hold. */
+    public final List<Condition> conditions = new ArrayList<Condition>();
+
+    /**
+     * Whether the declaration applies to no call: it needs a static argument that neither a
+     * value nor the call tells, as a size, or the static types break its condition.
+     */
+    public final boolean never;
 
     /**
      * A static parameter of the declaration, and what gives its argument.  A place is the local
@@ -240,26 +256,39 @@ public final class Arm {
     /* The component or api that writes the dispatch method. */
     private final APIName in;
     private final SelfTypes selfTypes;
+    private final TypeAnalyzer scope;
     private final Told told;
     private int firstArgument;
+    private boolean untold;
 
     /**
-     * What the declaration f asks of a call.  statics are f's static parameters with their
-     * bounds, null where it has none.  taken are the static types of the values, one for each
+     * What the declaration f, which takes what signature says, asks of a call.  statics are f's
+     * static parameters with their bounds, null where it has none.  taken are the static types of the values, one for each
      * parameter of f, null where none is known.  at are the static arguments where f is the
      * declaration that the call names, else null.  self is the place of self among f's
      * parameters where the dispatch method takes it as its receiver.  called gives a parameter
      * the argument that the call has at its place, and written says that the call writes it.
      */
-    public Arm(Call call, Functional f, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
+    public Arm(Call call, Functional f, Signature signature, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
                int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written) {
         this.in = call.in;
+        this.scope = call.scope;
         this.selfTypes = selfTypes;
+        int declared = statics == null ? 0 : statics.size();
+        List<StaticParam> variables = new ArrayList<StaticParam>();
+        if (at == null)
+            for (StaticParam sp : signature.staticParameters())
+                if (signature.isWhereVariable(sp)) variables.add(sp);
+        if (!variables.isEmpty()) statics = statics == null ? variables : Useful.concat(statics, variables);
         told = statics == null || at != null ? null : new Told(call, f, statics, taken, called, written);
-        instance = told == null ? at : told.all();
-        lacksArgument = told != null && told.lacksArgument;
-        StaticTypeReplacer there = instance == null || statics == null ? null : new StaticTypeReplacer(statics, instance);
-        if (there != null) statics = null;
+        List<StaticArg> args = told == null ? at : told.all();
+        instance = args == null || declared == 0 ? null : args.subList(0, declared);
+        untold = told != null && told.lacksArgument;
+        StaticTypeReplacer there = args == null || statics == null ? null : new StaticTypeReplacer(statics, args);
+        if (there != null) {
+            signature = signature.at(statics, args);
+            statics = null;
+        }
 
         int parameters = f.parameters().size();
         MultiMap<String, TypeStructure> places = new MultiMap<String, TypeStructure>();
@@ -303,7 +332,33 @@ public final class Arm {
                 next = tests[j].successorIndex;
             }
         }
-        if (statics != null && !lacksArgument) infer(statics, places, next);
+        if (statics != null && !untold) infer(statics, places, next);
+        boolean broken = false;
+        if (at == null) // else the checker has found that the condition holds
+            for (Condition c : signature.conditions()) broken |= isBroken(c);
+        never = untold || broken;
+    }
+
+    /*
+     * Whether the static types tell that c does not hold.  Where they tell neither that nor that
+     * it holds, it goes to conditions.
+     */
+    private boolean isBroken(Condition c) {
+        if (c instanceof UnreadCondition)
+            throw new CompilerError(((UnreadCondition) c).node(), "Can't compile a declaration with this where clause among others of its name yet.");
+        if (c instanceof ExtendsCondition) {
+            Type tested = ((ExtendsCondition) c).tested(), bound = ((ExtendsCondition) c).bound();
+            if (!names(tested) && !names(bound)) {
+                if (scope.lteq(tested, bound)) return false;
+                if (!namesParameter(tested) && !namesParameter(bound)) return true;
+            }
+        } else {
+            WhereConstraint asked = ((SizeCondition) c).constraint();
+            if (SizeConditions.unmet(asked, Collections.<String, java.math.BigInteger>emptyMap())) return true;
+            if (SizeConditions.decide(asked, Collections.<String, java.math.BigInteger>emptyMap()) != null) return false;
+        }
+        conditions.add(c);
+        return false;
     }
 
     /** Whether the dispatch method finds static arguments in the values. */
@@ -372,8 +427,12 @@ public final class Arm {
         }
         for (Unknown u : unknowns) {
             if (u.isFixed()) continue;
-            chosen.add(0, u);
             u.given = told.argument(u.parameter);
+            if (u.given == null && !(u.parameter.getKind() instanceof KindType)) {
+                untold = true; // no bound tells it either
+                continue;
+            }
+            chosen.add(0, u);
             u.upper.addAll(told.upper(u.parameter, false));
             for (Type b : u.openBounds)
                 if (told.there(b, u.parameter, null) == null && !names(b, Collections.singleton(u.name()))) u.openUpper.add(b);
@@ -456,6 +515,18 @@ public final class Arm {
             @Override public void forIntRef(IntRef r) { see(r.getName()); }
             @Override public void forBoolRef(BoolRef r) { see(r.getName()); }
             @Override public void forOpArg(OpArg a) { see(a.getId()); }
+        });
+        return found[0];
+    }
+
+    /* Whether the type t names a static parameter, of the declaration's or of the dispatch method's, or an operator, which can be one. */
+    private static boolean namesParameter(Type t) {
+        final boolean[] found = { false };
+        t.accept(new NodeDepthFirstVisitor_void() {
+            @Override public void forVarType(VarType v) { found[0] = true; }
+            @Override public void forIntRef(IntRef r) { found[0] = true; }
+            @Override public void forBoolRef(BoolRef r) { found[0] = true; }
+            @Override public void forOpArg(OpArg a) { found[0] = true; }
         });
         return found[0];
     }
@@ -668,13 +739,21 @@ public final class Arm {
                     if (sp.getKind() instanceof KindType) {
                         List<Type> least = upper(sp, true);
                         if (least != null && least.size() == 1) a = NodeFactory.makeTypeArg(least.get(0));
-                    } else {
+                    } else if (!inABound(name)) {
                         lacksArgument = true;
                     }
                 }
             }
             arguments.put(name, a);
             return a;
+        }
+
+        /* Whether a bound names the parameter, so that the type of a value can tell its argument. */
+        private boolean inABound(String name) {
+            for (StaticParam p : statics)
+                for (BaseType b : p.getExtendsClause())
+                    if (names(b, Collections.singleton(name))) return true;
+            return false;
         }
 
         /* Whether the declaration takes the values of every call at the call's own argument a for sp. */
