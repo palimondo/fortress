@@ -3458,7 +3458,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 TupleType tpt = (TupleType) paramType;
                 List<Type> lt = tpt.getElements();
                 // need to fix the list call
-                prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), new SwappedList<Type>(lt, d.self));
+                prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), false, new SwappedList<Type>(lt, d.self),
+                                                             tpt.getVarargs(), tpt.getKeywords());
             }
             
             // find closure
