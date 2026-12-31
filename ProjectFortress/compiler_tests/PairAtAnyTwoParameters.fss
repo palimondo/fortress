@@ -23,10 +23,21 @@ sameAtBox[\T extends Object\](x: T): String = do
     same(p)
   end
 
+(* Generic declarations of one and of two parameters. *)
+inside(x: Any): String = "any"
+inside[\T extends Object\](x: Box[\T\]): String = "a box"
+inside[\T extends Object\](x: T, y: T): String = "two"
+inside(x: ZZ32, y: ZZ32): String = "two ZZ32"
+insideWithin[\T\](x: T): String = inside(x)
+
 trait Counter
   size(): String = "none"
   size(x: Any): String = "one"
   size(a: ZZ32, b: ZZ32): String = "two ZZ32"
+  inside(x: Any): String = "any"
+  inside[\T extends Object\](x: Box[\T\]): String = "a box"
+  inside[\T extends Object\](x: T, y: T): String = "two"
+  inside(x: ZZ32, y: ZZ32): String = "two ZZ32"
 end
 object C extends Counter end
 
@@ -85,6 +96,14 @@ run(): () = do
     assert(notes.last, "none", "two methods that return (), () at Any")
     assert(shown(S, pair), "one", "a pair beside self is one value")
     assert(shown(S, n, n), "two ZZ32", "two values beside self")
+    box: Any = Box[\String\]("s")
+    assert(inside(box), "a box", "a generic declaration of one parameter")
+    assert(inside(boxed), "two", "and a pair beside it")
+    assert(inside(one), "any", "and a number")
+    assert(insideWithin[\Any\](box), "a box", "within a generic function, a box at Any")
+    assert(insideWithin[\Any\](boxed), "two", "within a generic function, a pair beside it")
+    assert(c.inside(box), "a box", "a method, a generic one of one parameter")
+    assert(c.inside(boxed), "two", "a method, and a pair beside it")
     println("PASS")
   end
 

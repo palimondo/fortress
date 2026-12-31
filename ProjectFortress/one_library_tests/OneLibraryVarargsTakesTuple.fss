@@ -32,7 +32,10 @@ trait Holder
   held(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
   held(a: String, b: String): String = "String, String"
 end
-object H extends Holder end
+object H extends Holder
+  besideSelf(self, xs: Any...): String = "Any... " || |xs|
+  besideSelf(self, a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+end
 
 (* A value of the type Any that is a pair is two values, beside a varargs declaration as well. *)
 atAny(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
@@ -88,6 +91,7 @@ run(): () = do
     assert(atAny(q), "Any, ZZ32...", "one value")
     assert(atAnys(two), "ZZ32, ZZ32", "a pair held at Any, beside Any...")
     assert(atAnys(mixed), "Any...", "another pair")
+    assert(besideSelf(H, two), "Any... 1", "beside self a pair is one value")
     println("PASS")
   end
 

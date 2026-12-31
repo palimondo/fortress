@@ -17,7 +17,14 @@ countAny(xs: Any...): ZZ32 = |xs|
 last(x: Shape, xs: Shape...): String = xs[|xs| - 1].name()
 opr {/ xs: Shape... /}: ZZ32 = |xs|
 opr {// xs: ZZ32... //}: ZZ32 = |xs|
+two(xs: Any...): String = "Any... " || |xs|
+two(a: ZZ32, xs: ZZ32...): String = "ZZ32... " || |xs|
+rest(x: Any, xs: Any...): String = "Any, Any..."
+rest(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+rest(): String = "nothing"
 object Counter
+    two(xs: Any...): String = "Any..."
+    two(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
     count(xs: Shape...): ZZ32 = |xs|
 end
 
@@ -39,6 +46,13 @@ run(): () = do
     assert({// nothing() //}, 0, "an operator, at a call of type ()")
     assert({// () //}, 0, "an operator, at ()")
     assert(ran, 3, "each call of type () ran")
+    n: ZZ32 = 3
+    t: Any = (n, n)
+    u: Any = ()
+    assert(two(t), "ZZ32... 1", "a pair held at Any, beside a more specific function")
+    assert(rest(t), "ZZ32, ZZ32", "a pair held at Any, for a plain parameter and the varargs one")
+    assert(rest(u), "nothing", "and ()")
+    assert(Counter.two(t), "ZZ32, ZZ32", "a pair held at Any, for a method")
     println("PASS")
   end
 

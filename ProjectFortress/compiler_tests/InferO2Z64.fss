@@ -17,8 +17,8 @@ run(): () = do
     assert(op(z, w), "op plain64[ZZ64,ZZ64]", "the conversion judgement's decision 1 (POSITIONS 2026-09-28): the converted call dispatches to the more specific declaration")
     assert(op(w, w), "op plain64[ZZ64,ZZ64]", "the conversion judgement's decision 1 (POSITIONS 2026-09-28)")
     assert(op(z, z), "op generic[ZZ32,ZZ32]", "the conversion judgement's decision 1 (POSITIONS 2026-09-28)")
-    assert(op[\ZZ64\](z, w), "op plain64[ZZ64,ZZ64]", "the conversion judgement's decision 1 (POSITIONS 2026-09-28)")
-    assert(op[\ZZ64\](w, w), "op plain64[ZZ64,ZZ64]", "the conversion judgement's decision 1 (POSITIONS 2026-09-28)")
+    assert(op[\ZZ64\](z, w), "op generic[ZZ64,ZZ64]", "a written static argument, which the plain declaration cannot take (overloading.tex, section \"Applicability to Named Functional Calls\")")
+    assert(op[\ZZ64\](w, w), "op generic[ZZ64,ZZ64]", "a written static argument, which the plain declaration cannot take (overloading.tex, section \"Applicability to Named Functional Calls\")")
     println("PASS")
   end
 end

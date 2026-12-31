@@ -1,0 +1,9 @@
+(* A reference that writes one static argument, where a declaration of its name takes two.  The compile stops: "FnRef has static arguments that a declaration of its name does not take". *)
+component RdReferenceWritten
+export Executable
+object Box[\T extends Object\](v: T) end
+f[\T extends Object\](x: T): String = "Object"
+f[\T extends Object, U extends Object\](x: Box[\T\]): String = "Box"
+call(h: Object -> String, x: Object): String = h(x)
+run(): () = println(call(f[\Object\], "s"))
+end

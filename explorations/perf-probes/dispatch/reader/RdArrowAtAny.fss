@@ -1,0 +1,14 @@
+(* A function whose parameter type lies above the one that a declaration asks, where that one is a tuple type or a generic type with the declaration's static parameter: Any -> ZZ32 is a (T, T) -> ZZ32 and a Box[\T\] -> ZZ32 at each T, and Object -> ZZ32 is a Box[\T\] -> ZZ32.  Walk: pair box box; compiled: any any any, silently. *)
+component RdArrowAtAny
+export Executable
+object Box[\T extends Object\](v: T) end
+onPair(x: Any): String = "any"
+onPair[\T extends Object\](f: (T, T) -> ZZ32): String = "pair"
+onBox(x: Any): String = "any"
+onBox[\T extends Object\](f: Box[\T\] -> ZZ32): String = "box"
+run(): () = do
+  a: Any = fn (x: Any): ZZ32 => 1
+  o: Any = fn (x: Object): ZZ32 => 2
+  println(onPair(a) " " onBox(a) " " onBox(o))
+end
+end

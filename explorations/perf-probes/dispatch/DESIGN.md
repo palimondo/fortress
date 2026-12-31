@@ -1,25 +1,25 @@
-<!-- The design of the probe dispatch: one compile-time answer to "may this declaration run with these values, and at which static arguments", read by the compiled dispatch method, the class plan, functions as values and the unboxing's rung C3; what becomes of each place that decides today, what a census of the two libraries shows, and the choices left to the curator. Written on d1bbbfa4ca, before the build, 31 December 2026. -->
+<!-- The design of the probe dispatch: one compile-time answer to "may this declaration run with these values, and at which static arguments", read by the compiled dispatch method, the class plan, functions as values and the unboxing's rung C3; what becomes of each place that decided before, what a census of the two libraries shows, and how the open questions were settled. Written on d1bbbfa4ca before the build, 31 December 2026, and brought to what was built. "Today" is d1bbbfa4ca. REPORT.md says what the branch brings. -->
 
 # One answer to "may this declaration run?"
 
 ## The one place
 
-`compiler/codegen/Arm.java`, an immutable value made at compile time. `Arm.of(declaration, shape, result)` answers for one declaration, for the form in which a dispatch method takes its values, and for the static type of the call. It writes no bytecode. It holds:
+`compiler/codegen/Arm.java`, an immutable value made at compile time. It answers for one declaration, for the form in which a dispatch method takes its values, and for the static types of the values and of the call. It writes no bytecode. It holds:
 
 1. **The test** of each value: a type, as stem and arguments (the team's `TypeStructure`, which stays).
 2. **The instance:** for each static parameter, what it must be equal to, above or below (a value's type, an argument of it, a declared type, or a static parameter of the dispatch method).
 3. **What is left of the condition**, over the same terms.
 4. **The hand-over:** where each value goes.
 5. **The result type** at that instance.
-6. At given static types of the values: *always*, *never* or *perhaps*.
+6. Whether the static types of the values say that it *never* runs. That it *always* does follows from the tests and the condition that are left: a reader asks whether the types meet them.
 
 This is the "dispatch semipredicate" of the team's last paper (`Papers/Variance/resolve.tex`), unfolded at compile time.
 
-**The instance** (`basic/overloading.tex`; P-46, P-48). An invariant place fixes a parameter, and two such places must agree. A parameter's own value is only a lower bound. It is tested against the upper bounds, and no join is asked for, so `both(n, s)` applies. The instance is the meet of the upper bounds: the declared ones, those from contravariant places, and those from the result type. The last need no new argument at run time: the dispatch method's own result type, at its own static parameters, is the call's static type. They set the instance, not whether the arm applies; the Return Type Rule guarantees that one exists, so a failure there is a loud error. Sizes, booleans and operators follow the same rules.
+**The instance** (`basic/overloading.tex`; P-46, P-48). An invariant place fixes a parameter, and two such places must agree. A parameter's own value is only a lower bound. It is tested against the upper bounds, and no join is asked for, so `both(n, s)` applies. The instance is the meet of the upper bounds: the declared ones, those from contravariant places, and those from the result type. The last need no new argument at run time: the dispatch method's own result type, at its own static parameters, is the call's static type. They set the instance, not whether the arm applies; the Return Type Rule guarantees that one exists, so a failure there is a loud error. Sizes, booleans and operators follow the same rules, but they have no bound: where nothing gives one, the call fails with a message that names the declaration and the parameter.
 
-**The number of values.** A dispatch method has one of three shapes: n values; one value that may be a tuple or `()`; or, for a varargs declaration, an array of any length. Each arm is read at the shape's number, through the reading of `takes`.
+**The number of values.** A name has one set of declarations, whatever numbers of values they take. The dispatch method at a declaration's own signature takes n values; one value that may be a tuple or `()`; or, for a varargs declaration, an array of any length. Each arm is read at that number, through the reading of `takes` (`Arm.Listed`).
 
-**The order** of two arms is the checker's (`OverloadingOracle`, for a class `MemberOracle`), asked at the shape's number. If two are equal there, the one that takes fewer numbers of values comes first: a plain one before a varargs one. A cycle stops the compile.
+**The order** of two arms is the checker's (`OverloadingOracle`, for a class `MemberOracle`), asked at the shape's number. Of two methods it compares the types that declare them too, as one more parameter, in the overload set and in a class's plan alike. If two are equal there, the one that takes fewer numbers of values comes first: a plain one before a varargs one. The specification lets the choice between two equal ones be arbitrary (`basic/overloading.tex`, "Overloading Resolution"), and the checker refuses them, save where a third covers both. A cycle stops the compile.
 
 ## What becomes of today's places
 
@@ -28,9 +28,9 @@ This is the "dispatch semipredicate" of the team's last paper (`Papers/Variance/
 | `OverloadSet.generateCall`, with `calledWith` and `atTemplateParams` | writes the bytecode of an `Arm` and decides nothing |
 | the lists for whole tuples and for elements; `VarargsExpansion` | the shapes |
 | `OverloadSet.fLessSpecThanG`; `ClassPlan`'s `takesMore` and `moreSpecific`; `CodeGen.emitBodyGivenBy`, `methodOwner` | ask the one order. Whether a method *overrides* (`sameParameters`, `replaces`) is another question and stays |
-| `CodeGen.declarationReceivedAt`, for functions as values | takes the first arm that is *always* at the arrow's domain; it refuses no set for its static parameters or varargs |
-| `STypesUtil.reachedOverloadings` | adds varargs declarations and dotted methods |
-| rung C3, later | takes the first *always* arm if all before it are *never*, else none. A small reader does this, and is compared with the run |
+| `CodeGen.declarationReceivedAt`, for functions as values | stays: it names one declaration for the arrow type that receives the value, and the value is the dispatch method there. A value that no arrow type receives stays refused where a declaration has static parameters or varargs (R-1420), since one closure would have to answer at every instance |
+| `STypesUtil.reachedOverloadings` | adds varargs declarations |
+| rung C3, later | takes the first *always* arm if all before it are *never*, else none. `StaticChoiceJUTest` is a small reader that does this, and compares its choices with the run |
 
 The class loader's own evaluator (`Naming.readPostfix`) asks a condition on sizes, on the descriptors. A condition that `takes` gives as unread refuses to compile.
 
@@ -53,21 +53,23 @@ So plain arms keep their bytecode, which I check class by class. A generic arm w
 
 First, today's decisions move into `Arm`, with equal class files as the proof. Then three groups, the silent rows in bold:
 
-1. **Instance and kinds:** **R-538** (dispatch half), **R-851**, **R-1257**, **R-1437**, **R-1568**, R-446, R-699, R-1486, R-1749, R-1815, R-1824, R-1845; in the same file R-499 and R-1212.
-2. **Conditions:** **R-1587**, **R-1821**.
-3. **Number of values, and the order:** **R-1308**, **R-1310**, **R-1726**, **R-1810**, R-1086, R-1228, R-1507, R-1724 (run-time half), R-1725, R-1792. It needs the code of `takes`, so it comes last.
+1. **Instance and kinds:** **R-538** (dispatch half), **R-851**, **R-1257**, **R-1437**, **R-1568**, R-446, R-699, R-1486, R-1749, R-1815, R-1824, R-1845; in the same file R-499, R-1212 and R-1822.
+2. **Conditions:** **R-1587**, **R-1821**; R-406 and the first half of R-1389.
+3. **Number of values, and the order:** **R-1308**, **R-1310**, **R-1726**, **R-1810**, R-1086, R-1228, R-1507, R-1724 (run-time half), R-1725, R-1792, R-1764, R-1848. It stands on the first rung of `takes`, `Signature`.
+
+Last, four small pieces settle what was open: below.
 
 R-509 is an accepted difference of walk. At edge case V5 walk is the wrong one.
 
-## Decisions not taken
+## What was open, and how it is settled
 
-1. **A parameter that only the bounds of others touch**, `T` in `opr APPCOV[\T, A extends T, B extends T\](a: CovariantCollection[\A\], b: CovariantCollection[\B\])`. P-48, and the specification since 10 December, say its bound, `Any`. The team's library wants the join of `A` and `B`: its second `APPCOV` fails with "have no common supertype!". At `Any`, a list comprehension of five elements dies, where one of one element, which appends nothing, works: with `trial/bound-of-T.patch`, the second comprehension of `trial/ListComprehension.fss` stops with `CastError`, from `upward` in `CovariantCollection.fss`, which casts the whole to a collection at the element type. Without the patch both paths print the five squares. `trial/AppAny.fss` shows the `Any`. (a) The join where there is one, else the bound. (b) The bound, and the library's `CVReduction` changes. **I build (a), as today.**
-2. **A generic arm with as many static parameters as the call**, one of which neither a value nor the result fixes. P-45 lines them up by position; P-48 says the bound. (a) The call's argument at that position. (b) The bound. No library arm is concerned. **I build (a), as today**, but a value that fixes the parameter wins, which ends R-499.
-3. **The declaration that the static call chose** (the other half of R-538) runs at the checker's instance: `wrapAny(3)` at `ZZ32`. The specification, since 10 December, says at the bound, `Number`. (a) Stay, and amend the specification. (b) Follow it, and lose such functions' specialised instances. **I leave it as today.**
-4. **A size that nothing fixes** (R-446). (a) Refuse at compile time. (b) The arm does not apply. Today it dies at run time. **I build (b)**: the gated `NatKnownSizeArm` compiles and runs today, and (a) would refuse it.
+1. **A parameter that only the bounds of others touch**, `T` in `opr APPCOV[\T, A extends T, B extends T\](a: CovariantCollection[\A\], b: CovariantCollection[\B\])`, runs at its bound, `Any`: `basic/overloading.tex`, "Overloading Resolution"; P-48; and the team's last paper gives up the join on purpose (`Papers/Variance/resolve.tex:1124-1145`). With that rule alone a list comprehension of five elements died, `CastError`, and one of a single element, which appends nothing, ran (`trial/ListComprehension.fss`; the trial's patch is in `5e397e0ee3`). The team's library wanted the join there. `CVReduction[\T\]` knows its `T`, so it now asks for its result at `T` (`Library/CovariantCollection.fss`), and the team's two `APPCOV` stand as they were. `trial/AppAny.fss` shows the `Any`.
+2. **A generic arm with as many static parameters as the call**, one of which neither a value nor the result fixes, runs at that parameter's bound, not at the call's argument in its place: the same passage; `resolve.tex`, Solve-Step; P-48. P-45 lines two declarations up by position to say which may stand together, not at which type one runs, and `advanced/overloading.tex`, "Declarations with Static Parameters", calls the matching by position a restriction of the compiled implementation "that is not a rule of the language". Only written static arguments go by position (`basic/overloading.tex`, "Applicability to Named Functional Calls").
+3. **The declaration that the static call chose** (the other half of R-538) still runs at the checker's instance: `wrapAny(3)` at `ZZ32`. By the same passage it is its bound under the call's static type, `Number`. This is an open defect, R-538, and not built here.
+4. **A size that nothing fixes** (R-446) is open: item 35 of the review queue. Until it is settled the run fails with a message that names the declaration and the size. No declaration is passed over for it.
 
-## Doubts
+## What came of the doubts
 
-- **Written static arguments (R-1257).** The call has to name a dispatch without the declarations that it leaves out. Within a component that is a set of its own. Across components and for dotted methods, the loader has to be told; I have not tried it.
-- **An instance at two unrelated bounds**, `T extends {A, B}`, has no class, in a static call either: "Unable to read serialized data for Intersection" (R-559, `trial/MeetStatic.fss`). The dispatch would die there too, loudly.
-- **Operators** stand in a type's name, not among its descriptor's arguments. They need a reader of their own, and one value can fit at two operators.
+- **Written static arguments (R-1257).** The syntax tree says that a call writes them (`staticArgsWritten`), and the code generator puts a mark on the name of what the call reaches (`Naming.WRITTEN_TAG`). Within a component the marked name is a set of its own. Across components and for dotted methods the class loader takes the marked template where there is one.
+- **An instance at two unrelated bounds**, `T extends {A, B}`, has no class, in a static call either: "Unable to read serialized data for Intersection" (R-559, `trial/MeetStatic.fss`). So that no program which runs today dies of the new rule, such a parameter keeps today's instance, the type of the values where they have one (`GenericInstanceBounds`). R-559 itself stays.
+- **Operators** stand in a type's name, not among its descriptor's arguments. A reader of their own finds them there (`RTHelpers.argumentsOf`), and an error says so if a type is below two instances.

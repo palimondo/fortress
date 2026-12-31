@@ -1,0 +1,248 @@
+<!-- Report of the probe dispatch, 31 December 2026: what the branch brings, how a rung takes it, how each test fails before it, what was run and compared, and what is open. Beside it: DESIGN.md, the design as built; NEEDS.md, what it asks of the probe takes; record.md, what the record takes over; programs/, the small programs of the draft rows; trial/, the programs behind the choice of an instance, with the census's patch. By an Opus worker. -->
+
+# When a compiled program may run a declaration
+
+The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe/takes`, `b914c5fbdd`, merged in. "Before" is `d1bbbfa4ca`.
+
+## What the branch brings
+
+**The compiled program has one answer to "may this declaration run with these values, and at which static arguments".** It is `Arm` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/Arm.java`), made at compile time for one declaration and one dispatch method. It holds the test of each value, what gives each static argument, what is left of the condition, and whether the static types say *never*. It writes no bytecode. The number of values, the types and the condition it reads from `Signature`, the place of `takes`.
+
+| who | what it asks |
+|---|---|
+| the dispatch method of functions and functional methods, a class's own and an imported one (`OverloadSet.generateCall`) | one `Arm` for each declaration, at each number of values, and writes the bytecode from it |
+| the dispatch method of dotted methods, which the plan of a class places (`ClassPlan`, `CodeGen`) | the same |
+| an overloaded name as a value | the dispatch method of its set, which is the value |
+| a compiler that chooses statically, as C3 will | `Arm` and the order. `StaticChoiceJUTest` is a small reader that does it |
+
+**The order of two declarations is decided once:** `OverloadingOracle.before`, for the dispatch, for the plan of a class and for the checker's list of what a call can reach (`STypesUtil.reachedOverloadings`), at the number of values that the question is about.
+
+**Of the 24 rows of the brief, 21 end**, 10 of the 11 without an error among them. R-538 and R-1724 end in half, and R-446 gets a message that says what is wrong. Seven rows beside them end too: R-406, R-499, R-1212, R-1764, R-1814, R-1822, R-1848. `record.md` has each with its test.
+
+The four calls of the brief run "a pair of numbers", "the generic one", "anything" and "a box of an operator".
+
+**These places still decide by themselves:**
+
+- `CodeGen.declarationReceivedAt` names one declaration for the arrow type that receives an overloaded name. A value that no arrow type receives stays refused where a declaration has static parameters or a varargs one (R-1420, R-1574): one closure would have to answer at every instance.
+- Whether a method *overrides* another is another question (`ClassPlan.sameParameters`, `replaces`) and stays there.
+- The class loader evaluates a condition on sizes for a class's own members (`Naming.readPostfix`), on the descriptors. The dispatch holds the same condition against the arguments that it found.
+- The checker's list of the declarations that a call can reach holds functions, functional methods and varargs ones, and no dotted methods. Those come through the plan of the class.
+
+## How a rung takes it
+
+These commits, in this order. In each pair the tests come alone, then the code with the deletion of what it replaces. A rung needs all above it. The first needs nothing and can land alone.
+
+| commit | what |
+|---|---|
+| `aa71164946`, `0445ff38f4` | **the place.** Today's decisions move into `Arm`. No answer changes, so there is no test, and equal class files are the proof |
+| `2c086fcbcc`, `4211c3cd73`, `a4db634410`; `b25516492b`, `54410b1640` | **first rung, the static arguments.** Three commits of tests, two of code, which land together |
+| `c94d78b217` | the merge of `takes`' first rung. Not needed where that has landed |
+| `1e3fbed23e`, `0c6387fe35` | the first rung's `bool` static parameters |
+| `ae4383b115`, `0b50f0b812`; `4de6068172`, `0edd4f18cf` | **second rung, the condition,** and R-406 in the checker |
+| `99c0cf00d6`, `1f1cd5d225`; `dc77d19c1b` | **third rung, the number of values** |
+| `086dfbe060`, `39db2a7e1a`; `a08f142e21`, `3fd122d36c`; `9365ed95fc`, `2417119359`; `f5bbf2eb3f`, `5692e80f02` | **fourth rung, the type that a call leaves open is its bound.** The repair of the library stands before the rule that needs it |
+| `650a7f95cf`, `6faf6544e7` | the message where nothing gives a size (R-446) |
+| `6fd77143a9`; `a323114552`, `47a648910b` | what the third rung lacked: `()` assigned to a field at `Any` ran the field's getter. Lands with the third rung |
+| `ebd8ade970`; `5b327f676a` | what the third rung lacked: a trait's varargs method below an inherited one of the same values. Lands with the third rung |
+| `43058de2ff` | the run time names no class of the compiler any more (`RunTimeAloneJUTest`). Lands with the third rung |
+| `ee7d93bf2e`, `1faa72284a`; `776f8cce1c`; `65f6155f7f`; `2b4a9e06d7` | the reader for C3, with the *never* that it needs; R-1814's test; what nobody calls any more; R-1290's test, which asserts the right answer now and is an expected failure of walk |
+
+The three commits after `65f6155f7f` that repair the third rung each mend a fault that this branch had made and that its own tests did not show. The comparison of single programs found the first, `RunTimeAloneJUTest` on `probe/together-2` the second, and the interpreter's programs on the compiled path the third.
+
+The message of `aa71164946` says that the class files of 239 programs were compared. It was 241: 193 jars, 6,198 classes, none different.
+
+I built the branch only as a whole at each commit. That the fourth rung stands without the third I have not tried.
+
+**Where it meets `takes`:**
+
+- R-1764 ends on both branches, by different code. Whoever lands second leaves it out: there `324d32d5b0` and `9d3b9db3bf`, here `OneLibraryVarargsGenericMethod` of `1f1cd5d225`, whose code cannot be taken out of `dc77d19c1b`. So this branch's code stands.
+- `OverloadSet`: this branch's stands. Their `inferenceOrder` has no place there, since `Arm` finds the arguments in steps. Of the three rows that they draft for a dotted call, two end here: `WhereDottedRunTime` prints 'dotted bounded', and the program of `XXXGenericDottedBesidePairCompiled` passes. `OpenedSizeDotted` stays, 'For input string: "n#1"': its method has no other of its name, so no dispatch is asked.
+- `Functionals` and `SExprUtil.withOverloadings`: a reference has one field more here, `staticArgsWritten`. Git reports no conflict in the second, the build does.
+- Their rung 4 gives the variables of a `where` clause to a call. This branch reads them in the dispatch (`WhereVariableDispatchCompiled`).
+
+## At which instance
+
+This is settled by the text, and no decision of this branch. A declaration that a dispatch reaches runs "at the instance in which each type parameter is the intersection of the upper bounds placed on it" (`Specification/basic/overloading.tex`, "Overloading Resolution"), as P-48 has it and the team's last paper (`Papers/Variance/resolve.tex`, Solve-Step), which gives up the join of the values on purpose.
+
+| case | runs at | shown by |
+|---|---|---|
+| a type parameter that a value fixes, as `T` by a `Box[\T\]` | that type | `GenericPositionalBox` |
+| one that is a parameter's whole type | its bound under the static type of the call, not at the value's type, and not at the call's argument in the same place | `GenericInstanceUnfixed` |
+| one that only the bounds of others touch, as `T` of the library's `opr APPCOV[\T, A extends T, B extends T\]` | its bound, `Any` | `GenericInstanceUnfixed`, `trial/AppAny.fss` |
+| two bounds without a least one, `T extends {A, B}` | what it had before, since their intersection has no class (R-559): the type of the values where one lies above the others, and that of `()` where no value names `T` | `GenericInstanceBounds` |
+| any, where the call writes its static arguments | those, by position | `StaticArgsWritten…` |
+| a size, `bool` or operator that nothing gives | none: the run stops with a message | `SizeNotGivenCompiled` |
+
+P-45 lines two declarations up by position to say which may stand together. It does not say at which instance one of them runs. The box in `Specification/advanced/overloading.tex`, "Declarations with Static Parameters", calls that matching a restriction of the compiled implementation "that is not a rule of the language". Now only a call that writes its static arguments needs it.
+
+**The library changed for the third line** (`Library/CovariantCollection.fss`, `3fd122d36c`). With `T` at `Any`, a list comprehension of five elements died with a `CastError`, and one of one element ran. `CVReduction[\T\]` knows its `T`, so its `join` asks for the result at `T` now. The team's two declarations of `APPCOV` stand as they were. `one_library_tests/OneLibraryRunCovariantAppend` runs list comprehensions of five elements, of elements of one type and of two, and in a generic function; `tests/CovariantCollectionArmsWalk` holds walk to the same. A set and a map comprehension of five elements ran under walk alone, since the checker refuses a program that imports `Set` and `Map`.
+
+## How each test fails before it
+
+Each quoted on the commit before its code. For the first three rungs that is what the base says too.
+
+| test | what the commit before says |
+|---|---|
+| `ArrowDomainInferenceCompiled` | '2 =/= 1; a Shape -> ZZ32 beside a Box[Circle]' |
+| `StaticArgsPlainBesideGenericCompiled`, `Dotted…` | 'plain =/= generic' |
+| `StaticArgBeyondNarrowedBound` | 'narrow =/= wide; a function, the static argument written' |
+| `StaticArgsWrittenImported`, `GenericBoundsSharedNameCompiled`, `OprParamThroughSubtrait` | `ZipException`, 'duplicate entry' |
+| `StaticArgsWrittenFunctionalMethodCompiled` | 'plain =/= generic; m[\ZZ32\](Ob, n)' |
+| `DispatchGenericArgumentsOfTwoTypes` | 'any =/= generic' |
+| `DispatchInvariantArguments`, `GenericInstanceReturnOnly`, `OperatorParameterMethodRedeclared` | `ClassCastException` |
+| `OprArmDispatch` | '1 =/= 2' |
+| `OprBoundInSet` | 'Expecting a TypeArg when checking genericity' |
+| `OprParamTwoObjectsOneInstance` | 'Two arms of a dispatch method that their order cannot tell apart' |
+| `OperatorParameterMethods` | 'Shown =/= Own; …at Object' |
+| `FunctionalMethodMeetsNarrowerResult` | `NoSuchMethodError` |
+| `GenericMethodBoundedByItsTraitParameter` | 'Bad Scoping of static parameters found during runtime inference codegen' |
+| `BoolStaticArgDispatch` | 'Only handling some static args of generic types' |
+| `GenericPositionalBox`, `GenericPositionalFixed` | 'any =/= box'; 'tag =/= fixed' |
+| `GenericInstanceBounds`, `GenericInstanceUnfixed` | 'Box[Sub] =/= Box[Base]'; 'Box[ZZ32] =/= Box[Number]' |
+| `OverridePlainByGenericCompiled` | 'C.h C.h =/= A.h A.h' |
+| second rung, and `BoolStaticArgDispatch`'s methods | in the messages of `ae4383b115`, `4de6068172`, `1e3fbed23e` |
+| `PairAtAnyTwoParameters` | 'one value =/= two values; a pair at Any' |
+| `CrossComponentDispatchTupleParam` | 'two Objects =/= tuple of ZZ32' |
+| `OverloadedFnValueTupleBesideElements` | refused, 'one declaration takes a tuple and another its elements' |
+| `OneLibraryCrossComponentVarargsReach` | 'varargs =/= ZZ32; f(o: Object = 3)' |
+| `OneLibraryVarargsPairChoice` | 'ZZ32, Any, Any... =/= ZZ32...; three arguments' |
+| `OneLibraryVarargsBesidePlain` | the compiler stops, 'Index 0 out of bounds for length 0' |
+| `OneLibraryVarargsGenericOverloaded`, `…MethodOverlap`, `…MethodBesideGeneric`, `…Overridden`, `OneLibraryOwnMethodBesideVarargs` | refused, 'Can't compile a varargs ... yet' |
+| `OneLibraryVarargsGenericMethod` | `ClassCastException` |
+| `ConstructorBesideFunctions` | 'Unimplemented arm of jvm signature Foo($x:ZZ32)' |
+| `OverrideByOneGenericParameterCompiled` | 'VerifyError: Bad local variable type' |
+| `FunctionalMethodChainMeetsAtInstance` | `StackOverflowError` |
+| `GenericInstanceUnfixed`, fourth rung | 'Box[Circle] =/= Box[Shape]; a parameter that nothing names', then 'Box[Number] =/= Box[Any]; a parameter that bounds two others' |
+| `GenericInstanceBounds`, fourth rung | a small program with the same call prints 'any' where it printed 'generic' before the branch |
+| `OneLibraryRunCovariantAppend`, `CovariantCollectionArmsWalk` | 'ZZ32 2 =/= Number 2; of pieces at a narrower type', on both paths; 'NonEmpty ZZ32 =/= NonEmpty Number' |
+| `SizeNotGivenCompiled`, `NatKnownSizeArm` | `NumberFormatException`, 'For input string: "n"' |
+| `VarFieldAssignedSubtypeRun`, new lines | on `65f6155f7f`, `ClassCastException`. It stored `()` on the base |
+| `RunTimeAloneJUTest`, not new | red from `dc77d19c1b` on: '1 uses: com.sun.fortress.runtimeSystem.RTHelpers$2 uses com.sun.fortress.compiler.WellKnownNames' |
+| `OneLibraryVarargsBelowInheritedPair` | 'Pair =/= Some; two arguments, through the trait of the pair', as on the base. At one or three arguments an `AbstractMethodError`, where the base ran `Some`'s |
+| `XXXFunctionalMethodStaticArgsWalk` | asked for 'plain' before, as walk still answers, and as the base did compiled |
+| `StaticChoiceJUTest` | says 'open' where the program runs 'g a' |
+
+`FunctionalMethodAtInstanceOfItself` passes before too: it holds what an earlier form of this code broke. Six tests asked for the wrong answer before, and changed: `CrossComponentDispatchGenericCover`, `InheritedGenericTwoStaticParameters`, `OperatorParameterMethods`, `OverridePlainByGenericCompiled`, `InferO2Z64` and `XXXFunctionalMethodStaticArgsWalk`. The last two asked that a call which writes a static argument run the plain declaration.
+
+**The generic neighbours.** Each rule is also asked at generic declarations, called from inside another generic function with its static parameter as an argument. In the tests these callers are named `…Generic` or `…Within`:
+
+| rule | where its neighbours are |
+|---|---|
+| the values' types against the bounds | `DispatchGenericArgumentsOfTwoTypes`, `DispatchInvariantArguments`, `GenericInstanceBounds`, `ArrowDomainInferenceCompiled` |
+| the instance | `GenericInstanceUnfixed`, `GenericInstanceReturnOnly`, `GenericPositionalBox`, `GenericPositionalFixed` (`viaT`), `GenericMethodBoundedByItsTraitParameter` |
+| written static arguments | `StaticArgsPlainBesideGenericCompiled`, `BoolStaticArgDispatch` (`writtenGeneric`) |
+| `bool` and operator parameters | `BoolStaticArgDispatch`, `OprArmDispatch`, `OprBoundInSet`, `BoolInstancesExcludeCompiled` |
+| the condition | `SizeConditionDispatchCompiled`, `MethodConditionInDispatch`, `ConditionInDispatchImported`, `WhereVariableDispatchCompiled`, `WhereBoundMethodOverloadCompiled`, `BoolConditionDispatchCompiled` |
+| the number of values | `PairAtAnyTwoParameters`, `CrossComponentDispatchTupleParam`, `OverloadedFnValueTupleBesideElements`, `OverrideByOneGenericParameterCompiled`, and each `OneLibraryVarargs…` test |
+
+## The class files
+
+**A dispatch method of plain declarations is the same as before**, but where a tuple or `()` held as one value can reach a declaration of another number of values, and in a few the order of two tests that exclude each other.
+
+**The prelude's classes:** 12 of about 500 differ, 6 of them only by the mark `☆` on the name of a call that writes its static arguments. 9 are new, each the dispatch at such a call. In code differ:
+
+| what | before | after | why |
+|---|---|---|---|
+| `CompilerBuiltin`: 7 tables of closures | there | gone | nothing read them |
+| `CompilerBuiltin.str(Any)`, instructions | 16 | 75 | its other declarations take two, three and four values, so a tuple held as `Any` reaches them, and `()` too |
+| `CompilerLibrary.debugString(Any)` | 16 | 165 | the same, with up to six values |
+| 4 templates of `nest` | 137 | 129 | two tests gone that the type before them had answered |
+
+**The one library's:** 297 classes differ, 170 of them only by the mark. In the other 127, methods:
+
+| methods | instructions before and after | why |
+|---|---|---|
+| 95 shorter | 14,286 to 9,962 | static arguments that the call's types tell are not looked up any more: 166 lookups of a closure and 280 of a descriptor are gone |
+| 60 gone, 8 new | | tables of closures that nothing read, and those of the changed `join` and of written static arguments |
+| 7 longer | 82 to 126 each | a test for `()`: `array1(T)`, `array2`, `array3` beside `array1()` and the others, `print`, `println`, `errorPrint`, `errorPrintln` at `Any` beside `println()` |
+| 14 longer | 1,647 to 1,799 together | `+`, `-`, `MAX`, `MIN` of an array and a number, `=`, `NE`, two internals of arrays: the declaration's `T` is held equal to the dispatch method's. `distribute` tests its `where` clause, 83 to 91. `CVReduction.join`, 5 to 11, is the library's change |
+| 22 of equal length | | the hash of a changed name, the order of two tests, a line number in a name |
+| 2 initializers | 1,046 to 830 | the tables that are gone |
+
+**More dispatch methods are small enough for HotSpot to inline.** In the jar of `FortressLibrary`, 121 methods looked an arm up at run time (`loadClosureClass`). The same 121 are now 132 bytes in the median, from 218, and 26 of them are over the limit of 325 bytes, from 34. 65 look nothing up any more. I timed no program.
+
+**Of the gated programs,** I compiled with both compilers the 241 that the first commit was compared on, chosen because they declare something generic beside others. 184 have a jar on both sides under one name. 47 jars are equal and 10 differ by the mark alone. In the others 221 classes differ in code: 100 are shorter, 11,584 lines of `javap` from 13,195, and 81 are as long as before. 40 are longer, 4,483 from 3,820, for these reasons:
+
+- a static argument that is invariant is tested in both directions, `NatRtDisp` and its like. Before, `Vec[\ZZ32\]` could pass for `Vec[\Object\]`'s arm (`DispatchInvariantArguments`);
+- a dispatch at written static arguments has a table of its own (`GenericTraitFunctionalMethodOverride`);
+- a value that can be a tuple or `()` is read as one (`VarargsBesideGenericOneParameter`);
+- the arm's instance is found in the value where the method's own static argument was taken unasked (`GenericTiesDeclaredCompiled`).
+
+**One thing can be slower:** a call of a varargs declaration makes its array in each case now, also where a plain declaration then answers.
+
+## What a static choice reads from it
+
+`StaticChoiceJUTest` is a reader of a few lines. It takes the first arm that the static types say always applies, if each before it never does, and else leaves the call open. It asks this at 32 calls on the prelude and 45 on the one library, the cases of the brief among them, runs the program, and compares. No choice differs from what ran. For this `Arm` had to say *never* also where a static argument that the values' types fix breaks a bound (`1faa72284a`).
+
+## What was run
+
+No gate, no whole suite, no clean build. "Final" is `65f6155f7f`. "Wide" is `6faf6544e7`, after which the code changed at three points: the *never* of a broken bound, the instance at two unrelated bounds, and the deletion of what nobody called.
+
+RUNS
+
+**The search.** SEARCH
+
+## The interpreter on the same programs
+
+Walk was run on every new or changed test program, 59 of them. It passes all but these, and `XXXFunctionalMethodTypeConditionCompiled`, which fails on both paths. The compiled answer is the specification's in each:
+
+| test | walk | row |
+|---|---|---|
+| `GenericInstanceUnfixed`, `GenericInstanceReturnOnly` | takes the type of the values | R-509 |
+| `StaticArgsWrittenFunctionalMethodCompiled`, `StaticArgsWrittenImported` | 'plain =/= generic' | R-1290 |
+| `OprParamTwoObjectsOneInstance`, `OprParamThroughSubtrait` | fails | R-1519 |
+| `FunctionalMethodMeetsNarrowerResult`, `FunctionalMethodChainMeetsAtInstance` | refused at load | R-1811 |
+| `OprArmDispatch` | fails | R-1367 |
+| `SizeNotGivenCompiled` | 'undefined variable [n]' | R-446 |
+| `WhereVariableDispatchCompiled` | 'Missing type n' | R-868 |
+| `BoolConditionDispatchCompiled` | 'off =/= any; NOT' | R-1538 |
+| `ConditionInDispatchImported`, `MethodConditionInDispatch` | 'shape =/= any' | R-1821's cause, on walk |
+| `SizeConditionDispatchCompiled` | stops at the written `wr[\3\]` | R-1588 |
+| `WhereBoundMethodOverloadCompiled` | 'A =/= B' | R-1313 |
+| `OverrideByOneGenericParameterCompiled` | 'T =/= two; a generic method of two parameters' | R-1291 |
+| `OneLibraryVarargsGenericOverloaded` | refused at load | R-1228 |
+| `InheritedGenericTwoStaticParameters`, `OverridePlainByGenericCompiled`, `OperatorParameterMethods` | refused at load, 'at least one pair of parameters must have excluding types' | R-1289 |
+| `OperatorParameterMethodRedeclared` | 'Failed to find any matching overload' | R-1519 |
+| `OneLibraryVarargsMethodBesideGeneric` | 'generic =/= varargs 1; a number' | R-1505 |
+| `OneLibraryVarargsBelowInheritedPair` | refused at load for its functional method; without that and the generic methods it passes | draft row |
+| `CrossComponentDispatchGenericCover` | 'generic =/= tuple' | draft row |
+| `OneLibraryCrossComponentVarargsReach` | 'generic varargs 2 =/= two ZZ32' | draft row |
+| `BoolInstancesExcludeCompiled` | refused at load | draft row |
+
+## What is open
+
+### A size that nothing gives (R-446)
+
+Item 35 of the review queue holds it: refuse the call at compile time, or a run-time error of Fortress. This branch does not settle it. The run stops with a message:
+
+```
+A call runs ev (SizeNotGivenCompiled, 7:1-30), and neither its arguments nor its type give the static argument n
+```
+
+**One kind of program that ran before dies now.** `programs/SizeNotGivenUnread.fss`: `ee[\nat n\](x: ZZ32): ZZ32 = 1` beside `ee(x: Any): ZZ32 = 2`, called with 5 held as `Any`. Its body never reads `n`. It printed 1 on the base, and does so under walk. So do a dotted method, a functional method, and a function with an operator parameter. I found no library component and no gated program that has it.
+
+### The declaration that the static call chose (R-538)
+
+It still runs at the instance that the checker inferred, `wrapAny(3)` at `ZZ32`. The same passage gives it its bound. This is an open defect and no decision. It is not built here.
+
+### Two bounds without a least one
+
+`T extends {A, B}` keeps the instance that it had, so that no program which runs today dies (above, "At which instance"). Where two values have no type of theirs in common below both bounds, the generic declaration is passed over, as before and as under walk: `g[\T extends {A, B}\](x: T, y: T)` at two objects `C` and `D` runs `g(x: Any, y: Any)`. By the text the generic one applies, at the intersection. It needs a class for that (R-559), which is no small repair.
+
+### What waits for `takes`
+
+The last commit on `probe/together-2`, on both branches: the order of functions at the call's number of values (R-1510, R-1581), all values as one tuple at a varargs declaration (R-1723, R-1331's second half), and R-1048's pairs. `evalVarargs` splits a tuple in every case today. It is one method, and has to read the choice that the checker writes into the tree. R-1048's dispatch is right here, but the value dies at `(Any, Any)` in the class loader (R-1827), which is no file of this branch.
+
+### Rows that stay, whose code this branch edits
+
+- **R-1389's second half:** two generic methods of a trait that differ only in the trait's own parameter, 'ClassFormatError: Duplicate field name' (`XXXGenericMethodAtTraitParameter`). The name of a finder holds every static parameter at its bound (`FnNameInfo.normalizedSchema`). A repair renames the finders of all generic traits across both libraries, so it is a rung of its own. For functional methods the compiler stops before that, in `CodeGen.overloadedValue` (`programs/FunctionalGenericAlike.fss`). I had a repair of that and took it back: behind it stands the duplicate field, so no test can see it.
+- **R-1420, R-1574:** an overloaded name that no arrow type receives, above. **R-339:** a name writes `☃` for no parameter and for `()` alike.
+- **R-307's other half,** the inference of a `bool` static argument at a call, is the checker's.
+- **The positional rule** (P-45, F-75) could be narrowed to declarations that a call with written static arguments can reach. Item 60 of the review queue has that question. New for it: the dispatcher's own need of the rule is gone.
+
+### Smaller things
+
+- **Two imported generic declarations whose templates share one name** take the plain dispatch where a call writes its static arguments. An element read `a[\T\][i]` carries no mark for them either.
+- **An unread condition** refuses its declaration among others of its name: 'Can't compile a declaration with this where clause among others of its name yet.' No declaration of the libraries and no gated program that runs has one. `where { b = c }` between two `bool` parameters is one (`programs/BoolsEqual.fss`).
+- **`CVSingleton(a: Any)`** makes a `Singleton[\Any\]` compiled, whatever its value, by the rule above. So a `CVReduction[\ZZ32\]` over such pieces would stop with a `CastError`. This I read. Its one user runs under walk alone.
+- **Kept though nothing calls it:** `OverloadingOracle.getNoSelfDomainType`, the team's, uncalled before too. Its idea lives in `Signature.domainWithoutSelf`.

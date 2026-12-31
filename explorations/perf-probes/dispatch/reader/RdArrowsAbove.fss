@@ -1,0 +1,15 @@
+(* A type parameter that only the parameter types of two functions place a bound on.  A Ball is a Round and a Red, so on(f, g) has instances, at Ball or at the intersection, and overloading.tex, "Overloading Resolution", has the generic declaration run.  Both paths run on(Any, Any), silently: the run time does not know whether two types exclude each other. *)
+component RdArrowsAbove
+export Executable
+trait Shape end
+trait Round extends Shape end
+trait Red extends Shape end
+object Ball extends { Round, Red } end
+on(x: Any, y: Any): String = "any"
+on[\T extends Shape\](f: T -> ZZ32, g: T -> ZZ32): String = "generic"
+run(): () = do
+  f: Any = fn (x: Round): ZZ32 => 1
+  g: Any = fn (x: Red): ZZ32 => 2
+  println(on(f, g))
+end
+end
