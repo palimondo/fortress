@@ -2,8 +2,8 @@ episode: >-
   Tests of climb batch 32, suspected of padding: the gate had 84 more than
   before, and the curator feared useless tests since the workers had moved to
   Fable 5.2; an audit put four questions to each of the 50 new tests, and to 20
-  of an Opus batch, and found 48 needed, 2 repeats, and seven with a false
-  Oracle copyright notice
+  of an Opus batch, and found 48 needed and 2 repeats; seven of the 50 bore a
+  false Oracle copyright notice
 when: 2026-11-16
 matter: >-
   Workers and skeptics, the agents that check them, add tests with every climb
@@ -49,12 +49,15 @@ method: >-
   worker had only compared the messages.
 found: >-
   48 were needed and 2 repeated another test. In the sample all 20 were needed.
-  For each of the seven rungs a run was on record in which its tests had failed
-  before the change. So no test had been written for the number. The number
-  came from the procedure itself: 20 expected failures, each with its own row,
-  7 tests that ask compiled code the same as a test of the interpreter, 5 for a
-  correct refusal, and the gate's way of counting, by which one compiled test
-  is up to three: compile, link and run.
+  The report of each of the seven rungs quotes the run in which its tests had
+  failed before the change. Of the tests that are to pass, only three had no
+  such run, since they assert what held before: two that the batch's plan had
+  asked for as guards, and one of the two repeats. The audit found no test that
+  had been written for the number. The number came from the procedure itself:
+  20 expected failures, each with its own row, 7 tests that ask compiled code
+  the same as a test of the interpreter, 5 for a correct refusal, and the
+  gate's way of counting, by which one compiled test is up to three: compile,
+  link and run.
 
   One repeat had a test of the original team's beside it, which the builder's
   report does not mention. The other had arisen since two builders side by side

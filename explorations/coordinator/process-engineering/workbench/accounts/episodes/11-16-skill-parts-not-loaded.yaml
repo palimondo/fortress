@@ -13,19 +13,25 @@ matter: >-
 wrong: >-
   In the night to 16 November the coordinator, then on Fable 5.2, worked for 75
   minutes after a boot until the curator asked which parts were loaded. By then
-  it had made commits, dealt with a restart of the machine, sent a scout to
-  search the conversation and taken down two decisions of the curator's, and it
-  had loaded the part for none of this. The part on the record, `record.md`,
-  says that a decision goes into POSITIONS, the file of the curator's
-  decisions, with the next commit. The coordinator had put the two only onto
-  the held list, where points of the curator's wait, and had said that the
-  entry in POSITIONS would wait until the running batch had landed. After the
-  question it read the parts and wrote the entry at once.
+  it had made commits, dealt with a restart of the machine, had a worker search
+  the conversation for what the curator had said, and taken down two decisions
+  of theirs. Each of these four kinds of work has its part: the one on commits,
+  the one on restarts, the one on analysis, to which such a search belongs, and
+  the one on the record. It had loaded none of the four, only the parts on
+  batches and on delegating. The part on the record, `record.md`, says that a
+  decision goes into POSITIONS, the file of the curator's decisions, with the
+  next commit. The coordinator had put the two only onto the held list, where
+  points of the curator's wait, and had said that the entry in POSITIONS would
+  wait until the running batch had landed. After the question it read the parts
+  and wrote the entry at once.
 
   Five hours later, after the next boot, the coordinator told the curator that
-  it would write their yes to three choices of a climb batch into POSITIONS. By
-  `record.md` such a yes closes the items in the review queue, and nothing goes
-  into POSITIONS. Again the part had not been loaded.
+  it would write into POSITIONS their yes to three choices that workers of a
+  climb batch had made and landed. By `record.md` POSITIONS holds only what the
+  curator decides of their own. A yes to a choice that landed without their
+  word is a review of it: its item leaves the review queue, the list of what
+  waits for the curator's word, and nothing goes into POSITIONS. Again the part
+  had not been loaded.
 why: >-
   By an analysis of the transcripts, the rule had been in the context all
   night, since both cores, the coordinator skill's and the worker skill's, had
@@ -67,10 +73,11 @@ method: >-
   4. A hook that stood already was measured before new ones were built. It
   reminds the coordinator, at each write to the held list or the boot note, to
   read the curator's words again. It had fired 116 times in six days, and the
-  errors at which it aims had not visibly become rarer. It asks for a judgement
-  at every write. The two things that worked, the boot's step for
-  `delegating.md` and the hook that asks for both cores, each name one act at a
-  fixed moment.
+  errors against which it was built, such as a proposal of the coordinator's
+  own written down as the curator's decision, had not visibly become rarer. It
+  asks for a judgement at every write. The two things that worked, the boot's
+  step for `delegating.md` and the hook that asks for both cores, each name one
+  act at a fixed moment.
 
   5. When the boot's new section was written, a worker without the conversation
   read it and said step by step what it would read after a compaction, what it
@@ -83,14 +90,16 @@ done: >-
   the next boot: `delegating.md` and `record.md` of the coordinator's skill,
   and `records.md` of the worker skill, `fortress-repo`. Minutes later they
   made this form of the boot the default. The coordinator took that to include
-  the parts, said so, and had no objection. So the three are a step of the
-  skill's section "The boot". The general rule was not reworded, by order of
-  the brief for the change, and the core did not grow by it.
+  the loading of the three parts and told the curator so, and they did not
+  object. So the three are a step of the skill's section "The boot". The
+  general rule was not reworded, by order of the brief for the change, and the
+  core did not grow by it.
 
   The lists that could win over the skill were taken away. The boot note no
-  longer says what a boot reads. It was to name the kinds of work in flight,
-  each with its part. The hook's message after a compaction names no file of
-  the record any more and points to the skill's section.
+  longer says what a boot reads. It named instead, for each kind of work in
+  flight, the part to load before the first act of that work. The hook's
+  message after a compaction names no file of the record any more and points to
+  the skill's section.
 
   After a compaction Claude Code puts back copies of the skills and parts that
   were loaded before. Such a copy now counts as not loaded. The coordinator had
@@ -144,10 +153,11 @@ from:
     dec22c1a-62d5
   open: a85cc7cc-8c2e.6
 commits: >-
-  bd3ae6d477 the case written down, ef55d1005c the scripts, 93e6ebd58e the
-  analysis, 8b16560989 the new boot, a0535eb9a8 the reader's flags mended,
-  0294473cf8 the hook's message, 4569e7c59c the boot note that names the parts,
-  c3b16ef2d1 the one that names none
+  11ec650a16 the reminder hook of 10 November, bd3ae6d477 the case written
+  down, ef55d1005c the scripts, 93e6ebd58e the analysis, 8b16560989 the new
+  boot, a0535eb9a8 the reader's flags mended, 0294473cf8 the hook's message,
+  4569e7c59c the boot note that names the parts, c3b16ef2d1 the one that names
+  none
 workers: >-
   ac6fc9597d5a1fc46 the analysis, a384da2ed6c155edb the fresh reader of the new
   boot

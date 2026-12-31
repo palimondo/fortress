@@ -41,9 +41,9 @@ method: >-
 
   4. The worker changed nothing in the repository. It handed over a proposed
   list and a file with one verdict a line, and named five verdicts that it held
-  to be its weakest. The coordinator looked at one in fourteen of the lines
-  called done, opened the homes of five and found them right. It put four of
-  the five weak ones back and made the cut.
+  to be its weakest. The coordinator read every fourteenth of the lines called
+  done, looked up five of these at their homes, and found the five verdicts
+  right. It put four of the five weak ones back and made the cut.
 
   5. The worker was also asked what on the list contradicts a skill as it
   stands. It found four places where the skill still said what the curator had
@@ -54,16 +54,17 @@ done: >-
   lines went and 87 stayed, word for word, 34 of them from that day. The
   worker, on Fable at medium effort, took eight minutes and wrote 42K tokens.
 
-  Of the four contradictions, three were put right in the skills that night. A
-  worker that was stopped is no longer judged by whether its output file
-  exists, but also by its state and by whether the file is complete. A probe's
-  patch and report are committed, and no longer count as scratch. The sentence
-  that told the coordinator to read a worker's final message itself was cut,
-  since that message comes back to it in any case. The fourth is about the
-  default that each question to the curator carries, the answer that is taken
-  if they give none. The skill wanted it to be one that they can take without
-  reading the argument, and they had said that they want to be informed on each
-  decision. New words for that were drafted for their yes.
+  Of the four contradictions, three were put right in the skills that night.
+  That the output file of a stopped worker exists no longer counts as proof
+  that its work was done: the coordinator checks the worker's state, and
+  whether the file is complete. A probe's patch and report are committed, and
+  no longer count as scratch. The sentence that told the coordinator to read a
+  worker's final message itself was cut, since that message comes back to it in
+  any case. The fourth is about the default that each question to the curator
+  carries, the answer that is taken if they give none. The skill wanted it to
+  be one that they can take without reading the argument, and they had said
+  that they want to be informed on each decision. New words for that were
+  drafted for their yes.
 worked: >-
   At the boot two hours later the list took some 20K tokens. At the boot before
   the cut it had taken 45K.

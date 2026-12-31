@@ -41,12 +41,17 @@ why: >-
 done: >-
   In the evening of 16 November the curator ordered the next boot in a new
   form: POSITIONS whole, FACTS and INDEX only searched, and three parts of the
-  skills loaded, those on the record and on delegating. The coordinator then
-  put three forms to them, each with its cost and with the counts above: this
-  one, some 140K tokens; the light boot without POSITIONS, 104K; the full boot,
+  skills loaded: the one on the record from the coordinator's skill, the one on
+  the record from the worker skill, and the one on delegating. The coordinator
+  then put three forms to them, each with its cost and with the counts above:
+  this one, some 140K tokens, as the boot of that evening had taken; the light
+  boot without POSITIONS, 104K, as the boot two hours before had taken, when
+  the held list had not yet been cut and took 25K more; and the full boot,
   430K. They took the first as the default. FACTS is read whole at the first
-  landing of a batch after a boot, since naming what was decided and planning
-  the next batch need it. A full boot is taken only at the curator's word.
+  landing of a batch after a boot, since the coordinator then names to the
+  curator the decisions that landed with the batch and plans the next one, and
+  needs the whole file for both. A full boot is taken only at the curator's
+  word.
 
   The curator read the change to the skill the next morning. They agreed with
   it, and found the decisions now without the facts on which they rest. At
@@ -62,24 +67,26 @@ not_taken: >-
   search. Tried on 600 past exchanges, it would have caught 3 of the 21
   corrections, and one of that night's seven.
 
-  A light boot, but none while the curator's decisions are under discussion.
-  The analysis named it as an option, and that it needs a judgement of what is
-  under discussion. It was not put to the curator.
+  No light boot while decisions of the curator's are under discussion, and a
+  light one otherwise. The analysis named this option, and held against it that
+  somebody has to judge what is under discussion. The coordinator did not put
+  it to the curator.
 worked: >-
   The four boots of 17 November were taken in this form, the last three with
   the script. POSITIONS in the context did not end the fault. In the morning
   the coordinator told the curator that they still had to decide how compiled
   code represents `Boolean`, `Char` and strings. The item in the review queue
-  said that this was not open. The coordinator had the claim from PLAN's first
-  section, which the boot reads and which was out of date, and it had not
-  opened the item. In the evening it launched a review of a matter that a
-  review of 8 November had largely covered. It had searched INDEX first, and
-  had seen only the first dozen hits.
+  said that this was not open. The coordinator had the claim from the first
+  section of PLAN, the working plan, which the boot reads and which was out of
+  date, and it had not opened the item. In the evening it launched a review of
+  a matter that a review of 8 November had largely covered. It had searched
+  INDEX first, and had seen only the first dozen hits.
 
   At the first landing under the new rule, in the night to 17 November, the
-  coordinator put off the reading of FACTS, since it takes 95K tokens and a
-  compaction was near. It read the file after the next boot, before the record
-  was brought up to date.
+  coordinator put off the reading of FACTS, since a compaction was to come
+  before the work that needs the file. It put the cost of the reading at 95K
+  tokens, by its own estimate and not by a measurement. It read the file after
+  the next boot, before the record was brought up to date.
 open: >-
   How many corrections POSITIONS alone spares was not known, since the count
   had set boots with FACTS and POSITIONS against boots without both. No remedy
@@ -93,15 +100,17 @@ from:
     9f7f0ced-8587.2,3 c5778954-2a17.1
   why: 3be592a4-11ab.3 6f3d05db-2fb7.8
   done: >-
-    4398634f-0793.1,2,3 a48daa38-fcc4.3,11,12,13,14 e94cf1b6-3b62.1
-    d6c8d9a7-1b08.1,2,3,4 55bc63be-4c19.8 d35e764c-3cfb.1
+    4398634f-0793.1,2,3 0f3e30b1-15e1.1,2 148f86d0-c6b3.6
+    a48daa38-fcc4.3,11,12,13,14 e94cf1b6-3b62.1 d6c8d9a7-1b08.1,2,3,4
+    55bc63be-4c19.8 d35e764c-3cfb.1
   not_taken: a48daa38-fcc4.13
   worked: >-
     572bee4b-6027.2 b749863a-ab73.9 441e68d1-31d7.4,6 43633a0b-9cb1.2,3,5,6
     cdf9c298-25cf.1 8a39973e-c0a7.5,6 ede7812b-105f.10,11
 commits: >-
   8b16560989 the new boot, a0535eb9a8 its order of steps, 7546299f04 the facts
-  that POSITIONS cites
+  that POSITIONS cites, 6750ab873a the boot note with what each file cost in
+  the two boots of that evening
 workers: ac6fc9597d5a1fc46 the analysis
 docs: >-
   coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md,

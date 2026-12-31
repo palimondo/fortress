@@ -14,17 +14,20 @@ matter: >-
   for the curator to decide. POSITIONS holds the curator's decisions, and the
   review queue the questions that wait for one.
 wrong: >-
-  On 16 November the curator read on a page of the coordinator's: "Is a
+  On 16 November the curator quoted from a page on the project's next steps
+  that the coordinator had published for them the evening before: "Is a
   built-in number one closed type in compiled code? [...] Recommended: yes,
-  with the second name of each number type merged away." They answered that
-  this had been gone through before. The coordinator had a scout, a worker that
+  with the second name of each number type merged away." A type is closed when
+  no program can declare a type of its own below it. The curator said that this
+  had been gone through before. The coordinator had a scout, a worker that
   fetches exact words, search the conversation. On what the scout brought, the
   curator said that the second names go, and that they were sure to have said
   so in stronger words before. After a second search the coordinator told them
-  that no message of theirs had ordered it, and that they might be thinking of
-  two other names. The curator remembered an agreement, and asked whether they
-  remembered wrongly or the search had not gone far enough. The search had not
-  gone far enough.
+  that no earlier message of theirs had ordered it, and that they might be
+  thinking of `IntLiteral` and `FloatLiteral`, two names that they had ordered
+  removed on 8 November. The curator remembered an agreement, and asked whether
+  they remembered wrongly or the search had not gone far enough. The search had
+  not gone far enough.
 why: >-
   On 6 November the curator had called the two names a problem that the project
   makes for itself, and had said that programs should not see the second ones.
@@ -74,12 +77,14 @@ method: >-
   once with no more words than "(b) it is." That the objects such as `Int` go
   was the last step of that way, and the coordinator had put it.
 done: >-
-  The curator's decision came into POSITIONS as P-178, 51 minutes after they
-  had said it. Its history has the words of both sides with their times, also
-  the coordinator's proposal and the promise that was not kept. Of the five
-  items in the review queue that had asked the question again, three were
-  closed, and two now ask only about types that P-178 does not cover. Making
-  one name of the two got a line in PLAN and a row in the gap ledger.
+  The decision was what the curator had said that night after the first search,
+  that the second names go. It came into POSITIONS as P-178, 51 minutes after
+  they had said it. What the two further searches brought went into its
+  history: the words of both sides with their times, also the coordinator's
+  proposal of 6 November and the promise that was not kept. Of the five items
+  in the review queue that had asked the question again, three were closed, and
+  two now ask only about types that P-178 does not cover. Making one name of
+  the two got a line in PLAN and a row in the gap ledger.
 
   Minutes after that, the coordinator put something settled to the curator as
   open once more. P-178 needed an exception to the decision that nothing is
@@ -105,8 +110,8 @@ open: >-
 from:
   matter: 1ec84702-c565.2
   wrong: >-
-    1ec84702-c565.1,2 4479ed08-4bc6.1,2 c5821341-a6d9.1,2 e304b81f-d0c6.2,3
-    7c47452f-2071.1,4 59c51a8c-5bd9.1
+    ed2794d1-ba6e.2 d50da9d8-0df8.1 1ec84702-c565.1,2 4479ed08-4bc6.1,2
+    c5821341-a6d9.1,2 e304b81f-d0c6.2,3 7c47452f-2071.1,4 59c51a8c-5bd9.1
   why: >-
     f1900822-d943.2 cb8fd575-7ac0.2 3977d281-5042.3,4,5 50a986f3-d2b2.2,6
     5f440e07-78b8.1,3 4ea86242-0d04.2

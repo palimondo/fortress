@@ -9,8 +9,8 @@ matter: >-
   The worker skill has a core and parts, a file for each kind of work, with a
   list of which part belongs to which work. Since 2 November the coordinator's
   skill had said to leave the choice of parts to the worker. Its reason: each
-  further reading costs the coordinator context, and the worker chooses well
-  without it.
+  reading that a brief names beyond what the task needs costs the coordinator
+  context, and the worker chooses its readings well without that.
 wrong: >-
   The coordinator's briefs of 15 and 16 November named parts all the same, such
   as "with its `records.md` and `committing.md`". The curator asked whether
@@ -40,11 +40,12 @@ found: >-
   percent. The sources give no reason for the rise.
 
   So the curator was right in part. A brief that names some parts gets these
-  read, and the worker then reads somewhat fewer of the others. With Opus 5.5
-  the difference was small, 21 against 25 percent, with Fable 5.2 large, 17
-  against 49, on a few cases. But the reason in the coordinator's skill does
-  not hold either: a worker that is left to choose reads less than a third of
-  what its work needs.
+  read, and the worker then reads somewhat fewer of the others. Workers on Opus
+  5.5 read a needed part that the brief did not name in 21 percent of the cases
+  when it named others, and in 25 percent when it named none. For workers on
+  Fable 5.2 it was 17 and 49 percent, on a few cases. But the reason in the
+  coordinator's skill does not hold either: taken over all models, workers that
+  are left to choose read less than a third of what their work needs.
 
   It is no clean test: briefs with and without named parts were not for the
   same tasks. "Needed" is wide as well, since any look into the original team's
@@ -59,9 +60,9 @@ done: >-
   and `references/committing.md` among them". Others told the worker to read
   one part whole and to choose the rest.
 
-  The finding came two hours later and went to the curator with the analysis of
-  that night's faults. Neither the rule nor the way in which briefs are written
-  was changed on it.
+  The finding came at 14:20 that day and went to the curator with the analysis
+  of that night's faults. Neither the rule nor the way in which briefs are
+  written was changed on it.
 open: >-
   Whether briefs for single workers should name each part in the step that
   needs it, as those of the climb batches do, was not asked.

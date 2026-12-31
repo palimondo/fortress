@@ -18,8 +18,8 @@ wrong: >-
   conflicts with it. Nine agents searched the repository for the quoted words.
   Eleven named them in their results as a point to be settled, and read them in
   three ways. One of the batch's judges, agents that rule on such points, ruled
-  on it, and the review of the merged code changed the coordinator's list of
-  the curator's points because of it.
+  on it, and because of it the review of the merged code changed the held list,
+  where the coordinator keeps the points that the curator raises.
 
   The record landing of the same day had such a message in all 25 agents. Climb
   batch 28 on 8 November had "Boot light." in all 20. In climb batch 32 on 15
@@ -41,14 +41,17 @@ why: >-
   started clean, and was resumed on 13 November in the turn of a chat message:
   the 14 agents that started after that all had it.
 
-  The review named two remedies and a place for each: the launch from such a
-  turn, in the skill's part on batches, and a sentence in the batch's script.
-  The review of climb batch 28 saw that neither the skill nor the script nor
-  the manual beside it (`coordinator/climb-batch-workflow.md`) spoke of the
-  matter, and proposed both again. Why nobody had acted, no source says. What
-  had reached the review queue from climb batch 27 was the question how the
-  quoted words are to be read, and not that every agent had got them. In the
-  chat the coordinator told the curator of it only on 16 November.
+  The review named two remedies and a place for each. The skill's part on
+  batches was to say that a run is launched only from the turn of a check-in,
+  or from a turn whose latest chat message is the curator's go for that run.
+  And a sentence in the batch's script was to tell the agents that a relayed
+  message which does not name the batch is not for them. The review of climb
+  batch 28 saw that neither the skill nor the script nor the manual beside it
+  (`coordinator/climb-batch-workflow.md`) spoke of the matter, and proposed
+  both again. Why nobody had acted, no source says. What had reached the review
+  queue from climb batch 27 was the question how the quoted words are to be
+  read, and not that every agent had got them. In the chat the coordinator told
+  the curator of it only on 16 November.
 done: >-
   The review of climb batch 32 proposed the remedies a third time. The
   coordinator checked an agent's transcript, told the curator, and gave the
@@ -67,7 +70,10 @@ not_taken: >-
 worked: >-
   None of the six runs that were launched on 17 November, three of climb
   batches and three record landings, had the message in any agent. One was
-  launched from the check-in and the others from the notices of workers.
+  launched from the check-in and the others from the notices of workers. At the
+  launch of the first four the boot note still said from which turn to launch.
+  At that of the last two it no longer did, and no source says whether the
+  coordinator chose their turns for this reason.
 open: >-
   The remedy stood only in the boot note, which is written anew again and
   again. When that happened in the morning of 17 November the sentence was
