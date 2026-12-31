@@ -1,0 +1,645 @@
+{
+ "batch": "39d",
+ "theme": {
+  "theme": "Compiled exits, finally clauses and parallel tasks; settled language rules in checker, walk and specification",
+  "aim": "It was the last of batch 39's four runs, clearing known defects beside the drive towards microGPT, because the head of the project wants egregious errors fixed in the next batch after they are found. It took the fixes settled when the review queue was sorted, the code generator's exits and tasks, and the specification sentences that the two runs before had made false.",
+  "came": "All four rungs landed: compiled programs now run finally on every way out of a try, a parallel group waits for its other parts when one dies, and the checker and walk refuse more wrong programs, such as a type name used as a value or, in walk, an if on a Maybe. 14 of the 16 planned defects closed, but 17 new ones were opened, so the open count rose from 621 to 622. microGPT's three programs still passed but took 93, 83 and 76 seconds against 55, 48 and 45 before, which the review puts down to a slower machine.",
+  "left": "Compiling the same source twice can still give different class files in three smaller places (the rest of R-996), and several of the specification's new rules, such as an array literal's element type, are not yet followed by walk or the compiled path.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-39.md",
+  "record": "explorations/compile-ladder/climb-batch-39d/RECORD.md",
+  "review": "explorations/reviews/batch-39d-review.md"
+ },
+ "units": [
+  {
+   "unit": "39d/E",
+   "title": "Exits, finally clauses and tasks compiled",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["cf04c3bed4"],
+   "subject": "Compiled finally clauses run on every way out, a late exit throws LabelException, and dispatch tests take one order",
+   "slug": "rung-compiled-exits-tasks",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1252",
+    "report": "explorations/compile-ladder/rung-compiled-exits-tasks/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39d/RECORD.md:140", "explorations/compile-ladder/climb-batch-39d/RECORD.md:339"]
+   },
+   "rows": [770, 876, 890, 891, 987, 996, 1041, 1212, 1349, 1389, 1403, 1404, 1405],
+   "decisions": [102, 175, 180],
+   "over": {"8833d89c5f": 13, "3f7fd72814": 9, "76b21f4981": 3, "594da41299": 1, "fd5cb48648": 1, "f6469d96ec": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     152,
+     65,
+     {
+      "forTry": 129,
+      "CodeGen": 26,
+      "getFieldInitializers": 18,
+      "joinForkedArms": 13,
+      "forLabel": 11,
+      "compare": 10,
+      "forObjectDeclPrePass": 6,
+      "dumpMethodChaining": 2,
+      "forExit": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/ParallelismAnalyzer.java": [
+     74,
+     19,
+     {
+      "forComponentDoFirst": 25,
+      "for_RewriteFnAppOnly": 12,
+      "forFnDeclDoFirst": 12,
+      "ParallelismAnalyzer": 9,
+      "forFnDeclOnly": 8,
+      "removeFromComputeIntensive": 7,
+      "forForOnly": 6,
+      "forMethodInvocationOnly": 5,
+      "current": 3,
+      "forWhileOnly": 3
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/LabelExit.java": [37, 12, {"LabelExit": 27, "leave": 7, "of": 4, "completed": 4, "valueAt": 3, "throwOn": 2, "Target": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [37, 1, {"compare": 22, "OverloadSet": 13, "split": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [27, 1, {"joinOrRun": 19, "unforkIfNotStarted": 5, "BaseTask": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/LibraryNames.java": [3, 2, {"exceptionClass": 3, "LibraryNames": 2}]
+   },
+   "tests": [
+    "DispatchOrderJUTest",
+    "DrandomScheduleFreeCompiled",
+    "ExitAfterLabelCompletedCompiled",
+    "FieldInitializerReadsEarlierField",
+    "FieldInitializerReadsEarlierFieldLink",
+    "FieldInitializerShadowedNameLink",
+    "FinallyOnEscape",
+    "FinallyOnEscapeLink",
+    "ForkByWorkJUTest",
+    "ForwarderOrderJUTest",
+    "GroupJoinsOnJvmErrorCompiled",
+    "TryFinallyNoCatch",
+    "TryFinallyNoCatchLink",
+    "XXXFieldInitializerReadsEarlierField",
+    "XXXFieldInitializerReadsLaterFieldWalk",
+    "XXXFieldInitializerShadowedName",
+    "XXXFinallyOnEscape",
+    "XXXLateExitDiscardsAtomicWalk",
+    "XXXTryFinallyNoCatch"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Compiled try runs its finally clause on every way out",
+     "since": "In compiled programs, finally now also runs when an exception that no catch takes leaves the try, when a catch body throws, when forbid raises ForbiddenException, and on an exit. Before, it ran only after the block completed normally or a catch clause did. A try with only a finally clause could also fail with VerifyError when the JVM loaded its class, whether or not anything was thrown.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["exceptions and exits"],
+     "rows": [890, 891],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forTry"]}, {"file": "FinallyOnEscape", "in": []}, {"file": "TryFinallyNoCatch", "in": []}]
+    },
+    {
+     "short": "Compiled exit after its label block has completed throws LabelException",
+     "since": "An exit that runs after its label block has finished, for example from a function value that outlived the block, now throws the library's LabelException in compiled programs. A catch can take it, and it discards an enclosing atomic block's writes; before, it ended the program with an internal Java error that no catch took. Under walk a catch already took such an exit, but the atomic block still keeps its writes there after this change.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "atomic and tasks"],
+     "rows": [1041],
+     "earlier": [{"unit": "", "how": "mends", "words": "The team's code generator compiled no `label` or `exit` (F-373)"}],
+     "where": [
+      {"file": "LabelExit.java", "in": ["of", "leave", "completed"]},
+      {"file": "CodeGen.java", "in": ["forLabel", "forExit"]},
+      {"file": "LibraryNames.java", "in": ["exceptionClass"]},
+      {"file": "ExitAfterLabelCompletedCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled object field initializers can read a field declared earlier",
+     "since": "In a compiled object, a field's initializer may now use an earlier field, as b does in: object O a: ZZ32 = 3; b: ZZ32 = a + 1 end. Before, with a ZZ32 field, building the object died with NoClassDefFoundError; walk already ran it. Two other faults stay open: a shadowed name in an initializer, and an initializer that reads a later field under walk.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "traits and objects"],
+     "rows": [1349],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forObjectDeclPrePass", "getFieldInitializers"]}, {"file": "FieldInitializerReadsEarlierField", "in": []}]
+    },
+    {
+     "short": "Compiled drandom values no longer depend on how tasks were scheduled",
+     "since": "When a compiled program ran a task on the thread that was waiting for it, that task stayed current afterwards, so later drandom draws and new tasks used its random-number state. The waiting task is now restored, so a tree of tasks that draws random numbers gives the same values from run to run.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "natives"],
+     "rows": [876],
+     "earlier": [],
+     "where": [{"file": "BaseTask.java", "in": ["joinOrRun"]}, {"file": "DrandomScheduleFreeCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled parallel groups wait for started tasks even after a stack overflow",
+     "since": "When one part of a parallel group, such as a tuple, left by a JVM error like a stack overflow, the group completed without waiting for the other parts. It now withdraws forked parts that have not started, where the same thread can take them back, and waits for the others before passing the error on.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "exceptions and exits", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["joinForkedArms"]}, {"file": "BaseTask.java", "in": ["unforkIfNotStarted"]}, {"file": "GroupJoinsOnJvmErrorCompiled", "in": []}]
+    },
+    {
+     "short": "Compiled code forks calls by the function's work, not declaration order",
+     "since": "A call now counts as worth a parallel task if its function has a loop, a reduction or a comprehension, is recursive, or calls a function that counts, wherever it is declared. Before, every function declared above the call counted, even one that only adds 1, and none declared below it. Only named functions of the same component count: operators and imported functions do not.",
+     "effect": "faster",
+     "seen": "compiled",
+     "topics": ["speed", "atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ParallelismAnalyzer.java", "in": ["forComponentDoFirst", "for_RewriteFnAppOnly"]}, {"file": "ForkByWorkJUTest", "in": []}]
+    },
+    {
+     "short": "Two compiles of one source order overload checks and forwarding methods alike",
+     "since": "The code generator now writes two things in a fixed order: the type checks by which an overloaded call picks its declaration, where the declarations' parameter types exclude each other, and the methods of a trait that pass a call on to an inherited declaration. Before, their order followed Java's identity hashes, so compiling the same source twice could give different class files. Which declaration a call runs does not change, and other parts of the known gap R-996 stay open.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "overloading and dispatch", "caches and build"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "39c/D",
+       "how": "finishes",
+       "words": "Run 3's rung D made a bridge's tie take the first candidate by place; the row still holds the order in which a dispatch method tests arms"
+      }
+     ],
+     "where": [
+      {"file": "OverloadSet.java", "in": ["split", "compare"]},
+      {"file": "CodeGen.java", "in": ["dumpMethodChaining"]},
+      {"file": "DispatchOrderJUTest", "in": []},
+      {"file": "ForwarderOrderJUTest", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "39d/C",
+   "title": "The checker's declarations, from the triage",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["4068ffc2ad"],
+   "subject": "The checker builds the triage's answers on declarations: value parameters with the header, numeral types, number types as values, abstract calls by assumption, implemented methods' types, sizes and typecase tuple arms",
+   "slug": "rung-checker-declarations-triage",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1284",
+    "report": "explorations/compile-ladder/rung-checker-declarations-triage/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39d/RECORD.md:147", "explorations/compile-ladder/climb-batch-39d/RECORD.md:351"]
+   },
+   "rows": [375, 405, 770, 773, 837, 941, 962, 1064, 1082, 1350, 1390, 1396, 1406, 1407, 1408],
+   "decisions": [40, 124, 148, 151, 173, 174, 180],
+   "over": {"18240c9d85": 11, "aa07efb310": 4, "53a6074ed7": 2, "372b9bf6a3": 1, "413f36ac05": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [84, 22, {"sizesReadAsValues": 28, "walk": 23, "numeralTypeWritten": 17, "TypeWellFormedChecker": 16, "add": 8, "walkStaticArgs": 7, "readsAsValue": 6, "finder": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ApiTypeExtractor.scala": [92, 3, {"implemented": 34, "fromImplemented": 19, "ApiTypeExtractor": 12, "traitIndex": 11, "walk": 10, "baseTypes": 4, "isSelf": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java": [6, 66, {"typeToPatternBinding": 24, "forTypecaseClause": 22, "handleTypeName": 8, "TypeDisambiguator": 7, "tupleElementNames": 6, "addTupleElementNames": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [43, 1, {"checkExprFunctionals": 14, "isAbstractMethod": 10, "checkMethodInvocation": 8, "Functionals": 7, "selectsAbstractByAssumption": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [18, 7, {"checkExprMisc": 25}],
+    "Specification/appendices/changes.tex": [13, 6, {"Conditional extension": 19}],
+    "Specification/basic/trait-parameters.tex": [4, 3, {"Where Clauses": 7}]
+   },
+   "tests": [
+    "AsIfAbstractDeclarationRefused",
+    "Compiled7.PatternMatching.a",
+    "CondExtendValueParamsCompiled",
+    "LiteralTypeUnwritable",
+    "MethodTypesFromImplementedCompiled",
+    "NumberTypeAsValueCompiled",
+    "NumeralTypeParameterRefused",
+    "ObjectExpressionFieldWithoutType",
+    "SizeAsValueTooLargeRefused",
+    "TypecaseTupleArmMixedBinderWalk",
+    "TypecaseTupleArmUndefinedNameBindsWalk",
+    "TypecaseTupleArmUndefinedNameRefusedCompiled",
+    "TypecaseTupleArmUndefinedNameRefusedWalk",
+    "XXXAsIfAbstractDeclarationRefused",
+    "XXXCondExtendDottedMemberCall",
+    "XXXCondExtendValueParamsCompiled",
+    "XXXLiteralTypeUnwritable",
+    "XXXNumberTypeAsValueCompiled",
+    "XXXNumeralTypeParameterRefused",
+    "XXXNumeralTypeParameterWalk",
+    "XXXObjectExpressionFieldWithoutType",
+    "XXXObjectExpressionMethodTypesFromImplemented",
+    "XXXSizeAsValueTooLargeRefused",
+    "XXXTypecaseTupleArmUndefinedNameRefusedCompiled"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Both paths refuse an undefined name as an element of a typecase tuple arm",
+     "since": "Every element of a tuple arm is now read as a type, so `(x, y) => println x`, where `x` and `y` name no types, is refused with 'is undefined'. Before, such names were bound as variables of type Any, so a misspelled type silently matched anything; to bind, write typed binders, as `(x: ZZ32, y: ZZ32) =>`.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["typecase", "names", "tuples"],
+     "rows": [1064],
+     "earlier": [],
+     "where": [{"file": "TypeDisambiguator.java", "in": ["forTypecaseClause", "handleTypeName", "typeToPatternBinding", "tupleElementNames"]}]
+    },
+    {
+     "short": "Compiled methods may omit parameter types, taken from the abstract method implemented",
+     "since": "If a trait `L` declares the abstract method `append(xs: L): L`, an object that extends `L` may now write `append(xs) = xs`, and so may a trait. Before, the checker took a left-out parameter type only from an api that the component exports, and otherwise said 'Missing parameter type'. Top-level functions, methods of object expressions, methods with static parameters of their own, and methods whose implemented declarations give different types gain nothing.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ApiTypeExtractor.scala", "in": ["implemented", "fromImplemented", "walk", "traitIndex", "baseTypes"]}]
+    },
+    {
+     "short": "The checker refuses a call whose asif assumptions select an abstract method",
+     "since": "Where the receiver and all arguments carry `asif` and the chosen method has no body, as `tag(O asif S, \"d\" asif String)` with `S`'s `tag` abstract, the checker refuses the call. Before, the compiled program ran the object's own body; this change does not alter walk.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [941],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["selectsAbstractByAssumption", "isAbstractMethod", "checkMethodInvocation", "checkExprFunctionals"]}]
+    },
+    {
+     "short": "The checker refuses a number type's name used as a value",
+     "since": "Using `ZZ32` or another built-in number type as a value is now a static error, 'is a type of many values, not a value'; before, the checker accepted it and the code generator stopped. With the one library, `Boolean`, `Char` and `FlatString` are refused the same way; this change does not alter walk.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["number types", "names"],
+     "rows": [1082],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}]
+    },
+    {
+     "short": "The checker allows numeral types only on coercion and operator parameters",
+     "since": "A parameter of a function, ordinary method or function expression declared with a numeral type, as `echo(x: RadixPointNumeral[\\2, 1, 10, 5\\])`, is now refused; before, any parameter could have one. Files under `Library/` and `LibraryBuiltin/` are exempt, and walk still loads such declarations.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["numeralTypeWritten", "TypeWellFormedChecker", "add", "walk"]}]
+    },
+    {
+     "short": "The checker refuses some written sizes beyond ZZ32 that the called function reads",
+     "since": "With `f[\\nat n\\]()` whose body reads `n` as a value, the call `f[\\2147483648\\]()` is now refused; before, it compiled and failed at run time. This holds only for a size written at the call of a top-level function of the same component, where one declaration of that name takes as many static arguments. Methods, imported functions and sizes that the checker infers are not covered; a size too large for any `nat` parameter was refused already.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["sizesReadAsValues", "readsAsValue", "walk"]}]
+    },
+    {
+     "short": "The checker checks object value parameters without conditional extension's where condition",
+     "since": "An object's value parameter whose type is well formed only under the `where` condition of an `extends` entry, such as `x: Box[\\E\\]` where `Box` needs `E extends Ord[\\E\\]`, is now refused as ill-formed; before, the condition was assumed. The specification says so too. Calling a conditional member on an instance that fails the condition is still accepted.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["where clauses", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "until then the text checked them with the condition holding"}],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["walk"]}, {"file": "trait-parameters.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The checker accepts object expression fields declared without a type",
+     "since": "A field of an object expression with no declared type now takes its initializer's type and passes type checking, where the checker failed with 'Cannot handle (LValue ...'. Such a program still does not compile, because the code generator does not compile object expressions.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["getters and fields", "inference", "traits and objects"],
+     "rows": [1350],
+     "earlier": [{"unit": "", "how": "finishes", "words": "where an object's field takes its initializer's type since R-837's repair"}],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}]
+    }
+   ]
+  },
+  {
+   "unit": "39d/H",
+   "title": "Walk's rules, from the triage",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["7e658f5aff"],
+   "subject": "Walk refuses a Maybe as an if clause, passes exits through catch clauses to their own evaluation, and refuses abstract calls by assumption and number types as values",
+   "slug": "rung-walk-rules-triage",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1316",
+    "report": "explorations/compile-ladder/rung-walk-rules-triage/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39d/RECORD.md:155", "explorations/compile-ladder/climb-batch-39d/RECORD.md:364"]
+   },
+   "rows": [12, 104, 405, 746, 941, 1040, 1042, 1082, 1384, 1395, 1399, 1400, 1403, 1409, 1412],
+   "decisions": [12, 45, 180],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [
+     74,
+     45,
+     {
+      "Evaluator": 19,
+      "labelValue": 18,
+      "ifValue": 16,
+      "forExit": 14,
+      "forArrayElements": 13,
+      "ExitTo": 9,
+      "maybeType": 6,
+      "tryValue": 5,
+      "seqv": 5,
+      "type": 4,
+      "labelKey": 4,
+      "LabelEvaluation": 3,
+      "forVarRef": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [90, 0, {"typedFromImplemented": 57, "Constructor": 14, "finishInitializing": 9, "sameTypes": 6, "sameType": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [64, 10, {"forObjectDecl1": 25, "BuildEnvironments": 12, "isBuiltinNumberType": 12, "TypeOfManyValues": 8, "refusal": 5, "getString": 4, "type": 4, "seqv": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java": [15, 10, {"forObjectDecl1": 25}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java": [5, 0, {"applyMethod": 4}]
+   },
+   "tests": [
+    "ArrayLiteralElementTypeArgChecker",
+    "ArrayLiteralStaticArgsWalk",
+    "AsIfAbstractDeclarationRefusedWalk",
+    "AsIfAbstractDottedRefusedWalk",
+    "AsIfAbstractGetterRefusedWalk",
+    "ExitThroughCatchWalk",
+    "IfMaybeClauseRefusedWalk",
+    "LabelEvaluationIdentityWalk",
+    "LateExitDiscardsAtomicWalk",
+    "MethodTypesFromImplementedWalk",
+    "NumberTypeAsValueBuiltinRefusedWalk",
+    "NumberTypeAsValueRefusedWalk",
+    "XXXArrayLiteralElementTypeArgChecker",
+    "XXXArrayPasteUntypedWalk",
+    "XXXBooleanTypeAsValueWalk",
+    "XXXExitThroughCatchWalk",
+    "XXXLateExitDiscardsAtomicWalk",
+    "XXXTraitMethodTypesFromImplementedWalk",
+    "maybeTest",
+    "naturalsTest"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk lets an exit pass a try's catch and forbid clauses",
+     "since": "Under walk, an `exit` to a running label block runs only the `finally` clauses on its way, so `catch e Exception` around it no longer takes it. Before, a `catch` could take the exit as `LabelException`, and `forbid` could turn it into `ForbiddenException`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["exceptions and exits"],
+     "rows": [1040],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["tryValue", "forExit", "ExitTo"]}, {"file": "ExitThroughCatchWalk", "in": []}]
+    },
+    {
+     "short": "walk's exit leaves the label evaluation in which its function was made",
+     "since": "If a recursive function makes a local function containing `exit L` inside `label L`, calling it deeper in the recursion now leaves the block evaluation where it was made. Before, walk left the innermost running evaluation named `L`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["exceptions and exits", "functions and closures"],
+     "rows": [1042],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forExit", "labelValue", "LabelEvaluation", "labelKey", "ExitTo"]}, {"file": "LabelEvaluationIdentityWalk", "in": []}]
+    },
+    {
+     "short": "under walk, an object's method may omit parameter types that its abstract method declares",
+     "since": "Under walk, a method `scaled(k, what)` of an object or object expression that implements the abstract `scaled(k: ZZ32, what: String)` now takes those parameter types. Before, walk typed them `Any`: a plain object was refused at load, and a generic one stopped at the first call on the abstract declaration. Neither method may have static parameters of its own, all matching abstract declarations must agree on the types, and a trait's method that omits them still gets `Any`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["traits and objects", "inference", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Constructor.java", "in": ["typedFromImplemented", "finishInitializing", "sameTypes", "sameType"]}, {"file": "MethodTypesFromImplementedWalk", "in": []}]
+    },
+    {
+     "short": "walk builds an array literal at its written element type",
+     "since": "Under walk, `a = [[\\RR64\\] 1 2 3]` is now an array of `RR64`; before, the static argument was ignored and it was silently an array of `ZZ32`. Any other static argument list on a literal is now refused, and the checker still refuses the one-type form.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "static parameters", "numerals"],
+     "rows": [12],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forArrayElements"]}, {"file": "ArrayLiteralStaticArgsWalk", "in": []}]
+    },
+    {
+     "short": "walk refuses a built-in number type's name used as a value",
+     "since": "`x: Object = ZZ32` is now the error 'ZZ32 is a type of many values, not a value.'; before, walk answered the type's zero. This holds for ZZ32, ZZ64, ZZ, NN32, NN64, RR32 and RR64; the name `Boolean` used as a value is still not refused this way.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["number types", "names"],
+     "rows": [1082],
+     "earlier": [],
+     "where": [
+      {"file": "BuildEnvironments.java", "in": ["forObjectDecl1", "TypeOfManyValues", "isBuiltinNumberType"]},
+      {"file": "Evaluator.java", "in": ["forVarRef"]},
+      {"file": "BuildNativeEnvironment.java", "in": ["forObjectDecl1"]}
+     ]
+    },
+    {
+     "short": "walk refuses a Maybe as an if clause without a binding",
+     "since": "`if m then ... end`, where `m` is a `Just` or `Nothing`, is now the error 'If clause did not return boolean'; before, `Just` counted as true and `Nothing` as false. Write `if r <- m` to test a `Maybe`.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["control", "collections"],
+     "rows": [746],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["ifValue", "maybeType"]}, {"file": "IfMaybeClauseRefusedWalk", "in": []}]
+    },
+    {
+     "short": "under walk, an exit to a finished label discards the atomic block's writes",
+     "since": "A function made in a label block can run its `exit` after that block has completed. Under walk such an exit now throws the library's `LabelException` as an ordinary exception, so an `atomic` block that it leaves discards its writes; before, walk kept them. A `catch` could take such an exit before too, and an exit to a label block that is still running still keeps the writes.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["exceptions and exits", "atomic and tasks"],
+     "rows": [1403],
+     "earlier": [
+      {
+       "unit": "39d/E",
+       "how": "finishes",
+       "words": "Rung E's tests/XXXLateExitDiscardsAtomicWalk.fss is promoted to tests/LateExitDiscardsAtomicWalk.fss on the merged tree, since this change repairs it."
+      }
+     ],
+     "where": [{"file": "Evaluator.java", "in": ["forExit", "LabelEvaluation"]}, {"file": "LateExitDiscardsAtomicWalk", "in": []}]
+    },
+    {
+     "short": "walk's error names the abstract declaration that a call with `asif` selects",
+     "since": "Let trait `S` declare `tag(self, s: String): String` without a body, and let object `O` implement it. The call `tag(O asif S, \"d\" asif String)` selects the declaration in `S`, and walk now stops with a program error that names it and says that it has no body to run. Before, walk stopped there with an internal interpreter error, as it did for a dotted call or a getter on `O asif S`.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "error messages", "traits and objects"],
+     "rows": [941],
+     "earlier": [],
+     "where": [{"file": "MethodClosure.java", "in": ["applyMethod"]}, {"file": "AsIfAbstractDeclarationRefusedWalk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "39d/A",
+   "title": "The specification, from the triage",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["4fb4cbd293"],
+   "subject": "The specification states the export rule for a bodiless method, the dispatch instance of the selected declaration, a typecase clause's names, an implemented method's left-out types and an array expression's element type",
+   "slug": "rung-spec-triage-export",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1346",
+    "report": "explorations/compile-ladder/rung-spec-triage-export/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39d/RECORD.md:164", "explorations/compile-ladder/climb-batch-39d/RECORD.md:377"]
+   },
+   "rows": [405, 538, 713, 770, 1413, 1418],
+   "decisions": [25, 26, 48, 95, 96, 124, 173, 180, 182],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     377,
+     20,
+     {
+      "The names inside a typecase clause": 81,
+      "A method without a body that satisfies an exported method": 75,
+      "The types that a method leaves out of the declaration it implements": 75,
+      "The element type of an array expression": 73,
+      "The instance at which a dispatched declaration runs": 62,
+      "The type of a parameter that a declaration leaves out": 15,
+      "Passages not yet revised": 11,
+      "Traits with comprises clauses read at the level of values": 5
+     }
+    ],
+    "Specification/basic/overloading.tex": [25, 17, {"Overloading Resolution": 42}],
+    "Specification/basic/expressions/aggregate.tex": [21, 3, {"Array Expressions": 24}],
+    "Specification/basic/expressions/typecase.tex": [20, 3, {"Typecase Expressions": 23}],
+    "Specification/basic/traits.tex": [23, 0, {"Method Declarations": 23}],
+    "Specification/basic/components/source-code.tex": [17, 2, {"Export Statements": 19}],
+    "Specification/basic/inference.tex": [12, 2, {"The Static Arguments of a Call": 14}],
+    "Specification/appendices/grammars/concrete-syntax.tex": [5, 3, {"Expressions Enclosed by Keywords or Symbols": 8}],
+    "Specification/basic/objects.tex": [8, 0, {"Object Declarations": 8}],
+    "Specification/appendices/future.tex": [3, 3, {"Functions and Overloading": 6}],
+    "Specification/basic/components/type-inference.tex": [2, 0, {"Type Inference for Components": 2}]
+   },
+   "tests": ["XXXApiFunctionalMethodOfComprisedObject"],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Specification: a statically chosen declaration runs at its type parameters' bounds, not inferred types",
+     "since": "The specification now runs the declaration that the static call selected with each type parameter at the intersection of its upper bounds: the declared bound and those from the run-time arguments and the call's static type. Before, it ran with the type arguments inferred for the call; a declaration found only at run time already had the new rule. With object Box[\\T\\](x: T), wrapAny[\\T extends Number\\](x: T): Any = Box[\\T\\](x) and z: ZZ32, wrapAny(z) should now build Box[\\Number\\] and not Box[\\ZZ32\\], but only the text changed: walk and the compiled path still build Box[\\ZZ32\\].",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "inference", "static parameters"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "replaces",
+       "words": "The team's dispatch text (and the revival's earlier one) ran the declaration that the static call selected at the instance inferred for the call."
+      }
+     ],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification: a method without a body does not satisfy a non-abstract exported method",
+     "since": "The export section now states that where an api declares a trait's or object's method without `abstract`, the component's method needs a body, even if every type in the trait's comprises clause defines it. A hidden draft note had allowed the bodiless method; the compiled checker already refused it and is unchanged, while walk still loads and runs such a component.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking", "traits and objects", "exclusion and comprises"],
+     "rows": [770],
+     "earlier": [],
+     "where": [{"file": "source-code.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification: a method takes left-out parameter types from the abstract method it implements",
+     "since": "If a trait declares the abstract method catalyze(reaction: Reaction): (), a method catalyze(reaction) that implements it now has reaction: Reaction by the text; before, two examples in the specification left out such types and no rule gave them. The rule needs exactly one matching abstract method, neither method may have static parameters of its own, and a left-out return type is not covered. This change edits no code: the compiled path still refuses such a method in an object expression, and walk still refuses at load an object that inherits one from a trait.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "traits.tex", "in": []}, {"file": "objects.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification: array expressions take the declared element type, otherwise the narrowest fitting all elements",
+     "since": "For an array expression without a static argument, the text now takes the declared element type where the place has one, and otherwise the narrowest type that all elements are or convert into: [k l] with k: ZZ32 and l: ZZ64 has the element type ZZ64. Before, the text always gave the union of the elements' types, which now remains only where there is no narrowest type. Only the text changed, and neither path follows it everywhere: the compiled checker still gives [k l] the union, and walk builds [k 2.5] at Number where the text gives RR64.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["arrays", "inference", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "aggregate.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification: typecase clauses may name the value or tuple elements they match",
+     "since": "The chapter and grammar now include `x: T => e` and `(a: S, b: T) => e`, where each name is immutable and typed as the intersection of the matched value's static type and the clause's type. Programs and the library could already write these names; the text had allowed only types.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["typecase", "syntax", "names"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "typecase.tex", "in": []}, {"file": "concrete-syntax.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification: parameter types whose only common instances violate a bound exclude each other",
+     "since": "Two parameter types that could have a value in common only at static arguments that break a declared bound, or at BottomType, now exclude each other by the text. The specification had listed this as not settled. Only the text changed; the compiled checker already decides so in some cases, such as where the two types force a static argument that is a named type outside the bound.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "future.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+358f9dbc87",
+   "title": "Respell the tennisRanking demo's if clauses on a Maybe with holds, which walk now requires",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["358f9dbc87"],
+   "subject": "Respell the tennisRanking demo's if clauses on a Maybe with holds, which walk now requires",
+   "slug": null,
+   "sources": {},
+   "rows": [746],
+   "decisions": [79],
+   "over": {},
+   "files": {},
+   "tests": ["tennisRanking"],
+   "changes": null
+  },
+  {
+   "unit": "+d9bda7bbbc",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-12-10",
+   "commits": ["d9bda7bbbc"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [747, 1406, 1407, 1408, 1412, 1419],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [15, 1, {"The numeral types, their conversion and their default": 10, "Conditional extension": 3, "The element type of an array expression": 3}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Specification's Appendix I records four more places where the implementations depart from it",
+     "since": "Only the text changes. For the compiled path, the appendix said that a nat or int parameter of 2^31 or more, used as a value, always raises IntegerOverflow; now it says that the checker refuses such a size written as a static argument of the component's own generic function that is not overloaded, and it adds that where the condition of a conditional extension holds, the checker refuses as ambiguous a dotted call of an object's method that implements an abstract method of the conditionally extended trait, which walk runs. For walk it adds that a program with a numeral's type as the type of a function's or method's parameter (operators and coercions aside), which the specification forbids, loads and fails only at a call, and that an array expression whose elements are arrays stops with an error if it has no declared type, where the specification pastes the arrays together.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["numerals", "static parameters", "arrays"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "39d/C",
+       "how": "mends",
+       "words": "the compiled path raises IntegerOverflow at every size of 2^31 or more read as a value rung C's static refusal made false"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

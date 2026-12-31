@@ -1,0 +1,459 @@
+{
+ "batch": "38b",
+ "theme": {
+  "theme": "Known defects fixed in the checker's overriding and expression typing, walk's overrides, and the code generator",
+  "aim": "It was the second of three runs that work off the list of known defects left by batches 36 to 37b, mostly valid programs that one path refused or crashed on and the other ran. The work was split into three runs because the disk holds only four rungs at a time and several rungs edit the same files.",
+  "came": "All four rungs landed and 18 known defects were closed, 16 of the 25 planned and two others; nine planned ones were left as too large, and 19 new ones were recorded. An object may now narrow the return type of a method it redeclares, object expressions are checked like named objects, a `finally` clause no longer changes the type of its `try`, an override in walk hides only what it overrides, and a tuple of fields is filled by one call. Some fixes reach only the type check: array literals and `ensures` clauses still do not compile, and the crash on a generic functional method beside a plain one was only written into the specification.",
+  "left": "Still open were the nine planned defects, among them an object's field without a type, and a question for the head of the project: whether a method without a body, in a trait whose listed objects all define it, satisfies an interface's method.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-38.md",
+  "record": "explorations/compile-ladder/climb-batch-38b/RECORD.md",
+  "review": "explorations/reviews/batch-38b-review.md"
+ },
+ "units": [
+  {
+   "unit": "38b/O",
+   "title": "The checker's overriding and export check",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["500cfd04c1"],
+   "subject": "In the compiled checker, read a redeclared dotted method's receiver as its declaring type, read an override under a conditional extension's bound, and check each object expression as a provider",
+   "slug": "rung-checker-overriding-export",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:833",
+    "report": "explorations/compile-ladder/rung-checker-overriding-export/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38b/RECORD.md:170", "explorations/compile-ladder/climb-batch-38b/RECORD.md:337"]
+   },
+   "rows": [375, 570, 770, 918, 1094, 1097, 1107, 1108, 1286],
+   "decisions": [146, 148, 151, 157, 180],
+   "over": {"2d22d3a35d": 9, "d56eb8a882": 3, "70d5486f99": 2, "51d6c49eb8": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     102,
+     20,
+     {
+      "checkOverloading": 46,
+      "OverloadingChecker": 15,
+      "declaredReceiverArrow": 13,
+      "checkProvider": 9,
+      "receiverOf": 7,
+      "walk": 7,
+      "getterArrow": 6,
+      "within": 6,
+      "checkSetters": 5,
+      "objectExpressions": 4,
+      "arrow": 2,
+      "finder": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [
+     61,
+     9,
+     {"allMethodsOfObjectExpr": 13, "providedAndOverridden": 11, "providedBy": 10, "supers": 9, "STypesUtil": 8, "heldFor": 8, "excludes": 7, "indexOf": 3, "selfAt": 1}
+    ],
+    "Specification/appendices/changes.tex": [1, 14, {"The type of \\KWD{self": 8, "The features not yet supported, in the preface and the introduction": 7}]
+   },
+   "tests": [
+    "ComprisesDottedMethodNarrowedReturn",
+    "ObjectExpressionDottedReturnType",
+    "ObjectExpressionGetterReturnType",
+    "ObjectExpressionOverrideNothing",
+    "ObjectExpressionSetterGetterType",
+    "OverrideConditionalExtensionChecker",
+    "SelfTypedMethodNarrowedReturn",
+    "XXXComprisesDottedMethodNarrowedReturn",
+    "XXXFunctionalMethodMeetObjectExpression",
+    "XXXObjectExpressionDottedReturnType",
+    "XXXObjectExpressionGetterReturnType",
+    "XXXObjectExpressionOverrideNothing",
+    "XXXObjectExpressionSetterGetterType",
+    "XXXOverloadConditionalExtensionChecker",
+    "XXXOverrideConditionalExtensionChecker",
+    "XXXSelfTypedMethodNarrowedReturn",
+    "XXXSelfTypedMethodWidenedReturn"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled checker accepts objects' narrower dotted-method return types below self-typed or comprising traits",
+     "since": "With `trait Q comprises {R}` declaring the dotted method `f(): Q`, `object R extends Q` may now redeclare it as `f(): R`, and it compiles and runs; so too below a trait that declares a type for its `self`. Before, the checker refused both, because it compared the return types with the trait's receiver read as an intersection, here `Q & R`. This concerns dotted methods redeclared at the same parameter types; getters were already compared at the plain trait type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [1094],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["declaredReceiverArrow", "arrow", "receiverOf"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Compiled checker refuses an object expression's override that overrides nothing",
+     "since": "`object extends A override f(y: String): String = \"E\" end`, where no inherited `f` matches, is now refused with 'Invalid override of f', as walk already refuses it at load. Before, the compiled checker accepted it, because it checked only named traits and objects. Compiling a program with an object expression can still stop in the code generator.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [1108],
+     "earlier": [{"unit": "35", "how": "finishes", "words": "with the forms of `override` that climb batch 35 left"}],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["checkOverloading", "objectExpressions", "checkProvider", "receiverOf"]},
+      {"file": "STypesUtil.scala", "in": ["allMethodsOfObjectExpr", "providedAndOverridden", "indexOf"]}
+     ]
+    },
+    {
+     "short": "Compiled checker refuses object expressions with ambiguous inherited functional methods",
+     "since": "If traits `A` and `B` each declare a functional method `pick(self)`, then `object extends {A, B} end` with no declaration that settles the two is now refused with 'Invalid overloading of pick', as walk refuses it. Before, the code generator died on it with 'emitDesc of type AND(A,B) failed'.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [570],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["checkOverloading", "checkProvider", "objectExpressions"]},
+      {"file": "STypesUtil.scala", "in": ["allMethodsOfObjectExpr"]}
+     ]
+    },
+    {
+     "short": "Compiled checker refuses wrong getter, method and setter types in object expressions",
+     "since": "In an object expression, the checker now refuses a getter or dotted method whose return type is wider than the inherited one's, such as `getter g(): Number` where the trait declares `getter g(): ZZ32`, and a setter whose parameter type differs from the return type of the getter of the same name there. Before, it accepted all three there and refused them only in named traits and objects. Walk still runs all three.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["getters and fields", "traits and objects"],
+     "rows": [1097],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingChecker.scala", "in": ["checkOverloading", "checkSetters", "receiverOf", "checkProvider"]},
+      {"file": "STypesUtil.scala", "in": ["providedAndOverridden", "allMethodsOfObjectExpr"]}
+     ]
+    },
+    {
+     "short": "Compiled checker accepts an override that relies on a conditional extension's bound",
+     "since": "In `trait G[\\T\\] extends A[\\T\\] where { T extends ZZ32 }`, `override f(x: ZZ32)` now counts as overriding `A`'s `f(x: T)`; before, the checker refused it. Such a program only passes the type check: the code generator still cannot compile this override.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["where clauses", "traits and objects", "overloading and dispatch"],
+     "rows": [1107],
+     "earlier": [{"unit": "35", "how": "finishes", "words": "with the forms of `override` that climb batch 35 left"}],
+     "where": [{"file": "STypesUtil.scala", "in": ["providedAndOverridden", "heldFor", "supers", "excludes"]}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "38b/T",
+   "title": "The checker's typing of expressions",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["bb5ae1091e"],
+   "subject": "In the compiled checker, type a try by its block and catch clauses with its finally clause at (), narrow a typecase's variable at a clause below its type, reach a tuple pattern nested under Any, bind outcome in an ensures clause, and type a numerals' array literal at their default",
+   "slug": "rung-checker-expressions",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:862",
+    "report": "explorations/compile-ladder/rung-checker-expressions/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38b/RECORD.md:157", "explorations/compile-ladder/climb-batch-38b/RECORD.md:321"]
+   },
+   "rows": [701, 837, 1128, 1151, 1156, 1162, 1165, 1258, 1285, 1286],
+   "decisions": [60, 148, 173, 180],
+   "over": {"bdee2a4c65": 3, "a26e74f5c8": 3, "27cb9e93bb": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [72, 15, {"checkExprMisc": 18, "checkMisc": 14, "getTypeAndIdTyList": 14, "checkClause": 9, "numeralsAtDefault": 9, "into": 9, "Misc": 8, "leaves": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [7, 6, {"tupleJoin": 5, "joinInto": 4, "numeralResult": 2, "joinNumerals": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [11, 1, {"checkDecls": 7, "checkContract": 4}]
+   },
+   "tests": [
+    "EnsuresOutcomeBound",
+    "OneLibraryNumeralArrayLiteral",
+    "OverrideReturnTypeTieNoValueCall",
+    "TryFinallyValueCompiled",
+    "TypecaseNarrowsVariable",
+    "TypecaseNestedTupleUnderAny",
+    "TypecaseUnrelatedClauseMembers",
+    "TypecaseUnrelatedClauseRuns",
+    "XXX9af",
+    "XXXEnsuresOutcomeBound",
+    "XXXNumeralArrayLiteralMixedElement",
+    "XXXNumeralArrayLiteralWiderElement",
+    "XXXOutcomeInNestedRequires",
+    "XXXOutcomeOutsideEnsures",
+    "XXXOverrideReturnTypeTieNoValueCall",
+    "XXXTryFinallyValueCompiled",
+    "XXXTypecaseNarrowsToIntersection",
+    "XXXTypecaseNestedTupleExcluded",
+    "XXXTypecaseNestedTupleUnderAny"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The checker gives a typecase's variable the clause's type inside a narrower clause",
+     "since": "With `v: Any`, the clause `ZZ32 => v.asString` of `typecase v of` now type-checks on the compiled path; it was refused with 'Any has no getter called asString'. A clause that gave the value a name of its own already had the narrower type under that name. Only an immutable variable other than `self`, written without a qualifier, is narrowed, and only where the clause's type is a strict subtype of its own; where neither type is a subtype of the other, the variable keeps its original type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Misc.scala", "in": ["checkClause", "checkExprMisc"]}],
+     "topics": ["typecase"],
+     "rows": [1128, 460],
+     "earlier": []
+    },
+    {
+     "short": "The checker types try with finally by its block and catch clauses alone",
+     "since": "On the compiled path, `y = try 4 catch e Exception => 5 finally println(\"fin\") end` now binds the `ZZ32` 4. Before, the type of the `finally` block was joined into the type of the whole `try`, so valid programs that used its value were refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "inference", "numerals"],
+     "rows": [1156],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}, {"file": "Functionals.scala", "in": ["tupleJoin", "numeralResult", "joinNumerals", "joinInto"]}]
+    },
+    {
+     "short": "The checker refuses a finally block whose type is not ()",
+     "since": "On the compiled path, `try ... finally 4 end` is now refused at the `finally` clause, which must have type `()`. Before, that type became part of the type of the `try`, and an error appeared only where that type did not fit.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}, {"file": "XXX9af", "in": []}]
+    },
+    {
+     "short": "The checker allows a tuple pattern in typecase where the value's type is Any",
+     "since": "A typecase clause such as `(ZZ32, q: (s: String, ZZ32))`, matched against `(a, b)` with `b: Any`, now type-checks on the compiled path; it was refused as unreachable, because `Any` is not a tuple type. The same holds for any other type that does not exclude a tuple of the pattern's size; where the type excludes one, the clause is still refused. This change only makes such a clause type-check: running one that uses a name from inside the nested pattern, as `s` here, met a separate defect (R-1258).",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Misc.scala", "in": ["getTypeAndIdTyList"]}, {"file": "TypecaseNestedTupleUnderAny", "in": []}],
+     "topics": ["typecase", "tuples"],
+     "rows": [1165],
+     "earlier": []
+    },
+    {
+     "short": "The checker types an array literal of numerals at their default type",
+     "since": "With the one library, `g: RR64[3] = [0.0 1.0 3.14]` now type-checks, and `[1 2.5]` is an `RR64` array; before, the element type was the union of the numerals' types. It still does not compile, because the code generator has no array literals, and `RR64[3] = [0 1 3]` and `QQ[2] = [0.5 1.5]` are still refused. Literals with any element that is not a numeral, or with static arguments, are typed as before.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["numerals", "arrays", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["numeralsAtDefault", "into", "leaves", "checkExprMisc"]}, {"file": "OneLibraryNumeralArrayLiteral", "in": []}]
+    },
+    {
+     "short": "The checker binds outcome in a function's ensures clause",
+     "since": "`fortress typecheck` now accepts an `ensures` expression that names `outcome`, at the function's return type; before, it said 'Variable 'outcome' not found'. Such a program still does not compile, because the code generator refuses contracts. `outcome` is not available in `requires`, `provided` or invariant clauses.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["contracts", "names"],
+     "rows": [1162],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkDecls", "checkContract"]}, {"file": "Misc.scala", "in": ["checkMisc"]}, {"file": "EnsuresOutcomeBound", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "38b/V",
+   "title": "Walk's overrides and imports",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["96acaae71a"],
+   "subject": "Under walk, let an override hide only what it overrides, read a generic method's types with its own static parameters, check a unit's own overloads with its imports, and leave a plain method out of a dotted call that writes static arguments",
+   "slug": "rung-walk-overrides-imports",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:893",
+    "report": "explorations/compile-ladder/rung-walk-overrides-imports/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38b/RECORD.md:151", "explorations/compile-ladder/climb-batch-38b/RECORD.md:310"]
+   },
+   "rows": [744, 760, 780, 1109, 1123, 1126, 1146, 1147, 1248, 1267, 1268, 1269, 1270, 1271, 1272],
+   "decisions": [26, 45, 180, 181],
+   "over": {"369982d850": 10, "5c31f2b68a": 7, "fdd377ead9": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [46, 44, {"accumulateEnvMethods": 60, "finishInitializing": 13, "Constructor": 13, "overriddenBy": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [14, 10, {"DottedMethodApplication": 16, "genericOverloadsAt": 6, "typeApply": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [19, 1, {"OverloadedFunction": 14, "checkedWithImports": 4, "finishInitializingSecondPart": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java": [10, 5, {"finishInitializing": 8, "GenericMethod": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildTopLevelEnvironments.java": [13, 0, {"for_RewriteFnOverloadDecl": 13}],
+    "Specification/appendices/changes.tex": [2, 10, {"The inference of a call's static arguments": 12}],
+    "Specification/basic/inference.tex": [2, 8, {"The Static Arguments of a Call": 10}]
+   },
+   "tests": [
+    "AsIfDottedStaticArgsWalk",
+    "AsIfGenericMethodOverloadsWalk",
+    "DispatchGenericMethodBesidePlain",
+    "DottedStaticArgsPlainBesideGenericWalk",
+    "FunctionalMethodStaticArgsWalk",
+    "GenericFunctionalMethodBesidePlainWalk",
+    "GenericMethodBesideAbstract1",
+    "GenericMethodBesideAbstract2",
+    "GenericMethodBesideAbstract3",
+    "ImportedCoverExportedChoose",
+    "ImportedCoverMeetRuleChoose",
+    "ImportedCoverMeetRuleTraits",
+    "ImportedCoverMeetRuleWalk",
+    "ImportsDuplicateSignatureA",
+    "ImportsDuplicateSignatureZ",
+    "OnDemandImportsMeetWalkA",
+    "OnDemandImportsMeetWalkZ",
+    "OverrideKeepsOtherOverloadsWalk",
+    "XXXAsIfGenericMethodOverloadsWalk",
+    "XXXDispatchGenericMethodBesidePlain",
+    "XXXGenericFunctionalMethodBesidePlainWalk",
+    "XXXGenericMethodBesidePlainAtTraitWalk",
+    "XXXImportedCoverExportedWalk",
+    "XXXImportsDuplicateSignatureWalk",
+    "XXXOnDemandImportsMeetWalk",
+    "XXXOverrideKeepsOtherOverloadsWalk",
+    "XXXTraitGenericOverrideWalk",
+    "XXXgenericMethod1",
+    "XXXgenericMethod2",
+    "XXXgenericMethod3"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk: an object's override hides only the inherited declarations it overrides",
+     "since": "An object's `override` method now leaves the other inherited declarations of its name callable, generic ones included. If a trait declares `f(x: ZZ32)` and `f(x: String)` and the object `Ob` that extends it declares `override f(x: Number)`, then `Ob.f(\"s\")` runs; before, walk hid every inherited `f` and the call died with a unification error. An override declared in a trait already worked this way, but one with a static parameter of its own whose bound names a type still does not hide what it overrides.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [1109],
+     "earlier": [],
+     "where": [{"file": "Constructor.java", "in": ["finishInitializing", "overriddenBy", "accumulateEnvMethods"]}]
+    },
+    {
+     "short": "walk runs a generic method overloaded beside other methods in objects and traits",
+     "since": "An object or trait that itself declares `f(x: ZZ32)` beside `f[\\T\\](x: T, y: T)` now loads and runs, as does a call on `x asif Tr` where the trait `Tr` has two generic dotted methods of one name. Before, walk stopped with 'Missing type T', because it read a generic method's parameter and return types without the method's own static parameters. Walk still stops on an object that extends a generic trait if a dotted method of the trait has a static parameter bounded by the trait's own.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [760, 1126, 723],
+     "earlier": [],
+     "where": [{"file": "GenericMethod.java", "in": ["finishInitializing"]}]
+    },
+    {
+     "short": "walk lets an imported function resolve an ambiguity between a component's own two",
+     "since": "Where `V` extends both `S` and `T`, a component that declares `choose(s: S)` and `choose(t: T)` and imports `choose(v: V)` now loads, and `choose` of a `V` runs the imported function. Before, walk checked the component's own two apart from the import and refused them at load. A component that never refers to `choose` is still refused, and walk still accepts two imported functions of one signature when each api declares the name once.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "BuildTopLevelEnvironments.java", "in": ["for_RewriteFnOverloadDecl"]},
+      {"file": "OverloadedFunction.java", "in": ["checkedWithImports", "finishInitializingSecondPart"]}
+     ]
+    },
+    {
+     "short": "walk runs dotted calls with written static arguments on mixed plain and generic methods",
+     "since": "If the object `Ob` declares `m(x: ZZ32)` and inherits `m[\\U\\](x: U)` from a trait, the call `Ob.m[\\ZZ32\\](n)` now runs the generic method and leaves the plain one out. Before, walk stopped at this call with 'Don't actually resolve overloading of generic methods yet.' Written static arguments also work now on a receiver written with `asif`, where they choose among the trait's generic methods. Calls of top-level functions already left the plain declarations out.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [744],
+     "earlier": [],
+     "where": [{"file": "DottedMethodApplication.java", "in": ["genericOverloadsAt", "typeApply"]}]
+    }
+   ]
+  },
+  {
+   "unit": "38b/M",
+   "title": "Object methods, fields and frames in the code generator",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-08",
+   "commits": ["f887682bd4"],
+   "subject": "In the code generator, give each field of an object's tuple binding its element of one evaluation, build a nested tuple or arrow static argument of an extends clause, and bind the names inside a typecase clause's nested tuple pattern",
+   "slug": "rung-codegen-fields-verification",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-38.md:922",
+    "report": "explorations/compile-ladder/rung-codegen-fields-verification/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-38b/RECORD.md:164", "explorations/compile-ladder/climb-batch-38b/RECORD.md:333"]
+   },
+   "rows": [368, 538, 724, 1104, 1106, 1158, 1165, 1166, 1230, 1250, 1255, 1258, 1278, 1281],
+   "decisions": [180],
+   "over": {"5073eb2aaf": 10, "e0b8983dbc": 4, "5a076e9bc1": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     141,
+     68,
+     {
+      "generateTypeReference": 52,
+      "forObjectDeclPrePass": 26,
+      "generateArrowTypeReference": 17,
+      "bindElementsAndGenerateClauseBody": 16,
+      "bindElements": 16,
+      "generateTupleTypeReference": 16,
+      "generateElementTypeReference": 16,
+      "assignValue": 14,
+      "TupleBindingFields": 8,
+      "CodeGen": 7,
+      "pushValue": 4,
+      "namesNestedElements": 4,
+      "namesTupleElements": 3,
+      "getFieldInitializers": 3,
+      "outOfScope": 3
+     }
+    ],
+    "Specification/appendices/changes.tex": [5, 1, {"Overloading with static parameters": 6}]
+   },
+   "tests": [
+    "ExtendsGenericAtNestedTuple",
+    "FieldTupleBindingCompiled",
+    "FieldTupleBindingCompiledLink",
+    "PairCallAtAnyCompiledLink",
+    "TupleStaticArgDispatchCompiledLink",
+    "TypecaseNestedPatternNameCompiled",
+    "XXXExtendsGenericAtNestedTuple",
+    "XXXFieldTupleBindingCompiled",
+    "XXXPairCallAtAnyCompiled",
+    "XXXTupleStaticArgDispatchCompiled",
+    "XXXTypecaseParenthesizedElementPattern"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled object fields bound to a call's tuple each take their own element",
+     "since": "With `pair(): (ZZ32, ZZ32) = (1, 2)`, an object's field declaration `(a: ZZ32, b: ZZ32) = pair()` now compiles to one call of `pair()`, and each field gets its element. Before, the compiled code called once per field and stored the whole tuple in each, so the JVM's verification refused the class. A right side written out as a tuple, such as `(1, 2)`, worked already, and walk ran both.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "tuples", "JVM classes"],
+     "rows": [1104],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forObjectDeclPrePass", "TupleBindingFields", "assignValue"]}, {"file": "FieldTupleBindingCompiled", "in": []}]
+    },
+    {
+     "short": "A compiled extends clause takes static arguments with tuples or arrows inside one another",
+     "since": "With `trait Holder[\\T extends Any\\] end`, compiled code can now declare `object O extends Holder[\\((ZZ32, ZZ32), ZZ32)\\] end`, where a tuple or arrow type stands inside another tuple or arrow type. Before, the code generator crashed on the inner type. A tuple or arrow of plain trait types, such as `(ZZ32, ZZ32)`, worked there already.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "traits and objects", "tuples"],
+     "rows": [1158],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["generateElementTypeReference", "generateTupleTypeReference", "generateArrowTypeReference", "generateTypeReference"]},
+      {"file": "ExtendsGenericAtNestedTuple", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled typecase binds names inside nested tuple patterns",
+     "since": "In `typecase (a, b) of`, with `a: Any` and `b: (Any, Any)`, the clause `(ZZ32, q: (s: String, ZZ32)) => s` now binds `s` to its part of the matched value in compiled code, as in walk. Before, only names at the pattern's top level, such as `q`, were bound; `s` was taken for a top-level variable, and the run died with NoClassDefFoundError. An element pattern written in parentheses still fails, which is a separate defect.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["typecase", "tuples", "names"],
+     "rows": [1258],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["bindElements", "bindElementsAndGenerateClauseBody", "namesTupleElements", "namesNestedElements"]},
+      {"file": "TypecaseNestedPatternNameCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Specification records that compiled code fails on generic functional methods beside plain ones",
+     "since": "Appendix I now says the code generator fails when an object, or a trait that an object extends, declares a functional method with its own static parameters beside a plain one of the same name, such as `g[\\T extends Ping\\](self, x: T)` beside `g(self, x: Pong)`. The failure itself is not fixed.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

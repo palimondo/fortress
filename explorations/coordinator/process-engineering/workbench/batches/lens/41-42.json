@@ -1,0 +1,205 @@
+{
+ "batch": "41-42",
+ "theme": {
+  "theme": "The same source compiles to the same class files; also compact object headers and a varargs check",
+  "aim": "The plan's text to the head of the project is missing, so the reason for the timing is not known. Judging by the changes, the main aim was that class files should not depend on the run, on the folder, or on what was compiled before.",
+  "came": "The known causes of differing class files are removed: Java's identity hashes, counters shared by everything compiled in one JVM, and folder names inside generated names. The checker now refuses a varargs declaration beside a plain one that it duplicates, as walk already did; before, the code generator stopped on it. The project's scripts and test JVMs now run with Java's compact object headers, a smaller layout of objects in memory; the sources give no measured gain.",
+  "left": "Some temporaries, for example in walk's own rewriting, are still numbered by one counter for the whole JVM, and a JVM started other than by the scripts or the tests does not get the compact headers.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "41-42/headers",
+   "title": "Compact object headers for every JVM",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-12-15",
+   "commits": ["fd49387e8b"],
+   "subject": "Compact object headers on for every Fortress JVM: bin/fortress_jvm_flags, read by bin/fortress, bin/run and build.xml's test JVMs, with JvmFlagsJUTest (edits the original tree)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"13b5a92d19": 1},
+   "files": {"build.xml": [21, 0, {}], "bin/fortress_jvm_flags": [4, 0, {}], "bin/fortress": [1, 1, {}], "bin/run": [1, 1, {}]},
+   "tests": ["JvmFlagsJUTest"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Fortress JVMs started by bin/fortress, bin/run or build.xml tests use compact object headers",
+     "since": "The option -XX:+UseCompactObjectHeaders, a smaller layout of Java objects in memory, is now passed by bin/fortress, bin/run and the test JVMs of build.xml; before, none of them set it. It is kept in the new file bin/fortress_jvm_flags, and JAVA_FLAGS comes after it in the two scripts, so a user can override it. A JVM started by other means does not read this file.",
+     "effect": "faster",
+     "seen": "both",
+     "topics": ["speed", "caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "fortress_jvm_flags", "in": []}, {"file": "fortress", "in": []}, {"file": "run", "in": []}, {"file": "build.xml", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "41-42/R-1484",
+   "title": "The compiler's output the same from run to run",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-12-16",
+   "commits": ["808c6ef236", "9aacbb04ca"],
+   "subject": "Land the determinism fix: the code generator's output no longer depends on identity-hash order (R-1484)",
+   "slug": null,
+   "sources": {},
+   "rows": [1484, 1487],
+   "decisions": [],
+   "over": {"1232ddc856": 8, "d56eb8a882": 2, "d159b71975": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [62, 16, {"split": 19, "compare": 12, "make": 9, "TraitOrObjectFactory": 8, "OverloadSet": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [42, 14, {"compare": 24, "emitOrphanedFunctionalMethods": 9, "CodeGen": 8, "hiddenByPlace": 7, "overriddenNotProvided": 5, "overrideBridges": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [27, 4, {"checkExprFunctionals": 14, "declaredBefore": 11, "Functionals": 6}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Code generator takes overloads and overrides in a fixed order, not by identity hash",
+     "since": "Two compiles of one source now agree on four things: the dispatch methods of an overload set where two members share a JVM signature, the member that names the set, which of two overrides an inherited method forwards to, and the order in which a component's class gets its methods for an object's functional methods. Before, these followed Java's identity hashes, so class files could differ: where B extends A, and an object declares m(x: A) and m(x: Any) and inherits m(x: B), the inherited one forwarded to either. Programs behaved the same both ways.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "overloading and dispatch", "traits and objects"],
+     "rows": [1484],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadSet.java", "in": ["split", "make", "compare"]},
+      {"file": "CodeGen.java", "in": ["overriddenNotProvided", "hiddenByPlace", "emitOrphanedFunctionalMethods"]}
+     ]
+    },
+    {
+     "short": "Checker writes an overloaded function value's arrow types in declaration order",
+     "since": "For a reference to an overloaded name used as a value, or one like f = gg[\\ZZ32\\] to several generic declarations, the checker now orders the arrow types by where each is declared. Before, their order could differ between two compiles of one source, and so could the class files. Which declaration a call runs is chosen as before.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "functions and closures", "overloading and dispatch"],
+     "rows": [1487],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["checkExprFunctionals", "declaredBefore"]}]
+    }
+   ]
+  },
+  {
+   "unit": "41-42/R-1485",
+   "title": "A varargs declaration beside a plain one",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-12-17",
+   "commits": ["c39d3ee3f5", "797e4a7763", "b1767ebc6a"],
+   "subject": "Checker: a varargs declaration beside a plain one of another arity is read at that arity, by the expansion rule (R-1485)",
+   "slug": null,
+   "sources": {},
+   "rows": [1485],
+   "decisions": [],
+   "over": {"59b1d0a4d2": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [81, 21, {"checkOverloading": 56, "duplicateError": 12, "invalidOverloadingError": 11, "expandedAt": 10, "varargsArity": 7, "OverloadingChecker": 6}]
+   },
+   "tests": ["VarargsExpansionMeetThird", "XXXVarargsExpansionDuplicate", "XXXVarargsExpansionDuplicateEmpty", "XXXVarargsExpansionMeet", "XXXVarargsExpansionReturnType"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The checker refuses varargs declarations that clash with a fixed-parameter declaration of another length",
+     "since": "`f(x: ZZ32...)` beside `f(a: ZZ32, b: ZZ32)` is now refused by the checker as a duplicate, as walk already does at load; before, the checker passed it and the code generator stopped. The checker now compares the two at the fixed declaration's number of arguments, even with no varargs arguments, and also applies the overloading rules for ambiguity (Meet) and return types there. The new comparison is only between a varargs declaration and one without varargs.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch"],
+     "rows": [1485],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading", "expandedAt", "varargsArity"]}]
+    }
+   ]
+  },
+  {
+   "unit": "41-42/R-1488",
+   "title": "Task classes and names independent of the folder",
+   "kind": "tools",
+   "landed": "landed",
+   "date": "2026-12-17",
+   "commits": ["45c00cbbf1", "59ce2c00a3", "26e87ab7d7", "a0655dde47"],
+   "subject": "Code generator: a component's task classes are numbered within the component (R-1488)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nodes_util/DesugarerUtil.java": [36, 4, {"DesugarerUtil": 13, "resumeUnit": 9, "beginUnit": 5, "unitKey": 4, "endUnit": 3, "genSerNo": 2, "gensym": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [27, 11, {"Naming": 28, "withoutFolders": 6, "cacheTableName": 4}],
+    "ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java": [14, 7, {"Transform": 9, "generateId": 4, "transform": 3, "forNodeTransformer": 2, "decompose": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/PreDisambiguationDesugarer.java": [13, 2, {"desugarApi": 7, "desugarComponent": 7}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [8, 3, {"NamingCzar": 7, "gensymTaskName": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Disambiguator.java": [7, 1, {"disambiguateComponents": 7}],
+    "ProjectFortress/src/com/sun/fortress/compiler/PreTypeCheckDesugarer.java": [7, 1, {"desugarComponent": 6, "PreTypeCheckDesugarer": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java": [6, 1, {"ManglingClassWriter": 5, "visitSource": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [5, 1, {"CodeGen": 4, "delegate": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java": [3, 2, {"forFnRefOnly": 2, "forOpRefOnly": 2}]
+   },
+   "tests": [],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Task class names no longer depend on what the JVM compiled earlier",
+     "since": "The code generator makes a JVM class for each piece of work that it hands to a parallel task, and now numbers these classes from 0 within their component, as <component class>$task<N>. Before, one counter ran over every component compiled in the same JVM, so these names, and the closures whose code mentions them, depended on what had been compiled before.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "caches and build", "atomic and tasks"],
+     "rows": [1488],
+     "earlier": [],
+     "where": [{"file": "NamingCzar.java", "in": ["gensymTaskName"]}, {"file": "CodeGen.java", "in": ["delegate"]}]
+    },
+    {
+     "short": "Desugarer temporaries are numbered per component or API, not across the JVM",
+     "since": "Temporaries such as unit✎N and reduction✎N are numbered within their own component or API, so a closure that captures one gets the same field name whatever was compiled before. Before, one JVM-wide counter numbered them; it still does outside these desugaring steps, for example in walk's own rewriting.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "DesugarerUtil.java", "in": ["beginUnit", "resumeUnit", "endUnit", "gensym", "genSerNo"]},
+      {"file": "PreDisambiguationDesugarer.java", "in": ["desugarApi", "desugarComponent"]},
+      {"file": "Disambiguator.java", "in": ["disambiguateComponents"]},
+      {"file": "PreTypeCheckDesugarer.java", "in": ["desugarComponent"]}
+     ]
+    },
+    {
+     "short": "Class files name generic functions' instance tables and overloaded references without source folders",
+     "since": "Two kinds of generated name that contain a declaration's place in its source file now leave out the file's folders: the field that holds a generic function's table of instances, and the method made for a reference to an overloaded function or operator that admits several declarations. Before, both contained the folders, so the same source compiled in another folder gave different class files.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "caches and build", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Naming.java", "in": ["withoutFolders", "cacheTableName"]}, {"file": "OverloadRewriteVisitor.java", "in": ["forFnRefOnly", "forOpRefOnly"]}]
+    },
+    {
+     "short": "Compiled classes record their source file by name, without its folders",
+     "since": "The SourceFile attribute of a generated class holds only the file's name, as javac writes it, so a Java stack trace of a compiled program no longer gets the source's absolute path from it. Class files also no longer differ by folder in this attribute.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["JVM classes", "error messages", "caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ManglingClassWriter.java", "in": ["visitSource"]}]
+    },
+    {
+     "short": "Names renamed by grammar expansion no longer depend on earlier compiles",
+     "since": "When a program-defined grammar's template renames a variable it binds, to keep it from clashing with the user's names (k-gN), the number now counts within that expansion run. Before, it counted across the JVM, so a component importing a grammar could compile to different class files depending on what was compiled first.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["syntax", "caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Transform.java", "in": ["generateId", "transform", "forNodeTransformer", "decompose"]}]
+    }
+   ]
+  }
+ ]
+}

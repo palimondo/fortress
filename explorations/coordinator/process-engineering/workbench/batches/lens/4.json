@@ -1,0 +1,434 @@
+{
+ "batch": "4",
+ "theme": {
+  "theme": "Walk converts values by coercion, and the compiled checker learns size parameters like `nat n`",
+  "aim": "Walk was to convert a value wherever a wider declared type says how, the first step of route A, the head of the project's choice of 09-24 under which a type is only one instance of a generic. The compiled checker was to stop crashing on size parameters, which kept every sized program from compiling; smaller rungs were to fix walk's integer overflow and shift counts and bring the specification in line with route A.",
+  "came": "Walk now converts at calls, overloaded calls and typed variables, choosing by the run-time value, and a ZZ32 shifted by any integer count stays a ZZ32. The checker infers and compares sizes and refuses computed ones, but it now reports 22 more overloading errors in the one library's NativeArray, which the crash had hidden. Two rungs did not come: overflow stopped because its count of affected tests was not zero, and the specification rung waited for two answers.",
+  "left": "Sized programs still cannot load or run compiled, walk's integers still wrap silently on overflow, and the specification still had to be rewritten for route A.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-4.md", "record": "explorations/compile-ladder/climb-batch-4/RECORD.md"},
+ "units": [
+  {
+   "unit": "4/C",
+   "title": "Walk converts by coercion at calls and typed variables",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["b628871a26"],
+   "subject": "The interpreter converts by coercion at parameters, overloaded calls and typed bindings",
+   "slug": "rung-interp-coercion",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-4.md:59",
+    "report": "explorations/compile-ladder/rung-interp-coercion/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-4/RECORD.md:73"]
+   },
+   "rows": [19, 146],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [
+     271,
+     0,
+     {
+      "Coercions": 48,
+      "coercionFor": 25,
+      "CoercedCall": 20,
+      "coerceTuple": 19,
+      "noLessSpecific": 14,
+      "coerceToDeclared": 13,
+      "coercionSources": 13,
+      "convert": 12,
+      "moreSpecific": 11,
+      "liftedCoercions": 8,
+      "apply": 8,
+      "coerce": 6,
+      "addSource": 6,
+      "toString": 5,
+      "arity": 4,
+      "applyInnerPossiblyGeneric": 4,
+      "at": 4,
+      "stringName": 4,
+      "getDomain": 4,
+      "getRange": 4,
+      "getFnName": 4,
+      "type": 4,
+      "seqv": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [54, 1, {"bestMatchWithCoercion": 31, "OverloadedFunction": 12, "bestMatch": 8, "bestMatchWithoutCoercion": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [18, 12, {"forVarRef": 26, "forLValue": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BaseEnv.java": [15, 11, {"assignValue": 26}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java": [17, 1, {"typecheckParams": 14, "buildEnvFromParams": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/LazilyEvaluatedCell.java": [15, 1, {"LazilyEvaluatedCell": 10, "getValueNull": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [7, 2, {"forVarDecl1": 5, "forVarDecl4": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedMethod.java": [8, 1, {"applyMethod": 9}]
+   },
+   "tests": [
+    "CoercionAnyOverloadRungCLink",
+    "CoercionBindRungC",
+    "CoercionCallRungC",
+    "CoercionMostSpecificRungC",
+    "CoercionOverloadRungC",
+    "CoercionRedispatchRungC",
+    "CoercionSpecTableRungC",
+    "TupleVarCompiledRungCLink",
+    "XXXCoercionAnyOverloadRungC",
+    "XXXCoercionGenericFnCompiledRungC",
+    "XXXCoercionGenericFnRungC",
+    "XXXCoercionGenericTraitRungC",
+    "XXXCoercionReturnRungC",
+    "XXXCoercionStaticNarrowRungC",
+    "XXXCoercionStaticRungC",
+    "XXXCoercionTupleOverloadRungC",
+    "XXXTupleLocalVarCompiledRungC",
+    "XXXTupleVarFieldCompiledRungC"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk calls an overloaded function or method by coercion when nothing else applies",
+     "since": "With `trait Wide` declaring `coerce(x: Narrow)`, an `object Other`, and `f(x: Wide)` beside `f(x: Other)`, walk now runs `f(n)` for a `Narrow` n on the converted value; before, it found no matching overload. Where several overloads apply only with a coercion, walk takes the most specific one, and refuses the call as ambiguous if there is none. The coercion is chosen on the run-time value, not on the static type as the specification says; generic overloads are passed over, and receivers of dotted methods and tuple parameters of overloaded functions are not converted.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "overloading and dispatch"],
+     "rows": [19],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["bestMatchWithCoercion", "bestMatch", "bestMatchWithoutCoercion"]},
+      {"file": "Coercions.java", "in": ["CoercedCall", "convert", "moreSpecific", "noLessSpecific", "coercionFor"]},
+      {"file": "OverloadedMethod.java", "in": ["applyMethod"]}
+     ]
+    },
+    {
+     "short": "walk converts arguments by coercion for non-overloaded functions, methods and constructors",
+     "since": "If `trait Wide` declares `coerce(x: Narrow)`, then `f(x: Wide)` now accepts a `Narrow` value, which walk refused with a unification error before; native and varargs parameters convert too. Coercions do not chain, a generic trait's coercion is not instantiated from the parameter's type, and declared return types still do not convert.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "functions and closures"],
+     "rows": [19],
+     "earlier": [],
+     "where": [
+      {"file": "NonPrimitive.java", "in": ["typecheckParams", "buildEnvFromParams"]},
+      {"file": "Coercions.java", "in": ["coerce", "coercionFor", "apply", "liftedCoercions"]}
+     ]
+    },
+    {
+     "short": "walk converts by coercion at typed variable and field declarations and assignments",
+     "since": "If `Wide` declares `coerce(x: Narrow)`, then `w: Wide = n` for a `Narrow` n, and a later assignment of a `Narrow` to a mutable `w`, now store the converted value under walk instead of being refused. A tuple-typed declaration or assignment converts element by element, but assigning to a tuple-typed field does not.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "variables", "tuples"],
+     "rows": [19],
+     "earlier": [],
+     "where": [
+      {"file": "LHSEvaluator.java", "in": ["forLValue", "forVarRef"]},
+      {"file": "BaseEnv.java", "in": ["assignValue"]},
+      {"file": "BuildEnvironments.java", "in": ["forVarDecl1", "forVarDecl4"]},
+      {"file": "LazilyEvaluatedCell.java", "in": ["getValueNull", "LazilyEvaluatedCell"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "4/S",
+   "title": "The specification under the rule that a type is one instance of a generic",
+   "kind": "agreement",
+   "landed": "not in the run, waited for answers, came in 5",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-4.md:85"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "4/N",
+   "title": "Sizes in the compiled checker",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["3f297441c3"],
+   "subject": "The compiled type checker checks nat and int static parameters",
+   "slug": "rung-nat-checker",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-4.md:109",
+    "report": "explorations/compile-ladder/rung-nat-checker/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-4/RECORD.md:20"]
+   },
+   "rows": [307],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [
+     161,
+     56,
+     {
+      "un": 32,
+      "slv": 20,
+      "reduce": 17,
+      "cMapWithDebug": 15,
+      "imp": 11,
+      "nContradiction": 9,
+      "nEq": 8,
+      "eMap": 7,
+      "Formula": 7,
+      "and": 6,
+      "unify": 6,
+      "getEquality": 6,
+      "nImplies": 6,
+      "cMap": 5,
+      "nMerge": 5,
+      "nSimplify": 5,
+      "definitelyNotEqualNat": 5,
+      "unifyWithDebug": 4,
+      "neg": 4,
+      "nTrivial": 4,
+      "nNeg": 4,
+      "And": 3,
+      "Conjuncts": 3,
+      "insertNats": 3,
+      "nNotEquivalent": 3,
+      "nEquivalent": 3,
+      "toString": 2,
+      "primImp": 2,
+      "solve": 2,
+      "NPrimitive": 2,
+      "nSubstitution": 1,
+      "isNatTerm": 1,
+      "definitelyNotEqual": 1,
+      "nError": 1,
+      "nMake": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [
+     24,
+     7,
+     {
+      "makeInferenceArg": 10,
+      "hasSizeInferenceVars": 6,
+      "makeSizeInferenceArg": 4,
+      "unsupportedKindError": 4,
+      "inferStaticParamsHelper": 3,
+      "addParamTypes": 2,
+      "walk": 1,
+      "STypesUtil": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [14, 3, {"OverloadingOracle": 17}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [15, 1, {"pEqv": 10, "notEquivalent": 3, "pEquivalent": 2, "equivalent": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [12, 0, {"hasSizeArithmetic": 5, "walk": 4, "TypeWellFormedChecker": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [7, 4, {"reduceED": 7, "boundsSubstitution": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java": [8, 1, {"boundsFor": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala": [8, 0, {"apply": 3, "unapply": 2, "walk": 2, "S_InferenceVarInt": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [2, 4, {"ExportChecker": 4, "equalIntExprs": 2}],
+    "ProjectFortress/astgen/Fortress.ast": [5, 0, {}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [3, 2, {"recurOnArgs": 5}],
+    "ProjectFortress/src/com/sun/fortress/nodes_util/NodeFactory.java": [4, 0, {"make_InferenceVarInt": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala": [2, 2, {"checkObjectDeclaration": 4}],
+    "ProjectFortress/src/com/sun/fortress/exceptions/ApplicationError.scala": [1, 0, {"makeNoContextError": 1}]
+   },
+   "tests": [
+    "FormulaJUTest",
+    "NatExportChecker",
+    "NatInferredChecker",
+    "NatMethodChecker",
+    "NatWrittenChecker",
+    "XXXNatArithChecker",
+    "XXXNatBoolChecker",
+    "XXXNatDispArmChecker",
+    "XXXNatDispRTRChecker",
+    "XXXNatLitArgChecker",
+    "XXXNatMismatchChecker",
+    "XXXNatOverrideChecker",
+    "XXXNatRetSizeChecker"
+   ],
+   "mended": {"mended": 3, "added": 1},
+   "changes": [
+    {
+     "short": "The compiled checker checks nat and int parameters; sized programs still don't run",
+     "since": "A size inferred from an argument, a written-out size and a method call on a sized object now compile, where the checker crashed. Such a program still cannot load or run compiled, and a size in an `extends` clause still fails in code generation. Past the old crash, the checker now reports 22 more overloading errors in the one library's NativeArray.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Formula.scala", "in": ["nEq", "reduce", "un", "and"]},
+      {"file": "STypesUtil.scala", "in": ["makeInferenceArg", "makeSizeInferenceArg"]},
+      {"file": "FnNameInfo.java", "in": ["boundsFor"]},
+      {"file": "Fortress.ast", "in": []}
+     ]
+    },
+    {
+     "short": "The compiled checker refuses a `Box[\\3\\]` where a `Box[\\4\\]` is required",
+     "since": "With `object Box[\\nat n\\]`, two sizes now match only as the same size parameter or the same number. Before, the type comparison counted any two sizes as equal, but a program with a written-out size crashed the checker anyway. Two bool, dim or unit arguments still count as equal.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["pEqv", "equivalent", "notEquivalent"]}, {"file": "Formula.scala", "in": ["nEq", "reduce"]}]
+    },
+    {
+     "short": "The compiled checker refuses a call that leaves a size unknown",
+     "since": "If neither the arguments nor the written static arguments fix a `nat` or `int` parameter, the call is refused with an error naming the parameter; before, inferring a size crashed the checker. In an overloaded set, a declaration with such a size is instead dropped silently from the checker's choice, although run-time dispatch may still select it.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "inference", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["recurOnArgs"]},
+      {"file": "STypesUtil.scala", "in": ["hasSizeInferenceVars"]},
+      {"file": "ApplicationError.scala", "in": ["makeNoContextError"]}
+     ]
+    },
+    {
+     "short": "The compiled checker refuses arithmetic in a size, such as `n+1`",
+     "since": "A type or static argument that computes a size is refused with an error saying that arithmetic on nat static arguments is not supported. Only a size parameter or a number is accepted. Before, the checker had no such error, and its type comparison counted any two sizes as equal. This is a limit of the compiled checker, not a rule of the specification.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeWellFormedChecker.scala", "in": ["hasSizeArithmetic", "walk"]}]
+    },
+    {
+     "short": "The compiled checker accepts a size-generic overload beside a less specific one",
+     "since": "A declaration with a `nat` or `int` parameter can now stand beside a less specific one of the same name and pass the rule that compares their return types. Before, that check dropped the size parameters, and it crashed where it had to infer a size, as in the one library's NativeArray. A wrong return type is still refused, 22 overloading errors in NativeArray remain, and such programs still cannot run compiled.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeSchemaAnalyzer.scala", "in": ["boundsSubstitution", "reduceED"]}, {"file": "OverloadingOracle.scala", "in": []}]
+    },
+    {
+     "short": "The compiled export check matches sized declarations between component and api",
+     "since": "A component that exports an api with a function such as `unbox[\\nat k\\](b: Box[\\k\\]): ZZ32` now passes the check. Before, two sizes never compared as equal there, and the declaration was reported missing.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalIntExprs"]}]
+    },
+    {
+     "short": "Inferring a bool, dim or unit argument gives a named compiled-checker error",
+     "since": "The compiled checker still cannot infer these three kinds of static argument, but now says so and names the parameter instead of crashing with \"Not yet implemented\". The error stops the check in a way that hides the component's other errors.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["static parameters", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["unsupportedKindError", "makeInferenceArg"]}]
+    },
+    {
+     "short": "The compiled checker's constraint solver has a third kind of unknown, for sizes",
+     "since": "A `nat` or `int` argument still to be inferred is now a syntax-tree node of its own, `_InferenceVarInt`, and `Formula` keeps constraints on sizes beside those on types and operators. They are only \"equal\" and \"not equal\", without arithmetic. `solve` and `unify` now also return a substitution for sizes. Before, only types and operators had such unknowns.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["inference", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Formula.scala", "in": ["And", "Conjuncts", "reduce", "slv", "un"]},
+      {"file": "Fortress.ast", "in": []},
+      {"file": "NodeFactory.java", "in": ["make_InferenceVarInt"]},
+      {"file": "STypesUtil.scala", "in": ["makeSizeInferenceArg", "inferStaticParamsHelper"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "4/O",
+   "title": "Overflow raised by walk's integer arithmetic",
+   "kind": "agreement",
+   "landed": "stopped on its count, came as 5's D and 6b's O",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-4.md:137", "record": ["explorations/compile-ladder/climb-batch-4/RECORD.md:117"]},
+   "rows": [146, 379],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "4/K",
+   "title": "The shift count of any integer type",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["57600bc276"],
+   "subject": "ZZ32's shifts take a count of any integral type, and ZZ64's api pair matches its component",
+   "slug": "rung-shift-count",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-4.md:165",
+    "report": "explorations/compile-ladder/rung-shift-count/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-4/RECORD.md:52"]
+   },
+   "rows": [380, 381],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fsi": [4, 4, {"opr LSHIFT(self,b": 4, "opr RSHIFT(self,b": 4}],
+    "Library/FortressLibrary.fss": [2, 2, {"opr LSHIFT(self,b": 2, "opr RSHIFT(self,b": 2}]
+   },
+   "tests": ["IntSemanticsRungI"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk gives a ZZ32 for ZZ32 shifted by a ZZ, NN32 or NN64 count",
+     "since": "Under walk, with `three: ZZ32 = 3`, `three LSHIFT big(widen(33))`, whose count is a ZZ, now gives the ZZ32 `0`, as a ZZ64 count of 33 did already; before, it was shifted at 64 bits and gave the ZZ64 `25769803776`. RSHIFT now gives a ZZ32 for these counts too, and a later sum of such results is computed in 32 bits, so it can wrap where it did not before. The compiled path, with its own prelude, still refuses these three count types on a ZZ32; in the one library's api, ZZ64's shifts are now also declared with any integral count, as its component had them already.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "overloading and dispatch"],
+     "rows": [380],
+     "earlier": [{"unit": "3.5", "how": "finishes", "words": "This is a change of two existing declared types, the change batch 3.5 reserved"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr LSHIFT(self,b", "opr RSHIFT(self,b"]},
+      {"file": "IntSemanticsRungI", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "+b5acbe5912",
+   "title": "Fold the review's corrections",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["b5acbe5912"],
+   "subject": "Fold the review's corrections",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "XXXCoercionAnyOverloadRungC",
+    "XXXCoercionGenericFnCompiledRungC",
+    "XXXCoercionGenericFnRungC",
+    "XXXCoercionGenericTraitRungC",
+    "XXXCoercionReturnRungC",
+    "XXXCoercionTupleOverloadRungC",
+    "XXXTupleLocalVarCompiledRungC",
+    "XXXTupleVarFieldCompiledRungC"
+   ],
+   "changes": null
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+ "batch": "32",
+ "theme": {
+  "theme": "Short notation that the specification allows and microGPT needs, but the parser, walk or checker refused",
+  "aim": "The head of the project had said that where the specification allows a terse form and only a gap in the implementation blocks it, the fix comes first. The batch was to close eight of the twelve open gaps that shape microGPT's lines; the rules for number literals and for binding several names at once were moved in from batch 31 for this.",
+  "came": "All seven rungs landed: `∑` for `SUM`, `^T` in interface files and after a field or a parenthesised call, `SUM` without its written type, number literals that choose the most specific function (so `u = 0` is true for an unsigned zero), and top-level lines that bind several names. Six of the eight gaps are closed on both paths; two, a table written as an array literal at top level and a size-generic function passed to the helper that applies it to each row, are closed under walk only. No line of microGPT was changed, and the checker's count stayed at 0.",
+  "left": "The code generator still has no array literal, the shorter microGPT lines wait for the head of the project's word, as does confirmation of the number-literal rule and of its use in walk already now, and four of the twelve gaps stay open.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-32.md",
+  "record": "explorations/compile-ladder/climb-batch-32/RECORD.md",
+  "review": "explorations/reviews/batch-32-review.md"
+ },
+ "units": [
+  {
+   "unit": "32/P",
+   "title": "A postfix operator in an api, and the sum sign",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["5c8055dee4"],
+   "subject": "An api declares a postfix exponent operator, and the signs for sum and product begin a reduction",
+   "slug": "rung-parser-declarations",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:492",
+    "report": "explorations/compile-ladder/rung-parser-declarations/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:141", "explorations/compile-ladder/climb-batch-32/RECORD.md:435"]
+   },
+   "rows": [5, 133, 177],
+   "decisions": [87],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/parser/Symbol.rats": [8, 4, {}], "ProjectFortress/src/com/sun/fortress/parser/Parameter.rats": [1, 1, {}]},
+   "tests": [
+    "ApiPostfixExponentOp",
+    "ApiPostfixExponentOpCompiled",
+    "ApiPostfixExponentOpCompiledApi",
+    "ApiPostfixExponentOpLib",
+    "SumSignAccumulator",
+    "SumSignAccumulatorCompiled"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "∑ and ∏ begin a reduction, exactly as SUM and PROD do",
+     "since": "`∑[i <- 1#3] i` runs on walk and the compiled path; before, it was a syntax error, and `∑ x` without a generator clause was a call of a prefix operator named `SUM`, mostly undefined. After `opr`, `∑` and `∏` now declare `BIG +` and `BIG juxtaposition`. The prelude declares no product reduction, so with it `∏` works only on a program's own declaration.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["generators and reductions", "syntax", "operators"],
+     "rows": [5],
+     "earlier": [],
+     "where": [{"file": "Symbol.rats", "in": []}, {"file": "SumSignAccumulator", "in": []}, {"file": "SumSignAccumulatorCompiled", "in": []}]
+    },
+    {
+     "short": "An api may declare a postfix exponent operator such as `^T`",
+     "since": "`opr (x: ZZ32)^T: ZZ32` in an api was a syntax error, although a component accepted the form; now walk and the compiled path both take it, also with static parameters. A trait in an api may declare it as a method, `opr (self)^T`; the change's tests run that form only under walk. Only operators written as an exponent were affected.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["apis and linking", "operators", "syntax"],
+     "rows": [133],
+     "earlier": [],
+     "where": [{"file": "Parameter.rats", "in": []}, {"file": "ApiPostfixExponentOp", "in": []}, {"file": "ApiPostfixExponentOpCompiled", "in": []}]
+    },
+    {
+     "short": "∑ and ∏ are refused as infix or postfix operators, and after `BIG`",
+     "since": "A program that uses `∑` or `∏` as an infix or postfix operator, or declares `opr BIG ∑`, now gets a syntax error; the infix form and `opr BIG ∑` ran before. An import that names the sign, as in `except { opr ∑ }`, is a syntax error too, as `except { opr SUM }` is. A prefix declaration `opr ∑` is still accepted, but declares `BIG +`.",
+     "effect": "gone",
+     "seen": "both",
+     "topics": ["operators", "syntax"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Symbol.rats", "in": []}]
+    },
+    {
+     "short": "A program's own prefix ∑ operator can silently give another value",
+     "since": "`∑ x` is now read as `SUM x` is, so the operand reaches over the operators that follow it: `∑ a + b` was `(∑ a) + b` and is now `∑ (a + b)`. A program with its own `opr ∑` that ran before can so print another value with no message; one printed 16 and now prints 26, on walk and compiled. Where no operator follows the operand, this does not arise.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["operators", "generators and reductions", "syntax"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Symbol.rats", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "32/S",
+   "title": "A superscript after a call or a field",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["a10f1cd591", "ec60964581"],
+   "subject": "A superscript follows a dotted access on both paths, and a parenthesised call under walk",
+   "slug": "rung-superscript-after",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:514",
+    "report": "explorations/compile-ladder/rung-superscript-after/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:152", "explorations/compile-ladder/climb-batch-32/RECORD.md:444"]
+   },
+   "rows": [84, 144, 158],
+   "decisions": [87],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/parser/Expression.rats": [16, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [6, 1, {"forOpExpr": 7}]
+   },
+   "tests": [
+    "SuperscriptAfterCallRefused",
+    "SuperscriptAfterCallRefusedCompiled",
+    "SuperscriptAfterDottedAccess",
+    "SuperscriptAfterDottedAccessCompiled",
+    "SuperscriptAfterParenthesisedCall",
+    "SuperscriptAfterParenthesisedCallCompiled",
+    "XXXPostfixAfterExponentiation",
+    "XXXSubscriptThenSuperscriptCompiled",
+    "XXXSuperscriptAfterCallRefusedCompiled"
+   ],
+   "mended": {"added": 1},
+   "changes": [
+    {
+     "short": "A superscript may follow a dotted field access or method call: `p.wq^T`",
+     "since": "`p.wq^T`, `B.n^2` and `a.m(x)^T` now mean `(p.wq)^T`, `(B.n)^2` and `(a.m(x))^T`; before, both walk and the compiled path stopped with a bare `Syntax Error`. A selector after the superscript (`B.data^T.v`) is still a syntax error, and a method call's result subscripted and then raised (`B.f()[5]^2`) still fails, as does `x[5]^2`.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["syntax", "operators"],
+     "rows": [84],
+     "earlier": [],
+     "where": [{"file": "Expression.rats", "in": []}]
+    },
+    {
+     "short": "walk accepts a postfix operator after a parenthesised call or power: `(f(x))^T`",
+     "since": "walk now runs `(f(x))^T`, `(f(x))!` and `(a^b)!`, as the compiled path does; before, it refused them as if the parentheses were not there. Without parentheses, `f(x)^T` is still refused on both paths.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["operators"],
+     "rows": [158],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forOpExpr"]}]
+    },
+    {
+     "short": "A subscript may directly follow a dotted method call: `B.f()[5]`",
+     "since": "`B.f()[5]` now parses as `(B.f())[5]`, and so does a parenthesised expression or a name written without a space after such a call; before, the grammar had no place for them there. The parser is shared, so this holds for walk and the compiled path. A subscript after a dotted field, `B.data[5]`, ran already, and `B.f()[5]^2` still fails on both paths.",
+     "effect": "runs",
+     "seen": "both",
+     "where": [{"file": "Expression.rats", "in": []}],
+     "topics": ["syntax", "arrays"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "32/C",
+   "title": "SUM without its written type in the checker",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["d159b71975"],
+   "subject": "The compiled checker fixes a reduction's unwritten static argument and instantiates a generic function passed as a value",
+   "slug": "rung-static-argument-inferred",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:536",
+    "report": "explorations/compile-ladder/rung-static-argument-inferred/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:163", "explorations/compile-ladder/climb-batch-32/RECORD.md:460"]
+   },
+   "rows": [716, 731, 758, 817],
+   "decisions": [48, 51, 78, 148],
+   "over": {"3c67d5204b": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     182,
+     4,
+     {
+      "Functionals": 35,
+      "reductionApplication": 35,
+      "reductionBodyType": 29,
+      "instantiatedReference": 27,
+      "typedApplicationOfArg": 21,
+      "walk": 11,
+      "checkExprFunctionals": 5,
+      "written": 5,
+      "bigOperator": 4,
+      "instance": 3,
+      "accepted": 3,
+      "writtenOp": 2,
+      "retypable": 2,
+      "subst": 1,
+      "acceptedAt": 1,
+      "finder": 1,
+      "constraint": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [108, 5, {"Reductions whose element type nothing fixes": 60, "The contexts that give a call an expected type": 53}],
+    "Specification/basic/inference.tex": [48, 4, {"The Static Arguments of a Call": 41, "A Numeral Whose Conversions Tie": 11}],
+    "Specification/basic/expressions/reductions.tex": [34, 11, {"Summations and Other Reduction Expressions": 45}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [31, 6, {"TypeAnalyzer": 12, "walkArrowType": 12, "carriesOwnStaticParams": 9, "pSubInner": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [2, 0, {"checkCoercion": 2}]
+   },
+   "tests": [
+    "FunctionalMethodValueGenericTraitCompiledLink",
+    "GenericFunctionAsValueCompiled",
+    "GenericFunctionAsValueOpenCompiled",
+    "GenericFunctionAsValueSameNameCompiled",
+    "GenericFunctionAsValueUntypedCompiled",
+    "InferBigOperatorSelfBound",
+    "NumeralEndsBlockAfterDeclarationCompiledLink",
+    "XXXFunctionalMethodValueGenericTraitCompiled",
+    "XXXGenericFunctionAsValueOpenCompiled",
+    "XXXGenericFunctionAsValueUntypedCompiled",
+    "XXXNumeralEndsBlockAfterDeclarationCompiled",
+    "XXXReductionDeclaredTypeMethodWalk"
+   ],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled reductions may omit a static argument whose bound names the static parameter itself",
+     "since": "With a big operator `BIG LAST[\\T extends Equality[\\T\\]\\]` declared by the program, `BIG LAST[j <- 0#3] j` now compiles; the checker refused it as not applicable to `()`. Where a reduction with a generator clause is not accepted as written, the checker now takes its declared type if that fits, else the type of its body; this also admits a comprehension whose type at the operator's bound does not fit its declared type. The big operator must have exactly one static parameter, a type: `BIG MIN_MAX` is still refused, and the prelude's `SUM` and `BIG MAX`, which have none, gain nothing, while the one library's `SUM`, `PROD`, `BIG MIN` and `BIG MAX` have such bounds. Walk can sum in another type than compiled code where the declared type is that of a method's return, a field, a top-level variable or an assigned variable.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["reductionApplication", "reductionBodyType", "typedApplicationOfArg"]}],
+     "topics": ["generators and reductions", "inference"],
+     "rows": [731],
+     "earlier": [{"unit": "", "how": "finishes", "words": "it is refused as before where the big operator has no instance"}]
+    },
+    {
+     "short": "A generic function passed as a value compiles where an arrow type receives it",
+     "since": "`useOne(count)`, with generic `count[\\F\\](b: Box[\\F\\]): ZZ32` and a parameter of type `Box[\\ZZ32\\] -> ZZ32`, now runs; the checker stopped with an internal error. This also holds for typed bindings and sizes (`nat`), and inside a generic declaration that reuses the parameter's name, where the compiled run used to die. A name with several declarations is not instantiated. A generic function passed where `Any` is expected is still accepted and dies at run time.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "functions and closures", "static parameters"],
+     "rows": [758],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["instantiatedReference", "checkExprFunctionals", "retypable"]},
+      {"file": "TypeAnalyzer.scala", "in": ["pSubInner", "carriesOwnStaticParams", "walkArrowType"]},
+      {"file": "CoercionOracle.scala", "in": ["checkCoercion"]}
+     ]
+    },
+    {
+     "short": "The checker refuses with a message a function value whose static parameter nothing fixes",
+     "since": "`f: ZZ32 -> ZZ32 = pick`, with generic `pick[\\A, B\\](a: A): ZZ32`, is now refused with a message that the arrow type does not fix `B`; the checker stopped with an internal error. A parameter that only the return type mentions is refused too, and where the function is an argument of a call, the message is only that the call is \"not applicable\". After `g = pick`, without a declared type, a call of `g` is also refused with a message, but if `g` is never called, the checker still crashes; walk runs such references.",
+     "effect": "message",
+     "seen": "compiled",
+     "where": [
+      {"file": "Functionals.scala", "in": ["instantiatedReference", "typedApplicationOfArg"]},
+      {"file": "TypeAnalyzer.scala", "in": ["pSubInner", "carriesOwnStaticParams"]},
+      {"file": "CoercionOracle.scala", "in": ["checkCoercion"]}
+     ],
+     "topics": ["error messages", "functions and closures", "inference"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The specification says how a generic function used as a value gets its static arguments",
+     "since": "A new paragraph says that a generic function named as a value, without written static arguments, takes them from the arrow type expected there. It is a static error if the parameter types of that arrow type leave a static parameter open, or if no arrow type is expected; before, the text said only that static arguments are inferred from the context of the call. The implementations do not follow it fully: the checker still accepts such a function where `Any` is expected, and walk runs references that the paragraph refuses.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "inference.tex", "in": ["The Static Arguments of a Call"]}, {"file": "changes.tex", "in": ["The contexts that give a call an expected type"]}],
+     "topics": ["inference", "functions and closures", "static parameters"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "32/F",
+   "title": "A sized function passed as a value",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["754a0f29d8"],
+   "subject": "Under walk a generic function passed as a value is instantiated at the arrow type that receives it",
+   "slug": "rung-generic-function-value",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:564",
+    "report": "explorations/compile-ladder/rung-generic-function-value/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:186", "explorations/compile-ladder/climb-batch-32/RECORD.md:496"]
+   },
+   "rows": [156, 165, 171, 758],
+   "decisions": [12, 48, 87],
+   "over": {"0416821881": 2, "3de571bac7": 1, "669b77d03d": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [
+     87,
+     4,
+     {"EvaluatorBase": 24, "leavesOpen": 18, "unifyArgument": 17, "instanceReceivedAt": 17, "domainTypes": 7, "inferByUnification": 5, "inferWithCoercionOrFail": 3}
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrConstructor.java": [65, 1, {"GenericFunctionOrConstructor": 28, "type": 19, "instanceAt": 10, "receivedAt": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGenericArrow.java": [38, 0, {"FTypeGenericArrow": 12, "excludesOther": 8, "Source": 5, "subtypeOf": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java": [17, 11, {"Fcn": 18, "received": 6, "type": 3}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [27, 0, {"type": 16, "OverloadedFunction": 11}],
+    "Specification/appendices/changes.tex": [13, 1, {"The contexts that give a call an expected type": 14}],
+    "Specification/basic/inference.tex": [5, 2, {"The Static Arguments of a Call": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BaseEnv.java": [4, 2, {"assignValue": 3, "putVariable": 3}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java": [1, 0, {"buildEnvFromParams": 1}]
+   },
+   "tests": [
+    "GenericFunctionAsValueWalk",
+    "GenericFunctionAssignedWalk",
+    "GenericFunctionRowLiftWalk",
+    "XXXGenericFunctionAtTypeParameterWalk",
+    "XXXGenericFunctionTopLevelVariableWalk",
+    "XXXLocalGenericFunctionWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk passes a generic function to an arrow-typed parameter or variable",
+     "since": "With `half[\\nat n\\](x: Vector[\\RR64,n\\]): Vector[\\RR64,n\\]`, a parameter `f: Vector[\\RR64,3\\] -> Vector[\\RR64,3\\]` now takes plain `half`, and walk sets `n` to 3 from that type; before, the call stopped with an error, and only `half[\\3\\]` could be passed. Parameters of constructors, local variables declared with an arrow type and assignments to variables of arrow type now fix the static arguments in the same way. An immutable top-level variable, or an arrow type that does not fix every static parameter, leaves the function generic, and each application then tries to infer them from its arguments; a generic function declared inside another function still fails.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["functions and closures", "static parameters", "inference"],
+     "rows": [156],
+     "earlier": [],
+     "where": [
+      {"file": "Fcn.java", "in": ["received", "type"]},
+      {"file": "GenericFunctionOrConstructor.java", "in": ["type", "instanceAt", "receivedAt"]},
+      {"file": "EvaluatorBase.java", "in": ["instanceReceivedAt", "leavesOpen"]},
+      {"file": "FTypeGenericArrow.java", "in": ["subtypeOf"]}
+     ]
+    },
+    {
+     "short": "walk infers a generic callee's static arguments despite a generic function argument",
+     "since": "For `rows[\\nat r, nat c\\](f: Vector[\\RR64,c\\] -> Vector[\\RR64,c\\], m: Matrix[\\RR64,r,c\\])` and a function `half` that is generic in its vector's size, walk now runs `rows(half, m)`: it takes `r` and `c` from `m`, and then the size for `half` from `c`. Before, the call stopped with the error that `half` \"has no type information\". Still refused is a generic function passed to `f: T -> T` where `T` is a type parameter of the callee that only the run-time type of another argument's value fixes; there the static argument must be written, as in `half[\\3\\]`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "static parameters", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["unifyArgument", "inferByUnification", "inferWithCoercionOrFail"]}]
+    },
+    {
+     "short": "walk passes an overloaded function where only a generic declaration fits the arrow type",
+     "since": "An overloaded name now fits a parameter or variable of arrow type if one of its declarations with static parameters fits; before, only its declarations without static parameters counted. The value stays the whole overloaded function, and each application chooses a declaration by its arguments. If such a name is passed to a function that is itself overloaded, that call may now run another declaration than before.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "functions and closures", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["type"]}]
+    },
+    {
+     "short": "Specification says where walk instantiates a generic function used as a value",
+     "since": "The chapter on inference and the appendix of changes now say that the interpreter fixes the static arguments of such a function by the arrow type of the parameter, typed local variable or assigned variable that receives it, but not of an immutable top-level variable. Before, the chapter said that this happens at the function's first application, and the appendix that the interpreter is unchanged. For the references that the checker refuses and walk runs, where no arrow type fixes the static arguments, both now say that each application fixes them.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "functions and closures"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "32/C",
+       "how": "replaces",
+       "words": "Two sentences of the specification that rung C wrote, and that say what the interpreter does with a reference to a generic function, are corrected in F's commit"
+      }
+     ],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "32/B",
+   "title": "A table written as a literal at the top level",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["d583335122"],
+   "subject": "Under walk a top-level array literal with a declared type is built into an array",
+   "slug": "rung-toplevel-array-literal",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:587",
+    "report": "explorations/compile-ladder/rung-toplevel-array-literal/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:198", "explorations/compile-ladder/climb-batch-32/RECORD.md:502"]
+   },
+   "rows": [49, 104, 142],
+   "decisions": [87, 173],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [53, 24, {"libraryArray": 28, "forLValue": 26, "LHSEvaluator": 12, "topLevelArray": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [9, 2, {"forVarDecl3": 7, "forVarDecl4": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/LazilyEvaluatedCell.java": [7, 0, {"getValueNull": 4}]
+   },
+   "tests": [
+    "ObjectFieldArrayLiteral",
+    "TopLevelArrayLiteral",
+    "TopLevelArrayLiteralElement",
+    "TopLevelArrayLiteralSize",
+    "XXXArrayLiteralAssigned",
+    "XXXArrayLiteralLocalVar",
+    "XXXBlockArrayLiteralSize",
+    "XXXTopLevelVarForwardRead"
+   ],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "walk builds a top-level array literal with a declared array type",
+     "since": "Under walk, `shp: ZZ32[3] = [27 16 27]` at top level, immutable or `var`, or as an object's field, is now an array, and a wrong size or element type is refused at load; before, even a correct one failed with a type mismatch against a tuple. A literal without a declared type is still bound as a tuple, and in a block a wrong size is still not refused and a literal assigned to a variable is still not built.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "variables"],
+     "rows": [142],
+     "earlier": [],
+     "where": [
+      {"file": "LazilyEvaluatedCell.java", "in": ["getValueNull"]},
+      {"file": "BuildEnvironments.java", "in": ["forVarDecl4"]},
+      {"file": "LHSEvaluator.java", "in": ["topLevelArray", "libraryArray"]},
+      {"file": "TopLevelArrayLiteral", "in": []}
+     ]
+    },
+    {
+     "short": "walk converts an early-read top-level `var` to its declared type",
+     "since": "Under walk, when another top-level initializer reads a typed `var` declared further down, it now gets the value at the declared type, for example an RR64 for `var x: RR64 = 1`, or an array for an array literal. Before, it got the initializer's value without that conversion.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["variables", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "BuildEnvironments.java", "in": ["forVarDecl3"]}, {"file": "LazilyEvaluatedCell.java", "in": ["getValueNull"]}]
+    },
+    {
+     "short": "In walk, one method builds typed array literals for blocks and top level",
+     "since": "`LHSEvaluator.libraryArray` now makes the library array for an array literal with a declared array type, in a block and at top level alike. Before, this code stood inside `forLValue`, which binds a block's variables, and nothing else could call it. It moved unchanged, so a literal in a block behaves as before.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "LHSEvaluator.java", "in": ["libraryArray", "forLValue"]}],
+     "topics": ["arrays"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "32/N",
+   "title": "A numeral beside a value, 1.0 s",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["b190b8eb25"],
+   "subject": "A numeral at a call goes to the most specific declaration that takes it, on both paths",
+   "slug": "rung-numeral-most-specific",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:609",
+    "report": "explorations/compile-ladder/rung-numeral-most-specific/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:175", "explorations/compile-ladder/climb-batch-32/RECORD.md:482"]
+   },
+   "rows": [390, 966, 973, 975, 976, 989],
+   "decisions": [12, 46, 49, 59, 148, 165, 168, 173, 174],
+   "over": {"3de571bac7": 14, "8dc1a74d97": 5, "f36a651243": 2, "b628871a26": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     113,
+     20,
+     {
+      "belowByNumerals": 56,
+      "OverloadedFunction": 33,
+      "bestMatchForNumerals": 21,
+      "applyInnerPossiblyGeneric": 8,
+      "bestMatch": 8,
+      "atDefaultType": 4,
+      "bestMatchWithCoercion": 3
+     }
+    ],
+    "Specification/appendices/changes.tex": [
+     54,
+     24,
+     {
+      "The numeral types, their conversion and their default": 51,
+      "The type of an integer numeral": 21,
+      "The inference of a call's static arguments": 4,
+      "Overloading with static parameters": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     64,
+     7,
+     {
+      "typedApplicationOfChecked": 22,
+      "numeralAttempt": 22,
+      "Functionals": 8,
+      "numeralTie": 5,
+      "atDefaultType": 4,
+      "onlyNumerals": 4,
+      "open": 4,
+      "declared": 1,
+      "resolved": 1
+     }
+    ],
+    "Specification/basic/conversions-coercions.tex": [42, 8, {"Principles of Coercion": 36, "Coercion Resolution": 14}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [30, 8, {"rangeKey": 21, "Numerals": 12, "ownCoercionFrom": 5}],
+    "Specification/basic/inference.tex": [5, 1, {"A Numeral Whose Conversions Tie": 3, "The Static Arguments of a Call": 3}],
+    "Library/FortressLibrary.fsi": [1, 0, {"Equality": 1}],
+    "Library/FortressLibrary.fss": [1, 0, {"Equality": 1}]
+   },
+   "tests": [
+    "NotEqualNumeral",
+    "NumeralEqualsNumberWalk",
+    "NumeralMostSpecificCompiled",
+    "NumeralMostSpecificWalk",
+    "NumeralTieDefaultCompiled",
+    "XXXNotEqualNumeral",
+    "XXXNumeralBesideAnyWalk",
+    "XXXNumeralBesideTypeParameterWalk",
+    "XXXNumeralEqualsNumberWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "A numeral at a call goes to a more specific declaration taking it",
+     "since": "With `k(x: Any)` and `k(x: NN32)`, `k(5)` now runs the `NN32` one; walk ran the `Any` one and compiled code died with `NoSuchMethodError`. So under walk, for a zero `u: NN32`, `u = 0` is now true (compiled code already said so) and `case u of 0` matches. One gap remains, on both paths: `g(5)` still runs a generic `g[\\T\\](x: T)` beside `g(x: NN32)`. And one is new with this change: walk answers `a = 0` with true for `a: Any` that holds a zero `NN32`, where the specification says false.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["numerals", "overloading and dispatch", "coercion"],
+     "rows": [973, 975, 976],
+     "earlier": [{"unit": "", "how": "replaces", "words": "the revival's own text read a numeral so until this change"}],
+     "where": [
+      {"file": "Functionals.scala", "in": ["numeralAttempt", "typedApplicationOfChecked"]},
+      {"file": "OverloadedFunction.java", "in": ["belowByNumerals", "bestMatchForNumerals"]},
+      {"file": "conversions-coercions.tex", "in": []},
+      {"file": "changes.tex", "in": []}
+     ]
+    },
+    {
+     "short": "The one library's `Equality` declares `=/=`, so `u =/= 0` follows `=`",
+     "since": "A type extending `Equality` now has `opr =/=(self, other:T)`, defined as `NOT (self = other)`. Under walk `u =/= 0` is now `false` for a zero `u` of `NN32` or `NN64`, where it was `true`; the compiler's prelude is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["operators", "numerals", "number types"],
+     "rows": [966],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressLibrary.fsi", "in": []}]
+    },
+    {
+     "short": "The checker settles more ambiguous numeral coercions by the numeral's default type",
+     "since": "With `mul(RR64, RR64)` and `mul(QQ, QQ)`, the call `mul(1.0, f)` with `f: RR32` now picks the `RR64` one; it was refused as an ambiguous coercion. The tied declarations may now differ at other arguments too, not only where the numeral stands.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "coercion", "overloading and dispatch"],
+     "rows": [989],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["numeralTie"]}, {"file": "inference.tex", "in": []}]
+    },
+    {
+     "short": "walk no longer reuses a numeral's cached dispatch for a negative constant",
+     "since": "For `z` of an unsigned type, `z < -1` was true under walk after `z < 1`: the cache of chosen declarations took the two constants for the same, and `-1` was wrapped to a large unsigned value. This struck only where a declaration was reached by converting the numeral; walk now keeps the two apart. It also no longer caches a choice that asked a program's own type for a coercion from a numeral, since that coercion's `where` clause may take one numeral and refuse another.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Numerals.java", "in": ["rangeKey", "ownCoercionFrom"]},
+      {"file": "OverloadedFunction.java", "in": ["applyInnerPossiblyGeneric", "bestMatch", "bestMatchWithCoercion"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "32/D",
+   "title": "The line that binds the hyperparameters",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["060f3ec096"],
+   "subject": "A top-level tuple binding compiles, each name typed by its element",
+   "slug": "rung-tuple-binding",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-32.md:639",
+    "report": "explorations/compile-ladder/rung-tuple-binding/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-32/RECORD.md:208", "explorations/compile-ladder/climb-batch-32/RECORD.md:508"]
+   },
+   "rows": [474, 988],
+   "decisions": [9, 87, 148, 173],
+   "over": {"42d51c474f": 3, "4d419c9e8c": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     91,
+     10,
+     {"forTupleVarDeclPrePass": 41, "addTopLevelVarBinding": 12, "generateVarDeclInnerClass": 11, "tupleVarDeclHolderClass": 9, "forVarDeclPrePass": 7, "isWildcard": 4}
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [18, 2, {"checkDecls": 20}]
+   },
+   "tests": [
+    "BlockEndsInTupleOfNumeralCompiledLink",
+    "LocalTupleBindingMixedTypesLink",
+    "TopLevelTupleBindingApi",
+    "TopLevelTupleBindingCompiled",
+    "TopLevelTupleBindingImport",
+    "TopLevelTupleBindingMixedRefused",
+    "TopLevelTupleBindingMixedTypes",
+    "TopLevelTupleBindingType",
+    "XXXBlockEndsInTupleOfNumeralCompiled",
+    "XXXInitializerCallReadsLaterMutableWalk",
+    "XXXLocalTupleBindingMixedTypes",
+    "XXXTopLevelTupleBindingMixedRefused",
+    "XXXTopLevelTupleBindingOnceWalk",
+    "XXXTopLevelTupleBindingType",
+    "XXXTopLevelVarByAssignExport",
+    "XXXTupleBindingIfBranchesCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path compiles top-level bindings of several names, like (a, b) = (16, 4)",
+     "since": "Such a binding outside any function now compiles and runs, also with a call on the right, `var` names, `_`, and names exported through an api; the right side is evaluated once, at the first read of any name. Before, compiling stopped with an internal error. A binding with declared types whose right side is an `if` with tuple branches still stops the code generator.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["variables", "tuples", "model program"],
+     "rows": [988],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forTupleVarDeclPrePass", "forVarDeclPrePass", "addTopLevelVarBinding", "generateVarDeclInnerClass"]},
+      {"file": "Decls.scala", "in": ["checkDecls"]}
+     ]
+    },
+    {
+     "short": "The checker gives each name in a top-level tuple binding its element's type",
+     "since": "After `(nHead, headDim) = (4, 4)` at top level, `z: String = headDim` is now refused. Before, when the right side was written out as a tuple, the checker gave these names no type and accepted them anywhere; compiling then stopped later with an internal error. Local tuple bindings are not changed.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["variables", "tuples", "inference"],
+     "rows": [474],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkDecls"]}]
+    },
+    {
+     "short": "The checker checks the declared type in a top-level binding like (a: String, b) = f()",
+     "since": "Where only some names of a top-level tuple binding declare a type and the right side is not written out as a tuple, for example a call, the declared types are now checked. With `two()` returning a tuple whose first element is a ZZ32, `(word: String, part) = two()` is refused. Before, the checker let `String` pass here, and the code generator then stopped on every such binding, right or wrong; a right side written out as a tuple was already checked, and a local tuple binding that mixes typed and untyped names is still not checked.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["variables", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkDecls"]}]
+    }
+   ]
+  }
+ ]
+}

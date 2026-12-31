@@ -1,0 +1,187 @@
+{
+ "batch": "repair",
+ "theme": {
+  "theme": "Two silent wrong results in compiled programs: lost writes to top-level variables, large numerals turned negative",
+  "aim": "It was to repair two places where the compiled path gave a wrong answer without any error: assignments to mutable variables at the top level, and numerals of exactly 32 or 64 bits. The material holds no plan text, so why it came at this point is not stated.",
+  "came": "On the compiled path, a top-level mutable variable now keeps what parallel loop bodies and blocks assign to it, and inside `atomic` it is read and written as part of the transaction. A numeral of exactly 32 or 64 bits keeps its value where the type can hold it, and otherwise fails as out of range when the program runs, as walk already did for ZZ32. An `atomic` that is the last expression of a block of `do ... also ... end` still does not work.",
+  "left": "An `atomic` as the last expression of a block of `do ... also ... end` still compiles to a class that the JVM refuses to verify.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "repair/R1",
+   "title": "A mutable variable at the top level goes through the transaction",
+   "kind": "own-fault",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["42d51c474f"],
+   "subject": "A top-level mutable variable is read and written inside the transaction on the compiled path",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"4d419c9e8c": 9},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [
+     105,
+     15,
+     {
+      "assignValue": 40,
+      "pushValue": 38,
+      "MutableStaticBinding": 10,
+      "MutableTaskVarCodeGen": 10,
+      "VarCodeGen": 9,
+      "isAMutableStaticBinding": 4,
+      "pushHandle": 4,
+      "assignHandle": 3,
+      "pushCell": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java": [
+     38,
+     38,
+     {
+      "TXCommit": 24,
+      "Transaction": 12,
+      "TXRead": 10,
+      "TXValidateHelperNestedTransaction": 10,
+      "TXValidateHelperTopLevelTransaction": 8,
+      "TXWrite": 4,
+      "TXAbort": 2,
+      "TXBegin": 2,
+      "AncestrialWrite": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     52,
+     12,
+     {
+      "generateVarDeclInnerClass": 22,
+      "addTopLevelVarBinding": 14,
+      "forComponent": 11,
+      "forVarDeclPrePass": 5,
+      "emitErasedClassFor": 4,
+      "taskConstructorDesc": 2,
+      "constructWithFreeVars": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java": [8, 8, {"startTransaction": 4, "endTransaction": 4, "cleanupTransaction": 2, "getCurrentTransaction": 2, "getCurrentTask": 2, "setTask": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/MutableFValue.java": [10, 4, {"make": 6, "MutableFValue": 2, "getValue": 2, "setValue": 2, "toString": 2}]
+   },
+   "tests": ["AtomicTopLevelObjectVar", "AtomicTopLevelVar", "MutableTopLevelVarInLoop"],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Compiled code keeps writes to top-level variables made in `for` or `do ... also`",
+     "since": "With `var n: ZZ32 = 0` at the top level of a component, an assignment such as `n := 5` inside a `for` body or inside one of the parallel blocks of `do ... also ... end` now changes `n` on the compiled path. Before, the write was lost, even with one thread.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["variables", "atomic and tasks"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "mends",
+       "words": "Rung 3 emitted a bare GETSTATIC/PUTSTATIC on a non-final field, so a variable declared at the top level of a component was outside the transaction"
+      }
+     ],
+     "where": [
+      {"file": "VarCodeGen.java", "in": ["MutableTaskVarCodeGen", "isAMutableStaticBinding", "pushHandle"]},
+      {"file": "CodeGen.java", "in": ["taskConstructorDesc", "constructWithFreeVars", "emitErasedClassFor"]}
+     ]
+    },
+    {
+     "short": "Compiled `atomic` now includes reads and writes of top-level mutable variables",
+     "since": "With `var n: ZZ32 = 0` at the top level, `atomic do n := n + 1 end` in a function body or a loop body now reads and writes `n` inside the transaction on the compiled path, as local mutable variables already did. Before, the access went past the transaction, so parallel tasks could lose each other's updates. An `atomic` that is the last expression of a block of `do ... also ... end` still gives a class that the JVM refuses to verify, as before.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "variables"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "mends",
+       "words": "Rung 3 emitted a bare GETSTATIC/PUTSTATIC on a non-final field, so a variable declared at the top level of a component was outside the transaction"
+      }
+     ],
+     "where": [
+      {"file": "VarCodeGen.java", "in": ["pushValue", "assignValue", "MutableStaticBinding", "pushCell"]},
+      {"file": "CodeGen.java", "in": ["generateVarDeclInnerClass", "addTopLevelVarBinding"]}
+     ]
+    },
+    {
+     "short": "Compiled `atomic` no longer overflows the stack on values without their own `asString`",
+     "since": "Before, each read or write of a local mutable variable inside `atomic` built a debug message containing the value, even with debugging off. For a value whose type has no `asString` of its own this could end in a StackOverflowError. The messages are now built only when the debug flag in the run time's source is on. Top-level variables did not fail this way before, because they did not yet go through the transaction.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Transaction.java", "in": ["TXRead", "TXWrite", "TXCommit", "TXValidateHelperTopLevelTransaction", "TXValidateHelperNestedTransaction"]},
+      {"file": "BaseTask.java", "in": ["getCurrentTransaction", "startTransaction", "endTransaction"]}
+     ]
+    },
+    {
+     "short": "The run-time cell for mutable variables now holds any Fortress value",
+     "since": "In the compiled run time, `MutableFValue`, the object that holds the value of a mutable variable, and the read and write sets of `Transaction` now take `fortress.AnyType.Any` instead of `FValue`. Top-level mutable variables now live in such an object too, and those of arrow or String type would otherwise fail JVM verification. Before, a top-level variable was kept directly in a static field of its own type.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "variables"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "MutableFValue.java", "in": ["make", "getValue", "setValue"]},
+      {"file": "Transaction.java", "in": ["TXRead", "TXWrite", "AncestrialWrite"]},
+      {"file": "CodeGen.java", "in": ["generateVarDeclInnerClass"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "repair/R2",
+   "title": "A numeral of exactly 32 or 64 bits keeps its value",
+   "kind": "own-fault",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["6a63980bb1"],
+   "subject": "An integer literal of bit length exactly 32 or 64 keeps its value in the code generator",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FIntLiteral.java": [12, 7, {"asNN64": 12, "asNN32": 6, "asZZ64": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [4, 3, {"forIntLiteralExpr": 7}],
+    "Library/CompilerLibrary.fss": [2, 2, {}]
+   },
+   "tests": ["IntLiteralWrapRepairR2", "Integer3", "Integer4", "IntegerChoose2"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled code keeps the value of numerals needing exactly 32 or 64 bits",
+     "since": "In compiled programs, a numeral from 2147483648 to 4294967295, or from 9223372036854775808 to 18446744073709551615, keeps its value where the type can hold it. Before, it was turned into a negative number: `x: ZZ64 = 4294967295` gave -1. The first group used as an NN32, and the second used as an NN64, came out right before too.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [317],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forIntLiteralExpr"]}, {"file": "FIntLiteral.java", "in": ["asNN64"]}]
+    },
+    {
+     "short": "Compiled programs refuse numerals just beyond ZZ32 or ZZ64 instead of wrapping them negative",
+     "since": "In compiled programs, `x: ZZ32 = 8000'0000_16` now fails as out of range when it runs, as walk always refused it; before, it silently became the negative number with those bits. This concerns numerals from 2147483648 to 4294967295 as a ZZ32, and from 9223372036854775808 to 18446744073709551615 as a ZZ64. The conversion of a numeral to NN32 now also refuses negative and too large values, and the one to NN64 negative values; NN64 refused too large ones before.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forIntLiteralExpr"]}, {"file": "FIntLiteral.java", "in": ["asNN32", "asNN64"]}]
+    }
+   ]
+  }
+ ]
+}

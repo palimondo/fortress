@@ -1,0 +1,370 @@
+{
+ "batch": "7R",
+ "theme": {
+  "theme": "The one library's ranges count with ZZ32 only, in the code and in the specification",
+  "aim": "The checker could not check most of the library's range code, because it was written for any integer type and the language cannot convert a numeral such as `1` into a type known only by a parameter's name. The head of the project decided on ZZ32 alone, as the prelude already had it, and it went before batch N so that a range such as `0#n` stays legal once a numeral gets a type of its own.",
+  "came": "Ranges in the one library, including those over pairs and triples, are built from ZZ32 values only; walk now stops at a range over ZZ64, NN32, NN64 or ZZ, and the specification calls such a range a static error. The checker's count for the one library fell from 940 to 627, and the checker no longer crashes there on a `case` that names no comparison operator. The range code is not free of errors: 9 remain in the api of RangeInternals, where there were 21.",
+  "left": "The numeral's own type and the inference rule were left to batch N, and still open were two known range faults (R-450, R-451) and a checker crash over the name `Character`, of the same kind as the one fixed here.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-7R.md", "record": "explorations/compile-ladder/climb-batch-7R/RECORD.md"},
+ "units": [
+  {
+   "unit": "7R/J",
+   "title": "The library's ranges over ZZ32 alone",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["3be1fecd7f"],
+   "subject": "The one library's scalar ranges are over ZZ32 alone, and the compiled checker's case asks for Contains in its world",
+   "slug": "rung-ranges-zz32",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7R.md:66",
+    "report": "explorations/compile-ladder/rung-ranges-zz32/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7R/RECORD.md:22"]
+   },
+   "rows": [358, 430, 450, 451, 452, 453],
+   "decisions": [],
+   "over": {"d6faad28ff": 22, "a7ced6764e": 11},
+   "files": {
+    "Library/RangeInternals.fss": [
+     595,
+     649,
+     {
+      "stride": 42,
+      "indexOf": 38,
+      "indices": 32,
+      "flip": 30,
+      "forward": 30,
+      "shiftLeft": 30,
+      "shiftRight": 30,
+      "CompactFullRange3D": 29,
+      "range1": 28,
+      "range2": 28,
+      "recombine": 26,
+      "fullScalarRange": 26,
+      "CompactFullRange2D": 25,
+      "indexValuePairs": 24,
+      "opr INTERSECTION(self, other": 22,
+      "left": 22,
+      "right": 22,
+      "every": 20,
+      "LeftRange3D": 20,
+      "RightRange3D": 20,
+      "combine2D": 19,
+      "ExtentScalarRange": 16,
+      "RightRange2D": 16,
+      "combine3D": 15,
+      "atMost": 14,
+      "imposeStride": 14,
+      "range3": 14,
+      "ExtentRange2D": 14,
+      "ExtentRange3D": 14,
+      "LeftRange2D": 14,
+      "generate": 14,
+      "loop": 14,
+      "OpenRange3D": 13,
+      "StridedFullRange2D": 13,
+      "Just": 12,
+      "truncL": 12,
+      "opr IN(n": 12,
+      "extent": 12,
+      "asString": 12,
+      "emptyScalarRange": 10
+     }
+    ],
+    "Library/RangeInternals.fsi": [
+     467,
+     499,
+     {
+      "recombine": 57,
+      "stride": 44,
+      "range2": 35,
+      "flip": 30,
+      "forward": 30,
+      "range1": 28,
+      "combine3D": 28,
+      "right": 28,
+      "combine2D": 24,
+      "left": 24,
+      "shiftRight": 23,
+      "range3": 22,
+      "check": 18,
+      "every": 18,
+      "indices": 18,
+      "opr CAP(self, other": 16,
+      "loop": 16,
+      "atMost": 14,
+      "imposeStride": 14,
+      "indexOf": 14,
+      "opr IN(n": 12,
+      "extent": 12,
+      "indexValuePairs": 12,
+      "bounds": 11,
+      "truncL": 10,
+      "nonemptyUpwardIntersectionWithPoint": 10,
+      "FullScalarRange": 10,
+      "ActualRange3D": 9,
+      "FullRange3D": 9,
+      "StridedFullRange3D": 9,
+      "intersectWithExtent": 8,
+      "ExtentScalarRange": 8,
+      "shiftLeft": 8,
+      "LeftScalarRange": 8,
+      "RightScalarRange": 8,
+      "lower": 8,
+      "upper": 8,
+      "generate": 8,
+      "ActualRange2D": 7,
+      "Range3D": 7
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     52,
+     51,
+     {
+      "opr :": 15,
+      "bounds": 6,
+      "zeroIndices": 6,
+      "sized3Range": 6,
+      "opr (x": 6,
+      "opr (t": 4,
+      "opr (l": 4,
+      "opr #(lo": 4,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral\\]": 3,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral, K extends AnyIntegral\\](xyz": 3,
+      "opr #(xyz": 3,
+      "Range": 2,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral, K extends AnyIntegral\\]": 2,
+      "bounded1Range": 2,
+      "bounded3Range": 2,
+      "opr (p": 2,
+      "left2Range": 2,
+      "left3Range": 2,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral\\](xy": 2,
+      "opr #(xy": 2,
+      "opr #[\\I extends AnyIntegral\\](lo": 1,
+      "opr #[\\I extends AnyIntegral\\](x": 1,
+      "opr #(x": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     31,
+     30,
+     {
+      "opr :": 11,
+      "opr (x": 6,
+      "opr (t": 4,
+      "opr (l": 4,
+      "opr #(lo": 4,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral, K extends AnyIntegral\\]": 3,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral\\]": 2,
+      "opr (p": 2,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral, K extends AnyIntegral\\](xyz": 2,
+      "opr #(xyz": 2,
+      "opr #[\\I extends AnyIntegral\\](lo": 1,
+      "opr #[\\I extends AnyIntegral\\](x": 1,
+      "opr #[\\I extends AnyIntegral, J extends AnyIntegral\\](xy": 1,
+      "opr #(x": 1,
+      "opr #(xy": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [10, 7, {"checkCaseClause": 9, "isContainsSubtype": 7}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Types.java": [8, 0, {"isContainsType": 5, "Types": 3}],
+    "Library/Random.fsi": [3, 3, {"randomR": 2, "randomManyR": 2, "UniformDistribution": 2}],
+    "Library/Random.fss": [3, 3, {"randomR": 2, "randomManyR": 2, "UniformDistribution": 2}]
+   },
+   "tests": [
+    "RangeInRungJLink",
+    "RangePrototype",
+    "RangeSizeRungO",
+    "RangeZZ32RungJ",
+    "XXXRangeBoundsRungO",
+    "XXXRangeInRungJ",
+    "XXXRangeSizeZZ64RungO",
+    "XXXRangeWideRungJ",
+    "XXXSeqRangeTopRungO"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Ranges from #, : and :: in the one library are over ZZ32 only",
+     "since": "Under walk, a range over ZZ64, NN32, NN64 or ZZ now stops when it is built. Before, the first three could be built, and `(widen(1):widen(3)).size` over ZZ64 gave 3, while `big(1):big(3)` over ZZ already failed inside the library. Ranges over pairs and triples likewise take only tuples of ZZ32, while public traits such as Range[\\I\\] stay generic in their index type; the compiled path's own prelude ranges were already ZZ32 only.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["ranges", "number types", "arrays"],
+     "rows": [358, 452],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr :", "opr #(lo", "opr (x", "opr (l"]},
+      {"file": "RangeInternals.fss", "in": ["ExtentScalarRange", "fullScalarRange", "range1", "range2"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr :", "opr #(lo", "opr (l"]},
+      {"file": "RangeInternals.fsi", "in": []}
+     ]
+    },
+    {
+     "short": "RangeInternals' scalar and multi-dimensional range types take no integer type arguments",
+     "since": "Code now writes `FullScalarRange`, not `FullScalarRange[\\ZZ32\\]`, and Range2D, Range3D and their relatives likewise lose their integer parameters, while the public traits of FortressLibrary such as Range[\\I\\] keep theirs. The helper functions that build ranges also lose their unused leading arguments: `sized1Range(lo, ex)`, where it was `sized1Range(0, lo, ex)`. In Random, `randomR`, `randomManyR` and `UniformDistribution[\\T\\]` take the plain FullScalarRange, so the T of UniformDistribution is no longer tied to the range's integer type.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["ranges", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fsi", "in": ["range1", "range2", "combine2D", "combine3D"]},
+      {"file": "RangeInternals.fss", "in": ["combine2D", "combine3D", "ExtentScalarRange"]},
+      {"file": "Random.fsi", "in": ["randomR", "randomManyR", "UniformDistribution"]},
+      {"file": "Random.fss", "in": ["randomR", "randomManyR", "UniformDistribution"]}
+     ]
+    },
+    {
+     "short": "The one library's Range excludes String, as it already excluded Number",
+     "since": "Under walk, overloads of one operator on a range and on a String can stand together, because no type can be both. Some such overloads had passed before, but only because of how walk compared the bounds of generic declarations. The exclusion is written in the component FortressLibrary.fss and not in its api, as the one for Number was.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["Range"]}]
+    },
+    {
+     "short": "Against the one library, the checker no longer crashes on `case` without an operator",
+     "since": "For a `case` that names no comparison operator, such as `case x of 1 => ... end`, the checker asked for the trait GeneratorZZ32, which only the prelude declares, and crashed when it checked against the one library. It now compares with ∈ if the clause's guard has a trait type that extends Contains and the tested value has not, and with = otherwise. A guard whose type is a type variable or a union gets = even where the specification gives ∈.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["control", "ranges"],
+     "rows": [476],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["checkCaseClause", "isContainsSubtype"]}, {"file": "Types.java", "in": ["isContainsType"]}]
+    },
+    {
+     "short": "Compiled checker reports far fewer errors on the one library's range code",
+     "since": "The errors that the checker reports over the whole one library fall from 940 to 627, chiefly because the range code has no integer type parameter and no dummy `0 asif ZZ32` arguments any more. In a separate count over the apis, RangeInternals falls from 21 errors to 9; the 12 that went were refused overloads of the intersection operator CAP. The range code is not free of errors: the 9 left in that api are on IN, map, openRangeHelper, every and atMost.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["ranges", "static parameters", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["ExtentScalarRange", "fullScalarRange", "combine2D", "combine3D"]},
+      {"file": "RangeInternals.fsi", "in": ["opr CAP(self, other"]},
+      {"file": "FortressLibrary.fss", "in": ["opr :", "opr #(lo"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "7R/U",
+   "title": "The ranges in the specification",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["17c6052bb9"],
+   "subject": "The specification's ranges are over ZZ32, and its own ranges over wider integer types are respelled",
+   "slug": "rung-spec-ranges",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7R.md:145",
+    "report": "explorations/compile-ladder/rung-spec-ranges/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7R/RECORD.md:59"]
+   },
+   "rows": [450, 451, 452, 453],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     182,
+     2,
+     {"Examples and a property with ranges over wider integer types": 103, "The integer type of a range": 72, "Passages not yet revised": 7, "The number types": 2}
+    ],
+    "Specification/basic/expressions/ranges.tex": [29, 2, {"Ranges": 31}],
+    "Specification/advanced/parallelism-locality/defining-generators.tex": [17, 6, {"Using Overloading to Adapt Generators and Traversals": 16, "Use and Definition of Generators": 7}],
+    "Specification/basic-lib/basic-integers.tex": [10, 3, {"\\EXP{\\KWD{opr": 11, "Integers": 2}],
+    "Specification/basic/expressions/blocks.tex": [5, 0, {"Do Expressions": 5}]
+   },
+   "tests": [
+    "Expr.Do.mySum",
+    "FixedWidthOverflowRungB",
+    "Generators.GeneratorDefn",
+    "IntSemanticsRungB",
+    "IntSemanticsRungI",
+    "RangeSizeRungO",
+    "RangeZZ32RungJ",
+    "ResultBoundsRungB",
+    "XXXRangeBoundsRungO",
+    "XXXRangeEmptyHashRungO",
+    "XXXRangeInRungJ",
+    "XXXSeqHashBoundsRungO",
+    "XXXSeqMidpointRungO",
+    "XXXSeqRangeTopRungO",
+    "XXXShiftDeclRungI",
+    "XXXUnwrittenSumRungF"
+   ],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "The specification says explicit ranges are over ZZ32; other integer types are errors",
+     "since": "The ranges section now says that the components of an explicit range are ZZ32 values, that a numeral converts to ZZ32, and that a component of another integer type is a static error; before, it spoke of integer values and named no type. It also shows how a loop gets a wider counter, by widening each element: with `n: ZZ32`, `for i <- 0#n do j: ZZ64 = i; ... end`. Only the text changes here, and it leaves open whether a `nat` parameter may be a component of a range.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["ranges", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ranges.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification's examples that built ZZ64 ranges now use ZZ32 ranges",
+     "since": "`mySum` takes a ZZ32 and still sums into a ZZ64, and both `BlockedRange` generators in the chapter on defining generators are declared over ZZ32 instead of ZZ64. The sample generator also computes its midpoint as `lo + (hi - lo) DIV 2`, not as the floor of `(lo+hi)/2`.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["ranges", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Generators.GeneratorDefn", "in": []},
+      {"file": "Expr.Do.mySum", "in": []},
+      {"file": "defining-generators.tex", "in": []},
+      {"file": "blocks.tex", "in": []}
+     ]
+    },
+    {
+     "short": "The specification states ZZ's factorial property by recurrence, without a range",
+     "since": "The property is now `0! = 1` together with `(m+1)! = (m+1) m!` for `m >= 0`. It was `m! = PROD[k<-1:m] k`, a product over a range of ZZ values.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification promises an inferred common integer type for generic calls, not for ranges",
+     "since": "For a generic call over two different integer types, the specification still announces a rule, not yet written, that infers the narrowest type both coerce into; until then the call writes its static argument, as in `f[\\ZZ64\\](a, b)`. It announced the same for a range over two different integer types; that part is deleted, because a range's components are now ZZ32 values only. Only the text changes.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "ranges", "number types"],
+     "rows": [],
+     "earlier": [{"unit": "6/T", "how": "replaces", "words": "the callout of climb batch 6's rung T"}],
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+efff9ff1df",
+   "title": "Climb batch 7R: rows 481 and 482 gated as compiled expected failures, on the judge's ruling",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-28",
+   "commits": ["efff9ff1df"],
+   "subject": "Climb batch 7R: rows 481 and 482 gated as compiled expected failures, on the judge's ruling",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["RangeEqRungJLink", "XXXExtremumRungJ", "XXXRangeEqRungJ"],
+   "changes": null
+  }
+ ]
+}

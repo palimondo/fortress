@@ -1,0 +1,85 @@
+{
+ "batch": "15b",
+ "theme": {
+  "theme": "The checker's tree walker split into compilable methods, and local functions that call their siblings",
+  "aim": "It landed two small, finished checker changes outside a regular batch, at the curator's word. One was a speed patch from a probe of the checker; the other was the one-line repair of local functions that batch 15 had written but held back, because it lets the checker's error count run past its old stopping point and that run's time had to be measured first.",
+  "came": "The generated code that goes through a syntax tree is now eight methods instead of one too large for the JVM to compile to machine code; the sources here do not say how much time that saves. On the compiled path, a local function without a declared return type can now call another local function of its block. One that calls itself without a declared return type is still not accepted, but gets a 'reference cycle' error instead of a crash.",
+  "left": "A local function that calls itself still needs a declared return type on the compiled path.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-15.md", "record": "explorations/compile-ladder/climb-batch-15b/RECORD.md"},
+ "units": [
+  {
+   "unit": "15b/walker",
+   "title": "The generated tree walker split into short methods",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["a0205c1273"],
+   "subject": "The generated AST walker split in order into methods HotSpot compiles",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"8fe1daa8f6": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/astgen/ScalaAstGenerator.java": [30, 10, {"generateBody": 37, "ScalaAstGenerator": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/nodes/FortressAst.scala": [37, 1, {"walkCases1": 5, "walkCases2": 5, "walkCases3": 5, "walkCases4": 5, "walkCases5": 5, "walkCases6": 5, "walkCases0": 4, "walk": 2, "walkCases7": 2}]
+   },
+   "tests": ["WalkerJUTest"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The generated Scala syntax-tree walker is split into methods that HotSpot can compile",
+     "since": "The trait Walker in FortressAst.scala, which goes through a syntax tree and rebuilds it (not the interpreter walk), had all its cases in one method of 31,704 bytes of bytecode. HotSpot compiles no method over 8,000 bytes, so the JVM never turned it into machine code. ScalaAstGenerator now writes the same cases in the same order into eight methods, the largest 4,474 bytes; how much time this saves was not stated.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [{"file": "ScalaAstGenerator.java", "in": ["generateBody"]}, {"file": "FortressAst.scala", "in": ["walk", "walkCases0", "walkCases7"]}],
+     "topics": ["speed"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "15b/R-680",
+   "title": "A block's local functions, the line held in 15",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["e4dabaa0c9"],
+   "subject": "The compiled checker primes a block's local functions with the group in scope (row 680)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [1, 1, {"checkExprDecls": 2}]},
+   "tests": ["LocalFunctionSiblingCall", "LocalFunctionSiblingInLoop", "XXXLocalFunctionRecursiveUntypedReturn", "XXXLocalFunctionSiblingCall", "XXXLocalFunctionSiblingInLoop"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Compiled checker accepts an untyped local function that calls a sibling local function",
+     "since": "On the compiled path, a local function without a declared return type can call another local function of the same block, for example `f(x: ZZ32) = g(x)` beside `g(x: ZZ32): ZZ32 = x + 1`. Before, the checker inferred f's return type without the block's local functions in scope, and did not accept such a call.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "functions and closures", "names"],
+     "rows": [680],
+     "earlier": [{"unit": "15/C", "how": "finishes", "words": "It is climb batch 15 rung C's line, held by e75bb538b for the count stage's time"}],
+     "where": [{"file": "Decls.scala", "in": ["checkExprDecls"]}]
+    },
+    {
+     "short": "Compiled checker reports 'reference cycle' for a recursive untyped local function",
+     "since": "A local function that calls itself and declares no return type is now refused by the checker with 'reference cycle'. Before, the compiled path crashed on it; such a function is still not accepted.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["inference", "error messages", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Decls.scala", "in": ["checkExprDecls"]}, {"file": "XXXLocalFunctionRecursiveUntypedReturn", "in": []}]
+    }
+   ]
+  }
+ ]
+}

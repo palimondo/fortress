@@ -1,0 +1,249 @@
+{
+ "batch": "20",
+ "theme": {
+  "theme": "Integer powers answer the integer's own type; the one library's array code passes the checker",
+  "aim": "To clear most of the errors the checker still found in the one library, so that the compiled path can take it over. The head of the project had just settled both matters: what an integer to a negative power gives, and that unused size parameters leave the vector and matrix operators in the library's interface files.",
+  "came": "The checker's errors fell from 31 to 5 over the whole library, and from 28 to 3 in its main component, FortressLibrary; both rungs landed. Under walk, 2^(-1) now raises IntegerOverflow and 0^(-1) DivisionByZero instead of giving a float, so a fraction needs a base such as 2.0. The array code passes mostly through casts checked at run time; the checker itself did not change.",
+  "left": "Five errors stayed: the 43 traits and objects whose interface and code still differ (reported as one error), two at BIG MIN, one in List.fss, and one in FortressLibrary that waits on a decision.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-20.md",
+  "record": "explorations/compile-ladder/climb-batch-20/RECORD.md",
+  "review": "explorations/reviews/batch-20-review.md"
+ },
+ "units": [
+  {
+   "unit": "20/I",
+   "title": "The integer power answers its own type",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-20",
+   "commits": ["5ad4a9957d"],
+   "subject": "Every integer power answers its base's own type, and a negative power raises where the result is no integer",
+   "slug": "rung-integer-power",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-20.md:96",
+    "report": "explorations/compile-ladder/rung-integer-power/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-20/RECORD.md:68", "explorations/compile-ladder/climb-batch-20/RECORD.md:209"]
+   },
+   "rows": [438, 441, 445, 523, 685, 747],
+   "decisions": [26, 73, 76, 80, 124, 153],
+   "over": {"9d2e4c8563": 9},
+   "files": {
+    "Specification/appendices/changes.tex": [46, 4, {"The integer trait": 36, "\\EXP{\\KWD{opr": 12, "Passages not yet revised": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java": [34, 2, {"powCount": 14, "negativePow": 7, "Int": 6, "divisionByZero": 5, "applyMethod": 4}],
+    "Library/FortressLibrary.fss": [16, 14, {"opr ^(self, b": 18, "opr ^(self, other": 10, "fail": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/BigNum.java": [23, 5, {"pow": 14, "f": 8, "BigNum": 4, "applyMethod": 2}],
+    "Library/FortressLibrary.fsi": [9, 8, {"opr ^(self, b": 13, "opr ^(self, other": 4}],
+    "Specification/basic-lib/basic-integers.tex": [14, 1, {"\\EXP{\\KWD{opr": 9, "Integers": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [11, 2, {"negativePow": 6, "applyMethod": 4, "UnsignedLong": 3}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [4, 4, {"opr ^(self, b": 8}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [4, 4, {"opr ^(self, b": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/IntLiteral.java": [2, 6, {"f": 6, "applyMethod": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Long.java": [2, 2, {"applyMethod": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [2, 2, {"applyMethod": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java": [1, 0, {"WellKnownNames": 1}]
+   },
+   "tests": [
+    "BiCGSTAB",
+    "BiCGSTAB2",
+    "IntegerPowerContractCompiledLink",
+    "IntegerPowerContractWalk",
+    "QQPowerExponent",
+    "XXXIntegerPowerContractCompiled",
+    "XXXQQPowerExponent",
+    "compoundArray",
+    "npbft",
+    "realArith",
+    "simpleExp"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk raises on an integer to a negative power, except bases 1 and -1",
+     "since": "Under walk, `2^(-1)` now raises IntegerOverflow and `0^(-1)` raises DivisionByZero, where they gave 0.5 and Infinity; `1^(-1)` is 1 and, for signed bases, `(-1)^(-1)` is -1, as integers. A fraction needs a float or rational base, as in `2.0^(-1)`; the compiled path's own library is unchanged and still answers 0 for `2^(-1)`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [438],
+     "earlier": [],
+     "where": [
+      {"file": "Int.java", "in": ["negativePow", "applyMethod", "divisionByZero"]},
+      {"file": "BigNum.java", "in": ["pow"]},
+      {"file": "UnsignedLong.java", "in": ["negativePow", "applyMethod"]},
+      {"file": "NN32.java", "in": ["applyMethod"]}
+     ]
+    },
+    {
+     "short": "walk accepts a ZZ exponent in powers of integers and rationals",
+     "since": "Under walk, `(1/2)^(big(3))`, whose exponent is a ZZ, now runs; it stopped with \"Value 3 might not fit in ZZ64\", since the integer powers beneath it refused every ZZ exponent, however small. An exponent beyond 64 bits gives a result only for the integer bases 0, 1 and -1 (0 raises DivisionByZero if the exponent is negative), and any other integer base raises IntegerOverflow. Powers of RR64 are not touched.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "Int.java", "in": ["powCount"]},
+      {"file": "FortressLibrary.fss", "in": []},
+      {"file": "BigNum.java", "in": ["applyMethod", "pow"]},
+      {"file": "IntLiteral.java", "in": ["applyMethod"]}
+     ],
+     "topics": ["number types", "natives"],
+     "rows": [445],
+     "earlier": [{"unit": "", "how": "finishes", "words": "Left: `QQ`'s power (R-438, R-445)."}]
+    },
+    {
+     "short": "walk no longer cuts the exponent of a ZZ power to 32 bits",
+     "since": "Under walk, a ZZ or numeral base used only the low 32 bits of its exponent: with `n: ZZ64 = 4294967296`, `big(2)^n` gave 1. Now an exponent above 2147483647 gives the exact power for the bases 0, 1 and -1 and raises IntegerOverflow for any other base. A power whose result is too large for Java's BigInteger raises IntegerOverflow too.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "BigNum.java", "in": ["pow", "f"]}, {"file": "IntLiteral.java", "in": ["f"]}],
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "the one library types each integer power as its base's type, not RR64",
+     "since": "Every integer `^` of the one library is now declared to answer its base's type, and the checker accepts the library's rational power, `strToFloat` and `strToInt`, which it refused. `strToInt` also needed its call of `fail` written as `fail[\\ZZ32\\]`, because the checker still cannot infer that static argument there. In the apis, the powers of MultiplicativeRing, RR64 and QQ now take an exponent of any integer type, as the library's code already did; compiled programs still use the prelude.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": []},
+      {"file": "FortressLibrary.fsi", "in": []},
+      {"file": "FortressBuiltin.fss", "in": []},
+      {"file": "FortressBuiltin.fsi", "in": []}
+     ],
+     "topics": ["number types", "operators", "apis and linking"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "the specification now says what an integer to a negative power gives",
+     "since": "The chapter on integers now gives exact results for bases 1 and -1, DivisionByZero for base 0 and IntegerOverflow for any other base; before, it said the chapter did not give this case. The appendix of changes records the decision and that the compiled path's library does not follow it.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "basic-integers.tex", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "The result of an integer raised to a negative power is not yet given"}]
+    }
+   ]
+  },
+  {
+   "unit": "20/A",
+   "title": "The array sites by the library's own means",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-20",
+   "commits": ["e487cec2d3", "444f370184"],
+   "subject": "Boot note: the next check-in",
+   "slug": "rung-array-sites",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-20.md:137",
+    "report": "explorations/compile-ladder/rung-array-sites/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-20/RECORD.md:89", "explorations/compile-ladder/climb-batch-20/RECORD.md:261"]
+   },
+   "rows": [465, 678, 682, 683, 685],
+   "decisions": [27, 40, 85, 87, 124],
+   "over": {"749ec523e0": 18},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     31,
+     15,
+     {
+      "fill": 8,
+      "tabulate": 8,
+      "cast": 6,
+      "ivmap": 5,
+      "opr -(self)": 4,
+      "scale": 4,
+      "opr[_": 2,
+      "opr[i0": 2,
+      "array2": 2,
+      "N": 2,
+      "__builtinFactory1": 1,
+      "__immutableFactory1": 1,
+      "matrix": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     24,
+     17,
+     {
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p \\]": 7,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p \\]": 7,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 3,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 3,
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 2,
+      "fill": 2,
+      "tabulate": 2,
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 2,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 1,
+      "immutableArray": 1,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 1,
+      "array3": 1
+     }
+    ]
+   },
+   "tests": ["VectorMatrixCastsWalk", "XXXArray2SliceAtNonzeroBase", "XXXArray3SliceAtNonzeroBase"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "The checker accepts 19 bodies of the one library's vector and array code",
+     "since": "The checker refused these bodies because their value had a more general or differently sized array type than the one declared or needed: `+`, binary and unary `-` and `scale` of `Vector` and `Matrix`, `Vector`'s `pmul`, `Matrix`'s `rmul` and `lmul`, `vector(v)`, `tabulatedVector`, `matrix(v)`, three branches of the array factories, and taking a column `a[:,j]` or a row `a[i,:]`. Now `Vector` and `Matrix` declare `fill` and `tabulate` with their own type as result, and most of the other bodies go through the library's `cast`, which checks the type at run time. The checker itself is unchanged, and ten type errors elsewhere in the library remained.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "static parameters"],
+     "rows": [678],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["cast", "fill", "tabulate", "__builtinFactory1", "matrix"]},
+      {"file": "FortressLibrary.fsi", "in": ["fill", "tabulate"]},
+      {"file": "VectorMatrixCastsWalk", "in": []}
+     ]
+    },
+    {
+     "short": "17 vector and matrix operators in the library api drop their unused size parameters",
+     "since": "The api now has the component's headers for these operators: for example, `DOT` of two vectors takes only `nat n`, not also `nat m` and `nat p`, and the matrix-vector products take `nat n, nat m` without `nat p`. This removes 14 mismatches between api and component that the checker reported; it had not reported the other three, the vector `+` and the binary and unary `-`. Eight other declarations still have a size parameter that they don't use.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "arrays", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {
+       "file": "FortressLibrary.fsi",
+       "in": [
+        "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]",
+        "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]",
+        "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]",
+        "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]"
+       ]
+      }
+     ]
+    },
+    {
+     "short": "The library api declares array3(v) and no longer declares 2D or 3D immutableArray",
+     "since": "The api now matches the component on these: `array3(v)`, which the component already had, is declared, and `immutableArray(x,y)` and `immutableArray(x,y,z)`, which the component had only inside a comment, are commented out in the api too. With the operator headers this clears one of the checker's two export errors on the library; the other, with 44 entries, remains.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["array3", "immutableArray"]}]
+    },
+    {
+     "short": "walk raises CastError for arithmetic on user-written vectors whose `replica` gives plain arrays",
+     "since": "This concerns only a program's own type that extends `Vector` or `Matrix` and whose `replica`, the method that makes the array for a result, returns something that is no `Vector` or `Matrix`. Its inherited `+`, binary and unary `-` and `scale`, and `Vector`'s `pmul`, now raise `CastError`; before, `v+v` gave a plain array with the computed elements. The library's own vectors and matrices give the same values as before.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["cast", "ivmap", "opr -(self)", "scale"]}]
+    }
+   ]
+  }
+ ]
+}

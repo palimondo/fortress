@@ -1,0 +1,550 @@
+{
+ "batch": "13",
+ "theme": {
+  "theme": "The checker learns sizes and bounds the one library uses; the library's own declarations are repaired",
+  "aim": "It was to cut the checker's errors on the one library from 153 to about 79, and the older count on its api files from 1 to 0, so that the compiled path can take that library over. Answers already given or assumed by default on sizes, array bounds, tuple comparisons and generator sizes opened the way; beside that, walk was to refuse an `override` that overrides nothing.",
+  "came": "The errors fell from 153 to 105, not 79: arithmetic in sizes, sizes known only at run time, comparisons of pairs and triples, and `|g|` for every generator are in, and walk now refuses an `override` whose parameter types equal the inherited ones. The new bound on `Vector` and `Matrix`, worth about 24 errors, was built but taken back, because checking the library's overloads then took about 17 minutes. The older count stayed at 1: the api errors are gone, but it now shows the first error in the library's bodies.",
+  "left": "The checker's slowness on bounds over `Number` had to be fixed before the arrays' new bound could land, and `Array2` and `Array3` still did not pass the checker.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-13.md",
+  "record": "explorations/compile-ladder/climb-batch-13/RECORD.md",
+  "review": "explorations/reviews/batch-13-review.md"
+ },
+ "units": [
+  {
+   "unit": "13/N",
+   "title": "Arithmetic in a size",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["7fd8fddc86"],
+   "subject": "The compiled checker accepts arithmetic in a size and compares sizes by their written form once numerals are folded, the class loader computes a folded size, and a NatParam argument opens as its own size for the call",
+   "slug": "rung-size-expressions",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-13.md:142",
+    "report": "explorations/compile-ladder/rung-size-expressions/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-13/RECORD.md:116"]
+   },
+   "rows": [25, 307, 577, 636, 664],
+   "decisions": [],
+   "over": {"3f297441c3": 8, "8dc1a74d97": 4, "7ed2a83878": 1},
+   "files": {
+    "Specification/appendices/changes.tex": [131, 1, {"When two sizes are the same": 72, "The traits that extend a closed trait": 60}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [58, 6, {"whereSizes": 15, "pSubInner": 13, "TypeAnalyzer": 10, "opensSizes": 8, "openWhereSizes": 7, "pEqv": 5, "notEquivalent": 3, "comprisesClause": 3}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [53, 6, {"Formula": 24, "foldSize": 13, "sameSize": 6, "nDiffer": 6, "nEq": 3, "definitelyNotEqualNat": 2, "isOpenedSize": 2, "openedSizeName": 1}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [53, 2, {"foldSize": 20, "Naming": 14, "sizeOp": 12, "isSizeNumeral": 7, "makeTemplateSParams": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala": [24, 27, {"sizeOutOfRange": 19, "TypeWellFormedChecker": 9, "outOfRange": 7, "hasSizeArithmetic": 5, "uncomputed": 5, "walk": 4, "walkStaticArgs": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [44, 1, {"matches": 17, "processWhereClauses": 10, "Declared": 9, "ComprisesCheck": 6, "subtype": 2, "named": 1}],
+    "Specification/basic/trait-parameters.tex": [20, 3, {"Nat and Int Parameters": 18, "Static Parameters": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [17, 4, {"attempt": 7, "opened": 7, "bare": 4, "checkApplicableWithCoercion": 3}],
+    "Specification/basic/types-vals-vars.tex": [17, 0, {"Types": 17}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala": [12, 4, {"TypeHierarchyChecker": 16}],
+    "Specification/basic/traits.tex": [11, 2, {"Trait Declarations": 13}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala": [9, 1, {"extractNodeBindings": 10}],
+    "Specification/basic/expressions/constant.tex": [7, 1, {"Static Expressions": 8}],
+    "Library/FortressLibrary.fss": [3, 3, {"row": 4, "plane": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [2, 1, {"forIntBinaryOp": 3}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java": [2, 1, {"maybeBareVar": 3}],
+    "ProjectFortress/LibraryBuiltin/NatReflect.fsi": [1, 1, {"NatParam": 2}],
+    "ProjectFortress/LibraryBuiltin/NatReflect.fss": [1, 1, {"NatParam": 2}]
+   },
+   "tests": [
+    "NatArithBeyondRun",
+    "NatArithClass",
+    "NatArithSize",
+    "NatOpenChecker",
+    "NatOpenUnlistedExtender",
+    "NatOpenWalk",
+    "NatZeroArm",
+    "XXXNatArithChecker",
+    "XXXNatArithFormChecker",
+    "XXXNatArithInferChecker",
+    "XXXNatArithPowerWalk",
+    "XXXNatArithRangeChecker",
+    "XXXNatOpenKeepChecker",
+    "XXXNatOpenOverloadChecker",
+    "XXXNatOpenRun",
+    "XXXNatTwoParamArmChecker",
+    "XXXWhereBoundChecker"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Compiled checker accepts sums, differences, products and powers in a size",
+     "since": "`Box[\\2 + 1\\]` was refused as unsupported arithmetic; now numeral operations are computed and range-checked, and sizes are compared as written after that (`2 3` is `6`, `s0 s1` is not `s1 s0`), so the library's matrix storage sized `s0 s1` is accepted. No algebra is solved: passing an `IBox[\\i-1\\]` to `get[\\int i\\](b: IBox[\\i\\])` is refused unless the call writes `get[\\i-1\\]`, and powers above exponent 4096 of bases other than 0, 1, -1 are refused as out of range.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "TypeWellFormedChecker.scala", "in": ["sizeOutOfRange", "walkStaticArgs", "walk", "hasSizeArithmetic"]},
+      {"file": "Formula.scala", "in": ["foldSize", "nEq", "sameSize"]},
+      {"file": "TypeAnalyzer.scala", "in": ["pEqv"]},
+      {"file": "Naming.java", "in": ["sizeOp"]}
+     ]
+    },
+    {
+     "short": "Compiled checker accepts a NatParam where the library expects N[\\n\\]",
+     "since": "The library's `reflect` returns a `NatParam`, a size known only at run time; passed to `f[\\nat m\\](x: N[\\m\\])` it now binds `m` to its own size, because `trait NatParam comprises { N[\\n\\] } where [\\nat n\\]` is restored from a comment and the checker reads that clause. Before, the checker refused such calls, among them those in the library's array factories, and stopped as not implemented at a `nat` or `int` where-clause variable. Two such values count as two sizes, so a call that needs them equal is refused, as is an overload on `NatParam` beside one on `N[\\m\\]`; where-clause variables that are types are not covered, and no compiled program runs this yet, because the code generator does not compile a trait with a where-clause.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "where clauses", "exclusion and comprises"],
+     "rows": [664],
+     "earlier": [],
+     "where": [
+      {"file": "TypeAnalyzer.scala", "in": ["pSubInner", "whereSizes", "opensSizes", "openWhereSizes", "comprisesClause"]},
+      {"file": "KindEnv.scala", "in": ["extractNodeBindings"]},
+      {"file": "Functionals.scala", "in": ["checkApplicableWithCoercion"]},
+      {"file": "TypeHierarchyChecker.scala", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled path computes size arithmetic, so Box[\\2 + 1\\] and Box[\\3\\] are one class",
+     "since": "An operation on numerals is computed when the program is compiled, and `Box[\\k + 1\\]` in a generic with `nat k` is computed when the class is loaded with `k` known. Before, the checker refused such sizes, and the code generator behind it wrote the expression uncomputed into the class name. A size computed at load time is not checked against its `nat` or `int` range, so the compiled path can make a size that walk refuses.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Naming.java", "in": ["foldSize", "sizeOp"]},
+      {"file": "InstantiationMap.java", "in": ["maybeBareVar"]},
+      {"file": "NamingCzar.java", "in": ["forIntBinaryOp"]}
+     ]
+    },
+    {
+     "short": "Compiled checker no longer calls an N[\\0\\] typecase clause on N[\\b0\\] unreachable",
+     "since": "A static parameter or a size expression beside a numeral is now not known to differ from it, so `typecase N[\\b0\\] of N[\\0\\]` is accepted; before, a size name was taken to equal no numeral. Two different static parameters still count as different sizes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["typecase", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Formula.scala", "in": ["nDiffer", "definitelyNotEqualNat"]}, {"file": "TypeAnalyzer.scala", "in": ["pEqv"]}]
+    },
+    {
+     "short": "walk loads a trait whose comprises clause lists a where-clause size",
+     "since": "`trait NatParam comprises { N[\\n\\] } where [\\nat n\\]` now loads, and `value object N[\\nat m\\] extends NatParam` passes the check that only listed types extend the trait, because `N` counts as listed at every size. Before, walk stopped with \"Missing type n\", and the library had the clause only as a comment. This holds for `nat` and `int` where-clause variables; how walk binds the size of an argument at a call is unchanged.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["where clauses", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "BuildEnvironments.java", "in": ["processWhereClauses", "matches", "subtype", "named", "Declared"]},
+      {"file": "NatReflect.fss", "in": []},
+      {"file": "NatReflect.fsi", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled checker gets through the library's Array2; it still stops on Array3",
+     "since": "In the `asString` getters, the local function `row` of `Array2` and the local functions `row` and `plane` of `Array3` now declare `ZZ32` parameters; before, the missing types stopped the checker with an internal error on each of the two traits. The checker now reports three ordinary errors inside `Array2` that the stop had hidden, so `Array2` is not yet accepted whole. On `Array3` it now stops with a different internal error.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["row", "plane"]}]
+    },
+    {
+     "short": "Specification says when two sizes are identical and allows where-clause sizes in comprises",
+     "since": "Two `nat` or `int` arguments are identical when they are written alike after operations on numerals are computed, and a static parameter is not known to differ from a numeral; before, the text did not say when two size expressions are the same. A `comprises` clause may now list a type at a where-clause variable, as in `trait NatParam comprises { N[\\n\\] } where [\\nat n\\]`, and a `NatParam` passed to `f[\\nat m\\](x: N[\\m\\])` gives `m` its own size. Two notes that called non-type static parameters and static expressions unsupported now say what walk and the compiled path support.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["static parameters", "exclusion and comprises", "where clauses"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "widens the revival's own sentence at Specification/basic/traits.tex:238-240"}],
+     "where": [{"file": "types-vals-vars.tex", "in": []}, {"file": "traits.tex", "in": []}, {"file": "trait-parameters.tex", "in": []}, {"file": "constant.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "13/V",
+   "title": "Bound lists in the checker, then the arrays' bound",
+   "kind": "one-library",
+   "landed": "landed; the library half held, came in 13b",
+   "date": "2026-10-09",
+   "commits": ["7207e2719a"],
+   "subject": "The compiled checker keeps a type parameter's bound list when its overloading check reduces two declarations, so a bound list naming a closed trait no longer crashes it, and a tight juxtaposition of non-functions gets its expected type",
+   "slug": "rung-array-bound",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-13.md:180",
+    "report": "explorations/compile-ladder/rung-array-bound/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-13/RECORD.md:126"]
+   },
+   "rows": [437, 455, 577, 591, 660],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [19, 8, {"checkExprOperators": 27}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [14, 6, {"boundsSubstitution": 15, "declared": 5}],
+    "Specification/appendices/changes.tex": [12, 5, {"The contexts that give a call an expected type": 17}]
+   },
+   "tests": [
+    "ArrayElementAlgebra",
+    "InferTightJuxtContext",
+    "OverloadTwoBoundsClosedTrait",
+    "XXXCallerParamTwoBoundsClosedTrait",
+    "XXXCoerceTwoBoundsClosedTrait",
+    "XXXInferCallerTwoBoundsClosedTrait",
+    "XXXInferTightJuxtContext",
+    "XXXReturnRuleTwoBoundsClosedTrait"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker compares overloads whose bound lists name a closed trait without crashing",
+     "since": "With `trait K comprises {A, B, C}`, where the objects A and B also extend `R[\\A\\]` and `R[\\B\\]` and C does not extend R, the overloads `f[\\T extends {K, R[\\T\\]}\\](x: T, y: ZZ32)` and `f[\\T extends {K, R[\\T\\]}\\](x: T, y: String)` now compile and run; before, the checker died with a ClassCastException, but only where another bound excludes a member of the closed trait, as R excludes C here. Other uses of such bounds still fail: a generic function that passes its `x: T` on to another one with the same bounds still crashes the checker at another place, some other calls and a coercion are not accepted, and one valid overloading is now refused by the Return Type Rule. The one library's arrays keep the bound `T extends Number`: a second bound was tried and taken back, because checking the library's overloads then took about 17 minutes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "exclusion and comprises"],
+     "rows": [684],
+     "earlier": [],
+     "where": [{"file": "TypeSchemaAnalyzer.scala", "in": ["boundsSubstitution", "declared"]}]
+    },
+    {
+     "short": "The checker gives a tight juxtaposition of non-functions its expected type",
+     "since": "In `v: BoxV[\\ZZ64\\] = a(a)`, where `a` is not a function and `juxtaposition` is generic in the result's type, the declared type now fixes that type argument; before, it was inferred as Object and the program was refused. In a chain such as `a(a)(a)` that is taken pairwise from the left, only the outermost application gets the expected type, not the inner ones.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "operators"],
+     "rows": [660],
+     "earlier": [],
+     "where": [{"file": "Operators.scala", "in": ["checkExprOperators"]}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "13/O",
+   "title": "The orders of pairs and triples",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["9ba86f7da4"],
+   "subject": "The tuple orders bound each element by StandardPartialOrder, Comparison gains the lazy LEXICO, isLeftZero takes TotalComparison, and IntMap's objects define genComb",
+   "slug": "rung-tuple-orders",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-13.md:218",
+    "report": "explorations/compile-ladder/rung-tuple-orders/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-13/RECORD.md:96"]
+   },
+   "rows": [488, 558, 577, 582, 634, 665, 667, 668],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/IntMap.fss": [42, 0, {"genComb": 38, "mapThat": 2, "mapThis": 2}],
+    "Library/FortressLibrary.fss": [
+     27,
+     13,
+     {
+      "opr <": 7,
+      "opr >": 7,
+      "opr LEXICO(self, other": 3,
+      "opr <[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\]": 3,
+      "opr >[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\]": 3,
+      "isLeftZero": 2,
+      "opr <[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 2,
+      "opr >[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 2,
+      "opr CMP[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\]": 2,
+      "opr <[\\A,B\\](t1": 1,
+      "opr >[\\A,B\\](t1": 1,
+      "opr CMP[\\A,B\\](t1": 1,
+      "opr <[\\A,B,C\\](t1": 1,
+      "opr >[\\A,B,C\\](t1": 1,
+      "opr CMP[\\A,B,C\\](t1": 1,
+      "opr CMP[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     14,
+     11,
+     {
+      "opr <": 4,
+      "opr >": 4,
+      "opr LEXICO(self, other": 3,
+      "isLeftZero": 2,
+      "opr <[\\A,B\\](t1": 1,
+      "opr >[\\A,B\\](t1": 1,
+      "opr CMP[\\A,B\\](t1": 1,
+      "opr <[\\A,B,C\\](t1": 1,
+      "opr >[\\A,B,C\\](t1": 1,
+      "opr CMP[\\A,B,C\\](t1": 1,
+      "opr <[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 1,
+      "opr >[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 1,
+      "opr CMP[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\]\\](t1": 1,
+      "opr <[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\](t1": 1,
+      "opr >[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\](t1": 1,
+      "opr CMP[\\A extends StandardPartialOrder[\\A\\], B extends StandardPartialOrder[\\B\\], C extends StandardPartialOrder[\\C\\]\\](t1": 1
+     }
+    ],
+    "Library/Reflect.fss": [3, 2, {"members": 2, "instanceOf": 2}]
+   },
+   "tests": [
+    "ComparisonLazyLexico",
+    "IntMapCombine",
+    "IntMapSymdiffSingleton",
+    "LibraryMeetDeclarations",
+    "NumberOrderListDeclarations",
+    "TupleOrderBounds",
+    "TupleOrderMixedRefused",
+    "TupleOrderNestedRefused",
+    "TupleOrderUnitRefused"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "walk refuses to order pairs and triples whose element types don't extend StandardPartialOrder",
+     "since": "<, <=, >, >= and CMP on pairs and triples now ask that each element type extends StandardPartialOrder. ((1,2),3) < ((1,3),0) was true before and now stops with \"Failed to find any matching overload\", because the inner pair is a tuple and extends no trait. Also refused are tuples with () as an element, and two tuples that hold different kinds of number in the same place; = on tuples is unchanged.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr <", "opr >", "opr CMP[\\A,B\\](t1", "opr CMP[\\A,B,C\\](t1"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr <", "opr >", "opr CMP[\\A,B\\](t1", "opr CMP[\\A,B,C\\](t1"]}
+     ],
+     "topics": ["operators", "tuples", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk runs combine on IntMaps, which stopped on a missing method body",
+     "since": "IntMap's empty, one-entry and node objects now define the abstract genComb that combine calls. Before, a call to combine stopped with \"has neither body nor def\".",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "IntMap.fss", "in": ["genComb"]}],
+     "topics": ["collections"],
+     "rows": [667],
+     "earlier": []
+    },
+    {
+     "short": "walk orders tuples with a leading NaN: comparisons give false, CMP gives Unordered",
+     "since": "(0.0/0.0, 1) < (1.0, 1) is now false, and so are <=, > and >=, on pairs and on triples whose first elements compare as Unordered; CMP on such tuples gives Unordered. Before, walk stopped: on pairs the four operators ended in a match failure, and CMP and the operators on triples found no declaration of LEXICO that fits Unordered on the left.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr <", "opr >", "opr LEXICO(self, other"]}],
+     "topics": ["operators", "tuples", "number types"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "mends", "words": "R-558, closed, whose fix is why the unordered pair stops with a MatchFailure today"}]
+    },
+    {
+     "short": "LexicographicReduction.isLeftZero now answers true for LessThan and GreaterThan",
+     "since": "isLeftZero(LessThan) and isLeftZero(GreaterThan) were false, because an inherited declaration over TotalComparison was chosen before the object's own over Comparison; the object's own is now over TotalComparison too. EqualTo stays false, and isLeftZero(Unordered) is now refused. Nothing calls isLeftZero, so only a program that calls it itself sees this; the checker no longer refuses the object's two isLeftZero declarations as an invalid overloading.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["isLeftZero"]}, {"file": "FortressLibrary.fsi", "in": ["isLeftZero"]}],
+     "topics": ["generators and reductions", "overloading and dispatch"],
+     "rows": [582],
+     "earlier": []
+    },
+    {
+     "short": "LEXICO on a comparison result takes a function declared to return Comparison",
+     "since": "EqualTo LEXICO (fn (): Comparison => Unordered) now gives Unordered, and LessThan with the same function gives LessThan. Before, walk found no declaration and stopped: LessThan, EqualTo and GreaterThan took only a function that returns TotalComparison, and Unordered took no function at all.",
+     "effect": "new",
+     "seen": "walk",
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr LEXICO(self, other"]}, {"file": "FortressLibrary.fsi", "in": ["opr LEXICO(self, other"]}],
+     "topics": ["operators", "functions and closures"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The checker accepts the one library's order operators on pairs and triples",
+     "since": "The bodies of <, <=, >, >= and CMP on pairs and triples now type-check, because each element type is bounded by StandardPartialOrder. Before, the checker refused their element comparisons; the similar gap for ordering lists remains.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "operators", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr <", "opr >", "opr CMP[\\A,B\\](t1", "opr CMP[\\A,B,C\\](t1"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr <", "opr >"]}
+     ]
+    },
+    {
+     "short": "Reflection's members() of a type now builds a list, not a set",
+     "since": "The getter members() of an object or trait type in the Reflect library collects its (name, type, method) triples in a list, which removes no duplicates and does not sort. Before, it built a set, which compares its elements; since this change triples are ordered only if each element type extends StandardPartialOrder. The declared result is a Generator as before.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "Reflect.fss", "in": ["members"]}],
+     "topics": ["collections", "tuples"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "13/G",
+   "title": "A generator's size",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["8f90e1e8cc"],
+   "subject": "A generator's size is a counted default on Generator, the relational predicate is one reduction in the natural order, and Indexed's default index-value pairs are an object over the indexed value",
+   "slug": "rung-generator-size",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-13.md:252",
+    "report": "explorations/compile-ladder/rung-generator-size/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-13/RECORD.md:106"]
+   },
+   "rows": [425, 577, 629],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     34,
+     8,
+     {
+      "cond": 10,
+      "join": 10,
+      "seq": 4,
+      "opr |self|": 3,
+      "SimpleIndexValuePairs": 3,
+      "Generator": 2,
+      "opr[r": 2,
+      "generate": 2,
+      "indexValuePairs": 1,
+      "t": 1,
+      "g": 1,
+      "bounds": 1,
+      "indices": 1,
+      "opr[i": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [5, 0, {"Generator": 4, "opr |self|": 1}]
+   },
+   "tests": ["GeneratorSize", "IndexValuePairsDefault", "RangeSubscriptPositions", "RelationalPredicateTargets", "XXXIfClauseObjectWalk"],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk counts with |g| a generator that declares no size, by running it",
+     "since": "In the one library, `Generator` now declares `opr |self|` with a default that runs the generator and counts its elements. With `g = (0#9).filter(fn (x: ZZ32): Boolean => x > 4)`, `|g|` is 4; before, walk stopped because no declaration of `|_|` applied, as it did for an object that defines only `generate`. Lists, ranges, strings, arrays and other types with their own `|self|` keep it, and `Generator` gets no getter `size`. The default takes O(n) time, and a generator that can run only once is used up by it. The checker also stops refusing five places in this library that take `|x|` of a `Generator`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "collections"],
+     "rows": [629],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["Generator", "opr |self|"]},
+      {"file": "FortressLibrary.fsi", "in": ["Generator", "opr |self|"]},
+      {"file": "GeneratorSize", "in": []}
+     ]
+    },
+    {
+     "short": "RelationalPredicateCondition runs on filtered generators and on arrays not indexed from 0",
+     "since": "The one library's trait `RelationalPredicateCondition` is a condition that holds if a relation holds between all neighbouring elements of a target, for example that they increase. It now compares them in one pass, in the order in which the target generates them. Before, it read the target's `size` and the subscripts from 0, so walk stopped on a filtered generator and on an array indexed from 5; lists, ranges and array slices worked already. On a reversed value the answer can differ from before. The three reads of `size` on a `Generator`, which the checker refused here, are gone.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["cond", "join"]}, {"file": "RelationalPredicateTargets", "in": []}]
+    },
+    {
+     "short": "Default indexValuePairs[r] reads r as indices, not as positions from 0",
+     "since": "In the one library, the default getter `indexValuePairs` of `Indexed` gives the pairs (index, element) of a value `v`. With `pairs = v.indexValuePairs` and `v` indexed from 5 to 7, `pairs[6#2]` now selects the pairs at indices 6 and 7; before, the range counted positions from 0, so `6#2` was out of bounds. Where the indices start at 0, slices are as before. Types that declare their own `indexValuePairs`, such as `List`, do not use this default. The checker no longer refuses the default's body, which gave a `Generator` where an `Indexed` is declared.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "ranges", "collections"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["SimpleIndexValuePairs", "indexValuePairs", "opr[r"]}, {"file": "IndexValuePairsDefault", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "13/W",
+   "title": "Walk refuses an override that overrides nothing",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-09",
+   "commits": ["efd6bb2f2b"],
+   "subject": "Walk refuses at load an override at the inherited declaration's own parameter types and checks the override of a generic trait, object or object expression at its declaration, and a where clause's bound bounds its own static parameter alone",
+   "slug": "rung-walk-override",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-13.md:284",
+    "report": "explorations/compile-ladder/rung-walk-override/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-13/RECORD.md:136"]
+   },
+   "rows": [614, 615, 650, 653, 665, 666, 667, 668, 669, 670],
+   "decisions": [],
+   "over": {"fdd377ead9": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [
+     93,
+     4,
+     {"Constructor": 37, "sameParameterTypes": 15, "checkTypeOverrides": 14, "symbolicDomain": 12, "boundsUnread": 10, "checkOverrides": 5, "finishInitializing": 4}
+    ],
+    "Specification/appendices/changes.tex": [36, 3, {"Traits with comprises clauses read at the level of values": 39}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [21, 5, {"BuildEnvironments": 11, "declaresOverride": 6, "checkGenericOverrides": 4, "forTraitDecl3": 3, "forObjectDecl3": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/SymbolicType.java": [11, 5, {"addExtend": 7, "SymbolicType": 5, "addExtends": 4}],
+    "Specification/basic/functions.tex": [4, 3, {"Abstract Function Declarations": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java": [1, 0, {"registerObjectExprs": 1}]
+   },
+   "tests": [
+    "OverrideAfterWhereBoundWalk",
+    "OverrideConditionalExtensionWalk",
+    "OverrideEqualTypesWalk",
+    "OverrideGenericInstanceEqualTypesWalk",
+    "OverrideNothingGenericObjectExpressionWalk",
+    "OverrideNothingGenericTraitWalk",
+    "OverrideNothingGenericWalk",
+    "OverrideObjectExpressionWhereBoundWalk",
+    "PairsRunRangesWalk",
+    "ReductionSimpleJoinAtAnyWalk",
+    "WhereBoundOverloadWalk",
+    "XXXOverrideNothingGenericTraitWalk",
+    "XXXOverrideNothingGenericWalk",
+    "XXXOverrideObjectExpressionOverParamWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk refuses at load an override with the inherited declaration's own parameter types",
+     "since": "With `trait A` declaring `f(x: ZZ32): String = \"A\"`, an `object B extends A` declaring `override f(x: ZZ32): String = \"B\"` is now refused as overriding nothing; before, it loaded and `B`'s method ran. The overriding method must now take a wider type than the inherited one in at least one parameter, the self parameter aside, and a narrower type in none. Methods with static parameters of their own are not checked, and a generic trait whose `override` is wider as declared is not refused where one instance, such as `G[\\Any\\]`, makes the two types equal.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["traits and objects", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "12/W", "how": "replaces", "words": "found that the landed reading departs from the traits chapter's letter, \"a strict subtype\""}],
+     "where": [{"file": "Constructor.java", "in": ["checkOverrides", "sameParameterTypes"]}]
+    },
+    {
+     "short": "walk refuses an override that overrides nothing in a generic trait or object",
+     "since": "With `trait A` declaring `f(x: ZZ32): String`, a `trait G[\\T\\] extends A` declaring `override f(x: String): String` is now refused at load, and so is such an `override` in a generic object or in an object expression inside a generic function. Before, walk checked only traits and objects without static parameters, and a generic trait only where such an object extended an instance of it. Methods with static parameters of their own are still not checked; in an object expression, or a declaration that extends a trait under a `where` clause, an `override` passes if an inherited method of its name has a different parameter type that mentions a static parameter; and generic declarations are still not checked for inherited abstract methods without a body.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "BuildEnvironments.java", "in": ["checkGenericOverrides", "forTraitDecl3", "forObjectDecl3", "declaresOverride"]},
+      {"file": "Constructor.java", "in": ["checkTypeOverrides", "checkOverrides", "boundsUnread", "symbolicDomain"]},
+      {"file": "ComponentWrapper.java", "in": ["registerObjectExprs"]}
+     ]
+    },
+    {
+     "short": "under walk, a where clause's bound no longer bounds other static parameters",
+     "since": "A `where` clause's bound on a static parameter that had no other bound now applies to that parameter alone. Before, walk also applied it to every unbounded static parameter in everything it loaded, which could change which overloaded declaration a call ran.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["where clauses", "overloading and dispatch", "static parameters"],
+     "rows": [692],
+     "earlier": [],
+     "where": [{"file": "SymbolicType.java", "in": ["addExtends", "addExtend"]}]
+    },
+    {
+     "short": "specification now says the compiled checker reads comprises clauses for abstract-method coverage",
+     "since": "A note on abstract function declarations, and the matching appendix entry, said that the compiled checker ignores `comprises` clauses when it checks that an object's methods cover inherited abstract ones. Both now say that it reads them: methods over all the types a trait lists cover an abstract method over that trait.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "mends", "words": "revival's text of 30~September 2026, ended:"}],
+     "where": [{"file": "functions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "batch": "22",
+ "theme": {
+  "theme": "The checker's last five errors on the one library are cleared, mostly in library text",
+  "aim": "The checker still reported five errors on the one library: one listing 15 places where its interface file and its code disagreed, and four in function bodies. Bringing them to zero was the condition for ending phase 3, the work of getting the one library through the checker, before the compiled path can move onto it.",
+  "came": "The checker now reports no error on the one library: 5 to 0 over all the library components measured, and 3 to 0 on its main component, FortressLibrary. Under walk, some calls on strings and list ranges with a stride that used to stop now run. All three rungs landed, but the checker itself is unchanged: programs must still write the static argument of BIG MIN or SUM, which the library now does too.",
+  "left": "Still to be decided was whether the library's code may leave out a member that its interface file marks `abstract`, as 12 now do: a compiled program calling one would die at run time, and the stricter reading would bring the error count back to 1.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-22.md",
+  "record": "explorations/compile-ladder/climb-batch-22/RECORD.md",
+  "review": "explorations/reviews/batch-22-review.md"
+ },
+ "units": [
+  {
+   "unit": "22/E",
+   "title": "The api's last export entries",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-24",
+   "commits": ["8dd64e8fca"],
+   "subject": "FortressLibrary's api states its component's last members at the component's headers, all but String's",
+   "slug": "rung-export-last",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22.md:134",
+    "report": "explorations/compile-ladder/rung-export-last/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22/RECORD.md:77", "explorations/compile-ladder/climb-batch-22/RECORD.md:230"]
+   },
+   "rows": [330, 816],
+   "decisions": [27, 68, 90, 124],
+   "over": {"3be1fecd7f": 4},
+   "files": {
+    "Library/FortressLibrary.fsi": [
+     18,
+     24,
+     {
+      "opr[_": 4,
+      "TotalComparison": 3,
+      "opr SQCAP(self, o": 3,
+      "opr SQCUP(self, o": 3,
+      "opr ^(self, b": 2,
+      "Condition": 2,
+      "indices": 2,
+      "indexValuePairs": 2,
+      "ivmap": 2,
+      "Maybe": 2,
+      "opr[r": 2,
+      "leftDistribute": 2,
+      "rightDistribute": 2,
+      "distribute": 2,
+      "BigReduction": 2,
+      "reduction": 2,
+      "Comprehension": 2,
+      "body": 1,
+      "unwrap": 1,
+      "opr [r": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [9, 8, {"bounds": 4, "zeroIndices": 4, "opr |\\self/|": 2, "opr |/self\\|": 2, "truncate": 2, "generator": 2, "size": 1}]
+   },
+   "tests": ["ExportAlignedMembersWalk"],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "FortressLibrary's api and component now disagree in the export check only on String",
+     "since": "Where the one library's api and component declared a member with different headers, the api now mostly takes the component's: TotalComparison's `=`, RR64's `^` with a `Number` exponent, Just's SQCAP and SQCUP, ActualReduction's three distribute methods, and BigReduction's and Comprehension's parameter names. The checker's export error for this library names 1 trait, String, instead of 15 traits and objects; its 4 other type errors in the library and List remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "operators", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["TotalComparison", "opr ^(self, b", "opr SQCAP(self, o", "leftDistribute", "BigReduction"]},
+      {"file": "FortressLibrary.fss", "in": []}
+     ]
+    },
+    {
+     "short": "The one library's api declares Condition as extending ZeroIndexed, with a range subscript",
+     "since": "In the one library's api, `Condition[\\E\\]` extended only `SequentialGenerator`, its `indices` was a `CompactFullRange`, and its `indexValuePairs` and `ivmap` answered a `Generator`. The api now says what the component already had: `Condition` extends `ZeroIndexed` too and has `opr [r:Range[\\ZZ32\\]]`, `indices` is a `Generator`, and `indexValuePairs` and `ivmap` answer a `Condition`. `Maybe`'s api header no longer lists `ZeroIndexed` itself, since it has it through `Condition`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "traits and objects", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["Condition", "opr [r", "indices", "ivmap", "Maybe"]}]
+    },
+    {
+     "short": "The one library's api drops array, Just and Nothing subscripts that its component lacks",
+     "since": "The one library's api declared `opr[_:OpenRange[\\ZZ32\\]]` on ImmutableArray1, Array1, Array2 and Array3, and a range subscript `opr[r:Range[\\ZZ32\\]]` of their own on Just and Nothing, but the component defined none of these. They are gone from the api. The arrays keep their `TrivialOpenRange` subscripts, and Just and Nothing have the range subscript of `Condition`, which is declared to answer a `Condition`, not a `Maybe` or `Nothing`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "arrays", "ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["opr[_", "opr[r"]}]
+    },
+    {
+     "short": "RR64, Array2, Array3 and DelegatedIndexed declare some result types as their api does",
+     "since": "In the one library's component, RR64's `|\\self/|` and `|/self\\|` are declared `ZZ64` instead of `ZZ`, and its `truncate` `ZZ64` instead of `RR64`; `round` stays `ZZ`. The `bounds` and `zeroIndices` of Array2 and Array3 declare `CompactFullRange` of a pair or a triple of `ZZ32` instead of `CompactFullRange2D` and `CompactFullRange3D`. DelegatedIndexed's `generator` declares `Generator[\\E\\]` instead of `Indexed[\\E,I\\]`. Only the declared types changed, not the bodies.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "number types", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr |\\self/|", "truncate", "bounds", "zeroIndices", "generator"]}]
+    },
+    {
+     "short": "walk takes DelegatedIndexed's size over that of a trait listed after it",
+     "since": "The one library's DelegatedIndexed now declares `getter size(): ZZ32 = |self|` itself; before, it inherited the same body from Indexed. Only an object that gets a second `size` from another trait sees a difference: with `trait Sized getter size(): ZZ32 = 77 end`, an object that extends `{ DelegatedIndexed[\\ZZ32,ZZ32\\], Sized }` answered 77 under walk and now answers its number of elements. The checker refuses such an object.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["getters and fields", "traits and objects", "collections"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["size"]}]
+    }
+   ]
+  },
+  {
+   "unit": "22/R",
+   "title": "The last body errors",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-24",
+   "commits": ["bd00ad997d"],
+   "subject": "Row 731's three library sites write their static argument, and __bigOperator2's fused arm casts its result to O0",
+   "slug": "rung-body-arguments",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22.md:176",
+    "report": "explorations/compile-ladder/rung-body-arguments/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22/RECORD.md:92", "explorations/compile-ladder/climb-batch-22/RECORD.md:267"]
+   },
+   "rows": [1, 2, 632, 731],
+   "decisions": [48, 78, 124],
+   "over": {"a9b9933e66": 1},
+   "files": {"Library/FortressLibrary.fss": [3, 3, {"upto": 2, "beyond": 2, "cast": 1}], "Library/List.fss": [1, 1, {"opr [n": 2}]},
+   "tests": ["InferUnfixedFBoundedWalk", "OpenParameterListComprehensionWalk", "WrittenReductionArgumentsWalk", "XXXPureListStridedSubscriptWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk's strided range subscript on a List returns a List of its element type",
+     "since": "Under walk, with l: List[\\ZZ32\\], x: List[\\ZZ32\\] = l[0:4:2] now runs. Before, the result was a list of the elements' run-time class, ArrayList[\\Int\\], which such a binding or parameter refused and which was unequal to a ZZ32 list with the same elements. Only strides other than 1, and only List: PureList's range subscript behaves as before.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["collections", "ranges", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fss", "in": ["opr [n"]}]
+    },
+    {
+     "short": "walk's strided List subscript throws CastError if the element type was never fixed",
+     "since": "Under walk, on a list whose element type walk left undetermined, l[r] with a stride other than 1 used to return the elements and now ends in CastError. This concerns a program that the checker refuses. A list comprehension written with such an undetermined element type already failed this way.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["collections", "inference", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "List.fss", "in": ["opr [n"]}]
+    },
+    {
+     "short": "The checker accepts four function bodies of FortressLibrary and List that it refused",
+     "since": "The checker refused String's upto and beyond, List's range subscript, and __bigOperator2, the library function that can merge two nested reductions into one. Now upto and beyond write BIG MIN[\\ZZ32\\], the subscript's comprehension for strides other than 1 writes <|[\\E\\] self[i] | i <- r|>, and __bigOperator2 casts the merged result to its declared type O0. No function body is refused any more in the twelve library components that the project checks, but FortressLibrary still fails because its api declares things that the component does not match; the checker itself is unchanged, so a program must still write the static argument of BIG MIN or SUM.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["generators and reductions", "inference", "static parameters"],
+     "rows": [632],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["upto", "beyond"]}, {"file": "List.fss", "in": ["opr [n"]}]
+    }
+   ]
+  },
+  {
+   "unit": "22/T",
+   "title": "String's api and missing members",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-24",
+   "commits": ["c8e013fafa"],
+   "subject": "String's api writes abstract on its bodyless and undeclared members, and the string objects define the four members it asks of them",
+   "slug": "rung-string-members",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22.md:209",
+    "report": "explorations/compile-ladder/rung-string-members/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22/RECORD.md:106", "explorations/compile-ladder/climb-batch-22/RECORD.md:279"]
+   },
+   "rows": [607],
+   "decisions": [27, 124, 155],
+   "over": {"070ef39e54": 1},
+   "files": {
+    "Library/FortressLibrary.fsi": [
+     10,
+     10,
+     {
+      "String": 2,
+      "size": 2,
+      "depth": 2,
+      "asFlatString": 2,
+      "isBalanced": 2,
+      "verify": 2,
+      "uncheckedSubstring": 2,
+      "rangeContains": 2,
+      "balanced": 2,
+      "opr ||(self, c": 2
+     }
+    ],
+    "Library/String.fss": [9, 0, {"rangeContains": 7, "isBalanced": 1, "balanced": 1}],
+    "Library/FlatString.fss": [2, 0, {"balanced": 2}],
+    "Library/FortressLibrary.fss": [1, 1, {"String": 2}]
+   },
+   "tests": ["StringMembersPromisedWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk runs rangeContains on concatenated strings and their substrings",
+     "since": "`s.rangeContains(r, c)` now answers when `s` is held as a concatenation, as a long string built with `||` can be, or is a substring of one; so does `c IN s` for a substring of a concatenation of concatenations. All stopped with 'Cannot find definition for method rangeContains'. It can still answer false wrongly: a later occurrence of `c` inside `r` is missed, as on flat strings.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "ranges"],
+     "rows": [826],
+     "earlier": [],
+     "where": [{"file": "String.fss", "in": ["rangeContains"]}, {"file": "StringMembersPromisedWalk", "in": []}]
+    },
+    {
+     "short": "walk runs balanced() on flat strings, and balanced() and isBalanced on EmptyString",
+     "since": "`\"abc\".balanced()` now returns the string itself; `\"abc\"` is a flat string, one held in a single piece, and its `isBalanced` worked already. The library's object `EmptyString`, which for example a concatenation's `uncheckedSubstring(3#0)` returns, now answers `isBalanced` with true and `balanced()` with itself. These three calls stopped with 'Cannot find definition for method', although String's api declares both members.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters"],
+     "rows": [826],
+     "earlier": [],
+     "where": [{"file": "String.fss", "in": ["isBalanced", "balanced"]}, {"file": "FlatString.fss", "in": ["balanced"]}, {"file": "StringMembersPromisedWalk", "in": []}]
+    },
+    {
+     "short": "The checker accepts the one library's String api against its component",
+     "since": "When the checker compares the library's api with its component, it listed `String` among 15 entries that do not match, for its members and its differing `excludes` clauses; the 14 others remain. The api now writes `abstract` on nine members that the component's trait leaves without a body or does not declare, such as `size` and `depth`, and both sides write `excludes { Number, Char, AnyMultiplicativeRing }`. Five of the nine, among them `rangeContains` and `balanced`, are still not declared in the component's trait, so this promises no compiled call of them.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "strings and characters", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["size", "depth", "rangeContains", "balanced"]}, {"file": "FortressLibrary.fss", "in": ["String"]}]
+    }
+   ]
+  }
+ ]
+}

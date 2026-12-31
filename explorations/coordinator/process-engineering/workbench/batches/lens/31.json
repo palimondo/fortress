@@ -1,0 +1,465 @@
+{
+ "batch": "31",
+ "theme": {
+  "theme": "Compiled path gets past four walls of the one library; walk and checker readied for merged number types",
+  "aim": "Four rungs repaired places where code in the one library's style stopped the compiled path, which is to move onto that library: inherited methods, a trait standing for the one type it lists, `label`/`exit`, and `atomic` as an expression. Two more repaired walk and the checker first, because the next run was to turn `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` into value objects, which would have brought known defects to every program.",
+  "came": "All six rungs landed: such programs now compile and run, and 40,000 parallel `atomic` additions to a `var` field give exactly 40,000 where updates were lost before. Walk now refuses an overload whose more specific declaration has a wrong return type at object types such as `NN32`, and the checker accepts a valid generic and plain pair over an object type. Some forms still fail, such as a label block ending in a bare numeral or a function expression returning `self` as the listed type, and one test was withdrawn when the full check before landing failed.",
+  "left": "The merge of the five number types itself was still to do, and with it walk's refusal of valid generic and plain pairs at `ZZ64`; methods over a pair of indices, which every matrix needs, also still failed when compiled.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-31.md",
+  "record": "explorations/compile-ladder/climb-batch-31/RECORD.md",
+  "review": "explorations/reviews/batch-31-review.md"
+ },
+ "units": [
+  {
+   "unit": "31/M",
+   "title": "Methods that a class inherits",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["74f53ec886"],
+   "subject": "The code generator writes each inherited method once into a class and forwards to a body in an api's trait",
+   "slug": "rung-method-forwarders",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:638",
+    "report": "explorations/compile-ladder/rung-method-forwarders/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:132", "explorations/compile-ladder/climb-batch-31/RECORD.md:407"]
+   },
+   "rows": [571, 732, 990, 1013],
+   "decisions": [47, 147, 149],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [76, 0, {"paramsWithoutSelfApart": 29, "STypesUtil": 20, "allMethodsNotReplaced": 16, "replaces": 8, "bounds": 2, "selfAt": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [27, 3, {"dumpMethodChaining": 12, "hasBodyInItsTrait": 7, "CodeGen": 6, "generateForwardingFor": 4}]
+   },
+   "tests": [
+    "ApiTraitMethodNotFirstApi",
+    "ApiTraitMethodNotFirstCompiled",
+    "FunctionalMethodCoverSelfSecondLink",
+    "FunctionalMethodMeetNarrowedSelfNotFirst",
+    "FunctionalMethodMeetNarrowedSelfNotFirstLink",
+    "FunctionalMethodSelfSecondReceiverTestedLink",
+    "TraitMethodDiamondRedeclaredCompiled",
+    "TraitOwnMethodBesideInheritedCompiled",
+    "XXXFunctionalMethodCoverSelfSecond",
+    "XXXFunctionalMethodMeetNarrowedSelfNotFirst",
+    "XXXFunctionalMethodSelfSecondReceiverTested"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled classes load when generic traits redeclare methods that they also inherit",
+     "since": "A compiled class got a method twice and failed to load (`ClassFormatError`) when a generic trait gave a body to a method that it also inherited with a body through a trait not first in `extends`, and the bounds of the two traits' static parameters differed, as `T extends Mmx[\\T\\]` and `T extends Tord[\\T\\]` for `mx(self, other: T): T`. The same happened to an object that declared a method at the parameter types at which its second, generic trait gave it a body. Now the class holds the method once and runs the body of the lowest type that declares it, as walk does; but where such a trait's body returns `self` from one branch of a conditional, as a maximum does, the JVM can still reject the class of an object that extends the trait.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "static parameters", "JVM classes"],
+     "rows": [990],
+     "earlier": [],
+     "where": [{"file": "STypesUtil.scala", "in": ["allMethodsNotReplaced", "replaces", "paramsWithoutSelfApart"]}, {"file": "CodeGen.java", "in": ["dumpMethodChaining"]}]
+    },
+    {
+     "short": "Compiled objects run method bodies from imported api traits not extended first",
+     "since": "A method whose body came from a trait of an imported api died with `AbstractMethodError` when that trait was not first in the `extends` clause. Plain and generic methods now run, called on the object or through a variable of the trait's type, also when the trait is reached through a trait of the program.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects"],
+     "rows": [732],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["hasBodyInItsTrait", "dumpMethodChaining"]}]
+    },
+    {
+     "short": "Compiled classes no longer duplicate some functional methods with `self` not first",
+     "since": "Some objects with overloaded functional methods taking `self` second failed to load with `ClassFormatError: Duplicate method name`; they now load. Dispatch there can still be wrong: it may test the receiver instead of the argument and silently run another declaration than walk does, and an object's own such overloads beside an inherited one still die at dispatch.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "JVM classes"],
+     "rows": [571],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateForwardingFor"]}]
+    }
+   ]
+  },
+  {
+   "unit": "31/K",
+   "title": "The cast at a comprises type",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["6df780a7d0"],
+   "subject": "The compiled code casts self where it stands at a type below its trait",
+   "slug": "rung-comprises-cast",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:664",
+    "report": "explorations/compile-ladder/rung-comprises-cast/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:207", "explorations/compile-ladder/climb-batch-31/RECORD.md:459"]
+   },
+   "rows": [307, 695, 815, 991],
+   "decisions": [60, 146],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [44, 0, {"castToTypeBelow": 25, "generateGenericMethodBody": 1, "generateFunctionalBody": 1, "generateActualMethodCode": 1, "forExprsSerial": 1, "evalArg": 1}],
+    "Specification/appendices/changes.tex": [7, 5, {"The type of \\KWD{self": 12}]
+   },
+   "tests": [
+    "ComprisesValueAtConditionalArmRunLink",
+    "ComprisesValueAtListedTypeCompiled",
+    "ComprisesValueFromClosureRunLink",
+    "SelfTypeParameterReceiverRunLink",
+    "SelfTypeReturnSelfRun",
+    "SelfTypeReturnSelfRunLink",
+    "VarFieldAssignedSubtypeRunLink",
+    "XXXComprisesValueAtConditionalArmRun",
+    "XXXComprisesValueFromClosureRun",
+    "XXXSelfTypeParameterReceiverRun",
+    "XXXSelfTypeReturnSelfRun",
+    "XXXVarFieldAssignedSubtypeRun"
+   ],
+   "changes": [
+    {
+     "short": "Compiled programs can use self as an object type that its trait's comprises lists",
+     "since": "With `trait Q comprises { R }`, `object R extends Q end` and a function `den(r: R)`, a method of `Q` may call `den(self)`: the checker accepted it, but the JVM refused the class with VerifyError, and now it runs. The same holds for self as the single argument of a method or constructor, bound or assigned to a variable of type `R`, or returned from a method as `R`, also through a `typecase` whose arms are each self; calls with two or more arguments ran before. It still fails where a function expression or local function returns self as `R`, where an `if` has self in one arm and an `R` in the other, and where the listed type uses a where-clause variable.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["castToTypeBelow", "evalArg", "forExprsSerial", "generateActualMethodCode"]}],
+     "topics": ["exclusion and comprises", "traits and objects", "JVM classes"],
+     "rows": [991],
+     "earlier": []
+    },
+    {
+     "short": "Compiled default methods can return self as their trait's self-type parameter",
+     "since": "In `trait Shape[\\S extends Shape[\\S\\]\\]`, where `S` stands for the type that extends the trait, the default method `twin(self): S = self` failed the JVM's verification with VerifyError when `S` was an object, as in `object Pt extends Shape[\\Pt\\] end`; compiled, it now runs, and the specification's appendix says so. A function expression or local function that returns self as `S` still fails with VerifyError. A default method that calls a method on a value of type `S` still fails too, with ClassCircularityError.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["castToTypeBelow", "generateActualMethodCode", "generateFunctionalBody", "generateGenericMethodBody"]},
+      {"file": "changes.tex", "in": []}
+     ],
+     "topics": ["traits and objects", "static parameters", "JVM classes"],
+     "rows": [695],
+     "earlier": []
+    }
+   ],
+   "mended": {"mended": 2}
+  },
+  {
+   "unit": "31/L",
+   "title": "label and exit compiled",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["3f7fd72814"],
+   "subject": "Compile label and exit: an exit leaves its label's block with its value",
+   "slug": "rung-label-exit",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:690",
+    "report": "explorations/compile-ladder/rung-label-exit/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:146", "explorations/compile-ladder/climb-batch-31/RECORD.md:415"]
+   },
+   "rows": [81, 315],
+   "decisions": [175],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [83, 0, {"forLabel": 45, "forExit": 21, "CodeGen": 17}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/LabelExit.java": [46, 0, {"LabelExit": 20, "valueAt": 5, "Target": 4, "of": 4}]
+   },
+   "tests": [
+    "ExitAfterLabelCompletedCompiled",
+    "ExitOutOfAtomicCompiledLink",
+    "LabelEvaluationIdentityCompiled",
+    "LabelExitCompiled",
+    "XXXAtomicBlockLaterArgument",
+    "XXXExitOutOfAtomicCompiled",
+    "XXXExitOutOfAtomicWalk",
+    "XXXExitThroughCatchWalk",
+    "XXXFinallyOnEscape",
+    "XXXLabelNumeralValueCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path compiles `label` and `exit`, which it refused before",
+     "since": "A compiled `label done … exit done with x … end done` now runs, even with the `exit` in a `for` body, function expression or other task, and no compiled `catch` takes it; before, a declaration that holds a label block was refused with \"Can't compile Label\". Limits: writes in an `atomic` block that an `exit` leaves can't be relied on (under walk neither), nor can a `finally` between the exit and its label; a numeral that the block yields beside an exit's value must first be bound to a typed variable, the block's value must not stand as a later argument of a call, and an exit that runs after its label block has finished ends the program. If the function around the label block calls itself, a compiled exit in a function expression leaves the block of the call that made this function expression, while walk leaves the innermost block of that name.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forLabel", "forExit"]}, {"file": "LabelExit.java", "in": ["LabelExit", "valueAt", "of", "Target"]}],
+     "topics": ["exceptions and exits", "control", "atomic and tasks"],
+     "rows": [81],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "31/A",
+   "title": "atomic as an expression, and a mutable field",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["5a076e9bc1"],
+   "subject": "Compile an atomic expression, and keep an object's var field in a cell",
+   "slug": "rung-atomic-expr-field",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:713",
+    "report": "explorations/compile-ladder/rung-atomic-expr-field/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:161", "explorations/compile-ladder/climb-batch-31/RECORD.md:431"]
+   },
+   "rows": [319, 322, 875, 948],
+   "decisions": [169],
+   "over": {"42d51c474f": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [26, 23, {"MutableFieldVar": 13, "assignValue": 10, "firstWrite": 10, "outOfScope": 5, "VarCodeGen": 5, "pushCell": 3, "pushValue": 2, "toString": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [29, 8, {"forObjectDeclPrePass": 29, "forAtomicExpr": 6, "CodeGen": 2}]
+   },
+   "tests": ["AtomicExprCompiled", "AtomicExprNumeralBodyLink", "AtomicFieldCompiled", "VarFieldCapturedCompiled", "XXXAtomicExprNumeralArms", "XXXAtomicExprNumeralBody"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled code keeps object var fields transactionally: concurrent atomic updates are no longer lost",
+     "since": "In a compiled program, 40,000 parallel `atomic do n := n + 1 end` on a `var` field or `var` value parameter now give exactly 40,000; before, updates were lost at four threads. Fields without `var` are unchanged, but every read or write of a `var` field, outside `atomic` too, now first checks for a running transaction.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "getters and fields", "speed"],
+     "rows": [319],
+     "earlier": [
+      {
+       "unit": "30",
+       "how": "finishes",
+       "words": "Climb batch 30 repaired the compiled transaction and the handler of an `atomic` block. Two pieces of its unlaunched second run stand on the switch-over's road"
+      }
+     ],
+     "where": [
+      {"file": "VarCodeGen.java", "in": ["MutableFieldVar", "firstWrite", "pushCell"]},
+      {"file": "CodeGen.java", "in": ["forObjectDeclPrePass"]},
+      {"file": "AtomicFieldCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "The compiled path accepts `atomic e` where the body is not a do block",
+     "since": "For example, `atomic if c then n := 1 end` now compiles and has its body's value; before, code generation stopped with 'Can't compile AtomicExpr', though `atomic do ... end` compiled. A numeral as the value at a declared type still fails: `f(): ZZ32 = atomic 1` fails JVM verification, and the checker refuses `atomic if c then 1 else 0 end` there.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "JVM classes"],
+     "rows": [875],
+     "earlier": [
+      {
+       "unit": "30",
+       "how": "finishes",
+       "words": "Climb batch 30 repaired the compiled transaction and the handler of an `atomic` block. Two pieces of its unlaunched second run stand on the switch-over's road"
+      }
+     ],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forAtomicExpr"]},
+      {"file": "AtomicExprCompiled", "in": []},
+      {"file": "XXXAtomicExprNumeralBody", "in": []},
+      {"file": "XXXAtomicExprNumeralArms", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled loop bodies and function expressions in methods use the object's var field itself",
+     "since": "Inside a method of an object with a `var` field `n`, a compiled loop body or function expression used to get a copy of the field's value. So `for i <- 1#k do atomic do n := n + 1 end end` left `n` at 0, even at one thread, and a function expression could read an old value and lose its own write. Both now read and write the field itself.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["getters and fields", "functions and closures", "atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "VarCodeGen.java", "in": ["MutableFieldVar", "pushCell"]},
+      {"file": "CodeGen.java", "in": ["forObjectDeclPrePass"]},
+      {"file": "VarFieldCapturedCompiled", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled `value` objects with a var field, built alike, are no longer `===`",
+     "since": "With `value object V(var x: ZZ32)`, `V(1) === V(1)` is now `false` in a compiled program, because each object holds its own storage for `x`. The specification forbids a `var` field in a value object, but nothing refuses the declaration.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["traits and objects", "getters and fields"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forObjectDeclPrePass"]}, {"file": "VarCodeGen.java", "in": ["MutableFieldVar", "firstWrite"]}]
+    }
+   ]
+  },
+  {
+   "unit": "31/V",
+   "title": "Two repairs of walk before the number types merge",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["b6fb208e23"],
+   "subject": "Walk: a type parameter bounded by a value type, and the load check of a generic declaration beside a plain one over an object type",
+   "slug": "rung-walk-value-bound",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:736",
+    "report": "explorations/compile-ladder/rung-walk-value-bound/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:177", "explorations/compile-ladder/climb-batch-31/RECORD.md:447"]
+   },
+   "rows": [550, 697, 785, 997, 998, 1036],
+   "decisions": [12, 45, 60, 178],
+   "over": {"5262a2412a": 2, "8f7e183d49": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [105, 8, {"OverloadedFunction": 53, "plainInsideGeneric": 24, "returnRuleAtObjectArguments": 24, "validOnDeclaredDomains": 8, "writesReturnType": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObject.java": [6, 1, {"FTraitOrObject": 5, "enforceValueness": 2}],
+    "Specification/appendices/changes.tex": [3, 1, {"The contexts that give a call an expected type": 4}],
+    "Specification/basic/inference.tex": [2, 1, {"The Static Arguments of a Call": 3}]
+   },
+   "tests": [
+    "GenericBesidePlainEveryInstanceWalk",
+    "GenericBesidePlainObjectNoReturnTypeWalk",
+    "GenericBesidePlainObjectReturnRuleWalk",
+    "GenericBesidePlainObjectValidWalk",
+    "NonValueBelowValueTypeWalk",
+    "OverloadedGenericValueBoundWalk",
+    "TraitGenericMethodValueBoundWalk",
+    "XXXGenericBesidePlainObjectNoReturnTypeWalk",
+    "XXXGenericFunctionArrowReturnWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk refuses a plain overload on object types whose result clashes with a generic's",
+     "since": "Beside `pickFirst[\\T extends Number\\](a: T, b: T): T`, the plain `pickFirst(a: NN32, b: NN32): String` is now refused at load by the Return Type Rule. Before, walk compared no return types where the two parameter lists differ only at object types such as `NN32`; a clash at a trait type was refused already. A plain function that writes no return type is still loaded unjudged beside a generic one, and so are two plain functions that clash at object types.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [998],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["OverloadedFunction", "plainInsideGeneric", "writesReturnType"]},
+      {"file": "GenericBesidePlainObjectReturnRuleWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk runs a trait's generic method with a type parameter below a value type",
+     "since": "With `held[\\T extends S\\]()` declared in `trait Holds[\\S extends Number\\]` and an object `Holder[\\S\\]` that extends `Holds[\\S\\]`, the call `Holder[\\RR32\\]().held()` now runs, and so does the one at `NN32`; before, both stopped with 'non-value subtype of value type'. An overloaded generic function whose own type parameter is bounded by a value object now loads too; one that is not overloaded ran already. A declared type that is not a value type is still refused below a value type.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "number types", "traits and objects"],
+     "rows": [997],
+     "earlier": [],
+     "where": [
+      {"file": "FTraitOrObject.java", "in": ["enforceValueness"]},
+      {"file": "TraitGenericMethodValueBoundWalk", "in": []},
+      {"file": "OverloadedGenericValueBoundWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk loads more valid pairs of a generic function and a plain one",
+     "since": "For a generic `trait Box[\\T\\]`, `first(b: Box[\\ZZ32\\]): ZZ32` now loads beside `first[\\T\\](b: Box[\\T\\]): T`; before, walk refused the pair by the Return Type Rule. A pair now loads too where the generic function returns its type parameter `T` itself and the plain one has an object type at a parameter of type `T`, a trait type at another parameter, and a result below that object type. With only a trait type at `T` the pair is still refused, even the valid one of a plain function from `ZZ64` to `ZZ64`, because walk does not use the fact that `ZZ64` has a single object type below it.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadedFunction.java", "in": ["returnRuleAtObjectArguments", "validOnDeclaredDomains"]}, {"file": "GenericBesidePlainEveryInstanceWalk", "in": []}]
+    },
+    {
+     "short": "The specification names two more places where walk leaves a generic function uninstantiated",
+     "since": "The specification now says that walk does not fix the static arguments of a generic function that is returned at a declared arrow type or stored in an object's field of arrow type; it said so before only of immutable top-level variables. So a generic function returned at an arrow type over vectors of one size can still be called with a vector of another size, which the rules refuse. Walk itself is unchanged; a new test records the case of the return type as a known gap.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "XXXGenericFunctionArrowReturnWalk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "31/X",
+   "title": "The return-type rule over an object type",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["1ce04203c5"],
+   "subject": "The checker's Return Type Rule counts only the instances whose domain meets an object type",
+   "slug": "rung-return-rule-object",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-31.md:760",
+    "report": "explorations/compile-ladder/rung-return-rule-object/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-31/RECORD.md:190", "explorations/compile-ladder/climb-batch-31/RECORD.md:453"]
+   },
+   "rows": [542, 853],
+   "decisions": [45, 148, 178],
+   "over": {"3f297441c3": 1, "e2f1aa7e8b": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [42, 2, {"meetingInstances": 19, "OverloadingOracle": 15, "positions": 5, "isObject": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [27, 1, {"armResultIsCastToRange": 9, "castArmResultToRange": 6, "generateCall": 5, "generateLeafCall": 1}],
+    "Specification/appendices/changes.tex": [12, 4, {"Overloading with static parameters": 16}]
+   },
+   "tests": [
+    "OverloadReturnObjectDomain",
+    "XXXOverloadGenericObjectDomainByPosition",
+    "XXXOverloadGenericObjectTwoParams",
+    "XXXOverloadReturnObjectDomain",
+    "XXXOverloadReturnObjectDomainOtherType",
+    "XXXOverloadReturnTupleDomain"
+   ],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Compiled path accepts and runs a generic declaration beside one for an object",
+     "since": "`ident[\\T\\](x: T): T` beside `ident(x: Circle): Circle`, with `object Circle`, now compiles, and each call runs the most specific declaration; before, the checker refused the return type. This holds where the type parameter is a whole parameter type and the other declaration has an object type there; a tuple-typed parameter like `x: (Circle, Circle)` is still refused, and top-level `f[\\T\\](x: T): T` beside `f[\\U\\](x: Box[\\U\\]): Box[\\U\\]` is still refused by another overloading rule.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [542],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingOracle.scala", "in": ["meetingInstances", "isObject", "positions"]},
+      {"file": "OverloadSet.java", "in": ["castArmResultToRange", "armResultIsCastToRange", "generateCall", "generateLeafCall"]},
+      {"file": "changes.tex", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "+280835f438",
+   "title": "Appendix I names the conditional arm that still fails verification",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["280835f438"],
+   "subject": "Appendix I names the conditional arm that still fails verification",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [3, 1, {"The type of \\KWD{self": 4}]},
+   "tests": [],
+   "changes": [
+    {
+     "short": "Specification says a conditional with self in one arm can still fail JVM verification",
+     "since": "Some traits have a static parameter that stands for the type of self. The specification's appendix of changes now says that a default method body in such a trait still fails the JVM's verification if it returns a conditional with self in one arm and another value of that parameter's type in the other, as in `if b then self else x end`. Before, the appendix named only function expressions and local functions that return self as still failing. Only the text changes: the compiled path fails on such a body as it did before.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["traits and objects", "JVM classes"],
+     "rows": [],
+     "earlier": [{"unit": "31/K", "how": "mends", "words": "Rung K's report notes the clause after its quotation of the Effect."}]
+    }
+   ],
+   "mended": {"mended": 1}
+  },
+  {
+   "unit": "+995993ceab",
+   "title": "Climb batch 31: the gate's repair withdraws the test of row 1046",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-17",
+   "commits": ["995993ceab"],
+   "subject": "Climb batch 31: the gate's repair withdraws the test of row 1046",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXOverloadGenericObjectTwoParams"],
+   "changes": null
+  }
+ ]
+}

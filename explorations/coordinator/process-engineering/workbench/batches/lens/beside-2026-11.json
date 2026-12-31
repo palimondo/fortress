@@ -1,0 +1,450 @@
+{
+ "batch": "beside 2026-11",
+ "theme": null,
+ "by": "Sonnet at medium; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "+9fb5ab231f",
+   "title": "Round-trip test of the static numerals: RoundtripNumeral writes each numeral back as its source text",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["9fb5ab231f"],
+   "subject": "Round-trip test of the static numerals: RoundtripNumeral writes each numeral back as its source text",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["NumeralOwnTypeWalk", "NumeralStaticDesignCompiled"],
+   "changes": null
+  },
+  {
+   "unit": "+3d29abc4e8",
+   "title": "Round-trip numeral tests: a radix written as a word comes back as digits, on both paths",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["3d29abc4e8"],
+   "subject": "Round-trip numeral tests: a radix written as a word comes back as digits, on both paths",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["NumeralOwnTypeWalk", "NumeralStaticDesignCompiled"],
+   "changes": null
+  },
+  {
+   "unit": "+11ef33fd52",
+   "title": "Numeral round-trip tests: one short message for each radix case",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["11ef33fd52"],
+   "subject": "Numeral round-trip tests: one short message for each radix case",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["NumeralOwnTypeWalk", "NumeralStaticDesignCompiled"],
+   "changes": null
+  },
+  {
+   "unit": "+22ed75d85a",
+   "title": "Tests: the specification's seven rejected numerals, each refused by its rule",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["22ed75d85a"],
+   "subject": "Tests: the specification's seven rejected numerals, each refused by its rule",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "XXXNumeralRejectedDigitBeyondRadix",
+    "XXXNumeralRejectedHexPrefix",
+    "XXXNumeralRejectedLetterBeyondRadix",
+    "XXXNumeralRejectedLettersNoRadix",
+    "XXXNumeralRejectedMixedCase",
+    "XXXNumeralRejectedRadixFifty",
+    "XXXNumeralRejectedTwoPoints"
+   ],
+   "changes": null
+  },
+  {
+   "unit": "+13544bb6f7",
+   "title": "Tests: the letters of radix 12, valid and rejected, by the specification's rules",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["13544bb6f7"],
+   "subject": "Tests: the letters of radix 12, valid and rejected, by the specification's rules",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "NumeralRadixTwelveWalk",
+    "XXXNumeralRejectedTwelveMixedAX",
+    "XXXNumeralRejectedTwelveMixedBE",
+    "XXXNumeralRejectedTwelveOtherLetter",
+    "XXXNumeralRejectedTwelveXOutside"
+   ],
+   "changes": null
+  },
+  {
+   "unit": "+6e13a77ce6",
+   "title": "Numeral tests: the radix-12 and lowercase cases go into the round-trip tests, no test of their own",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-10",
+   "commits": ["6e13a77ce6"],
+   "subject": "Numeral tests: the radix-12 and lowercase cases go into the round-trip tests, no test of their own",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "NumeralOwnTypeWalk",
+    "NumeralRadixTwelveWalk",
+    "NumeralStaticDesignCompiled",
+    "NumeralTest",
+    "XXXNumeralRejectedTwelveMixedAX",
+    "XXXNumeralRejectedTwelveMixedBE",
+    "XXXNumeralRejectedTwelveOtherLetter",
+    "XXXNumeralRejectedTwelveXOutside"
+   ],
+   "changes": null
+  },
+  {
+   "unit": "+e7f91e209e",
+   "title": "Gap ledger: row 1032, the compiled checker's exception on an object's untyped parameter, with its test; row 405's words on walk",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["e7f91e209e"],
+   "subject": "Gap ledger: row 1032, the compiled checker's exception on an object's untyped parameter, with its test; row 405's words on walk",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["XXXObjectParameterWithoutType"],
+   "changes": null
+  },
+  {
+   "unit": "+e2f87bd5eb",
+   "title": "Specification: chapter 2, the preface and section 1.1 describe the tree as it is",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["e2f87bd5eb"],
+   "subject": "Specification: chapter 2, the preface and section 1.1 describe the tree as it is",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [679, 0, {"The programming environment of the overview": 542, "The features not yet supported, in the preface and the introduction": 137}],
+    "Specification/preliminaries/overview.tex": [
+     263,
+     376,
+     {
+      "Exports and Imports": 261,
+      "The Fortress Programming Environment": 186,
+      "Automatic Generation of APIs": 81,
+      "Compiling and Running a Program": 43,
+      "Building the Implementation": 29,
+      "Running a Program under the Interpreter": 17,
+      "The Caches": 14,
+      "Overview": 8
+     }
+    ],
+    "Specification/fortress/preamble.tex": [38, 17, {}],
+    "Specification/preliminaries/intro/nutshell.tex": [7, 2, {"Fortress in a Nutshell": 9}],
+    "Specification/basic/components/intro.tex": [8, 0, {}]
+   },
+   "tests": [],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Specification sections 2.1–2.3 now guide building and running programs as implemented",
+     "since": "The sections show the Java 25 and Ant build, a program run under the interpreter, the compiled path's library and a program compiled, an api and two components linked and run, an api generated from a component, and the caches. Before, they described a store of compiled components that was never built, commands that do not exist, such as `fortress remove` and `fortress upgrade`, and a `run(args)` whose parameter the api `Executable` had lost in 2009. Only the text changed, no command did; the old text is kept in Appendix I.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "overview.tex", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["caches and build", "apis and linking"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The specification's unsupported-features list and section 1.1 name which parts fail",
+     "since": "For a feature that works in part, the preface's list now names only the part that is missing: `opr` static parameters fail in compiled code, and varargs parameters fail in compiled code and in an object's parameters. Before, the list called such features unsupported as a whole, while section 1.1 said that keyword and varargs parameters are supported; it now says that varargs work under the interpreter alone and keyword parameters not at all. The preface also gets back the words lost after \"perhaps with additional\".",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "preamble.tex", "in": []}, {"file": "nutshell.tex", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["static parameters", "functions and closures", "where clauses"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "The specification's components chapter now says which component operations are built",
+     "since": "A box at the head of the chapter says that only compile, link, run and generating an api from a component exist, and that the other operations, such as upgrade and install, are not built. The chapter's own text is unchanged and still describes them.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "intro.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+7975631c9f",
+   "title": "Specification, chapter 2: the build's time as the test run printed it",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["7975631c9f"],
+   "subject": "Specification, chapter 2: the build's time as the test run printed it",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/preliminaries/overview.tex": [1, 1, {"Building the Implementation": 2}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "The specification shows 50 seconds, not 55, as the sample build time",
+     "since": "Chapter 2 of the specification, under Building the Implementation, prints the last lines of a successful build with \"Total time: 50 seconds\"; it showed 55 seconds before. Only this sample output and the rebuilt page change; the build itself and its speed do not.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overview.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+afea58bcde",
+   "title": "Specification, chapter 2: the build, the library's compile and the caches leave sections 2.1 to 2.3",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["afea58bcde"],
+   "subject": "Specification, chapter 2: the build, the library's compile and the caches leave sections 2.1 to 2.3",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/preliminaries/overview.tex": [11, 71, {"Building the Implementation": 34, "Compiling and Running a Program": 18, "The Fortress Programming Environment": 15, "The Caches": 15}],
+    "Specification/appendices/changes.tex": [14, 11, {"The programming environment of the overview": 25}]
+   },
+   "tests": [],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Specification chapter 2 no longer describes building Fortress, library compilation or caches",
+     "since": "In the revised edition of the specification, sections 2.1 to 2.3 assume that the command `fortress` is installed and on the path, and name the repository's README.md for how to build it. Before, they also gave the build commands, the five commands that compile the compiled path's library, and a section on the cache folders. How to write, run, compile and link a program, and how to generate an API from a component, is still shown; the edition that keeps the original Working Draft's text is unchanged.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["caches and build"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "replaces",
+       "words": "The curator read the rewritten chapter on 2026-11-16 and said that a language specification describes running Fortress, not compiling the project in the repository."
+      }
+     ],
+     "where": [{"file": "overview.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+73213e4be4",
+   "title": "Specification, sections 2.1 to 2.3: the team's text again, changed only where it was not true of the tree",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["73213e4be4"],
+   "subject": "Specification, sections 2.1 to 2.3: the team's text again, changed only where it was not true of the tree",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [179],
+   "over": {},
+   "files": {
+    "Specification/preliminaries/overview.tex": [
+     240,
+     211,
+     {
+      "Exports and Imports": 175,
+      "The Fortress Programming Environment": 158,
+      "Automatic Generation of APIs": 73,
+      "Compiling and Running a Program": 27,
+      "Running a Program under the Interpreter": 18
+     }
+    ],
+    "Specification/appendices/changes.tex": [112, 51, {"The programming environment of the overview": 157, "The features not yet supported, in the preface and the introduction": 6}],
+    "Specification/preliminaries/intro/nutshell.tex": [4, 5, {"Fortress in a Nutshell": 9}],
+    "Specification/basic/components/intro.tex": [3, 2, {}],
+    "Specification/fortress/preamble.tex": [1, 1, {}]
+   },
+   "tests": ["HelloWorld.shadow", "Zeepf", "Zeepf.compile"],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "Specification sections 2.1 to 2.3 use the Working Draft's wording again, corrected",
+     "since": "The sections on running programs, on APIs and on generating APIs are the team's sentences again, changed or cut where untrue; before, they were the revival's own rewrite, which printed commands with their output. A file is executed with `fortress walk HelloWorld.fss`, where the Working Draft said `fortress run`; the draft's commands `remove` and `upgrade` and its components made of several others stay out, as in the rewrite. The sections no longer use `fortress link`, and no longer say that walk checks neither static types nor a component against the APIs it exports; the appendix still says the latter.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking", "caches and build"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "the three sections go back to the Working Draft's wording"}],
+     "where": [{"file": "overview.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "Zeepf", "in": []}, {"file": "Zeepf.compile", "in": []}]
+    },
+    {
+     "short": "The specification's introduction says only in a note that keyword parameters are not built",
+     "since": "Section 1.1 now says only that variable size argument lists are also supported under the interpreter. Before, its own text also said that keyword parameters are not yet supported and that the compiler does not compile a function with a variable size argument list; both facts now stand in the revision note beside it. In the preface's list of unsupported features, \"widening coercion\" loses its section reference, and the note at the head of the components chapter names the link command apart from compiling, running and generating an API.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["functions and closures", "coercion", "apis and linking"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "replaces", "words": "The preface's item \"widening coercion\" is the team's again"}],
+     "where": [{"file": "nutshell.tex", "in": []}, {"file": "preamble.tex", "in": []}, {"file": "intro.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification's appendix records two limits: imported arrow-typed variables when compiled, and `fortress api`",
+     "since": "The appendix now says that a compiled component does not run if it imports an API that declares a function as a variable of an arrow type, such as `foo: String -> ()`, because no class is found for the variable; walk runs it. It also says that `fortress api` requires a declared return type on every function. Neither limit is repaired here: the specification's example API `Zeepf` declares `foo` and `baz` as functions instead, and its example component has return types written out.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "Zeepf", "in": []}, {"file": "Zeepf.compile", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+9a47af2a50",
+   "title": "Ledger row 1035 and its expected failure: an api's function in the arrow notation does not run compiled",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-16",
+   "commits": ["9a47af2a50"],
+   "subject": "Ledger row 1035 and its expected failure: an api's function in the arrow notation does not run compiled",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["ArrowNotationDeclApi", "ArrowNotationDeclLink", "XXXArrowNotationDecl"],
+   "changes": null
+  },
+  {
+   "unit": "+95611a87c5",
+   "title": "Code generator: the declared return type reaches generateActualMethodCode as a parameter",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-18",
+   "commits": ["95611a87c5"],
+   "subject": "Code generator: the declared return type reaches generateActualMethodCode as a parameter",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"6df780a7d0": 4, "5073eb2aaf": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [7, 11, {"generateActualMethodCode": 5, "generateGenericMethodBody": 4, "generateFunctionalBody": 3}]
+   },
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Code generator passes a method's declared return type as an argument",
+     "since": "On the compiled path, `generateActualMethodCode` in the code generator now receives the method's declared return type as a parameter. Before, each of its three callers set a mutable field just before the call, and that field is now gone. Programs compile and behave as before.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateActualMethodCode", "generateGenericMethodBody", "generateFunctionalBody"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+a58edf89ba",
+   "title": "The Both set out of GenericMethodBoundsDifferWalk into an expected failure of walk's load check (row 1139)",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-29",
+   "commits": ["a58edf89ba"],
+   "subject": "The Both set out of GenericMethodBoundsDifferWalk into an expected failure of walk's load check (row 1139)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["GenericMethodBoundsDifferWalk", "XXXGenericMethodBoundsInheritedNoMeetWalk"],
+   "changes": null
+  },
+  {
+   "unit": "+a2fdc0b4be",
+   "title": "Remove the native arrays' subscript bounds check of row 932, at the curator's ruling",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["a2fdc0b4be"],
+   "subject": "Remove the native arrays' subscript bounds check of row 932, at the curator's ruling",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"b465ba04ab": 4},
+   "files": {"ProjectFortress/LibraryBuiltin/NativeArray.fss": [4, 4, {"opr [i": 8}]},
+   "tests": ["NativeArraySubscriptBoundsWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk's native arrays no longer check subscript bounds themselves",
+     "since": "The one library has three array objects that keep their elements directly in a Java array: PrimitiveArray, PrimImmutableArray and PrimImmutableRR64Array. A subscript out of bounds on one of them, a read or for PrimitiveArray also an assignment, now gets Java's runtime exception; before, a bounds check written in Fortress ran first. An earlier change had added that check, and it was removed on purpose, for speed; subscripts within bounds give the same values, and the checks in the library code above these objects are untouched.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["arrays", "error messages", "speed"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "b465ba04a",
+       "how": "replaces",
+       "words": "subscript lines in ProjectFortress/LibraryBuiltin/NativeArray.fss are back to the team's, as they stood before b465ba04a"
+      }
+     ],
+     "where": [{"file": "NativeArray.fss", "in": []}]
+    }
+   ]
+  }
+ ]
+}
