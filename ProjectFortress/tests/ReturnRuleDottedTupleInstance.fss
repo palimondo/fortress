@@ -1,0 +1,42 @@
+component ReturnRuleDottedTupleInstance
+export Executable
+
+(* A dotted method m[\U\](x: U): U beside one of another number of parameters is a valid pair where the other one returns what m[\U\] returns at the tuple of its parameter types, and where the bound Object keeps U from every tuple (advanced/overloading.tex, section "Declarations with Static Parameters"; basic/types-vals-vars.tex, section "Tuple Types"). *)
+
+object Circle end
+
+object O
+  pair[\U\](x: U): U = x
+  pair(a: Circle, b: Circle): (Circle, Circle) = (a, b)
+
+  none[\U\](x: U): U = x
+  none(): () = ()
+
+  bounded[\U extends Object\](x: U): U = x
+  bounded(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+trait Bounded[\S\]
+  low[\U extends Object\](x: U): U = x
+  low[\U, V\](a: U, b: V): V = b
+end
+object Held[\S\]() extends Bounded[\S\] end
+
+inGeneric[\S extends Object\](h: Held[\S\], s: S): S = h.low(h.low("before", s))
+
+run(): () = do
+    n: ZZ32 = 3
+    c: Circle = O.pair(Circle)
+    (d, e) = O.pair(Circle, Circle)
+    O.none()
+    assert(O.none(n), 3, "one argument at none")
+    assert(O.bounded(n), 3, "one argument at bounded")
+    assert(O.bounded(n, n), 6, "two arguments at bounded")
+    h = Held[\String\]()
+    assert(h.low(n), 3, "one argument at low")
+    assert(h.low("a", n), 3, "two arguments at low")
+    assert(inGeneric[\String\](h, "s"), "s", "in a generic function")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,7 @@
+component WhereSizeAsValue
+export Executable
+trait X[\nat n\] end
+object O extends {X[\3\]} end
+size[\U\](u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = n
+run(): () = println(size(O))
+end

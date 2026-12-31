@@ -19,7 +19,7 @@ object Redeclares extends Tk
 end
 
 object Statics
-    g[\T\](t: T): T = t
+    g[\T extends Object\](t: T): T = t
     g[\T, V\](t1: T, t2: V): V = t2
 end
 

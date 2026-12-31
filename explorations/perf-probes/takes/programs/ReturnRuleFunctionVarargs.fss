@@ -1,0 +1,14 @@
+component ReturnRuleFunctionVarargs
+export Executable
+f[\U\](x: U): U = x
+f(xs: ZZ32...): ZZ32 = |xs|
+object O
+  m[\U\](x: U): U = x
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+run(): () = do
+  n: ZZ32 = 3
+  println("f " f(n, n))
+  println("m " O.m(n, n))
+end
+end

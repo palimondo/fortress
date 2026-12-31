@@ -1,0 +1,17 @@
+component ReturnRuleDottedTupleInstanceRefused
+export Executable
+
+(* In object O, m(a: ZZ32, b: ZZ32) is more specific than m[\U\](x: U), since a dotted call passes its arguments as one tuple. m[\U\] at U = (ZZ32, ZZ32) returns (ZZ32, ZZ32), which ZZ32 is not below, so the Return Type Rule refuses the pair at load (advanced/overloading.tex, section "Declarations with Static Parameters"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+
+object O
+  m[\U\](x: U): U = x
+  m(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    println(O.m(n, n))
+    println(O.m(n))
+  end
+
+end

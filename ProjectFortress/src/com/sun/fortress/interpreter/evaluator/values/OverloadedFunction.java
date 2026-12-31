@@ -1061,9 +1061,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      */
     static private boolean returnRuleAtObjectArguments(SingleFcn inner, List<FType> dIn,
                                                        SingleFcn outer, List<FType> dOut, SingleFcn holding) {
-        if (!(outer instanceof GenericFunctionOrMethod)) return false;
-        List<FType> outArgs =
-                GenericFunctionOrMethod.FunctionsAndState.symbolicStaticsByPartition.get((GenericFunctionOrMethod) outer);
+        List<FType> outArgs = symbolicStatics(outer);
         if (outArgs == null || dIn.size() != dOut.size()) return false;
         FType rOut = outer.getRange();
         FType rIn = inner.getRange();
@@ -1387,7 +1385,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * and otherwise refused (the Meet Rule).  Two dotted methods without
      * static parameters of different numbers of parameters are read across
      * their lengths (acrossLengths), but where one has no parameters.  A
-     * generic method beside one without static parameters, two generic
+     * generic method of one parameter that has a type parameter's type is
+     * read beside a method of another number of parameters at the one tuple
+     * that a call passes (atOneTuple).  Any other generic
+     * method beside one without static parameters, any other two generic
      * methods' instances of different numbers of parameters, and a pair with
      * a varargs parameter (refuseExpansionsAcrossLengths), are not read here.
      */
@@ -1398,6 +1399,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         List<FType> d2 = g.getNormalizedDomain();
         if (hasRest(d1) || hasRest(d2)) return DomainReading.NOT_READ;
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
+        if (d1.size() != d2.size() && takesOneTuple(f, d1)) return atOneTuple(f, d1, g, d2, false);
+        if (d1.size() != d2.size() && takesOneTuple(g, d2)) return atOneTuple(g, d2, f, d1, true);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
         if (!generic && !(plainDottedMethod(f) && plainDottedMethod(g))) return DomainReading.NOT_READ;
         if (d1.size() != d2.size()) {
@@ -1424,6 +1427,44 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
             boolean covered = generic ? genericMeetCovered(o1, o2, all) : methodOverlapCovered(o1, d1, o2, d2, all);
             return covered ? DomainReading.VALID : DomainReading.MEET;
+        }
+        catch (FortressException ex) {
+            return DomainReading.NOT_READ;
+        }
+    }
+
+    /**
+     * f is a generic dotted method's symbolic instance, of the parameter
+     * types d: one parameter, whose type is a static parameter of its own.
+     */
+    static private boolean takesOneTuple(SingleFcn f, List<FType> d) {
+        List<FType> own = symbolicStatics(f);
+        return own != null && d.size() == 1 && own.contains(d.get(0));
+    }
+
+    /**
+     * The generic dotted method g, whose one parameter has the type of a
+     * static parameter, dg (takesOneTuple), beside the dotted method f of the
+     * parameter types df, none or more than one: a dotted call passes its
+     * arguments as one tuple, () where there are none
+     * (Specification/basic/overloading.tex, "Applicability to Dotted Method
+     * Calls"), so f's declared domain lies inside g's where f's receiver is
+     * below g's and an instance of g holds that tuple, and the Return Type
+     * Rule reads the pair there, as validOnDeclaredDomains reads two
+     * functions so, and for a generic f at its declared types.  Any other
+     * such pair is not read.  first: f is the first of the pair.
+     */
+    static private DomainReading atOneTuple(SingleFcn g, List<FType> dg, SingleFcn f, List<FType> df, boolean first) {
+        try {
+            if (!Overload.MethodOverload.receiver((MethodClosure) f)
+                    .subtypeOf(Overload.MethodOverload.receiver((MethodClosure) g))) return DomainReading.NOT_READ;
+            List<FType> tuple = Collections.<FType>singletonList(FTypeTuple.make(df));
+            SingleFcn holding = methodInstanceHolding(g, tuple);
+            if (holding == null) return DomainReading.NOT_READ;
+            boolean below = symbolicStatics(f) != null ? f.getRange().subtypeOf(holding.getRange()) :
+                            f.getRange().subtypeOf(g.getRange())
+                            || returnRuleAtObjectArguments(f, tuple, g, dg, holding);
+            return below ? DomainReading.VALID : DomainReading.returnTypeRule(first);
         }
         catch (FortressException ex) {
             return DomainReading.NOT_READ;

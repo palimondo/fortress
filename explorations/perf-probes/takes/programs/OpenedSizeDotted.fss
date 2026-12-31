@@ -1,0 +1,13 @@
+component OpenedSizeDotted
+export Executable
+import NatReflect.{...}
+grown(k: ZZ32): ZZ32 = k + 1
+object B
+  m[\nat k\](x: ZZ32, v: N[\k\]): ZZ32 = k + x
+end
+run(): () = do
+  n = grown(4)
+  k = B.m(1, reflect(n))
+  println("bound " k)
+end
+end
