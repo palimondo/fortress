@@ -1,0 +1,29 @@
+(* Two declarations of which neither is more specific than the other, where one has a varargs parameter: each runs for the calls that it takes, functions and methods alike (basic/overloading.tex, sections "Overloading Resolution" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryVarargsNoOrder
+export Executable
+
+kind(b: Boolean, xs: ZZ32...): String = "ZZ32... " || |xs|
+kind(b: Boolean, x: String): String = "String"
+
+trait Pairs
+  m(p: (String, String)): String = "a pair"
+end
+trait Numbers
+  m(xs: ZZ32...): String = "ZZ32... " || |xs|
+end
+object Both extends { Pairs, Numbers }
+  m(): String = "none"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(kind(true, n, n), "ZZ32... 2", "numbers")
+    assert(kind(true, "s"), "String", "a string")
+    assert(kind(true), "ZZ32... 0", "nothing after the boolean")
+    assert(Both.m(n, n), "ZZ32... 2", "a method, numbers")
+    assert(Both.m("s", "t"), "a pair", "a method, a pair")
+    assert(Both.m(), "none", "a method, nothing")
+    println("PASS")
+  end
+
+end

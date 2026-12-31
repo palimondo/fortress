@@ -1191,7 +1191,9 @@ members.get(0) + "\n" +
             } else
                 taken = domain;
             array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
-            oneIsMore = array == 0 && Signature.canHoldTuple(varargsOf(principalMember.tagF)) || array == 1 && Signature.canHoldTuple(taken.get(0));
+            /* Beside self a value is one of two, and hands over itself. */
+            oneIsMore = (array == 0 || array == 1) && selfIndex() == Naming.NO_SELF &&
+                Signature.canHoldTuple(array == 1 ? taken.get(0) : varargsOf(principalMember.tagF));
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
@@ -1557,8 +1559,7 @@ members.get(0) + "\n" +
                 emitValues(arm, arm.plain, closure);
                 mv.visitLdcInsn(0);
             }
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "varargsArray",
-                               "(" + NamingCzar.descString + Naming.RTTI_CONTAINER_DESC + LIST_DESC + "I)" + Naming.internalToDesc(NamingCzar.internalObject));
+            CodeGen.emitArrayOfList(mv);
             if (!arm.isInferred())
                 InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(NamingCzar.varargsParamType(arm.varargs), ifNone, Flatten.Role.CAST_TARGET));
         }
@@ -1586,7 +1587,8 @@ members.get(0) + "\n" +
         }
     }
 
-    private static final String LIST_DESC = "[Ljava/lang/Object;";
+    /** The JVM type of a list of values whose number only a run tells. */
+    public static final String LIST_DESC = "[Ljava/lang/Object;";
 
     /* The type of the elements of f's varargs parameter, null where it has none. */
     private static Type varargsOf(Functional f) {
@@ -1817,17 +1819,46 @@ members.get(0) + "\n" +
         }
     }
 
-    /*
+    private void emitDescriptor(MethodVisitor mv, Type t, Arm arm) {
+        emitDescriptor(mv, t, arm, ifNone, operatorParameters());
+    }
+
+    private void emitDescriptor(MethodVisitor mv, StaticArg sa, Arm arm) {
+        emitDescriptor(mv, sa, arm, ifNone, operatorParameters());
+    }
+
+    /* The operator parameters of the code that holds this dispatch method. */
+    private Set<String> operatorParameters() {
+        Set<String> operators = new HashSet<String>();
+        if (templateStaticParams() != null)
+            for (StaticParam sp : templateStaticParams())
+                if (sp.getKind() instanceof KindOp) operators.add(sp.getName().getText());
+        return operators;
+    }
+
+    /**
      * Pushes the descriptor of the type t, by recursing through the structure, grabbing
      * singletons or invoking factory methods.  The argument of a static parameter of arm, where
      * that is not null, stands in its local; where t names no such one but one of the code
-     * around, the class loader writes the descriptor (MethodInstantiater.RTTI_METHOD).
+     * around, the class loader writes the descriptor (MethodInstantiater.RTTI_METHOD).  Of the
+     * operators in t, operatorsAround are static parameters of that code.
      */
-    private void emitDescriptor(MethodVisitor mv, Type t, Arm arm) {
+    public static void emitDescriptor(MethodVisitor mv, Type t, Arm arm, APIName ifNone, Set<String> operatorsAround) {
         if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
         boolean open = arm != null && arm.names(t);
-        if (!open && namesStaticParameterAround(t)) {
-            emitLoadersDescriptor(mv, NodeFactory.makeTypeArg(t));
+        if (t instanceof UnionType) {
+            List<Type> es = ((UnionType) t).getElements();
+            mv.visitLdcInsn(es.size());
+            mv.visitTypeInsn(Opcodes.ANEWARRAY, Naming.RTTI_CONTAINER_TYPE);
+            for (int i = 0; i < es.size(); i++) {
+                mv.visitInsn(Opcodes.DUP);
+                mv.visitLdcInsn(i);
+                emitDescriptor(mv, es.get(i), arm, ifNone, operatorsAround);
+                mv.visitInsn(Opcodes.AASTORE);
+            }
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "union", Naming.makeMethodDesc(Naming.RTTI_CONTAINER_ARRAY_DESC, Naming.RTTI_CONTAINER_DESC));
+        } else if (!open && namesStaticParameterAround(t, operatorsAround)) {
+            emitLoadersDescriptor(mv, NodeFactory.makeTypeArg(t), ifNone);
         } else if (t instanceof VarType) {
             mv.visitVarInsn(Opcodes.ALOAD, arm.local(((VarType) t).getName()));
         } else if (t instanceof TraitType) {
@@ -1837,9 +1868,9 @@ members.get(0) + "\n" +
                 List<String> operators = new ArrayList<String>();
                 for (StaticArg sa : args)
                     if (sa instanceof OpArg) operators.add(((OpArg) sa).getId().getText());
-                    else emitDescriptor(mv, sa, arm);
+                    else emitDescriptor(mv, sa, arm, ifNone, operatorsAround);
                 //find component for type and call factory
-                String typeName = Naming.oprArgAnnotatedRTTI(CodeGen.stemFromId(((TraitType) t).getName(), packageAndClassName), operators);
+                String typeName = Naming.oprArgAnnotatedRTTI(CodeGen.stemFromId(((TraitType) t).getName(), NamingCzar.javaPackageClassForApi(ifNone)), operators);
                 int n = args.size() - operators.size();
                 if (n == 0)
                     mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(typeName), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
@@ -1847,16 +1878,16 @@ members.get(0) + "\n" +
                     mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(typeName),Naming.RTTI_FACTORY, Naming.rttiFactorySig(n));
             } else {
                 //find component for type and grab singleton RTTI
-                String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, Flatten.Role.CLASS);
+                String typeName = NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
             }
         } else if (t instanceof TupleType && !((TupleType) t).getElements().isEmpty()) {
             List<Type> es = ((TupleType) t).getElements();
-            for (Type e : es) emitDescriptor(mv, e, arm);
+            for (Type e : es) emitDescriptor(mv, e, arm, ifNone, operatorsAround);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(es.size())), Naming.RTTI_FACTORY, Naming.rttiFactorySig(es.size()));
         } else if (t instanceof ArrowType) {
-            emitDescriptor(mv, ((ArrowType) t).getDomain(), arm);
-            emitDescriptor(mv, ((ArrowType) t).getRange(), arm);
+            emitDescriptor(mv, ((ArrowType) t).getDomain(), arm, ifNone, operatorsAround);
+            emitDescriptor(mv, ((ArrowType) t).getRange(), arm, ifNone, operatorsAround);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(2)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(2));
         } else if (open) {
             throw new CompilerError("No descriptor of the type " + t);
@@ -1867,9 +1898,9 @@ members.get(0) + "\n" +
         }
     }
 
-    private void emitDescriptor(MethodVisitor mv, StaticArg sa, Arm arm) {
+    private static void emitDescriptor(MethodVisitor mv, StaticArg sa, Arm arm, APIName ifNone, Set<String> operatorsAround) {
         if (sa instanceof TypeArg) {
-            emitDescriptor(mv, ((TypeArg) sa).getTypeArg(), arm);
+            emitDescriptor(mv, ((TypeArg) sa).getTypeArg(), arm, ifNone, operatorsAround);
             return;
         }
         IdOrOp name = Arm.nameOf(sa);
@@ -1878,15 +1909,11 @@ members.get(0) + "\n" +
         else if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntBase || sa instanceof BoolArg && ((BoolArg) sa).getBoolArg() instanceof BoolBase)
             MethodInstantiater.sizeReference(mv, sa.accept(NamingCzar.spkTagger(null)).getB());
         else
-            emitLoadersDescriptor(mv, sa);
+            emitLoadersDescriptor(mv, sa, ifNone);
     }
 
-    /* Whether the type t names a static parameter of the code that holds this dispatch method. */
-    private boolean namesStaticParameterAround(Type t) {
-        final Set<String> operators = new HashSet<String>();
-        if (templateStaticParams() != null)
-            for (StaticParam sp : templateStaticParams())
-                if (sp.getKind() instanceof KindOp) operators.add(sp.getName().getText());
+    /* Whether the type t names a static parameter of the code around, whose operator parameters are operators. */
+    private static boolean namesStaticParameterAround(Type t, final Set<String> operators) {
         final boolean[] found = { false };
         t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
             @Override public void forVarType(VarType v) { found[0] = true; }
@@ -1897,7 +1924,7 @@ members.get(0) + "\n" +
         return found[0];
     }
 
-    private void emitLoadersDescriptor(MethodVisitor mv, StaticArg sa) {
+    private static void emitLoadersDescriptor(MethodVisitor mv, StaticArg sa, APIName ifNone) {
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.magicInterpClass,
                 Naming.opForString(MethodInstantiater.RTTI_METHOD, NamingCzar.instantiatedGenericDecoration(Useful.list(sa), ifNone)),
                 "()" + Naming.RTTI_CONTAINER_DESC);
