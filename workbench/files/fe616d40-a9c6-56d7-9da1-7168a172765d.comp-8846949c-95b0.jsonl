@@ -126,3 +126,5 @@
 {"id": "fa036911-7481", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "how": "read", "part": "part"}
 {"id": "0fe4f8af-e2da", "file": ".claude/skills/coordinator/scripts/annotate/README.md", "version": "d0e0cb98b572", "how": "read", "part": "30-50, filtered"}
 {"id": "0fe4f8af-e2da", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "0ee44697a2e5", "how": "searched", "part": "28-28 36-36 89-89 128-128 136-136 162-162 188-188 261-261, filtered", "words": "prefix|shared|once"}
+{"id": "cf173351-11fd", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "0ee44697a2e5", "how": "read", "part": "part, filtered"}
+{"id": "94a0f4a6-d6e1", "file": ".claude/skills/coordinator/scripts/trace_flow.py", "version": "ebfa3575ab88", "how": "searched", "part": "2-2 89-89 91-92 95-95 123-123 140-140 630-630 889-890 893-893 895-895", "words": "index"}
