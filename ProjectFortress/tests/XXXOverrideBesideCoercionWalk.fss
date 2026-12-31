@@ -1,0 +1,26 @@
+(* A functional method that the object's override has replaced is no candidate of a call either where only a coercion makes the argument fit (traits.tex, section "Method Declarations"): the call names the override. Walk counts both and stops, 'Ambiguous coercion'. *)
+component XXXOverrideBesideCoercionWalk
+export Executable
+
+trait Colour
+    coerce(x: ZZ32) = Ink(x)
+end
+object Ink(shade: ZZ32) extends Colour
+    coerce(x: ZZ32) = Ink(x)
+end
+
+trait Pen
+    dip(self, x: Ink): String = "inherited"
+end
+object Quill extends Pen
+    override dip(self, x: Colour): String = "override"
+end
+
+dipped(shade: ZZ32): String = dip(Quill, shade)
+
+run(): () = do
+    assert(dipped(3), "override", "the override alone is there")
+    println("PASS")
+end
+
+end
