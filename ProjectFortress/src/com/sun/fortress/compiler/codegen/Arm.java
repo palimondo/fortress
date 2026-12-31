@@ -14,12 +14,16 @@ package com.sun.fortress.compiler.codegen;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.OverloadSet.CapStructure;
+import com.sun.fortress.compiler.OverloadSet.OperatorStructure;
 import com.sun.fortress.compiler.OverloadSet.SelfTypeStructure;
 import com.sun.fortress.compiler.OverloadSet.SizeLiteralStructure;
 import com.sun.fortress.compiler.OverloadSet.TypeStructure;
@@ -32,6 +36,9 @@ import com.sun.fortress.nodes.AbbreviatedType;
 import com.sun.fortress.nodes.AnyType;
 import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
+import com.sun.fortress.nodes.BoolArg;
+import com.sun.fortress.nodes.BoolBase;
+import com.sun.fortress.nodes.BoolRef;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
@@ -40,7 +47,10 @@ import com.sun.fortress.nodes.IntBase;
 import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.KindInt;
 import com.sun.fortress.nodes.KindNat;
-import com.sun.fortress.nodes.NamedType;
+import com.sun.fortress.nodes.KindOp;
+import com.sun.fortress.nodes.KindType;
+import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
+import com.sun.fortress.nodes.Op;
 import com.sun.fortress.nodes.OpArg;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
@@ -52,22 +62,52 @@ import com.sun.fortress.nodes.TypeArg;
 import com.sun.fortress.nodes.VarType;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
-import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.F;
 import com.sun.fortress.useful.MultiMap;
+import com.sun.fortress.useful.Pair;
 import com.sun.fortress.useful.Useful;
 
 /**
  * Whether one declaration runs with the values that a dispatch method takes, and at which static
- * arguments: what the method tests of each value, what fixes each static argument, and how the
+ * arguments: what the method tests of each value, what gives each static argument, and how the
  * values go to the declaration.  It is made at compile time and writes nothing; the dispatch
  * method writes its branch from it (OverloadSet.generateCall).
+ *
+ * The declaration applies where some static arguments within their bounds take the values
+ * (overloading.tex, section "Overloading Resolution").  A static parameter that is an argument
+ * of a value's type is fixed by it.  One that is a parameter's whole type only lies above the
+ * value's type, and its argument is the least of its upper bounds: those that it declares, and
+ * those that the static type of the call places on it through the declaration's result type.
+ * Where the static types of the call tell every static argument, the declaration is called at
+ * them, and each value is tested against its parameter's type there.
  */
 public final class Arm {
+
+    /** What a dispatch method knows of its calls, over its own static parameters. */
+    public static final class Call {
+        /* The component or api that writes the dispatch method. */
+        final APIName in;
+        final OverloadingOracle types;
+        /* The dispatch method's static parameters with their bounds. */
+        final TypeAnalyzer scope;
+        /* The static type of a call. */
+        final Type result;
+        /* The number of values that the method takes: a tuple is one, or one for each element. */
+        final int values;
+
+        public Call(APIName in, OverloadingOracle types, TypeAnalyzer scope, Type result, int values) {
+            this.in = in;
+            this.types = types;
+            this.scope = scope;
+            this.result = result;
+            this.values = values;
+        }
+    }
 
     /** What is tested of each value that the dispatch method takes, in the declaration's order; null at self, which needs no test. */
     public final TypeStructure[] tests;
@@ -78,15 +118,24 @@ public final class Arm {
     /** Whether the dispatch method takes the elements of the declaration's one parameter, of a tuple type. */
     public final boolean elements;
 
-    /** The declaration's static parameters whose arguments the values give, in the order in which they are found; empty where they give none. */
-    public final List<Unknown> unknowns;
+    /** The static arguments, in the declaration's order, where the static types of the call tell them all; else null. */
+    public final List<StaticArg> instance;
 
-    /** The structure of the result type.  Nothing reads it yet. */
-    final TypeStructure result;
+    /** The static parameters, where the static types do not tell every argument; else empty. */
+    public final List<Unknown> unknowns = new ArrayList<Unknown>();
+
+    /** What the dispatch method finds of their arguments in the values, in order. */
+    public final List<Step> steps = new ArrayList<Step>();
+
+    /** Those that no value fixes, in the order in which their arguments are chosen after that. */
+    public final List<Unknown> chosen = new ArrayList<Unknown>();
+
+    /** Whether the declaration needs a static argument that neither a value nor the call tells, as a size: then it applies to no call. */
+    public final boolean lacksArgument;
 
     /**
-     * A static parameter of the declaration, and what fixes its argument.  A place is the local
-     * that holds the type, or the size, that a test found in a value where the parameter stands.
+     * A static parameter of the declaration, and what gives its argument.  A place is the local
+     * that holds a type, or a size, that a test found in a value.
      */
     public static final class Unknown {
         public final StaticParam parameter;
@@ -94,25 +143,90 @@ public final class Arm {
         public final int local;
         /** The places that the argument equals, lies above, and lies below. */
         public final List<Integer> exact = new ArrayList<Integer>(), below = new ArrayList<Integer>(), above = new ArrayList<Integer>();
-        /** The parameters that this one bounds: its argument lies above each one's. */
+        /** The parameters that this one bounds and that a value fixes: its argument lies above each one's. */
         public final List<Unknown> bounded = new ArrayList<Unknown>();
-        /** The parameter's own bounds that name no static parameter. */
+        /** Its own bounds that name no static parameter of the declaration. */
         public final List<Type> bounds = new ArrayList<Type>();
-        /** What its bounds that name a static parameter ask of its argument. */
-        public final List<TypeStructure> openBounds = new ArrayList<TypeStructure>();
-        /** The argument that the call gives, where no value tells one; else null. */
-        public StaticArg called;
+        /** Its own bounds that name one. */
+        public final List<Type> openBounds = new ArrayList<Type>();
+        /** The argument, where no value fixes it and the call tells it; else null. */
+        public StaticArg given;
+        /** Where that is null too: its upper bounds that name no static parameter of the declaration, without those that lie above another. */
+        public final List<Type> upper = new ArrayList<Type>();
+        /** And those that name one, whose argument is chosen before. */
+        public final List<Type> openUpper = new ArrayList<Type>();
+        /** Whether the argument is the join of those of the parameters bounded, where they have one. */
+        public boolean joins;
+
+        private boolean matched;
 
         private Unknown(StaticParam parameter, int local) {
             this.parameter = parameter;
             this.local = local;
         }
 
-        /** Whether a value, the call or another parameter gives the argument. */
+        /** Whether a value fixes the argument. */
         public boolean isFixed() {
-            return !exact.isEmpty() || !below.isEmpty() || called != null || !bounded.isEmpty();
+            return !exact.isEmpty();
+        }
+
+        /** The places of the types that the argument lies above, those of the parameters that this one bounds among them. */
+        public List<Integer> lowers() {
+            List<Integer> all = new ArrayList<Integer>(below);
+            for (Unknown b : bounded) all.add(b.local);
+            return all;
+        }
+
+        private String name() {
+            return parameter.getName().getText();
         }
     }
+
+    /**
+     * Either the argument of a parameter that a value fixes is held against all that is known of
+     * it, and kept; or each type that lies below the argument of one that no value has fixed is
+     * held against its bounds, which can fix that and other parameters.
+     */
+    public static final class Step {
+        public final Unknown of;
+        public final boolean fixed;
+        /** What the bounds that name static parameters, and are none alone, ask of it. */
+        public final List<Match> matches = new ArrayList<Match>();
+
+        private Step(Unknown of, boolean fixed) {
+            this.of = of;
+            this.fixed = fixed;
+        }
+    }
+
+    /** What a bound that names static parameters asks of the type at a place. */
+    public static final class Match {
+        public final int place;
+        public final TypeStructure bound;
+        /** The parameters whose arguments were found before, each with the place at which this match finds one again. */
+        public final List<Pair<Unknown, Integer>> again = new ArrayList<Pair<Unknown, Integer>>();
+
+        private Match(int place, TypeStructure bound) {
+            this.place = place;
+            this.bound = bound;
+        }
+    }
+
+    /**
+     * Where the type t names static parameters of the declaration in the parameter type of an
+     * arrow, and other places fix them: the type at the place lies above t at their arguments.
+     */
+    public static final class Cap {
+        public final int place;
+        public final Type type;
+
+        private Cap(int place, Type type) {
+            this.place = place;
+            this.type = type;
+        }
+    }
+
+    public final List<Cap> caps = new ArrayList<Cap>();
 
     /** Names the type of self in the closure of a generic method, at its declaring type's static parameters. */
     public interface SelfTypes {
@@ -122,38 +236,42 @@ public final class Arm {
     /* The component or api that writes the dispatch method. */
     private final APIName in;
     private final SelfTypes selfTypes;
+    private final Told told;
+    private int firstArgument;
 
     /**
-     * What the declaration f asks in a dispatch method of the component in, which takes the number
-     * taken of values.  statics are f's static parameters with their bounds, null where it has
-     * none.  Where at is not null, the arm runs at the static arguments that it puts in for them.
-     * self is the place of self among f's parameters where the method takes it as its receiver.
-     * called gives a parameter the argument that the call has at its place.
+     * What the declaration f asks of a call.  statics are f's static parameters with their
+     * bounds, null where it has none.  taken are the static types of the values, one for each
+     * parameter of f, null where none is known.  at are the static arguments where f is the
+     * declaration that the call names, else null.  self is the place of self among f's
+     * parameters where the dispatch method takes it as its receiver.  called gives a parameter
+     * the argument that the call has at its place.
      */
-    public Arm(APIName in, OverloadingOracle types, Functional f, List<StaticParam> statics, StaticTypeReplacer at,
-               int taken, int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called) {
-        this.in = in;
+    public Arm(Call call, Functional f, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
+               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called) {
+        this.in = call.in;
         this.selfTypes = selfTypes;
-        if (at != null) statics = null;
+        told = statics == null || at != null ? null : new Told(call, f, statics, taken, called);
+        instance = told == null ? at : told.all();
+        lacksArgument = told != null && told.lacksArgument;
+        StaticTypeReplacer there = instance == null || statics == null ? null : new StaticTypeReplacer(statics, instance);
+        if (there != null) statics = null;
+
         int parameters = f.parameters().size();
         MultiMap<String, TypeStructure> places = new MultiMap<String, TypeStructure>();
-
-        Type range = types.getRangeType(f);
-        if (at != null) range = at.replaceIn(range);
-        // A union or an intersection has no structure.
-        result = STypesUtil.holdsJoinOrMeet(range) ? null : makeTypeStructure(range, null, 1, 0, statics, f);
-
-        Type domain = types.getDomainType(f);
+        Type domain = call.types.getDomainType(f);
         boolean lone = parameters == 1;
-        if (lone && taken == 1 && (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
+        int next = 1;
+        if (lone && call.values == 1 && (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
             /* The member's one parameter is a tuple, or ().  Its own method takes
              * the tuple's elements, one JVM parameter each, and none for (), but
              * the dispatch method takes one value: the arm tests that value as
              * the tuple, or as (), and its call passes the elements
              * (CodeGen.pushTupleElements), or nothing. */
-            whole = (TupleType) (at == null ? domain : at.replaceIn(domain));
+            whole = (TupleType) (there == null ? domain : there.replaceIn(domain));
             elements = false;
             tests = new TypeStructure[] { makeTypeStructure(whole, places, 1, parameters, statics, f) };
+            next = tests[0].successorIndex;
         } else if (lone && domain instanceof TupleType) {
             /* The dispatch method takes the tuple's elements: the arm tests
              * each at its argument's local, as its call loads it.  A lone
@@ -163,72 +281,64 @@ public final class Arm {
             elements = true;
             List<Type> tl = ((TupleType) domain).getElements();
             tests = new TypeStructure[tl.size()];
-            int next = tl.size();
+            next = tl.size();
             for (int j = 0; j < tl.size(); j++) {
                 Type t = STypesUtil.insertStaticParams(tl.get(j), domain.getInfo().getStaticParams());
-                tests[j] = makeTypeStructure(at == null ? t : at.replaceIn(t), places, 1, next, statics, f);
+                tests[j] = makeTypeStructure(there == null ? t : there.replaceIn(t), places, 1, next, statics, f);
                 next = tests[j].successorIndex;
             }
         } else {
             whole = null;
             elements = false;
             tests = new TypeStructure[parameters];
-            int next = parameters;
+            next = parameters;
             for (int j = 0; j < parameters; j++) {
                 if (j == self) continue;
-                Type t = types.getParamType(f, j);
-                tests[j] = makeTypeStructure(at == null ? t : at.replaceIn(t), places, 1, next, statics, f);
+                Type t = call.types.getParamType(f, j);
+                tests[j] = makeTypeStructure(there == null ? t : there.replaceIn(t), places, 1, next, statics, f);
                 next = tests[j].successorIndex;
             }
         }
-        unknowns = isInferred() ? unknowns(statics, places, tests[tests.length - 1].successorIndex, called)
-                                : Collections.<Unknown>emptyList();
+        if (statics != null && !lacksArgument) infer(statics, places, next);
     }
 
-    /** Whether the values give the declaration's static arguments: where a type tested names one of its static parameters. */
+    /** Whether the dispatch method finds static arguments in the values. */
     public boolean isInferred() {
-        for (TypeStructure t : tests)
-            if (t != null && t.containsTypeVariables) return true;
-        return false;
+        return !unknowns.isEmpty();
     }
 
     /** The local that takes the argument of the declaration's static parameter at the place i. */
     public int argument(int i) {
-        return unknowns.get(unknowns.size() - 1 - i).local;
+        return firstArgument + i;
     }
 
-    /* What fixes each of statics, the last first, since a bound names the parameters before its
-       own: the places where the tests find it, and the bounds.  local is the first free local. */
-    private List<Unknown> unknowns(List<StaticParam> statics, MultiMap<String, TypeStructure> places, int local,
-                                   F<StaticParam, StaticArg> called) {
+    /*
+     * What gives each of statics, a parameter after those whose bounds name it: the places where
+     * the tests find it, and what its bounds find in the types there.  local is the first free
+     * local.
+     */
+    private void infer(List<StaticParam> statics, MultiMap<String, TypeStructure> places, int local) {
         List<Unknown> all = new ArrayList<Unknown>();
+        Set<String> names = names(statics);
+        firstArgument = local;
         for (StaticParam sp : statics) all.add(new Unknown(sp, local++));
-        MultiMap<Unknown, StaticParam> bounded = new MultiMap<Unknown, StaticParam>();
-        MultiMap<Unknown, Type> bounds = new MultiMap<Unknown, Type>(), openBounds = new MultiMap<Unknown, Type>();
-        for (int outer = 0; outer < statics.size(); outer++) {
-            Unknown u = all.get(outer);
+        for (Unknown u : all) {
             // a size has no bound its descriptor could meet, so its extends clause is skipped
             if (u.parameter.getKind() instanceof KindNat || u.parameter.getKind() instanceof KindInt) continue;
-            for (BaseType b : u.parameter.getExtendsClause()) {
-                if (b instanceof VarType) {
-                    String name = ((VarType) b).getName().getText();
-                    Unknown bound = null;
-                    for (int inner = 0; inner < outer && bound == null; inner++)
-                        if (name.equals(statics.get(inner).getName().getText())) bound = all.get(inner);
-                    if (bound == null)
-                        throw new CompilerError("Bad Scoping of static parameters found during runtime inference codegen:" +
-                                                name + " not declared before used in a bound");
-                    bounded.putItem(bound, u.parameter);
-                } else if (b instanceof NamedType && !(b instanceof AnyType)) {
-                    (isGeneric(b) ? openBounds : bounds).putItem(u, b);
-                }
-            }
+            for (BaseType b : u.parameter.getExtendsClause())
+                if (names(b, names)) u.openBounds.add(b);
+                else if (!(b instanceof AnyType)) u.bounds.add(b);
         }
         Collections.reverse(all);
+        for (Unknown u : all) boundsLast(u, all);
         for (Unknown u : all) {
-            Set<TypeStructure> found = places.get(u.parameter.getName().getText());
-            if (found != null) for (TypeStructure t : found)
-                (t.variance == TypeStructure.INVARIANT ? u.exact : t.variance == TypeStructure.COVARIANT ? u.below : u.above).add(t.localIndex);
+            Set<TypeStructure> found = places.get(u.name());
+            if (found != null) for (TypeStructure t : found) add(u, t);
+            if (u.name().equals(Naming.UP_INDEX)) {
+                // no static parameter of the declaration's: the closure of a method takes self at the receiver's own type
+                u.exact.addAll(u.below);
+                u.below.clear();
+            }
             /* The places in the parameters' order, by their locals: found is a set
              * that iterates in the order of the TypeStructures' identity hashes, so that
              * two compiles chose another first place and compared the others in another
@@ -236,20 +346,390 @@ public final class Arm {
             Collections.sort(u.exact);
             Collections.sort(u.below);
             Collections.sort(u.above);
-            if (u.exact.isEmpty() && !u.above.isEmpty())
-                throw new CompilerError("non-invariant inference with contravariance not implemented");
-            if (found == null || found.isEmpty()) u.called = called.apply(u.parameter);
-            if (bounded.containsKey(u)) for (StaticParam sp : bounded.get(u)) u.bounded.add(all.get(statics.size() - 1 - statics.indexOf(sp)));
-            if (bounds.containsKey(u)) u.bounds.addAll(bounds.get(u));
-            /* An argument that nothing fixes is tested against no bound. */
-            if (openBounds.containsKey(u) && u.isFixed())
-                for (Type b : openBounds.get(u)) {
-                    TypeStructure t = makeTypeStructure(b, places, TypeStructure.COVARIANT, local, statics, null);
-                    local = t.successorIndex;
-                    u.openBounds.add(t);
+        }
+        List<Unknown> left = new ArrayList<Unknown>(unknowns);
+        while (!left.isEmpty()) {
+            Unknown u = left.get(0);
+            for (int i = left.size() - 1; i >= 0; i--)
+                if (left.get(i).isFixed() || !left.get(i).lowers().isEmpty()) u = left.get(i);
+            left.remove(u);
+            boolean fixed = u.isFixed();
+            local = step(u, fixed, statics, left, local);
+            u.matched = true;
+            /* A bound at the parameter itself, as T extends Eq[\T\], fixes it by a type below it. */
+            if (!fixed && u.isFixed()) local = step(u, true, statics, left, local);
+            for (Type b : u.openBounds)
+                if (b instanceof VarType) {
+                    Unknown bound = named(((VarType) b).getName().getText());
+                    if (u.isFixed()) bound.bounded.add(u); else bound.below.addAll(u.below);
                 }
         }
-        return all;
+        for (Unknown u : unknowns) {
+            if (u.isFixed()) continue;
+            chosen.add(0, u);
+            u.given = told.argument(u.parameter);
+            u.upper.addAll(told.upper(u.parameter, false));
+            for (Type b : u.openBounds)
+                if (told.there(b, u.parameter, null) == null && !names(b, Collections.singleton(u.name()))) u.openUpper.add(b);
+            if (u.upper.get(0) instanceof AnyType && !(u.openUpper.isEmpty() && u.above.isEmpty())) u.upper.clear();
+            u.joins = u.given == null && !u.bounded.isEmpty() && u.below.isEmpty() && u.above.isEmpty();
+        }
+    }
+
+    /* Puts u among the unknowns, after those of all whose bounds name it. */
+    private void boundsLast(Unknown u, List<Unknown> all) {
+        if (u.matched || unknowns.contains(u)) return;
+        u.matched = true; // while those before it are put there
+        Set<String> name = Collections.singleton(u.name());
+        for (Unknown v : all)
+            for (Type b : v.openBounds)
+                if (names(b, name)) boundsLast(v, all);
+        u.matched = false;
+        unknowns.add(u);
+    }
+
+    private Unknown named(String name) {
+        for (Unknown u : unknowns)
+            if (u.name().equals(name)) return u;
+        throw new CompilerError("No static parameter of this arm: " + name);
+    }
+
+    private static void add(Unknown u, TypeStructure t) {
+        (t.variance == TypeStructure.INVARIANT ? u.exact : t.variance == TypeStructure.COVARIANT ? u.below : u.above).add(t.localIndex);
+    }
+
+    /* The step of u, its argument fixed or not; local is the first free local, and the answer the first after it. */
+    private int step(Unknown u, boolean fixed, List<StaticParam> statics, List<Unknown> left, int local) {
+        Step step = new Step(u, fixed);
+        steps.add(step);
+        for (int place : fixed ? u.exact.subList(0, 1) : u.lowers())
+            for (Type b : u.openBounds) {
+                if (b instanceof VarType) continue;
+                MultiMap<String, TypeStructure> found = new MultiMap<String, TypeStructure>();
+                Match m = new Match(place, makeTypeStructure(b, found, TypeStructure.COVARIANT, local, statics, null));
+                local = m.bound.successorIndex;
+                step.matches.add(m);
+                for (StaticParam sp : statics) {
+                    Set<TypeStructure> at = found.get(sp.getName().getText());
+                    if (at == null) continue;
+                    List<TypeStructure> inOrder = new ArrayList<TypeStructure>(at);
+                    Collections.sort(inOrder, IN_ORDER);
+                    Unknown v = named(sp.getName().getText());
+                    for (TypeStructure t : inOrder)
+                        if (fixed && v == u || v.matched && v.isFixed()) {
+                            m.again.add(new Pair<Unknown, Integer>(v, t.localIndex));
+                        } else {
+                            add(v, t);
+                            if (v.matched) left.add(v); // fixed only now, after its step
+                        }
+                }
+            }
+        return local;
+    }
+
+    private static final Comparator<TypeStructure> IN_ORDER = new Comparator<TypeStructure>() {
+        public int compare(TypeStructure a, TypeStructure b) {
+            return a.localIndex - b.localIndex;
+        }
+    };
+
+    private static Set<String> names(List<StaticParam> statics) {
+        Set<String> names = new HashSet<String>();
+        for (StaticParam sp : statics) names.add(sp.getName().getText());
+        return names;
+    }
+
+    /** Whether the type t names a static parameter whose name is one of names. */
+    public static boolean names(Type t, final Set<String> names) {
+        final boolean[] found = { false };
+        t.accept(new NodeDepthFirstVisitor_void() {
+            private void see(IdOrOp name) {
+                if (names.contains(name.getText())) found[0] = true;
+            }
+            @Override public void forVarType(VarType v) { see(v.getName()); }
+            @Override public void forIntRef(IntRef r) { see(r.getName()); }
+            @Override public void forBoolRef(BoolRef r) { see(r.getName()); }
+            @Override public void forOpArg(OpArg a) { see(a.getId()); }
+        });
+        return found[0];
+    }
+
+    /** The name that the static argument a is alone, of a type variable, a size, a boolean or an operator; else null. */
+    public static IdOrOp nameOf(StaticArg a) {
+        if (a instanceof OpArg) return ((OpArg) a).getId();
+        if (a instanceof IntArg && ((IntArg) a).getIntVal() instanceof IntRef)
+            return ((IntRef) ((IntArg) a).getIntVal()).getName();
+        if (a instanceof BoolArg && ((BoolArg) a).getBoolArg() instanceof BoolRef)
+            return ((BoolRef) ((BoolArg) a).getBoolArg()).getName();
+        if (a instanceof TypeArg && ((TypeArg) a).getTypeArg() instanceof VarType)
+            return ((VarType) ((TypeArg) a).getTypeArg()).getName();
+        return null;
+    }
+
+    /** Whether the type t names a static parameter whose argument the dispatch method finds. */
+    public boolean names(Type t) {
+        for (Unknown u : unknowns)
+            if (names(t, Collections.singleton(u.name()))) return true;
+        return false;
+    }
+
+    /** The local that holds the argument of the static parameter of the name, and whether there is one. */
+    public int local(IdOrOp name) {
+        return named(name.getText()).local;
+    }
+
+    public boolean isOwn(IdOrOp name) {
+        for (Unknown u : unknowns)
+            if (u.name().equals(name.getText())) return true;
+        return false;
+    }
+
+    /*
+     * What the static types of a call tell of the static arguments of the declaration f that a
+     * dispatch method runs, each over the dispatch method's static parameters.
+     */
+    private static final class Told {
+        private final Call call;
+        private final List<StaticParam> statics;
+        private final F<StaticParam, StaticArg> called;
+        private final List<Type> parameters = new ArrayList<Type>(), taken;
+        /* By a static parameter's name: the argument that the values' static types fix and that
+           the call's fixes, and the upper bounds that the call's places on it. */
+        private final Map<String, StaticArg> byValues = new HashMap<String, StaticArg>(), byResult = new HashMap<String, StaticArg>();
+        private final Map<String, List<Type>> aboveByResult = new HashMap<String, List<Type>>();
+        /* The static parameters that a value's type fixes or places below a type, and those that are a parameter's whole type. */
+        private final Set<String> inValues = new HashSet<String>(), lowered = new HashSet<String>();
+        private final Set<Type> capped = new HashSet<Type>();
+        private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
+        boolean lacksArgument;
+
+        Told(Call call, Functional f, List<StaticParam> statics, List<Type> taken, F<StaticParam, StaticArg> called) {
+            this.call = call;
+            this.statics = statics;
+            this.called = called;
+            this.taken = taken;
+            Set<String> names = names(statics);
+            List<Type> below = new ArrayList<Type>();
+            for (int i = 0; i < taken.size(); i++) {
+                Type t = declared(call.types.getParamType(f, i));
+                parameters.add(t);
+                see(t, TypeStructure.COVARIANT, names, below);
+                if (taken.get(i) != null) match(t, declared(taken.get(i)), byValues, null);
+            }
+            if (names.contains(Naming.UP_INDEX)) {
+                /* The closure of a method finds the arguments of its type in self. */
+                inValues.add(Naming.UP_INDEX);
+                for (StaticParam sp : ((Method) f).traitStaticParameters())
+                    if (!(sp.getKind() instanceof KindOp)) inValues.add(sp.getName().getText());
+            }
+            for (Type t : below) {
+                Set<String> named = new HashSet<String>();
+                for (String name : names)
+                    if (names(t, Collections.singleton(name))) named.add(name);
+                if (inValues.containsAll(named)) capped.add(t); else inValues.addAll(named);
+            }
+            match(declared(call.types.getRangeType(f)), declared(call.result), byResult, aboveByResult);
+            for (StaticParam sp : statics) argument(sp);
+        }
+
+        private static Type declared(Type t) {
+            return t instanceof TraitSelfType ? ((TraitSelfType) t).getNamed() : t;
+        }
+
+        /* Which static parameters the type t names, and how a value of it gives them.  To below come the
+           types that name some and lie below a type of the value. */
+        private void see(Type t, int variance, Set<String> names, List<Type> below) {
+            if (t instanceof VarType) {
+                String name = ((VarType) t).getName().getText();
+                if (names.contains(name)) (variance == TypeStructure.COVARIANT ? lowered : inValues).add(name);
+            } else if (t instanceof TupleType) {
+                for (Type e : ((TupleType) t).getElements()) see(e, variance, names, below);
+            } else if (t instanceof ArrowType) {
+                see(((ArrowType) t).getDomain(), -variance, names, below);
+                see(((ArrowType) t).getRange(), variance, names, below);
+            } else if (variance == TypeStructure.CONTRAVARIANT && t instanceof TraitType && names(t, names)) {
+                below.add(t);
+            } else {
+                for (String name : names)
+                    if (names(t, Collections.singleton(name))) inValues.add(name);
+            }
+        }
+
+        /** Whether other places fix the static parameters that the type t names, where a value's type lies above t. */
+        boolean capped(Type t) {
+            return capped.contains(t);
+        }
+
+        /* The static parameter that the type t is, else null. */
+        private StaticParam parameter(Type t) {
+            return t instanceof VarType ? parameter(((VarType) t).getName().getText()) : null;
+        }
+
+        private StaticParam parameter(String name) {
+            for (StaticParam sp : statics)
+                if (sp.getName().getText().equals(name)) return sp;
+            return null;
+        }
+
+        /*
+         * What is known where the type mine of the declaration, at its static arguments, and the
+         * type theirs of the call have a value in common; or, where above is not null, where mine
+         * lies below theirs.  No value has two instances of one trait among its types, so the
+         * arguments of mine there and of theirs are equal.
+         */
+        private void match(Type mine, Type theirs, Map<String, StaticArg> equal, Map<String, List<Type>> above) {
+            StaticParam sp = parameter(mine);
+            if (sp != null) {
+                if (above == null || theirs instanceof AnyType) return;
+                String name = sp.getName().getText();
+                if (!above.containsKey(name)) above.put(name, new ArrayList<Type>());
+                above.get(name).add(theirs);
+            } else if (mine instanceof TraitType && theirs instanceof TraitType) {
+                TraitType there = call.scope.instanceAbove((TraitType) mine, ((TraitType) theirs).getName());
+                if (there != null) equal(there.getArgs(), ((TraitType) theirs).getArgs(), equal);
+            } else if (mine instanceof TupleType && theirs instanceof TupleType) {
+                List<Type> m = ((TupleType) mine).getElements(), t = ((TupleType) theirs).getElements();
+                if (m.size() == t.size() && ((TupleType) mine).getVarargs().isNone() && ((TupleType) theirs).getVarargs().isNone())
+                    for (int i = 0; i < m.size(); i++) match(m.get(i), t.get(i), equal, above);
+            } else if (mine instanceof ArrowType && theirs instanceof ArrowType) {
+                match(((ArrowType) mine).getRange(), ((ArrowType) theirs).getRange(), equal, above);
+            }
+        }
+
+        private void equal(List<StaticArg> mine, List<StaticArg> theirs, Map<String, StaticArg> equal) {
+            if (mine.size() != theirs.size()) return;
+            for (int i = 0; i < mine.size(); i++) {
+                StaticArg m = mine.get(i), t = theirs.get(i);
+                IdOrOp name = nameOf(m);
+                if (name != null && parameter(name.getText()) != null) {
+                    if (!equal.containsKey(name.getText())) equal.put(name.getText(), t);
+                } else if (m instanceof TypeArg && t instanceof TypeArg) {
+                    equal(((TypeArg) m).getTypeArg(), ((TypeArg) t).getTypeArg(), equal);
+                }
+            }
+        }
+
+        private void equal(Type mine, Type theirs, Map<String, StaticArg> equal) {
+            if (mine instanceof TraitType && theirs instanceof TraitType) {
+                if (((TraitType) mine).getName().equals(((TraitType) theirs).getName()))
+                    equal(((TraitType) mine).getArgs(), ((TraitType) theirs).getArgs(), equal);
+            } else if (mine instanceof TupleType && theirs instanceof TupleType) {
+                List<Type> m = ((TupleType) mine).getElements(), t = ((TupleType) theirs).getElements();
+                if (m.size() == t.size())
+                    for (int i = 0; i < m.size(); i++) equalArg(m.get(i), t.get(i), equal);
+            } else if (mine instanceof ArrowType && theirs instanceof ArrowType) {
+                equalArg(((ArrowType) mine).getDomain(), ((ArrowType) theirs).getDomain(), equal);
+                equalArg(((ArrowType) mine).getRange(), ((ArrowType) theirs).getRange(), equal);
+            }
+        }
+
+        private void equalArg(Type mine, Type theirs, Map<String, StaticArg> equal) {
+            equal(Useful.<StaticArg>list(NodeFactory.makeTypeArg(mine)), Useful.<StaticArg>list(NodeFactory.makeTypeArg(theirs)), equal);
+        }
+
+        /** Every argument, in the parameters' order; null where one is not known, or where it is not known to meet its bounds. */
+        List<StaticArg> all() {
+            List<StaticArg> all = new ArrayList<StaticArg>();
+            for (StaticParam sp : statics) {
+                StaticArg a = argument(sp);
+                if (a == null || !withinBounds(sp, a)) return null;
+                all.add(a);
+            }
+            return all;
+        }
+
+        /** The argument of sp where the static types tell it; null where a value does, or where it is chosen at run time. */
+        StaticArg argument(StaticParam sp) {
+            String name = sp.getName().getText();
+            if (arguments.containsKey(name)) return arguments.get(name);
+            arguments.put(name, null); // a bound that comes back to sp leaves its argument to the values
+            StaticArg a = byValues.get(name);
+            if (a == null && !inValues.contains(name)) {
+                a = byResult.get(name);
+                if (a == null) {
+                    a = called.apply(sp);
+                    if (a != null && !(sp.getKind() instanceof KindOp) && !takesWhatTheCallHas(sp, a)) a = null;
+                }
+                if (a == null) {
+                    if (sp.getKind() instanceof KindType) {
+                        List<Type> least = upper(sp, true);
+                        if (least != null && least.size() == 1) a = NodeFactory.makeTypeArg(least.get(0));
+                    } else {
+                        lacksArgument = true;
+                    }
+                }
+            }
+            arguments.put(name, a);
+            return a;
+        }
+
+        /* Whether the declaration takes the values of every call at the call's own argument a for sp. */
+        private boolean takesWhatTheCallHas(StaticParam sp, StaticArg a) {
+            if (!(a instanceof TypeArg)) return true;
+            for (int i = 0; i < parameters.size(); i++)
+                if (parameter(parameters.get(i)) == sp
+                    && (taken.get(i) == null || !call.scope.lteq(taken.get(i), ((TypeArg) a).getTypeArg()))) return false;
+            for (StaticParam p : statics)
+                for (BaseType b : p.getExtendsClause())
+                    if (p != sp && parameter(b) == sp) {
+                        StaticArg below = argument(p);
+                        if (!(below instanceof TypeArg) || !call.scope.lteq(((TypeArg) below).getTypeArg(), ((TypeArg) a).getTypeArg()))
+                            return false;
+                    }
+            return withinBounds(sp, a);
+        }
+
+        private boolean withinBounds(StaticParam sp, StaticArg a) {
+            for (BaseType b : sp.getExtendsClause()) {
+                Type bound = there(b, sp, a);
+                if (bound == null || !(a instanceof TypeArg) || !call.scope.lteq(((TypeArg) a).getTypeArg(), bound)) return false;
+            }
+            return true;
+        }
+
+        /* The bound b of sp at the arguments known, a for sp; null where it names another that is not. */
+        private Type there(Type b, StaticParam sp, StaticArg a) {
+            List<StaticParam> named = new ArrayList<StaticParam>();
+            List<StaticArg> args = new ArrayList<StaticArg>();
+            for (StaticParam p : statics)
+                if (names(b, Collections.singleton(p.getName().getText()))) {
+                    StaticArg known = p == sp ? a : argument(p);
+                    if (known == null) return null;
+                    named.add(p);
+                    args.add(known);
+                }
+            return named.isEmpty() ? b : new StaticTypeReplacer(named, args).replaceIn(b);
+        }
+
+        /**
+         * The upper bounds of sp, without those that lie above another, Any where there is none.
+         * Those that name a static parameter whose argument is not known are left out; where every is
+         * true, null in their place, and also where sp bounds a parameter that a value fixes and nothing
+         * else tells of sp.
+         */
+        List<Type> upper(StaticParam sp, boolean every) {
+            List<Type> all = new ArrayList<Type>();
+            String name = sp.getName().getText();
+            if (aboveByResult.containsKey(name)) all.addAll(aboveByResult.get(name));
+            else if (every && !lowered.contains(name))
+                for (StaticParam p : statics)
+                    for (BaseType b : p.getExtendsClause())
+                        if (parameter(b) == sp && inValues.contains(p.getName().getText()) && argument(p) == null) return null;
+            for (BaseType b : sp.getExtendsClause()) {
+                Type bound = there(b, sp, null);
+                if (bound != null) all.add(bound);
+                else if (every) return null;
+            }
+            List<Type> least = new ArrayList<Type>();
+            for (int i = 0; i < all.size(); i++) {
+                boolean above = all.get(i) instanceof AnyType;
+                for (int j = 0; j < all.size() && !above; j++)
+                    above = i != j && call.scope.lteq(all.get(j), all.get(i)) && (j < i || !call.scope.lteq(all.get(i), all.get(j)));
+                if (!above) least.add(all.get(i));
+            }
+            if (least.isEmpty()) least.add(NodeFactory.makeAnyType(NodeUtil.getSpan(sp)));
+            return least;
+        }
     }
 
     /**
@@ -294,7 +774,7 @@ public final class Arm {
                 type_elements = Useful.<Type>list(domain, range);
             }
             int l = type_elements.size();
-            variances = arrayOfInt(l, ProjectProperties.DISABLE_CONTRAVARIANCE ? 0 : -variance);
+            variances = arrayOfInt(l, -variance);
             variances[l-1] = variance;
             rttiStem = Naming.ARROW_RTTI_TAG + l;
             
@@ -305,19 +785,28 @@ public final class Arm {
         } else if (t instanceof TraitType) {
             // Would love to inquire if this is an object type
             TraitType tt = (TraitType) t;
+            if (staticParams != null && variance == TypeStructure.CONTRAVARIANT && told.capped(tt)) {
+                caps.add(new Cap(storeAtIndex, tt));
+                return new CapStructure(fullname, storeAtIndex);
+            }
             List<StaticArg> tt_sa = tt.getArgs();
             Id tt_id = tt.getName();
             List<String> tt_sa_oprs = new ArrayList<String>();
             List<StaticArg> tt_sa_no_oprs = new ArrayList<StaticArg>();
+            boolean open_opr = false;
             for (StaticArg sta : tt_sa) {
                 if (sta instanceof OpArg) {
+                    open_opr |= isOneOf(staticParams, ((OpArg) sta).getId());
                     tt_sa_oprs.add(((OpArg) sta).getId().getText());
                 } else {
                     tt_sa_no_oprs.add(sta);
                 }
             }
             rttiStem = CodeGen.stemFromId(tt_id, NamingCzar.javaPackageClassForApi(in));
-            rttiStem = Naming.oprArgAnnotatedRTTI(rttiStem, tt_sa_oprs);
+            /* The names of a type's descriptors hold its operators, so where the value tells
+             * one, the test finds the type's arguments by the type's name. */
+            if (open_opr) tt_sa_no_oprs = tt_sa;
+            else rttiStem = Naming.oprArgAnnotatedRTTI(rttiStem, tt_sa_oprs);
             if (tt_sa.size() > 0) {
                 // process args into types. Non-type args will be somewhat problematic at first.
                 type_elements = new ArrayList<Type>();
@@ -333,7 +822,14 @@ public final class Arm {
                         // a size symbol is inferred as a type variable is
                         IntRef ir = (IntRef) ((IntArg) sta).getIntVal();
                         type_elements.add(NodeFactory.makeVarType(NodeUtil.getSpan(ir), ir.getName()));
-                    } else if (sta instanceof IntArg && ((IntArg) sta).getIntVal() instanceof IntBase) {
+                    } else if (sta instanceof BoolArg && ((BoolArg) sta).getBoolArg() instanceof BoolRef) {
+                        BoolRef br = (BoolRef) ((BoolArg) sta).getBoolArg();
+                        type_elements.add(NodeFactory.makeVarType(NodeUtil.getSpan(br), br.getName()));
+                    } else if (sta instanceof OpArg && isOneOf(staticParams, ((OpArg) sta).getId())) {
+                        Op op = ((OpArg) sta).getId();
+                        type_elements.add(NodeFactory.makeVarType(NodeUtil.getSpan(op), NodeFactory.makeId(NodeUtil.getSpan(op), op.getText())));
+                    } else if (sta instanceof OpArg || sta instanceof BoolArg && ((BoolArg) sta).getBoolArg() instanceof BoolBase ||
+                               sta instanceof IntArg && ((IntArg) sta).getIntVal() instanceof IntBase) {
                         size_literals.put(variance_index, sta.accept(NamingCzar.spkTagger(null)).getB());
                         type_elements.add(null);
                     } else {
@@ -395,6 +891,8 @@ public final class Arm {
                 next_index = ts.successorIndex;
             }
             
+            if (t instanceof TraitType && hasOpenOperator((TraitType) t, staticParams))
+                return new OperatorStructure(fullname, rttiStem, operatorPlaces((TraitType) t), parameters, storeAtIndex, next_index, variance);
             return new TypeStructure(fullname, rttiStem, parameters, storeAtIndex, next_index, variance, hasTypeVariables, isObject);
         } else if (isVarType) {
             TypeStructure x = null;
@@ -438,26 +936,23 @@ public final class Arm {
         return variances;
     }
 
-    //checks if a type is generic by looking for VarTypes in the type
-    private static boolean isGeneric(Type t) {
-        if (t instanceof VarType) {
-            return true;
-        } else if (t instanceof TraitType) {
-            List<StaticArg> args = ((TraitType) t).getArgs();
-            if (args != null && args.size() > 0) {
-                for (StaticArg arg : args) {
-                    if (arg instanceof TypeArg) {
-                        if (isGeneric(((TypeArg) arg).getTypeArg())) return true;
-                    } else if (arg instanceof IntArg) {
-                        if (((IntArg) arg).getIntVal() instanceof IntRef) return true;
-                    } else {
-                        throw new CompilerError("Expecting a TypeArg when checking genericity");
-                    }
-                }
-                return false; //no parts were generic
-            } else 
-                return false;
-        } else 
-            return false;
+    private static boolean isOneOf(List<StaticParam> statics, IdOrOp name) {
+        if (statics != null)
+            for (StaticParam sp : statics)
+                if (sp.getName().getText().equals(name.getText())) return true;
+        return false;
+    }
+
+    private static boolean hasOpenOperator(TraitType t, List<StaticParam> statics) {
+        for (StaticArg a : t.getArgs())
+            if (a instanceof OpArg && isOneOf(statics, ((OpArg) a).getId())) return true;
+        return false;
+    }
+
+    /* A letter for each static argument of t, o for an operator and t for another. */
+    private static String operatorPlaces(TraitType t) {
+        StringBuilder b = new StringBuilder();
+        for (StaticArg a : t.getArgs()) b.append(a instanceof OpArg ? 'o' : 't');
+        return b.toString();
     }
 }
