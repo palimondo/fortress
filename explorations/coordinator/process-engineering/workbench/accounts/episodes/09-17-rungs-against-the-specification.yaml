@@ -36,8 +36,9 @@ why: >-
 
   So the interpreter's library was opened 77 times, and the prose of the
   specification 7 times, all in one repair after a refusal. 18 more calls
-  opened the part of the specification that is generated from the library,
-  which cannot serve as a second witness for the library. The project has a map
+  opened the part of the specification that is generated from the declarations
+  of the library (`Specification/library/apis/`). It is the library's own text,
+  so it cannot serve as a second witness for the library. The project has a map
   of the repository (`coordinator/map/`), with a part on where each feature of
   the language is implemented, one on the phases of the compiler, one on the
   tests and one on where the team wrote its reasons down. None of these four
@@ -51,14 +52,15 @@ method: >-
   The review. Two workers had four rungs each, and read the commit first and
   the rung's own report after it. The brief had them hold each rung against
   three standards and keep these apart: what the specification says, what the
-  team built in the interpreter's library and in its drafts, and what papers,
-  comments and old commits say. It gave five verdicts to choose from: in the
-  spirit; a deviation argued and defensible; one argued but wrong; one that
-  nobody argued; a violation. Only a sentence of the specification makes a
-  violation. That the interpreter does otherwise makes none, and that the
-  reviewer would have done otherwise is no finding at all. The brief also named
-  the places where the coordinator expected trouble, to be verified and not
-  taken over. Both were done within 20 minutes.
+  team had built in the code, that is in the interpreter's library and in the
+  unfinished drafts of the compiler's library, and what papers, comments and
+  old commits say. It gave five verdicts to choose from: in the spirit; a
+  deviation argued and defensible; one argued but wrong; one that nobody
+  argued; a violation. Only a sentence of the specification makes a violation.
+  That the interpreter does otherwise makes none, and that the reviewer would
+  have done otherwise is no finding at all. The brief also named the places
+  where the coordinator expected trouble, to be verified and not taken over.
+  Both were done within 20 minutes.
 done: >-
   The brief was built anew for the next two batches: the repair batch, which
   repaired rung 3 and a fault that rungs 6 and 7 had only recorded, and batch
@@ -135,9 +137,10 @@ worked: >-
   program that had worked, and the skeptic refused the rung for that.
 open: >-
   How to get the original team's own reasons read. How to give a precedent so
-  that a worker looks for the same fault elsewhere: the review's proposal, to
-  have the worker count the places that have it and give the number, came into
-  the script on 19 September, and no batch had run with it.
+  that a worker looks for the same fault elsewhere. The review of the repair
+  batch proposed that the worker counts the places that have the fault and
+  gives the number. This came into the script on 19 September, and no batch had
+  run with it.
 from:
   matter: 02cb2cd0-1f5e.4 ade172b4-aecc.1,2
   wrong: 7e7461d7-086a.2,5,6,7 6ebaafdc-ce8f.2

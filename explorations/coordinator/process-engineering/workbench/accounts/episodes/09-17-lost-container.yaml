@@ -21,7 +21,8 @@ wrong: >-
 why: >-
   Why the session froze is not known. The container could not come back, since
   the platform sets a container up by cloning the branch from which its session
-  was made, and it did not find this branch any more.
+  was made, and it reported that this branch was not found in the repository.
+  What had become of the branch, the record does not say.
 
   The loss itself came from the design of the batch. The workers were not to
   commit, and should leave their changes in the worktree. The reason was the
@@ -66,8 +67,10 @@ done: >-
 
   4. All stages are in one script, so that no run has to be resumed.
 
-  5. The branch from which the platform clones the container is moved along
-  whenever `main` moves.
+  5. Whenever the coordinator pushes `main`, it also moves the branch from
+  which the platform clones its container, `claude/worker-brief-fable-vnnuv8`,
+  to the same commit. So a container that is set up anew starts from the
+  current work.
 
   What to do after such a loss stands in one manual,
   `coordinator/remote-container.md`. The coordinator had first put the accident

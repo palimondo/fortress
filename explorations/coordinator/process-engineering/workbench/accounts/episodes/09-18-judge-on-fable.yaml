@@ -29,8 +29,9 @@ why: >-
   time, and there the tokens pile up.
 method: >-
   1. Three moments call the judge: a skeptic has refused a rung; a worker has
-  stopped at what it takes for a decision of the curator's; or the review or
-  the gate of the merged tree is red. While all goes well, no judge runs.
+  stopped at what it takes for a decision of the curator's; or, once the rungs
+  are merged, the reviewer finds a fault in the code that blocks the landing,
+  or the gate is red. While all goes well, no judge runs.
 
   2. The script puts the worker's report and the skeptic's verdict into the
   judge's brief. Both are structured data that the script holds already. The

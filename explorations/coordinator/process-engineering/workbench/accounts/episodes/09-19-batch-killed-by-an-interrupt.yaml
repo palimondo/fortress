@@ -51,7 +51,8 @@ done: >-
 
   The coordinator asked the curator to write only between its turns, and never
   during a check. This request rests on the explanation that the times
-  disprove.
+  disprove, so it had no ground. The coordinator did not take it back on that
+  day.
 worked: >-
   To start again from the branches cost about half an hour of two workers: the
   last steps of the dead ones, and the checks by which the new ones verified
@@ -64,7 +65,8 @@ open: >-
   What had broken off the turn. Whether a worker that the coordinator starts
   directly, and not in a workflow, dies in the same way. The coordinator wrote
   into FACTS that it does not. But the worker on which it based this had been
-  started four minutes after the interrupt, so it shows nothing.
+  started four minutes after the interrupt, so it shows nothing. At the end of
+  the day the sentence still stood in FACTS.
 from:
   matter: ab6d01a4-083d.2 63baec16-73e6.5
   wrong: >-

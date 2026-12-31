@@ -18,23 +18,24 @@ wrong: >-
   in the gap ledger or in a report. 130 trial programs, 77 of them by skeptics,
   were run by no suite.
 
-  One of the new tests could not fail: it looks for updates that get lost
-  between threads, and the gate runs with one thread.
+  One of the new tests, `AtomicTopLevelVar`, could not fail in the gate: it
+  looks for updates that get lost between threads, and the gate runs with one
+  thread.
 
-  If a change broke one of the 81 programs of the ladder that had passed,
-  nobody would notice, unless the next rung happened to run the same program.
-  (The ladder is a run of 410 test programs through the compiler, and it is not
-  part of the gate.)
+  If a change broke one of the programs of the ladder that passed, 81 after the
+  climb, nobody would notice, unless the next rung happened to run the same
+  program. (The ladder is a run of 410 test programs through the compiler, and
+  it is not part of the gate.)
 why: >-
   By the report a skeptic's finding became a check only where the worker was
   just writing that test anyway. The brief asked the skeptic for programs of
   its own and for a list of corrections, and asked nobody for an assertion.
 
-  17 test files also held a line that checked nothing. Its key,
-  `run_out_WIcontains`, had never been built into the test harness, which
-  ignored the line and only looked for the word PASS. Eight of the 17 came from
-  the climb, since its brief had named one of the old files as the form to
-  copy.
+  17 test files also held a line that checked nothing. (They have nothing to do
+  with the 17 open defects.) Its key, `run_out_WIcontains`, had never been
+  built into the test harness, which ignored the line and only looked for the
+  word PASS. Eight of these files came from the climb, since its brief had
+  named one of the old files as the form to copy.
 method: >-
   How the net was measured. A worker filled a table with a line for each rung:
   the test that was added; whether its check line is real or ignored; the
@@ -57,8 +58,8 @@ proposed: >-
   3. The gate stays at one thread. A further stage runs the programs with
   `atomic` at four threads and only reports.
 
-  4. The 17 lines are rewritten. The gate also runs the programs of the ladder
-  that pass, and is red if one no longer does.
+  4. The ignored check lines in the 17 test files are rewritten. The gate also
+  runs the programs of the ladder that pass, and is red if one no longer does.
 test: >-
   The curator agreed to the four, but had no confidence in seeing all the
   consequences, and asked for an attack by somebody fresh. The reviewer, on
@@ -88,12 +89,13 @@ done: >-
   compiled programs with `atomic` run three times at four threads, and a
   failure there is red. The coordinator had wanted only a report, for fear of
   failures by chance. But a correct program never loses an update, so a failure
-  is never a false alarm.
+  is never a false alarm. `AtomicTopLevelVar` is one of these programs. At four
+  threads it had failed on the code before the repair.
 
   3. After the suites the gate also runs the programs of the ladder that pass,
-  85 by then, and compares what they print with the last landed output. That
-  they still end without an error would not be enough. A rung names beforehand
-  which of them it will change.
+  85 since batch 1, and compares what they print with the last landed output.
+  That they still end without an error would not be enough. A rung names
+  beforehand which of them it will change.
 
   4. The number of tests in each suite is compared with the last landed one,
   since a test that disappears leaves the gate green.
@@ -119,14 +121,15 @@ worked: >-
 
   The way to the decision was hard for the curator. The reviewer's result came
   as one page with eleven points, and the curator could not take it in. Two
-  shorter versions followed, and the answer to the second was: go, unread. The
-  coordinator noted from it how a decision is to be put: what is done, what it
-  changes, and what will be done if the curator says nothing more than yes. The
-  argument stays in the report.
+  shorter versions followed. The curator said of the second that it was not
+  going to be read, and that the work should go ahead. The coordinator noted
+  from it how a decision is to be put: what is done, what it changes, and what
+  will be done if the curator says nothing more than yes. The argument stays in
+  the report.
 open: >-
-  The 17 known defects had no test yet. Whether a permanent check compares the
-  compiled program with the interpreter: some 120 comparisons had been made by
-  hand, and no suite does it.
+  The 17 defects that had been found and not repaired had no test yet. Whether
+  a permanent check compares the compiled program with the interpreter: some
+  120 comparisons had been made by hand, and no suite does it.
 from:
   matter: 53bd6d0e-9688.6 850e7deb-f2d7.2,4 90f0ae33-0454.1
   wrong: 99ef8474-6ab3.1,4,5,7

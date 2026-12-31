@@ -1,16 +1,19 @@
 episode: >-
   Transcript backup, two faults of September that nobody saw: no push to GitHub
   for three days since one file had passed 100 MiB, and no transcript of a
-  workflow agent ever saved; the script hides every error, and nobody had
+  workflow agent ever saved; `backup.sh` hides every error, and nobody had
   compared what it saved with what was there
 when: 2026-09-14 to 2026-09-18
 matter: >-
-  When a turn of the coordinator's ends, a Stop hook runs `scripts/backup.sh`.
-  The script copies the transcripts of the session and of its workers into a
-  git worktree of the backup branch, commits them there and pushes the branch
-  to GitHub. This branch, `transcripts` for the first container and
-  `transcripts-blinded` for the second, is what is left when a container is
-  lost, and what later studies read.
+  The backup is two scripts, which lie on the backup branch, and a git worktree
+  of this branch beside the clone, `/home/user/fortress-transcripts`. When a
+  turn of the coordinator's ends, a Stop hook runs `scripts/backup.sh` in this
+  worktree. It calls the second script, `backup_transcripts.py`, which copies
+  the transcripts of the session and of its workers into the worktree. Then
+  `backup.sh` commits them there and pushes the branch to GitHub. This branch,
+  `transcripts` for the first container and `transcripts-blinded` for the
+  second, is what is left when a container is lost, and what later studies
+  read.
 wrong: >-
   First fault: on 17 September the curator saw on GitHub that the last snapshot
   was three days old. Sixty more had been committed in the container, and none
@@ -23,17 +26,20 @@ why: >-
   First fault: GitHub refuses a file over 100 MiB. A snapshot held each
   transcript as one file, and on 14 September at 20:20 the file of the
   coordinator's session grew past the limit. From then on GitHub refused every
-  push. On 17 September the hook did not even run: the worktree in which its
-  script lies was gone from the container.
+  push. On 17 September, from 02:05 on, the hook did not even run. To free disk
+  space the coordinator had removed all worktrees of the clone but the main
+  one, and with them the one in which the backup scripts lie. When it looked
+  for the fault nine hours later, it found the worktree gone and did not name
+  this cause.
 
-  Second fault: the script took its files by two path patterns, one for the
-  session's own file and one for the workers' files a directory below it. The
-  agents of a workflow write their files one directory deeper, in
+  Second fault: `backup_transcripts.py` took its files by two path patterns,
+  one for the session's own file and one for the workers' files a directory
+  below it. The agents of a workflow write their files one directory deeper, in
   `subagents/workflows/<run>/`. Workers that the coordinator starts directly,
   and not through a workflow, were all in the backup, 176 of them, so nothing
   seemed to be missing.
 
-  Both could stay unseen for the same reason. The script throws the error
+  Both could stay unseen for the same reason. `backup.sh` throws the error
   messages of the push away and always ends with success, so that it never
   holds up the session.
 method: >-
@@ -41,9 +47,10 @@ method: >-
   look at the files, that the transcripts were gone, and the curator doubted
   it. The dead session had itself read the files of its workflow shortly
   before, so its saved transcript named their exact path. This path was held
-  against the script's patterns, and neither fits it. Then the time of the last
-  record in each saved worker's file was looked at. The latest was 19:54,
-  although the agents of the workflow had worked until after 20:30.
+  against the two patterns of `backup_transcripts.py`, and neither fits it.
+  Then the time of the last record in each saved worker's file was looked at.
+  The latest was 19:54, although the agents of the workflow had worked until
+  after 20:30.
 
   How the repair was tested: on a made-up directory, and not on the live files.
   `backup_transcripts.py` takes the folder to read and the folder to write as
@@ -53,17 +60,19 @@ method: >-
   put together again are the same file, byte for byte; and a second run changes
   nothing. Only then did it run on the real files.
 done: >-
-  1. A transcript over 64 MiB is written in parts, cut at the ends of lines. So
+  1. The coordinator set the worktree up again with `git worktree add`. A
+  transcript over 64 MiB is now written in parts, cut at the ends of lines. So
   the earlier parts stay the same while the file grows, and only the last one
   is stored anew.
 
-  2. The script also takes the transcripts of workflow agents, the journal of
-  each run and the workflow scripts. With its script the lost run would have
-  been easy to start again.
+  2. `backup_transcripts.py` also takes the transcripts of workflow agents, the
+  journal of each workflow run, and the script with which each workflow was
+  started.
 
-  3. Only the copy of the script in the worktree runs, and each of the two
-  backup branches has its own. The second container still ran an old copy
-  without the parts, so the first repair had to be carried over to it. A third
+  3. Each of the two backup branches holds its own copy of the two scripts, and
+  a container runs the copy on its own branch. So a repair on one branch does
+  not reach the other container. The second container still ran an old copy
+  without the parts, and the first repair had to be carried over to it. A third
   copy lies on `main` in `coordinator/transcript-backup/`, to be read and not
   to be run.
 
@@ -74,8 +83,8 @@ done: >-
   5. The snapshots had also filled the disk. Each one stores whole files, and
   git's automatic packing is switched off in the container's clone, so 21 GiB
   of single objects had gathered. One packing made 609 MB of them in 20
-  minutes. The script now packs when a thousand objects have gathered. This
-  stands in the script and not in the clone's settings, which a new container
+  minutes. `backup.sh` now packs when a thousand objects have gathered. This
+  stands in `backup.sh` and not in the clone's settings, which a new container
   would not have.
 
   6. The hook runs only when a turn of the coordinator's ends. So during a
@@ -89,7 +98,7 @@ worked: >-
   two agents of the repair batch whose run a restart of the machine had cut off
   that night.
 open: >-
-  The script still hides its errors. A refused push is seen only by somebody
+  `backup.sh` still hides its errors. A refused push is seen only by somebody
   who asks git in the worktree whether commits wait to be pushed, or who looks
   at the branch on GitHub. The transcripts of the agents of the climb of 17
   September, which had run as a workflow, are not in the backup.
@@ -97,10 +106,10 @@ from:
   matter: 755541fd-5352.4,7
   wrong: >-
     8af295f4-85e7.1,2 91f5f1d5-1ce8.3,5 ac7b2fe7-2777.1,2 9c544ac1-de1f.1,3
-  why: 91f5f1d5-1ce8.3,4 9c544ac1-de1f.1
+  why: 91f5f1d5-1ce8.3,4 9c544ac1-de1f.1 235eac1d-717c.3
   method: 270ac230-bf4a.1 9c544ac1-de1f.1,3 afae617b-fa95.18 1341c7e3-fd97.4
   done: >-
-    91f5f1d5-1ce8.1 863ae068-9f58.1,2 1341c7e3-fd97.1,2,3 83b0cf54-8c67.19
+    91f5f1d5-1ce8.1,4 863ae068-9f58.1,2 1341c7e3-fd97.1,2,3 83b0cf54-8c67.19
     6526dd2f-d2bb.2 73f8e847-9131.2 8de97303-97b2.2 e8cffc5f-52b8.1,2
     ccc32edc-9e50.7
   worked: 91f5f1d5-1ce8.2 78db2f7b-8466.1,6

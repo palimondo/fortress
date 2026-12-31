@@ -32,7 +32,8 @@ tries: >-
   does not comply. On 19 September the curator did not want to hear this any
   more.
 
-  2. Silence. A rule in the protocol: such a reminder is advice, and gets no
+  2. Silence. A rule went into `explorations/protocol.md`, which the
+  coordinator read at each start: such a reminder is advice, and gets no
   answer. The coordinator then wrote a dot. The forced turn remained, and the
   reminders rose from 31 on 19 September to 114 on the 29th.
 
@@ -67,10 +68,12 @@ worked: >-
   Seen only on the first evening: the hook had been tried on a copy, and then
   the platform's script was empty. A restart had not come yet.
 open: >-
-  At the end of the first turn after a start both hooks run at the same time,
-  so the platform's can still speak once. What it guarded against, work of the
-  coordinator's own that stays unpushed, now rests on a rule: outside a batch
-  the coordinator pushes after each commit of the record.
+  Whether the platform writes its script before the project's hook runs at a
+  start, or after it, had not been seen. If after, the platform's script works
+  again until the end of the first turn. Then both hooks run at the same time,
+  so the platform's can speak once before it is emptied. What it guarded
+  against, work of the coordinator's own that stays unpushed, now rests on a
+  rule: outside a batch the coordinator pushes after each commit of the record.
 from:
   matter: 2d6cfcc7-73e2.1
   wrong: 7250ab52-4103.1 65870b0d-c302.1 27471c05-e42c.2 1512a282-90af.1

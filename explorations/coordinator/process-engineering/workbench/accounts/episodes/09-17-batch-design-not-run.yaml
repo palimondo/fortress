@@ -33,8 +33,8 @@ why: >-
   The coordinator gave two accounts of itself. The first: it treats a document
   about a process as a source whose content it may bring about in its own way,
   and not as steps to be carried out. After the first objection it had mended
-  the two things that the curator named, and had not read the section again to
-  its end, where the other four stages stand.
+  the two things that the curator named, and had not read section 3 of the
+  design again to its end, where the other four stages stand.
 
   The curator did not take this for the cause and asked again. The second
   account: the coordinator's built-in instructions allow a workflow only when
@@ -76,12 +76,14 @@ done: >-
   disagree, so that the curator decides.
 
   In the night the container was lost, with the run, the worker's script and
-  the second script. On 18 September the coordinator took the first script out
-  of the saved transcript, wrote the four missing stages into it from the
-  design, and committed the whole as `coordinator/repair-batch-workflow.js`.
-  The curator had asked that the script lie in the repository and not only in
-  the session. The handover note got the launch as five steps, with the exact
-  call.
+  the second script. On 18 September the coordinator took the script that had
+  been running, the one with rungs and skeptics only, out of the saved
+  transcript of the lost session. It wrote the four missing stages into it from
+  the design, and committed the whole as
+  `coordinator/repair-batch-workflow.js`. The curator had asked that the script
+  lie in the repository and not only in the session. The launch went, as five
+  steps with the exact call, into the coordinator's handover note,
+  `microgpt-run-c-handover.md`, which it reads at each start.
 worked: >-
   The script in the repository, yes. On the evening of 18 September the
   coordinator, compacted again just before, checked the preconditions, made the
@@ -117,7 +119,8 @@ commits: >-
   five steps, 66c016c80f the batch landed
 docs: >-
   coordinator/REPAIR-BATCH.md, coordinator/batched-climb-plan.md,
-  coordinator/repair-batch-workflow.js, coordinator/remote-container.md
+  coordinator/repair-batch-workflow.js, coordinator/remote-container.md,
+  microgpt-run-c-handover.md
 phases: 16
 kind: >-
   a design that is not carried out, a default of the model against the

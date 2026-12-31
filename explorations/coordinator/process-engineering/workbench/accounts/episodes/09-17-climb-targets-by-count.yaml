@@ -45,24 +45,31 @@ method: >-
   sizes in types, or for the library's general loops and sums.
 
   3. Measure by the goal and not by the test programs. For batch 1 the
-  coordinator counted how often the two microGPT programs use each name: `MOD`
-  32 times, `exp` 8, `log` 7, `round` 3, and `Maybe`, `ceiling` and
+  coordinator counted how often microGPT itself uses each name, in the two
+  versions of it that were to be compiled, the APL program and the flat one:
+  `MOD` 32 times, `exp` 8, `log` 7, `round` 3, and `Maybe`, `ceiling` and
   `recordTime` never. So the rung with the integer operators and the rung with
   the functions on floating-point numbers, third and seventh by the count of
-  test programs, came first and second. The ten new rows of the gap ledger were
-  held against the same two programs. None of them came to the front.
+  test programs, came first and second. The coordinator also held the ten
+  faults that the repair batch had left unrepaired (rows 319 to 328 of the gap
+  ledger) against the two programs. None of the ten stopped these programs
+  where they stood then, so none was put before the rungs. One of them, that a
+  top-level variable which an api exports does not link, was going to stop both
+  later.
 worked: >-
   Partly. Batch 1 brought the passes from 81 to 85. A full run of the ladder on
   19 September confirmed the 85. It also sent the 18 files of the two microGPT
   programs through the compiler, and none of them compiled. Each stopped at one
-  of four missing names, `Array`, `Vector`, `ImmutableArray` and `Char`. The
-  coordinator put all four behind the decision about arrays: nothing else on
-  the ladder brings microGPT closer.
+  of four missing names, `Array`, `Vector`, `ImmutableArray` and `Char`. By the
+  coordinator's reading all four names wait for the decision about arrays, and
+  until it is taken no other rung of the ladder brings microGPT closer.
 
   `Maybe` had been taken into batch 1 although microGPT does not use it,
-  because so many programs lack it. It cleared not even the two programs that
-  lack nothing else. The rung spelled the empty case as the specification does,
-  and the test programs spell it as the interpreter does.
+  because so many programs lack it. But with this rung not one more program
+  passed. Two test programs had lacked only `Nothing`, the empty case of
+  `Maybe`, which came with this rung, and even they still failed. They write it
+  with a type, `Nothing[\ZZ32\]`, as the interpreter's library does. The rung
+  declared it without one, `Nothing`, as the specification does.
 
   The recount also answered the question about parallel work. The free rungs
   can be built side by side because they are small. The rungs that would move

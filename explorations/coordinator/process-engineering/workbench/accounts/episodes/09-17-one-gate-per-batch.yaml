@@ -3,7 +3,7 @@ episode: >-
   another, a gate in each, had taken 8 hours 37 minutes; now rungs are built
   side by side and gated once after the merge, by a plan that was attacked
   before its first use; the gate's share of the time fell from 25 to 5 percent,
-  but a rung was not done sooner
+  but whether a rung lands sooner stayed open
 when: 2026-09-17 to 2026-09-19
 matter: >-
   In a climb the compiler learns to compile more of the test programs, one
@@ -41,8 +41,10 @@ method: >-
   2. Each rung gets a worktree of its own. The folder `ProjectFortress/build`
   is copied into it. With a symbolic link instead of the copy, the compiler of
   the worktree writes into the caches of the main tree. Each rung also gets its
-  own temporary folder, since the project's setup script deletes temporary
-  files that a neighbour may be using.
+  own temporary folder for Java (`java.io.tmpdir`). The reason:
+  `experiment/env.sh`, which each agent loads before it builds or runs
+  something, deleted all temporary folders of the parser generator, also those
+  that a neighbour was using.
 
   3. The rung's worker writes a test, sees it fail, makes the change, and runs
   only this test and the few programs that the change can affect. It runs no
@@ -52,7 +54,8 @@ method: >-
   merged and with programs of its own. So a refused rung costs no gate.
 
   5. The three files of the record that every rung has to extend (FACTS, the
-  gap ledger, the handover note) are taken away from the workers. Each writes
+  gap ledger, and the coordinator's handover note,
+  `microgpt-run-c-handover.md`) are taken away from the workers. Each writes
   its lines into a file of its own, and a later stage of the batch, the gather,
   puts them in.
 
@@ -79,7 +82,10 @@ test: >-
   rules said nothing about it.
 
   By its manual, the workflow tool runs two agents at once on this machine and
-  not four. A measurement on the next day bore this out.
+  not four. A measurement on the next day bore this out. The plan kept four
+  rungs in a batch, since what it saves for certain is gates, one instead of
+  four, and that does not depend on how many agents run at once. Only the
+  building takes longer, since the four rungs are built in two rounds of two.
 
   A new worktree starts with an empty cache, and first builds the library for
   145 seconds.
@@ -94,8 +100,9 @@ test: >-
   runs of the climb: one refusal and 26 remarks, and none rested on a red
   suite, since no run of a suite had been red. Only one kind of fault needs the
   full run, a test that already declares a name that the rung adds. Two
-  skeptics had found a cheap search of the test folders for it, and this search
-  became a step of every rung.
+  skeptics had found a cheap way to see it: to search the test programs for a
+  declaration of each name that the rung adds. This search became a step of
+  every rung.
 not_taken: >-
   To drop one rung after another when the merged gate is red. The curator
   refused it: this does not find the cause, and the aim is one tree in which
@@ -115,14 +122,17 @@ worked: >-
   from 25 to 5 percent, and nothing conflicted when the rungs were put
   together.
 
-  For the time of a rung, no. The repair batch took 235 minutes for its two
-  rungs, where a review reckons 150 for the old way. Batch 1 took 200 minutes
-  for four rungs, and some 30 minutes of an earlier start, which had been
-  killed, came on top. Only a part ran side by side: in batch 1 one agent was
-  alone for 55 percent of the time. 71 minutes of this were the last four
-  stages (gather, review, gate, commit), which follow each other. Of the 85
-  minutes that the repair batch took longer, the review counts 40 for the new
-  stages that gather, review and commit, 15 for the judge who ruled on a
+  Whether a rung is done sooner, the two batches do not settle. The repair
+  batch was slower: 235 minutes for its two rungs, where a review reckons 150
+  for the old way. Batch 1 took 200 minutes for four rungs, and some 30 minutes
+  of an earlier start, which had been killed, came on top. That is 50 to 58
+  minutes for each rung, where the eight rungs of the climb had taken 60 on
+  average. But these were other rungs, and no report reckons what the four
+  would have taken the old way. Only a part ran side by side: in batch 1 one
+  agent was alone for 55 percent of the time. 71 minutes of this were the last
+  four stages (gather, review, gate, commit), which follow each other. Of the
+  85 minutes that the repair batch took longer, the review counts 40 for the
+  new stages that gather, review and commit, 15 for the judge who ruled on a
   refusal, and 30 for deeper work: the agents made 478 tool calls for each
   rung, in the climb 205.
 
@@ -130,9 +140,9 @@ worked: >-
   still read the files of the record.
 open: >-
   Whether a batch lands rungs faster than the climb did. The plan had expected
-  some two hours for eight. The gate at the same time as the review, and the
-  longest rung first, stood in the script from 19 September, and no batch had
-  run with them.
+  some two hours for eight, and neither batch came near that. The gate at the
+  same time as the review, and the longest rung first, stood in the script from
+  19 September, and no batch had run with them.
 from:
   matter: 884781ed-8ba1.1,2,4
   wrong: 1dd809d0-b66b.3
