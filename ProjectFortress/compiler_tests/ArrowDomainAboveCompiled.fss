@@ -1,0 +1,70 @@
+(* Where only an arrow's parameter type names a declaration's static parameter, inside a generic type, a function's own parameter type lies above that type at the argument: it fixes the argument if it is an instance of that type or of one that it extends, and otherwise the argument is the parameter's bound, compiled (types-vals-vars.tex, section "Arrow Types"; overloading.tex, section "Overloading Resolution"). *)
+component ArrowDomainAboveCompiled
+export Executable
+
+trait Holder[\T extends Object\] extends Object end
+trait Shelf[\T extends Object\] extends Holder[\T\] end
+object Box[\T extends Object\](item: T) extends Shelf[\T\] end
+object Two[\A extends Object, B extends Object\](a: A, b: B) extends Holder[\A\] end
+object Sized[\nat n\] end
+trait Shape extends Object end
+object Circle extends Shape end
+
+box[\T extends Object\](f: Box[\T\] -> ZZ32): String = "box"
+box(x: Any): String = "any"
+shelf[\T extends Object\](f: Shelf[\T\] -> ZZ32): String = "shelf"
+shelf(x: Any): String = "any"
+twice[\T extends Object\](f: Box[\T\] -> ZZ32, g: Box[\T\] -> ZZ32): String = "twice"
+twice(x: Any, y: Any): String = "any"
+two[\A extends Object, B extends Object\](f: Two[\A, B\] -> ZZ32, g: Box[\B\] -> ZZ32): String = "two"
+two(x: Any, y: Any): String = "any"
+inPair[\T extends Object\](f: (Box[\T\], T) -> ZZ32): String = "pair"
+inPair(x: Any): String = "any"
+sized[\nat n\](f: Sized[\n\] -> ZZ32): String = "sized"
+sized(x: Any): String = "any"
+applied[\T extends Object\](f: Box[\T\] -> ZZ32, x: T): ZZ32 = f(Box[\T\](x))
+applied(f: Any, x: Any): ZZ32 = 0
+
+run(): () = do
+    any: Any = fn (x: Any): ZZ32 => 1
+    object': Any = fn (x: Object): ZZ32 => 2
+    shape: Any = fn (x: Shape): ZZ32 => 3
+    boxOfCircle: Any = fn (x: Box[\Circle\]): ZZ32 => 4
+    boxOfShape: Any = fn (x: Box[\Shape\]): ZZ32 => 5
+    shelfOfCircle: Any = fn (x: Shelf[\Circle\]): ZZ32 => 6
+    holderOfCircle: Any = fn (x: Holder[\Circle\]): ZZ32 => 7
+    holderOfShape: Any = fn (x: Holder[\Shape\]): ZZ32 => 8
+    holderAndObject: Any = fn (x: Holder[\Shape\], y: Object): ZZ32 => 9
+    shapes: Any = fn (x: Shape, y: Shape): ZZ32 => 10
+    sizedAt3: Any = fn (x: Sized[\3\]): ZZ32 => 11
+    circle: Any = Circle
+    assert(twice(boxOfCircle, boxOfCircle), "twice", "two functions on Box[\\Circle\\]")
+    println("REACHED")
+    assert(box(any), "box", "a function on Any")
+    assert(box(object'), "box", "a function on Object")
+    assert(box(boxOfCircle), "box", "a function on Box[\\Circle\\]")
+    assert(box(shelfOfCircle), "box", "a function on a trait that Box extends")
+    assert(box(holderOfCircle), "box", "a function on a trait above that one")
+    assert(box(shape), "any", "a function on a trait that Box does not extend")
+    assert(shelf(shelfOfCircle), "shelf", "a function on the trait itself")
+    assert(shelf(holderOfCircle), "shelf", "a function on a trait that it extends")
+    assert(shelf(boxOfCircle), "any", "a function on an object below the trait")
+    assert(twice(boxOfCircle, boxOfShape), "any", "functions on boxes of two types")
+    assert(twice(any, boxOfCircle), "twice", "the second function alone fixes the parameter")
+    assert(twice(boxOfCircle, any), "twice", "the first function alone fixes the parameter")
+    assert(twice(any, object'), "twice", "neither function fixes the parameter")
+    assert(twice(holderOfCircle, boxOfCircle), "twice", "functions on a box and on a trait above it")
+    assert(twice(holderOfCircle, boxOfShape), "any", "functions on a box and on a trait above it, of two types")
+    assert(twice(shelfOfCircle, holderOfShape), "any", "functions on two traits, of two types")
+    assert(two(holderOfCircle, any), "two", "a function on a trait that fixes one of two parameters")
+    assert(two(boxOfCircle, any), "any", "a function on another object")
+    assert(inPair(holderAndObject), "pair", "inside a tuple type")
+    assert(inPair(shapes), "any", "inside a tuple type, at a trait that Box does not extend")
+    assert(sized(sizedAt3), "sized", "a type at a size")
+    assert(applied(any, circle), 1, "a function on Any, applied")
+    assert(applied(holderOfCircle, circle), 7, "a function on a trait above, applied")
+    assert(applied(holderOfShape, circle), 8, "a function on Holder[\\Shape\\], applied to a box of a circle at Shape")
+    println("PASS")
+  end
+
+end
