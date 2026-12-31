@@ -905,17 +905,16 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                              }
                              !(errors eq before)
                            }
-                           // A dotted method whose one parameter takes a call's arguments as one
+                           // A declaration whose one parameter takes a call's arguments as one
                            // tuple (takesOneTuple) meets a varargs one at every number of arguments
                            // that the varargs one takes, so the pair is read at each of those numbers
                            // but one, which the loop above reads, its expansion there as one tuple
                            // (atOneParameter). The first number that refuses the pair reports it.
-                           if (isMethod)
-                             for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
-                                  if a.least.isDefined != b.least.isDefined;
-                                  (v, p) = if (a.least.isDefined) (a, b) else (b, a);
-                                  if p.self.isEmpty && takesOneTuple(p))
-                               (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(refused(_, p))
+                           for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
+                                if a.least.isDefined != b.least.isDefined;
+                                (v, p) = if (a.least.isDefined) (a, b) else (b, a);
+                                if p.self.isEmpty && takesOneTuple(p, isMethod))
+                             (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(refused(_, p))
                            // A varargs declaration's expansion to one parameter takes a call's
                            // arguments as one tuple too (ofOneTuple), so it is read beside each other
                            // declaration at each number of arguments but one, which is read above.
@@ -1008,16 +1007,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         if (grouped(other).isEmpty) signatures
         else declarationsAt(signatures, other.size).map(atOne)
       if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures)
-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second))
-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first))
+      else if (takesOneTuple(first, isMethod)) (first, atOne(second), thirdsFor(second))
+      else if (takesOneTuple(second, isMethod)) (atOne(first), second, thirdsFor(first))
       else (first, second, signatures)
     }
 
-    /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
-     * a type parameter or Any, may be or holds the tuple that a dotted call passes. */
-    private def takesOneTuple(s: Declared): Boolean = s.arrow.getDomain match {
-      case STupleType(_, List(_, _: VarType), None, Nil) => true
-      case STupleType(_, List(_, _: AnyType), None, Nil) => true
+    /* A declaration whose one parameter's type, a type parameter or Any, may be or holds the
+     * tuple that a call passes; a dotted method has its receiver first in its domain. */
+    private def takesOneTuple(s: Declared, isMethod: Boolean): Boolean = (s.arrow.getDomain, isMethod) match {
+      case (_: VarType, false) | (_: AnyType, false) => true
+      case (STupleType(_, List(_, _: VarType), None, Nil), true) => true
+      case (STupleType(_, List(_, _: AnyType), None, Nil), true) => true
       case _ => false
     }
 
