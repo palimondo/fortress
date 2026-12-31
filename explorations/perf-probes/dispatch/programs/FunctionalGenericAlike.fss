@@ -1,0 +1,13 @@
+(* Two generic functional methods that an instance of their trait makes alike: the compiler stops at the call. *)
+component FunctionalGenericAlike
+export Executable
+object Rack[\T extends Object, S extends T\]()
+    take[\X\](self, k: X, x: Object): String = "Object"
+    take[\X\](self, k: X, x: T): String = "T"
+end
+run(): () = do
+   a: Object = "s"
+   println(take(Rack[\Object, String\](), 1, a))
+   println(take(Rack[\Object, String\](), 1, 3))
+end
+end

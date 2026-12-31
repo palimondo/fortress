@@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
-import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.runtimeValues.FVoid;
 import com.sun.fortress.compiler.runtimeValues.FZZ32;
 import com.sun.fortress.compiler.runtimeValues.RTTI;
@@ -391,7 +390,7 @@ public class RTHelpers {
         @Override
         protected MethodHandle computeValue(Class<?> c) {
             try {
-                MethodHandle put = MethodHandles.publicLookup().unreflect(method(c, WellKnownNames.arrayPutter, 2));
+                MethodHandle put = MethodHandles.publicLookup().unreflect(method(c, Naming.ARRAY_PUTTER, 2));
                 Class<?> elem = put.type().parameterType(2);
                 CompiledName.Kind kind = CompiledName.ofClass(elem.getName()).kind();
                 /* as InstantiatingClassloader.generalizedCastTo casts it */

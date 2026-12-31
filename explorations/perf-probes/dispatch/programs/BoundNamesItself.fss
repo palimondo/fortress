@@ -1,0 +1,12 @@
+(* A type parameter bounded by a trait at itself, beside an unbounded one: the checker refuses the pair by the Return Type Rule, though both return a String. *)
+component BoundNamesItself
+export Executable
+trait Same[\T extends Same[\T\]\] end
+trait Base extends Same[\Base\] end
+object Sub extends Base end
+which[\T extends Same[\T\]\](a: T): String = "same"
+which[\T\](a: T): String = "any"
+run(): () = do
+  println(which(Sub))
+end
+end
