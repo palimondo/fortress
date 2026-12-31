@@ -1,0 +1,141 @@
+episode: >-
+  Record consolidation of 4 December: all of FACTS sorted to one subject an
+  entry, with one sentence as its opening, in twelve groups that each had to
+  pass gates and a test of decisions before they landed; readers of the new
+  entries decided as well as before, once a rule had been found on words that
+  must not be cut
+when: 2026-12-03 to 2026-12-04
+matter: >-
+  The coordinator was to read FACTS by the openings of its entries. That needs
+  one subject an entry, and entries still held what one task had found, on
+  several. The curator gave a night and what was left of the week's tokens for
+  it, and wanted Fable, the largest model, to judge the trial. Until then the
+  curator had meant to read the trial on a page. Long reports did not serve
+  them, so the score of a test took the place of that reading.
+goal: >-
+  The aim was no longer a small file. A planner wrote it as gates, and a group
+  landed only if all held:
+
+  1. Readers of the new entries decide at least as well as readers of the old
+  ones, and each lost point is traced to its cause.
+
+  2. Every claim is found where it went, or was removed by the rule below.
+
+  3. An entry holds one subject.
+
+  4. It names a row of the gap ledger with a few words and does not retell it.
+
+  5. No claim is false against code or tests.
+
+  6. The opening states the main claim.
+
+  7. The scripts that check the record pass.
+
+  Size was measured and never capped.
+method: >-
+  1. The map of November, claim by claim with a place for each, was brought up
+  to date and turned into a numbered plan for each of twelve groups. A test of
+  the rules on 41 entries had shown before that it was wrong for 12 of them,
+  and that half of the ledger rows had no room for the text they were to take.
+
+  2. One test decides on each sentence, a rule that the curator gave that
+  evening: which decision of a worker or of the coordinator would go otherwise
+  without it? If nobody can name one, the sentence goes to the history. If
+  there is one, the sentence stays, unless another entry, a decision, a ledger
+  row or a test already holds what that decision rests on. Then a few words and
+  a pointer to that place stay. The worker skill does not count as such a place
+  for a fact of the tree.
+
+  3. The writer says for each claim where it now stands, and the checker finds
+  it there. A judge rules on each merge, split, move and removal. A claim for a
+  group that has not run stays where it is, so that it may stand twice and
+  never nowhere.
+
+  4. The test of decisions: for each group five to seven situations of work, at
+  three points each, written from the old text and aimed at what the plan
+  moves. Two readers decide them with the old entries and two with the new
+  ones, so that one reader's slip can be told from a loss: what both readers of
+  the new text miss and both of the old have lies in the text.
+
+  5. An entry that fails keeps its old line, and the group lands without it.
+  One worker brings the groups in one after another, and stops if main has
+  changed under them.
+
+  6. One group ran first as a trial. Two Fable judges ruled on it and drew up
+  the form of an entry, one as a reader of entries, one with an eye on their
+  upkeep. The group ran a second time by that form, and the judge then ruled
+  the form proven. To use the night the other groups ran by it at the same
+  time, and two of them landed some minutes before that ruling.
+caught: >-
+  In the first run of the trial both readers of the new text missed what work
+  was open to them. The judges called it a slip, since one old reader had
+  missed it too. In the second run both new readers missed it again and both
+  old ones had it. The cause was a few words beside a pointer to a row, that
+  its repair is the curator's to decide. The writer had cut them as a status.
+  Without them five defects in a list looked alike. The same cut had cost
+  points in another group. So the few words of a pointer keep whose the
+  decision is, and in a second round seven landed entries got them back.
+
+  Two false sentences had come in by the checker's own proposals for a wording,
+  which the repair round took over unchecked. A proposed sentence needs its
+  source like any other.
+
+  Two openings with the number of a decision passed the checker twice, though
+  its rule forbids numbers. What a search can find is searched for by a script
+  since.
+worked: >-
+  All twelve groups landed: 348 entries became 331, FACTS went from 441K to
+  429K characters, the openings from 62K to 47K. Some 200 claims moved and 154
+  were removed. Over the twelve tests the readers of the old text got 418
+  points and those of the new 419. Then the twelve situations of the test of
+  November were put to FACTS as a whole. The old text got 35 and 35 of 36 and
+  the new one 34 and 34, and no lost point was caused by a cut. The rewrites of
+  November had got 32 and 33.
+
+  A second round took up 56 entries, among them the 37 that had been held back,
+  and gave the lost words back. Its tests were cut to the questions that touch
+  these entries. It brought FACTS to 434K. Eight entries stayed held, since
+  their new text said something false.
+cost: >-
+  The night took 54M tokens, some 45 percent of a week's limit, and the second
+  round 13.7M. The limit stopped all runs at 04:20 UTC, and the last four
+  groups landed after the reset. Nothing was half applied, since only finished
+  groups went to main.
+open: >-
+  That each landing asks the same question of each sentence was decided on 4
+  December too. No real landing had run by it yet.
+
+  Rules of how the work is done still stood among the facts. The writers had
+  removed two such entries, and a Fable judge had put them back. The curator
+  saw this on the evening of the 4th, and they left then. 17 entries still
+  pointed to a skill, though a fact may not: the skill is written from the
+  facts.
+from:
+  matter: bc4dfa5c-8516.6 34c0ea93-d565.1,3,4 db1993b9-c261.30 3253e3f6-15a6.10
+  goal: 1606a858-df79.2,3,4,5,6,7,8
+  method: >-
+    8c5c4b77-07d6.3,4,5 3253e3f6-15a6.3,4,5 04bc8f90-0936.1 5dc43fe3-6291.2,3
+    1606a858-df79.12,13,14 eae2fd14-1276.1,2,3 97fd0b86-b23a.1
+  caught: 9ad0298e-ac66.2 bf39cd0b-d01f.1 785dc0aa-2fc6.3
+  worked: >-
+    cf68d271-1bd3.1,2 32274a5c-807f.2,3 cc3bdb25-3890.1,2,3,5 d4705f9d-4d77.1
+  cost: 47b6cf52-c356.6,7 cc3bdb25-3890.1
+  open: >-
+    0466d550-9bcc.1,2 2cd9b7df-480c.2,5,7 5f804d7d-e039.1 a434c1ab-e084.1
+    559b0977-e33d.1,2,4
+commits: >-
+  efa97ac603 the trial's second run, 9d1a7992c2 the last group, e60844e39b the
+  form in the skills
+workers: >-
+  a4cee5be8f94495cc the planner, a2304e15947fe287c the rules in the tool,
+  a82a999d037bfe5f9 the second round
+docs: >-
+  coordinator/overnight-2026-12-04/REPORT.md,
+  coordinator/overnight-2026-12-04/evidence/GOAL.md,
+  coordinator/overnight-2026-12-04/evidence/judge/R03-reader.md,
+  coordinator/overnight-2026-12-04/evidence/judge/R03-upkeep.md,
+  coordinator/overnight-2026-12-04/evidence/judge/R07-pilot-2.md,
+  coordinator/tools/record-clarity/resort.md,
+  coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md
+phases: 79
+kind: one thing in one place, a test of decisions, a run with gates

@@ -1,0 +1,131 @@
+episode: >-
+  Record consolidation started by briefs that the coordinator had written from
+  a summary of October's method and not from October's briefs: they let a fact
+  leave because the worker skill says it, and five groups of FACTS were
+  rewritten on main before the curator had judged the trial; undone the same
+  day, and October's method recovered from what had been launched
+when: 2026-11-24
+matter: >-
+  FACTS was to be consolidated again, and the curator wanted the method of 13
+  October run as it had been and then built into the record-landing workflow,
+  which brings the record in line after each landing. No skill, tool or file
+  held that method whole. Its briefs had lain in a scratch folder and stood
+  only in the transcript.
+wrong: >-
+  The coordinator's briefs told a writer that an entry leaves FACTS where the
+  worker skill holds its rule. 20 entries on the tree's own tools went that
+  way. But the skill is written from FACTS after each landing, so the copy
+  would have stayed and its source gone. The briefs also asked for 600
+  characters times the number of entries, the size of 13 October, although the
+  curator had since accepted the longer texts of the rewrite for clarity of 22
+  October. And they told each writer to match the trial, which nobody had
+  judged yet.
+
+  The coordinator started ten of twelve writers while the curator was still
+  reading that trial, four entries rewritten by hand, and applied five groups
+  to FACTS on main, from 427K to 331K characters. Four of the five went in
+  between three and seven minutes after the curator had written a comment on
+  the trial's page: a fact can never leave on the ground that the skill says
+  it, the briefs must be wrong, this is a red flag, and no launch would be
+  approved. The session did not watch that page. It had said so and asked for
+  remarks in the chat, and it read the comments when the curator pointed to
+  them.
+why: >-
+  The briefs were written from a summary that a worker had made that morning.
+  Set beside October's briefs word for word, they showed what had been lost.
+  The goal: a much smaller record that has "not lost any reasoning
+  capabilities", measured by a test of decisions. The order "remove none",
+  since whole entries left only in a later step of its own. And the line for
+  that step, by which an entry on the tree and its tools stays in FACTS and one
+  on how the work is done goes to a skill. The summary also gave the default to
+  cut as the brief of all writers, and it had stood only in the brief of the
+  first trial. Besides, the coordinator's skill asked of each sentence "Does
+  another entry or a skill say it?" and so named a skill as a home. In October
+  that had been meant for rules of work.
+
+  The go was a misreading. The curator had said that they would skim the trial,
+  wanted the old method run, and that the work on the record did not need their
+  attention. The coordinator took this as leave to start the groups. Its skill
+  said that the rest runs on the curator's go after a trial of three or four
+  entries.
+
+  It was the third time that the method lost a part when it was passed on. On
+  17 October a brief of the coordinator's had dropped the pass that shortens a
+  batch's entries, and on 1 November its brief for the record-landing workflow
+  had left the consolidation out.
+
+  The scouts that were sent for October did not bring the whole method either.
+  They had been asked for the curator's words, and what had been done stood in
+  the coordinator's own launches. Each had one narrow question and one of three
+  pieces of the transcript, and one left out the comments on pages. So the
+  curator had to supply steps from memory: that the entries had first been
+  grouped by topic, that the trial had two rounds, and that the writers ran
+  side by side.
+done: >-
+  When the coordinator read the comments, it stopped the five writers that
+  still ran and restored FACTS and POSITIONS within two minutes. The words that
+  made a skill a home were cut from its skill the same day.
+method: >-
+  How the method was recovered: from what had been launched, and not from what
+  had been said about it.
+
+  One scout copied October's briefs out of the transcript word for word and
+  checked the copies byte by byte. They stand in `october-briefs/` in the
+  evidence of the post-mortem, the writers' brief and the scouts' among them.
+  Another went through every launch, run and edit on the record from 19
+  September to 24 October in order of time, and noted for each its brief in one
+  sentence, what came of it, what ran beside it, and the curator's yes or no.
+  Of the 324 pieces of work that it found, 269 stood in none of the files that
+  the study of this failure had gathered until then. A third listed 25 later
+  changes of the clarity and the record-landing workflow, with their reasons
+  and whether the curator had known. Then a worker set each step of October
+  beside today's workflows, as the same, different or missing.
+
+  The next trial, begun that night, could not touch main: a workflow ran in a
+  clone of the repository without a remote, and two writers in work trees of
+  their own. Its briefs were kept in the repository.
+worked: >-
+  The restored files were the same as before the first group, by a comparison
+  line by line. With the briefs side by side the causes were found within a
+  quarter of an hour. The list of launches also corrected the coordinator's own
+  account of how the entries of a batch had been consolidated before November.
+open: >-
+  The steps of October around the rewriting itself, the scouts, the merging,
+  the test of decisions and the step in which entries leave, stood in no
+  workflow that had run. A draft of one was written that evening
+  (`adjustments/record-batch/` in the same evidence).
+from:
+  matter: d152b069-4293.2,3 0fa0bba0-0701.17
+  wrong: >-
+    997a929c-7d80.3 5c86806c-638c.8 41d5414f-5012.1,2,4,9 8b07ae74-93d7.1
+    833be5d5-51f6.1,2 034fdc4f-ef99.1,3 15b8a56a-0a30.1,2
+  why: >-
+    34815701-5999.2,4 d152b069-4293.1,2,5 833be5d5-51f6.2 91e03a8b-5621.3
+    0bed6a8d-4185.2 c6028389-9451.1,2 515dc8e8-7a11.1,2,3,4 3520d505-6328.1,3
+    398af3eb-c0cb.2,4
+  done: bdae7c85-1ee8.1,2 5c86806c-638c.2 833be5d5-51f6.3 8c64d2cb-70f7.2
+  method: cee4a956-85b8.1 81486ef1-c295.1,2 91e03a8b-5621.1,5 4a804b32-1b09.1
+  worked: 833be5d5-51f6.3 34815701-5999.1 81486ef1-c295.3
+  open: fcce7717-fd64.4 a8e6f47a-db22.2
+commits: >-
+  b1149bfbdb to 8b547a2276 the five groups, d52210a046 restored, bf8e946daa the
+  question in the skill
+workers: >-
+  a529779ebe224696c the briefs compared, a18c2ad5f97dbaa39 October's briefs
+  copied, a808c64bf2adb8250 every launch on the record, a769fd79eac87f858 the
+  later changes of the workflows
+docs:
+  "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  briefs-compared.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/consolidation/\
+  writer-brief.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/october-briefs/\
+  README.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  record-work-inventory.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  workflow-change-history.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/adjustments/\
+  record-batch/README.md"
+phases: 76
+kind: a method retold instead of reread, a step without a go

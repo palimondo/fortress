@@ -1,0 +1,55 @@
+episode: >-
+  Who commits and pushes a worker's report: the coordinator did it itself,
+  since its briefs told the workers to commit nothing, an order that no skill
+  gives and that costs a turn of the most expensive context for each report;
+  since then each worker does it
+when: 2026-11-24 to 2026-12-02
+matter: >-
+  A worker ends with a report file and a short message. By the worker skill it
+  commits and pushes the file itself if its brief says nothing else.
+wrong: >-
+  On 24 November the briefs said "commit nothing", and at the end of each
+  worker the coordinator committed and pushed the file. On that day it ran on
+  the most expensive model, where a turn costs three to four times as much as a
+  worker's, and the worker could have done it with the work that it had just
+  finished.
+why: >-
+  At first the coordinator explained the order as an answer to its own fault of
+  that day, when it had written into FACTS without a go. But a brief of the
+  morning, for the workers on the held list, has the order too, three hours
+  before that. A search of both skills found no such rule. So the coordinator
+  took it for the model's own habit in writing briefs, on which the skill was
+  silent.
+done: >-
+  The running workers were told to commit their files. The rule was worded for
+  the part of the coordinator's skill on briefs, and landed on 2 December after
+  a cold read: no order to commit nothing, with the reason, that no commit of a
+  worker's files should cost the coordinator's context. FACTS and POSITIONS are
+  another matter. There only the coordinator writes, one text after another, so
+  that workers who run side by side don't change the same file.
+
+  In between, on 30 November, the order nearly came back in another form. The
+  platform's permission check had refused the push of two workers, and the
+  curator said in passing that workers commit and the coordinator pushes. The
+  coordinator took this as a new rule and put it into its briefs. But the
+  curator had only said what they remembered, and wanted no rule before the
+  cause of the refusals was known. The coordinator found that the list of
+  allowed commands still had an older form of the push, and added the new one.
+  That did not end the refusals on that day, but the rule stayed that a worker
+  pushes for itself.
+worked: >-
+  From the evening of 24 November the workers pushed their reports themselves.
+from:
+  matter: 2e92c03e-d5c7.1
+  wrong: 9bc592b8-97bc.3,4 2e92c03e-d5c7.2 b8b04a83-dbd5.11,13 e3d0d0c5-3b7d.10
+  why: 2e92c03e-d5c7.4 e3d0d0c5-3b7d.8,14 f7485662-9bcf
+  done: >-
+    2e92c03e-d5c7.5,6 8c64d2cb-70f7.5,6 b8f191d0-d3f4.5 dfbeb517-a0dc.1,2
+    7b04c16a-077a.6,7 0aad5785-2b40.2,3,4 9ddb4881-0844.1 e09a13dd-ea39.1,2
+    44af7d2e-4fbd.2
+  worked: 11b6e0ba-55b3.1 cee4a956-85b8.1
+commits: >-
+  2a46ab298d the rule in the coordinator's skill, c455506e49 the push in the
+  list of allowed commands
+phases: 76, 73
+kind: a habit of the model that no rule corrected, context of the coordinator

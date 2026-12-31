@@ -1,0 +1,137 @@
+episode: >-
+  Orientation of the worker skill, `revival-changes.md`, grown from 15.8K to
+  34.5K characters against a budget of 8K to 12K, since a workaround passed its
+  test for admission and nothing ever took a text out; what gets in and what
+  goes out was then settled by cause and not by a limit, and a consolidation
+  brought it to 17.6K
+when: 2026-11-30 to 2026-12-07
+matter: >-
+  The orientation tells where revived Fortress differs from what a model
+  expects from its training. Nearly every worker reads it whole, so its size is
+  paid each time. A reviewer had set the budget in October. On 30 November the
+  curator decided that it stays small, read whole, and guarded against growth.
+wrong: >-
+  It had more than doubled since its consolidation on 22 October, by updates
+  after 22 landings and reviews, and each had been approved by the judge of the
+  workflow that writes it. Sorted sentence by sentence, 60 percent corrected a
+  model's expectation, but almost half of that served one area only, such as
+  the checker. 24 percent told of defects and the way around them, with 41 open
+  rows of the gap ledger. 7 percent repeated other parts of the skill. Five
+  passages were false. Nearly all of the growth lay before 23 November. On that
+  day one sentence in the brief for the skill's update was turned round: it had
+  asked for a sentence on each new trap, and now told the worker to add none
+  and to name its row to the coordinator. In the week after it the part grew by
+  424 characters.
+why: >-
+  The update after a landing did what its briefs said.
+
+  The test for admission asked for the wrong assumption, the correction, the
+  mistake that it prevents, and the evidence of that mistake. A workaround
+  passes that, since the worker who had met the defect is the evidence. The
+  curator's own test in October had been narrower: only where a model's picture
+  of Fortress from its training is wrong. A defect of the tree is no such
+  picture.
+
+  The update could write only this one part. So a correction for one area had
+  no other place to go.
+
+  New facts were tested, but not whether a passage that stands is still true
+  and needed. A closed row of the ledger was no input.
+
+  The budget stood in the brief for the one-time consolidation. The brief for
+  the update said to stay within the budget and named no number, the judge
+  reported the size and never held a text for it, and no script measured it.
+  The repairs for the cold reader had added 4.7K, a quarter of the growth.
+not_taken: >-
+  A limit of 12K for each update, the coordinator's first proposal, twice. The
+  curator refused it as not thought through: it did not ask why the part had
+  grown. The causes above were the answer to that refusal.
+
+  A test with three readers who have a passage and three who don't, for each
+  passage, some 2M tokens: too dear.
+
+  A new table that names for each passage what it rests on, with a script that
+  finds what a landing made false. The skill's list of sources is there for
+  that, and no step read it. The coordinator had designed the table without
+  looking at what existed.
+done: >-
+  Agreed on 1 December: a thing goes where it belongs.
+
+  1. A defect goes to its ledger row. Only one that any worker can meet and
+  that fails without a sign gets one line in the orientation, with its row and
+  no way around it, until the row closes.
+
+  2. A correction for one area goes to the skill's part for that area.
+
+  3. The orientation takes what corrects a model's picture for workers in all
+  areas, with evidence of the mistake.
+
+  4. A passage that rests on a closed row, or that teaches to live with a
+  defect, goes at the next landing.
+
+  5. The size is an alarm and no limit, with a value to be set after a
+  consolidation.
+
+  Points 1 to 4 stood in the brief for the update after a landing
+  (`coordinator/tools/orientation/admission.md`) from 4 December on.
+method: >-
+  The consolidation ran in the night to 7 December, and the curator had given
+  up their own reading of it. One worker wrote an outline of 28 rules, each
+  with the wrong assumption and the mistake that follows from it, and a table
+  with a place for each of the 130 single claims of the old text: 53 into a
+  rule, 31 stood elsewhere in the skill already, 24 moved to an area part or
+  the core, 19 to rows, the rest history or open. A writer wrote from these two
+  and not from the old text. Then a checker held the new text against the
+  table, claim by claim, a cold reader read it, and another reader answered
+  twenty questions of work from it, which a grader marked by a key. The writer
+  repaired what they found, the reading and the questions came once more, and a
+  judge decided. After the installation it was read cold again, this time in
+  the way of a worker of each area: the core, the orientation, and the part for
+  that area alone.
+worked: >-
+  In part. 34.2K characters became 17.6K, still above the budget. The first
+  draft of 14.3K had lost conditions in 18 places and got two of the twenty
+  questions wrong. With that repaired it had 16.4K, and the judge let the
+  excess stand, since each addition answered a loss.
+
+  The cold read after the installation found what the checks before it could
+  not. Some rules that hold on both paths now stood in the part for one area
+  alone, and a worker of another area never loads that. The orientation tells a
+  worker to explore where it has no rule, so such a worker would have explored
+  what is decided. A line that points to each was put back, with some warnings
+  that had been lost, and that took the text from 16.4K to 17.6K.
+open: >-
+  The value of the alarm was still to be set, and no script measured the size.
+from:
+  matter: 613622e9-93a7.2,4 267e4a70-2414.4 fc3e1b46-38ae.1,3
+  wrong: 813f3c50-3021.2,3,4,13
+  why: >-
+    f14ad248-d73b.11,12,13,14 798463b2-2794.2 18bc95d3-0fab.4 813f3c50-3021.9
+  not_taken: >-
+    798463b2-2794.4,6 da6be5fb-fc0f.1,2 0e39f2b8-71df.2,4 0895175b-3cc4.1,2
+    d98ab605-56e9.1 372fe73f-dd59.1,2 eb436c07-3bfb.2,3 b4bc5d41-b37a.7
+    c054b884-6130.2
+  done: f14ad248-d73b.2,15,16,17 b247175e-0d65.1,2,3,5,6
+  method: efddfaad-e61d.4,5
+  worked: 0b7981c5-44f1.2 de701052-fdb0.1,2 e9b4e189-8872.3
+  open: b247175e-0d65.6
+commits: >-
+  403a0e60cb the sentence on traps, a30f08e8e7 the brief for the update,
+  42a8627827 the consolidation, c1b5926e02 after its cold read
+workers: >-
+  a88cb62c3295bc9e5 the growth, landing by landing and by kind,
+  aa2d886c4e24780cc the outline and the table, a7f4c85182b2007d5 the judge,
+  ac7a0a4a2bb078c76 the cold read after the installation
+docs: >-
+  coordinator/process-engineering/orientation-growth-2026-11-30.md,
+  coordinator/orientation-2026-12-06/judgement.md,
+  coordinator/orientation-2026-12-06/evidence/outline.md,
+  coordinator/orientation-2026-12-06/evidence/disposition.md,
+  coordinator/orientation-2026-12-06/evidence/preserve.md,
+  coordinator/orientation-2026-12-06/evidence/install-cold-read.md,
+  coordinator/tools/orientation/README.md,
+  coordinator/tools/orientation/admission.md
+phases: 80, 79
+kind: >-
+  a text that grows back, a limit that nothing enforces, a test for admission
+  that lets the wrong thing in

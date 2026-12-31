@@ -1,0 +1,58 @@
+episode: >-
+  Held list grown again from 13K to 38K characters within two weeks of its
+  clean-up, though more than half of it was settled: points were carried out,
+  and nobody took their lines off; an audit of each line, with evidence for the
+  meaning and not only the topic, cut it to 18K
+when: 2026-12-06 to 2026-12-07
+matter: >-
+  The held list keeps points of the curator's that have to wait. The
+  coordinator reads it whole at each boot, so a line that stays after its point
+  is settled costs every boot. A boot that ended at 260K tokens drew the
+  curator's question, and the list was 12K of them.
+wrong: >-
+  Of its 71 points 37 were settled, and they held 53 percent of the text. 22
+  were settled in part and 12 open.
+why: >-
+  Most of it came on 30 November and 1 December, when the curator went through
+  many of the coordinator's messages one after another and each remark was held
+  and not answered: the list went from 18K to 37K characters in two days. By
+  the skill a line goes when its point is addressed and the evidence is
+  checked. But the work that addressed the points did not touch the list. Many
+  of them were rules that had gone into both skills in the night to 2 December
+  and on the 4th, or landings that had been caught up on the 5th. Their lines
+  stayed. Some were older. The clean-up of 24 November had already judged one
+  ready to leave, since PLAN held all that it says, and it was still there.
+method: >-
+  One worker judged every point as settled, partly settled or open, and each
+  part of a point by itself where a line bundled several. It named the evidence
+  with file and line or commit: for a rule the passage of the skill, with the
+  question whether that holds the meaning of the rule and not only its topic;
+  for a question the item, decision or row that has it now; for a task the
+  commit that did it. For a point that is settled in part it named the words
+  that should stay. It changed nothing itself.
+
+  The coordinator then removed the 37 lines, and the commit names the audit as
+  the evidence.
+not_taken: >-
+  To shorten the 22 lines to their open words, which would have saved a few
+  thousand characters more. They record words of the curator's, and the
+  coordinator left them whole.
+worked: >-
+  The list went from 38K to 18K characters, some 5K tokens less at each boot.
+  The audit also showed what was still owed. Among it were two tasks that the
+  curator had given on 1 December, to close the 130 rows of the gap ledger on
+  things that work, and to cut the 210 places of the specification that name a
+  row, and the curator's questions on how long a landing takes.
+open: >-
+  Nothing took a line off when its point was carried out, and no step looked at
+  the list from time to time.
+from:
+  matter: 7410c301-575c.1 ebf95d65-f6bd.3,4
+  wrong: abddb888-cfbd.1,2
+  worked: abddb888-cfbd.1,3,4
+  not_taken: abddb888-cfbd.5
+commits: 9a6d8e5807 the lines out
+workers: a9b695ce25d8abb24 the audit
+docs: coordinator/evidence/held-audit-2026-12-07.md
+phases: 80
+kind: a store that only fills, a clean-up with evidence for each line

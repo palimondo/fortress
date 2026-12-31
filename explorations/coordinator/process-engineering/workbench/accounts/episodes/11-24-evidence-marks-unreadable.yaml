@@ -1,0 +1,77 @@
+episode: >-
+  Reports that the curator could not read, with a mark in brackets such as
+  "checked" or "not his word" on each statement and sources inside the
+  sentences, since the coordinator's briefs had asked for that; twice in a
+  week, the second time by a form copied from another report
+when: 2026-11-24 to 2026-11-30
+matter: >-
+  The curator reads such texts on a phone or has them read aloud, and corrects
+  in them what the coordinator has understood wrongly. Three texts were at
+  issue. Two came on 24 November, after a new consolidation of FACTS had gone
+  wrong: the draft of a brief for repairing the record-landing workflow, and
+  beside it a file with all that the curator had said on the record, 81K
+  characters. The third was the post-mortem of 30 November on R-932, a design
+  of the original team that had been repaired as a defect.
+wrong: >-
+  In the draft every statement that was not the curator's ended with a mark in
+  brackets that said so, and rule numbers and file names stood inside the
+  sentences. With the marks taken out it still could not be followed, since it
+  spoke by references to the file of the curator's words.
+
+  Six days later the post-mortem carried "shown", "checked" or "inference"
+  after each statement, and a file with its line inside each sentence.
+why: >-
+  Both came from the coordinator's briefs. The one for the draft asked for the
+  mark on each sentence that was not the curator's. For the post-mortem the
+  coordinator had copied the marks from an earlier post-mortem, the report of
+  24 November on why FACTS had grown, which has them too, and had set a cap of
+  14K characters. The cap and the many sources together pressed the text into a
+  telegram. The marks serve whoever checks a text, and the reader of these
+  texts had another task.
+done: >-
+  For the draft: the marks went, one line said that quoted words are the
+  curator's and all else is the coordinator's, and the sources moved to the end
+  of each section. That was not enough. The curator asked for the two texts as
+  one, as an honest account of the goals and of what has to be repaired. The
+  coordinator read all of the collected words and wrote a page itself, as one
+  account: ten short sections, seven quotes where they carry the point, no rule
+  numbers and no file names. The points that the curator's words left open
+  stood in a section of their own, each with the answer that would be taken.
+  And the points of each section were numbered, so that "section 4, point 2 is
+  wrong" was enough as a remark.
+
+  For the post-mortem, with its content unchanged: one sentence at the top says
+  that everything was checked at its source, unless a sentence says that it is
+  the writer's own reading. The sources of each section stand in a list at its
+  end. The sentences are whole and plain, written to be heard. The part on the
+  coordinator's conduct became a short account in order in place of a log of
+  times.
+
+  The page of 24 November had one more fault. It was also to tell the method by
+  which October had consolidated FACTS, so that it could be run again, and it
+  first told that as it had come about, with the first brief, its corrections
+  and its false starts. The curator could not rebuild the process from that. It
+  was replaced by a recipe: what a run over the whole record and a run after
+  one landing have in common, the steps of each, and what October had not had.
+worked: >-
+  The page was read the same evening, section by section, with more than twenty
+  comments on it. The rewritten post-mortem got no further remark on its form.
+from:
+  matter: 893fc9fd-d930.1,2 dae53c46-b350.3 78c17ab3-57d4.1
+  wrong: ef2bbccf-5241.1 dae53c46-b350.1 78c17ab3-57d4.2
+  why: 893fc9fd-d930.2 3733b3bf-a0e3.1,2
+  done: >-
+    ef2bbccf-5241.2 05d6e992-2128.1 dae53c46-b350.2,3 e7e93bfb-9838.1,2
+    3733b3bf-a0e3.3,5,6,7,8,9 13d877b7-08d6.1,2,8 2d772ccf-37d3.1,2
+  worked: b5772131-72b8.1 d5c83c1d-296b.4 e34e8e38-5819.2,4 1922e32d-5c20.11
+docs:
+  "coordinator/postmortem-2026-11-30-row-932/REPORT.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  LANDING-FIX-BRIEF-DRAFT.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/HIS-WORDS.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md"
+workers: >-
+  af88613b684d236a0 the post-mortem on R-932, af75394c583e8eff9 the draft and
+  the curator's words
+phases: 76, 73
+kind: a text that its reader can't use, a form copied without its reason

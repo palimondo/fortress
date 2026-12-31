@@ -1,0 +1,116 @@
+episode: >-
+  Boot reads all of FACTS by its openings, the bold first sentence of each
+  entry, as an index, and the coordinator prints an entry whole before it acts
+  on it: how that was found, when shorter entries had not worked, and how it
+  was almost lost in the change of the boot
+when: 2026-11-30 to 2026-12-06
+matter: >-
+  The coordinator needs the facts in view when it plans a batch and decides,
+  and it names them to the workers by number. A boot that read FACTS, the
+  decisions and INDEX whole took 590K tokens on 24 November. The shorter boot
+  in use since then read the decisions, and of FACTS only the 49 entries that
+  they cite. For a landing and for the plan of a batch the text of all entries
+  came on top, 440K characters or, by different ways of converting, 110K to
+  170K tokens.
+wrong: >-
+  Two tries to make the entries shorter had failed in the week before. The size
+  of 600 characters for an entry was exceeded by 311 of 348 entries. A look at
+  where that number came from showed that it had never been derived from
+  entries: it was the goal for the whole file, divided by their number.
+why: >-
+  In 30 long entries a worker labelled each sentence. History was some 5
+  percent. The rest was mechanism, claims, evidence and conditions, so cutting
+  was not the way. The idea for this look came from a model that had been asked
+  to design such a record without knowing this one: see what the first lines
+  alone would let a reader decide. The curator added that every entry already
+  began with a sentence in bold, and that the memory of Claude Code on a local
+  machine works like that. A look at its documents confirmed it: an index of
+  titles is loaded at the start, and a text is read when it is needed.
+method: >-
+  Two questions were put to the 30 entries. Does the opening tell when the rest
+  is needed? In 26 at least partly. Does the rest change what a reader does? In
+  19, mostly by a condition or a second claim. So the opening can be an index
+  and no substitute, and the rule follows from both: read all openings, and
+  print an entry whole before acting on it or naming it in a brief. That rule
+  carries the safety, not the opening.
+
+  What an opening says was tried first by one worker on 38 entries, in four
+  forms: the main claim alone, the claim with a letter for walk or the compiled
+  path, with its main limit, and with words for a search. With the claim alone
+  the opening told in 2 of the 38 whether the rest changes what a reader does,
+  with the main limit in 14: no opening can do that safely. Whether the entry
+  is needed for a task it told in 27, and in all 38 with the words for a
+  search. In the trial of 4 December three readers got the claim alone, the
+  claim with its main limit, or the claim with a mark on each entry whose rest
+  limits it. All three had been told to fetch an entry whole before they act,
+  and did so each time. They scored 19, 20 and 19 of 21, and two readers with
+  the whole entries before them 19 each. The limit made the openings a third
+  longer, and the mark would have stood on 14 of 15 entries and so said
+  nothing. The form that stands is one sentence with the main claim, which
+  names the thing by the names that a search would use: the construct, the
+  class, the test, the path.
+
+  An opening can't stand for four subjects. So the rows of the gap ledger were
+  split first, then the entries of FACTS sorted to one subject each, and the
+  openings written last in the same pass.
+
+  The decisions stay whole at the boot, since their reasons are what a new
+  question is weighed against, and the entries of FACTS that they cite are read
+  whole before them.
+wrong_turn: >-
+  The rewritten openings landed on 4 December, and nothing read them. On the
+  5th the curator asked why a boot takes 285K tokens. The coordinator then cut
+  the other end: it made the boot read the 49 cited entries by their openings
+  too. The curator remembered that this had been argued against. It was their
+  own order of 17 November, that a decision is not read without the facts under
+  it, and the coordinator had not looked where the rule came from before it
+  changed it. It took the change back, and then told the curator that to read
+  FACTS whole still means the whole text of every entry and that nothing uses
+  the openings. The curator put the purpose right: at each boot all openings,
+  and the cited entries in full. Where the skill tells the coordinator to read
+  FACTS whole, as for a landing, it means all openings since then.
+done: >-
+  One script, the first step of the boot, prints the opening of every entry and
+  the full text of the 49 cited ones. It does so in five slices of some 28K
+  characters. A cold read of the changed step had found that the first, larger
+  slices were more than the shell shows in one piece, so that a part would have
+  been missed.
+worked: >-
+  In part. Every fact is in view at each boot, for some 42K tokens together
+  with the cited entries, where the text of all entries would take 120K by the
+  same count. But the boot itself did not get smaller, since the openings came
+  on top of what it read before. On 6 December it ended at 260K tokens: 108K
+  were there before its first step, and of its own reading the decisions were
+  43K, FACTS 42K, the skills and their parts 38K, the held list 12K.
+open: >-
+  Two further cuts were named: the lines of the held list whose points are
+  settled, and three parts of the skills that could be loaded when their work
+  begins. The second was not decided.
+from:
+  matter: >-
+    566e1f6e-2cfd.2,3 3fffa212-25c9.1 cca6f58c-3f8d.1 a65ddeab-eb1d.2
+    e6f81c46-2a63.8
+  wrong: 14ef0ce5-7fc7.3 8e64d697-606f.1
+  why: b7a7ea62-2a37.1,3,7 27d52bcc-e92b.1,2,8 0d7ba7f5-29e4.3
+  method: >-
+    27d52bcc-e92b.6,7 bc4dfa5c-8516.1,2,6 4ecca5ef-83ad.2,3,4
+    db1993b9-c261.29,30 e6f81c46-2a63.5 4298fd40-2af2.1
+  wrong_turn: >-
+    15c192df-793c.1 cca6f58c-3f8d.3 af85e8c2-94c8.1 2cd376aa-cc0d.1,2
+    76b7a96d-fbc8.1 6418241e-0df6.1,2,3
+  done: cd3e4161-dd19.1,2
+  worked: ebf95d65-f6bd.1,2,3
+  open: ebf95d65-f6bd.4,5
+commits: >-
+  001b9f1876 the openings printed, 5e335f6f88 the cited facts by openings,
+  fff9c360b8 taken back, c3e01466ef the boot as it stands
+workers: >-
+  a167a4c4634bc90b4 the labelled sentences, a07c9f918e1178164 where 600 came
+  from, a720d37027d7c0b0a the rules tested on 41 entries
+docs: >-
+  coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md,
+  coordinator/resort-rule-test-2026-12-02/evidence/REPORT.md,
+  coordinator/overnight-2026-12-04/evidence/judge/R03-reader.md,
+  coordinator/overnight-2026-12-04/REPORT.md
+phases: 79, 78, 80
+kind: a boot that fills the context, reading less instead of writing shorter

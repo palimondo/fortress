@@ -1,0 +1,85 @@
+episode: >-
+  Worker skill `fortress-repo` not updated after the landings of climb batches
+  36b, 37 and 37b: the update had been split off the record-landing workflow
+  into a second run, on a word of the curator's that had meant something else,
+  and nobody started that run or counted it as owed
+when: 2026-11-29 to 2026-12-05
+matter: >-
+  After each landing one workflow, the record-landing workflow, brings the
+  record in line with what changed, and then the worker skill, which every
+  worker loads and which is written from the record. Without the second part
+  the skill goes on teaching what is no longer so.
+wrong: >-
+  Three landings updated the record only. The coordinator named the skill's
+  update as left out, and gave the curator's word as the reason. By 30 November
+  the first two landings had made 18 sentences of the skill false, and the
+  skill still taught ways around defects that climb batch 37 had repaired. To
+  free FACTS and the skill of such defects was what that batch was for.
+why: >-
+  On 24 November the curator had said, about runs that would consolidate the
+  whole of FACTS, that the skill's update could probably be skipped for now.
+  The coordinator's answer and its boot note named the consolidation. On 29
+  November it wrote the note new, and the sentence that the consolidation's run
+  leaves out the skill's update became one by which the landing leaves it out.
+
+  Four hours later the curator asked only whether merging and splitting of
+  entries were in the record-landing workflow. The coordinator answered with a
+  set of eight changes. The third cut the workflow in two, since the part after
+  the record takes some 72 of a run's 133 minutes, and gave as a further reason
+  that the curator had wanted this part left out for now. The curator said yes
+  to the set. So the coordinator's own premise came back to it as an approved
+  order, and it cited that order three more times.
+
+  Nothing showed the gap. The first run ended by naming the exact call for the
+  second one, and the coordinator did not start it, because of the supposed
+  order. After the change it told the curator that the workflow holds the
+  approved set, and did not name the changes again. Its own skill still said
+  that one run does everything. No place listed which landing still owed what.
+done: >-
+  On 30 November the coordinator asked whether the update may run now, since
+  the curator had said on 24 November to leave it out, and the curator did not
+  recognise the word. A scout was sent with the order to take neither side as
+  right, and to fetch with date and source each commit that changed the
+  workflow, each word of the curator's on it, each statement of the
+  coordinator's about it, and the approval item by item. Set in order of time,
+  the quotes showed the place where the sentence had become wider.
+
+  The cut was taken back with the other changes of the workflow on 4 December:
+  one run again, whose late stages can also run alone. On the 5th, before the
+  next batch, the curator asked to make sure that no landing was missed. A
+  scout went landing by landing through the steps and found that three landings
+  owed theirs. The late stages ran for them one after another from the oldest
+  on, since each builds on the skill that the one before left, for 7M tokens.
+  Then the plan of the next batch was read again against the new record and
+  skill.
+worked: >-
+  Yes. The curator had asked before the three runs whether the taught
+  workarounds would go, and so the measure was fixed then: the passages of the
+  skill that cite a closed row of the gap ledger. There were 14 before the
+  runs, and after them one, which names its row as history.
+open: >-
+  That count finds only passages that name a row. A workaround without a number
+  is found only if the first stage of the workflow reads the skill against the
+  landing. For which landing a step is still owed no list was made.
+from:
+  matter: 78dec8e8-d647.11 e8bf7e65-7be3.2
+  wrong: >-
+    17c42eb1-7f94.3 386a188f-2440.5 d516b249-fc13.11 e8bf7e65-7be3.5
+    841ce0d6-5055.7,9
+  why: >-
+    38abd402-cfe9.4 6188dcae-300c.3 386a188f-2440.3,4,6,7 bf8cea84-94f4.2
+    b1f2404f-269e.1 4b1634b5-1610.1 91e03a8b-5621.7
+  done: >-
+    0a9121ab-5383.15 d28340fb-679e.1,3,4 386a188f-2440.1 6555607d-cfac.1
+    81c18265-73ad.4,5,6 e8bf7e65-7be3.1,3 0e5f7f4a-0cea.1 8b65b687-b615.1,5
+  worked: 8b65b687-b615.2 08562bd4-f2cc.2 e9990a54-da6e.1,2
+  open: e9990a54-da6e.4
+commits: >-
+  daf4ebafe8 the cut, 3c6a58624b one run again, 8957668824 the first catch-up,
+  ac9e59edea the last
+workers: a75e7066b9f516f48 the scout of 30 November, a0bd0618f8ae586c3 the cut
+docs: >-
+  coordinator/tools/record-landing/evidence/landing-skill-update-2026-11-30.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/WORKFLOW-DIFF.md
+phases: 76, 73, 80, 81
+kind: an order widened on its way, a step that stopped unseen

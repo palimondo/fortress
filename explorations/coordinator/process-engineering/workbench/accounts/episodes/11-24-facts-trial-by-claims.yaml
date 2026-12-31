@@ -1,0 +1,154 @@
+episode: >-
+  Record consolidation tried again in November and paused: in a trial on 49
+  entries of FACTS, sorted claim by claim under subjects, the text became only
+  10 to 27 percent shorter, since October's strongest means were no longer
+  allowed and the promise had been counted in claims and not in characters
+when: 2026-11-24 to 2026-11-30
+matter: >-
+  FACTS had grown back to 427K characters, and the curator wanted it
+  consolidated by October's method. One thing was different now: an entry held
+  what one task had found, whatever the subject, so that several entries told
+  the same thing and one entry several things.
+method: >-
+  1. The claims. Six workers listed for each of the 339 entries what it claims.
+  A claim is one thing that can be true or false on its own and can change
+  apart from the others. For each claim they noted the subject, the kind
+  (property of the tree, defect, history, plan, a worker's choice, detail, list
+  of tests, pointer), the other entries that say the same, and whether it still
+  held. They found 2,652.
+
+  2. The map. One worker made one list of 153 subjects from this, each with the
+  entry that states it best as its owner, and gave each entry a verdict: 182
+  stay one entry, 119 are split, 30 merged, 8 leave. It cut the file into
+  twelve groups in which no subject and no merge is shared between two writers.
+
+  3. The rule for a writer: no entry is cut to reach a size. A claim leaves an
+  entry only if it stands whole somewhere else, in an entry to which this one
+  points, in the history, in the report that the entry cites, or in the ledger
+  row of the defect. If none of these holds it, the claim stays.
+
+  4. The trial in two rounds: a mix of 17 to 19 entries with one case of each
+  kind, and one whole group of 30. Each round was written twice: by a worker by
+  hand, whose brief had the rule above and the order to follow the map, and by
+  the clarity workflow (`coordinator/tools/record-clarity/`), the chain of
+  agents that rewrites entries since October. The workflow kept its own briefs
+  and got the map only as data.
+
+  5. The checks: a cold read, a check against the sources, and the test of
+  decisions, in which one reader answers twelve questions of the work from the
+  old entries and another from the new ones, for 36 points.
+
+  6. The curator read old and new texts side by side on a page.
+wrong: >-
+  The texts by hand kept 90 percent of the old length in the first round and 82
+  in the second, those of the workflow 73 and 81. The curator found old and new
+  texts equally hard to read, and asked why the coordinator recommended the
+  whole run at such a gain. The coordinator had reported the sizes and not
+  weighed them. By its estimate afterwards a run over all entries would have
+  brought FACTS from 427K to some 345K characters for 11M to 18M tokens, and
+  FACTS was growing by 43K a week.
+why: >-
+  October had taken out 65 percent, 83 percent of that by rewriting under a
+  limit, 600 characters times the entries of a group, and 17 percent as whole
+  entries that left for the skills. The curator's rules of 24 November forbade
+  both for facts of the tree: nothing is cut to reach a size, and a fact does
+  not leave because the worker skill says it, since the skill is written from
+  the fact. What October's limit had pushed out was mostly line numbers, lists
+  of tests and measurements, 64 percent of it, and by now little of that was
+  left in the entries. In the trial's entries detail, history and tests
+  together were some 15 to 19 percent of the text.
+
+  The workflow still had the limit in its briefs. The entries that it rewrote
+  shrank to 61 and 69 percent. But its first stage keeps an entry in which it
+  finds nothing wrong, and a third of the text passed through untouched.
+
+  The promise was too high. The coordinator had told the curator that 37
+  percent of the claims were no facts and would leave. In characters, and with
+  the pointers that have to stay in their place, that was about a quarter. The
+  largest part of it, 16 percent of the text, described defects. Such a
+  description may leave only when the row of the gap ledger holds it, and the
+  rows did not yet. So nine tenths of the descriptions stayed.
+
+  In the texts by hand the cold reader's questions brought 2K characters back
+  in, mostly definitions.
+worked: >-
+  Merges gave most of the gain in the second round. In the test of decisions
+  the texts by hand got 33 points, where the old entries got 36, and the
+  workflow's texts 32, where the old entries got 35. By a trace of each lost
+  point none came from a sentence that had been cut, but with one reader for
+  each text chance could not be ruled out. The workflow had lost three claims
+  that then stood nowhere, each where the map sent a claim to an entry that
+  this run was not allowed to write. No question of the test touched them. Only
+  a comparison of both texts, claim by claim, found them.
+not_taken: >-
+  The run over all entries. The curator paused it on 29 November and had small
+  defects repaired instead, since many entries only described one.
+
+  Entries as index lines, a title and a list of the places that hold the
+  content. For the 49 entries that brought 58K characters down to 27K, with 33
+  points of 36 against 35. More than half of the new text was the list of
+  places.
+
+  That a fact leaves FACTS wherever another file holds it. Four reviewers
+  judged so of 42 of the 49 entries. But they had counted the worker skill and
+  the reports of the rungs. By the curator's rule the skill is no home of a
+  fact, since it is written from the fact, and the coordinator then took back
+  the reports too, since a report tells the state of its day. Counted again
+  without both, 26 of the 49 stood whole in the specification, a decision, a
+  ledger row or the code. The pause came four minutes after the curator had
+  objected, and before this count.
+
+  A command that prints an entry's tests from its report, so that no entry
+  lists tests. In five batches 45 workers had met 193 test names in entries and
+  used 32, and of 450 tests that they ran 10 came from an entry. But for 58
+  entries some test stood in no report, and 124 reports had no section for
+  them. It was not built.
+open: >-
+  The map, the list of claims and the twelve questions of the test were kept
+  for a later try (`sorting-map/` and `pilot-hand/test/` in the evidence of the
+  post-mortem). FACTS had 341 entries, and those with several subjects stood as
+  before.
+from:
+  matter: d152b069-4293.2 fd6b7035-b12d.7,13 41d5414f-5012.8
+  method: >-
+    5534a9f8-e178.2,3,4 d16dc9a4-bd05.7,8,9 4a804b32-1b09.1,4
+    6f98953b-8257.3,4,5 41d5414f-5012.2,7,10
+  wrong: >-
+    6f98953b-8257.4,16 a650ce8a-7ce7.6,9,19,25 7f8cab44-15cb.1,2
+    871a60a3-e41b.3,5
+  why: >-
+    588a1e32-1671.12 871a60a3-e41b.3,4,6 7f8cab44-15cb.6,7 41d5414f-5012.2,6,7
+  worked: 6f98953b-8257.6 871a60a3-e41b.14
+  not_taken: >-
+    959a8b67-811a.3 f23e6c14-dbaa.2 4b5e2847-9fc3.1 baff7ff9-52c7.1,2,3
+    11ff2585-0713.10 11b6e0ba-55b3.2,3,4 871a60a3-e41b.9
+  open: ab5ec915-1cdc.5 17c42eb1-7f94.1
+workers: >-
+  ab160344905e00039 the map, a42f4fd44f723d999 a9936c0ebedfdbb6c the two rounds
+  by hand, a93fdcc3c5961b6c1 where the characters went, a0256d2bd7436651e the
+  index lines, a5d7ead505ce3c5fa how test names are used
+docs:
+  "coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  brief-claims.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  brief-map.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  brief-pilot.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  MAP.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-hand/\
+  test/questions.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  b-size.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  e-review.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  f-index.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  test-names-use.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  test-names-in-reports.md"
+phases: 76
+kind: >-
+  record that has to shrink, a trial that shows the gain is too small, a
+  promise counted in the wrong unit

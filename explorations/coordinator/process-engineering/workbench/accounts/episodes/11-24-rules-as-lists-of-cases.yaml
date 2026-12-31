@@ -1,0 +1,79 @@
+episode: >-
+  Coordinator's skill full of text that changes nothing: rules written as lists
+  of cases and not as principles, one rule in five places, and each correction
+  of the curator's turned into a new rule; cut on 24 November, sentence by
+  sentence, by asking what the coordinator would do otherwise without it
+when: 2026-11-24
+matter: >-
+  By the curator's rule the coordinator's skill holds only what changes the
+  model's behaviour, as goals and principles. On the page that shows changes of
+  the skill, the curator went through what had landed or was waiting there,
+  about twenty items.
+wrong: >-
+  That a landed decision is told to the curator in one line stood in five
+  places, so that one change of the wording had to be made in each. A bullet
+  said that the context is compacted when it grows long, which the model knows.
+  One sentence said that the deletion of a git branch stands on no list for the
+  curator, and the next one said the same again for a branch that waits for the
+  curator, with the lists by name. A new rule for the boot note, the state that
+  is written down before a compaction, came as three moments with exceptions,
+  and after the first refusal as four paragraphs.
+
+  Then five remarks of the curator's of that morning lay in the boot note as
+  rules that no skill held yet. Three stood in the skill already. For the other
+  two the coordinator proposed new sentences.
+why: >-
+  By the coordinator's own account it had filed corrections as if they were new
+  rules. One of the two came from a change that it had landed although a draft
+  on the same passage still waited for the curator. The skill said already that
+  a change waits if the coordinator is unsure, and the curator had called it a
+  misjudged case and wanted no rule. The other came from a scout that had been
+  sent to prove the obvious. That is plain judgement. A sentence more would
+  only have added a case to a principle that was there.
+method: >-
+  The curator's questions, one sentence at a time: What would the coordinator
+  do otherwise if this went? Does the model do it by itself? Does another
+  sentence say it? Is this the principle, or a list of do this and do that? If
+  nothing would change, the sentence goes and is not reworded.
+
+  A rule that stands in several places: count the places, keep the one that is
+  the rule, and cut the others. Then a cold read asks whether a reader of each
+  part still does what the rule wants. Here it found one loss. The rule that
+  stayed began with "Every other decision", and so left out a decision that
+  lands with a question still open. The repair was one sentence that covers
+  every case, "When a decision lands, write it in FACTS and tell the curator in
+  one line", in the place of four.
+
+  Where a wording was refused, the way out was the shortest form for an
+  engineer, in plain controlled English (ASD-STE100), and not a more exact one.
+worked: >-
+  The five places became one, the bullet and the sentence on waiting branches
+  went, and the rule for the boot note became two sentences. Both proposed
+  rules were withdrawn, and the section with the remarks was deleted from the
+  boot note. The way was long: the curator wrote eight comments on the page
+  until the one sentence on landed decisions stood, since each new wording of
+  the coordinator's explained more in place of saying less.
+open: >-
+  The curator wanted the skills as a whole turned from such rules into a set of
+  principles. That was not begun.
+from:
+  matter: d39801f8-266f.1 7117da46-d15f.2
+  wrong: >-
+    79b0cd37-8ea2.1 9dd6a2d6-a191.1 d39801f8-266f.2 a7851b68-e9dd.1
+    8bd8d744-eaac.1 922acec8-f977.1 d36ca352-69b8.1 2b06d2ff-d484.2,3,4,5
+  why: c33725ba-b031.1,2,3,4,5 8be2d06a-7ea7.2,3,4 3cee4fec-31fc.2
+  method: >-
+    a7851b68-e9dd.1,2 7117da46-d15f.2,4 523f3d88-4366.1,2 724d45a1-5106.2,3
+    5ab9c6b6-7c9a.2 505a6213-81bf.1 a80d1caa-f39b.1,3
+  worked: >-
+    8bd8d744-eaac.2 764f211a-55fd.1 c33725ba-b031.1 f751506c-a869.1
+    e021d993-6a91.1 341d9f1f-e5f3.1 79b0cd37-8ea2.1 e47f2892-2570.1
+    9e18e6ee-4732.1 85fb7480-0319.1
+  open: 70d26edc-742e.2
+commits: >-
+  bc90e68e32 the five places, 16772155a9 the one sentence, b9f1cb04dc the
+  bullet, e24fb504ba the sentence on branches
+workers: a6d7aea7c6c11dd6b the cold read of the cut
+phases: 77
+kind: >-
+  text that changes nothing, a rule for each case, one thing in several places
