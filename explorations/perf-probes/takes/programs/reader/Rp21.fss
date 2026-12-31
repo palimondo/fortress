@@ -1,0 +1,12 @@
+component Rp21
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+  m[\U\](x: U): Any = x
+  m(a: ZZ32, b: ZZ32): Object = a
+end
+object Ob extends Tt
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+run(): () = println("valid")
+end

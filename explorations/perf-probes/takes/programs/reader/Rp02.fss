@@ -1,0 +1,11 @@
+component Rp02
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U): String = "1"
+  m(a: ZZ32, b: ZZ32): String = "2"
+end
+run(): () = println("valid")
+end

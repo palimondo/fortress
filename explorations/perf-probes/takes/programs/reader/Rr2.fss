@@ -1,0 +1,7 @@
+component Rr2
+export Executable
+object Tg[\nat n\](v: ZZ32) end
+f(x: Tg[\n\]): String where [\nat n\] = "tag"
+f[\nat k\](x: Tg[\k\]): String = "tag2"
+run(): () = println("accepted: duplicates")
+end

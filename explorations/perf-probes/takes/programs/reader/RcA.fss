@@ -1,0 +1,37 @@
+component RcA
+export Executable
+trait Sh end
+object Sq extends Sh end
+object Oc end
+object Tg[\T\](n: ZZ32) end
+value object Wd(b: ZZ32)
+  coerce[\U\](x: Tg[\U\]) where { U extends Sh } = Wd(x.n)
+end
+value object Nm(b: ZZ32)
+  coerce[\U\](x: Tg[\U\]) = Nm(x.n + 1)
+end
+f(w: Wd): String = "Wd " w.b
+f(n: Nm): String = "Nm " n.b
+f(a: Any, b: Any): String = "two"
+fs(ws: Wd...): ZZ32 = |ws|
+pr(p: (Wd, ZZ32)): String = do (w, k) = p; "pr " w.b " " k end
+gp[\T\](t: T, w: Wd): String = "gp " w.b
+object Mt
+  m(w: Wd): String = "m " w.b
+  mm(self, w: Wd): String = "mm " w.b
+end
+opr CIRCLEDOT(a: Wd, b: Wd): String = "op " a.b " " b.b
+bx[\S extends Sh\](t: Tg[\S\]): String = gp(t, t) " " Mt.m(t) " " mm(Mt, t) " " (t CIRCLEDOT t) " " fs(t, t) " " pr((t, 3))
+ret(): Wd = Tg[\Sq\](8)
+run(): () = do
+  s = Tg[\Sq\](4)
+  println(f(Tg[\Oc\](4)))
+  println(fs(s, s) " " pr((s, 3)) " " gp("a", s) " " Mt.m(s) " " mm(Mt, s) " " (s CIRCLEDOT s))
+  println(bx(s))
+  w: Wd := s
+  w := Tg[\Sq\](9)
+  println(w.b)
+  (p: Wd, q: ZZ32) = (s, 3)
+  println(p.b)
+end
+end

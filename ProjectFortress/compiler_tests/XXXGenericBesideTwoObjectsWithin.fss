@@ -1,0 +1,38 @@
+(* A generic declaration of one parameter that returns its type parameter, beside a declaration of two parameters of an object type: a call that the generic one takes at compile time runs the one of two parameters where its values are two of these objects, within a generic function, at Any and as one pair (overloading.tex, section "Overloading Resolution"). *)
+component XXXGenericBesideTwoObjectsWithin
+export Executable
+
+object Circle end
+
+object Runs
+  var last: String = ""
+end
+
+twice[\T\](x: T): T = do Runs.last := "generic"; x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do Runs.last := "two"; (x, y) end
+
+within[\S\](s: S): String = do
+    a = twice(s, s)
+    Runs.last
+  end
+
+withinOne[\S\](s: S): String = do
+    a = twice(s)
+    Runs.last
+  end
+
+atAny(a: Any): String = do
+    b = twice(a, a)
+    Runs.last
+  end
+
+run(): () = do
+  println("REACHED")
+  assert(within("s"), "generic", "two Strings within a generic function")
+  assert(within(Circle), "two", "two Circles within a generic function")
+  assert(withinOne((Circle, Circle)), "two", "a pair of Circles within a generic function")
+  assert(atAny(Circle), "two", "two Circles at Any")
+  println("PASS")
+end
+
+end

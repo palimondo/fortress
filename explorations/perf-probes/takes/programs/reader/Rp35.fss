@@ -1,0 +1,11 @@
+component Rp35
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+  m[\A, B\](a: A, b: B): B = b
+end
+object Ob extends Tt
+  m[\U\](x: U): U = x
+end
+run(): () = println("no-meet")
+end

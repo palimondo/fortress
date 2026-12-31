@@ -1,0 +1,12 @@
+component RwT3
+export Executable
+object Tg[\nat n\](v: ZZ32) end
+again(x: Tg[\n\]): Tg[\n\] where [\nat n\] = Tg[\n\](x.v)
+sized(x: Tg[\n\]): ZZ32 where [\nat n\] = n
+opr OPLUS(x: Tg[\n\], y: Tg[\n\]): Tg[\n\] where [\nat n\] = Tg[\n\](x.v + y.v)
+run(): () = do
+  println(again(Tg[\3\](5)).v)
+  println(sized(Tg[\3\](5)))
+  println((Tg[\3\](5) OPLUS Tg[\3\](5)).v)
+end
+end

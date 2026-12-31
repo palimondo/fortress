@@ -1,0 +1,43 @@
+component RdValues
+export Executable
+one(x: Any): String = "one " x
+two(a: ZZ32, b: ZZ32): String = "two " a " " b
+pr(p: (ZZ32, ZZ32)): String = "pair " p
+some(xs: ZZ32...): ZZ32 = |xs|
+idg[\T\](x: T): T = x
+app[\T\](h: T -> String, x: T): String = h(x)
+appTwo[\T\](h: (T, T) -> String, x: T): String = h(x, x)
+app3(h: Any -> String, a: ZZ32, b: ZZ32): String = h(a, b)
+object Box1(x: Any) end
+object BoxG[\T\](x: T) end
+object BoxI(x: Index) end
+run(): () = do
+  n: ZZ32 = 3
+  m: ZZ32 = 4
+  p = (n, m)
+  h: Any -> String = one
+  println("h(n, m) " h(n, m))
+  println("h(p) " h(p))
+  println("h() " h())
+  k: (ZZ32, ZZ32) -> String = two
+  println("k(p) " k(p))
+  println("k(n, m) " k(n, m))
+  k2: (ZZ32, ZZ32) -> String = one
+  println("k2(n, m) " k2(n, m))
+  k3: (ZZ32, ZZ32) -> String = pr
+  println("k3(n, m) " k3(n, m))
+  println("app(two, p) " app(two, p))
+  println("app(one, p) " app(one, p))
+  println("appTwo " appTwo(one, n))
+  println("app3 " app3(one, n, m))
+  println("app3 fn " app3(fn (x: Any): String => "fn " x, n, m))
+  println("Box1(n, m).x " (Box1(n, m)).x)
+  println("BoxG(n, m).x " (BoxG(n, m)).x)
+  println("BoxI(n, m).x " (BoxI(n, m)).x)
+  println("Box1(p).x " (Box1(p)).x)
+  loc(x: Any): String = "loc " x
+  println("loc(n, m) " loc(n, m))
+  (a, b) = idg(n, m)
+  println("idg(n, m) " a " " b)
+end
+end

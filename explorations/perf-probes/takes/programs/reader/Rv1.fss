@@ -1,0 +1,11 @@
+component Rv1
+export Executable
+import List.{...}
+cnt(xs: (ZZ32, ZZ32)...): ZZ32 = |xs|
+one[\T\](x: T): ZZ32 = |<|x|>|
+run(): () = do
+  p: (ZZ32, ZZ32) = (1, 2)
+  println(one("s") " " one(p))
+  println(cnt((1, 2), (3, 4)))
+end
+end

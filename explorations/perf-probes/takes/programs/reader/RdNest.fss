@@ -1,0 +1,47 @@
+component RdNest
+export Executable
+kind(x: Any): String = typecase x of
+    (a: ZZ32, b: ZZ32) => "pair32"
+    (a: Any, b: Any, c: Any) => "triple"
+    (a: Any, b: Any) => "pair"
+    a: () => "unit"
+    a: ZZ32 => "ZZ32"
+    else => "other"
+  end
+object Bx[\T\](v: T) end
+trait Ma[\T\] comprises { No[\T\], Ju[\T\] } end
+object No[\T\]() extends Ma[\T\] end
+object Ju[\T\](x: T) extends Ma[\T\] end
+mk[\T\](): Bx[\Ma[\T\]\] = Bx[\Ma[\T\]\](No[\T\]())
+no[\T\](): Ma[\T\] = No[\T\]()
+one[\T\](x: T): String = kind(x)
+idd[\T\](x: T): T = x
+many[\T\](xs: T...): String = "many " |xs|
+prs[\A, B\](p: (A, B)): (B, A) = do (a, b) = p; (b, a) end
+trait Fm[\E\]
+  mid[\T\](a: T, self, xs: T...): String = "mid " |xs|
+  las[\T\](a: T, b: T, self): String = "las " kind((a, b))
+  mid2(a: E, self, xs: E...): String = "mid2 " |xs|
+end
+object Fo[\E\]() extends Fm[\E\] end
+opr BOXTIMES[\T\](x: T, xs: T...): String = "bt " |xs|
+opr BOXPLUS[\T\](p: (T, T)): String = "bp"
+gen[\S\](s: S, f: Fo[\S\]): () = do
+  println("gen " one(idd(s), idd(s)))
+  println("gen " one(idd(s, s)))
+  println("gen " mid(s, f, s, s) " " mid2(s, f, s) " " las(s, s, f))
+  println("gen " many(idd(s), s) " " many(prs(s, s)))
+end
+run(): () = do
+  n: ZZ32 = 3
+  println(one(idd(n), idd(n))); println(one(idd(n, n))); println(one(idd(idd(n, n))))
+  println(one(no[\ZZ32\](), n)); println(one(prs(n, "a"))); println(one(prs(idd(n, n))))
+  println(one(if n > 2 then (n, n) else (n, 4) end))
+  println(one((n, n), n)); println(one(n, (n, n))); println(one(n, n, n))
+  println(many(prs(n, n))); println(many(idd(n), idd(n)))
+  f = Fo[\ZZ32\]()
+  println(mid(n, f)); println(mid(n, f, n)); println(mid("a", f, "b", "c")); println(las(n, n, f)); println(mid2(n, f, n))
+  println(n BOXTIMES n); println(n BOXTIMES n BOXTIMES n)
+  gen(n, f)
+end
+end

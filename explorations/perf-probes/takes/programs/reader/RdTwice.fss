@@ -1,0 +1,41 @@
+component RdTwice
+export Executable
+object Circle end
+object Runs
+  var last: String = ""
+end
+twice[\T\](x: T): T = do Runs.last := "generic"; x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do Runs.last := "two"; (x, y) end
+ident[\T\](x: T): T = do Runs.last := "generic"; x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do Runs.last := "pair"; x end
+none[\T\](x: T): T = do Runs.last := "generic"; x end
+none(): () = Runs.last := "none"
+trait Sh[\S\]
+  same[\T\](self, x: T): T = do Runs.last := "generic"; x end
+  same(self, x: Circle, y: Circle): (Circle, Circle) = do Runs.last := "two"; (x, y) end
+end
+object Dr[\S\]() extends Sh[\S\] end
+tell(s: String): () = println(s " " Runs.last)
+gen[\S\](d: Dr[\S\], s: S): () = do
+  ignore(twice(s, s)); tell("twice(s, s) in a generic function")
+  ignore(ident(s, s)); tell("ident(s, s) in a generic function")
+end
+whole[\S\](s: S): () = do
+  ignore(twice(s)); tell("twice(s), s a pair")
+  ignore(ident(s)); tell("ident(s), s a pair")
+end
+anys(a: Any, p: Any, u: Any): () = do
+  ignore(twice(a, a)); tell("twice(a, a) at Any")
+  ignore(twice(p)); tell("twice(p) at Any")
+  ignore(ident(a, a)); tell("ident(a, a) at Any")
+  ignore(ident(p)); tell("ident(p) at Any")
+  ignore(none(u)); tell("none(u) at Any")
+end
+run(): () = do
+  ignore(twice(Circle, Circle)); tell("twice(Circle, Circle)")
+  ignore(twice((Circle, Circle))); tell("twice((Circle, Circle))")
+  gen(Dr[\Circle\](), Circle)
+  whole((Circle, Circle))
+  anys(Circle, (Circle, Circle), ())
+end
+end

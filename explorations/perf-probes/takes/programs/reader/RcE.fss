@@ -1,0 +1,28 @@
+component RcE
+export Executable
+import NatReflect.{...}
+grown(k: ZZ32): ZZ32 = k + 1
+object Sz[\nat n\] end
+sp[\nat k\](v: N[\k\]): ZZ32 = k
+two[\nat k, nat j\](v: N[\k\], w: N[\j\]): String = "" k "," j
+same[\nat k\](v: N[\k\], w: ZZ32): ZZ32 = k w
+mk[\nat k\](v: N[\k\]): Sz[\k\] = Sz[\k\]
+take[\nat k\](s: Sz[\k\]): ZZ32 = k
+anyway(a: Any): String = "any"
+object Ob
+  m[\nat k\](v: N[\k\]): ZZ32 = k
+  fm[\nat k\](self, v: N[\k\]): ZZ32 = k
+end
+opr BOXDOT[\nat k\](a: ZZ32, v: N[\k\]): ZZ32 = a + k
+ov[\nat k\](v: N[\k\]): String = "N " k
+ov(a: Any): String = "Any"
+run(): () = do
+  n = grown(4)
+  println("a " sp(reflect(n)) " b " sp(reflect(n + 1)))
+  println("t " two(reflect(n), reflect(n + 2)))
+  println("s " same(reflect(n), 3) " " (same(reflect(n), 3) + sp(reflect(n))))
+  println("v " ov(reflect(n)))
+  println("x " (if sp(reflect(n)) = 5 then "y" else "n" end))
+  println((sp(reflect(n)) sp(reflect(n + 1))) " " (2 sp(reflect(n))))
+end
+end

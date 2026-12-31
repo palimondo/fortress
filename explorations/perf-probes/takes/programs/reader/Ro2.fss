@@ -1,0 +1,15 @@
+component Ro2
+export Executable
+trait Pl end
+object O1 extends Pl end
+trait T
+  h[\U\](u: U): String where {U extends Pl} = "T"
+end
+object S extends T
+  override h[\U extends Object\](u: U): String = "S"
+end
+run(): () = do
+  t: T = S
+  println(t.h(O1))
+end
+end

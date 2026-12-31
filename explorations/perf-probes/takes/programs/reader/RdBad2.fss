@@ -1,0 +1,5 @@
+component RdBad2
+export Executable
+one[\T extends Object\](x: T): String = "one"
+run(): () = println(one(3, 4))
+end

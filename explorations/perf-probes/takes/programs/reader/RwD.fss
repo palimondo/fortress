@@ -1,0 +1,35 @@
+component RwD
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object O2 extends X[\2\] end
+trait N2[\nat a, nat b\] end
+object P23 extends N2[\2, 3\] end
+ab[\nat a, nat b\](x: N2[\a, b\]): String = "" a " " b
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+opr BOXCROSS[\U\](u: U, v: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sx(x) end
+opr BOXCROSS(u: ZZ32, v: ZZ32): ZZ32 = u + v
+two[\U\](u: U): String where [\nat a, nat b\]{U extends {N2[\a, b\]}} = do x: N2[\a, b\] = u; ab(x) end
+cond[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}, n < 2} = do x: X[\n\] = u; "small " sx(x) end
+cond[\U\](u: U, v: ZZ32): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "with " (sx(x) + v) end
+bl[\bool b, U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "bl " sx(x) end
+va[\U\](u: U, xs: ZZ32...): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "va " sx(x) " " |xs| end
+trait Gt[\T\]
+  fm[\U\](self, u: U, t: T): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "fm " sx(x) " " t end
+  fv[\U\](u: U, self, ts: T...): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "fv " sx(x) " " |ts| end
+  opr TIMESTWO[\U\](self, u: U): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "op " sx(x) end
+end
+object Go[\T\] extends Gt[\T\] end
+gc[\S extends X[\2\], T\](s: S, g: Go[\T\], t: T): String =
+  fm(g, s, t) " " fm[\S\](g, s, t) " " fv(s, g, t, t) " " (s BOXCROSS s) " " va(s, 3, 4) " " cond(s, 3) " " bl[\true, S\](s)
+run(): () = do
+  println((O1 BOXCROSS O1) " " (3 BOXCROSS 4))
+  println(two(P23) " " two[\P23\](P23))
+  println(cond(O1) " " cond(O2, 5) " " bl[\true, O1\](O1))
+  println(va(O1) " " va(O2, 4, 5))
+  g = Go[\String\]
+  println(fm(g, O1, "s") " " fm[\O2\](g, O2, "s") " " fv(O2, g) " " fv(O2, g, "a", "b") " " fv[\O2\](O2, g, "a"))
+  println(g TIMESTWO O2)
+  println(gc(O2, g, "t"))
+end
+end

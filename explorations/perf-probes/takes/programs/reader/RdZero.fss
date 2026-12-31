@@ -1,0 +1,21 @@
+component RdZero
+export Executable
+trait Tr[\E\]
+  m(): String = "none"
+  m[\T\](x: T): String = "one"
+  k[\T\](x: T): String = "k"
+end
+object Ob[\E\]() extends Tr[\E\] end
+z(): String = "none"
+z[\T\](x: T): String = "one"
+lam(f: () -> String): String = f()
+run(): () = do
+  o = Ob[\ZZ32\]()
+  println(o.m()); println(o.m(3)); println(z()); println(z(3))
+  u: () = ()
+  println(z(u))
+  println(o.m(u))
+  println(o.k(u))
+  println(lam(z))
+end
+end

@@ -1,0 +1,8 @@
+component Rw7
+export Executable
+trait T
+  m[\A, B\](a: A, b: B): String = "m"
+end
+object K extends T end
+run(): () = println(K.m("r", "s"))
+end

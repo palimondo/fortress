@@ -1,0 +1,35 @@
+component RwA
+export Executable
+trait X[\nat n\] end
+trait B[\T\] end
+object O1 extends {X[\1\], B[\String\]} end
+object O2 extends {X[\2\], B[\ZZ32\]} end
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+nm[\T\](b: B[\T\], t: T): String = "nm" t
+size[\U\](u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sx(x) end
+object Hn[\nat n\]
+  same[\U\](u: U): String where [\nat m\]{U extends {X[\m\]}} = do x: X[\m\] = u; "" n " " sx(x) end
+end
+trait Up[\A\]
+  clash[\U\](u: U, a: A): String where [\nat m\]{U extends {X[\m\]}} = do x: X[\m\] = u; "" a " " sx(x) end
+  fclash[\U\](self, u: U, a: A): String where [\nat m\]{U extends {X[\m\]}} = do x: X[\m\] = u; "" a " f" sx(x) end
+end
+object Sub[\nat m\] extends Up[\String\]
+  own(): String = "own " m
+end
+object SubT[\m\](v: m) extends Up[\m\]
+  via[\U extends X[\2\]\](u: U): String = self.clash(u, v) " " fclash(self, u, v)
+end
+caller[\nat n, U extends X[\n\]\](u: U): String = "" n " " size(u) " " Hn[\n\].same(u) " " Hn[\7\].same(O2)
+callerT[\n\](v: n): String = SubT[\n\](v).clash(O2, v) " " SubT[\n\](v).via(O2)
+twoVars[\U\](u: U): ZZ32 where [\nat n, nat m\]{U extends {X[\n\]}, m = n} = 5
+run(): () = do
+  println(size(O1) " " size(O2))
+  println(Hn[\5\].same(O1) " / " Hn[\5\].same(O2))
+  println(Sub[\9\].clash(O1, "a") " / " fclash(Sub[\9\], O2, "b"))
+  println(SubT[\ZZ32\](4).clash(O1, 4) " / " fclash(SubT[\ZZ32\](4), O2, 5))
+  println(SubT[\ZZ32\](4).via(O2))
+  println(caller(O1))
+  println(callerT("s"))
+end
+end

@@ -162,9 +162,11 @@ final class Signature private (val staticParams: List[StaticParam],
    * The domain with a functional method's self in its place at one type for every declaration:
    * by it two of them are compared apart from the types that declare them. Its self is one of
    * the values that it takes (basic/overloading.tex, "Applicability to Named Functional Calls").
+   * That one type is Object, below which every trait lies and no tuple: at Any, a method of self
+   * alone would hold the values of one that takes more.
    */
-  def domainAtAnySelf: Type = self match {
-    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, Types.ANY), varargs, keywords)
+  def domainAtOneSelf: Type = self match {
+    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, Types.OBJECT), varargs, keywords)
     case _ => domain
   }
 

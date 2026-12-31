@@ -1,0 +1,27 @@
+component RwOver
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object O2 extends X[\2\] end
+object Tg[\nat n\](v: ZZ32) end
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+sg[\nat k\](x: Tg[\k\]): ZZ32 = k
+trait T1
+  p[\nat n, U extends X[\n\]\](u: U): String = "T1 " n
+  q[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "T1q"
+  r(x: Tg[\n\]): String where [\nat n\] = "T1r"
+  rf(self, x: Tg[\n\]): String where [\nat n\] = "T1rf"
+end
+object S1 extends T1
+  p[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "S1 " sx(x) end
+  q[\nat n, U extends X[\n\]\](u: U): String = "S1q " n
+  r[\nat k\](x: Tg[\k\]): String = "S1r " k
+  rf[\nat k\](self, x: Tg[\k\]): String = "S1rf " k
+end
+run(): () = do
+  o: T1 = S1
+  println(o.r(Tg[\3\](1)) " " rf(o, Tg[\3\](1)))
+  println(o.p(O1))
+  println(o.q(O1))
+end
+end

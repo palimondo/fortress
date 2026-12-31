@@ -100,11 +100,18 @@ class AbstractMethodChecker(component: ComponentIndex,
     // For each abstract method, check to see whether it is covered by one or more concrete definitions.
     for ((meth, str, tt) <- byPlace) {
       if (isAbstractMethod(meth, tt)) {
-        val thisDomain = str.replaceIn(domainApart(meth))
+        val thisSignature = signatureApart(meth)
+        val thisDomain = str.replaceIn(domainBesideSelf(thisSignature))
+        // A functional method defines only one that takes as many values: its self is one of them
+        // (overloading.tex, "Applicability to Named Functional Calls"), so beside self a pair is
+        // not two values. A dotted call passes its arguments as one tuple.
+        def takesAsMany(s: Signature) = !meth.isInstanceOf[JavaFunctionalMethod] ||
+          (s.plain.size == thisSignature.plain.size && s.varargs.isDefined == thisSignature.varargs.isDefined)
 	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (meth2, _, _) =>
             (meth2.name == meth.name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)})
         val concreteMethodsAndDomains = relevantConcreteMethods.map(x => x match { case (meth2, str2, _) =>
-            (meth2, str2.replaceIn(domainApart(meth2)))}).toList
+            (meth2, str2, signatureApart(meth2))}).filter(x => takesAsMany(x._3)).map(x => x match { case (meth2, str2, s) =>
+            (meth2, str2.replaceIn(domainBesideSelf(s)))}).toList
         val moreSpecificConcreteMethodsAndDomains = concreteMethodsAndDomains.filter(x => x match { case (meth2, dom2) => tsa.subtypeED(dom2, thisDomain)})
         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList
         val domainUnion = domainList.fold(BOTTOM)(tsa.joinED)
@@ -185,17 +192,26 @@ class AbstractMethodChecker(component: ComponentIndex,
     all(0, Nil)
   }
 
-  /* The domain of an inherited method, a functional one's self in its place at one type for all
-   * (Signature.domainAtAnySelf), as a type schema over the method's own static parameters, each
-   * whose name is a static parameter of the object being checked renamed apart, so that the
-   * arguments the replacer puts in place of the declaring trait's parameters are not captured, as
-   * the overloading checker's paramsWithoutSelf does; the declaring trait's parameters are left to
+  /* What an inherited method takes, over the method's own static parameters, each whose name is
+   * a static parameter of the object being checked renamed apart, so that the arguments the
+   * replacer puts in place of the declaring trait's parameters are not captured, as the
+   * overloading checker's paramsWithoutSelf does; the declaring trait's parameters are left to
    * the replacer. A where clause that constrains an own static parameter bounds it, as a
    * bound in its header does (P-151), as the overloading checker reads it. */
+  private def signatureApart(f: JavaFunctional): Signature =
+    Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
+
+  /* Its domain as a type schema, a functional one's self in its place at one type for all
+   * (Signature.domainAtOneSelf). */
   private def domainApart(f: JavaFunctional): Type = {
-    val s = Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
-    insertStaticParams(s.domainAtAnySelf, s.ownAndVariables)
+    val s = signatureApart(f)
+    insertStaticParams(s.domainAtOneSelf, s.ownAndVariables)
   }
+
+  /* Its domain beside self, by which several methods that take as many values are held together
+   * against one: a union of them covers a single parameter's type through its comprises clause,
+   * also over the method's own static parameters. */
+  private def domainBesideSelf(s: Signature): Type = insertStaticParams(s.domainWithoutSelf, s.ownAndVariables)
 
   private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {
     println(ms.size + " method" + (if (ms.size == 1) "" else "s") + " for object expression " + o)

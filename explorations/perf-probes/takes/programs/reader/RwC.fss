@@ -1,0 +1,46 @@
+component RwC
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object O2 extends X[\2\] end
+object Tg[\nat n\](v: ZZ32) end
+object Bo[\T\](v: T) end
+st[\nat k\](t: Tg[\k\]): ZZ32 = k
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+sizeOf(x: Tg[\n\]): ZZ32 where [\nat n\] = st(x)
+over(x: Tg[\n\]): String where [\nat n\] = "tag " st(x)
+over(x: Any): String = "any"
+over[\T\](x: Bo[\T\]): String = "box"
+pairs(x: Tg[\n\], y: Tg[\n\]): String where [\nat n\] = "same " st(x)
+pairs(x: Tg[\n\], y: Tg[\m\]): String where [\nat n, nat m\] = "two " st(x) " " st(y)
+opr OPLUS(x: Tg[\n\], y: Tg[\n\]): Tg[\n\] where [\nat n\] = y
+trait Ab
+  ab(x: Tg[\n\]): String where [\nat n\]
+  abf(self, x: Tg[\n\]): String where [\nat n\]
+  inh(x: Tg[\n\]): String where [\nat n\] = "inh " st(x)
+end
+object Df extends Ab
+  ab(x: Tg[\k\]): String where [\nat k\] = "ab " st(x)
+  abf(self, x: Tg[\k\]): String where [\nat k\] = "abf " st(x)
+  inh(x: Tg[\k\]): String where [\nat k\] = "own " st(x)
+end
+object Dg extends Ab
+  ab[\nat k\](x: Tg[\k\]): String = "gab " k
+  abf[\nat k\](self, x: Tg[\k\]): String = "gabf " k
+end
+ap(f: Tg[\7\] -> ZZ32): ZZ32 = f(Tg[\7\](1))
+gen[\nat m, T\](t: Tg[\m\], b: Bo[\T\], a: Any): String =
+  over(t) " " over(b) " " over(a) " " pairs(t, t) " " sizeOf(t OPLUS t) " " Df.ab(t) " " abf(Dg, t)
+run(): () = do
+  a: Any = Tg[\3\](1)
+  println(over(a) " " over(Tg[\4\](1)) " " over(Bo[\String\]("s")) " " over(3))
+  println(pairs(Tg[\3\](1), Tg[\3\](1)) " " pairs(Tg[\3\](1), Tg[\4\](1)))
+  println((Tg[\3\](1) OPLUS Tg[\3\](5)).v)
+  d: Ab = Df
+  g: Ab = Dg
+  println(d.ab(Tg[\3\](1)) " " abf(d, Tg[\3\](1)) " " d.inh(Tg[\3\](1)))
+  println(g.ab(Tg[\3\](1)) " " abf(g, Tg[\3\](1)) " " g.inh(Tg[\3\](1)))
+  println(ap(sizeOf))
+  println(gen(Tg[\5\](1), Bo[\ZZ32\](1), Tg[\6\](1)))
+end
+end

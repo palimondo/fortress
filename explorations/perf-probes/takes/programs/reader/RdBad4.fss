@@ -1,0 +1,12 @@
+component RdBad4
+export Executable
+object Bx[\T\](x: T, y: T) end
+trait Tr
+  m[\T\](x: T, y: T): String = "m"
+  fm[\T\](self, x: T, y: T): String = "fm"
+end
+object Ob extends Tr end
+run(): () = do
+  println(Ob.m(3))
+end
+end

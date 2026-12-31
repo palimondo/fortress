@@ -1,0 +1,19 @@
+component RwLib
+export RwLib
+object Tg[\nat n\](v: ZZ32) end
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object O2 extends X[\2\] end
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+sg[\nat k\](x: Tg[\k\]): ZZ32 = k
+st(t: Tg[\n\]): ZZ32 where [\nat n\] = sg(t)
+bothw[\T\](x: Tg[\n\], t: T): String where [\nat n\] = "both " sg(x) " " t
+opr OPLUS(x: Tg[\n\], y: Tg[\n\]): ZZ32 where [\nat n\] = 10 sg(x) + y.v
+opr OPLUS(x: ZZ32, y: Tg[\n\]): ZZ32 where [\nat n\] = 100 sg(y) + x
+trait Lt[\A\]
+  fm[\U\](self, u: U, a: A): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "fm " sx(x) " " a end
+  dm(x: Tg[\n\], a: A): String where [\nat n\] = "dm " sg(x) " " a
+  abstract ab(x: Tg[\n\]): String where [\nat n\]
+end
+va(xs: Tg[\n\]...): ZZ32 where [\nat n\] = |xs|
+end

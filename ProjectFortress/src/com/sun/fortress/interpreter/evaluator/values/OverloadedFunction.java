@@ -1460,6 +1460,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     .subtypeOf(Overload.MethodOverload.receiver((MethodClosure) g))) return DomainReading.NOT_READ;
             List<FType> tuple = Collections.<FType>singletonList(FTypeTuple.make(df));
             SingleFcn holding = methodInstanceHolding(g, tuple);
+            if (holding != null) holding = withinWhere(genericOf(g), holding);
             if (holding == null) return DomainReading.NOT_READ;
             boolean below = symbolicStatics(f) != null ? f.getRange().subtypeOf(holding.getRange()) :
                             f.getRange().subtypeOf(g.getRange())
@@ -3990,23 +3991,23 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * inst, an instance of the generic function g, where each constraint
-     * "T extends S" of g's own where clause holds at inst's static
+     * inst, an instance of the generic function or method g, where each
+     * constraint "T extends S" of g's own where clause holds at inst's static
      * arguments, a symbolic one read by its bounds, since the clause bounds
      * g's static parameters as a bound in its header does; else null.  A
      * clause that introduces variables of its own, or a bound that cannot be
      * evaluated, is not read.
      */
     static private SingleFcn withinWhere(GenericFunctionOrMethod g, SingleFcn inst) {
-        if (!(g instanceof FGenericFunction) || !(inst instanceof FunctionClosure)) return inst;
-        FGenericFunction gf = (FGenericFunction) g;
-        Option<WhereClause> where = NodeUtil.getWhereClause(gf.getFnDecl());
+        if (!(g instanceof FGenericFunction || g instanceof GenericMethod) || !(inst instanceof FunctionClosure)) return inst;
+        Option<WhereClause> where = g instanceof GenericMethod ? NodeUtil.getWhereClause(((GenericMethod) g).getDef())
+                                    : NodeUtil.getWhereClause(((FGenericFunction) g).getFnDecl());
         if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return inst;
         List<FType> args = ((FunctionClosure) inst).instArgs;
-        List<StaticParam> params = gf.getStaticParams();
+        List<StaticParam> params = g.getStaticParams();
         if (args == null || args.size() != params.size()) return inst;
         try {
-            EvalType et = new EvalType(((FunctionClosure) inst).getEnv());
+            EvalType et = new EvalType(((FunctionClosure) inst).getEvalEnv());
             for (WhereConstraint w : where.unwrap().getConstraints()) {
                 if (!(w instanceof WhereExtends)) continue;
                 WhereExtends we = (WhereExtends) w;

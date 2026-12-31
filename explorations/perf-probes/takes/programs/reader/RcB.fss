@@ -1,0 +1,16 @@
+component RcB
+export Executable
+trait Sh end
+object Sq extends Sh end
+object Oc end
+object Tg[\T\](n: ZZ32) end
+value object Wd(b: ZZ32)
+  coerce[\U\](x: Tg[\U\]) where { U extends Sh } = Wd(x.n)
+end
+value object Nm(b: ZZ32)
+  coerce[\U\](x: Tg[\U\]) = Nm(x.n + 1)
+end
+f(w: Wd): String = "Wd " w.b
+f(n: Nm): String = "Nm " n.b
+run(): () = println(f(Tg[\Sq\](4)))
+end

@@ -1,0 +1,14 @@
+component RdWalkB
+export Executable
+object Ob
+  f[\T\](self, x: T): String = "one"
+  f[\A, B\](self, p: (A, B)): String = "pair"
+end
+g[\T\](x: T): String = "one"
+g[\A, B\](p: (A, B)): String = "pair"
+run(): () = do
+  n: ZZ32 = 3
+  println(g((n, n)))
+  println(f(Ob, (n, n)))
+end
+end

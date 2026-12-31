@@ -1,0 +1,15 @@
+component RdVm3
+export Executable
+trait Tr
+  v[\T\](xs: T...): String = "many " |xs|
+end
+object Ob extends Tr end
+run(): () = do
+  n: ZZ32 = 3
+  p = (n, n)
+  println(Ob.v((n, n), (n, n)))
+  println(Ob.v[\Any\](n, "s"))
+  println(Ob.v(fn (x: ZZ32): ZZ32 => x, fn (x: ZZ32): ZZ32 => x))
+  println(Ob.v(p))
+end
+end

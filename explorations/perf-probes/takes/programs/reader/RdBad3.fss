@@ -1,0 +1,7 @@
+component RdBad3
+export Executable
+two[\T\](x: T, y: T): String = "two"
+run(): () = do
+  println(two(3, 4, 5))
+end
+end
