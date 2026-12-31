@@ -1,0 +1,109 @@
+episode: >-
+  Workers' results filed by the coordinator: its briefs had forbidden two
+  workers to commit to `main` and push, so it put their results into the record
+  itself, for 44K tokens of its context, and then twice called a rule missing
+  that stood in its skill; the next briefs let the worker find out by one
+  command whether a batch is being merged, and push
+when: 2026-12-22
+matter: >-
+  When a worker outside a batch has finished, its report, the rows of the gap
+  ledger, the facts for FACTS and the lines in PLAN and INDEX have to come into
+  the repository. The coordinator, the session that talks with the curator and
+  gives out the work, has a rule for this in its skill: "Do not tell the worker
+  to commit nothing. The worker commits and pushes its own report and work".
+  The reason stands beside it: when the coordinator does this itself, it wastes
+  its context.
+wrong: >-
+  Between a boot at 08:01 UTC and 10:38 the coordinator's context grew by 74K
+  tokens, 57K of them by taking three workers' results into the record. One
+  worker had pushed its own work, and cost 13K all the same, since the
+  coordinator read its entries again. The brief of the second, a probe of the
+  slow checker, had said: "Do not push, and do not commit to main: the
+  coordinator brings it to main." The brief of the third, a review of the disk
+  caches, had said nearly the same. For these two the coordinator read parts of
+  the reports again and wrote two facts and the lines for PLAN and INDEX, for
+  18K and 26K. Only then did it send the worker on the caches back to write its
+  ledger rows and facts itself.
+
+  The coordinator first concluded that a copy of itself should do such filing.
+  Then it offered as a new way of working that the worker files everything. The
+  curator doubted that this was new, and it was not. The coordinator found it
+  in the skills, and in the same answer said that no skill names who writes
+  PLAN's line for a result. The curator bet a dollar that one does, and won.
+why: >-
+  The ban in the briefs was to keep `main` still while a batch merged. But the
+  batch was on hold all that time. And between the two briefs the coordinator
+  had sent off four reviewers whose briefs told them, as the rule has it, to
+  commit by paths and push to `main`, and they did.
+
+  The rule was in the coordinator's context. By the transcript it had read it
+  whole at the boot, 43 minutes before it wrote the brief for the caches. When
+  the curator pointed at it, the coordinator could name the passage before it
+  searched, by its own account. So the rule was not forgotten, but not
+  consulted while the brief was written. The claim about PLAN's line came from
+  a search that had left out the main file of the coordinator's skill. The
+  coordinator believed the empty result over the text in its context.
+done: >-
+  No new rule. The boot note was corrected twice, until it said that the rules
+  exist and the briefs had broken them. The case went to the held list for a
+  later study of why loaded rules are not followed: the times, the size of the
+  context at each step, which text had been loaded when, and eight earlier
+  cases of the same kind.
+
+  The next briefs held a condition in place of the ban, and its reason: the
+  agent that merges a batch needs a clean main checkout. So the worker writes
+  its drafts in a scratch folder and touches the main checkout only at its end,
+  in one quick step. First it runs `grep -c '"label":"gather'
+  .../subagents/workflows/<run>/journal.jsonl`, which counts the starts of the
+  merging agent in the journal of the running batch; the brief gave the whole
+  path. If this prints 0, the worker copies its files in, commits them by their
+  paths and pushes. If it prints more, the worker leaves the main checkout
+  alone, writes the exact steps of the commit into a file `LAND.md` beside its
+  drafts, and says in its last message that the commit is still to be made. Who
+  would carry these out, the brief did not say. It also gave the worker INDEX's
+  line and the ledger rows, and allowed it to write FACTS.
+worked: >-
+  The three workers that were sent off with this condition within minutes of
+  the next boot, while the batch ran again, all pushed their own results within
+  35 minutes, each with its line in INDEX and its fact. No merge had begun, so
+  `LAND.md` was never needed. PLAN's lines had not been in the briefs: two of
+  the workers got them with one further message each, and pushed them too.
+not_taken: >-
+  A copy of the coordinator for the filing: the worker who did the research
+  knows the material already.
+
+  Hooks, for which the curator had asked for ideas. The coordinator named five,
+  among them one that refuses to send off a brief the first time if it holds
+  words like "do not push", one that asks for a search when a reply says that
+  no skill has something, and a small model that judges each brief. The curator
+  found them weak. By the coordinator's own word a hook matches words and not
+  judgment, and one can learn to avoid the words.
+open: >-
+  Why a rule that is loaded, and that the coordinator can name when somebody
+  points at it, is not consulted at the moment when it applies.
+from:
+  matter: 7d484a69-fc5e.4 3e6b164b-3d3b.1
+  wrong: >-
+    a811ad7b-3e50.2,4,5 6909f524-dea4.1 7d484a69-fc5e.1,2,4 8b217d03-e6f6.1,3
+    3e6b164b-3d3b.1,4 f5d30bc5-ddc8.1,3 84b16849-7173.1,2
+  why: 7d484a69-fc5e.2 59cb52fe-89e3.1,2,3 84b16849-7173.3 3e6b164b-3d3b.3
+  done: 84b16849-7173.5 2ba02937-7220.1,4 59cb52fe-89e3.4 23995ac9-67cc.3
+  worked: 3e6b164b-3d3b.7
+  not_taken: >-
+    7d484a69-fc5e.3 421ec881-6ce1.1,2,3 87484462-a454.1,2,3,4,5,6
+    832ac501-2ab2.1
+  open: 59cb52fe-89e3.1,3 2ba02937-7220.1,5
+commits: >-
+  a037bfc97c 41d5efabd7 a6a1bac370 the boot note, eb3d48a2ca 6079f31487 the
+  case on the held list, 2764d14097 493d964302 d8da9ea2da cd7ab29a49 the four
+  reviews of that morning, 3fa93f7391 87eb9ce3fe 5cf1bfe2fb a3d479c0db
+  7dbcc3d76a pushed by the three workers with the condition
+workers: >-
+  a8f0e20a05de5b0cf the probe of the checker, a27f182cf4eac80c1 the review of
+  the disk caches, both told not to push; a73475ea1dd977144 ab4135608cd5fe542
+  a7721c3f5998bf02a the three with the condition
+docs: reviews/copy-practice-2026-12-24.md
+phases: 97
+kind: >-
+  a rule that is loaded and not followed, brief of a worker, context of the
+  coordinator

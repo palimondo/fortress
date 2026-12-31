@@ -1,0 +1,130 @@
+episode: >-
+  Boot size in December: a boot after a compaction had grown from 256K to 290K
+  tokens in 12 days, since each new decision brings the facts that it cites
+  into the boot whole; and why the context, at 317K after another boot, stood
+  at 450K some 40 minutes later
+when: 2026-12-18
+matter: >-
+  The coordinator is the session that talks with the curator and gives out the
+  work. When the curator has it compacted, a summary takes the place of the
+  conversation, and the coordinator boots: it reads POSITIONS (what the curator
+  decided) and the held list (points not yet worked into the skills) whole, the
+  opening sentences of FACTS (what is true of the tree), and the skills. The
+  curator orders a compaction when the context nears 500K tokens, to get
+  answers from a fresh coordinator.
+wrong: >-
+  In the night to 18 December the curator had the coordinator compacted at 500K
+  tokens. The boot after it ended at 317K. Some 40 minutes later the context
+  stood at 450K, and the curator asked how it could be so full again. The
+  coordinator answered with a guess from the sizes of files, and in the same
+  message asked which lighter form the boot should have. The curator wanted the
+  reads counted from the transcript in place of the guess. The coordinator
+  counted, and asked again about the form of the boot.
+method: >-
+  1. Measure a boot alone. The curator had the coordinator compacted a second
+  time, 47 minutes after the first. The boot note, which the coordinator writes
+  for itself before a compaction, now told it to read nothing that the boot
+  does not name until the curator had read the size off the app. That was
+  290.2K. The curator remembered about 250K from earlier boots.
+
+  2. Two Sonnet scouts at the same time, small workers that only read and
+  answer. They were back after four minutes. Each brief held the question, the
+  place to look and what to hand back, and no steps. The first scout made the
+  series of the sizes after each boot since 6 December. It took the size of the
+  context from the token counts that the transcript keeps with each answer
+  (input and cached tokens together), and the size of each file that the boot
+  reads from git, as the file stood at that boot. So it could say which file
+  had grown, and by which entries. The second compared the two stretches before
+  this last compaction, each from the end of a boot to the next compaction. For
+  each call it shared out the growth of the context among the texts that had
+  come in, by their length. It also named each place in the later stretch where
+  the coordinator had done a worker's job, with its cost.
+why: >-
+  The boot. Of the 290K, FACTS took some 62K, POSITIONS 53K, the skills 42K,
+  the held list 21K, and PLAN with the boot note 5K. The other 105K were the
+  system prompt, the tool list, the summary and the coordinator's own turns.
+  Since 6 December, when a boot had ended at 256K, FACTS had brought 22K more,
+  the held list 15K and POSITIONS 11K. A smaller context at the start of the
+  boot (system prompt, tool list and summary) and fewer parts of the skills
+  took back some 13K. The script that prints FACTS for the boot
+  (`positions-facts.sh --boot`) gives a fact by its opening sentence alone. But
+  a fact that a decision in POSITIONS cites it gives whole, which costs about
+  14 times as much. The cited facts had gone from 49 to 63, the new ones had
+  2.3K bytes each on average, and rewriting had made the old ones longer. So a
+  new decision with a new fact under it costs twice at each boot, once for the
+  decision and once for the whole fact. The held list was now read whole, and
+  before only in part.
+
+  After the boot. The later stretch, of which the curator had complained, went
+  from 317K to 468K in 47 minutes, with 16 messages of the curator's. The
+  earlier one went from 297K to 503K in 11 hours, with 28. That is about 9K
+  tokens for each message against 7.4K. So the difference was mostly the pace,
+  and some 25 messages fit between a boot and 500K. The largest part of the
+  growth was in both the coordinator's hidden reasoning, 36 percent in the
+  later stretch and 42 in the earlier.
+
+  What a worker should have done in the later stretch, by the scout: four
+  searches of the transcript for an earlier answer of the curator's, 16K;
+  counting the runs of old batches, 15K; reading during the boot for a question
+  that nobody had asked yet, 15K to 20K; reading the Java source, 10K. For the
+  earlier answer the coordinator did send a scout in the end, after the curator
+  had interrupted, but 15K came back where 3K to 4K would have done. The brief
+  had told the scout how to parse a transcript, and had asked for every message
+  on the subject in full, up to 7,000 words.
+not_taken: >-
+  Another form of the boot. The coordinator had put four to the curator: as it
+  is, 290K; every fact by its title alone, 250K, which it recommended; no
+  facts, 230K; neither facts nor decisions, 175K. The curator refused any
+  change. Nobody had asked for one, and the question had been why the boot had
+  grown.
+worked: >-
+  The first scout's series confirmed the 250K that the curator remembered, and
+  named the causes by file and entry, which the guess could not.
+
+  A short brief brought a short answer. The scout of the later stretch, with
+  the long brief, had handed back 41,000 characters. An hour later the curator
+  asked whether the coordinator had read the whole exchange behind its next
+  question, or needed a scout. It had not, and sent one with four sentences on
+  what to find, two paths and a limit of 1,000 words. That one handed back
+  5,400 characters. Its answer also showed that the coordinator had given the
+  curator, as an example out of an old review, something that the review did
+  not hold.
+
+  The counts did not change the habit at once. Within minutes of sending off
+  the comparison the coordinator had searched the transcript for old messages
+  itself again, for about 10K, and put a question to the curator on that
+  ground.
+open: >-
+  What makes the boot grow went on as before: each new decision that cites a
+  fact brings it in whole, and the held list is read whole. The rule that
+  workers read the transcripts and the code had stood in the coordinator's
+  skill all along. That it had not been followed was noted on the held list for
+  a later analysis, and nothing else was changed.
+from:
+  matter: 9b654d59-a99c.2 80592ffb-5337.1 1fdde465-2a87.11
+  wrong: >-
+    2b4dd55e-9fce.1,2 dac31af9-c3a2.1 b4e327de-7b99.1,6 562eaceb-39a0.1
+    68e6a11f-b50d.1,3
+  method: >-
+    9b654d59-a99c.1,2 f608a167-97a8.3 d6cb5e6e-874f.1 1fdde465-2a87.3,6,7,12,14
+    db5e431c-779c.3,4,5
+  why: >-
+    80592ffb-5337.1 9e38ff34-5462.2,3,4,5 303c527a-373a.2,3,4,5,6,7
+    84f5fcff-27dd.1,2
+  not_taken: 80592ffb-5337.2,3,4,5,7 1fdde465-2a87.1,2 db5e431c-779c.1,2
+  worked: >-
+    9e38ff34-5462.2 1fdde465-2a87.6 41aafcd3-4842.3,4 85e44a1c-5457.1,2
+    12398d74-6bfe.1 303c527a-373a.9
+  open: 9e38ff34-5462.3,4 303c527a-373a.4
+commits: 37c466b0bf the line on the held list
+workers: >-
+  a904a49df274c8505 the sizes after each boot, aff43a28776caf0c7 the two
+  stretches, aecb3f4cabceab915 the scout with the long brief, ac5b0a3b8c243fe64
+  the scout with the short one
+docs:
+  "coordinator/process-engineering/week-review-2026-12-18/evidence/\
+  context-scouts-2026-12-18.md"
+phases: 95
+kind: >-
+  context of the coordinator, size of a boot, brief of a scout, an answer that
+  proposes a change nobody asked for

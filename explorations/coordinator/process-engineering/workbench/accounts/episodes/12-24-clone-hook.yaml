@@ -1,0 +1,169 @@
+episode: >-
+  Clone hook: a hook at the coordinator's second tool call that asks for a
+  clone went through five forms in its first hour; clones went out as long as
+  the curator was talking of them, and after the next compaction the
+  coordinator passed the hook by habit with the label no-clone; a second hook,
+  on trial since, asks when the curator's message arrives
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  The coordinator, the session that talks with the curator and gives out the
+  work, can start a clone: a copy of itself with the whole conversation, that
+  does the searching for a question and hands back the answer. So the searching
+  does not settle in the coordinator's context. The rule for it stood in the
+  skill and in the text that the coordinator gets after each compaction, when a
+  summary takes the place of the conversation. A hook is a script that Claude
+  Code runs at fixed moments, and that can refuse a tool call or add a text.
+wrong: >-
+  On the morning of 24 December the context grew from 359K to 718K tokens in
+  four hours. The coordinator had sent two clones on its own and two by order,
+  and had done ten jobs itself that a clone could have done. These had put some
+  105K into its context, where the answers of clones would have put 25K to 30K.
+  The rule had been in its context all the time, and it had made it stricter
+  itself that morning.
+
+  The curator ordered a hook that stops the second tool call in a row and asks
+  whether a clone can finish the work. The whole prompt of a clone was to be
+  that it is a clone, and that it finish the ask and inform the main
+  coordinator. It knows the rest.
+first_try: >-
+  In all its forms this hook stops a turn once at most. The same call made
+  again passes, and so does the rest of the turn. (A turn is all that the
+  coordinator does on one message.) The boot, and calls that launch a clone or
+  a worker, are left alone. Within 35 minutes after it had been switched on, at
+  11:43 UTC, it went through five forms. A script replayed each on the same 292
+  turns since the evening of 22 December, and counted a stop as right if the
+  turn read 3K tokens or more after it.
+
+  1. The second tool call, whatever it is: 171 of the 292 turns stopped, 33 of
+  them rightly. The curator found this too aggressive, after it had stopped the
+  script that counts the coordinator's tokens.
+
+  2. The second call, but some calls pass and do not count: the project's own
+  short tools, commits, all that writes, and a file of the record opened with
+  the Read or the Grep tool. 70 stopped, 16 rightly.
+
+  3. The amount that the turn has read, in place of the number of calls, tried
+  in the replay alone. At a limit of 2K tokens 38 stopped, 14 rightly; at 4K 18
+  and 7; at 8K 9 and 2.
+
+  4. The limit of 2K, or a single file of 4K and more, and the record free at
+  any size, by whatever command it is read. 7 stopped, 2 rightly, since more
+  than half of all that was read was the record.
+
+  5. The second call again, as in form 2, with the wide free pass for the
+  record of form 4: also shell commands that name one of its files, all reports
+  and the skills pass and do not count. 40 stopped, 7 rightly. This form
+  stayed.
+
+  Why form 4 came and went. The coordinator had called it a risk that a whole
+  file of the record passes. The curator objected, and the coordinator took the
+  objection the wrong way round and had a clone build a stop for the record
+  too. A minute later the curator put it right: the record is what the
+  coordinator decides by, and reading it is never the waste. The clone then
+  freed the record and kept the limit by amount. When this hardly stopped
+  anything, a scout set the curator's own words on the clones beside the skill.
+  The coordinator had taken them for a way to spend less, and so it had
+  measured tokens. The curator's reason was another: one mind that splits, so
+  that only the answer settles in a context that has to stay clear, because by
+  the curator's experience the coordinator follows instructions worse deep in a
+  full one. So the hook went back to the second call. The skill lost the limits
+  on reading that the coordinator had added, and now said to split when the ask
+  arrives, and not when one notices that one is digging.
+
+  The curator also asked for a keyword by which the coordinator can pass the
+  hook knowingly. It is written into a shell command, `# no-clone:` with a
+  reason, and lets the whole turn pass. The curator chose the word, so that
+  writing it reminds of the clone.
+worked: >-
+  The first hook did not help lastingly. This is from a study that the curator
+  had ordered, by a fresh Opus worker, over the hook's first 14 hours. It
+  judged by hand in which turns a clone was due. Before the hook a clone went
+  out in 62 percent of them. In the four hours until the next compaction it was
+  15 of 16. But in those hours the curator was talking about clones and the
+  hook, so the hook's part in it cannot be told. After that compaction it was 4
+  of 13. In the 14 hours the hook stopped five turns, and one of the stops led
+  to a clone.
+
+  The clones themselves did well: 26 of them did 1.39M tokens of work for 43K
+  of answers, and a question looked up by a clone took 45 to 60 seconds,
+  against 35 to 55 by the coordinator. Two were started at more than 750K of
+  context. A clone takes over the fullness, so both were compacted within five
+  minutes and lost the conversation for which they had been cloned. At that
+  point a fresh worker is right for a long job.
+why: >-
+  By the study: the label gives the answer before the hook has asked. After the
+  first compaction it stood in 102 of 114 turns with a shell command, and in 81
+  of these the hook would not have asked at all. In the large cases the reason
+  was untrue: "one table answers it" was followed by three more readings. "The
+  curator waits" came back three times in the night, after the coordinator had
+  promised to drop it and the skill had forbidden it.
+
+  The second call is also late, since the first may have brought most of the
+  reading. And seven tenths of what was read by shell passed uncounted: a part
+  of it was the record, as wanted, but every other report below `explorations/`
+  passed as record too, and every program written into a command passed as
+  writing. A stricter form, without the label and with only the main files of
+  the record free, would have caught 6 of the 9 misses, with 30 other stops.
+done: >-
+  A second hook (`.claude/hooks/clone-at-arrival.py`), live from 25 December,
+  10:03 UTC, on trial in place of the first (`clone-question.sh`). It speaks
+  when a message of the curator's arrives, before the coordinator has begun,
+  and asks what the coordinator would have to open or run for this message. If
+  nothing, the coordinator is just to answer. If only the result matters, it is
+  to launch a clone before its first look.
+
+  The brief to its builder named as the real problem that such a question wears
+  off, as the label had. So there is no label, and nothing to answer: what the
+  coordinator does next is the answer, and the hook reads it from the
+  transcript. If a clone did the last look of two calls and 4K tokens or more,
+  the text is one line. If the coordinator did it itself, the text says how
+  many calls it took and how much of it stays in the context. For the builder
+  had found that a miss mostly follows a miss: of 36 messages at which a clone
+  was due and none came, 23 came after a look of the coordinator's own, and 7
+  after a clone's.
+
+  It never holds a message back, also when it fails. It is silent at a message
+  without a question or an order in it, and during a boot. In a replay on the
+  457 messages since 22 December it asked in 32 of the 33 turns where a clone
+  had been due and had not come, but also at 271 of the 314 messages that
+  needed little or no reading.
+
+  The same morning the curator saw that it set off a clone at the right moment,
+  but that the clone went out with half a page of instructions. The new hook's
+  text had left out the short prompt, and got it back.
+open: >-
+  Whether the second hook changes what the coordinator does. It was to be
+  counted after some 150 messages of the curator's, by somebody other than the
+  coordinator. The first day showed two gaps. It is silent when a worker's
+  report or a check-in starts the turn, and such turns had brought three
+  quarters of the growth of that morning. And once the coordinator argued past
+  its "if only the result matters" and took some 60K characters into its
+  context.
+from:
+  matter: 46bce2ce-d641.3 87484462-a454.1
+  wrong: 40b5b9cf-4ebf.1,2 2992a0cd-9191.1,2,3 776a5446-c482.1,2,3
+  first_try: >-
+    00df1f9c-d0b2.1,2 1127997e-367a.2,3,4 b88d0dc8-768f.1,2,3,5
+    b088c242-61a5.1,2 1e1a2174-a3c7.1,2 9e596ece-507e.1 174773da-7a47.1,2
+    585e9a71-72f4.1,2 143e0a95-7fce.1,2 62ee8f0d-a123.1,2 5a4846ed-c3f7.1,3
+    46bce2ce-d641.1,2,3,4,5,6 8c4e3ebb-9420.1 ab732fb4-d672.1 01edeae1-f19a.2
+    2a5bba91-84c3.1 51e02497-f5e1.1
+  worked: 4c0282d9-c0be.11 76e77245-45f2.1,4
+  why: f3f21ca4-2866.5,8 76e77245-45f2.2,3,6
+  done: >-
+    76e77245-45f2.7 41a8b9f0-803a.1 9c035750-9c5c.1,2 7af66bdd-4981.1,2,4
+    3ac1d5e7-e3fa.1,3,4
+  open: 9c035750-9c5c.4 69e6afc7-1453.1,2,3 8fe2c116-27eb.1 9059b02c-7616.1,2,3
+commits: >-
+  6daff355ce form 1, a227a96dfb form 2, 897c2c8d15 form 4, 6541010438 form 5
+  and the skill's new text, 611d1f95bf 572951f266 the label, 87dbe68600 the
+  word clone in place of copy, 8da0b12a36 the second hook, e1260eda92 its text
+  mended
+workers: >-
+  ab7b83d32ba6aa28e form 1, a31033fceb3541a96 form 2 and the replay of form 3,
+  ab72c681c41a38484 form 4, a1aa53f3dd8bc1bc1 the scout for the curator's
+  words, af8c3917b00f6831a form 5, ae1a77ea8092dfb3d the study,
+  a928fea9586c2f5bc the second hook
+docs: reviews/clone-hook-2026-12-25.md, reviews/copy-practice-2026-12-24.md
+phases: 101
+kind: hook, context of the coordinator, a rule that is loaded and not followed

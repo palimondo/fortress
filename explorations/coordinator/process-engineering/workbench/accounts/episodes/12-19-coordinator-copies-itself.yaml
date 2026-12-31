@@ -1,0 +1,161 @@
+episode: >-
+  Clones, copies of the coordinator that do its searching (`fork`), so that
+  only the answer stays in its context: tried on 19 December, forgotten for
+  three days, then a rule that held for some hours after each reminder and did
+  not slow the growth of the context
+when: 2026-12-19 to 2026-12-24
+matter: >-
+  The coordinator, the session that talks with the curator and gives out the
+  work, fills its context with searching of its own, although its skill gives
+  that to workers. It keeps some of it for itself on purpose, since a fresh
+  worker would first have to be told what only the conversation with the
+  curator holds. The curator's idea for this case: the coordinator starts a
+  copy of itself, which has the whole conversation. The copy does the work and
+  hands back the result, and the coordinator's context stays free for
+  decisions. When the context is full, a compaction puts a summary in the place
+  of the conversation, and in a boot the coordinator then reads the record
+  anew.
+wrong: >-
+  On 19 December the idea was looked into and tried, and it worked. It was then
+  written into the boot note alone, which the coordinator writes for itself
+  before a compaction. The next rewriting of the note dropped it, and the skill
+  never had it. On 22 December the context was at 532K tokens after few
+  messages of the curator's, 125K of it by reading that the coordinator should
+  have given away. It had used 83K to find out whether a stopped run can go on
+  with four reviewers at a time and enough disk, and 43K to find out why the
+  batch keeps growing. Either answer would have fitted on a page.
+method: >-
+  The Agent tool starts a copy with `subagent_type: "fork"`. The copy has the
+  conversation, the tools and the model of the coordinator, and only its last
+  message comes back. A study of the documentation, a trial and two days of use
+  showed this about it:
+
+  It saves context and no tokens. Somebody has to do the work, and each search,
+  each file and each wrong turn stays in the context of the one who does it.
+  Each step of a copy reads the whole conversation again from the cache, at
+  464K tokens about eight times what a step of a fresh worker costs. But it
+  writes few tokens, since nothing has to be explained to it: five copies that
+  fetched words of the past wrote 16K to 59K tokens each, thirteen fresh Sonnet
+  scouts 144K to 540K, for jobs of which some were larger.
+
+  Its cache lasts five minutes and not an hour, so it is wrong for work that
+  waits on a build. It believes what the coordinator believes, so it is wrong
+  for checking the coordinator: in a trial on the record it missed faults in
+  what the coordinator took for done, and a fresh reader found twice as many.
+done: >-
+  22 December, the rule goes into the skill, in three steps. In the morning the
+  coordinator wrote: at most 20K characters of its own reading for one message
+  of the curator's, and for the rest a fresh worker if the question stands on
+  its own, a copy if it needs the conversation. Two minutes later the curator
+  put it more simply: before any longer research the coordinator sends a copy,
+  which hands it the answer. Work such as a probe or a review still went to a
+  fresh worker, and the limit stayed.
+
+  At noon the reason was added. The coordinator had asked a copy which part of
+  its context had been avoidable, and the copy had counted the record itself as
+  waste, by how seldom it had been used in 20 minutes. The curator called that
+  the wrong question: what matters is the size of the answer against the size
+  of the work behind it. The rule now said so, and also that the copy goes out
+  before the first search, that it needs only the question, that one quick look
+  stays the coordinator's, and that a loop of several steps goes to one worker
+  whole. To hand each step of a skill change from writer to reader and back had
+  cost the coordinator 30K that morning.
+
+  The same evening the text that a hook gives the coordinator after each
+  compaction got the rule too, since the curator did not want to remind it.
+
+  24 December, the rule is changed twice, first by the evaluation below: one
+  quick look for each question and not for each search, several copies at once
+  if their questions differ, small fetches of past words by a copy and not by a
+  scout, and no copy for the boot note. At noon the coordinator had the
+  curator's own words on the copies fetched and set beside the skill. The 20K
+  characters, the one quick look and, until that morning, the limit of one copy
+  at a time had been its own additions, and they went out of the skill. What
+  stayed: when only the answer is needed, a copy goes out as soon as the ask
+  arrives. The coordinator reads as much of the record as a decision needs.
+  What stands on its own, or must not share the coordinator's view, goes to a
+  fresh worker.
+why: >-
+  Why the skill's old rule, that workers do the searching, had not held, by the
+  coordinator's own reading on 22 December: it named no limit, and each of many
+  small looks seemed harmless; the exception that it reads for itself the
+  passages behind a question which it puts to the curator was stretched to any
+  question; the description of the Agent tool itself advises to do small jobs
+  alone; and the curator was waiting. Why the new rule did not hold either, by
+  the reading of the worker that evaluated it: the exception of one quick look
+  was used for each look and not for each question.
+worked: >-
+  On 24 December a fresh Opus worker, and not a copy, since the coordinator was
+  the one to be judged, counted two days from the transcripts. 46 copies did
+  2.17M tokens of work and brought 0.11M back. Half of them took no more than
+  1.3 minutes. By the worker's estimate the context would have grown 1.5 to 1.8
+  times as much between the boots without them.
+
+  But it grew no slower than before the rule, by 12.9K tokens for each message
+  of the curator's against 12.8K. For each message four times as much was
+  looked up as before. The copies did two thirds of that, and the coordinator
+  itself also read more than before. The model and the kind of questions had
+  changed at the same time.
+
+  Followed without a reminder: in part. 21 times the coordinator searched
+  itself where a copy was due, 17 of them within 14 hours of 23 December,
+  although two boots in that time had shown it the rule. It sent 40 of the
+  copies without an order, but 17 of these within an hour after the curator had
+  spoken of copies. The 21 searches made up 7 percent of the growth between the
+  boots. The boots themselves put as much into the context as everything else
+  together.
+
+  A copy was worth it where much had to be read for a short answer that needs
+  the conversation. One went through the review queue for the questions that
+  deserve the curator, 70K of work for 2K. It was not worth it for the boot
+  note just before a compaction, which empties the context anyway: seven
+  copies, 106K.
+not_taken: >-
+  A script that counts what the coordinator reads and tells it to stop at 20K
+  characters. The coordinator had proposed it together with the rule, took the
+  curator's yes for the rule alone, and did not build it. A replay of eight
+  past moments under four forms of the skill, 160 runs, to learn whether its
+  text changes anything: too expensive for the curator. A hook that refuses the
+  second look at each message until a copy or a worker has gone out: on 22
+  December the curator was not convinced of it. On 24 December the curator
+  ordered one of this kind, after the context had again doubled in four hours.
+open: >-
+  What would keep the practice up. It had lasted some hours after a remark of
+  the curator's, and the text after each compaction had not replaced the
+  remark. On 24 December, minutes after it had promised one quick look for each
+  question, the coordinator read 25K characters of a report itself.
+from:
+  matter: 73c28f12-3678.1,3,16 512305b8-a7ae.6,7
+  wrong: >-
+    637e0c10-6d34.8 22c0567c-467c.2 663d7271-5f7b.1,2 8e408d28-3e45.3
+    3187e1b5-d15e.1,2,3
+  method: b3b5ec4d-2f35.3,4 fd4070f2-61f0.5,7 ab86992e-9f96.3 e8550a78-836e.7,8
+  done: >-
+    22c0567c-467c.3 1f8172a2-21ef.2,3,4 5cf87993-8b97.1 3187e1b5-d15e.4,5
+    93f59531-6940.2,5,9 fd4070f2-61f0.2,3,5,7 ab86992e-9f96.2,3 6e0db2d2-f81f.2
+    256b49f7-85cb.1,5 4ff831ca-4d92.1,2 602cafea-ec9b.1 93eba078-5ed9.1
+    f8d98fcd-5a9b.4,5,6 5a4846ed-c3f7.1,3 46bce2ce-d641.2,3,4,5 8c4e3ebb-9420.1
+    ab732fb4-d672.1
+  why: e291de5b-fde3.1,3 0730d2e6-3da2.4
+  worked: 631d76d4-0faf.1,2 8cc898c7-b8ae.1 0730d2e6-3da2.2,3,6 111180be-46c7.1
+  not_taken: >-
+    e291de5b-fde3.5,6 1f8172a2-21ef.5 851e2c44-2400.4 47a6927d-2adb.1
+    e0c704ba-31b1.5 b3bad176-f6d2.1 40b5b9cf-4ebf.1 776a5446-c482.1
+  open: ba744b4a-85d7.4 0730d2e6-3da2.5 25062a7d-9b6d.2
+commits: >-
+  e3541aee92 the boot note with the idea, 1e472ef991 the note without it,
+  1ada823110 9f5e11c06b 5cec424377 the three steps of 22 December, ebbbac5b2f
+  the text after a compaction, 693b3fc6ff the evaluation, d0db1eeaaf the rule
+  after it, 6541010438 the additions taken out
+workers: >-
+  a4e0afa393e31081b the study of forks, ac536d37d97d144d1 the copy on the
+  review queue, ab070465c9db8aeb1 the copy that was asked what had been
+  avoidable, a8024c0ef25ecc520 the evaluation, a1aa53f3dd8bc1bc1 the curator's
+  words beside the skill
+docs: >-
+  reviews/coordinator-fork-join-2026-12-19.md,
+  reviews/self-check-readers-2026-12-19.md, reviews/copy-practice-2026-12-24.md
+phases: 97, 101
+kind: >-
+  context of the coordinator, work that belongs to a worker, a rule that is
+  loaded and not followed
