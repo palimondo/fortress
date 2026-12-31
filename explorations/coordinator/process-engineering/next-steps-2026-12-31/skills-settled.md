@@ -105,4 +105,4 @@ These stay as they were.
 - **Whether a worker may leave a known gap and say why,** as P-180 has it in the coordinator's words (item 727).
 - **When you want to hear of a batch in quiet times.** On 9 December you asked for a report only after the record landing. Since 25 December you also hear when the batch itself has landed or failed.
 
-The whole difference: `git diff aba0258edf HEAD -- .claude/skills explorations/coordinator/batch-roles` in the commit that brought this file, or on GitHub the commits of `wip/settle-coordinator` and `wip/settle-workers`.
+The whole: https://github.com/palimondo/fortress/commit/d431442f39 , or `git diff 1afb4f6bcc d431442f39 -- .claude/skills explorations/coordinator/batch-roles`.
