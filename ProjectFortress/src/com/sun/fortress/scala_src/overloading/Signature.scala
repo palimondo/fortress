@@ -165,6 +165,12 @@ final class Signature private (val staticParams: List[StaticParam],
       c.bound
   }
 
+  /** The static parameter with the bounds that the condition asks of it beside its own. */
+  def withAsked(p: StaticParam): StaticParam = asked(p) match {
+    case Nil => p
+    case bs => Signature.param(p, p.getName, toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType]))
+  }
+
   /** The domain without a functional method's self. */
   def domainWithoutSelf: Type = self match {
     case Some((_, i)) if i >= 0 => Signature.domainOf(plain.take(i) ++ plain.drop(i + 1), varargs, keywords)
@@ -388,6 +394,21 @@ object Signature {
     case _ if SizeConditions.isCondition(c) => List(new SizeCondition(c))
     case _ => List(new UnreadCondition(c))
   }
+
+  /**
+   * The arrow at a receiver that has the declaration: without the bounds that its condition asks
+   * of its trait's static parameters, which the receiver's static arguments meet.
+   */
+  def atReceiver(arrow: ArrowType): ArrowType =
+    if (arrow.getInfo.getWhereClause.isNone) arrow
+    else {
+      val s = of(arrow)
+      if (s.ofTrait.forall(s.asked(_).isEmpty)) arrow
+      else {
+        val SArrowType(STypeInfo(span, paren, _, where), dom, range, effect, io, method) = arrow
+        SArrowType(STypeInfo(span, paren, s.staticParams, where), dom, range, effect, io, method)
+      }
+    }
 
   private def boundsOf(p: StaticParam, constraints: List[WhereConstraint]): List[BaseType] = constraints.collect {
     case SWhereExtends(_, n, supers) if n.getText == p.getName.getText => supers }.flatten

@@ -25,6 +25,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
@@ -114,11 +115,13 @@ class CoercionOracle(traits: TraitTable,
   /**
    * The `moreSpecific` relation on two declarations' arrows, compared on their
    * declared, quantified domains by subtyping, as the overloading oracle
-   * compares declarations.
+   * compares declarations, at a call whose receiver has both: g takes each
+   * call that f takes although g's condition asks more of their trait's
+   * static parameters (Signature.atReceiver).
    */
   def moreSpecificDeclared(f: ArrowType, g: ArrowType): Boolean = {
     val oracle = new OverloadingOracle()(analyzer)
-    oracle.lteq(f, g) && !oracle.lteq(g, f)
+    oracle.lteq(f, Signature.atReceiver(g)) && !oracle.lteq(g, Signature.atReceiver(f))
   }
 
   /** The `noLessSpecific` relation. */
