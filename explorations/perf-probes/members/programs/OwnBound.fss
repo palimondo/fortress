@@ -1,0 +1,17 @@
+component OwnBound
+export Executable
+trait Shown end
+object Yes extends Shown end
+object Nope end
+trait Base
+  kind[\U extends Object\](self, x: U): String = "base"
+end
+object Ax extends Base
+  kind[\U extends Object\](self, x: U): String where { U extends Shown } = "own"
+end
+run(): () = do
+  println(kind(Ax, Yes))
+  println(kind(Ax, Nope))
+  println("PASS")
+end
+end

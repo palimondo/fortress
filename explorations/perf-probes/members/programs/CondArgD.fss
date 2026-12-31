@@ -1,0 +1,38 @@
+component CondArgD
+export Executable
+trait Shows end
+trait Tagged[\T\] end
+trait Extra[\T\] end
+needs(x: Shows): String = "a Shows"
+two(x: Shows): String = "a Shows"
+two(x: Any): String = "any"
+gen[\T extends Any\](x: Tagged[\T\]): String = "a Tagged"
+over[\T extends Any\](x: Tagged[\T\]): String = "a Tagged"
+over(x: Any): String = "any"
+say(n: ZZ32, f: () -> String): () = do
+    s: String = try f() catch e Exception => "raised" end
+    println(n " " s)
+  end
+object Taker
+  takes(x: Shows): String = "a Shows"
+end
+object Holder[\E extends Any\](v: E) extends { Extra[\Holder[\E\]\] where { E extends Shows } }
+  h1(): String where { E extends Shows } = needs(v)
+  h2(): String = two(v)
+  h3(): String where { E extends Shows } = Taker.takes(v)
+  h6(): Shows where { E extends Shows } = v
+end
+object Held[\E extends Any\](v: E) extends { Extra[\Held[\E\]\] where { E extends Tagged[\E\] } }
+  h4(): String where { E extends Tagged[\E\] } = gen(v)
+  h5(): String = over(v)
+end
+kept(x: Any): String = typecase x of Shows => "a Shows"; else => "no Shows" end
+run(): () = do
+    println("1 " Holder[\ZZ32\](3).h1())
+    println("2 " Holder[\ZZ32\](3).h2())
+    println("3 " Holder[\ZZ32\](3).h3())
+    println("6 " kept(Holder[\ZZ32\](3).h6()))
+    println("5 " Held[\ZZ32\](3).h5())
+    println("4 " Held[\ZZ32\](3).h4())
+end
+end

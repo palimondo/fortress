@@ -1,0 +1,44 @@
+component ObjClause
+export Executable
+trait Num
+    n(): ZZ32
+end
+object One extends Num
+    n(): ZZ32 = 1
+end
+object Fn end
+trait Named
+    name(): String
+end
+trait Sized
+    size(): ZZ32
+    twice(): ZZ32 = 2 size()
+end
+object Bag[\E extends Object\](e: E) extends { Sized where { E extends Num } }
+    size(): ZZ32 where { E extends Num } = e.n() + 6
+    (* an object expression in a member with a clause reads the clause *)
+    view(): Sized where { E extends Num } = object extends Sized
+        size(): ZZ32 = e.n() + 5
+    end
+end
+(* an object expression with a conditional entry of its own *)
+wrap[\T extends Object\](x: T): String = do
+    o = object extends { Named, Sized where { T extends Num } }
+        size(): ZZ32 where { T extends Num } = x.n() + 40
+        name(): String = "wrap"
+    end
+    o.name()
+end
+wrapNum[\T extends Num\](x: T): ZZ32 = do
+    o = object extends { Sized where { T extends Num } }
+        size(): ZZ32 where { T extends Num } = x.n() + 40
+    end
+    o.twice()
+end
+run(): () = do
+    println(Bag[\One\](One).view().size())
+    println(wrap[\One\](One) || " " || wrap[\Fn\](Fn))
+    println(wrapNum[\One\](One))
+    println("PASS")
+end
+end

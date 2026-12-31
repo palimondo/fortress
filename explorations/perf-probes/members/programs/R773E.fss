@@ -1,0 +1,22 @@
+component R773E
+export Executable
+trait Ord[\T extends Ord[\T\]\]
+  lt(o: T): Boolean
+end
+object Num(v: ZZ32) extends Ord[\Num\]
+  lt(o: Num): Boolean = v < o.v
+end
+object Fn(f: ZZ32 -> ZZ32) end
+object Lst[\E extends Any\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
+  lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
+  size(): ZZ32 = 2
+end
+inc(x: ZZ32): ZZ32 = x + 1
+run(): () = do
+  l = Lst[\Fn\](Fn(inc), Fn(inc))
+  println("size " l.size())
+  m = Lst[\Num\](Num(1), Num(2))
+  println("lt " m.lt(m))
+  println("size " m.size())
+end
+end

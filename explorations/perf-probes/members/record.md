@@ -25,7 +25,7 @@
 ## Rows that change
 
 - **R-1513** stays open for walk, by P-209. Compiled, `O.x` is refused, 'O has no getter called x' (`XXXMemberNotProvided`, with a generic object, a type variable, and a member that only one arm of a union has). Walk runs all four and prints 2.
-- **R-773** stays, for the curator's choice. The report has the evidence for way (a).
+- **R-773** stays, for the curator's choice. The report has the evidence for the ways (a) and (d).
 - **R-1852** stays. It is no question of membership: `self` has the listed type's functional method in the table, and the choice of the declaration refuses the call. It belongs to `takes`.
 - **R-77, R-78** stay, by P-60.
 - **R-1303, R-1846, R-375, R-597, R-1312**: the object expressions, the second rung.
@@ -38,6 +38,9 @@
 - under walk, a type whose two static parameters bound each other, as `object Scale[\T extends Fruit, S extends T\](t: T, s: S) where { T extends S }`, overflows the stack at load where the bound has to tell two overloads apart: `FType.computeTransitiveExcludes` and `getExcludes` call each other without end | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXMutualConstraintsOverloadWalk.fss` | siblings: R-1825. Compiled it runs.
 
 - a type that extends a conditional trait at itself overflows the stack in the checker: `trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }`, `object InCell extends { Shown, Celled[\InCell\] }`. Whether `InCell` extends `Shown` asks the condition, and that asks the same again | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXCondExtendAtItselfCompiled.fss` | siblings: R-1825, which ended only the loops through type variables. On `d1bbbfa4ca` too; walk runs it. The repair would be in `TypeAnalyzer.condition`, where a condition that is asked already answers no; its cost has to be measured, since the open questions are part of the memo's key (`READER.md`).
+
+- a method whose own `where` clause does not hold at an instance counts there as the body of an inherited abstract method: `object Bag[\T extends Object\](t: T) extends Sized size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\](Plain)`, given as a `Sized`, runs `size` | implementation gap (checker) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereClauseMemberImplementsAbstract.test` | siblings: R-773, R-777. On `d1bbbfa4ca` too; walk runs it. Way (d) of R-773 ends it (`way-d.patch`).
+- the compiled checker reads a constraint of a functional method's `where` clause, on its type's static parameter, as a bound of the method's own, where the call writes the method's static argument: `beside[\Plain\](Bag[\Word\](Word), Plain)` for `beside[\U extends Object\](self, u: U): String where { T extends Shown }` is refused, 'The static argument Plain does not satisfy the corresponding bound Shown.' | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXFunctionalMethodWhereStaticArgument.fss` | siblings: R-1465; `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`. On `d1bbbfa4ca` too. Without the written argument it runs. Walk stops at the call of such a method, 'FTypeObject cannot be cast to class … SymbolicInstantiatedType' (R-870).
 
 ## Facts whose text changes
 
@@ -75,7 +78,7 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 
 # The object expressions rung: what the record takes over
 
-"Before" is `d944027a41`, the methods rung with `takes`' first rung taken in. The code is `1b706049d2`.
+"Before" is `d944027a41`, the methods rung with `takes`' first rung taken in. The code is `1b706049d2`, with `4a8086e6cf` and `9cb7b06ed8`.
 
 ## Rows that end
 
@@ -96,6 +99,7 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 ## New rows, drafts
 
 - a function in the initial value of an object's field that writes the object's `var` parameter stopped at run time, `IllegalAccessError`: `object Around(var w: ZZ32) add: ZZ32 -> () = fn (k) => w := w + k end` | FIXED, `b397f87364` | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/one_library_tests/VarFieldCapturedCompiled.fss`
+- a getter's or a setter's own `where` clause was not read: `Holder[\String\]("s").shown` ran for `getter shown(): String where { T extends Shows }` | FIXED, `9cb7b06ed8` | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereBoundDottedCallChecker.fss` | siblings: R-777, walk's.
 - under walk, a call that only a coercion makes fit counts a functional method that the object's `override` has replaced: 'Ambiguous coercion' at `m(O, k)`, for `T` with `m(self, x: Deg)` and `O extends T` with `override m(self, x: W)`, where `Deg extends W` and both take a `ZZ32` by coercion | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideBesideCoercionWalk.fss` | siblings: R-694, R-1760. Compiled it runs (`compiler_tests/OverrideOfImportedTrait`).
 - under walk, an object expression in a generic function lacks the functional methods of a generic trait that another component declares: 'Missing value: gtag in environment' at the call, for `taggedAt[\T extends Object\](t: T, k: String): G[\T\] = object extends G[\T\] gtag(self, n: ZZ32): String = k || n end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/XXXObjectExpressionImportedTraitWalk.fss` | siblings: R-648. It runs in a function without static parameters, with a trait of the same component, and compiled. Read, not tried: `FTraitOrObjectOrGeneric.finishFunctionalMethods` looks for the name at the component's top level, where only a declaration or an expression without static parameters has put it.
 - under walk, an object expression's functional method of an inherited name, at other parameters than the trait's, is not found by the expression's own methods: 'Failed to find any matching overload' at `size(self, k)`, for `object extends Pile size(self): ZZ32 = n; size(self, k: ZZ32): ZZ32 = k + n; grown(self, k: ZZ32): ZZ32 = size(self, k) end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" ("only with a name that is already declared by one of its supertraits") | `ProjectFortress/tests/XXXObjectExpressionFunctionalOverloadWalk.fss` | the row above. A declared object's runs, and so does this one compiled.
@@ -103,6 +107,8 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 ## Facts whose text changes
 
 - **F-625:** both paths turn an object expression into a declaration of its own. Compiled, `ObjectExpressions` does it in two steps: a name and a header before the check, since the checker needs a type for `self`, and the declaration after it, since only then the types of the captured variables are known. A captured variable becomes a hidden value parameter. One that can change becomes a function that reads it and one that writes it, over the cell that the code generator makes for a captured variable. An exit becomes a function, and the `self` around it a parameter. `Shell.getObjExprDesugaring()` is set by `compile`, `link` and `build`.
+- **F-256:** what it says of a dotted call holds for a use of a getter or a setter too, whose own clause was not read. In the check of an accessor's type against its field's, the accessor's clause holds. Tests: `XXXWhereBoundDottedCallChecker`, `AccessorTypeWhereBound`.
+- **F-255:** an object expression has a type that it extends under a condition where the condition holds at its place (`ObjectExpressions`, `loaded`).
 - **F-442:** for `OverloadingChecker.objectExpressions`, `STypesUtil.allMethodsOfObjectExpr` and `IndexBuilder.buildObjectExprIndex` read `ObjectExpressions.declaredIn`, whose objects `IndexBuilder` puts into the component's table, so that the checks of an object read them. Its three limits go (R-375, R-1846, R-1303).
 - **F-469:** the types that a method leaves out, compiled: an object expression's method too. The sentence "a method with static parameters of its own, an object expression's method (R-405) and a local function are not read" loses its second item, and its test is `ObjectExpressionMethodTypesFromImplemented`.
 - **The fact on value traits** (`traits.tex`, "Value Traits"; its limit names R-1312): the limit goes.

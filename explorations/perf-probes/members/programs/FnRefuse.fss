@@ -1,0 +1,23 @@
+component FnRefuse
+export Executable
+trait Num end
+object Fn end
+trait Sized
+    getter len(): ZZ32
+    size(): ZZ32
+    mag(self): ZZ32
+end
+object Bag[\E\](e: E) extends { Sized where { E extends Num } }
+    getter len(): ZZ32 where { E extends Num } = 2
+    size(): ZZ32 where { E extends Num } = 1
+    mag(self): ZZ32 where { E extends Num } = 3
+end
+g[\T\](b: Bag[\T\]): ZZ32 = b.size()
+h[\T\](b: Bag[\T\]): ZZ32 = mag(b)
+i[\T\](b: Bag[\T\]): ZZ32 = b.len
+run(): () = do
+    println(Bag[\Fn\](Fn).size())
+    println(mag(Bag[\Fn\](Fn)))
+    println(Bag[\Fn\](Fn).len)
+end
+end
