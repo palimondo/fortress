@@ -73,3 +73,4 @@
 {"id": "bc29f1d8-8f5e", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "version": "9ab22ce646be", "how": "read", "part": "1-200, filtered"}
 {"id": "eaf23bb3-1684", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/10-12-record-consolidation.yaml", "version": "ab790c3de9f8", "how": "read", "part": "part"}
 {"id": "eaf23bb3-1684", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-boot-size.yaml", "version": "70f7d4fdda45", "how": "read", "part": "part"}
+{"id": "d40690db-61e1", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
