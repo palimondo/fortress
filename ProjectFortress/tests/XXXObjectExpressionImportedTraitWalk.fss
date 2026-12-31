@@ -1,0 +1,19 @@
+(* An object expression in a generic function has the functional methods of the generic trait that it extends, also where another component declares the trait (object.tex, section "Object Expressions"; traits.tex, section "Method Declarations"). Under walk, 'Missing value: gtag in environment'; the same expression in a function without static parameters runs. *)
+component XXXObjectExpressionImportedTraitWalk
+import TraitTableApiTraitWalkApi.{...}
+export Executable
+
+tagged(k: String): G[\String\] = object extends G[\String\]
+    gtag(self, n: ZZ32): String = k || n
+end
+taggedAt[\T extends Object\](t: T, k: String): G[\T\] = object extends G[\T\]
+    gtag(self, n: ZZ32): String = k || n
+end
+
+run(): () = do
+    assert(gtag(tagged("a"), 1), "a1", "in a function without static parameters")
+    assert(gtag(taggedAt[\String\]("s", "b"), 2), "b2", "in a generic function")
+    println("PASS")
+end
+
+end

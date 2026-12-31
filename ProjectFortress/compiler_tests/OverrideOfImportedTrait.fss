@@ -16,6 +16,14 @@ object Goose extends Quilled end
 object GooseOf[\S extends Shape\] extends QuilledOf[\S\] end
 object Sable extends Brush end
 
+reed(): Pen = object extends Pen
+    override draw(x: Shape): String = "override"
+    tip(self): String = "reed"
+end
+reedOf[\S extends Shape\](x: S): QuilledOf[\S\] = object extends QuilledOf[\S\]
+    tried(): String = inksOf(self, x, 4)
+end
+
 sketch(x: Square): String = Quill.draw(x)
 sketchOf[\S extends Shape\](x: S): String = QuillOf[\S\].draw(x)
 sketchBy[\P extends Pen\](p: P, x: Square): String = p.draw(x)
@@ -37,6 +45,10 @@ run(): () = do
     assert(inksOfBy[\Square\](Tile), "override", "of a generic trait")
     f: String = fills(Goose, Tile, 3)
     assert(f, "override", "with a static parameter of its own")
+    assert(reed().draw(Tile), "override", "an object expression's")
+    r: String = inksOf(reedOf[\Square\](Tile), Tile, 4)
+    assert(r, "override", "an object expression's of a generic trait")
+    println(tip(reed()))
     println(tip(Sable))
     println(tipOf[\Sable\](Sable))
     println(brushed())

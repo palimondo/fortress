@@ -1,0 +1,26 @@
+(* An object expression can declare a functional method at other parameter types than those of the trait's declarations of the name, and its own methods can call it (object.tex, section "Object Expressions": "only with a name that is already declared by one of its supertraits"). A declared object does so under walk; at the object expression walk says 'Failed to find any matching overload'. *)
+component XXXObjectExpressionFunctionalOverloadWalk
+export Executable
+
+trait Pile
+    size(self): ZZ32
+    grown(self, k: ZZ32): ZZ32
+end
+object Of(n: ZZ32) extends Pile
+    size(self): ZZ32 = n
+    size(self, k: ZZ32): ZZ32 = k + n
+    grown(self, k: ZZ32): ZZ32 = size(self, k)
+end
+pile(n: ZZ32): Pile = object extends Pile
+    size(self): ZZ32 = n
+    size(self, k: ZZ32): ZZ32 = k + n
+    grown(self, k: ZZ32): ZZ32 = size(self, k)
+end
+
+run(): () = do
+    assert(grown(Of(5), 3), 8, "a declared object's")
+    assert(grown(pile(5), 3), 8, "an object expression's")
+    println("PASS")
+end
+
+end

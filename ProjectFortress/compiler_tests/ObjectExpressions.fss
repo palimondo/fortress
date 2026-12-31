@@ -103,6 +103,25 @@ object Around(v: ZZ32, var w: ZZ32) extends Shape
     sum(): ZZ32 = w + changing
 end
 
+(* The self around it in a trait that lists the types below it, which has the listed type's methods. *)
+
+trait Beast comprises { Dog }
+    sound(k: ZZ32): Object = "none"
+    asked(): Teller = do
+        me = self
+        object extends Teller
+            tell(): String = me.sound("loud") || sounded()
+            sounded(): String = me.sound(1)
+        end
+    end
+end
+object Dog extends Beast
+    override sound(k: Any): String = "bark"
+end
+trait Teller
+    tell(): String
+end
+
 (* A variable that changes, from tasks beside each other and in a transaction. *)
 
 shared(): ZZ32 = do
@@ -220,6 +239,8 @@ run(): () = do
     assert(a.ofBoth().step(5), 1000, "its own method of a name that the object around it has too")
     assert(a.inField.step(5), 122, "an object expression in a field's initial value")
     assert(a.sum(), 130, "its write, read by the object around it")
+
+    assert(Dog.asked().tell(), "barkbark", "the self around it, with the methods of the type that its trait lists")
 
     assert(shared(), 8, "a write in a transaction")
 
