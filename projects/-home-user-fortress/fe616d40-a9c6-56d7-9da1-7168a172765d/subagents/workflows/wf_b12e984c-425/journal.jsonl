@@ -1,0 +1,9 @@
+{"type":"launched","inputSha256":"6bd4a652888ddbb075fc04329105c1e0ebe322cd0e2250fbf547c8fb9540fb75"}
+{"type":"started","key":"v2:e3e7bcfb7465477ab91f3f8bf6bf88440dba24ad9a7f71c1a668ab9acf7fc6b7","agentId":"acab4b7c6d99e2d52","label":"tell 08-21-first-rules","phase":"Tell"}
+{"type":"started","key":"v2:9c76ccc1029c6c41d306ce4688b083cc6458049de534e57d9fdd224db65fa4d2","agentId":"adb8086b305801056","label":"witness 08-21-first-rules","phase":"Witness"}
+{"type":"started","key":"v2:cf114aeb10fa0faea38eefafefbcdf3df8029ced0dd3a3ec95f731b49085dce9","agentId":"a5ecdb81b71bcd487","label":"witness 08-30-claims-and-fair-runs","phase":"Witness"}
+{"type":"started","key":"v2:176b2e8afca0fa96a6b396d07e7884298a4a7b4e8cb7f63990145f9a1a93491f","agentId":"a27b72655091b9698","label":"witness 09-17-the-first-batches","phase":"Witness"}
+{"type":"started","key":"v2:4d8f7f812dcb048a2fba3f08b23cd7a04f78819b4f2c219c18cecd1ade1741d2","agentId":"ae813ae386181402f","label":"witness 09-19-a-lean-boot","phase":"Witness"}
+{"type":"started","key":"v2:14c28efc17b97dcc2505c8525b7c68e36e64dc4c78f4ef5db474e3788dd8ff51","agentId":"adc49a23aab69ceac","label":"tell 08-30-claims-and-fair-runs","phase":"Tell"}
+{"type":"started","key":"v2:0f261c30d07f9eb3bc9c432da0dad7d634b0650aa8ed4ba55bb8b3a0d521aace","agentId":"accb25f3942104a36","label":"tell 09-17-the-first-batches","phase":"Tell"}
+{"type":"started","key":"v2:5b0e7e240fb103d3a0fe50a1bf23f1b3ed8f5b372d8c0312a3456379ccd06db1","agentId":"ad610eaf86569f6df","label":"tell 09-19-a-lean-boot","phase":"Tell"}
