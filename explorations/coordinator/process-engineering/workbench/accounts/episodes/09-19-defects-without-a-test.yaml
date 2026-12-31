@@ -1,0 +1,159 @@
+episode: >-
+  Tests from the climbs that stay in the gate: of 22 defects that skeptics had
+  found only two had a test, since no brief asked for one; four remedies were
+  attacked by a reviewer before the decision, and by the new rule a repaired
+  defect gets an assertion and an open one a test that is expected to fail
+when: 2026-09-19
+matter: >-
+  On 17 September the curator had set the rule that work begins with a failing
+  test and that this test stays in the gate. A proof made once by hand, which
+  leaves no check behind, is not accepted. Two days and three campaigns later
+  (the climb of eight rungs, the repair batch and batch 1) the curator asked
+  how many of the tests that workers and skeptics write end up in the gate, and
+  whether the safety net grows.
+wrong: >-
+  Sixteen tests had come into the gate, at least one for each of the 14 rungs.
+  But of 22 defects that skeptics had found, two were covered by a test, three
+  were repaired without one, and 17 were not repaired and stood only as a row
+  in the gap ledger or in a report. 130 trial programs, 77 of them by skeptics,
+  were run by no suite.
+
+  One of the new tests could not fail: it looks for updates that get lost
+  between threads, and the gate runs with one thread.
+
+  If a change broke one of the 81 programs of the ladder that had passed,
+  nobody would notice, unless the next rung happened to run the same program.
+  (The ladder is a run of 410 test programs through the compiler, and it is not
+  part of the gate.)
+why: >-
+  By the report a skeptic's finding became a check only where the worker was
+  just writing that test anyway. The brief asked the skeptic for programs of
+  its own and for a list of corrections, and asked nobody for an assertion.
+
+  17 test files also held a line that checked nothing. Its key,
+  `run_out_WIcontains`, had never been built into the test harness, which
+  ignored the line and only looked for the word PASS. Eight of the 17 came from
+  the climb, since its brief had named one of the old files as the form to
+  copy.
+method: >-
+  How the net was measured. A worker filled a table with a line for each rung:
+  the test that was added; whether its check line is real or ignored; the
+  number of tests in the suite before and after; the output that shows the test
+  failing before the change; the trial programs; the defects that the skeptic
+  found, and for each whether a test covers it now, or whether it was repaired
+  without one or only written down. For every new test the worker also asked
+  whether it would pass if the change were taken back.
+proposed: >-
+  The coordinator's four remedies, as they went to the reviewer:
+
+  1. A defect that a skeptic finds and the rung repairs gets an assertion in
+  the rung's test before the second skeptic runs. A defect that is only written
+  down keeps its trial program.
+
+  2. For the batch script: a new order of the agents, so that a rung's skeptic
+  starts before the next rung's worker; eight small changes that a review had
+  proposed; and no full logs of the gate in the repository.
+
+  3. The gate stays at one thread. A further stage runs the programs with
+  `atomic` at four threads and only reports.
+
+  4. The 17 lines are rewritten. The gate also runs the programs of the ladder
+  that pass, and is red if one no longer does.
+test: >-
+  The curator agreed to the four, but had no confidence in seeing all the
+  consequences, and asked for an attack by somebody fresh. The reviewer, on
+  Fable, got the four remedies, their grounds and the sources, and not the
+  coordinator's arguments. For each remedy it had to say what it assumes, check
+  the numbers on which it rests, find what breaks, price it over ten batches,
+  say whether it changes what the gate proves or only how it feels, name a
+  stronger or cheaper way, and give a verdict. Last, it was asked what is
+  missing from the list, and whether another decision has to come first. The
+  brief ended with the sentence that the value of this review is disagreement.
+  It took 19 minutes.
+done: >-
+  The remedies as the reviewer changed them went into the batch script, its
+  briefs and the harness on the same day.
+
+  1. Every defect that is found in a rung, by whomever, and that the rung
+  repairs gets an assertion in the rung's test before the second skeptic runs.
+  This rule alone would have reached only the three defects that had been
+  repaired without a test, and not the 17 that stayed. So a defect that stays,
+  and on which the specification gives the answer, gets a test that asserts
+  this answer and is expected to fail (`XXX` before its name). It turns the
+  gate red on the day when somebody repairs the defect. The harness could do
+  this already.
+
+  2. The gate's one thread was not set by the gate, but came from the shell
+  that started it. It is now written into the build. After the suites, the
+  compiled programs with `atomic` run three times at four threads, and a
+  failure there is red. The coordinator had wanted only a report, for fear of
+  failures by chance. But a correct program never loses an update, so a failure
+  is never a false alarm.
+
+  3. After the suites the gate also runs the programs of the ladder that pass,
+  85 by then, and compares what they print with the last landed output. That
+  they still end without an error would not be enough. A rung names beforehand
+  which of them it will change.
+
+  4. The number of tests in each suite is compared with the last landed one,
+  since a test that disappears leaves the gate green.
+
+  5. The missing key was built into the harness, instead of an edit of 17
+  files.
+
+  6. What a skeptic only recommends has a field of its own in its answer, and
+  the gather, the stage that puts the rungs together, must act on it or refuse
+  it in a sentence. In both batches such recommendations had been lost. In
+  batch 1 one of them was a fault of the code generator.
+not_taken: >-
+  The new order of the agents. The reviewer replayed batch 1 with it and found
+  0.3 minutes saved. Full logs of the gate in the repository: a table of five
+  kilobytes takes their place.
+worked: >-
+  Not seen yet in a batch: the changes landed at 17:06 with a green gate, and
+  no batch had run on them. But the worker who built them had tried whether the
+  new checks can turn red. It altered a saved output, put a program back to an
+  earlier phase, took a test out of a suite and a whole suite out of the table,
+  and each was reported. A difference in a timing line alone was not, as it
+  should be. A made-up test showed that the new key can fail.
+
+  The way to the decision was hard for the curator. The reviewer's result came
+  as one page with eleven points, and the curator could not take it in. Two
+  shorter versions followed, and the answer to the second was: go, unread. The
+  coordinator noted from it how a decision is to be put: what is done, what it
+  changes, and what will be done if the curator says nothing more than yes. The
+  argument stays in the report.
+open: >-
+  The 17 known defects had no test yet. Whether a permanent check compares the
+  compiled program with the interpreter: some 120 comparisons had been made by
+  hand, and no suite does it.
+from:
+  matter: 53bd6d0e-9688.6 850e7deb-f2d7.2,4 90f0ae33-0454.1
+  wrong: 99ef8474-6ab3.1,4,5,7
+  why: 99ef8474-6ab3.1,8 a02d46b4-1f51.3
+  method: 90f0ae33-0454.2 99ef8474-6ab3.2
+  proposed: 653cbf40-4b34.7,8,9,11,12 a02d46b4-1f51.1,2,4
+  test: 73c26132-d5a8.1,2,4,5,8,9 f7b88309-9b45.21
+  done: >-
+    f7b88309-9b45.4,5,6,10,11,13,14,16 893e4b94-e79c.1 71d73dc3-5485.5
+    34534a08-84a6.2
+  not_taken: f7b88309-9b45.1,6 a02d46b4-1f51.1,2
+  worked: >-
+    c2ccafb7-b915.1 0fc13409-b629.5 d18ec6b7-2330.1,2 3d54f9d4-c24d.2,3
+    34534a08-84a6.1,2
+  open: 99ef8474-6ab3.4,6
+commits: >-
+  16448f2d64 the measurement, ff7d7a319f the attack, 24a7da4505 the decisions
+  and how to put them, a0fcf0a966 script and harness, 3cda0c60f1 the proof that
+  the new key can fail
+workers: >-
+  a08e738d3d585afa4 the measurement, a699ddf2ae89f0b62 the attack,
+  a051ee14afa3e3bfe the change of the script
+docs: >-
+  coordinator/test-discipline.md, coordinator/process-decisions-review-1.md,
+  coordinator/climb-batch-workflow.md, coordinator/climb-batch-workflow.js,
+  compile-ladder/baseline-2026-09-19/REPORT.md
+phases: 18
+kind: >-
+  tests that do not stay, decisions attacked before they are taken, a rule that
+  no brief carried

@@ -1,0 +1,99 @@
+episode: >-
+  The judge of a climb batch: the costly model Fable is called only when a
+  skeptic refuses, a worker stops or the merged tree is red; it gets its
+  reading ready-made and writes numbered steps that an Opus worker carries out;
+  every other agent is set to Opus by name, since an agent without a model
+  takes the coordinator's
+when: 2026-09-18 to 2026-09-19
+matter: >-
+  Fable is the largest model, and its share of the weekly limit runs out first.
+  On 17 September it had run out, and the whole batch ran on Opus. On the next
+  day it was there again, and the curator asked where in the workflow the
+  larger model earns its price. The curator's own idea: skeptics do well on
+  Opus, but when work goes back for a new design, a higher model should judge,
+  seldom, and without gathering the context by many calls of its own.
+wrong: >-
+  The batch script gave its agents no model. Such an agent takes the model of
+  the session that starts the workflow. On 17 September that was Opus. On the
+  18th the coordinator was about to run on Fable, and with the script as it
+  stood each worker and skeptic would have run on Fable too.
+why: >-
+  Where to put the larger model. The coordinator's reason, as its plan gives
+  it: the short-sighted decisions of the climb of 17 September had been made at
+  the moment when a worker was told that it was wrong and had to redesign under
+  pressure. So the judge comes after a refusal. A Fable agent before each
+  change was not taken. It would have cost one for every rung, whether
+  something went wrong or not.
+
+  Why the judge does not repair: a repair runs builds and tests for a long
+  time, and there the tokens pile up.
+method: >-
+  1. Three moments call the judge: a skeptic has refused a rung; a worker has
+  stopped at what it takes for a decision of the curator's; or the review or
+  the gate of the merged tree is red. While all goes well, no judge runs.
+
+  2. The script puts the worker's report and the skeptic's verdict into the
+  judge's brief. Both are structured data that the script holds already. The
+  brief names what to read beyond that, "and no more than this unless a ruling
+  needs it": the change, the reports, and the passages of the specification and
+  of the code that the two cite. No build, no test.
+
+  3. The judge says for each point which side is right, with file and line,
+  also where the skeptic is wrong. It decides between repair, dropping the
+  rung, and a question for the curator. If the specification is silent, the
+  judge may decide, and then writes that it did and what else was possible.
+
+  4. For a repair it writes numbered steps, each concrete enough to be carried
+  out without its reasoning. An Opus worker carries them out. Where a step
+  proves wrong against the source, the worker follows the source and says so. A
+  second skeptic judges the result. A second refusal drops the rung.
+
+  5. Workers, skeptics and all other stages get `model: 'opus'` in the script,
+  the name of the family and not of a version. The judge gets no model and so
+  takes the coordinator's. That is Fable while the coordinator runs on it. When
+  Fable has run out and the coordinator runs on Opus, the judge does too,
+  without a change in the script. A trial with four trivial agents had shown
+  before that the short name works.
+worked: >-
+  In the two batches of these days six rungs ran, and the judge was called
+  twice, each time after a refusal. Both times it ruled for a repair, the
+  second skeptic approved the repair, and no rung was dropped. In the repair
+  batch the judge took 15 minutes and 42 calls, 6 percent of the time, and the
+  whole round with repair and second skeptic 59 minutes. In batch 1 the judge
+  took 11 minutes.
+
+  It did more than choose a side. In the first case nine places in the code
+  could cause the crash that the skeptic had found. The judge had all 22 places
+  repaired that had the same fault, and it found a passage of the specification
+  that both sides had missed. In the second case the skeptic had traced a false
+  error to a Java function. The judge showed why the repair belongs into the
+  library's operator: the function is right to fail for one of the values, so a
+  repair there would not have been enough.
+open: >-
+  The judge sees only what a skeptic has refused. The two bad choices of the
+  first climb, rungs 3 and 7, had passed their skeptics, so the reason given
+  for the judge's place does not fit them. Whether Opus would have ruled as
+  well was not tried. The other two moments, a stop and a red merged tree, had
+  not come up yet.
+from:
+  matter: ef7cbc62-50c2.1 c0f6021a-fc07.3,4,5,8,9,10
+  wrong: a4b028d1-ba15.4
+  why: c0f6021a-fc07.7 a4b028d1-ba15.5,8
+  method: >-
+    a4b028d1-ba15.3,5,6,7 fe12b7c5-44f5.1,2,3,4,5 ccc32edc-9e50.8,9,10,12
+    41cfb4dc-a893.2,5
+  worked: >-
+    2093d155-8dbd.1,2,3,4,5 23e32a2d-a178.1 106aa291-6351.2 3b6e5bbd-0962.1,8
+  open: 7e7461d7-086a.2 c96d74f5-369e.3 a4b028d1-ba15.6,7
+commits: >-
+  aebca84cf8 the script with the judge, and in the plan the reason for it
+workers: >-
+  a7c27665c35438cab the judge of the repair batch, aacbe9dfc09c1edd0 the judge
+  of batch 1
+docs: >-
+  coordinator/repair-batch-workflow.js, coordinator/batched-climb-plan.md,
+  coordinator/repair-batch-review.md,
+  compile-ladder/repair-r1-atomic-static/JUDGE.md,
+  compile-ladder/rung-integral-ops/JUDGE.md
+phases: 16, 18
+kind: which model does what, sparing use of the costly model
