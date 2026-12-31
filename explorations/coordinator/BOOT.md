@@ -16,7 +16,7 @@
 
 ## 1. What runs (written at 08:45 UTC on 31 December; the rest of this note is of the 29th, and `HELD.md`, 2026-12-29, has all that came since)
 
-- **The accounts of episodes, workflow run `wf_b12e984c-425`:** 31 stretches, three workers each, 93 agents, about two hours. Script and briefs: `process-engineering/workbench/accounts/` (`tell.js`, args: the ids of `rounds.json`). When it ends: read the checkers' results, look at some accounts, have the accounts made a lens under `map.py`, and the timeline a view of them.
+- **The accounts of episodes are stopped** (run `wf_b12e984c-425`, not to be resumed as it was): the curator refused the form, and a sample of another one waits for his word (`workbench/accounts/README.md`).
 - **The lens on the flow of information** through the workers' sessions, a worker on `wip/flow-lens`.
 - **The lens on the batches,** a worker, `process-engineering/workbench/batches/`.
 - **The skill's way to the workbench,** a clone with the skill writer.

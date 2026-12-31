@@ -9,3 +9,5 @@
 **Running it:** `Workflow({scriptPath: ".../accounts/tell.js", args: {ids: ["09-20-decided-without-them", ...]}})`, with ids of `rounds.json`.
 
 **The trial,** on 31 December, with the two accounts `11-08-the-static-numerals` and `11-23-the-record-grew-back`: both held the curator's own words and what was not settled, where the timeline had one form for all. Its checkers had seen the account before they made their own picture, so the witness was added.
+
+**Stopped on 31 December at 08:41 UTC,** at the curator's word on the first account that he read: "it reads like gossip. Like, you are picking out most delicious sentences from the transcript to illustrate something. The point is missing." And the message IDs in the text say nothing to a reader. The coordinator had swung from a form with fixed fields to a story with none. What the workers had made until then lies in `evidence/first-form/`: the accounts, and in `returned.json` the turns, documents, commits and open ends that each named, and the witnesses' lists. "We will try to reuse what they did so far, if possible." The briefs are worked over with him first.
