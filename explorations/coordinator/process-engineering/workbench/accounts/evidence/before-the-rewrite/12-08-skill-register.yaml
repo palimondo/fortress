@@ -1,0 +1,112 @@
+episode: >-
+  Register of the skills: the plain English of October (ASD-STE100) had slipped
+  back into Claudisms by the skill updates after each batch; the skills' lint
+  now checks each new sentence
+when: 2026-12-08
+matter: >-
+  In October both project skills had been rewritten halfway to ASD-STE100, a
+  simplified technical English: short sentences, active verbs, one word for one
+  thing. The curator had felt that this changed how the coordinator talks,
+  since the skills fill its context. On 8 December, while reading changes of
+  the skills on their page, the curator found Claudisms again, as they call
+  turns of phrase that are typical of Claude and not of plain English. They
+  asked why the register had slipped, whether the week in which the Fable model
+  edited the skills had done it, and whether such phrases can be detected.
+wrong: >-
+  "No order to commit nothing." is a sentence without a verb. "Give workers the
+  planning, the reviews of plans, the implementation and the verification" has
+  nouns where verbs belong, and the curator read it as a list of what a brief
+  should hold, not as work to hand over. The plain form of the second is "Have
+  workers plan, review plans, implement, verify, explore and trace".
+
+  By the count of a worker, the text that was added to the skills had 24 marks
+  of the slip in 1,000 words in the week of the rewriting, and 34 to 53 in each
+  week from 19 October on. The average sentence had grown from 13 words to 18.
+why: >-
+  By that worker's trace it was not Fable. The text of its week had 38 marks in
+  1,000 words, that of the week before 38 and that of the week after 43, and
+  Fable had written only 4 percent of what was added since October.
+
+  Since 10 October each batch that lands updates the skills. The text of these
+  updates had 48 marks in 1,000 words. Their task, `skill-task.md` of the
+  record landing, says to change a sentence "by the fewest words that make it
+  true". So the new fact is grafted into the old sentence, in the wording of
+  the record from which it comes: 21 percent of the runs of five words in it
+  stand in the record too, against 2 to 3 percent in the text of October. That
+  the task leads to the grafting is what the worker inferred, the numbers are
+  counted. The fixes after a cold read made sentences longer still. And the
+  cold reader was asked for sentences that break "the part's register", a
+  measure that had drifted along with the text.
+
+  The coordinator's own way of talking may have another cause, the worker
+  suspected. At its start it reads parts of the record and its own notes, and
+  these have twice the marks of the skills.
+method: >-
+  1. The trace. The worker took two texts that the curator had rejected and one
+  that the curator had praised, and looked for marks that a script can count
+  and that fire on the first and not on the second. It counted them in the
+  lines that each commit had added since October, by week, and named writer and
+  model of the worst commits. That took 18 minutes.
+
+  2. The lint. A second worker built the marks into the lint that the skills
+  had already, `explorations/coordinator/tools/skills-lint.py`: a "So" at the
+  beginning, a semicolon between two clauses, more than 25 words, stacked
+  clauses, a noun with "of" where a verb would do, and a fragment without a
+  verb. It reads only sentences that are new since a commit (`--since`), since
+  the whole files would give hundreds of hits. Each mark was narrowed until the
+  praised texts gave none, and the examples stay in the script as its own test.
+  The writer of a skill change runs the lint before each commit, and the cold
+  reader after it. It blocks no commit: the writer takes each hit out, or says
+  in the report why it stays.
+
+  3. The cold reader, who reads each changed sentence with no other knowledge.
+  The same evening the curator rejected "whose report the record keeps", which
+  has none of the marks, and no script tells it from a normal sentence. The
+  coordinator offered one more pass by a small model. The curator proposed
+  instead to give the job to the cold reader. Its brief had had the job in one
+  line that named nothing to look for. It now has four kinds of break, with
+  examples that the curator had rejected and plain rewritings: a thing that
+  does what only somebody can do, as in the phrase above; a coined phrase in
+  place of a plain one; one sentence frame repeated for each item of a list;
+  and a closing line that sums up, a metaphor or a flourish.
+
+  4. A single passage. Five wordings of a bullet on commits were rejected one
+  after another. The coordinator, with some 740K tokens in its context, had
+  turned each remark of the curator into the next sentence and landed it at
+  once. The curator asked for a fresh worker. It got the rejected wordings with
+  the curator's words on each, the rule, and the praised passage as the model
+  for the register. Its version stood.
+worked: >-
+  Three tasks for the writer had asked for the register by name, those for
+  changes 97, 101 and 102 on the page of skill drafts, and the text that came
+  of them had 0 to 18 marks in 1,000 words. By the evening the curator had
+  accepted all three, the last one, the bullet on commits, in the wording of
+  the fresh worker. Over the last ten commits on the skills the lint found one
+  mark, which the next commit had already mended.
+open: >-
+  The words "by the fewest words" still stood in the task of the landing, since
+  a change of the landing needs a trial and the curator's word. Whether the
+  skills keep their register with the lint could not be seen yet on the first
+  day.
+from:
+  matter: 477c2d40-f6e5.1,2,3,4,5 84185533-59c6.1
+  wrong: e1f583b9-1e73.2 5329ad9b-670b.2 477c2d40-f6e5.3
+  why: ed5af1cd-1f90.2,3,4
+  method: >-
+    bccee647-d8f5.1 ed5af1cd-1f90.5 e5b75682-c11b.2 4eda2826-d560.1
+    8a961177-b29c.1,2,3 78d60ed2-9331.1 6fda8345-f033.1,2 470d2ca7-6cbe.1
+    d4485b68-ac5d.2 03a47434-31ae.1,2 86bbb1d3-6f90.1,2,3 0c93528b-1952.1
+    6411d734-1f64.5
+  worked: ed5af1cd-1f90.8 f20e7810-8ef9.1,2 b792eb8a-b2c5.1
+  open: 6d649c7b-87b4.1
+commits: >-
+  e57b24232e the lint, c5200714fb the cold reader's brief, aad976cb2e the
+  bullet by the fresh worker, d50118eda1 the praised passage
+workers: >-
+  a87159a3319e7c2ef the trace, a71fd4212a53fcf11 the lint, a6d67af63590ba925
+  the bullet
+docs: >-
+  reviews/register-regression-2026-12-08.md,
+  coordinator/skill-cold-read-brief.md
+phases: 85
+kind: skills and rules of work, text that its reader cannot use

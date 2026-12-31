@@ -1,0 +1,104 @@
+episode: >-
+  Pages of skill changes: items too verbose to review, whole sections quoted
+  and labels, titles and reasons that grew with each change; a rule now asks
+  for the place and the changed sentences alone
+when: 2026-12-07 to 2026-12-08
+matter: >-
+  The curator reviews the changes of the two project skills on two published
+  pages, and comments there. The page of skill drafts has the changes of the
+  coordinator's skill, those that wait for a yes and those that have landed.
+  The page of `fortress-repo` changes has those that the landing of each batch
+  makes in the worker skill. It goes on from an older page, which had grown too
+  large and was frozen. Each change is an item. It has a title, two small grey
+  labels, one on how the changed words are marked and one on the place in the
+  skill, then the text with these marks, and the reason under "Why". If a later
+  change touches a passage that the curator has not read yet, it gets no item
+  of its own. It is folded into the item that is there.
+wrong: >-
+  On 7 December the drafts quoted large sections of the skill, so that the few
+  changed sentences were lost in them. Two items only changed the way in which
+  a ledger row is cited.
+
+  The next day the curator called change 59, on the other page, extremely
+  verbose and hard to review. It had 4,150 characters. And yet the curator
+  could not tell from the changed sentences what the change was about, since
+  too little of the text around them was shown. The page of drafts opened with
+  ten paragraphs, some 9,000 characters, on what had landed.
+why: >-
+  Whole sections stood there since three instructions asked for them, two in
+  the coordinator's skill and one in the brief of the workflow that makes the
+  other page. They wanted the "new text whole" in each item.
+
+  To find what else made the items long, a worker measured 18 items of the
+  frozen page and 8 of the current one, part by part. Nothing limits the length
+  of a reason. The briefs ask for the reason of each fix that a cold read, a
+  reading by somebody who knows only the skill, has brought. They also say that
+  a change that is folded in gets its own reason beside the earlier one, and
+  nothing says that the earlier reason goes when the later change has replaced
+  its words. So a reason tells the first wording, what was wrong with it and
+  how that was found, once for each fold. The workers who make the page had
+  also added to folded items, on their own, longer titles, pointers to other
+  items, and a label that describes each fold. These parts took 640 to 1,200
+  characters in an item, against some 250 on the frozen page. As a whole, the
+  items had begun to grow on the frozen page already: those of 18 to 24
+  November were 1.5 to 2 times as long as the earlier ones.
+done: >-
+  The three instructions now ask for the place and the changed sentences alone,
+  with "..." for the rest. A change that only alters how something is cited
+  gets no item. The history at the top of the page of drafts became six lines.
+method: >-
+  The worker proposed a form for the title, the labels and the reason as well,
+  and wrote change 59 in it as a sample, with 1,250 characters in place of
+  4,150:
+
+  1. The title names the subject, and later changes leave it alone. 2. One
+  label, the same on each item, says that struck words went and underlined
+  words came in. 3. The place is the file, the section, the lines and the
+  passage. Pointers to other items go to the list of sources at the end of the
+  item. 4. A reason has at most three sentences: what was wrong, its cause, and
+  what the text says now. What a first wording or a cold read had brought goes
+  to that list too. 5. When a later change replaces the words of an earlier
+  one, the reason of the earlier one is cut to a line. 6. If a changed sentence
+  needs another one to be understood, that one is shown too, unmarked.
+
+  The coordinator put this to the curator as the rule.
+first_try: >-
+  The coordinator needed three answers to hear what was wrong with change 59.
+  The curator had asked whether it is the font, since so much is set in a code
+  font, and whether the item had grown by its folds. The coordinator answered
+  first on the font and then on what is set in it. The curator said that this
+  did not seem to be the same issue. Only then did it lay the files of the old
+  and the new page side by side, and found that the two grey labels of the
+  item, 52 and some 150 characters on the old page, had 200 and 250 on the new
+  one. And only when the curator asked it to read the earliest items did it
+  have the parts measured.
+worked: >-
+  The items of the page of drafts now showed the changed sentences alone. On 8
+  December the curator read seven of them, 97 to 103, and most remarks were on
+  the wording of the skill. None was on the form of the items.
+open: >-
+  The short form was not yet agreed, and nothing on the two pages had been
+  rewritten in it.
+from:
+  matter: a01c106f-aebd.1,3 4401af7e-3e92.2
+  wrong: >-
+    e807707a-8845.2,3 da1cbe29-ccbe.1,2 a01c106f-aebd.5,6 75120dd3-9579.5
+    2197c25a-1889.1
+  why: 92470411-a4b5.3 603d8a4f-78f5.5 43c9fecb-4445.1
+  done: 92470411-a4b5.1 3c776682-81dd.1,3 fe7bc030-3908.1
+  method: 43c9fecb-4445.1,2,3
+  first_try: >-
+    603d8a4f-78f5.1,4,6 1072966e-2a34.1 ef694631-67cb.1 4401af7e-3e92.1,2
+    75120dd3-9579.2,3
+  worked: f20e7810-8ef9.1 b792eb8a-b2c5.1
+  open: 43c9fecb-4445.2,3
+commits: >-
+  3e76915c48 the changed sentences alone, 73dcb93092 no item for a citation,
+  0926c1100a the history on the page
+workers: >-
+  a317af7d280c738db the measurement and the sample, a7ef5da146c4d4a76 the first
+  look at change 59
+phases: 82, 85
+kind: >-
+  talk with the curator, skills and rules of work, text that its reader cannot
+  use

@@ -1,0 +1,107 @@
+episode: >-
+  Container rebuilt in the middle of climb batch 38b: what agents had pushed
+  was taken over, but the merge and work held back unpushed were lost, and the
+  new machine started from a branch six hours old
+when: 2026-12-07 to 2026-12-08
+matter: >-
+  The coordinating session runs in a cloud container that the platform can
+  replace at any time. In the evening of 7 December climb batch 38b had
+  finished its four rungs, the checks of the rungs and the merge, and its gate
+  and its last review were running.
+wrong: >-
+  At 23:35 UTC the session came back on a blank machine. Lost were the run's
+  journal, without which a run cannot be resumed, the merge on the local
+  `main`, the unfinished gate and review, and all work that was committed and
+  not pushed. The run had to be launched again, and its gate and review began 3
+  hours 36 minutes later than the first time.
+
+  A report of that night put the waste at about 4.2M tokens, against 5.3M for
+  which the whole run had been priced. 2.0M of it had been spent by then. The
+  other 2.2M was an estimate for the steps that the new launch still had to
+  repeat. In the end that launch took 3.84M, 0.57M of it lost at 02:26, when
+  the new machine restarted and kept its disk.
+why: >-
+  The rebuild came from the platform, and no record says why. By the report,
+  two habits of the project made the loss larger.
+
+  While a batch is merged and tested, its merge stays on the local `main`, so
+  that no untested code goes out, and until then nothing else is pushed from
+  there either. The merge had begun at 21:25, two hours before the rebuild. A
+  worker had corrected a review document, the one on when the work on arrays
+  comes, and committed it on top of this merge, so it was not pushed either.
+  The boot note, which the coordinator reads after each compaction, and a
+  question for the review queue waited in scratch notes.
+
+  The tasks for the skill writer said "do not push". Its branch with the
+  evening's skill changes was on this machine alone.
+
+  To correct that document once more and to do the skill changes again cost
+  393K tokens. The rest was the run itself.
+
+  A third cause was found when the session came back. The platform builds a
+  container from the session's own branch, `blinded-fable`, and not from
+  `main`. The skill has one push command that moves `main` and two more
+  branches together, this one among them. That evening the coordinator had
+  pushed `main` alone, so the new machine started from the tree of about 17:30,
+  six hours old.
+done: >-
+  The coordinator followed the part of the `cloud-container` skill on a lost
+  container. It fetched `main` and ran the repository's setup script, which
+  installs the tools, builds the tree and arms the transcript backup again. It
+  built the batch's base again and launched the run with the same arguments ten
+  minutes after the rebuild. This works because each role of the batch's script
+  looks first for a pushed branch of its own and takes over what is on it.
+
+  A fresh skill writer did the lost skill changes again in four minutes. The
+  words that the curator had approved stood on the published page of skill
+  drafts, and what the cold read had found stood in the conversation. The boot
+  note got the steps for the next such case, with the full push command.
+
+  The backup of the transcripts held the run's journal up to 22:50. The
+  coordinator began to fetch it and launched without waiting for it. No case is
+  known in which a run was resumed from a copied journal.
+worked: >-
+  In the new launch the worker of each of the four rungs ran once more, and so
+  did its skeptic, the second worker who checks the rung. Each took over what
+  its earlier launch had pushed, and ran again what no log showed as finished.
+  That took 1 hour 23 minutes and 2.13M tokens, against 3 hours 52 minutes and
+  3.65M the first time. One of these skeptics found a defect that the skeptic,
+  the merge and the review of the first launch had passed. The conversation and
+  the armed check-ins, timed messages that wake the session, had survived the
+  rebuild.
+
+  While the next batch was merged on 8 December, workers pushed their reports
+  to branches of their own, and these were merged after the batch's push. So
+  only the coordinator's notes had to wait.
+
+  The count of the cost was given to a Sonnet worker first. It counted some
+  work twice, once as lost and once as done again, and an Opus worker had to
+  check it.
+open: >-
+  Both habits stayed, and no rule came of the loss on either. The very task
+  that had the skill changes done again said "do not push", and so did those of
+  the next day. During the merge on 8 December the coordinator again kept its
+  notes in a scratch file until the push.
+
+  The transcripts are saved only when a turn of the coordinator ends. At night
+  these are the check-ins, 45 minutes apart. So nothing shows what the gate and
+  the review did after 22:50.
+from:
+  matter: fd338e7d-3727.1
+  wrong: 56e54874-3e74.3 f82ff063-3f31.2,3
+  why: f82ff063-3f31.4 56ad34ec-a3f7.6,7 fd338e7d-3727.1 56e54874-3e74.5
+  done: >-
+    15939d83-4c55.2 949f8eda-73e8.1,2,3,5 a5ad45bd-dfd3.1 56e54874-3e74.2,4,6
+  worked: f82ff063-3f31.5 8e52c5df-d5b2.1 20e19bce-dd91.6 4330017b-4e8c.2
+  open: dad51bfb-4848.1
+commits: >-
+  793ed1d85f 3e76915c48 73dcb93092 the skill changes done again, a115211fe2 the
+  boot note, 55b092aa44 the review done again
+workers: >-
+  4df45f79-011c-4a5b-bb52-9ed1cffde44e the skill changes done again,
+  a7df016d1fd1847dd the first count of the cost, a723cb01ee470b57b the report
+docs: >-
+  coordinator/process-engineering/rebuild-cost-2026-12-08/REPORT.md,
+  reviews/batch-38b-review.md
+phases: 82
+kind: container and platform, climb batch, work lost

@@ -172,7 +172,7 @@
       A container was rebuilt in the middle of climb batch 38b. What agents had
       pushed was taken over in under two hours, and the new machine started
       from a branch that had not been pushed for six hours. The episode
-      12-07-container-rebuild has this.
+      evidence/before-the-rewrite/12-07-container-rebuild has this.
 09-17-one-gate-per-batch:
   2026-10-02:
     what: >-
@@ -469,7 +469,8 @@
   2026-12-08:
     what: >-
       The same trouble came again. The form with the exit code got a rule of
-      its own. The episode 12-08-push-with-an-echo has this.
+      its own. The episode evidence/before-the-rewrite/12-08-push-with-an-echo
+      has this.
     from: 1f800441-29d7.1 b2dc0a62-4a01.2,3
     commits: 6955dd6de5
 09-27-mission-briefings:
@@ -869,7 +870,7 @@
     what: >-
       The container was rebuilt again during climb batch 38b, from a branch
       that had not been pushed for six hours. The episode
-      12-07-container-rebuild has this.
+      evidence/before-the-rewrite/12-07-container-rebuild has this.
 10-08-ledger-rewrite:
   2026-10-09:
     what: >-
@@ -1036,7 +1037,8 @@
     what: >-
       PLAN had grown again, from 186K to 293K characters in five weeks, mostly
       finished work, although the landing step of October stood in the skill.
-      The episode 12-07-plan-consolidation has this.
+      The episode evidence/before-the-rewrite/12-07-plan-consolidation has
+      this.
 10-16-checker-timing:
   2026-10-20:
     what: >-
@@ -1224,8 +1226,8 @@
 11-03-plan-consolidation:
   2026-12-07:
     what: >-
-      PLAN was consolidated again. The episode 12-07-plan-consolidation has
-      this.
+      PLAN was consolidated again. The episode
+      evidence/before-the-rewrite/12-07-plan-consolidation has this.
     docs: >-
       coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md,
       coordinator/process-engineering/plan-consolidation-2026-12-07
@@ -1433,7 +1435,8 @@
   2026-12-08:
     what: >-
       A second triage found 77 of 102 items settled or stale. The episode
-      12-08-settled-questions-in-the-queue has this.
+      evidence/before-the-rewrite/12-08-settled-questions-in-the-queue has
+      this.
   2026-12-25:
     what: >-
       The queue holds its open items alone, 56 of them in 155K characters in
@@ -1713,7 +1716,8 @@
       evidence/before-the-rewrite/11-30-orientation-outgrows-budget has this.
 
       The workflow's check also got the job of keeping PLAN consolidated, and
-      fails on a finished line. The episode 12-07-plan-consolidation has this.
+      fails on a finished line. The episode
+      evidence/before-the-rewrite/12-07-plan-consolidation has this.
     commits: ed4eb8bf8b 07d09044f2 6bfd6a166a 42a8627827 1ddbaf8706
     docs: compile-ladder/climb-batch-38/record-landing/diff.md
   2026-12-25:
@@ -1759,7 +1763,7 @@
     what: >-
       The list stood at 48K characters. For what is neither a rule nor a
       question the skill still names no moment.
-12-07-clear-during-a-batch:
+12-07-reset-while-a-batch-runs:
   2026-12-25:
     what: >-
       The wrong diagnosis lives on in a test case of the coordinator's skill,
@@ -1767,7 +1771,10 @@
       left the run "listed but no longer working", and still did on 31
       December. The new text of the skill has it right: a compaction or a
       /clear leaves a workflow run going.
-    commits: 29f768694a b02f4ce441 91fccf8516
+
+      The rewritten coordinator skill keeps the rule as 'Silence ends when the
+      work needs him', and keeps the '.' as the reply at a check-in.
+    commits: 29f768694a b02f4ce441 91fccf8516, 91fccf8516
 12-07-container-rebuild:
   2026-12-26:
     what: >-
@@ -1787,14 +1794,6 @@
       PLAN's phases were restated as completion states that interleave, at the
       curator's framing of that day.
     commits: 6dc827d857
-12-07-items-on-the-skill-pages:
-  2026-12-13:
-    what: >-
-      The short form became the rule at the curator's yes: a fixed title,
-      legend and place, a reason of at most three sentences, and code font only
-      for code.
-    commits: 0fbc0e06f1 372e0c85bd e5648d01e9
-12-07-plan-consolidation:
   2026-12-18:
     what: >-
       PLAN was consolidated again at a rule of the curator of 05:21 UTC, from
@@ -1805,18 +1804,36 @@
       PLAN stood at 296K characters again, after 167K on 10 December, 186K on
       the 16th and 286K on the 20th, although each landing's check fails on
       finished lines. Why was not looked into.
-12-07-quiet-while-work-waits:
-  2026-12-25:
+12-07-items-on-the-skill-pages:
+  2026-12-13:
     what: >-
-      The rewritten coordinator skill keeps the rule as 'Silence ends when the
-      work needs him', and keeps the '.' as the reply at a check-in.
-    commits: 91fccf8516
-12-08-boot-note-turns-an-order:
+      The short form became the rule at the curator's yes: a fixed title,
+      legend and place, a reason of at most three sentences, and code font only
+      for code.
+    commits: 0fbc0e06f1 372e0c85bd e5648d01e9
+12-08-landed-defaults:
+  2026-12-16:
+    what: >-
+      Settled questions went to the curator again. The episode
+      12-16-questions-the-sources-settle has this.
   2026-12-25:
     what: >-
       The coordinator's skill now says to put a decision that has landed as
       what it is, taken, by whom, and open to the curator's objection.
+
+      The sentence on ways 'that the record does not settle' still stands in
+      the rewritten coordinator skill, now followed by the order to settle such
+      a question by evidence, have the answer reviewed, and tell the curator
+      the result in one line.
     commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      The worker skill now says to build a decision "as far as its words reach,
+      no further and no less. What it does not say is not decided". Read alone,
+      this pulls against the test of 8 December, by which a case that the words
+      do not name is first settled from the other sources. A cold reader met
+      the two side by side and could not tell which one a worker follows.
+    commits: 56a1c1221a
 12-08-numerals-row-by-row:
   2026-12-31:
     what: >-
@@ -1839,26 +1856,6 @@
       these are, and that a sentence wrongly put into the curator's mouth can
       lie in half a sentence.
     commits: 91fccf8516
-12-08-settled-questions-in-the-queue:
-  2026-12-16:
-    what: >-
-      Settled questions went to the curator again. The episode
-      12-16-questions-the-sources-settle has this.
-  2026-12-25:
-    what: >-
-      The sentence on ways 'that the record does not settle' still stands in
-      the rewritten coordinator skill, now followed by the order to settle such
-      a question by evidence, have the answer reviewed, and tell the curator
-      the result in one line.
-    commits: 91fccf8516
-  2026-12-31:
-    what: >-
-      The worker skill now says to build a decision "as far as its words reach,
-      no further and no less. What it does not say is not decided". Read alone,
-      this pulls against the test of 8 December, by which a case that the words
-      do not name is first settled from the other sources. A cold reader met
-      the two side by side and could not tell which one a worker follows.
-    commits: 56a1c1221a
 12-08-skill-register:
   2026-12-31:
     what: >-

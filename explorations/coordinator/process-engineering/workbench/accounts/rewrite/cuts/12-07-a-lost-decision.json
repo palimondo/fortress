@@ -1,0 +1,166 @@
+{
+ "pieces": {
+  "12-07-quiet-while-work-waits": {
+   "a": "7 December: what the coordinator tells the curator while a batch runs and when it has landed, and how far a go for a batch reaches",
+   "b": "the morning of 8 December: what the coordinator's summary after a compaction says about a running batch"
+  }
+ },
+ "groups": [
+  {
+   "name": "12-07-container-rebuild",
+   "topic": "the rebuild of the cloud container in the night to 8 December, during climb batch 38b, and the count of what it cost",
+   "from": "2026-12-07",
+   "to": "2026-12-08",
+   "phases": [
+    82
+   ],
+   "files": [
+    "12-07-container-rebuild"
+   ]
+  },
+  {
+   "name": "12-07-decision-missing-from-plan",
+   "topic": "PLAN, the project's working plan: what comes next on the way to microGPT, what stands in PLAN's phases, and how the landing of a batch and the planning of climb batch 39 use it",
+   "from": "2026-12-07",
+   "to": "2026-12-08",
+   "phases": [
+    73,
+    83,
+    84,
+    85
+   ],
+   "files": [
+    "12-07-decision-missing-from-plan",
+    "12-07-plan-consolidation"
+   ],
+   "why": "Your question on the roadmap and your question on the old work in PLAN came within two minutes of each other, and one worker then did both that evening: it moved the finished work out and wrote the phases anew in the order that you had decided."
+  },
+  {
+   "name": "12-07-items-on-the-skill-pages",
+   "topic": "the two pages on which the curator reviews the changes of the skills, and the form of an item on them",
+   "from": "2026-12-07",
+   "to": "2026-12-08",
+   "phases": [
+    82,
+    85
+   ],
+   "files": [
+    "12-07-items-on-the-skill-pages"
+   ],
+   "why": "It stays apart from the talk on the language of the skills, though you read the same pages on the same evening: this one is about how a change is shown, with an inquiry of its own, and neither led to the other."
+  },
+  {
+   "name": "12-07-reset-while-a-batch-runs",
+   "topic": "climb batch 38 and its runs, seen from the chat: what the coordinator tells the curator while a run goes on and when it has landed, and what a /compact or a /clear means for a run",
+   "from": "2026-12-07",
+   "to": "2026-12-08",
+   "phases": [
+    82
+   ],
+   "files": [
+    "12-07-quiet-while-work-waits/a",
+    "12-07-clear-during-a-batch"
+   ],
+   "why": "Your question why nothing was running led within ten minutes to your remark that you had not known whether a reset was safe, and from there to the /clear that you tried while the batch ran."
+  },
+  {
+   "name": "12-08-landed-defaults",
+   "topic": "review-queue items 636 to 638, which climb batch 38b had landed, how they were presented to the curator after the compaction of that morning, and the review queue as a whole",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    84,
+    85
+   ],
+   "files": [
+    "12-08-boot-note-turns-an-order",
+    "12-08-settled-questions-in-the-queue",
+    "12-07-quiet-while-work-waits/b"
+   ],
+   "why": "You wanted to hear what had landed on three points, the second of them led to your question why so plain a case had been left open, and that led within the hour to the triage of the whole queue; the summary that left out the running batch came up in the same half hour, and the coordinator named it as the same pattern."
+  },
+  {
+   "name": "12-08-numerals-row-by-row",
+   "topic": "numerals, the numbers written in a program, and the type that they take from their place, under the interpreter and on the compiled path",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    84
+   ],
+   "files": [
+    "12-08-numerals-row-by-row"
+   ],
+   "why": "It came out of the second of the three landed points, but from your question on it became a piece of work on the language itself, with an audit of 215 cases that would not fit beside the review queue in one account."
+  },
+  {
+   "name": "12-08-provenance-in-positions",
+   "topic": "the entries of POSITIONS, the curator's decisions, and what an entry says about how its decision came about",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    84
+   ],
+   "files": [
+    "12-08-provenance-in-positions"
+   ],
+   "why": "It began with one sentence that the coordinator had written down during the talk on the landed points, but it is about how your decisions are worded, and it was opened and closed within some minutes of its own."
+  },
+  {
+   "name": "12-08-push-with-an-echo",
+   "topic": "the command with which workers and the coordinator push `main`, the permission check, and what the skill says about the command",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    84
+   ],
+   "files": [
+    "12-08-push-with-an-echo"
+   ]
+  },
+  {
+   "name": "12-08-report-file-refusal",
+   "topic": "the reports of workers: who writes them into a file, with which tool, and who commits them",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    85
+   ],
+   "files": [
+    "12-08-report-file-refusal"
+   ]
+  },
+  {
+   "name": "12-08-skill-register",
+   "topic": "the language in which the two project skills are written, from the curator's reading of changes 97 to 103 on",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    85
+   ],
+   "files": [
+    "12-08-skill-register"
+   ]
+  },
+  {
+   "name": "12-08-stale-rows-and-walls",
+   "topic": "two points that a probe looked into before climb batch 39 was planned, ledger row R-1323 and the two generic `^T` declarations of the compiled ladder, and how each had come into the record",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "phases": [
+    84,
+    85
+   ],
+   "files": [
+    "12-08-stale-rows-and-walls"
+   ]
+  }
+ ],
+ "beside": [
+  "11-24-workers-commit-reports, in its piece of 30 November on refused pushes, holds the talk on the push command that a scout looked up again in 12-08-push-with-an-echo; eight days lie between them.",
+  "11-24-workers-commit-reports, in its piece of 24 November, holds the rule that a worker commits its own report, which the rule of 8 December in 12-08-report-file-refusal contradicted.",
+  "12-04-changes-page-too-large tells how the older page of changes was frozen and a new one begun, the two pages that are compared in 12-07-items-on-the-skill-pages.",
+  "11-29-small-fixes-by-size tells of climb batch 37 and the talk of 30 November on what comes after it, which 12-07-decision-missing-from-plan looks back on as one of the chances that were missed.",
+  "12-26-push-ban tells of the ban on pushing while a batch is merged and tested, which had made the loss in 12-07-container-rebuild larger; more than two weeks lie between them.",
+  "12-16-questions-the-sources-settle takes up again, eight days later, the matter of 12-08-landed-defaults, questions put to the curator that are settled already."
+ ]
+}

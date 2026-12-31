@@ -1,0 +1,85 @@
+episode: >-
+  Numerals, the numbers written in a program, repaired one ledger row at a
+  time: an audit of every kind of expression on both paths, 215 cases, found
+  that one mechanism in each would close most of the wrong ones
+when: 2026-12-08
+matter: >-
+  In revived Fortress a number written in a program takes its type from the
+  place where it stands. The curator had decided this rule on 8 November. A
+  month later the curator met it broken in `[k 2 3]`, an array written out at a
+  declared array type with a variable beside its numbers. The curator asked
+  whether this has to be designed once for all combinations, why so elemental a
+  part still has so many gaps, and whether this is the shortsightedness of
+  agents who work without human supervision.
+wrong: >-
+  Each kind of expression had been repaired only when a rung met it, one ledger
+  row at a time: tuples, lists of arguments, the branches of an `if`, arrays.
+  The coordinator had just planned the next rung in the same way, for three
+  rows.
+why: >-
+  By the audit, neither path has one rule. The checker of the compiled path
+  gives each number a type by its own digits first, also where a declared type
+  is known, and converts it to the declared type afterwards. It makes this
+  conversion only in the kinds of expression on a fixed list in its code, to
+  which five commits had each added one. The interpreter converts a number only
+  where its value arrives at a declared type, so it cannot see a branch that
+  did not run. The specification names the places one by one as well. So each
+  kind of expression that is on none of these lists is a new gap.
+
+  By the coordinator's account the way of working had fed this. A batch is made
+  to close rows, each rung repaired the rows of its brief, and nobody had
+  looked at all of them together and asked for the one repair behind them.
+method: >-
+  One Opus worker was told to make a table of all cases and to repair nothing.
+  The table has each kind of expression with a declared type and without one,
+  and for each a small program, which was run under the interpreter and through
+  the compiled checker, and compiled where that works. The brief listed the
+  kinds and asked for any other that the specification or the checker's code
+  shows.
+
+  For each case the worker wrote what each path gives and what the rule gives.
+  Where the words of the rule do not name the case, it applied what the rule is
+  meant to do. Each wrong case got the ledger row that holds it, or a draft of
+  one. Then it had to say from the code why the cases are wrong, whether one
+  mechanism in each path would close them together, and what that costs in
+  rungs against the repairs row by row. It took 50 minutes and 0.58M tokens.
+worked: >-
+  Of the 215 cases the interpreter had 44 wrong and the compiled path 57: in 45
+  the checker, in 12 more the compiled program. 32 of these 101 wrong cases
+  stood in no ledger row. One of them silently lost a minus sign: `q: QQ =
+  -0.5` compiled to 1/2. The audit also found that the command `fortress
+  typecheck` leaves out a step that `fortress compile` takes, the computing of
+  expressions that consist of numbers alone, such as `-0.5`, and so refuses
+  programs that the other accepts. A ledger row and an entry of FACTS were
+  wrong because of this.
+
+  Passing the declared type down to every place that gives a result would close
+  39 of the checker's 45 cases and 30 of the interpreter's 44. That is a rung
+  for each path, and a third takes the small faults, against the one rung that
+  had been planned. The planned one would have left 14 cases of the checker and
+  41 of the interpreter open. The three went into the plan of climb batch 39.
+  Of the 12 compiled programs that went wrong, they close two for certain,
+  those with the lost minus sign. Nine are faults of the code generator, left
+  to other work on it, and the cause of the twelfth was not traced.
+
+  In two cases the words of the rule and what it is meant to do lead to
+  different answers: `q: QQ = idg(0.5)`, where `idg` is a generic function that
+  returns its argument, and `1 typed RR64`. The coordinator settled both by
+  what the rule is meant to do, so the type that is written there decides, and
+  told the curator so.
+open: >-
+  Nothing was built yet. Nine wrong cases of the interpreter cannot be closed
+  by its rung, since their answer depends on a branch that did not run. They
+  wait until the interpreter runs the checker first. No rule came of the audit
+  that says how many rows of one kind call for such a table.
+from:
+  matter: 6b165ccf-e07f.1,2,3 fe57bed7-0fa1.2
+  wrong: 7585eff4-ef95.2 fe57bed7-0fa1.7
+  why: 725217b4-c337.3 7585eff4-ef95.2,3
+  method: 7585eff4-ef95.4
+  worked: 725217b4-c337.2,4,5,6,7,8 64f6e4c4-804a.1
+commits: acc43285f3 the three rungs into PLAN's list for batch 39
+workers: ab0281cf88c98b672 the audit
+docs: reviews/numeral-places-audit-2026-12-08.md
+phases: 84
+kind: Fortress itself, gap ledger, wrong measure for the goal

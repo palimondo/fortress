@@ -1,0 +1,92 @@
+episode: >-
+  Refused push, `; echo rc=$?`: a worker added this to the one push command
+  that the settings allow word for word; the skill, which had taught such
+  additions, now says to run it exactly as written
+when: 2026-12-08
+matter: >-
+  The sessions run in Claude Code's auto mode, in which a second model, the
+  permission check, judges each call and can refuse it. A call that matches an
+  allow rule in the repository's settings word for word is not judged. The
+  skill has one push command, `git push --atomic origin main
+  main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, which moves `main`
+  and its two copies together. The settings have had an allow rule for this
+  command since 30 November.
+wrong: >-
+  At 12:27 the push of a worker was refused. The worker had put `; echo rc=$?`
+  behind the command, so the rule did not match. By the skill, a worker whose
+  push is refused pushes nothing more and reports it, and so it did. Two more
+  commits had to wait on the machine behind its own, and the coordinator asked
+  the curator for a permission that had been given long before. The curator
+  remembered that this very addition had been talked about, and had to insist
+  that it be looked up.
+why: >-
+  A Sonnet scout found the talk of 30 November in the backup of the
+  transcripts. Of seven workers whose pushes had been read that day, five had
+  added the echo. The curator had said to check that the skill gives workers
+  the command in the form that is allowed, and, if they need the exit code, to
+  allow that form as well. The coordinator answered that they do not need it.
+  It held one sentence of the skill to be what made them add the echo, that a
+  refused push shows a non-zero exit, and the curator had it struck. Nobody
+  watched whether that ended the echo. Two reminders, to tell the curator if a
+  push is refused again and to change rule and command only together, stood in
+  the boot note and the held list, the coordinator's notes on what is still to
+  be done, and dropped out of both.
+
+  On 8 December a cold reader of the new wording, somebody who knew only the
+  skill, found what nobody had looked for. The skill tells workers to begin
+  every Bash call with setup lines, and named no exception for the push. Other
+  passages teach the echo of a status. And the Bash tool shows an exit code
+  only when a command fails. Whoever expects one after a push that went through
+  sees nothing, and adds the echo to see something.
+done: >-
+  The skill's wording changed three times in three hours. The first plan was a
+  sentence that forbids anything before or after the command. When the scout
+  had found the curator's words of 30 November, the form with the echo got an
+  allow rule of its own, and a draft of the skill took it over, and so did the
+  workflows of the climb batch and of the record landing. The curator disliked
+  that form, wanted a wording that tells a worker why nothing has to be added,
+  and wanted to hear no more of the matter. So the bare command came back, with
+  the sentence that the Bash tool reports the exit code. The rule for the form
+  with the echo stayed, so that a worker who adds it all the same is not
+  refused.
+
+  The cold reader then said that this gives two facts and no instruction, and
+  that a worker would probably still add something. The wording that landed
+  tells the worker to run the command exactly as written, as a Bash call of its
+  own, which the settings allow. It adds that the call runs in the tree in
+  which the session started, so that no setup line is needed before it, and
+  that the Bash tool shows an exit code only for a command that fails.
+
+  The coordinator had itself pushed with three commands in place of the one, as
+  the workflow did that updates the record after a batch. Both use the one
+  command since.
+worked: >-
+  At least three workers pushed `main` with the command later that day, and all
+  got through. The curator approved the final wording.
+open: >-
+  Whether the echo was the only cause of the refusal at 12:27. Since the
+  container had been rebuilt in the night, sessions had warned at their start
+  that they ignore the allow rules, because the folder was not marked as
+  trusted. The mark was set that morning, but the running session had started
+  before. Whether it obeyed the rules was to be looked up after its next
+  restart, and no answer is in the talk of these days.
+from:
+  matter: 74ce0a7e-9e65.1 74655142-64c9.1
+  wrong: 262053c2-82bc.3,4 121047e2-f598.6 74655142-64c9.1 f2851817-ddaa.1,2,3
+  why: f3a78cad-e80b.6,7
+  done: >-
+    74655142-64c9.3 1f800441-29d7.1 72b82f17-f465.1,3 1745dab7-c99e.2,4,5,6
+    b2dc0a62-4a01.3,4,6 4ca6b0fb-fce4.2 f4542048-8943.2 e023da99-02f4.1,2
+    a8028e51-f36d.1
+  worked: 946a81d1-4830.1
+  open: 74655142-64c9.2,5 108a061d-1ff8.2 72b82f17-f465.7
+commits: >-
+  6955dd6de5 the longer form allowed, 5ad9395608 ad77bca4fd 1a1e156748 the
+  three wordings of the skill, dbb28bae01 5c43ceba3b the workflows
+workers: >-
+  a72c472a2fc1767e1 the refused push, a136e2c915322b9e5 the scout,
+  add0f02352fbbcf18 the cold reader, aa44b68ce993fdae5 a71fd4212a53fcf11
+  a93feb34ce7e2175c pushes that went through
+docs: coordinator/process-engineering/push-refusals-2026-11-30.md
+phases: 84
+kind: container and platform, on file and not used

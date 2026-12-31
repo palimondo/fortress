@@ -1,0 +1,159 @@
+episode: >-
+  Review queue: three landed defaults were prepared as questions when the
+  curator wanted to be told of them; one was obvious, and a triage then cleared
+  77 of the 102 that waited
+when: 2026-12-08
+matter: >-
+  The review queue holds the questions that wait for the curator's word. While
+  one waits, a batch builds a default. Climb batch 38b landed in the night to 8
+  December, and its message named three such defaults, items 636 to 638, each
+  as a question and without what had been built. The curator asked for a
+  compaction, "and then review landed defaults 636-638, one-by-one".
+
+  Item 637 asked whether the numbers in `g: RR64[3] = [0 1 3]` are of type
+  `RR64`. The compiled checker refused this program, and the interpreter ran
+  it.
+course: >-
+  Before the compaction the coordinator wrote the boot note, which it reads
+  first afterwards. It quoted the curator's words at the head. In the list of
+  what to do it wrote "Run the ask's probes and archaeology first", its skill's
+  procedure for a question which the curator is to decide. After the compaction
+  it followed the list and not the quoted words, and started three workers to
+  prepare the questions. They cost 1.1M tokens.
+
+  It also left the running batch out of its summary for the curator, since the
+  skill said so. The curator read only that the next batch waited for a go, and
+  had the rule changed at once.
+
+  Twenty minutes after the compaction the curator put the main error right: the
+  three were not to be reviewed "as open decisions before next climb, but
+  learning of what landed". The coordinator corrected the note and told 636 as
+  something built: what landed, a small program that shows it, why it was built
+  so, what it means in the tree, and that it stands unless the curator reverses
+  it.
+
+  Item 637 ended in a request to agree, so it was a question again. For 638 the
+  coordinator pointed back to a message from before the correction. The curator
+  asked whether the correction changes nothing about how to present it. Then
+  the coordinator told both anew and together, since one rule decides them: a
+  number takes the type that its place expects, and only where no type is
+  expected a default.
+
+  The curator called the answer to 637 the only rational one, since the
+  declared type gives it. The coordinator had said that no text settles it,
+  which it had taken over from the batch without a look.
+
+  It then followed the question back. The entry in POSITIONS had never held the
+  condition "no expected type", which the specification has, and workers read
+  the entry. A review had filed the case as the curator's to decide, and the
+  planner of batch 38 left it open. Fable, the largest model, which checked the
+  plan, looked for questions that the plan did not name. This one was named, so
+  it passed. The batch's workers and the review after it carried it on. Each
+  checked whether the question was described rightly, and none whether it was
+  one.
+
+  The curator said that obvious errors which the review of a landing finds are
+  covered by the standing go, and enter the next batch. This now stands in
+  P-180.
+
+  The curator also remarked that neglecting the review queue seemed to have a
+  serious cost. The coordinator answered that most of it comes from what is put
+  into the queue. With the curator's yes it had all 102 items sorted.
+triage: >-
+  The test: an item is open only where two defensible answers remain after the
+  team's texts, the library as the team wrote it, the curator's decisions, the
+  design's intent and plain sense.
+
+  Three Sonnet scouts each took a third of the queue. In four minutes they gave
+  every item one line with a verdict and its source: settled and landed right,
+  settled and landed wrong, stale, open with both answers named, or unsure.
+
+  An Opus judge then judged all 102 again, in 22 minutes. Its brief told the
+  case of 637, called the scouts' verdicts leads and not findings, and said
+  that "calling a settled thing open is the failure the curator is fixing". An
+  answer that would bend a decision of the curator's was to go to the curator
+  as an ask, and never into a batch as a repair.
+
+  All four only read and ran no program. Together they took 0.8M tokens.
+
+  33 items were settled with a wrong default in the tree, 41 had landed right,
+  and 3 were stale. 14 were asks, and 11 were open questions.
+spread: >-
+  The review of batch 38c, which landed that morning, found that all five items
+  which the last two runs had sent to the curator failed the test.
+
+  It also saw where such questions come from anew. FACTS and the gap ledger
+  hold sentences such as "which the curator has not decided", and each sends
+  the point on to every worker whose brief cites the entry. One worker found 63
+  of them. 44 were settled by the test, and another worker rewrote the entries
+  so that they state the rule. Only 6 were open, and all were in the queue
+  already.
+
+  The script of the climb batches now states the test in the part that every
+  role reads. Each item sent on opens with its kind: a fork, where two answers
+  remain; an ask; a settled fix, with what settles it; or a question of the
+  record's own form, which is the coordinator's. Only forks and asks go to the
+  curator. The planner applies the test to its own plan.
+outcome: >-
+  Item 636 stands, by the team's own code of 2012. Items 637 and 638 are
+  recorded as faults, one of the compiled checker and one of the interpreter.
+  The curator's decision now holds the missing condition.
+
+  The queue went from 102 open items to 24. Climb batch 39 was planned to
+  repair the two faults and most of the wrong defaults. Of the few left out,
+  one shows that a settled answer is not yet a repair that can be built: the
+  specification says that an `atomic` block holds against every write from
+  outside it, but how to build that needs a design, and it would cost microGPT
+  speed.
+open: >-
+  The coordinator's skill still told it to send the curator what the record
+  does not settle. The coordinator guessed that this was the root, since agents
+  read it literally and every gap in the text becomes a question. New words for
+  it needed the curator's yes, and none had been proposed.
+
+  That a landed default is told as something built stood in the boot note and
+  in no skill.
+
+  The first batch with the test in its briefs started at 23:04, so nothing had
+  shown yet whether it works.
+from:
+  matter: >-
+    b2b2d457-3a40.1,6,7,8 ff03a45f-30d8.1,2 da61a3ad-de28.1 7304f933-233c.3
+  course: >-
+    7bab72a6-9a26.2,3 70ce46d7-6c14.1,2,3,4,5 2bcf878b-ecd3.1 68a10434-3263.1,3
+    108a061d-1ff8.7,8 946e23c9-2e59.1,3 5c570b74-04a8.1 941314d9-8639.1,2,3
+    cb636d1e-f498.2,3,4,5,6,7,8,10,11 8b894f32-aadf.1 da61a3ad-de28.1,2,3
+    1d9b3fc6-0161.1,5 8f075ae0-1cea.1 7c24975b-a2ef.1,2 a508e637-5730.1,2
+    7304f933-233c.1,2,3 8fbf52db-7adc.1 3d8e78b9-abb8.1,2 e95b41cd-7882.1,2
+    15b4e13c-4fb8.2 29338b62-9f5d.3,4,5 3219f792-a198.1 0ea5d32f-8672.1,2,3
+    3259407e-b79d.2,3 e0c4d167-507a.1 b02dc210-c248.1 1657e14b-b0c5.1,2
+    55852357-508f.1
+  triage: d124502b-5de7.1,4 20e19bce-dd91.1,2,3,4,5
+  spread: >-
+    d3cab338-fc35.5,7 e60fda77-acb3.1 79a4676f-99da.1,3 b396096c-f098.1
+    5f451731-0f8c.1,2,3,4 b1fc873a-abb9.2 262053c2-82bc.1,2
+  outcome: >-
+    fb268b12-309b.1,5,6 fe57bed7-0fa1.3,4 29338b62-9f5d.4 de19d086-e270.1,2
+    64f6e4c4-804a.1,2
+  open: 32007f35-2bce.5 e60fda77-acb3.4 100c38ef-2749.1
+commits: >-
+  c6d69a9f90 the boot note as first written, f10c8d2222 its frame corrected,
+  fc8f639476 cc4ccf7a97 the running batch in the summary, cd0cbc25bf the
+  condition in the decision, 7514cd1961 the two faults recorded, 5fd44d1779 the
+  standing go in P-180, 2d55e73fc0 the triage, a24c0dc628 the queue after it,
+  afa2775d4c the sentences rewritten, 1edad3218a the test in the batch script,
+  128c920a08 batch 39 with the fixes
+workers: >-
+  adae07ebdf2c11a59 a9f2714df6d697cbd the histories, a050446766f4ac323 the test
+  programs, a50b5c51591f9c560 ae2134739c3427d09 a97ee1304b65d8ebb the scouts,
+  ae5353d963c61acef the judge, abfc943b934cdd3ae the search for the sentences,
+  aa44b68ce993fdae5 their rewriting, a72c472a2fc1767e1 the batch script
+docs: >-
+  reviews/review-queue-triage-2026-12-08.md,
+  reviews/open-markers-sweep-2026-12-08.md, reviews/batch-38c-review.md,
+  reviews/bodiless-export-636-archaeology-2026-12-08.md,
+  reviews/numeral-places-637-638-archaeology-2026-12-08.md
+phases: 84, 85
+kind: >-
+  questions and decisions of the curator, boot and context, the curator's word
+  lost or bent, rule followed by its letter

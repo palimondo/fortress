@@ -1,66 +1,114 @@
 episode: >-
   POSITIONS, provenance in the curator's decisions: clauses on how a decision
-  came about were cut from ten entries, found by one short scan in place of a
-  rewriting of all 108
+  came about were cut from ten entries; two that marked a wording as the
+  coordinator's proposal were cut too, and put back
 when: 2026-12-08
 matter: >-
-  An entry of POSITIONS states what the curator decided, why and where it
-  holds. How it came about belongs in the history file. In a decision that the
-  coordinator had written down that morning, the curator found the
-  half-sentence "as R-1151's and R-1296's numerals did after climb batch 38b",
-  and asked what anybody who reads the decision again should do with it. The
-  curator then had the other entries checked for the like.
-wrong: >-
-  The clause broke a rule that the coordinator had read at its start. By its
-  own account it wrote one entry after the other in a hurry and put the case
-  that had prompted the decision into its rule. It left out a step that the
-  same part of the skill gives: for each sentence that is added, say which
-  question of a reader it answers, and take it out if there is none.
-first_try: >-
-  The coordinator set an Opus worker to rewrite all 108 entries in a worktree.
-  The curator asked whether that was worth it, since the record had been
-  consolidated under these rules only days before, and whether a scan would not
-  be enough. The worker was stopped after three minutes and had changed
-  nothing.
-method: >-
-  A Sonnet scout read the file and edited nothing. Its brief said what an entry
-  is to hold, gave the clause above as an example, and asked for each clause
-  that says only when, by whom, in which batch or on whose recommendation, or
-  how the decision came about, and that no reader would act on. It also said
-  what is no provenance: the reason of a decision, a pointer that a reader
-  follows, a clause on how decisions are made. The scout was to quote each
-  clause with a few words on why no reader acts on it, and to keep apart those
-  of which it was unsure. That took less than a minute and 110K tokens. It
-  listed 6 clear cases and 10 doubtful ones. The coordinator judged them, cut
-  the 6 and 5 of the doubtful ones itself, and kept 5. The history file has the
-  old text of each.
-done: >-
-  The curator asked at once whether some provenance is not warranted, and what
-  the instructions say. By them, the words that say whose decision something is
-  stay in the entry. When the curator answers a long proposal with a short yes,
-  the yes takes on the gist and not each sentence, so what the coordinator had
-  proposed stays marked as its own. Two of the cuts had taken such words: "the
-  coordinator's proposal, to which the curator answered 'OK'", and "The curator
-  took it on the coordinator's recommendation". Both were put back within the
-  minute.
+  POSITIONS holds the curator's decisions, each under a number. Coordinators
+  and workers decide by these entries where the curator is not asked. How a
+  decision came about belongs in POSITIONS-history, the file beside it.
 
-  The scout had listed both as clear cases, since its brief named "on whose
-  recommendation" among the things to cut. The coordinator had written the
-  brief so, and had itself told the curator before the scan that it expected
-  both to be found.
-worked: >-
-  Ten entries lost such a clause for good: the one in which the curator had
-  found it, and nine of the eleven that were cut after the scan.
+  That morning the curator had allowed obvious errors that a landing's review
+  finds to be repaired in the next batch without a go of their own. The
+  coordinator added this to P-180, an older decision on repairing defects as
+  the work goes, and closed the sentence with the case at hand: "as R-1151's
+  and R-1296's numerals did after climb batch 38b". Shortly after, the curator
+  asked where another change to a decision stood. The coordinator answered
+  that, and also quoted the exact new words of the morning's other changes. So
+  the curator came upon the clause, and asked what anybody who reads the
+  decision again is expected to do with it. It could go to the history. In
+  POSITIONS it only cost tokens.
+course: >-
+  The coordinator cut the clause, and the curator had the other decisions
+  checked for the like. The coordinator set an Opus worker on all 108, on a
+  branch of its own. It was to move each clause to the history that nobody
+  would act on, and to leave all other wording as it was.
+
+  The curator asked whether the clause had been in line with the skills, and
+  why it was written so. It had not been. `record.md`, the part of the
+  coordinator skill on the record, already said that an entry states the
+  present, and that a date or a batch is history. The coordinator had read it
+  at its start. By its own account it was making a quick run of edits and tied
+  the rule to the case in front of it. It left out a step that the same part
+  asks for: to name for each added sentence the question of a reader that keeps
+  it, and to remove the sentence if there is none.
+
+  The curator then doubted the size of the check. As the curator remembered it,
+  these rules had been in place when the record was last consolidated, so maybe
+  a Sonnet scout that only looks for such clauses would do. The Opus worker was
+  stopped after three minutes, before it had changed anything. The scout read
+  the file in 36 seconds and named 6 clear clauses, and 10 entries with a
+  doubtful one. The coordinator judged them itself, and cut the 6 and 5 of the
+  doubtful ones.
+
+  While it did so, the curator wrote that some provenance is warranted, and
+  asked what the instructions say, so as not to invent a new process or
+  contradict an earlier word. Only now did the coordinator search the rules for
+  what has to stay, and it found two of its cuts wrong. In P-182 it had removed
+  that the way of a repair is "the coordinator's proposal, to which the curator
+  answered 'OK'", a mark that it had put there on purpose the day before. In
+  P-98 it had removed "The curator took it on the coordinator's
+  recommendation". Both went back in within a minute.
+
+  The scan had not failed here. Its brief, like that of the Opus worker, listed
+  "on whose recommendation" among the provenance to be found. So the scout
+  named both as clear cases, and its list of doubts could not help. The
+  coordinator had even told the curator beforehand that it expected both to be
+  found.
+method: >-
+  How a decision came about goes to the history, and the words that say whose
+  wording it is stay in the entry, since they tell a reader how far the text
+  binds. This exception belongs in the brief of a scan that looks for things to
+  cut, so what has to stay is looked up before the brief is written.
+
+  The exception was on file. `record.md` said that the few words on whose
+  decision a choice is may stay. A hook, `curator-words-reminder.sh`, showed
+  the coordinator a text after it had written to the decisions: a short yes of
+  the curator to a long message accepts its gist and not each clause, and what
+  the coordinator proposed and the curator did not take up in their own words
+  is marked as the coordinator's. This text had come three times in the quarter
+  of an hour before the scout's brief was written, and again right after the
+  eleven cuts. The coordinator went back to it only at the curator's question.
+
+  What went was a batch or a merge that dated something, an earlier leaning of
+  the curator, a plan that had been rejected, what a change had once done to a
+  count of errors, and a sentence on status. Where the story carried something
+  that still held, it was put as the present state. P-71 had told of a faulty
+  test in a multiplication and its repair, and now says only when the
+  multiplication raises an overflow.
+
+  Five doubtful clauses stayed, and they show the limit. P-46 says that its
+  rule is in the words of a review and not the curator's. In P-175 the account
+  of the past is the reason for the decision. In P-79 a past change is the
+  example that shows the rule. P-169 and P-170 point to the place where their
+  design is described.
+outcome: >-
+  Ten entries lost provenance for good: P-180 before the scan, and nine of the
+  eleven that were cut after it. The history holds the old text of each. When
+  the landing of climb batch 38c corrected P-182 three hours later, it kept the
+  mark of the proposal on purpose.
+open: >-
+  The curator did not answer the account of what was put back. No skill was
+  changed on this point that day. What a short yes leaves marked as a proposal
+  stood only in the hook, and the hook skips workers. So a worker who was sent
+  through the decisions could learn it only from the brief.
 from:
-  matter: 13011933-5d54.1,2 74ae6846-8b58.1
-  wrong: 97499b5e-b4a4.1 aa710656-1981.1,2,3
-  first_try: f799b37f-997d.1 f13eabd7-f5f0.1,2,3,4 3208d2ce-5b9f.1,2
-  method: 3208d2ce-5b9f.3,4 5e212281-2277.1,2
-  done: fede24b5-a148.1,3 211f2fc0-d0c4.1,2,3,4
-  worked: 5e212281-2277.1 97499b5e-b4a4.1
+  matter: >-
+    3259407e-b79d.2,3 e0c4d167-507a.1 794af5d7-4a22.1 6856fe29-0faf.1
+    13011933-5d54.1,2
+  course: >-
+    97499b5e-b4a4.1,3 74ae6846-8b58.1 f799b37f-997d.2 d79d0c81-26f9.1,2
+    aa710656-1981.1,2,3 f13eabd7-f5f0.1,2,3,4 3208d2ce-5b9f.2,5 5e212281-2277.1
+    fede24b5-a148.1,2,3,4 211f2fc0-d0c4.3,4
+  method: 211f2fc0-d0c4.1,2 5e212281-2277.1,2
+  outcome: 97499b5e-b4a4.3 5e212281-2277.1 211f2fc0-d0c4.4
+  open: 211f2fc0-d0c4.2
 commits: >-
-  3b169b71d3 the first clause, 4df930d355 the eleven cuts, 686063c379 the two
-  put back
-workers: a63ece4eaba658b77 the stopped rewriting, a23ec7eb66cfdc885 the scan
+  5fd44d1779 the sentence with the clause added to P-180, 3b169b71d3 the clause
+  cut, 4df930d355 the eleven cuts, 686063c379 the two marks put back,
+  eb40d3bf3d the mark in P-182 as first written on 7 December, 7b82691436 the
+  landing that kept it
+workers: >-
+  a63ece4eaba658b77 the stopped Opus pass, a23ec7eb66cfdc885 the Sonnet scan
 phases: 84
-kind: the record, the curator's word lost or bent
+kind: the record, brief that misleads, rule known and not followed

@@ -1,110 +1,137 @@
 episode: >-
-  Report files of workers: Claude Code's Write tool refuses every subagent a
-  file named REPORT.md, 186 times since September; after a wrong rule from two
-  cases, workers write them with Bash and commit them
+  Report files of workers: Claude Code refuses a subagent's Write of REPORT.md,
+  186 times of 186; a rule from two cases forbade the files, a second one the
+  shell, until the curator had workers write them with Bash
 when: 2026-12-08
 matter: >-
-  Workers write their findings into a file and commit it. On 8 December two
-  workers had their report refused: "Subagents should return findings as text,
-  not write report files." A subagent is a worker that the session starts with
-  the Agent tool or in a workflow. The coordinator saved both reports by hand
-  and wrote a rule into its skill: a worker started with the Agent tool writes
-  no report file and puts everything into its final message.
-wrong: >-
-  The curator learned of the rule that evening, when the coordinator told why
-  it had saved another worker's report itself. Workers had always written their
-  reports, the curator said, and could not recall that this was ever a problem.
-  The rule contradicted the one beside it in the skill, by which a worker
-  commits its own report. It also sent each report through the coordinator's
-  context twice, once to be read and once to be written.
-why: >-
-  By the investigation, the refusal is built into Claude Code. Its Write tool
-  refuses a subagent any `.md` file whose name begins with REPORT, SUMMARY,
-  FINDINGS or ANALYSIS, in capitals or not. Since 20 September subagents had
-  tried this 186 times, and all 186 were refused. They had written such files
-  through the shell 257 times, and none was refused. Nor was a main session
-  ever, or a headless one, which is a Claude session started from the shell.
+  Workers write what they found into a file, such as `REPORT.md`, and commit it
+  with their work. On the afternoon of 8 December two workers came back without
+  the file. Claude Code, the program in which they run, had refused it:
+  "Subagents should return findings as text, not write report files." A
+  subagent is a worker that a session starts with the Agent tool or in a
+  workflow. The coordinator saved a report by hand each time, and had a rule
+  written into its skill: a worker of the Agent tool writes no report file and
+  puts everything into its final message.
 
-  Nobody had seen that it is always so, since the reports arrived all the same.
-  From 9 October a second worker of the batch copied the report out of the
-  run's log, and since 31 October the batch script tells its workers to write
-  it through the shell. The script gave as the reason that four workers of one
-  batch had been refused, and not that all are. The refusals themselves stood
-  in the transcripts of the workers, which the curator does not read.
+  In the evening it launched a worker on Fable, and mentioned that the report
+  would come in the final message. The curator called that wrong. The worker
+  should write the report to a file and commit it, and its final message should
+  be a short version for the two of them.
+course: >-
+  The coordinator passed this on at once, and told the worker to use Bash if
+  the Write tool refused the file. That was what held in the end. Told of the
+  rule in the skill, the curator answered that workers had always written their
+  reports, and asked for a correction and for the root cause of the refusal.
+  The coordinator gave all of it to one Opus worker. The curator stopped that:
+  gathering evidence is work for Sonnet, and Opus makes a report of it. So a
+  Sonnet scout searched the transcripts, and an Opus session drew the
+  conclusions.
 
-  The rule rested on the two refusals of that day. It took what the message
-  says for the reason, and nobody looked for earlier cases or for what the
-  batch script did about them.
-first_try: >-
-  The first correction did what the curator had asked, a report in a file, a
-  commit and a short final message. To that it added a way of the coordinator's
-  own: such a worker runs as a headless session, and no worker writes a refused
-  file through the shell, since that goes around a guard that Claude Code sets
-  on purpose. It passed a cold read and landed. The workers of a batch are
-  always subagents and cannot be headless. For them the coordinator put a
-  choice to the curator, and recommended that a second worker write the file.
+  The count showed that workers had indeed always written reports, but that the
+  refusal came every time. The rule of the afternoon rested on two cases.
+  Nobody had looked for earlier ones, or for what the climb batches did about
+  it, although their manual had the way around since 31 October. There had also
+  been a sign. A cold reader, who reads a changed rule without other knowledge,
+  had found another part of the skills that sends a probe's report into a file.
+  The rule was then widened to forbid the file there too.
 
-  The curator refused both the headless sessions and the second worker: workers
-  write their reports with Bash. In telling of the landing the coordinator had
-  called the whole of it the rule of the curator. Asked whose words these were,
+  Then came a second wrong rule. The Opus session judged that Claude Code sets
+  the refusal on purpose, and that a write with Bash goes around a guard. It
+  recommended to run such a worker as a headless session, which is a Claude
+  session started from the shell and is not refused. The coordinator followed.
+  It took back what it had told the Fable worker, and landed a rule by which no
+  worker writes a refused file with Bash. The curator had not been asked, and a
+  cold read, which looks at the wording, could not find that. The workers of a
+  climb batch cannot be headless. For them the coordinator put a choice to the
+  curator, and recommended that the skeptic, who checks a worker's change,
+  write the report from the log of the run.
+
+  The curator refused both. Workers write their report with Bash, as the
+  coordinator had first told them. The refusal was a limit of one tool, and no
+  reason to give up the report. The rule was replaced within minutes. The
+  coordinator had called the whole second rule the curator's. Asked about that,
   it said that the headless session was its own addition.
+
+  The curator also asked whether the workers of a batch could not write their
+  reports themselves. They already did. Only an older safeguard was left: each
+  worker gave the full text once more in its result, so that a missing file
+  could be written from there. The coordinator wanted to remove it after the
+  first run of climb batch 39, so as not to endanger that landing. The curator
+  asked why not now, since nothing had been launched, and it was done in 20
+  minutes.
+finding: >-
+  The Write tool of Claude Code refuses a subagent every `.md` file whose name
+  begins with REPORT, SUMMARY, FINDINGS or ANALYSIS, in capitals or not, in any
+  folder. Since 20 September subagents had tried it 186 times, and all 186 were
+  refused. The same files written with Bash went through all 257 times. Other
+  names were not refused, `record.md` among them, and neither were main or
+  headless sessions. The message and the pattern of the names stand in the
+  program file of Claude Code.
+
+  Of the 186 refused workers none then wrote the file with Bash. So a worker
+  has to be told beforehand. The refusal had gone unnoticed because the reports
+  arrived all the same: in October the skeptics of the batches copied them out
+  of the run's log, and since 31 October the batch script told its workers to
+  use Bash. The script named only the four workers of one batch that had been
+  refused.
 method: >-
-  1. The coordinator first gave the whole investigation to an Opus worker. The
-  curator stopped that: gathering evidence from the history is work for Sonnet,
-  and Opus makes a report of it. A Sonnet scout then searched all transcripts
-  for the text of the refusal and gave for each case the time, the agent, the
-  tool, the path and what the agent did next, with counts of the cases that
-  went through. It was told to try its own file with the Write tool, and was
-  refused. That took 12 minutes and 0.2M tokens.
+  The scout searched all transcripts for the text of the refusal, and noted for
+  each case the kind of worker, the tool, the path and what the worker did
+  next. It also counted the cases that went through, with other names, other
+  tools and in main sessions. Only these showed on what the refusal depends.
+  Then it searched the settings and the program file for the text, and tried
+  the Write itself. That took 12 minutes.
+outcome: >-
+  The rule, in both project skills: a probe, an analysis or a review writes its
+  report to a file and commits it with its work. The brief names the file and
+  asks for a short version in the final message. The worker writes the file
+  with Bash, as `cat > FILE <<'EOF'`; the quotes keep the shell from changing
+  backticks and `$`. The ban on trying a refused step by another way is meant
+  for the permission check, and this refusal comes from the Write tool, so Bash
+  is right also after a refusal. If Bash fails too, the whole report goes into
+  the final message, and the coordinator saves it.
 
-  2. The counts gave the condition. All refused names fit one pattern, and none
-  of 15 similar names that went through did. The scout then found the pattern
-  and the message in the program file of Claude Code.
+  The Fable worker, told three different things within an hour, wrote its
+  report with Bash and committed it.
 
-  3. The rule now says: a probe, an analysis or a review writes its report to a
-  file with Bash, in a heredoc with a quoted delimiter (`cat > FILE <<'EOF'`),
-  and commits it. Its brief names the file and asks for a short version in the
-  final message. The refusal comes from the Write tool and not from the
-  permission check. So the rules that forbid to go around a refusal of the
-  permission check do not forbid the write with Bash. If Bash fails too, the
-  worker puts the whole report into its final message, and the coordinator
-  saves it.
-
-  4. Then the batch script was made simpler, before the next batch was launched
-  and not after it, as the coordinator had proposed. Its workers had also given
-  the full text of their report and of their notes for the record in their
-  results, so that other roles could write a file that was missing. Now every
-  stage reads both files from the worker's branch. If one is missing there, the
-  worker is run again and told which, and after three attempts the run stops.
-worked: >-
-  The worker that was running that evening wrote its report with a heredoc and
-  committed it. The changed batch script passed its checks, with three new
-  cases for a missing file.
+  In a batch every stage now reads the report from the worker's branch. If it
+  is missing there, the worker runs again and is told so, and after three
+  attempts the run stops. Climb batch 39 was launched with this that night.
 open: >-
-  A later version of Claude Code might refuse such files from the shell too,
-  and nobody would learn of it before a report is missing.
+  Whether a later version of Claude Code will refuse such files from Bash too
+  cannot be known. A cold reader also pointed out that Claude Code itself tells
+  a worker of the Agent tool to write no report files, and proposed a sentence
+  that the brief goes first. The coordinator declined it, since 257 files had
+  been written without it.
 from:
-  matter: 96f13ae0-f15d.2 457ca95c-cc38.6,7
-  wrong: 5e1a945b-af39.2,4 a8d64485-7028.1,2,5
-  why: 30f038ee-13d1.2,3,4,5 54e9529d-7a4d.2
-  first_try: >-
-    00eb151e-281f.3,4,5 485c1355-b58e.1,4 40c35383-47e8.1 19d7a7c6-fc6d.2,3,4
-    cea357f8-224a.1 0140cddb-7215.1,2
-  method: >-
-    0ad7b500-6930.1,2 4d5cce71-6386.2,3,4 5a9c7e9c-d691.1,2,3,5
-    33fe9567-640c.1,2 4d119921-322e.2 c71a6961-11b5.2 a8b519b8-9c62.3,4
-  worked: 7e18487c-7e32.1 a8b519b8-9c62.3
+  matter: 96f13ae0-f15d.2 0d3899e0-9c64.7 5e1a945b-af39.2,4 457ca95c-cc38.6,7
+  course: >-
+    457ca95c-cc38.3,7,8 a8d64485-7028.1,2,3,4,5 50b2299f-731b.1
+    0ad7b500-6930.1,2 4d5cce71-6386.1,2,3,4 30f038ee-13d1.2,3,7,8,9
+    00eb151e-281f.2,3,4,5 485c1355-b58e.1,4,5 40c35383-47e8.1,4
+    19d7a7c6-fc6d.2,3,4,6 5a9c7e9c-d691.1,2,3 cea357f8-224a.1 0140cddb-7215.1,2
+    70dc09e6-04af.1,2 54e9529d-7a4d.2,3,4 4d119921-322e.1,2 c71a6961-11b5.1
+  finding: 30f038ee-13d1.2,3,4,5,6 54e9529d-7a4d.2
+  method: 4d5cce71-6386.3,11
+  outcome: >-
+    33fe9567-640c.1,2 ea009815-e28f.2 318dde48-d870.1 7e18487c-7e32.1
+    c71a6961-11b5.2 a8b519b8-9c62.3,4
+  open: 33fe9567-640c.3
 commits: >-
   06a75965cd 979ac74797 the rule from two cases, 6e351247cd a8bb299b2e the
-  headless rule, 98e73c075d 37a4cd1010 the Bash rule, 346449d185 the batch
-  script, 7a1128872f the report written with Bash
+  headless rule, 98e73c075d 37a4cd1010 35815f5752 the Bash rule and its last
+  wording, 7abc5c21c8 the batch's workers told to use Bash on 31 October,
+  346449d185 the safeguard removed from the batch script, 7a1128872f the Fable
+  worker's report
 workers: >-
   adc5e0b8b2603ed84 the scout, ab48f15f-1f9f-48e5-b6e6-793eba6e3441 the
-  analysis, a151353d41a10546a the batch script, a9133cc9aa2d6b1a6 the worker
-  that was running
+  analysis, a8bb03b5c20a05e21 and a88003e6e24264064 the cold reads,
+  a151353d41a10546a the batch script, a9133cc9aa2d6b1a6 the Fable worker
 docs: >-
   coordinator/process-engineering/report-file-refusal-2026-12-08.md,
   coordinator/process-engineering/evidence/report-file-refusal-2026-12-08.md,
   coordinator/process-engineering/batch-fallback-removal-2026-12-08.md
 phases: 85
-kind: container and platform, workers and briefs, rule from one case
+kind: >-
+  container and platform, workers and briefs, rule from one case, the curator's
+  word lost or bent

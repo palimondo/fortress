@@ -1,0 +1,57 @@
+# The language of the two project skills, 8 December
+
+## The days, written before the account was opened
+
+**What brought it up.** On the afternoon of 8 December the curator read the review page of the skill changes on his phone, item by item. At change 97 (the coordinator keeps its context for high-level decisions and gives the rest to workers) he wrote that the sentence "reeked of Claudisms", that is, of the mannered phrasing a language model falls into, and asked for the style of ASD-STE100, simplified technical English (e1f583b9-1e73, 17:22 UTC; the text he read was "Give workers the planning, the reviews of plans, ... except a step that a part gives to you by name"). The coordinator judged the writer's first new version itself, found it no better, and sent it back (dcba2e79-e5af). The coordinator took "part" for a word to be defined; he did not want it in the glossary, he wanted clearer language (139d20ab-3a15). The new 97 and 98 pleased him, 97 to 100 were approved, and he asked for the same on 101 and 102 (f20e7810-8ef9, 84185533-59c6).
+
+**The question behind it.** At 17:37 he asked why it had slipped at all (477c2d40-f6e5). In October a whole pass had put the skills into this register, and he had felt it change how the coordinator talked to him, because its context was full of it. He suspected the week in which Fable edited, and asked whether Claudisms can be detected. An Opus worker traced it in 18 minutes with countable markers (ed5af1cd-1f90; `explorations/reviews/register-regression-2026-12-08.md`):
+- The rate was 24 per 1,000 new words in the pass and about 37 to 53 in every later week but one (34). Sentences went from 13 to about 18 words. Fable's week was no worse than its neighbours.
+- The rise began when each batch landing started to edit the skills. The landing's task says to change a sentence "by the fewest words that make it true", so new facts were grafted into old sentences in the record's phrasing. The counts are measured; this cause is the worker's inference.
+- Texts whose task asked for the register by name scored 0 to 18.
+- The boot fills the coordinator with POSITIONS, FACTS, the boot note and the held list, at about twice the skills' rate. The report calls this pull on its talk likely, not shown.
+
+**Meanwhile the wording went on.** On 101 he refused the repeated "Have a Sonnet worker ...", then the two lists that repeated the frame again: "Concise and precise is the name of the game" (b3d7607e-b22b, e158d63a-1237). One list, "Choose the tier by the task", was right (c80919a1-ea45). On 102 the reason for the rule failed four times in half an hour. The coordinator each time dictated a new last sentence out of his last remark: context, then rank ("Workers work for you"), then "one more chance to fail". His point was that pushing commits is the most menial part of delegated work and only makes room for failures (03a47434-31ae). Then: "That is horrible. I think you must be very deep in your context ... Have a fresh Opus worker write it for you, given my exact words" (86bbb1d3-6f90, 17:56). That worker got all his remarks in order, each with the version it was about, and a text he had praised. It had the sentence in two minutes (aad976cb2e; 0c93528b-1952), and he cleared 97 to 102 (b792eb8a-b2c5, 18:08). Change 103 went to a fresh worker at once. He then stopped his review at change 104; the context stood at 744 thousand tokens (6411d734-1f64).
+
+**What came of it.** Three remedies were promised.
+1. The lint, `skills-lint.py`, got a register check on new sentences only (e57b24232e, 18:14).
+2. The landing's task should rewrite a sentence instead of grafting. It was to be piloted first and then need his word. I find no pilot. The line left the boot note on 10 December and the held list on 25 December, and `tools/record-landing/skill-task.md` still says "by the fewest words".
+3. The coordinator would write the boot note and the held list in the register.
+
+Three hours later the limit of the first showed. A bullet written that evening held "whose report the record keeps", and he called it a Claudism, banned in the repository (4eda2826-d560, 21:12). The lint had been clean. Asked how it works, the coordinator said that word lists cannot see a thing made the subject of a verb of agency, and offered a model pass (a37c59ac-7cf0, 8a961177-b29c). He preferred to give the cold reader, who reads every changed sentence anyway, this second job (78d60ed2-9331). Its brief had one vague line on register; it now had the four kinds of break that the lint misses, each with an example and a plain rewrite (c5200714fb, 6fda8345-f033). That was the last word on it that day.
+
+**Afterwards.** On 14 and 15 December he again met the coordinator's talk in this manner (cd89f7ec-bc06, 7728e289-4183). On 25 December both skills were written anew, and the briefs of the writer and the cold reader kept the register in a few lines.
+
+## The account held against the days
+
+The account is `12-08-skill-register.yaml`. Its numbers, commits, workers and quotations agree with the sources that I checked. What follows is what it lacks or bends, the weightiest first. Points 1 and 2 are not in my page either: I found them while I checked the account.
+
+1. **It takes a low count of marks for success, and the day shows the opposite.** Under "worked" it says that three tasks asked for the register by name, that their texts had 0 to 18 marks in 1,000 words, and that the curator had accepted all three by the evening. The texts that were counted for 101 and 102 were not the ones that he accepted.
+   - The trace ended at 17:56 and found zero marks in "102 at HEAD", which it lists as praised. He sent back each version of 102 that had been on `main` until then (470d2ca7-6cbe, d4485b68-ac5d, 03a47434-31ae, 86bbb1d3-6f90).
+   - Change 101 was first written in the register too, and he sent it back twice for repetition (b3d7607e-b22b, e158d63a-1237).
+   - So asking by name and a clean lint removed the marks. They did not bring a text that he accepted. For 102 that came from his own words, given whole to a fresh worker. The account tells this in step 4 of "method" but does not connect the two. A reader who was not there will trust the count too much.
+
+2. **It does not say who wrote "whose report the record keeps".** The cold reader wrote it, as the proposed fix of one of its flags (report of a8bb03b5c20a05e21, flag 1, about 20:39). The writer took the sentence over (a8bb299b2e), and the lint had no hit. A second cold read used the same phrase in its own report without a flag (a88003e6e24264064). That evening the cold reader got the job of finding such phrases. The coordinator told the curator only that the reader had missed the phrase (6fda8345-f033), so nobody in the talk noticed. Whoever builds such a check again needs to know that a cold reader's own proposals need the same check. The account comes near it with "the fixes after a cold read made sentences longer still".
+
+3. **It leaves out one cause that the trace found, and it is the one that a coordinator can act on.** Both rejected sentences came from one task for the skill writer, which already held the words "planning, plan reviews, implementation and verification" and "never tells a worker to commit nothing" (report of the trace, "Worst commits"; ed5af1cd-1f90). The writer took over the phrasing of its task. The account explains the slip by the landings alone, and these two sentences did not come from a landing.
+
+4. **The third remedy is missing.** The coordinator promised to write its boot note and its held list in the register, because they fill its context (ed5af1cd-1f90, 6d649c7b-87b4). The account names the suspicion under "why" and not what followed from it. This was half of the curator's question: he cared about how the coordinator talks to him.
+
+5. **"Open" is right for the day, but the reader needs the end of it.** The trial of a changed landing task was promised as the cure of the main cause. I found no trace of it. The line left the boot note on 10 December (19f7c2a7f7) and the held list on 25 December (7a4a04440f), and `skill-task.md` still says "by the fewest words". An account that is read months later should say that the cause was left in place, or at least where to look. The sentence that nothing could be seen yet on the first day is also too mild, since the lint had let a banned phrase through within three hours, as the account itself tells.
+
+6. **Change 101 is told only through its trace in the cold reader's brief.** His sentence "Concise and precise is the name of the game" is missing. It became a line in the writer's principles (f49316379a, 11 December). Somebody who was there would look for it. The good form, "Choose the tier by the task", with each tier named once, would show the reader in one line what the rule means.
+
+7. **Small.** That he read "Give workers the planning" as a list for a brief was said on the evening of 7 December (5329ad9b-670b), about a shift of meaning and not about register. The account puts it into the day's complaint. His "I don't want 'part' to be added to the glossary" (139d20ab-3a15) is missing. It shows that a definition does not mend an unclear phrase.
+
+**What it has better than mine.** It gives the lint's six marks and says that they were narrowed until the praised texts gave none, with the examples kept as the script's own test. It gives the share of phrases that landing texts have in common with the record. It says that the measure "the part's register" had drifted along with the text. It keeps apart what was counted and what was inferred. It gives the plain form of a rejected sentence beside it. It counts five rejected wordings of 102, which is right if the first is included.
+
+**Nothing in it is foreign to the matter.** The report-file rule, C5 and batch 39 ran in the same hours, and it leaves them out rightly.
+
+## The three answers
+
+**Would somebody who was there find the days again?** Yes: the curator's question, the trace, the lint, the cold reader's new job and the five wordings are all there, in a clear order. They would miss "Concise and precise" and the coordinator's promise about its own notes.
+
+**What would somebody with the like work do differently because of it?** They would look for the cause in the instruction of the routine edits before they blame a model. They would test each mark on rejected and on praised texts and lint only new sentences. They would give the reader named kinds of break with examples. After the second rejected wording they would give the curator's exact words to a fresh worker. They might also trust a clean lint and the cold reader more than the day allows, and they would not learn that a task's own phrasing passes into the skill.
+
+**Grade: 4.** The account is sound and useful. Points 1 to 3 should be mended, and one sentence each would do; point 5 needs a line on what became of the trial.
+
+**What in its build brought this about.** The heading "worked" asks for a success, and the coordinator's message offered one ready ("So asking works"), so the number was taken from there without holding it against the order of the curator's comments. "Method" is sorted by remedy and not by time, so the reader does not see that low counts and rejections fell into the same half hour. Its sources are messages alone, and the cold reader's authorship stands only in that worker's report. "When" is one day, so the end of the promised trial had no place.

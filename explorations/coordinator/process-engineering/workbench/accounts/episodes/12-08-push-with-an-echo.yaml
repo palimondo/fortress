@@ -1,92 +1,130 @@
 episode: >-
-  Refused push, `; echo rc=$?`: a worker added this to the one push command
-  that the settings allow word for word; the skill, which had taught such
-  additions, now says to run it exactly as written
+  Refused push of a worker, `; echo rc=$?` behind the allowed command, taken up
+  again after 30 November: the echo form was allowed as a fallback, and the
+  skill gives the bare command as a Bash call of its own
 when: 2026-12-08
 matter: >-
-  The sessions run in Claude Code's auto mode, in which a second model, the
-  permission check, judges each call and can refuse it. A call that matches an
-  allow rule in the repository's settings word for word is not judged. The
-  skill has one push command, `git push --atomic origin main
-  main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, which moves `main`
-  and its two copies together. The settings have had an allow rule for this
-  command since 30 November.
-wrong: >-
-  At 12:27 the push of a worker was refused. The worker had put `; echo rc=$?`
-  behind the command, so the rule did not match. By the skill, a worker whose
-  push is refused pushes nothing more and reports it, and so it did. Two more
-  commits had to wait on the machine behind its own, and the coordinator asked
-  the curator for a permission that had been given long before. The curator
-  remembered that this very addition had been talked about, and had to insist
-  that it be looked up.
-why: >-
-  A Sonnet scout found the talk of 30 November in the backup of the
-  transcripts. Of seven workers whose pushes had been read that day, five had
-  added the echo. The curator had said to check that the skill gives workers
-  the command in the form that is allowed, and, if they need the exit code, to
-  allow that form as well. The coordinator answered that they do not need it.
-  It held one sentence of the skill to be what made them add the echo, that a
-  refused push shows a non-zero exit, and the curator had it struck. Nobody
-  watched whether that ended the echo. Two reminders, to tell the curator if a
-  push is refused again and to change rule and command only together, stood in
-  the boot note and the held list, the coordinator's notes on what is still to
-  be done, and dropped out of both.
+  The session runs in Claude Code's auto mode. In it a second model, the
+  permission check, judges each call that no allow rule in the settings covers,
+  and can refuse it. The skill `fortress-repo` gives one command for pushing:
+  `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8
+  main:blinded-fable`. It moves `main` and its two copies on GitHub together,
+  and the settings have an allow rule for exactly this command.
 
-  On 8 December a cold reader of the new wording, somebody who knew only the
-  skill, found what nobody had looked for. The skill tells workers to begin
-  every Bash call with setup lines, and named no exception for the push. Other
-  passages teach the echo of a status. And the Bash tool shows an exit code
-  only when a command fails. Whoever expects one after a push that went through
-  sees nothing, and adds the echo to see something.
-done: >-
-  The skill's wording changed three times in three hours. The first plan was a
-  sentence that forbids anything before or after the command. When the scout
-  had found the curator's words of 30 November, the form with the echo got an
-  allow rule of its own, and a draft of the skill took it over, and so did the
-  workflows of the climb batch and of the record landing. The curator disliked
-  that form, wanted a wording that tells a worker why nothing has to be added,
-  and wanted to hear no more of the matter. So the bare command came back, with
-  the sentence that the Bash tool reports the exit code. The rule for the form
-  with the echo stayed, so that a worker who adds it all the same is not
-  refused.
+  At 12:27 the check refused the push of a worker that had changed the tools of
+  the climb batches. It named only a category, "Destructive or Unwanted
+  Actions". As the skill says, the worker pushed nothing more and reported it.
+  Two more commits waited behind its own until the curator, asked by the
+  coordinator, said yes and wanted to know what the check had objected to.
+course: >-
+  The worker's report named the skill's command as the refused one, and did not
+  say that it had typed more. The coordinator passed this on without looking at
+  the call. It guessed that the worker's brief had lacked a permission, and
+  offered an allow rule for the atomic push. The curator remembered that this
+  rule existed, and asked whether the worker had typed something else. Only
+  then did the coordinator read the call, and found `; echo rc=$?` at its end.
+  It planned to write into the skill that nothing may stand before or after the
+  command. But the curator remembered that this very echo had been discussed,
+  and wanted the record searched first.
 
-  The cold reader then said that this gives two facts and no instruction, and
-  that a worker would probably still add something. The wording that landed
-  tells the worker to run the command exactly as written, as a Bash call of its
-  own, which the settings allow. It adds that the call runs in the tree in
-  which the session started, so that no setup line is needed before it, and
-  that the Bash tool shows an exit code only for a command that fails.
+  The coordinator itself had been pushing with three separate commands, copied
+  from the record-landing workflow, the script that updates the record after a
+  batch. At the curator's word that workflow got the atomic command.
 
-  The coordinator had itself pushed with three commands in place of the one, as
-  the workflow did that updates the record after a batch. Both use the one
-  command since.
-worked: >-
-  At least three workers pushed `main` with the command later that day, and all
-  got through. The curator approved the final wording.
+  A Sonnet scout found the talk of 30 November. The curator had said then that
+  the skill must give the command in the form that the settings allow, and
+  that, if workers need the exit code, the form with it is to be allowed and
+  taught. The coordinator had answered that they don't need it, and the curator
+  had one sentence struck from the skill that seemed to prompt the echo. Two
+  reminders, to tell the curator if a bare push is refused and to change rule
+  and command only together, had dropped out of the coordinator's notes.
+
+  The echo had outlived that sentence. So the coordinator concluded that
+  workers do want the exit code, and proposed to allow and teach the form with
+  the echo. The curator said yes. Within minutes the settings, the climb batch
+  and record-landing workflows, a draft of the skill and the coordinator's own
+  pushes had the echo.
+
+  Six minutes after hearing this, the curator turned it back. The coordinator
+  had itself argued that the Bash tool gives the return code. So the skill
+  should say that, and no longer lead anybody to add something. The echo form
+  might be allowed, but only so that the matter would not come up again. The
+  workflows and the draft went back to the bare command, and the draft now said
+  that the Bash tool reports the exit code. The rule for the echo form stayed
+  in the settings as a fallback.
+
+  In the afternoon an Opus worker read the draft cold. It expected that workers
+  would probably still not type the bare command. The new sentence gave two
+  facts and no instruction. Elsewhere the skill tells workers to begin every
+  Bash call with setup lines, and to echo a status. And the Bash tool shows an
+  exit code only when a command fails. Whoever is told that it reports the
+  code, and sees none after a push that went through, may add the echo to get
+  one. The skill writer was to turn these points into short positive rules, and
+  not into a list of forbidden forms.
+wording: >-
+  What landed below the command at 16:09: "Run it exactly as written, as a Bash
+  call of its own, which the settings allow. It runs in the tree that your
+  session started in. The Bash tool shows an exit code only for a command that
+  fails." The second sentence says why the push needs no setup lines, which
+  change into the tree. A note for maintainers says that a change of the
+  command changes both allow rules in the same commit.
+outcome: >-
+  The curator approved the wording at 16:17.
+
+  The workers' habit changed that day. From midnight until the refusal, no
+  worker had typed the bare command for `main`. They had added a pipe, an echo,
+  a `timeout` or a commit, or pushed the branches one by one, and all but the
+  one got through. After the new wording had landed, 16 of 18 pushes by workers
+  were the bare command, and none was refused. Many of these workers also had
+  the command in their brief, but the six who had it only from the skill always
+  typed it bare.
+
+  The coordinator had promised to do the same, but went on pushing mostly in
+  one call with the commit, often with a pipe. None of its pushes was refused
+  that day.
 open: >-
-  Whether the echo was the only cause of the refusal at 12:27. Since the
-  container had been rebuilt in the night, sessions had warned at their start
-  that they ignore the allow rules, because the folder was not marked as
-  trusted. The mark was set that morning, but the running session had started
-  before. Whether it obeyed the rules was to be looked up after its next
-  restart, and no answer is in the talk of these days.
+  Why the check refused this one push was not found. The coordinator's
+  explanation was that the echo kept the rule from matching. But two pushes
+  with a like echo had passed earlier that day. And the scout reported that by
+  Claude Code's documentation a call is split at `;` and each part is matched
+  by itself, so the echo should do no harm. The coordinator did not tell the
+  curator of this contradiction. It had allowed `echo rc=$?` alone too, in case
+  the parts are checked apart.
+
+  A second possible cause was that no allow rule was in force at all. In the
+  morning Claude Code had warned that it ignored all seven, since the folder
+  was not marked as trusted. At the curator's word the coordinator had set the
+  mark, but the main session had started before that. The warnings at its next
+  start were to show whether it obeyed the rules. The machine restarted at
+  14:39, but no result was reported, and in the evening the point dropped out
+  of the boot note.
 from:
-  matter: 74ce0a7e-9e65.1 74655142-64c9.1
-  wrong: 262053c2-82bc.3,4 121047e2-f598.6 74655142-64c9.1 f2851817-ddaa.1,2,3
-  why: f3a78cad-e80b.6,7
-  done: >-
-    74655142-64c9.3 1f800441-29d7.1 72b82f17-f465.1,3 1745dab7-c99e.2,4,5,6
-    b2dc0a62-4a01.3,4,6 4ca6b0fb-fce4.2 f4542048-8943.2 e023da99-02f4.1,2
-    a8028e51-f36d.1
-  worked: 946a81d1-4830.1
-  open: 74655142-64c9.2,5 108a061d-1ff8.2 72b82f17-f465.7
+  matter: 262053c2-82bc.3,4,5 121047e2-f598.6 82a07424-1a14.1,2 d79e1d7f-a04c.2
+  course: >-
+    d79e1d7f-a04c.3,4 74ce0a7e-9e65.1,2 74655142-64c9.1,3 f2851817-ddaa.1,2,3
+    f4542048-8943.1,2 e023da99-02f4.1,2,3 4cdeb55a-f0a1.1 a8028e51-f36d.1
+    f3a78cad-e80b.1,6,7,8,10 1f800441-29d7.1 72b82f17-f465.1,3,4
+    1745dab7-c99e.1,2,4,5 b2dc0a62-4a01.2,3,4,6,7 7b1d4c43-e3b1.2
+    7e0b5797-6151.1
+  wording: 4ca6b0fb-fce4.1,2 db87bc4a-20d4.1
+  outcome: 946a81d1-4830.1 e023da99-02f4.3 b2dc0a62-4a01.7
+  open: >-
+    74655142-64c9.1,2,5 72b82f17-f465.2,7,8 d70d9b00-1b2f.1 74ee5025-6fc2.1
+    108a061d-1ff8.2
 commits: >-
-  6955dd6de5 the longer form allowed, 5ad9395608 ad77bca4fd 1a1e156748 the
-  three wordings of the skill, dbb28bae01 5c43ceba3b the workflows
+  dbb28bae01 the record-landing workflow on the atomic push, 6955dd6de5 the
+  echo form allowed and in the workflows, 5c43ceba3b the workflows back on the
+  bare command, 5ad9395608 ad77bca4fd 1a1e156748 the three drafts of the
+  skill's step, 5930169055 the last one merged into main, fe1774c635 the boot
+  note without the check of the trust mark
 workers: >-
   a72c472a2fc1767e1 the refused push, a136e2c915322b9e5 the scout,
-  add0f02352fbbcf18 the cold reader, aa44b68ce993fdae5 a71fd4212a53fcf11
-  a93feb34ce7e2175c pushes that went through
+  add0f02352fbbcf18 the cold reader, abfc943b934cdd3ae a3f89d056780b0a83
+  aa44b68ce993fdae5 a7e891e7a6603cf7c a8e35864a59a862cd ade83398055578c23 the
+  six who had the command only from the skill, adc5e0b8b2603ed84
+  a93feb34ce7e2175c the two pushes that were not bare
 docs: coordinator/process-engineering/push-refusals-2026-11-30.md
 phases: 84
-kind: container and platform, on file and not used
+kind: >-
+  container and platform, skills and rules of work, on file and not used, claim
+  without a look

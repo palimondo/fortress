@@ -1,76 +1,125 @@
 episode: >-
-  Stale evidence in the record: ledger row R-1323 filed from a run on an old
-  tree, and a fault of the test script taken for a wall; since then a drafted
-  row is run again before it is filed
+  Stale row R-1323 and the transpose wall (two generic `^T`), both checked
+  before climb batch 39: one defect was repaired before its row was filed, the
+  other was a slip of the ladder's script; two rules followed
 when: 2026-12-08
 matter: >-
-  A probe closed a row of the gap ledger on the day on which it had been filed.
-  It also struck one of the targets proposed for climb batch 39, since there
-  was no defect behind it. The curator asked how something can be checked and
-  then found done already, and whether a step that repairs things fails to
-  update the record.
-wrong: >-
-  The row, R-1323. The defect was real. An audit ran a program under the
-  interpreter at 07:47, on the tree from which batch 38c had started, and
-  drafted a row for its failure. At 08:20 a rung of that batch repaired it. It
-  closed no row, since there was none yet. At 09:30 the batch landed. At 09:48
-  a worker filed the audit's drafts on the landed tree as they stood.
+  Climb batch 38c had landed in the morning, and climb batch 39 was to be
+  planned next. Its proposed target held a failure that had no row in the gap
+  ledger: two generic declarations of the transpose operator `^T`, imported
+  from an api, seemed to break a compiled program. Beside it stood row R-1323,
+  which the landing had marked as probably repaired.
 
-  The wall, a failure said to stop microGPT, was no defect at all. The compiled
-  ladder is a set of 53 small programs that show in order what stops microGPT
-  on the compiled path. On 30 November one of them died with a message that a
-  known row, R-537, holds as well. The note on the ladder called it that row's
-  kind. PLAN took it over from there on 7 December, the ladder's second run on
-  the next day repeated it, and the coordinator proposed it as a target and
-  promised it a row. Nobody had checked it in eight days.
-why: >-
-  Nobody asked on which commit the drafted rows had been seen. The worker that
-  filed them was told to add each one, and to change a draft only where the
-  ledger's tool refuses it. The rung's skeptic had run the very same program on
-  the old and the new code that morning. The writer who updated FACTS after the
-  batch saw from the skeptic's report that the row was probably stale, and
-  since a row is closed only on a run, a probe was noted as owed.
+  In the afternoon a probe found that the first was no defect, and that the
+  second had been repaired before its row was filed. The curator asked how
+  something can be checked and then turn out to be done already: whether the
+  landing had failed to close the row, or a part of the record had misled.
+course: >-
+  R-1323 said that walk, the interpreter, refuses an array literal inside a
+  typed tuple, `t: (RR64[2], ZZ32) = ([1 2], 3)`. An audit of numerals had seen
+  this in the morning, on the code from which batch 38c had started. It was
+  told to draft rows and not to file them, and its report names the commit. At
+  08:20 UTC a rung of the batch repaired the defect. It closed no row, since
+  none existed yet. The rung's skeptic had run the very same line on the old
+  and the new code. The batch landed at 09:30, and at 09:48 a worker filed the
+  audit's sixteen drafts on the landed tree. Its brief said to add each one,
+  and nothing of running them again.
 
-  Nobody had reduced the ladder's failure to its cause. Its message says that
-  something could not be read and advises to link again. That was literally
-  true. The ladder's script compiled the program, and never the component
-  behind the interface that the program imports. With that component compiled
-  the program ran as under the interpreter, up to another wall that was known.
-  The boot note and PLAN had repeated the ladder's note faithfully, and no step
-  between a probe's note and PLAN asked for a program that shows the cause.
-done: >-
-  The probe that was owed ran both on the landed tree and reduced the wall to
-  the smallest program that shows it. The row was closed and the wall went out
-  of PLAN. The ladder's script now links each program with what it imports.
+  The stale row nearly spoiled FACTS the same morning. The landing's list of
+  corrections said that a true sentence there claimed too much, because R-1323
+  showed the opposite. The writer of the entry compared the commit in the
+  audit's report with the skeptic's runs and found the premise wrong. A row's
+  status was not the writer's to change, so a probe on the landed tree was
+  noted as owed.
 
-  Two rules went into the skills after a cold read. Whoever files a drafted row
-  runs its program first on the tree as it stands, unless the report shows that
-  run. The result decides whether the row is added, narrowed or dropped. And
-  before a failure goes into PLAN as a wall, or into a batch's target, a probe
-  reduces it to its cause. The cause can be a defect that gets a row of its
-  own. It can be the gap of a known row, if the smallest program shows it. Or
-  it is a fault in the way the program was run, such as a step that the script
-  left out, and then there is no wall. That a message is like a known row's
-  message says nothing about the cause.
-worked: >-
-  That evening three drafts of another worker were run again on the tree before
-  they were filed. All three still failed. One belonged to an older row, which
-  was rewritten with the run, and two became rows.
+  The transpose failure was older. The compiled ladder is a set of 53 small
+  programs, each a step towards microGPT, with a script that compiles and runs
+  them to show what stops the compiled path. Such a stop is called a wall. In
+  the first run, on 30 November, rung 33b stopped at R-1054, the known wall for
+  programs with matrices. With the bytecode verifier off it went further and
+  died with 'Unable to read serialized data' and the advice to relink. Row
+  R-537, on two generic declarations of one name, holds the same message, so
+  the ladder's note called the failure "R-537's kind". The consolidation of
+  PLAN on 7 December took it over from the note, as work for phase 5, and there
+  it stood for a day.
+
+  On 8 December the ladder ran again. The worker was told to name each wall by
+  its row, or to say that none holds it, and was not asked for causes. Its note
+  saw that this pair differs from R-537's and has no row. The coordinator
+  concluded that a row was owed. When the curator objected that another wall
+  had been put off to phase 5, the coordinator admitted having repeated PLAN's
+  line unchecked. In the same answer it called the transpose pair "a defect
+  too" and moved it into batch 39's proposed target, again without a look at
+  the cause.
+
+  In the afternoon there was quota to use up, and the coordinator started work
+  that was owed, among it a probe of both points and a third gap. For the
+  transpose pair the brief asked for a new row, but first for the smallest
+  program that shows the failure, and that brought the answer. The script ran
+  `fortress compile` on each program alone and never compiled the component
+  behind the api that the program imports. That component's file was missing,
+  so "relink" was meant literally. Once it was compiled, rung 33b ran as under
+  walk with the verifier off, and stopped only at R-1054 with it on.
+
+  For R-1323 the probe ran the line under walk on the landed tree, where it
+  worked, and closed the row with the commit and the test of the repair. The
+  compiled checker still refused the line, which became row R-1334.
+
+  The coordinator told the curator each step with its time. The landing had
+  done its part, and the boot note had only repeated a note that was wrong.
+  What was missing was a step that asks for a run: before a draft becomes a
+  row, and before a probe's note becomes a target.
+outcome: >-
+  The transpose pair left batch 39's target before the planner was started. The
+  ladder's script now links each program, and F-449 in FACTS tells `fortress
+  compile` from `fortress link`, which compiles the imported components too.
+
+  The coordinator had two rules put into the skills. Whoever files a draft row
+  first runs its program on the tree as it stands, unless the report shows that
+  run, and by the result adds the row, narrows it or drops it. And before a
+  failure goes into PLAN as a wall, or into a batch's target, a probe reduces
+  it to its cause. A message like a known row's message is not a cause.
+
+  A cold reader had been asked whether each drafted rule would work in the case
+  that caused it. The first would have, but it let through a draft whose report
+  names no commit. The second would have failed twice. It knew only a new row
+  or a known one as the outcome, not a fault of the run itself. And the skill's
+  list of parts did not send the coordinator to it when choosing a target. This
+  was mended before the rules landed.
+
+  That night three drafts of another worker were run again before they were
+  filed, as the brief asked. All three still failed. One went into an older
+  row, and two became rows.
+open: >-
+  At the end of 8 December R-1334 stood in PLAN for repair, with the two rows
+  of the third gap, R-1332 and R-1333. For the repaired line under walk there
+  were only runs, since the test of the repair had `ZZ32[2]` and not `RR64[2]`.
+  The curator had not come back to the explanation.
 from:
-  matter: f03c8ca9-1365.2,3,4 fd681e6e-d667.1,2,3
-  wrong: d0a7bc8c-d71d.1,2,4
-  why: d0a7bc8c-d71d.3,5
-  done: d0a7bc8c-d71d.6,7,8 33914d0a-fe53.2 41a66589-d4bf.1
-  worked: c13f14f7-a766.3 7e18487c-7e32.5
+  matter: 121047e2-f598.4 fa029b04-62a8.4,8 fd681e6e-d667.1,2,3,4
+  course: >-
+    725217b4-c337.1 de19d086-e270.3 121047e2-f598.1,4 423522b4-a23d.1,2
+    fa029b04-62a8.1,4,5,8 49b38a4c-3f18.1 7b1d4c43-e3b1.4 f03c8ca9-1365.2,4,5
+    d0a7bc8c-d71d.1,2,3,4,5
+  outcome: >-
+    f03c8ca9-1365.3 33914d0a-fe53.2 d0a7bc8c-d71d.6,7,8 41a66589-d4bf.1
+    c13f14f7-a766.3 96f13ae0-f15d.1
+  open: f03c8ca9-1365.5,7
 commits: >-
-  a0cfc66722 06a75965cd 979ac74797 the two rules, 1a06e1754e the ladder's
-  script
+  d371fc0b91 the repair of R-1323's case, 997e7f2ed6 the audit's drafts filed,
+  394fac7795 the wall into PLAN, 48e9c5919e the probe, 503a3f801a the wall out
+  of PLAN, 1a06e1754e the ladder's script, a0cfc66722 06a75965cd 979ac74797 the
+  two rules, 8def37eda6 the drafts of that night
 workers: >-
-  a3f89d056780b0a83 the probe, ab0281cf88c98b672 the audit, af02c6392d8ae3106
-  the filing of its drafts, a93feb34ce7e2175c the drafts run again
+  ab0281cf88c98b672 the audit, af02c6392d8ae3106 the filing of its drafts,
+  a342af75b8592b8a4 the ladder's second run, a3f89d056780b0a83 the probe,
+  a654545470ed7455b the cold read of the rules, a93feb34ce7e2175c the drafts
+  run again
 docs: >-
   compile-ladder/plan-39/probes/owed-rows/REPORT.md,
   compile-ladder/plan-38/probes/ladder.md,
-  compile-ladder/climb-batch-38c/record-landing/entries-report.md
-phases: 84, 85
+  compile-ladder/plan-39/probes/ladder.md,
+  compile-ladder/climb-batch-38c/record-landing/entries-report.md,
+  compile-ladder/rung-walk-evaluator-where/SKEPTIC.md
+phases: 73, 84, 85
 kind: gap ledger, the record, claim without a look, stale or false text
