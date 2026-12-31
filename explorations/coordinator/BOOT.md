@@ -2,7 +2,7 @@
 
 # Boot note
 
-**Added at 22:20 UTC on 31 December, and it goes before sections 1 and 2 below:** the episodes' prompt is found and accepted, and `accounts/rewrite/run.py go --wide 14` writes the old ones anew (`status` shows how far; it goes on where it stood; stop it some 4 points before the week's limit, and go on after 10:00 UTC on 1 January). Next is the layer above them, planned with him, by the principle that he confirmed: the handovers of our work. All of it stands in `HELD.md`, section "Held in chat (2026-12-29)", under "his spot check of the episodes, findings".
+**Added at 22:20 UTC on 31 December, and it goes before sections 1 and 2 below:** the episodes' prompt is found and accepted, and `accounts/rewrite/run.py go --wide 14` writes the old ones anew (`status` shows how far; it goes on where it stood; stop it some 4 points before the week's limit, and go on after 10:00 UTC on 1 January). Next is the layer above them, planned with him, one file for each subject that kept coming back (`workbench/above-the-episodes/README.md`). All of it stands in `HELD.md`, section "Held in chat (2026-12-29)", under "his spot check of the episodes, findings".
 
 **State at 20:10 UTC on 31 December 2026** (one hour later his time). `HELD.md`, section "Held in chat (2026-12-29)", has all points of 29 to 31 December.
 
