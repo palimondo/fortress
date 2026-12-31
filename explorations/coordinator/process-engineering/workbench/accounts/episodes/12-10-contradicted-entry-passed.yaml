@@ -1,0 +1,131 @@
+episode: >-
+  Record landing, the workflow that updates FACTS after each climb batch, let
+  F-358 stand, though a measurement contradicted it (it said "no measured
+  share" of the STM checks), since it judged only what the batch had changed in
+  the entry; in trials on that run a general order to compare entries missed it
+  again, and a script that prints such a claim beside the figures brought it
+  out
+when: 2026-12-10 to 2026-12-11
+matter: >-
+  When a climb batch has landed, a workflow, the record landing
+  (`explorations/coordinator/tools/record-landing/`), brings the record in line
+  with it: FACTS (what is true of the tree), POSITIONS (what the curator
+  decided) and PLAN. Its first agent, the sort, lists every change that the
+  record owes after the batch. Writers then write what is on this list, a
+  checker and a cold reader read it, and a judge rules on it. So an entry that
+  the batch has made false is corrected only if the sort puts it on the list.
+wrong: >-
+  In the night to 10 December the workflow ran for climb batch 39c. Compiled
+  code had asked before each read and write of a mutable variable whether a
+  transaction was open, and an older probe had put these transaction checks at
+  64 percent of the time of a loop over an array. The batch had removed them at
+  every local variable that only its own function uses, and had timed that loop
+  at 20.75 ns an element before and 8.03 after. Yet F-358 said after the run,
+  as before, that boxing explains a part of the distance between a compiled
+  loop and Java, and that the rest, with the transaction checks named in it,
+  "has no measured share". F-12 had the same fault, and so had a line of PLAN.
+  On 11 December the coordinator repeated the sentence to the curator, who saw
+  that it was wrong.
+why: >-
+  A worker traced it on 11 December through the files and the transcripts of
+  the run. F-358 was on the sort's list, but only because the batch had changed
+  a pointer in it, and for such an entry the brief had only this change judged.
+
+  The brief had a second rule, for entries that a batch makes false. It looked
+  for other entries that state the changed figure. F-358 states no figure. It
+  says that there is none.
+
+  The figure had also gone out of sight. The batch had closed the row of the
+  gap ledger that held the 64 percent, R-641, by which the figure went from the
+  ledger into its history file, and it had cut the number R-641 from F-358. The
+  run then took the 64 percent out of PLAN too, where it had stood a few lines
+  above the sentence.
+
+  The sort had all the same read the sentence, the 64 percent and the new
+  timing. Nothing in its brief told it to hold one against the other. The later
+  agents keep to its list: the writers leave the other sentences of an entry as
+  they are, and the checker holds each change against the reason that the list
+  gives for it.
+method: >-
+  1. Find the stage that let it pass before anything is changed. The brief of
+  the worker (Opus) asked three questions about the one entry: whether the sort
+  takes its entries only from the batch's own changes, whether F-358 was
+  outside them, and whether some check had looked at the entries that point to
+  a changed one and missed this one. After that it asked for the smallest
+  change to a brief or to the script, and for a trial of the change on the run
+  that had failed.
+
+  2. Try only the stage that is changed. The workflow can replay an old run,
+  but it reads its briefs from the main tree, so a changed brief could not be
+  tried in this way. The worker made a copy of the tree at the commit on which
+  the run had worked, put the changed files there, and started the sort alone
+  as a session of its own, with the launch message of the real run. It did this
+  four times.
+
+  3. The first two trials had only a general rule in the brief: read each entry
+  that points to something which the batch has changed, and hold it against
+  what it points to. Both sorts did so, and both let F-358 and F-12 stand,
+  since they took the sentence as a claim about its own loop, which a figure
+  from another loop does not touch.
+
+  4. The other two trials had claim and figure side by side, and a rule for
+  just this doubt. The script that gathers the evidence for the sort
+  (`evidence.py`) now goes through the entries that name an entry or a ledger
+  row which the batch has changed, or that named one before the batch. It
+  prints each of their sentences that says "not measured", and beside it the
+  figures of all that the entry names or named. The sort's brief (`sort.md`)
+  adds: "A figure of the same cost in another program or loop measures the same
+  thing." So the entry counts as made false, unless it says itself where the
+  cost was measured. Both sorts put F-358 and F-12 on the list as made false.
+  The four trials took 40 minutes and wrote 1.2M tokens, and those with the
+  script's new part wrote no more than the first two.
+
+  5. The check once over all of FACTS and POSITIONS, as the coordinator's skill
+  asks after such a workflow is corrected. The coordinator had put this off to
+  the next work on the record, and the curator had it done the same evening.
+  For this a worker wrote a second script, which looks for more than the check
+  does, and judged each of the 452 places that it found in the 494 entries: 71
+  entries that say that something was not measured, run or tested, 309 pairs of
+  entries on one subject of which one names the other, and 72 mentions of a
+  ledger row that had since been closed or reworded. All of it took 12 minutes.
+  Three facts were stale, and a clause of decision P-44 rested on a closed row.
+  A fourth stale fact, F-348, was not among the 452. The script takes two
+  entries to be on one subject if they share a code name or a ledger row, and
+  F-348 shares neither with the entry that contradicts it. A search of FACTS
+  for the words of the claim found it.
+worked: >-
+  On the case for which the check was made: both trials with claim and figure
+  side by side brought out what the run had let pass, and the two with the
+  general rule did not. It had not met a new batch by the end of 11 December,
+  since the record landing of that day had ended before the check went in.
+open: >-
+  Only the sort was tried. The writers, the checker and the judge did not run
+  on its new list, and the checker still does not ask whether entries on one
+  subject agree.
+
+  The script knows a few wordings, such as "not measured" and "untimed", and
+  only an entry that names, or named, the place with the figure. A claim in
+  other words, an entry without such a pointer and the lines of PLAN are left
+  to the sort's own search by words.
+from:
+  wrong: 8e99e0b1-02ca.4 c8b85230-0d49.1 82caf8ba-3cb1.2 74a8846e-fb39.6
+  why: 294ec485-36a0.1
+  method: >-
+    74a8846e-fb39.8 c4c8f7c9-8b29.1 eb78ec88-01e3.7 294ec485-36a0.1,2
+    964bbef5-dcaf.1,2 4bb907f1-4f9c.1,2
+  worked: 294ec485-36a0.1 3fec4a1a-6de9.1
+commits: >-
+  cd1d0737b1 8ea78b8dc7 the run that let it pass, 94eeedace9 the trace and the
+  trials, d8869e320a the check in the workflow, 63e0446a64 the check over the
+  whole record, cbad9f2ce6 the clause of P-44
+workers: >-
+  aaa89ea0ea820e8d1 the trace and the trials, a13e63078fa2e1760 the check over
+  the whole record
+docs: >-
+  coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md,
+  coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md,
+  compile-ladder/climb-batch-39c/record-landing/owed.md
+phases: 86
+kind: >-
+  stale claim in the record, a workflow that judges only what changed, a check
+  tried on the case that it missed

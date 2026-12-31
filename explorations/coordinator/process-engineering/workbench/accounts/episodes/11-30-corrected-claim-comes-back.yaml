@@ -1,0 +1,133 @@
+episode: >-
+  Stale claim in FACTS and PLAN: "boxing explains 6 to 7 times, the rest has no
+  measured share" came back twice after the curator had corrected it (the cost
+  was STM), since each correction reached only the text at hand; by a rule of
+  the coordinator's skill a corrected premise is now searched for in every live
+  text, by its words and by its subject
+when: 2026-11-30 to 2026-12-11
+matter: >-
+  FACTS holds what is true of the tree, and PLAN what is to be done and in
+  which order. The coordinator answers the curator and plans the batches from
+  both. One sentence stood in both, in F-358 and in PLAN's last phase, which is
+  about speed. It said why a compiled loop over two arrays took about 100 times
+  as long as the same loop in Java: boxing, by which each number is an object
+  of its own, explains a factor of 6 to 7, and the rest has no measured share.
+  But another cost had been measured. Before each read and write of a mutable
+  variable, compiled code asked whether a transaction was open. By a probe of 8
+  October, these transaction checks (STM, software transactional memory) took
+  64 percent of the time of a compiled loop over an array. The curator knew of
+  them.
+wrong: >-
+  The coordinator gave the curator the sentence on 30 November. The curator
+  answered that this had been investigated already, and that the cause was STM.
+  On 7 December the coordinator put a question on arrays to the curator, with a
+  review that weighed the ways to store numbers by the cost of boxes alone. The
+  curator answered that the cost was STM, and asked why the coordinator had to
+  be reminded of it over and over. On 11 December the coordinator gave the
+  sentence a second time. The curator said that it was wrong, and asked which
+  stale part of the record it came from. The coordinator found in the end that
+  such lines had pointed the plan at boxes first.
+why: >-
+  The sentence was at fault from its first day, 13 November. Its source, a
+  review of 10 November, says that boxing does not explain the distance, since
+  it leaves a factor of 15 or more. F-358 turned this into "boxing explains 6
+  to 7 of that", and left the 15 out. The review itself had listed the
+  transaction checks among the costs without a measured share, although it
+  named beside them the row of the gap ledger, R-641, that held the measure.
+  F-358 took that over. The same evening the sentence went into PLAN, and later
+  into reviews and into the teaching page "Arrays in Fortress". F-11 and the
+  reason of decision P-17 called boxing the main cost in words of their own.
+
+  Each correction reached only the text at hand. On 30 November the coordinator
+  wrote to the curator that F-358 was at fault, and changed nothing in the
+  record. On 7 December it had the review corrected. The corrected review
+  counted the transaction checks, but still quoted the sentence in two places,
+  and FACTS and PLAN stayed as they were. On 10 December the page on arrays was
+  brought up to date with the sentence in it. The workflow that brings the
+  record in line after each batch had F-358 before it in the night to 10
+  December. It judged only what the batch had changed in the entry, a pointer,
+  and let the sentence stand.
+
+  Nobody looked behind the sentence. On 30 November and on 11 December the
+  coordinator had answered from PLAN, without opening the entries that PLAN
+  names. For the review of 7 December it had given the worker a fixed list of
+  sources, in which the probe was missing, and had not searched the index of
+  the reports.
+method: >-
+  1. Evidence first, without a judgement. The curator asked what the record
+  states about STM, and the search for the answer brought up the probe of 8
+  October. Meanwhile a Sonnet scout listed in five minutes every newer
+  measurement, the limits that the entries state themselves, and the curator's
+  own words on these numbers, each with its source. The brief asked for the
+  exact words, with "No summary and no verdict". From this list the coordinator
+  saw that F-358 contradicts its own source, and that the curator had named STM
+  as the cost on 7 December already. The curator's answer of 30 November is not
+  in the list.
+
+  2. A measurement decides what takes the sentence's place. A new probe split
+  the time of a training step of microGPT, compiled. The library's matrix
+  product took about two thirds, the making of boxes 10 to 15 percent, and the
+  transaction checks some 3 percent, since a batch of 9 December had removed
+  most of them. So in this program neither boxes nor STM was the largest cost.
+
+  3. A search of all live texts for the claim. A `git grep` for "boxing
+  explains", "explains 6 to 7", "no measured share" and "boxing is the main"
+  found it in F-358, in F-11, in the reason of P-17, in PLAN and on the page on
+  arrays. One worker corrected all of them in one commit, and put PLAN's list
+  into the order of the measured costs. The worker also found F-12, with the
+  same fault in words that the search did not have: "No share of the 0.74 s is
+  measured". F-358 now says that no share of this one loop was measured, and
+  names the other loops in which the transaction checks were, with the figure.
+  P-17 stayed as a decision, and the curator was shown the old and the new
+  sentence of its reason.
+
+  4. This search as a rule in the coordinator's skill (`references/record.md`),
+  proposed by the coordinator and approved by the curator. By its first
+  wording, a premise that the curator corrects is to be corrected "in the same
+  session" in every line that states it, in five named places. A cold reader
+  could not tell from this when a session ends, or whether the review queue and
+  the briefs count. So the rule now says when: before more work rests on the
+  text. It says where: in each text that work still reads and acts on, also in
+  the review queue, the boot note and the briefs of workflows, but not in
+  history files and finished reports. And it says how to search: by the claim's
+  words and by its subject, since each text words it in its own way.
+worked: >-
+  The false sentence did not come back that day. The workflow that brings the
+  record in line after a batch ran right after the correction and shortened
+  F-358 and the reason of P-17, but kept what had been corrected in them. A
+  check of the whole record in the evening found nothing against F-358 and
+  F-12.
+open: >-
+  The rule came after the correction from which it was made, and by the end of
+  11 December it had not been put to another case.
+from:
+  matter: 8e99e0b1-02ca.4 c08f99f8-7a48.1 5ae0d7cd-e54c.2 a0264575-c97e.2
+  wrong: >-
+    0a9121ab-5383.4 de4ea0c6-ffba.1 f8880921-dc7b.2,3 a0264575-c97e.5
+    8e99e0b1-02ca.4 c8b85230-0d49.1,2 74a8846e-fb39.5
+  why: >-
+    ee4c938f-87f6.1,3 a9891330-f7aa.2 a0264575-c97e.4,5 53d9edcb-2cfa.1
+    82caf8ba-3cb1.2 632912c4-e9df.1,4,7 74a8846e-fb39.3,6 294ec485-36a0.1
+  method: >-
+    516c01fe-c458.1 82caf8ba-3cb1.1 c08f99f8-7a48.2,3 632912c4-e9df.2,3,4
+    69152337-59ce.5,7 74a8846e-fb39.3,4,7 63f84d5d-7b25.1,2 c4c8f7c9-8b29.1
+    25fadd46-9200.1 63a6ca89-8dd0.1
+  open: efcd8286-db55.2
+  worked: 3fec4a1a-6de9.2 4bb907f1-4f9c.1
+commits: >-
+  5064f7f80b F-358 as it was first written, 55b092aa44 the review corrected,
+  b2d54da867 the page brought up to date, cd1d0737b1 the record after the
+  batch, with the sentence, 9f5ddbc478 all texts corrected, 224f1fbd75 F-358
+  after the next batch, df2927ec45 the rule as first worded, 3e163bed63 the
+  rule after the cold read
+workers: >-
+  a805461d3e41a02de the scout, ae5b54cae08444065 the correction,
+  aa9362751888c7608 the cold read of the rule
+docs: >-
+  coordinator/skill-cold-reads/2026-12-11-premises.md,
+  reviews/plan-review-2026-11-10.md, reviews/arrays-timing-2026-12-07.md,
+  perf-probes/transactions/REPORT.md, perf-probes/microgpt-compiled/REPORT.md,
+  coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md,
+  coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md
+phases: 73, 86
+kind: a correction that reaches one place, stale claim in the record
