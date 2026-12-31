@@ -1026,7 +1026,11 @@ public class Constructor extends NonPrimitive {
         if (d instanceof _RewriteObjectExpr) return true;
         if (d instanceof TraitObjectDecl) {
             for (TraitTypeWhere tw : NodeUtil.getExtendsClause((TraitObjectDecl) d)) {
-                if (tw.getWhereClause().isSome()) return true;
+                if (tw.getWhereClause().isNone()) continue;
+                WhereClause where = tw.getWhereClause().unwrap();
+                if (!where.getBindings().isEmpty()) return true;
+                for (WhereConstraint w : where.getConstraints())
+                    if (!(w instanceof WhereTypeAlias)) return true; // an alias is expanded where it is used
             }
         }
         return false;

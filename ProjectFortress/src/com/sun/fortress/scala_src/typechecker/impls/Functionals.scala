@@ -1940,7 +1940,7 @@ trait Functionals { self: STypeChecker with Common =>
     // Instantiate the arrows if you were given static args
     if (!sargs.isEmpty) {
       arrowsAndSchemataAndMethods = arrowsAndSchemataAndMethods.
-        flatMap(a => withWhereArgs(sargs, a._1, whereVariables(a._3)).toOption.
+        flatMap(a => withWhereArgs(sargs, a._1, whereVariables(a._3), None).toOption.
             flatMap(staticInstantiationForApp(_, a._1)).
             map(x => (x.asInstanceOf[ArrowType],a._2, a._3)))
     }
@@ -2100,23 +2100,27 @@ trait Functionals { self: STypeChecker with Common =>
     new FnNameInfo(method, null).normalizedSchema(schema)
 
   /** How many variables of its where clause a call of the declaration has static arguments for. */
-  private def whereVariables(f: Functional): Int = Signature.variablesAtCall(whereClauseRead(f)).size
+  private def whereVariables(f: Functional): Int = Signature.variablesAtCall(whereClauseRead(f), f.parameters).size
 
   /**
    * The unlifted static arguments of a checked call of a method: those that the checker
    * inferred, or those that the call writes, with the ones of its where clause's variables.
    */
-  private def ownStaticArgs(written: List[StaticArg], chosen: AppCandidate): List[StaticArg] =
-    if (written.isEmpty) chosen.sargs.filter(!_.isLifted)
+  private def ownStaticArgs(written: List[StaticArg], chosen: AppCandidate): List[StaticArg] = {
+    val called = chosen.sargs.filter(!_.isLifted)
+    if (written.isEmpty) called
     else (for (m <- chosen.fnl; arrow <- makeArrowFromFunctional(m);
-               all <- withWhereArgs(written, arrow, whereVariables(m)).toOption) yield all).getOrElse(written)
+               all <- withWhereArgs(written, arrow, whereVariables(m), Some(called)).toOption) yield all).getOrElse(written)
+  }
 
   private def whereVariables(o: Overloading): Int =
     getFunctionalsFromName(o.getUnambiguousName).headOption.map(whereVariables(_)).getOrElse(0)
 
   /** The applicand of a checked call, at the chosen declaration (withWhereArgsAt). */
   private def withWhereArgsAt(fn: Expr, chosen: AppCandidate): Expr = (fn, chosen.overloading) match {
-    case (f: FunctionalRef, Some(o)) => withWhereArgsAt(f, o, chosen.sargs.filter(_.isLifted))
+    case (f: FunctionalRef, Some(o)) =>
+      val (lifted, called) = chosen.sargs.partition(_.isLifted)
+      withWhereArgsAt(f, o, lifted, called)
     case _ => fn
   }
 
@@ -2124,14 +2128,14 @@ trait Functionals { self: STypeChecker with Common =>
    * A reference that writes static arguments, with the ones of the variables of the
    * declaration's where clause after them; any other as it is.
    */
-  private def withWhereArgsAt(fn: FunctionalRef, o: Overloading, lifted: List[StaticArg]): FunctionalRef = {
+  private def withWhereArgsAt(fn: FunctionalRef, o: Overloading, lifted: List[StaticArg], called: List[StaticArg]): FunctionalRef = {
     val variables = if (fn.getStaticArgs.isEmpty) 0 else whereVariables(o)
     if (variables == 0) return fn
     val schema = o.getSchema.unwrap
     val arrow = if (lifted.isEmpty) schema
                 else staticInstantiation(lifted, renameStaticParamsApart(schema, lifted, !_.isLifted), true, false).
                   getOrElse(schema).asInstanceOf[ArrowType]
-    withWhereArgs(toListFromImmutable(fn.getStaticArgs), arrow, variables) match {
+    withWhereArgs(toListFromImmutable(fn.getStaticArgs), arrow, variables, Some(called)) match {
       case Right(all) => withStaticArgs(fn, all)
       case Left(refusal) => signalIllFormedCall(fn, refusal); fn
     }
@@ -2261,7 +2265,7 @@ trait Functionals { self: STypeChecker with Common =>
           // fix, but at a functional method of a generic type the call fixes them, since
           // a bound can name the type's parameters too (withWhereArgsAt).
           val written = if (getStaticParams(ty).exists(_.isLifted)) Right(sargs)
-                        else withWhereArgs(sargs, ty, whereVariables(o))
+                        else withWhereArgs(sargs, ty, whereVariables(o), None)
           refusal = refusal.orElse(written.left.toOption)
           written.toOption.flatMap(all =>
             staticInstantiation(all, renameStaticParamsApart(ty, all, _.isLifted),
@@ -2326,7 +2330,7 @@ trait Functionals { self: STypeChecker with Common =>
                   NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
         }
         val reference = checkedOverloadings match {
-          case List(o) if !applied => withWhereArgsAt(fn, o, Nil)
+          case List(o) if !applied => withWhereArgsAt(fn, o, Nil, Nil)
           case _ => fn
         }
         addType(withOverloadingsOf(reference, typed), getType(typed).get)
