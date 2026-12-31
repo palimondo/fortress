@@ -1,0 +1,6 @@
+{"lens": "pleased", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-a8b268f1-427e", "on": {"annotations": "2cc741b9ddea"}, "by": "Sonnet at medium, workbench/phases/pleased.py@fdf27302bd", "made": "2026-12-31T07:58Z"}
+{"id": "c1a4e51f-7cd0", "n": 2, "words": "It is quite helpful to get a sense of what is changing in the Fortress language after the landing.", "with": "Seeing what changes in Fortress after a landing"}
+{"id": "1b8bdba4-d950", "n": 4, "words": "But being able to extend the library with complex numbers, like we did from the user program, because the standard library did not ship with complex numbers. That seemed like a practical thing we were able to do.", "with": "Adding complex numbers to the library from a user program"}
+{"id": "e38a0eab-4fc5", "n": 1, "words": "Reading done.  LGTM.", "with": "What they had read (LGTM)"}
+{"id": "d5d56907-774a", "n": 1, "words": "This is mostly fine.", "with": "What was presented, mostly fine"}
+{"id": "88e1af25-7d1f", "n": 1, "words": "we earlier successfully applied a pattern that the Fable judge reviewed the probe result and we took its default recommendation without my input if I don't reply in time. How about that?", "with": "Earlier pattern: Fable judge review, default taken without reply"}

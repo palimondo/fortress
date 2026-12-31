@@ -1,0 +1,5 @@
+{"lens": "pleased", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9cb6a802-93c5", "on": {"annotations": "321987536f72"}, "by": "Sonnet at medium, workbench/phases/pleased.py@fdf27302bd", "made": "2026-12-31T07:58Z"}
+{"id": "7add3c26-4246", "n": 9, "words": "I did read the coordinator rewrite plan. It looks good to me", "with": "The coordinator rewrite plan"}
+{"id": "04810d95-7af0", "n": 11, "words": "I think we had some relatively successful process that we should replicate here", "with": "An earlier, relatively successful process worth replicating"}
+{"id": "bccefaef-e138", "n": 7, "words": "the success criterion that you shrinked it is excellent but if we lose some of the critical functionality then we must try to find some middle ground", "with": "How much the trial shrank the entries"}
+{"id": "74e154d0-1ec3", "n": 1, "words": "records here were kept because we needed the stable identifier to be able to refer to them. So by introducing the numbering system, we regain that part and we are free to rewrite the titles and contents freely. So I think we've solved that problem.", "with": "Numbering system solving the stable identifier problem"}

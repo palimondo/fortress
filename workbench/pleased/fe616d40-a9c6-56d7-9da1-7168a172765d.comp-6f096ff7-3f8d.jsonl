@@ -1,0 +1,3 @@
+{"lens": "pleased", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-6f096ff7-3f8d", "on": {"annotations": "59f2ba93a314"}, "by": "Sonnet at medium, workbench/phases/pleased.py@fdf27302bd", "made": "2026-12-31T07:58Z"}
+{"id": "a650ce8a-7ce7", "n": 16, "words": "I have now read the F351 about compiled transactions, and both rewrites use wildcards in the file name for tests, which seems fine to me", "with": "both rewrites' wildcards in test file names"}
+{"id": "a650ce8a-7ce7", "n": 56, "words": "Here, with this point, after the rewrite by workflow, it is like what I would expect. So this whole fact 297 for me doesn't carry any new information.", "with": "workflow rewrite of fact 297 matching expectations"}

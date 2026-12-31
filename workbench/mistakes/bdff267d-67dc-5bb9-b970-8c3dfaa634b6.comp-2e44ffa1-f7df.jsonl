@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-2e44ffa1-f7df", "on": {"conversation": "c00e62f645d4", "annotations": "8fa042721912"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "581af505-38cc", "kind": "States something wrong or unchecked as fact", "what": "Wrote a rebuild plan with steps that did not fit the original code, unchecked until a reviewer found them.", "sure": 3, "full": 81, "made": "581af505-38cc", "against": "not named", "calls": 3}

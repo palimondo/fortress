@@ -1,0 +1,6 @@
+{"lens": "pleased", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-da0ac69c-3c56", "on": {"annotations": "fe0420822bb2"}, "by": "Sonnet at medium, workbench/phases/pleased.py@fdf27302bd", "made": "2026-12-31T07:58Z"}
+{"id": "d1173ba0-a8b0", "n": 5, "words": "But we now have a way to shrink the record that's loaded to context permanently for the coordinator session.", "with": "Now having a way to shrink the loaded record"}
+{"id": "d1173ba0-a8b0", "n": 9, "words": "there was a compression to lists of tests, etc. But if we now load it on demand later, that part is probably not necessary. But at least there was something.", "with": "The earlier compression at least produced something"}
+{"id": "bea83b07-20f1", "n": 41, "words": "Number 3, pilot one chunk of about 25 entries. Yes. I read it on a page. Excellent.", "with": "the pilot-chunk step, read on a page (\"Excellent\")"}
+{"id": "bf26c374-1f78", "n": 1, "words": "Ah, I see you are holding several past answers. Good job.", "with": "the coordinator holding several past answers"}
+{"id": "db1993b9-c261", "n": 16, "words": "because I think citing rows, gap ledger rows in tests is fine, probably. I assume these are like the reproducers.", "with": "existing practice of citing ledger rows in tests"}

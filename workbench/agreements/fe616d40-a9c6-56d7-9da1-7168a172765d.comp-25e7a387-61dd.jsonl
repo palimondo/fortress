@@ -1,0 +1,2 @@
+{"lens": "agreements", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-25e7a387-61dd", "on": {"conversation": "90e260caef53", "annotations": "b40122cedae2"}, "by": "Opus, agreements.py of 25 December, workbench/reading-blocks/studies/agreements", "made": "2026-12-31T07:46Z"}
+{"id": "cfe6e206-3dfb", "agreed": "The APL source stays as it was; its translation layer carries the sizes, and both programs enter run 2.", "became": "kept", "step": "none", "evidence": "a02141557", "sure": 3, "said": 2}

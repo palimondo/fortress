@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-283b1dff-11d7", "on": {"conversation": "84c082c34357", "annotations": "e1835d12e3f1"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "bb43357b-6a49", "kind": "Fits nowhere else", "what": "Mistyped the text to be replaced in the plan file, so the edit failed and had to be repeated.", "sure": 3, "full": 112, "made": "0035dbfd-8cb3", "against": "not named", "calls": 9}

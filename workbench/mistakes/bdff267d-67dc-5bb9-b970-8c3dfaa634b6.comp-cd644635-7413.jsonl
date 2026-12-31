@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-cd644635-7413", "on": {"conversation": "13033b679d05", "annotations": "4d7ec97f0789"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "7d800bca-c57f", "kind": "Fits nowhere else", "what": "Ran a cleaning command to free disk space without seeing that it also deletes generated files kept in the repository.", "sure": 3, "full": 91, "made": "6c4efd86-b42a", "against": "not named", "calls": 2}

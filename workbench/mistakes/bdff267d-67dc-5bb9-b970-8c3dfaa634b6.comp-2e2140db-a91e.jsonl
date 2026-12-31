@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-2e2140db-a91e", "on": {"conversation": "f020dbdaccb7", "annotations": "fd2ded281249"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "e918d309-b1cc", "kind": "States something wrong or unchecked as fact", "what": "Called a phrase the project's motto in the README draft without checking the source; it appears only in press coverage.", "sure": 3, "full": 132, "made": "e918d309-b1cc", "against": "not named", "calls": 5}

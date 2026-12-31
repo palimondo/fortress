@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-896c7a99-8776", "on": {"conversation": "4744e28dd469", "annotations": "682e766f8bde"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "e6295ea1-cce1", "kind": "Fits nowhere else", "what": "Laid out the README's list of papers as a clumsy table with an overloaded introduction, where a simple list would have read better.", "sure": 2, "full": 113, "made": "c5213672-17a7", "against": "not named", "calls": 12}

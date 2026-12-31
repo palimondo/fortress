@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "start", "on": {"conversation": "747271be0548", "annotations": "eb31d92f15ed"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "a6d9cb20-0e3f", "about": ["935287da-ff81"], "kind": "Says more than is needed", "what": "It relayed every line of the setup log when a sign that the setup was not stuck would have been enough.", "sure": 3, "full": 69, "made": "935287da-ff81", "against": "not named", "calls": 6}

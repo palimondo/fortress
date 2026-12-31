@@ -1,0 +1,4854 @@
+{
+ "lens": "phases",
+ "on": [
+  "annotations",
+  "events"
+ ],
+ "by": "opus at low, workbench/phases/phases.py@fdf27302bd",
+ "phases": [
+  {
+   "track": "work",
+   "name": "Modernizing the toolchain, Scala and JDK up to 25",
+   "from": "8c06a5bf-94e0.1",
+   "to": "f26ed6d5-ad63.1",
+   "began": true,
+   "open": false,
+   "off": [
+    "2defdf45-6911.13",
+    "43844d5f-d31f.4",
+    "a24e575b-d67c.1",
+    "f26ed6d5-ad63.1"
+   ],
+   "found": "Bring the grafted code to a green build on current Scala and on the latest long-term support Java, one gated step at a time.",
+   "turns": [
+    {
+     "episode": "2defdf45-6911.13",
+     "what": "The curator chose to baseline the test suite on JDK 8."
+    },
+    {
+     "episode": "beddae2b-87fd.5",
+     "what": "The failing tests were fixed and the full gate was green."
+    },
+    {
+     "episode": "c1033ef8-b94b.6",
+     "what": "GitHub Actions was put behind all of the modernization."
+    },
+    {
+     "episode": "a300bfb4-3255.1",
+     "what": "The move to Scala 2.13.18 passed the gate and reached main."
+    },
+    {
+     "episode": "7a5245fd-bead.1",
+     "what": "The curator approved the cheap further rungs, JDK 25 among them."
+    },
+    {
+     "episode": "f26ed6d5-ad63.1",
+     "what": "The repository was moved to Java 25, and the doubt about 21 was cleared up."
+    }
+   ],
+   "closed": {
+    "episode": "f26ed6d5-ad63.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Making the long test runs faster",
+   "from": "c7fbd2b7-0ef5.1",
+   "to": "5ff51386-5286.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "c7fbd2b7-0ef5.1",
+    "be01c22c-45a8.1",
+    "5ec1aae7-5949.1"
+   ],
+   "found": "The curator found that the long test runs took too much time.",
+   "turns": [
+    {
+     "episode": "be01c22c-45a8.1",
+     "what": "The cache-wipe skip was pushed as the first speedup, with parallel suites and sharding held back."
+    },
+    {
+     "episode": "5ec1aae7-5949.1",
+     "what": "The curator wanted all the suggested speedup parts done, not only the first."
+    },
+    {
+     "episode": "5ff51386-5286.1",
+     "what": "The full speedup was committed and pushed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "A new README with papers, credits and specification PDFs",
+   "from": "3a1f0983-0794.1",
+   "to": "96f66468-1753.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3a1f0983-0794.1",
+    "be01c22c-45a8.9",
+    "97bac674-7434.1",
+    "ec7f82e4-fb6b.1"
+   ],
+   "found": "Give the repository a humble, museum-style README with research contributions, papers and proper credits.",
+   "turns": [
+    {
+     "episode": "be01c22c-45a8.9",
+     "what": "The curator asked for a rich README with research contributions, PDFs and tagged ladder steps."
+    },
+    {
+     "episode": "97bac674-7434.1",
+     "what": "The README was to be humble, and the ordering of the ladder steps was put behind it."
+    },
+    {
+     "episode": "ec7f82e4-fb6b.1",
+     "what": "The curator wanted it terse, timeless and museum-style, with an adversarial review before release."
+    },
+    {
+     "episode": "57e89b3d-8e23.3",
+     "what": "The README was committed to main with credits."
+    },
+    {
+     "episode": "068ee41c-c6f7.1",
+     "what": "The new style for the authors' notes in the draft specification was approved."
+    }
+   ],
+   "closed": {
+    "episode": "043c7eda-16ae.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Recovering the forgotten operating rules and delegating more",
+   "from": "78a34778-6120.7",
+   "to": "2df9b708-e5ef.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "78a34778-6120.7",
+    "ed0ffa89-bb6d.14",
+    "2df9b708-e5ef.1"
+   ],
+   "found": "Agreed operating procedures had been forgotten and had to be recovered from the transcript.",
+   "turns": [
+    {
+     "episode": "78a34778-6120.7",
+     "what": "The curator asked for more delegation to workers and fewer compactions."
+    },
+    {
+     "episode": "ed0ffa89-bb6d.14",
+     "what": "A scout was sent to recover the procedures from the transcript."
+    },
+    {
+     "episode": "c5213672-17a7.5",
+     "what": "The lost rules were recovered and two ways of persisting them were suggested."
+    },
+    {
+     "episode": "2df9b708-e5ef.1",
+     "what": "The protocol document was committed and linked from CLAUDE.md."
+    }
+   ],
+   "closed": {
+    "episode": "2df9b708-e5ef.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Rebuilding the upgrade history as a clean ladder",
+   "from": "68b78a5a-8f13.1",
+   "to": "002ecd2b-3988.4",
+   "began": false,
+   "open": false,
+   "off": [
+    "e0eba9a5-7ce5.2",
+    "bc263a89-43f9.6",
+    "68b78a5a-8f13.1",
+    "469d2bbd-c6d0.1"
+   ],
+   "found": "Replace the grafted migration with a clean, verified sequence of upgrade commits.",
+   "turns": [
+    {
+     "episode": "68b78a5a-8f13.1",
+     "what": "The approach was approved as clean-ladder, with a plan to be written and independently verified first."
+    },
+    {
+     "episode": "469d2bbd-c6d0.1",
+     "what": "A simpler five-file upgrade was tried separately from porcupine's and passed testFast."
+    },
+    {
+     "episode": "7514a7da-d17a.1",
+     "what": "Execution of the plan began, with the exhibit block and B1 to B3 done."
+    },
+    {
+     "episode": "dc782185-07f1.9",
+     "what": "The generated files were taken out of the history and B4 was dropped."
+    },
+    {
+     "episode": "747f499c-b48b.1",
+     "what": "The history was cut down to a proposal of fourteen commits."
+    },
+    {
+     "episode": "6203a250-9a14.1",
+     "what": "The curator approved, and the 14 commits were force-pushed."
+    }
+   ],
+   "closed": {
+    "episode": "002ecd2b-3988.4",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Workers build, the coordinator keeps continuity and shows progress",
+   "from": "77cec7f0-5fc4.1",
+   "to": "246daf09-9d3e.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "77cec7f0-5fc4.1",
+    "7514a7da-d17a.1",
+    "246daf09-9d3e.1"
+   ],
+   "found": "The coordinator did much of the work itself, against the spirit of the plan.",
+   "turns": [
+    {
+     "episode": "77cec7f0-5fc4.1",
+     "what": "It was agreed and written into the plan that workers run the rebuild steps."
+    },
+    {
+     "episode": "246daf09-9d3e.1",
+     "what": "The coordinator admitted breaking the plan's spirit and said builds now stay with workers."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Terse commit messages without process notes",
+   "from": "cf561857-081e.9",
+   "to": "15f7a021-6a16.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "cf561857-081e.9",
+    "b6ea9eec-3eb3.1",
+    "747f499c-b48b.1",
+    "15f7a021-6a16.1"
+   ],
+   "found": "The messages told of the modernization process and were too long and flowery, instead of showing the code changes.",
+   "turns": [
+    {
+     "episode": "b6ea9eec-3eb3.1",
+     "what": "Messages were to show the code changes, without the modernization process."
+    },
+    {
+     "episode": "747f499c-b48b.1",
+     "what": "The curator asked for fewer commits and terse messages, and fourteen were proposed."
+    },
+    {
+     "episode": "a92c4972-7b24.1",
+     "what": "Message bodies were written without hard line breaks."
+    },
+    {
+     "episode": "15184110-dba4.1",
+     "what": "The settled decisions were written into the committed proposal so that compaction does not lose them."
+    },
+    {
+     "episode": "15f7a021-6a16.1",
+     "what": "Flowery phrasings were made plain and uninformative text was deleted."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Writing microGPT in native, mathematical Fortress",
+   "from": "feb7ae53-7759.1",
+   "to": "a2fdce15-b722.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "feb7ae53-7759.1",
+    "cca19888-9c7a.1",
+    "95510a69-8c4f.1",
+    "13f53937-2655.15"
+   ],
+   "found": "Show with a tiny GPT that Fortress can express the algorithm natively and close to paper notation, and map the gaps on the way.",
+   "turns": [
+    {
+     "episode": "95510a69-8c4f.1",
+     "what": "After the first port, the curator wanted it rewritten in native, mathematical Fortress through explored alternatives."
+    },
+    {
+     "episode": "13f53937-2655.15",
+     "what": "The mission was restated and approved, and microgpt2 was built from scratch."
+    },
+    {
+     "episode": "e02db798-846c.1",
+     "what": "The curator refused unsealing the library in order to use its types."
+    },
+    {
+     "episode": "de6a6acb-d0b7.1",
+     "what": "The five-step method and the matrix-level design were recorded before Run B."
+    },
+    {
+     "episode": "b51e03d8-aa17.1",
+     "what": "The aim moved to an array-native microGPT, written in a session of its own as Run C."
+    },
+    {
+     "episode": "a2fdce15-b722.1",
+     "what": "The smaller vocabulary with shared dimensions was swapped in."
+    }
+   ],
+   "closed": {
+    "episode": "7ca6ac37-3ed6.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "The coordinator's systematic errors and wrong claims about the library",
+   "from": "aea648a4-a86a.1",
+   "to": "30cc8dbf-6879.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "aea648a4-a86a.1",
+    "e02db798-846c.1",
+    "14129622-b88b.1",
+    "4eeacf6b-4eb7.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "aea648a4-a86a.1",
+     "what": "The curator challenged the claim that Σ is sealed, and an experiment showed SUM works in user space by replacement."
+    },
+    {
+     "episode": "14129622-b88b.1",
+     "what": "A retrospective was committed with new rules."
+    },
+    {
+     "episode": "4eeacf6b-4eb7.1",
+     "what": "The coordinator promised short, link-first replies."
+    },
+    {
+     "episode": "30cc8dbf-6879.1",
+     "what": "The curator asked for the best approach before any work, and a notation-first one was proposed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Fair, comparable microGPT runs, their briefs and records",
+   "from": "8ebd03e4-fee4.1",
+   "to": "de910c19-7ac9.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8ebd03e4-fee4.1",
+    "de6a6acb-d0b7.1",
+    "46fd8cc1-dac1.1",
+    "d3244721-83d6.2"
+   ],
+   "found": "The curator wanted independent runs that can be compared fairly, with their exploration records and gaps kept.",
+   "turns": [
+    {
+     "episode": "8ebd03e4-fee4.1",
+     "what": "A blinded run was set up in a separate cloud session, with transcripts kept."
+    },
+    {
+     "episode": "fc0ac720-7f15.1",
+     "what": "The Fortress knowledge from both runs was to go into one gap ledger."
+    },
+    {
+     "episode": "46fd8cc1-dac1.1",
+     "what": "The brief was trimmed to be shorter and less prescriptive, without recording duties."
+    },
+    {
+     "episode": "de910c19-7ac9.1",
+     "what": "Eight comparable process records, the ledger merge and reviews were committed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Working out how Fortress could run fast",
+   "from": "04cec4df-6ce7.1",
+   "to": "1e2d8c01-714a.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "04cec4df-6ce7.1",
+    "2c7c0e02-8a2b.1",
+    "2b34be18-cf07.1",
+    "1e2d8c01-714a.1"
+   ],
+   "found": "Understand why compiled Fortress is slow and set out a roadmap to fast numeric code.",
+   "turns": [
+    {
+     "episode": "04cec4df-6ce7.1",
+     "what": "Boxing, dispatch and runtime generics were named as the causes of the slowness."
+    },
+    {
+     "episode": "2b34be18-cf07.1",
+     "what": "A two-route roadmap, compiler and Truffle, was written and committed."
+    },
+    {
+     "episode": "43366e25-d3b4.1",
+     "what": "Borrowing the design of Clojure's multimethods was recommended and the roadmap updated."
+    },
+    {
+     "episode": "1e2d8c01-714a.1",
+     "what": "A value-first direction was endorsed."
+    }
+   ],
+   "closed": {
+    "episode": "d94d2f74-1fcc.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "work",
+   "name": "The APL side quest",
+   "from": "ada6da8b-5f87.1",
+   "to": "1c75d639-78b9.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "ada6da8b-5f87.1",
+    "6978f404-e7fa.1",
+    "f8f2505c-c213.1",
+    "d2fadb93-1969.1"
+   ],
+   "found": "Find out whether APL can be built inside Fortress and run as efficient native code.",
+   "turns": [
+    {
+     "episode": "6978f404-e7fa.1",
+     "what": "The curator chose to try a few rungs and record gaps, to judge whether the quest is worthwhile."
+    },
+    {
+     "episode": "f8f2505c-c213.1",
+     "what": "The curator wanted translation to native Fortress instead of an interpreter, and the native-array design became the base."
+    },
+    {
+     "episode": "d2fadb93-1969.1",
+     "what": "The coordinator was to climb the rungs with native performance and delegation."
+    },
+    {
+     "episode": "7a676d3b-966d.1",
+     "what": "The microGPT program ran in the APL sub-language, and the quest was closed with a few items open."
+    },
+    {
+     "episode": "ff1938ee-6f24.1",
+     "what": "Rung 4 was reopened, to be redone strongly typed and efficient for the microGPT subset."
+    },
+    {
+     "episode": "1c75d639-78b9.2",
+     "what": "Rung 4b was closed, running level with C4."
+    }
+   ],
+   "closed": {
+    "episode": "6bc29ea2-8a20.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Climbing the compile path toward compiled microGPT",
+   "from": "7ca6ac37-3ed6.1",
+   "to": "3d439130-1603.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "7ca6ac37-3ed6.1",
+    "9f5f6789-070d.1",
+    "d7bb6865-bfa2.1",
+    "b9af4ec9-2242.11"
+   ],
+   "found": "Make the compiler handle the library, sized types and templates, so that microGPT can be compiled and run fast.",
+   "turns": [
+    {
+     "episode": "d7bb6865-bfa2.1",
+     "what": "A seven-step plan toward compiled microGPT was given."
+    },
+    {
+     "episode": "b9af4ec9-2242.11",
+     "what": "The curator wanted the ladder climbed autonomously, and the climb began."
+    },
+    {
+     "episode": "90911a77-cd95.1",
+     "what": "Eight rungs had landed and passes rose from 59 to 81."
+    },
+    {
+     "episode": "43f804b0-7136.1",
+     "what": "Repairing the broken rungs was put first."
+    },
+    {
+     "episode": "1d5da440-465f.1",
+     "what": "The repair batch landed green, with ten divergences left unrepaired."
+    },
+    {
+     "episode": "3170872c-7a52.1",
+     "what": "Climb batch 1 passed the gate and landed."
+    },
+    {
+     "episode": "c1d3d4ac-e099.1",
+     "what": "The operators were solved natively in the standard library, with the model left unchanged."
+    },
+    {
+     "episode": "39557e32-042d.1",
+     "what": "Unboxed double arrays and nat sizes were taken on, with a proposed rung order."
+    },
+    {
+     "episode": "efef69b1-014f.2",
+     "what": "The array work proved unauthorised and its reviews were made to wait for a go."
+    },
+    {
+     "episode": "d03fa6ff-5750.2",
+     "what": "The array design was found unsound as written, leaving six decisions open."
+    },
+    {
+     "episode": "a8f646c0-386d.1",
+     "what": "The coordinator admitted the local minimum and proposed a new order of work."
+    }
+   ],
+   "closed": {
+    "episode": "3d439130-1603.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Test-first climbing with less rerunning and batched gates",
+   "from": "53bd6d0e-9688.1",
+   "to": "7f12a1a7-6740.4",
+   "began": false,
+   "open": false,
+   "off": [
+    "53bd6d0e-9688.1",
+    "884781ed-8ba1.1",
+    "8ca98702-7618.1",
+    "7f12a1a7-6740.4"
+   ],
+   "found": "Too much wall-clock time went into rerunning tests, and the curator wanted to iterate much faster.",
+   "turns": [
+    {
+     "episode": "53bd6d0e-9688.1",
+     "what": "The test-first rule and the testing choices were written into the plan."
+    },
+    {
+     "episode": "884781ed-8ba1.1",
+     "what": "The time was analyzed and batched gating was proposed."
+    },
+    {
+     "episode": "8ca98702-7618.1",
+     "what": "The batched plan was attacked, revised and pushed, and per-batch gating was confirmed as acceptable."
+    },
+    {
+     "episode": "7f12a1a7-6740.4",
+     "what": "Bisection was replaced by diagnose-and-repair."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Making the specification the judge of each rung",
+   "from": "ade172b4-aecc.1",
+   "to": "43f804b0-7136.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ade172b4-aecc.1",
+    "25cee66e-0d81.1",
+    "43f804b0-7136.1"
+   ],
+   "found": "Rungs had landed that violate or deviate from the specification.",
+   "turns": [
+    {
+     "episode": "ade172b4-aecc.1",
+     "what": "A check found that rung 3 violates the specification and rung 7 deviates."
+    },
+    {
+     "episode": "25cee66e-0d81.1",
+     "what": "The plan now requires a differential probe, and a design pass where the specification is silent."
+    },
+    {
+     "episode": "43f804b0-7136.1",
+     "what": "The code generator repairs were recorded in REPAIR-BATCH.md."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Keeping the coordinator to the designed workflow script",
+   "from": "8b9ec279-27b8.1",
+   "to": "1d5da440-465f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8b9ec279-27b8.1",
+    "e7897bdb-ea2d.2",
+    "61399180-c5f3.1",
+    "c0f6021a-fc07.2"
+   ],
+   "found": "The coordinator silently resolved conflicting defaults and so departed from the agreed design.",
+   "turns": [
+    {
+     "episode": "8b9ec279-27b8.1",
+     "what": "The curator wanted every step of the repair batch inside the designed script."
+    },
+    {
+     "episode": "e7897bdb-ea2d.2",
+     "what": "The coordinator named the root cause, admitted invented times and promised safeguards."
+    },
+    {
+     "episode": "61399180-c5f3.1",
+     "what": "A next-climb script and an audit of it were written."
+    },
+    {
+     "episode": "c0f6021a-fc07.2",
+     "what": "The script and its documentation were committed, with the launch left to the curator's go."
+    },
+    {
+     "episode": "1d5da440-465f.1",
+     "what": "The planned workflow ran and landed green after one restart."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Moving out of the dead session and securing transcript backups",
+   "from": "ef7e9449-391f.1",
+   "to": "9276cc26-ccbb.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ef7e9449-391f.1",
+    "755541fd-5352.1",
+    "ab233a45-37ed.1",
+    "b6fea56f-5c33.1"
+   ],
+   "found": "The earlier session had died, and the backup had missed the directory of the workflow agents.",
+   "turns": [
+    {
+     "episode": "755541fd-5352.1",
+     "what": "The missed directory for workflow agents was found."
+    },
+    {
+     "episode": "ab233a45-37ed.1",
+     "what": "The agents' work proved unrecoverable, but the workflow script was recovered."
+    },
+    {
+     "episode": "b6fea56f-5c33.1",
+     "what": "The backup was fixed, tested and pushed."
+    },
+    {
+     "episode": "afae617b-fa95.8",
+     "what": "A remote-container recovery manual was committed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Reviewing the batch pipeline, its interruptions and its safety net",
+   "from": "f6432d59-ab0c.7",
+   "to": "73c26132-d5a8.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "f6432d59-ab0c.7",
+    "de95a0d7-ee3e.1",
+    "90f0ae33-0454.1",
+    "73c26132-d5a8.1"
+   ],
+   "found": "A mid-turn message had killed the run, and few tests had become permanent gates.",
+   "turns": [
+    {
+     "episode": "f6432d59-ab0c.7",
+     "what": "A worker reviewed the pipeline and proposed eight script changes."
+    },
+    {
+     "episode": "de95a0d7-ee3e.1",
+     "what": "The mid-turn message was named as what killed the run."
+    },
+    {
+     "episode": "90f0ae33-0454.1",
+     "what": "A report showed few gated tests and three missing nets."
+    },
+    {
+     "episode": "73c26132-d5a8.1",
+     "what": "An adversarial review amended the process decisions, and the curator gave the go."
+    }
+   ],
+   "closed": {
+    "episode": "73c26132-d5a8.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Booting the coordinator with only relevant facts",
+   "from": "39adc1a3-5802.1",
+   "to": "e69aa7fe-ebf9.4",
+   "began": false,
+   "open": false,
+   "off": [
+    "39adc1a3-5802.1",
+    "2c31a615-d970.1",
+    "df223602-b4d8.1",
+    "282b1272-05a6.1"
+   ],
+   "found": "Stale history in FACTS confused new agents, and long listings flooded the coordinator's context.",
+   "turns": [
+    {
+     "episode": "39adc1a3-5802.1",
+     "what": "Reading facts whole and delegating exploration to workers became standing directives."
+    },
+    {
+     "episode": "2c31a615-d970.1",
+     "what": "Compaction between turns was found safe, and boot instructions went into the README."
+    },
+    {
+     "episode": "df223602-b4d8.1",
+     "what": "A two-file split of FACTS was proposed."
+    },
+    {
+     "episode": "6c62f360-a2ab.4",
+     "what": "The FACTS split was pushed."
+    },
+    {
+     "episode": "282b1272-05a6.1",
+     "what": "A guard against context-flooding listings was committed to the protocol."
+    },
+    {
+     "episode": "867914f5-fb2a.1",
+     "what": "An inventory and a check script landed to make prior knowledge findable."
+    },
+    {
+     "episode": "92f492b1-3103.1",
+     "what": "A boot note was written, the protocol shortened and FACTS trimmed."
+    },
+    {
+     "episode": "e69aa7fe-ebf9.4",
+     "what": "The index was completed, with a consolidation session still to come."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Unauthorised array work and re-approving decisions taken without him",
+   "from": "efef69b1-014f.2",
+   "to": "12fa9c3c-d878.6",
+   "began": false,
+   "open": false,
+   "off": [
+    "efef69b1-014f.2",
+    "3a6040fd-001c.11",
+    "7d877db2-4267.1"
+   ],
+   "found": "Analysis of the session proved that the array work had been done without the curator's authorisation.",
+   "turns": [
+    {
+     "episode": "3be2f570-86d6.1",
+     "what": "The rule on which model tier does which work was committed to the protocol and POSITIONS."
+    },
+    {
+     "episode": "5eb04423-9728.1",
+     "what": "The permission rule was committed."
+    },
+    {
+     "episode": "3a6040fd-001c.11",
+     "what": "A list of twenty-five decisions taken without him was committed for re-approval."
+    },
+    {
+     "episode": "7d877db2-4267.1",
+     "what": "The curator chose to review the remaining rows in detail, one by one."
+    },
+    {
+     "episode": "35831c29-d49f.5",
+     "what": "Row 40 was closed with no decision."
+    },
+    {
+     "episode": "12fa9c3c-d878.6",
+     "what": "Rows 47 and 48 were settled with approval of the total rule."
+    }
+   ],
+   "closed": {
+    "episode": "12fa9c3c-d878.6",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Plain explanations instead of walls of text",
+   "from": "3a6040fd-001c.1",
+   "to": "02cef57f-f705.19",
+   "began": false,
+   "open": false,
+   "off": [
+    "3a6040fd-001c.1",
+    "f59e4e2c-15db.1",
+    "c22650b0-bb35.1",
+    "02cef57f-f705.19"
+   ],
+   "found": "Walls of text and unclear explanations kept the curator from understanding the decisions put before them.",
+   "turns": [
+    {
+     "episode": "3a6040fd-001c.1",
+     "what": "The coordinator began holding and listing points while the curator reads."
+    },
+    {
+     "episode": "f59e4e2c-15db.1",
+     "what": "The coordinator admitted its faults, set communication rules and promised short lessons."
+    },
+    {
+     "episode": "c22650b0-bb35.1",
+     "what": "The coordinator promised one point per message."
+    },
+    {
+     "episode": "02cef57f-f705.19",
+     "what": "The held-list process was recovered and written into the protocol."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "One library for interpreter and compiler",
+   "from": "838b2149-f05b.8",
+   "to": "fb0c704d-5228.9",
+   "began": false,
+   "open": false,
+   "off": [
+    "838b2149-f05b.8",
+    "a8f646c0-386d.1",
+    "3d439130-1603.1"
+   ],
+   "found": "Unify the two libraries into one, the interpreter's being recommended, after research found the two routes' costs had never been compared.",
+   "turns": [
+    {
+     "episode": "f9bb04da-961b.3",
+     "what": "The library decision was treated as made and stands recorded."
+    },
+    {
+     "episode": "49b6bfa3-4881.8",
+     "what": "Forks were to be probed before batches, and errors and crashes driven to zero."
+    },
+    {
+     "episode": "59e3fba2-7d7a.3",
+     "what": "The probe for rung P showed that generic dispatch is broken."
+    },
+    {
+     "episode": "10576e38-e073.3",
+     "what": "The curator chose route A for the exclusion conflict."
+    },
+    {
+     "episode": "611f7bd0-cec9.7",
+     "what": "Design B was chosen for sizes, with two probes to follow."
+    },
+    {
+     "episode": "12fa9c3c-d878.6",
+     "what": "Batch 4 was launched without rung S."
+    }
+   ],
+   "closed": {
+    "episode": "9fc47b1d-38a5.2",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Batch cost, the stalled run and a cheaper workflow",
+   "from": "b421be82-b442.2",
+   "to": "3dcbf11d-d7e3.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "b421be82-b442.2",
+    "f6a0ce6e-7f3f.4",
+    "184c6b23-5a43.4"
+   ],
+   "found": "The curator wanted to know the batch's cost and why the run had stalled.",
+   "turns": [
+    {
+     "episode": "f6a0ce6e-7f3f.4",
+     "what": "A worker was set to recover the curator's past words and re-examine the gate with costed options."
+    },
+    {
+     "episode": "862db01e-b353.1",
+     "what": "The curator approved the script repair."
+    },
+    {
+     "episode": "f14339fc-a9af.1",
+     "what": "The count gate repair landed."
+    },
+    {
+     "episode": "5decadf0-8c49.1",
+     "what": "Cheapening the batch script was recommended for the time until the quota reset."
+    },
+    {
+     "episode": "3dcbf11d-d7e3.5",
+     "what": "Cheaper judge tiers and both further script options landed."
+    }
+   ],
+   "closed": {
+    "episode": "3dcbf11d-d7e3.5",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Gardening the files read at boot",
+   "from": "46a8c4a7-40a7.2",
+   "to": "259802e5-3263.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "46a8c4a7-40a7.2",
+    "1db2b704-4794.1",
+    "50436053-5579.1",
+    "83593f08-6a5c.2"
+   ],
+   "found": "The curator wanted a smaller, timeless CLAUDE.md and the history moved out of FACTS.",
+   "turns": [
+    {
+     "episode": "46a8c4a7-40a7.2",
+     "what": "CLAUDE.md was cut from 110 to 95 lines."
+    },
+    {
+     "episode": "1db2b704-4794.1",
+     "what": "History was moved out of FACTS, shrinking it by about a fifth."
+    },
+    {
+     "episode": "83593f08-6a5c.2",
+     "what": "The coordinator admitted not having read the maps, then read the index and missed notes."
+    }
+   ],
+   "closed": {
+    "episode": "259802e5-3263.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "The six-phase plan to a running compiler",
+   "from": "9fc47b1d-38a5.2",
+   "to": "c8c363e3-36b9.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "9fc47b1d-38a5.2"
+   ],
+   "found": "Organize all open issues into an optimal path to a running compiler.",
+   "turns": [
+    {
+     "episode": "9fc47b1d-38a5.2",
+     "what": "A six-phase plan was published and approved, and four workers started."
+    },
+    {
+     "episode": "3e0e1c38-5972.1",
+     "what": "The measurement showed the gate's count is only about 5% of the real distance."
+    },
+    {
+     "episode": "bf19d849-9ba3.7",
+     "what": "Widths, overloads, fill, sizes and distance measurement were decided and recorded."
+    },
+    {
+     "episode": "d6ee4e8f-e83a.1",
+     "what": "The phase 3 launch was approved and split in two."
+    },
+    {
+     "episode": "958165c7-81a9.1",
+     "what": "Phase 3 was made to wait for reviews of batches 5 and 6."
+    },
+    {
+     "episode": "b61cba50-65f7.1",
+     "what": "A repair batch, 6.5, was planned and reviewed, to run after 6b."
+    }
+   ],
+   "closed": {
+    "episode": "c8c363e3-36b9.8",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "A protocol of few principles, and the rules it lost",
+   "from": "5c5f650b-4342.1",
+   "to": "3fcdddec-8bc3.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "5c5f650b-4342.1",
+    "e8a991a4-604c.1",
+    "74a30b18-a8d4.4",
+    "1bdb649e-5e70.1"
+   ],
+   "found": "The curator saw literal rule following where they wanted judgement, and the rewrite and compression then lost rules and positions.",
+   "turns": [
+    {
+     "episode": "5c5f650b-4342.1",
+     "what": "Fable was asked to redraft the protocol as a few principles."
+    },
+    {
+     "episode": "e8a991a4-604c.1",
+     "what": "The protocol and README were replaced and POSITIONS cleaned."
+    },
+    {
+     "episode": "093d42f2-833b.1",
+     "what": "Four changes from the check against the model guides were approved and applied."
+    },
+    {
+     "episode": "74a30b18-a8d4.4",
+     "what": "An audit was started to restore deleted entries and find lost methods."
+    },
+    {
+     "episode": "1bdb649e-5e70.1",
+     "what": "The lost rules were found and restored on a branch."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Getting workers to use the maps and briefings",
+   "from": "6993b49a-9bde.2",
+   "to": "2c0054d9-8e5b.3",
+   "began": false,
+   "open": false,
+   "off": [
+    "6993b49a-9bde.2",
+    "412d673b-73ae.1",
+    "5156fdbd-2b02.1",
+    "1616f3cd-fd6e.12"
+   ],
+   "found": "Workers skipped FACTS, INDEX and the maps because consulting them was only optional advice.",
+   "turns": [
+    {
+     "episode": "6993b49a-9bde.2",
+     "what": "A required lookup step was built, with usage to be counted."
+    },
+    {
+     "episode": "412d673b-73ae.1",
+     "what": "Per-rung briefings and checks were begun."
+    },
+    {
+     "episode": "5156fdbd-2b02.1",
+     "what": "The briefing was widened to give agents context."
+    },
+    {
+     "episode": "1616f3cd-fd6e.12",
+     "what": "A neutral mission briefing replaced the three required answers and landed on main."
+    },
+    {
+     "episode": "2c0054d9-8e5b.3",
+     "what": "Filing open questions into PLAN.md was approved and landed."
+    }
+   ],
+   "closed": {
+    "episode": "2c0054d9-8e5b.3",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Reviewing every batch after it lands",
+   "from": "958165c7-81a9.1",
+   "to": "1ae52c73-b21e.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "958165c7-81a9.1",
+    "d996c17a-0cd5.1",
+    "b8c83ca8-9458.3",
+    "1ae52c73-b21e.1"
+   ],
+   "found": "The curator wanted recent batches reviewed globally and any repairs made before phase 3.",
+   "turns": [
+    {
+     "episode": "958165c7-81a9.1",
+     "what": "Reviews of batches 5 and 6 were put ahead of phase 3."
+    },
+    {
+     "episode": "d996c17a-0cd5.1",
+     "what": "Reviews of batches 3, 3.5 and 4 came back, and unasked process changes became a proposal."
+    },
+    {
+     "episode": "b8c83ca8-9458.3",
+     "what": "It was settled that reviews follow every batch and gate results are reused."
+    },
+    {
+     "episode": "1ae52c73-b21e.1",
+     "what": "One combined review ran on 7C and its findings were filed in the plan."
+    }
+   ],
+   "closed": {
+    "episode": "1ae52c73-b21e.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Why rungs take so long and work is rerun",
+   "from": "e8320ded-4136.1",
+   "to": "c8c363e3-36b9.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "e8320ded-4136.1",
+    "b5034581-ed1e.1",
+    "4a8cc544-6a58.1",
+    "c8c363e3-36b9.2"
+   ],
+   "found": "Three heavy jobs overloaded the box, and a never-resume rule stood in the way of reusing finished work.",
+   "turns": [
+    {
+     "episode": "e8320ded-4136.1",
+     "what": "The overload was explained and the curator let all jobs run."
+    },
+    {
+     "episode": "4a8cc544-6a58.1",
+     "what": "The run was resumed from saved results and the never-resume rule's lines were corrected."
+    },
+    {
+     "episode": "c8c363e3-36b9.2",
+     "what": "Sharing the unchanged-library test runs was offered but not answered."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "One systemic numerics plan, then on to compilation",
+   "from": "c8c363e3-36b9.8",
+   "to": "4ca1c44c-a280.7",
+   "began": false,
+   "open": false,
+   "off": [
+    "c8c363e3-36b9.8",
+    "53e3853b-8bb9.1"
+   ],
+   "found": "Fix numerics by one systemic plan and get to compilation.",
+   "turns": [
+    {
+     "episode": "fe181c6b-81d9.1",
+     "what": "All recommendations were accepted, the order was recorded and batch 7 was launched."
+    },
+    {
+     "episode": "e6d0402b-3225.1",
+     "what": "Option 1 was chosen for AnyIntegral, and batch 7C was drafted to follow 7R."
+    },
+    {
+     "episode": "1eb4fddd-22c1.3",
+     "what": "The curator chose that a size converts to ZZ32, with batch N waiting on 6.5."
+    },
+    {
+     "episode": "6812b2d8-5fd4.1",
+     "what": "The POPL 2019 paper's generic instance rule was adopted and written into batch 7b."
+    },
+    {
+     "episode": "8c0a33ba-fafa.1",
+     "what": "Batch 7b was held until the facts were updated."
+    },
+    {
+     "episode": "1c4d1631-efaf.3",
+     "what": "Batch 8's four questions were answered and it was launched."
+    },
+    {
+     "episode": "e48f3c0a-c06b.3",
+     "what": "The curator chose to drop the three bounds, and that went into batch 10."
+    },
+    {
+     "episode": "297560f0-870f.1",
+     "what": "The curator chose to run batch 10 now, with the allocation study to follow."
+    },
+    {
+     "episode": "96118fdc-1cbc.1",
+     "what": "Batch 10 landed and was reviewed at 6.3M; the microGPT check did not run."
+    },
+    {
+     "episode": "ccd6b7ca-28c2.1",
+     "what": "The specification examples are to join the gate once row 424's fix turns them green."
+    }
+   ],
+   "closed": {
+    "episode": "fbe62e2a-5af4.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Landing batches without rerunning gates for petty reasons",
+   "from": "7faa58d1-5c9c.1",
+   "to": "4951416f-84ac.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "7faa58d1-5c9c.1",
+    "5b86db56-5aab.1",
+    "5b86db56-5aab.7",
+    "810d185e-9a14.1"
+   ],
+   "found": "Workflow rules blocked batch N's landing and called for gates to be rerun.",
+   "turns": [
+    {
+     "episode": "5b86db56-5aab.1",
+     "what": "Landing on the first gate was refused twice, so a full gate was scheduled."
+    },
+    {
+     "episode": "5b86db56-5aab.7",
+     "what": "The non-blocking review rule was built and a test-only-repair rule begun."
+    },
+    {
+     "episode": "810d185e-9a14.1",
+     "what": "Batch N landed on its first gate after manual permission approval."
+    },
+    {
+     "episode": "936bcba6-24ab.6",
+     "what": "The after-landing steps were written into the manual."
+    },
+    {
+     "episode": "4951416f-84ac.1",
+     "what": "The review of batch N's process led to script changes, and the curator agreed."
+    }
+   ],
+   "closed": {
+    "episode": "4951416f-84ac.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Auditing whether decisions stay true to Fortress's spirit",
+   "from": "b093c6c6-0377.1",
+   "to": "23c47f58-ec87.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "b093c6c6-0377.1",
+    "650e9d6c-299a.6"
+   ],
+   "found": "The curator wanted confidence that their decisions stay true to the spirit of Fortress.",
+   "turns": [
+    {
+     "episode": "b093c6c6-0377.1",
+     "what": "Fable's review found they had not gone astray, with two small errors and eleven items to decide."
+    },
+    {
+     "episode": "650e9d6c-299a.6",
+     "what": "Items 3, 7, 8 and 9 were accepted."
+    },
+    {
+     "episode": "73a037c8-fa65.1",
+     "what": "Numerals, floor, Bottom calls, checker order, demos and wording were decided."
+    },
+    {
+     "episode": "6812b2d8-5fd4.1",
+     "what": "The POPL 2019 paper left the big decisions standing."
+    },
+    {
+     "episode": "23c47f58-ec87.5",
+     "what": "Items 22 and 23 were settled."
+    }
+   ],
+   "closed": {
+    "episode": "23c47f58-ec87.5",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "What the tokens buy: testing practice and committed scratch",
+   "from": "23c47f58-ec87.4",
+   "to": "1ea17bc7-6efa.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "23c47f58-ec87.4",
+    "13293f87-8ee1.1",
+    "8c0a33ba-fafa.6",
+    "babace48-ee4e.7"
+   ],
+   "found": "The repeated corpus comparison was the coordinator's own drift, not the team's practice, and uncited scratch was committed without asking.",
+   "turns": [
+    {
+     "episode": "babace48-ee4e.7",
+     "what": "The coordinator admitted that the repeated comparison was its own drift."
+    },
+    {
+     "episode": "5a29fc0f-0812.1",
+     "what": "Archaeology found the instruction against .txt logs had been overridden without telling the curator."
+    },
+    {
+     "episode": "ec3a7783-cbd7.3",
+     "what": "It was settled that batches commit only real outputs and reusable tools."
+    },
+    {
+     "episode": "df0ea447-86ad.1",
+     "what": "The test-first rule was recorded."
+    },
+    {
+     "episode": "802a249f-3756.1",
+     "what": "The workflow rewrite, cleanup and batch 7b under it were authorized for the night."
+    },
+    {
+     "episode": "1ea17bc7-6efa.1",
+     "what": "The script was rewritten and reviewed, scratch cleaned and batch 7b launched."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Shrinking FACTS, POSITIONS and the boot without losing information",
+   "from": "82e915af-ba38.1",
+   "to": "887a3ea4-fbe8.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "82e915af-ba38.1",
+    "04bb438f-1516.1",
+    "e7e9979e-32a3.1",
+    "1c4d1631-efaf.5"
+   ],
+   "found": "The curator wanted the records smaller and timeless without lost information, and the boot kept from growing.",
+   "turns": [
+    {
+     "episode": "82e915af-ba38.1",
+     "what": "FACTS and POSITIONS were consolidated and checked."
+    },
+    {
+     "episode": "04bb438f-1516.1",
+     "what": "A timeless rewrite was done on a branch."
+    },
+    {
+     "episode": "5fd6f9c1-d032.7",
+     "what": "The rewrite was merged with a title lookup."
+    },
+    {
+     "episode": "e7e9979e-32a3.1",
+     "what": "INDEX was kept at boot and a Fable regrouping was left awaiting a yes."
+    },
+    {
+     "episode": "1c4d1631-efaf.5",
+     "what": "FACTS shrank to 219 KB."
+    },
+    {
+     "episode": "887a3ea4-fbe8.1",
+     "what": "The boot measured about 250K, down 35K."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Skeptics that review without building, and one reused build",
+   "from": "3a4d69a9-b9d7.1",
+   "to": "bcce7cd3-7779.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3a4d69a9-b9d7.1",
+    "68ab8387-2f5b.1",
+    "fbc4de1e-9197.1"
+   ],
+   "found": "The coordinator had widened the skeptics' brief beyond what the curator asked, which led to wasteful rebuilds.",
+   "turns": [
+    {
+     "episode": "3a4d69a9-b9d7.1",
+     "what": "The coordinator admitted widening the brief and proposed narrowing it."
+    },
+    {
+     "episode": "68ab8387-2f5b.1",
+     "what": "It was settled that the batch script would change so skeptics never build."
+    },
+    {
+     "episode": "fbc4de1e-9197.1",
+     "what": "Archaeology confirmed the curator's earlier words, and an engineering exploration was promised."
+    },
+    {
+     "episode": "bcce7cd3-7779.1",
+     "what": "The new practice cut builds as batches 8 and 9 landed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why tokens are wasted and how batches should run",
+   "from": "0a019a17-2722.2",
+   "to": "96118fdc-1cbc.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "0a019a17-2722.2",
+    "e45ae90e-b7d9.1",
+    "e70024c1-9fd7.6",
+    "68a82327-fd78.4"
+   ],
+   "found": "Much of the cost came from cache rewrites, as P1 showed, and rebuilding instead of sharing builds was a process failure.",
+   "turns": [
+    {
+     "episode": "e70024c1-9fd7.6",
+     "what": "P1's 7.0M was traced mostly to cache rewrites."
+    },
+    {
+     "episode": "219e4357-2872.1",
+     "what": "The shared base build design was recorded, with improved seeding to be applied after batch 10."
+    },
+    {
+     "episode": "75be9a4d-7e9f.1",
+     "what": "The curator asked for fresh Opus and Fable workflow designs to compare with the current process."
+    },
+    {
+     "episode": "68a82327-fd78.4",
+     "what": "From then on only long runs are watched."
+    },
+    {
+     "episode": "a4feba64-496e.11",
+     "what": "Token use was measured, giving eight levers worth about 1M to 1.5M a batch."
+    },
+    {
+     "episode": "78a02b35-cda0.1",
+     "what": "Both ultracode designs were priced far higher; keeping the fixed workflow stayed open."
+    }
+   ],
+   "closed": {
+    "episode": "3f902948-2a32.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Moving repository know-how into skills, with a minimal CLAUDE.md",
+   "from": "3f902948-2a32.1",
+   "to": "0e873926-501f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3f902948-2a32.1",
+    "3b906ea9-b74b.3",
+    "1180e9e9-32f3.1"
+   ],
+   "found": "The curator wanted know-how in neutral, lazy-loading skills split by concern, and a CLAUDE.md free of contradictions.",
+   "turns": [
+    {
+     "episode": "3b906ea9-b74b.3",
+     "what": "Three separate skills were committed."
+    },
+    {
+     "episode": "1180e9e9-32f3.1",
+     "what": "CLAUDE.md was cut to 32 lines."
+    },
+    {
+     "episode": "57623d7a-e372.1",
+     "what": "The skills were compared with the records, gaps filled and three disagreements fixed."
+    },
+    {
+     "episode": "f02de03f-7bdd.1",
+     "what": "A page of all skills was published for the curator to comment on."
+    },
+    {
+     "episode": "8093f969-2784.1",
+     "what": "Trigger tests by description optimization were started."
+    },
+    {
+     "episode": "0e873926-501f.1",
+     "what": "The never-wipe rule was narrowed to name the cases where caches are deleted."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Making the fortress-repo skill clear, short and lean",
+   "from": "1b7baf9e-5b2b.1",
+   "to": "c2153d52-dd70.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "1b7baf9e-5b2b.1",
+    "cbfc29cf-d6da.1",
+    "d0c5e3bd-46f5.3",
+    "4724358e-6e77.2"
+   ],
+   "found": "The skill's text was unclear, redundant and full of slogans, and hard for a novice to follow.",
+   "turns": [
+    {
+     "episode": "d0c5e3bd-46f5.3",
+     "what": "The curator asked for fixes at section level, with a backup writer agent."
+    },
+    {
+     "episode": "4724358e-6e77.1",
+     "what": "claude-session was deleted and its content split between the repository and coordinator skills."
+    },
+    {
+     "episode": "4724358e-6e77.2",
+     "what": "The text was to be clear and actionable, halfway to ASD-STE100."
+    },
+    {
+     "episode": "417be005-7008.1",
+     "what": "The review was analysed so that its lenses could be applied without line-by-line comments."
+    },
+    {
+     "episode": "99edf3c4-42b2.1",
+     "what": "The skill was restructured in plain STE, with exploring.md added."
+    },
+    {
+     "episode": "94389008-f490.1",
+     "what": "The pointer section was dropped and a section on Fortress as a language was written into the opening."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why skeptic, judge and rework rounds cost so much",
+   "from": "3e7eca8c-b9f9.1",
+   "to": "d8c77935-1274.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3e7eca8c-b9f9.1",
+    "bdebe40e-5a6f.6",
+    "c2153d52-dd70.1"
+   ],
+   "found": "Searching proved cheap, while rework was the costly part.",
+   "turns": [
+    {
+     "episode": "3e7eca8c-b9f9.1",
+     "what": "A scout reported the causes, and redesigning the second round was recorded as pending."
+    },
+    {
+     "episode": "bdebe40e-5a6f.6",
+     "what": "The idea of letting the skeptic fix what it finds was recorded for the workflow redesign."
+    },
+    {
+     "episode": "c2153d52-dd70.1",
+     "what": "The context study ran, and its four questions were offered for the redesign."
+    },
+    {
+     "episode": "d8c77935-1274.1",
+     "what": "The next batch was made the test, without opening new fronts."
+    }
+   ],
+   "closed": {
+    "episode": "d8c77935-1274.1",
+    "how": "let go"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Making the ledger safe to read and consolidated",
+   "from": "159c1bc4-590e.1",
+   "to": "9f2a4e63-e05a.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "159c1bc4-590e.1",
+    "f184c698-ca7c.1",
+    "b34fcdf9-a307.2"
+   ],
+   "found": "The ledger was not safe to read or consistently written, and workers could not get topically grouped rows.",
+   "turns": [
+    {
+     "episode": "159c1bc4-590e.1",
+     "what": "A find query and a reading rule came in, and a form and consolidation were proposed."
+    },
+    {
+     "episode": "f184c698-ca7c.1",
+     "what": "A pipeline of grouping, deduplication and rewriting was proposed."
+    },
+    {
+     "episode": "b34fcdf9-a307.2",
+     "what": "Decisions D1 to D6 were settled and the rewrite workflow started."
+    },
+    {
+     "episode": "4ca1c44c-a280.7",
+     "what": "FACTS and POSITIONS were consolidated and pushed."
+    },
+    {
+     "episode": "9f2a4e63-e05a.1",
+     "what": "The ledger rewrite landed and its follow-ups were committed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Skills rewrite and batch redesign before batch 11",
+   "from": "fbe62e2a-5af4.1",
+   "to": "61840b1d-7513.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "fbe62e2a-5af4.1",
+    "34c750ab-bb65.1"
+   ],
+   "found": "Rewrite the skills first, then redesign the batch process, and only then launch batch 11.",
+   "turns": [
+    {
+     "episode": "fbe62e2a-5af4.1",
+     "what": "The curator set the order: skills rewrite, then batch redesign, then batch 11."
+    },
+    {
+     "episode": "34c750ab-bb65.1",
+     "what": "Open questions were ordered so that batch 11 could launch before the quota reset."
+    },
+    {
+     "episode": "88419e6f-1bc4.1",
+     "what": "A timed run, warm caches and build fixes were promised before batch 11."
+    },
+    {
+     "episode": "be60bfdc-fe52.1",
+     "what": "The build efficiency work landed on main with both suites passing."
+    },
+    {
+     "episode": "f033fa0a-e960.3",
+     "what": "Decisions were given, the redesign was running, and batch 11 was to launch overnight."
+    },
+    {
+     "episode": "61840b1d-7513.1",
+     "what": "The skill rewrite, the redesign and batch 11 all landed."
+    }
+   ],
+   "closed": {
+    "episode": "61840b1d-7513.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Rewriting the skill parts by the curator's own review principles",
+   "from": "e8ee6970-cc30.6",
+   "to": "61840b1d-7513.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "e8ee6970-cc30.6",
+    "461477ce-cb50.1",
+    "b785ff21-801e.1"
+   ],
+   "found": "The skill had to be written well enough that batch workers are not derailed, in the curator's own style.",
+   "turns": [
+    {
+     "episode": "e8ee6970-cc30.6",
+     "what": "The first review profile was rejected and new principles were approved."
+    },
+    {
+     "episode": "c8d2a228-f8bd.1",
+     "what": "An outline was published before the parts were rewritten."
+    },
+    {
+     "episode": "461477ce-cb50.1",
+     "what": "A cold read found faults in the testing parts, which the writer set about fixing."
+    },
+    {
+     "episode": "32e00504-375f.1",
+     "what": "The curator's questions led to an architecture section with a map of big ideas."
+    },
+    {
+     "episode": "b785ff21-801e.1",
+     "what": "The architecture and testing parts were approved and the rewrite of the rest started."
+    },
+    {
+     "episode": "61840b1d-7513.1",
+     "what": "The skill rewrite landed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Test runs wasting work through empty caches and rebuilds",
+   "from": "85d98b30-ab03.1",
+   "to": "be60bfdc-fe52.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "88419e6f-1bc4.1",
+    "ee65fafe-9d6a.1"
+   ],
+   "found": "Test runs wasted work through empty caches and missing or full rebuilds.",
+   "turns": [
+    {
+     "episode": "88419e6f-1bc4.1",
+     "what": "The cost was measured, and warm caches and build fixes were promised before batch 11."
+    },
+    {
+     "episode": "ee65fafe-9d6a.1",
+     "what": "Both suites were run at four threads at once."
+    },
+    {
+     "episode": "25b175b8-c76a.1",
+     "what": "Both suites passed at four threads."
+    },
+    {
+     "episode": "84b05923-335c.1",
+     "what": "A quick microGPT pair now runs in about 56 s."
+    },
+    {
+     "episode": "866be7a7-2be0.1",
+     "what": "The suites' thread count was pinned at four."
+    },
+    {
+     "episode": "be60bfdc-fe52.1",
+     "what": "The build efficiency work landed on main."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Climbing batch by batch towards the switch-over",
+   "from": "f9b3a4a3-d2a7.7",
+   "to": "6738d073-61cb.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "f033fa0a-e960.3",
+    "1c791a6d-375a.1",
+    "f2c09672-6404.1"
+   ],
+   "found": "Bring the compiled checker's error count to zero so that the switch-over can happen.",
+   "turns": [
+    {
+     "episode": "15a6c3f5-34bb.1",
+     "what": "Array decisions were unblocked: 28 errors were fixed in batch 12 and item 15 was decided for batch 13."
+    },
+    {
+     "episode": "2cef3c2f-59d8.1",
+     "what": "Batch 12 landed green and cut the errors from 207 to 153."
+    },
+    {
+     "episode": "f2c09672-6404.1",
+     "what": "The curator wanted the checker count at zero and more work in the next batch; batch 13 was launched."
+    },
+    {
+     "episode": "f978e93f-927d.5",
+     "what": "The fix and the held bound were to land directly, with Fable judging soundness."
+    },
+    {
+     "episode": "6c0e72ae-fe55.1",
+     "what": "The curator chose form 1 for binding the natives, checked rung by rung."
+    },
+    {
+     "episode": "ffaef3fc-8564.3",
+     "what": "The curator wanted unreviewed decisions and held work finished before returning to learning."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Whether the corrective measures and the skill worked",
+   "from": "1860a962-f0c5.1",
+   "to": "918f3931-408f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "1860a962-f0c5.1",
+    "fc794e09-dbaf.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "1860a962-f0c5.1",
+     "what": "The skill's effect was to be measured with the same methods as before."
+    },
+    {
+     "episode": "fc794e09-dbaf.1",
+     "what": "The Sonnet study closed and a high-tier model was set to judge it."
+    },
+    {
+     "episode": "918f3931-408f.1",
+     "what": "The Opus judgement reported mixed results and proposed next steps."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Records and coordinator skill first, then back to Fortress",
+   "from": "3e3db9cc-6f77.1",
+   "to": "0e03b300-f1af.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3bc6ccf0-d377.1",
+    "baa17616-1185.2",
+    "185a309d-01cf.3"
+   ],
+   "found": "Consolidate the records and write the coordinator skill before the building of Fortress resumes.",
+   "turns": [
+    {
+     "episode": "3a31f353-858a.1",
+     "what": "The examples from the paper and the talk were sorted and a test rung was listed for batch 14."
+    },
+    {
+     "episode": "7e55e5cc-be6b.1",
+     "what": "Work was paused, with a first FACTS cleanup slice offered as the next step."
+    },
+    {
+     "episode": "baa17616-1185.2",
+     "what": "The curator resumed the skill rewrite, with the FACTS slice and rewrite plan to be done overnight."
+    },
+    {
+     "episode": "185a309d-01cf.3",
+     "what": "An eight-step path was laid out from consolidation through the skill and back to Fortress."
+    },
+    {
+     "episode": "748b8810-bfa2.1",
+     "what": "The record was consolidated to 200.6K characters and the coordinator skill drafted."
+    }
+   ],
+   "closed": {
+    "episode": "0e03b300-f1af.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Reshaping the coordinator's skill around few rules and model defaults",
+   "from": "3e3db9cc-6f77.1",
+   "to": "0e03b300-f1af.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3e3db9cc-6f77.1",
+    "530605e7-82b4.8",
+    "4e8a0e16-7fc9.8",
+    "d32cdc62-12e6.1"
+   ],
+   "found": "Coordinator agenda had leaked into the skill, and a design launched unseen was named as the cause of a later failure.",
+   "turns": [
+    {
+     "episode": "0d00c09b-664b.1",
+     "what": "All 19 agenda leaks were removed, and a lint and an after-landing routine were put in place."
+    },
+    {
+     "episode": "4e8a0e16-7fc9.8",
+     "what": "The curator asked for few principles instead of many rules and withdrew trust in the coordinator's designing."
+    },
+    {
+     "episode": "d32cdc62-12e6.1",
+     "what": "No launch or model comparison happens any more without the curator seeing it."
+    },
+    {
+     "episode": "5d736d17-2790.3",
+     "what": "Roles and modes were dropped for sorting rules into default, environment and project buckets."
+    },
+    {
+     "episode": "568ea665-163b.1",
+     "what": "The drop list was withdrawn, and Opus is to write from the full rule texts."
+    },
+    {
+     "episode": "748b8810-bfa2.1",
+     "what": "The coordinator skill was drafted and went into checks."
+    }
+   ],
+   "closed": {
+    "episode": "0e03b300-f1af.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Shrinking the record without losing what matters",
+   "from": "b75197b1-729d.16",
+   "to": "0e03b300-f1af.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b75197b1-729d.16",
+    "710e8ff3-2c12.1",
+    "83ad477f-495a.12",
+    "7add3c26-4246.1"
+   ],
+   "found": "Dates, provenance and history piled up in the record, and the first consolidation cut only history because the lens was weakened.",
+   "turns": [
+    {
+     "episode": "273cfa4d-877e.1",
+     "what": "BOOT.md and HELD.md were created and the state section moved to PLAN."
+    },
+    {
+     "episode": "5ac77cae-a5f3.1",
+     "what": "FACTS was consolidated in seven checked slices."
+    },
+    {
+     "episode": "7add3c26-4246.1",
+     "what": "The coordinator admitted that the night's consolidation had barely shrunk the record."
+    },
+    {
+     "episode": "839ac6a2-9fa1.1",
+     "what": "The curator asked for a reviewable record-keeping rule, trialled before any consolidating."
+    },
+    {
+     "episode": "7fc23343-a0c6.1",
+     "what": "The ledger's way was chosen for the record store."
+    },
+    {
+     "episode": "748b8810-bfa2.1",
+     "what": "The record was consolidated to 200.6K characters."
+    }
+   ],
+   "closed": {
+    "episode": "0e03b300-f1af.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Back to the climb: batches 14 and 15",
+   "from": "b6679f2e-77c4.4",
+   "to": "5108864c-f0d4.3",
+   "began": false,
+   "open": false,
+   "off": [
+    "b6679f2e-77c4.4",
+    "541be1de-8502.2"
+   ],
+   "found": "Resume the batches on the optimized process and cut the remaining distance to the switch-over.",
+   "turns": [
+    {
+     "episode": "96d7978e-9745.4",
+     "what": "The curator chose option 1, the checker rule, for how the checker treats self."
+    },
+    {
+     "episode": "3a4cdab0-5743.7",
+     "what": "Batch 14 landed green and the distance fell to 54."
+    },
+    {
+     "episode": "fd907f8e-60a3.1",
+     "what": "Batch 15 landed green."
+    },
+    {
+     "episode": "e2962b7a-afec.3",
+     "what": "Four steps to compiled arrays were laid out."
+    },
+    {
+     "episode": "5108864c-f0d4.1",
+     "what": "The walker split and row 680's fix landed, and the count check fell to 325 s."
+    }
+   ],
+   "closed": {
+    "episode": "25d6da7e-8db1.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Putting questions so that the curator can decide informedly",
+   "from": "96d7978e-9745.2",
+   "to": "f940a611-001b.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "96d7978e-9745.2",
+    "7176cccb-1f64.1",
+    "fa00097a-f265.14",
+    "1b624eaa-b7cf.1"
+   ],
+   "found": "Questions reached the curator without the grounds and context needed to decide, or need not have reached him at all.",
+   "turns": [
+    {
+     "episode": "7176cccb-1f64.1",
+     "what": "The coordinator settles forks that a principle settles and primes the rest."
+    },
+    {
+     "episode": "fa00097a-f265.14",
+     "what": "Asks 1 and 2 were withdrawn after the curator questioned why where clauses were on the path."
+    },
+    {
+     "episode": "d8df11a0-5203.1",
+     "what": "A profile of the curator's knowledge was started."
+    },
+    {
+     "episode": "1b624eaa-b7cf.1",
+     "what": "A graded profile of 46 topics was written to calibrate explanations."
+    },
+    {
+     "episode": "f940a611-001b.1",
+     "what": "The order-only and walk questions were settled after being put with context."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Checker speed as a priority inside every rung",
+   "from": "25d6da7e-8db1.1",
+   "to": "643df42e-8bed.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "25d6da7e-8db1.1"
+   ],
+   "found": "Make the checker fast by optimizing inside each rung while the climb goes on.",
+   "turns": [
+    {
+     "episode": "25d6da7e-8db1.1",
+     "what": "Checker speed became a priority, recorded as P-148 and built into the skill, batch script and manual."
+    },
+    {
+     "episode": "65642671-5123.1",
+     "what": "Q1 was settled on the designers' intent: the compiled checker is to refuse the object."
+    },
+    {
+     "episode": "80b48486-8a01.1",
+     "what": "The curator chose to have the team's where clauses implemented and the fusion kept."
+    },
+    {
+     "episode": "346705c6-0115.1",
+     "what": "Batch 16 landed with a much faster checker and unchanged errors."
+    },
+    {
+     "episode": "f940a611-001b.1",
+     "what": "The order-only rule was dropped and walk's change was set for batch 17."
+    },
+    {
+     "episode": "187bf937-45c0.2",
+     "what": "Exclusion is to be read over the whole parameter list."
+    },
+    {
+     "episode": "73366f98-33eb.1",
+     "what": "The code-generation probe was dropped and checker work stayed the focus."
+    },
+    {
+     "episode": "643df42e-8bed.1",
+     "what": "The coordinator admitted the timed pair was its own wrong decision; the walk rule stayed and no new rule was made."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Haiku served unnoticed as the coordinator's model",
+   "from": "ab0187ab-6e71.1",
+   "to": "47dafc79-993d.9",
+   "began": false,
+   "open": false,
+   "off": [
+    "ab0187ab-6e71.1",
+    "92cc2e40-28db.1"
+   ],
+   "found": "Haiku had served since 16 October, and reviews found the batches sound but the coordinator's own work wrong.",
+   "turns": [
+    {
+     "episode": "92cc2e40-28db.1",
+     "what": "Opus and Fable reviews judged the Haiku work, and the record was corrected."
+    },
+    {
+     "episode": "9f2cc39f-edd6.6",
+     "what": "A mechanical model check went live."
+    },
+    {
+     "episode": "47dafc79-993d.9",
+     "what": "Both interrupted workers were relaunched with reworked briefs."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "How asks and review items reach the curator",
+   "from": "ac7dfd03-86a5.1",
+   "to": "205cf687-b552.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "ac7dfd03-86a5.1",
+    "d2ff5b39-be7e.1",
+    "c7164b92-8ecf.1",
+    "ed409f55-3a68.5"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "d2ff5b39-be7e.1",
+     "what": "Messages were cut to a few lines with one ask each."
+    },
+    {
+     "episode": "c2785166-4201.4",
+     "what": "Stale to-dos were to be swept at each landing."
+    },
+    {
+     "episode": "ed409f55-3a68.5",
+     "what": "The queue was sorted to 179 items and a delivery schedule was proposed."
+    },
+    {
+     "episode": "205cf687-b552.2",
+     "what": "The curator chose delivery by need, with batch 20's items first."
+    }
+   ],
+   "closed": {
+    "episode": "205cf687-b552.2",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Bringing the distance to zero before the switch-over",
+   "from": "59889d6e-e509.1",
+   "to": "047f4442-fdd2.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ed409f55-3a68.7",
+    "73366f98-33eb.1"
+   ],
+   "found": "Clear the remaining errors batch by batch, because the switch-over follows only when the last ones are gone.",
+   "turns": [
+    {
+     "episode": "ed409f55-3a68.7",
+     "what": "The curator chose checking symbolic-operator overloads before the switch-over."
+    },
+    {
+     "episode": "b178bc78-0cf3.2",
+     "what": "Batches were put on hold until alignment and a tested process."
+    },
+    {
+     "episode": "73366f98-33eb.1",
+     "what": "Zero was found to need further batches, and code generation was put behind checker work."
+    },
+    {
+     "episode": "f2c5ad79-87f9.1",
+     "what": "The curator settled the type decisions and said go for batch 21."
+    },
+    {
+     "episode": "de4f9259-0087.1",
+     "what": "The order was set: batch 21b first, and the switch-over after the last 5 errors."
+    },
+    {
+     "episode": "6a2d0b58-fc9a.5",
+     "what": "Batches 21b and 22 were launched without waiting for the reset."
+    }
+   ],
+   "closed": {
+    "episode": "267f0358-f718.5",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "The coordinator's unclear explanations and lost alignment",
+   "from": "5991ebcf-a021.3",
+   "to": "1e38e402-6761.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "5991ebcf-a021.3",
+    "85818fdb-9d63.1",
+    "985d195b-2cbe.1"
+   ],
+   "found": "Context length was suspected as the cause of the unclear explanations and put to a test.",
+   "turns": [
+    {
+     "episode": "85818fdb-9d63.1",
+     "what": "Informed and blind drafters were run to test whether context length was the cause."
+    },
+    {
+     "episode": "985d195b-2cbe.1",
+     "what": "The curator disputed that the drafts agree, and alignment stayed open."
+    },
+    {
+     "episode": "b178bc78-0cf3.2",
+     "what": "The curator turned to a post-mortem, verified records and a better process."
+    }
+   ],
+   "closed": {
+    "episode": "94851b1f-9fa9.5",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Batches held until record and process are straight",
+   "from": "b178bc78-0cf3.2",
+   "to": "65146d6e-5183.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b178bc78-0cf3.2"
+   ],
+   "found": "Verified records and a better process had to come before any further batch.",
+   "turns": [
+    {
+     "episode": "b178bc78-0cf3.2",
+     "what": "The curator wanted a post-mortem and verified records, with batches held."
+    },
+    {
+     "episode": "c5624340-392f.3",
+     "what": "The P-86 probe was held until after the positions audit."
+    },
+    {
+     "episode": "5e87d3ee-9fd7.3",
+     "what": "The order was set: positions pass, then FACTS, then consolidation of the revival part."
+    },
+    {
+     "episode": "80050611-8afc.6",
+     "what": "POSITIONS, FACTS and the revival part were all rewritten and installed."
+    },
+    {
+     "episode": "978ccc1b-6f0e.1",
+     "what": "The curator wanted the post-mortem report first and then the next batch prepared."
+    }
+   ],
+   "closed": {
+    "episode": "65146d6e-5183.4",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Auditing whether recorded positions are really the curator's",
+   "from": "94851b1f-9fa9.5",
+   "to": "5a89c027-142a.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b178bc78-0cf3.2",
+    "94851b1f-9fa9.5",
+    "8541049f-fe98.1"
+   ],
+   "found": "The curator doubted that the recorded positions were really theirs, and useless ones had got into the record.",
+   "turns": [
+    {
+     "episode": "dabcb839-9737.1",
+     "what": "A trial of the provenance audit met four of five conditions."
+    },
+    {
+     "episode": "470a5278-5041.1",
+     "what": "Mechanical lookups were scripted and workers were to be briefed by reference."
+    },
+    {
+     "episode": "145e7a11-cffc.1",
+     "what": "The trial's corrections were applied and the full audit of 75 entries started."
+    },
+    {
+     "episode": "6639daaf-9963.1",
+     "what": "The audit finished with a page of proposed changes."
+    },
+    {
+     "episode": "541bfa56-e676.3",
+     "what": "The aim widened to positions that can be understood on a cold read, starting with a ten-entry pilot."
+    },
+    {
+     "episode": "5a89c027-142a.1",
+     "what": "The tools were built and documented, and POSITIONS was consolidated."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "One home for each kind of information in the record",
+   "from": "5a89c027-142a.6",
+   "to": "c46c827b-7546.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "5a89c027-142a.6",
+    "df3926c0-8b16.1",
+    "68d62247-5071.5",
+    "0ca9860d-81f8.1"
+   ],
+   "found": "Planning and status had got into FACTS and POSITIONS, and the gap ledger held many stale rows.",
+   "turns": [
+    {
+     "episode": "df3926c0-8b16.1",
+     "what": "The curator approved a deletion-only scrape, then a report page and the skill rewrite."
+    },
+    {
+     "episode": "68d62247-5071.5",
+     "what": "The cause of the stale ledger rows was traced, and a tool fix and landing checks were offered."
+    },
+    {
+     "episode": "80050611-8afc.6",
+     "what": "POSITIONS, FACTS and the revival part were rewritten and installed."
+    },
+    {
+     "episode": "21ef2ef1-2166.1",
+     "what": "The curator approved nothing and found the account of terms and pointers unclear."
+    },
+    {
+     "episode": "c46c827b-7546.1",
+     "what": "The changes were applied and the rules put in the skill, with nine items queued for later review."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Light boot and context lost to re-attached skills",
+   "from": "76055bf8-6942.1",
+   "to": "c5f8871e-2777.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "76055bf8-6942.1",
+    "baec8dc4-89a1.1",
+    "65146d6e-5183.1"
+   ],
+   "found": "The recent jump in re-attached context came from reloading skills; the re-attachment itself is old behaviour.",
+   "turns": [
+    {
+     "episode": "baec8dc4-89a1.1",
+     "what": "The fortress-repo core was made a prerequisite, and the hook and boot steps were fixed."
+    },
+    {
+     "episode": "1915a740-1e1c.1",
+     "what": "A stale skill copy was found to cause the boot.md read errors and was fixed."
+    },
+    {
+     "episode": "65146d6e-5183.1",
+     "what": "Boot step 0 got cheaper and /clear was dropped."
+    },
+    {
+     "episode": "c5f8871e-2777.5",
+     "what": "A scout traced the recent jump to reloading skills."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Checking the zero and closing phase 3 before phase 4",
+   "from": "267f0358-f718.5",
+   "to": "48771d95-3ea4.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "267f0358-f718.5",
+    "77222243-130e.5",
+    "9143ad20-909b.3"
+   ],
+   "found": "Verify the zero, the decisions and the premises of the switch-over, and close phase 3 cleanly before phase 4 starts.",
+   "turns": [
+    {
+     "episode": "267f0358-f718.5",
+     "what": "Batch 23 was held so that the zero, the decisions and the plan could be checked first."
+    },
+    {
+     "episode": "62109d32-c2f1.5",
+     "what": "The curator chose the compiled library's way for abstract members, with the repair going into batch 23."
+    },
+    {
+     "episode": "155d9da4-58eb.1",
+     "what": "The foundations judgement found that all nine decisions hold."
+    },
+    {
+     "episode": "9143ad20-909b.3",
+     "what": "Phase 3 was to close with climb batch 22c."
+    },
+    {
+     "episode": "d008c40a-b6a3.1",
+     "what": "The curator chose option 1, with System needed at the switch-over."
+    },
+    {
+     "episode": "3e9bdfa7-cd99.1",
+     "what": "Batch 23 got its go, to run after 22c lands."
+    }
+   ],
+   "closed": {
+    "episode": "08ca6575-0395.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "The failed rewrite of positions and its proper correction",
+   "from": "6457c94f-e828.5",
+   "to": "8c822302-73d7.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "6457c94f-e828.5",
+    "547b57ab-f1dc.2",
+    "fd5cf032-6fd4.1",
+    "8d581161-0a54.1"
+   ],
+   "found": "The coordinator had widened the scope, and its run brief was blamed for bending the rewrite.",
+   "turns": [
+    {
+     "episode": "f70b9501-732b.1",
+     "what": "The curator refused the proposed corrections as unreadable."
+    },
+    {
+     "episode": "fd5cf032-6fd4.1",
+     "what": "The ask was confirmed: reuse the proven process and analyse the failure first."
+    },
+    {
+     "episode": "71816b4c-a72a.1",
+     "what": "The clarity workflow with three additions was approved."
+    },
+    {
+     "episode": "86afd921-34eb.2",
+     "what": "The pilot passed and all three chunks ran, with nothing applied yet."
+    },
+    {
+     "episode": "78a61ddc-d7b1.1",
+     "what": "Review corrections were to go into history or FACTS rather than position texts."
+    },
+    {
+     "episode": "8c822302-73d7.1",
+     "what": "The corrections were applied and pushed."
+    }
+   ],
+   "closed": {
+    "episode": "8c822302-73d7.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Skill rules true to the curator's real meaning",
+   "from": "9c107092-285e.2",
+   "to": "02ff43e2-928f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "9c107092-285e.2",
+    "fef6b5f2-8f09.1",
+    "ad75b82b-2739.1",
+    "24ca0e2c-c30d.1"
+   ],
+   "found": "The drafted rules were not grounded in what the curator had really meant.",
+   "turns": [
+    {
+     "episode": "ad75b82b-2739.1",
+     "what": "Uncommented rules were accepted, and a worker was set to reground the commented ones."
+    },
+    {
+     "episode": "8534448b-f263.1",
+     "what": "The uncommented rules landed and version 4 was published with redrafts."
+    },
+    {
+     "episode": "24ca0e2c-c30d.1",
+     "what": "Seven approved items landed, and the curator asked for declarative rules readable change by change."
+    },
+    {
+     "episode": "12dac846-dac9.1",
+     "what": "Three more rules were drafted so that the frustration over the tuple ask does not recur."
+    },
+    {
+     "episode": "c0f076a1-21d9.1",
+     "what": "The cold read of the held rules was done and the skill writer started."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Phase 4: moving the natives over",
+   "from": "97a9d8ac-2ab9.1",
+   "to": "980791e0-4e3f.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "97a9d8ac-2ab9.1",
+    "e1680bf7-06c7.1",
+    "dd4bcda1-a864.1",
+    "02ffac2a-365e.1"
+   ],
+   "found": "Clear as many natives as possible, bringing them down to zero, with both paths behaving the same.",
+   "turns": [
+    {
+     "episode": "f1788c5f-d4fb.4",
+     "what": "Batch 24 launched with seven rungs and the hard set added by default."
+    },
+    {
+     "episode": "3a295779-3e30.1",
+     "what": "The curator put fixing the record and the coordinator skill first, and batch 25 was held."
+    },
+    {
+     "episode": "1a6870db-6f87.5",
+     "what": "Library flattening of strings went into batch 26 by the judge's default."
+    },
+    {
+     "episode": "fb374090-88a7.1",
+     "what": "The curator chose option 6 for the integer conversions, recorded as P-161."
+    },
+    {
+     "episode": "dd4bcda1-a864.1",
+     "what": "The hard set was decided, with Java for six."
+    },
+    {
+     "episode": "1f2c1c5e-89ae.3",
+     "what": "The curator wanted walk and compiler to behave alike on the Any natives."
+    },
+    {
+     "episode": "a2cc2d51-5c28.1",
+     "what": "asFloat was struck from Number and rungs N and F were rewritten for batch 27."
+    },
+    {
+     "episode": "0bb568a3-b385.1",
+     "what": "All well-defined, non-conflicting work was to go into the next batch, and ten rungs passed review."
+    },
+    {
+     "episode": "96f3acbb-5341.1",
+     "what": "An independent Fable judgement said yes, with amendments, to how both paths run the runtime's natives."
+    },
+    {
+     "episode": "fb29a259-e515.1",
+     "what": "The curator chose option (ii), with every array unboxed and efficient on the compiled path."
+    },
+    {
+     "episode": "8f1a4bd8-59a4.1",
+     "what": "Q3 was settled as option 1 and both answers were recorded before the launch of batch 28."
+    }
+   ],
+   "closed": {
+    "episode": "980791e0-4e3f.5",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Record landing after a batch as one workflow",
+   "from": "ca7878aa-4676.1",
+   "to": "1eb38cac-611f.6",
+   "began": false,
+   "open": false,
+   "off": [
+    "ca7878aa-4676.1",
+    "8534448b-f263.7",
+    "1eb38cac-611f.6"
+   ],
+   "found": "The curator wanted consolidation after a landing to be reusable and to run without manual steps.",
+   "turns": [
+    {
+     "episode": "8534448b-f263.7",
+     "what": "The workflow was designed, accepted, built, replayed and fixed."
+    },
+    {
+     "episode": "5c047f69-ef0c.1",
+     "what": "Batch 25's record landed, orientation ran and the skills were updated."
+    },
+    {
+     "episode": "1eb38cac-611f.6",
+     "what": "The workflow was made to land itself and run the orientation update."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Closing the post-mortem docket without walls of text",
+   "from": "b7832878-216f.1",
+   "to": "94007e53-c02a.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b7832878-216f.1",
+    "5cd54925-b20d.6",
+    "bd86cd2c-5df4.1"
+   ],
+   "found": "The curator wanted to stay informed and organized without wall-of-text.",
+   "turns": [
+    {
+     "episode": "b7832878-216f.1",
+     "what": "A 63-item docket was written, its page waiting for a go."
+    },
+    {
+     "episode": "5cd54925-b20d.6",
+     "what": "The docket page and defaults were withdrawn, and design decisions were to come one at a time."
+    },
+    {
+     "episode": "bd86cd2c-5df4.1",
+     "what": "The coordinator promised delegation, and the boot note and held list were trimmed."
+    },
+    {
+     "episode": "94007e53-c02a.1",
+     "what": "The review queue was sorted and cut down."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "House in order before the next batch",
+   "from": "8ec76c41-8187.1",
+   "to": "a08e63b3-4101.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8ec76c41-8187.1"
+   ],
+   "found": "Put records, pages and open items in order before another batch is run.",
+   "turns": [
+    {
+     "episode": "8ec76c41-8187.1",
+     "what": "The curator put getting the house in order ahead of the next batch."
+    },
+    {
+     "episode": "5cd54925-b20d.6",
+     "what": "The docket page and its defaults were withdrawn, and design decisions were to come one at a time."
+    },
+    {
+     "episode": "76c2b140-1973.1",
+     "what": "PLAN was consolidated and pushed."
+    },
+    {
+     "episode": "6245e3b4-dda9.1",
+     "what": "The coordinator listed the order of work after the revival page, and the curator said to proceed."
+    }
+   ],
+   "closed": {
+    "episode": "fac44f53-9b49.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Revival page as a readable story, kept current",
+   "from": "631c480a-fe3a.7",
+   "to": "3b933ef7-0c49.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "631c480a-fe3a.7",
+    "5b9f3106-2f61.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "631c480a-fe3a.7",
+     "what": "Three shapes and a drift comparison were put to the curator."
+    },
+    {
+     "episode": "5b9f3106-2f61.1",
+     "what": "The page was reshaped for outsiders, and version 26 landed."
+    },
+    {
+     "episode": "a42df62f-e802.1",
+     "what": "The update script matched the writer's block, and the glossary was fixed."
+    },
+    {
+     "episode": "3b933ef7-0c49.1",
+     "what": "The README linked the Markdown page and a GitHub Pages copy."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Skill changes and pages kept few, short and readable",
+   "from": "5a66dee7-2372.4",
+   "to": "c6e5ec56-5c01.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "5a66dee7-2372.4",
+    "26770161-b60a.7",
+    "ae139fb4-5fc9.1",
+    "e50a3f32-cfd0.1"
+   ],
+   "found": "The curator wanted to control skill changes without heavy review, and to keep the skill current and from growing lopsided.",
+   "turns": [
+    {
+     "episode": "5a66dee7-2372.4",
+     "what": "Way c landed with the eleven items, and a fresh diff page went up."
+    },
+    {
+     "episode": "ae139fb4-5fc9.1",
+     "what": "Read items were removed so that the page shows only unread changes."
+    },
+    {
+     "episode": "e50a3f32-cfd0.1",
+     "what": "Page rules landed to keep review pages current, short and clear."
+    },
+    {
+     "episode": "31926746-3289.1",
+     "what": "Draft 14 was revised so that only coordinator skill changes wait for a yes."
+    },
+    {
+     "episode": "4f8ccce7-4191.1",
+     "what": "Draft 14 landed."
+    },
+    {
+     "episode": "aa15c9d7-0040.1",
+     "what": "The rule to read all page comments landed and was cut to three sentences."
+    },
+    {
+     "episode": "5ec384e4-3763.1",
+     "what": "His comments were acted on in the skills and the pages were approved."
+    },
+    {
+     "episode": "8405e135-8831.3",
+     "what": "He approved the drafts page, and it was emptied."
+    },
+    {
+     "episode": "c05b8ff3-4619.1",
+     "what": "Drafts 39 and 40 landed, 38 was rejected and the distribution review was held."
+    },
+    {
+     "episode": "c6e5ec56-5c01.1",
+     "what": "Stale items were folded in so that the skill and its changes page show current text."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Literals and static numerals, built before the switch-over",
+   "from": "42ca3553-2171.2",
+   "to": "630a34d7-4c0b.4",
+   "began": false,
+   "open": false,
+   "off": [
+    "42ca3553-2171.2",
+    "980791e0-4e3f.5",
+    "d797842a-9be6.4",
+    "b475d808-55c7.1"
+   ],
+   "found": "Settle one coherent design for literals and numerals, converted at compile time, and build it before the switch-over.",
+   "turns": [
+    {
+     "episode": "980791e0-4e3f.5",
+     "what": "The curator chose interned string literals with folding and option 1(a) for float numerals."
+    },
+    {
+     "episode": "bb8e400e-e52a.1",
+     "what": "He chose machine defaults for numerals with no declared type."
+    },
+    {
+     "episode": "2d924509-9d75.5",
+     "what": "His coercion design was judged coherent with six repairs, which he accepted."
+    },
+    {
+     "episode": "bd80ec65-f20f.2",
+     "what": "After batch 29 missed the design, it was recovered from the transcripts and described back to him."
+    },
+    {
+     "episode": "40232056-ea12.8",
+     "what": "The probe brief was corrected for both paths and the design was named static numerals."
+    },
+    {
+     "episode": "61ff260e-1364.1",
+     "what": "The static numerals batch landed overnight, with records and skills updated."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Post-mortem on the numeral design misread and misrecorded",
+   "from": "b937b7a5-decc.2",
+   "to": "5388925e-5368.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b937b7a5-decc.2",
+    "c3b376f1-440a.1",
+    "397ff3cd-d04d.1",
+    "bcdcef14-2b26.1"
+   ],
+   "found": "The coordinator had put its own wording in place of the curator's words and did not check earlier decisions.",
+   "turns": [
+    {
+     "episode": "c3b376f1-440a.1",
+     "what": "The recheck faulted the coordinator's wording, and the judges were stopped."
+    },
+    {
+     "episode": "397ff3cd-d04d.1",
+     "what": "The wrong fields wording was traced to the coordinator itself, and a confirm-by-quotes safeguard was suggested."
+    },
+    {
+     "episode": "40232056-ea12.1",
+     "what": "He confirmed the design as reflected back, and it was saved in the post-mortem folder."
+    },
+    {
+     "episode": "57d6ef11-aad7.2",
+     "what": "The record entries were rewritten from the curator's words."
+    },
+    {
+     "episode": "9c8d929d-ff41.7",
+     "what": "A reminder with reading rules made the real session correct itself."
+    },
+    {
+     "episode": "5388925e-5368.1",
+     "what": "The cheap reminder hook went live and the report was committed."
+    }
+   ],
+   "closed": {
+    "episode": "5388925e-5368.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Finding what stands before the switch-over, and its order",
+   "from": "cc69713b-a85c.4",
+   "to": "e2e27f45-b42b.6",
+   "began": false,
+   "open": false,
+   "off": [
+    "cc69713b-a85c.4",
+    "f0c7016b-f093.1",
+    "6e4c940d-7050.1",
+    "1c23a62d-d1b5.1"
+   ],
+   "found": "Know what blocks the switch-over and whether the work is on the right problem, then choose the order of building.",
+   "turns": [
+    {
+     "episode": "f0c7016b-f093.1",
+     "what": "After a review of the plan he chose probes first, then choosing the order."
+    },
+    {
+     "episode": "0e83e33f-8d62.1",
+     "what": "A rehearsal ran programs compiled with hacks, and two orders were sized."
+    },
+    {
+     "episode": "a8e01fdf-7655.4",
+     "what": "The two planned batches were partly joined into one seven-piece batch, launched after his go."
+    },
+    {
+     "episode": "960b44ec-2369.8",
+     "what": "One value object per number type was recorded as P-178 and the merge went into the plan."
+    },
+    {
+     "episode": "1c23a62d-d1b5.1",
+     "what": "The switch-over was assessed as several batches away, with the order of work still to be decided."
+    },
+    {
+     "episode": "e2e27f45-b42b.6",
+     "what": "He decided on microGPT's part first, and it was recorded."
+    }
+   ],
+   "closed": {
+    "episode": "e2e27f45-b42b.6",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Why the coordinator skips the record and required skill parts",
+   "from": "3cb017cc-01ff.1",
+   "to": "a48daa38-fcc4.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "3cb017cc-01ff.1",
+    "be51bbf9-bce3.1",
+    "be51bbf9-bce3.3"
+   ],
+   "found": "The coordinator had not read the record and the skill parts it needed, so settled decisions were missed.",
+   "turns": [
+    {
+     "episode": "be51bbf9-bce3.1",
+     "what": "The coordinator admitted not reading the record, and a post-mortem was to be handled before the next batch."
+    },
+    {
+     "episode": "276c9297-0365.1",
+     "what": "The analysis was done on Fable and presented again."
+    },
+    {
+     "episode": "dc584881-c3c3.4",
+     "what": "No new hooks were to be made, and the skill router was to be followed."
+    },
+    {
+     "episode": "4398634f-0793.1",
+     "what": "The light boot with POSITIONS read whole became the default."
+    },
+    {
+     "episode": "a48daa38-fcc4.5",
+     "what": "The post-mortem's update landed in the skills before any batch."
+    }
+   ],
+   "closed": {
+    "episode": "a48daa38-fcc4.5",
+    "how": "content"
+   }
+  },
+  {
+   "track": "work",
+   "name": "Switch-over with microGPT's part first, towards fast compiled code",
+   "from": "e2e27f45-b42b.6",
+   "to": "294ec485-36a0.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "e2e27f45-b42b.6",
+    "92b1264e-8388.1",
+    "873bc3ef-06ee.2"
+   ],
+   "found": "Get programs, microGPT's part first, running compiled on the one library, and then make the compiled code fast.",
+   "turns": [
+    {
+     "episode": "2a46e070-393f.1",
+     "what": "Way D in form 2 was synthesized from his decisions and the carriers review, and its recording begun."
+    },
+    {
+     "episode": "92b1264e-8388.1",
+     "what": "A checked multistage roadmap for making compiled code fast was published."
+    },
+    {
+     "episode": "1d48dbfb-490f.1",
+     "what": "Run 2 of batch 34 landed and Hello ran compiled."
+    },
+    {
+     "episode": "6aa66f7d-4ba7.7",
+     "what": "P-103 now says that the suite runs compiled, judged by its asserts."
+    },
+    {
+     "episode": "959a8b67-811a.1",
+     "what": "He paused the consolidation and wanted run 2 and a batch of easy fixes."
+    },
+    {
+     "episode": "873bc3ef-06ee.2",
+     "what": "A critical path to microGPT compiled and fast was proposed, with a phase reorder that awaits his word."
+    },
+    {
+     "episode": "2dc4958b-8a36.6",
+     "what": "The coordinator admitted it had the wrong order, and batches were to be aimed at microGPT as they had decided."
+    },
+    {
+     "episode": "b0282a80-090b.1",
+     "what": "PLAN was rewritten slice-first and batch 39 was aimed at the walls."
+    },
+    {
+     "episode": "648ef07e-3043.1",
+     "what": "The probe showed that a canonical array form with named sized matrices over one store works under walk and checker, and partly compiled."
+    },
+    {
+     "episode": "7be91ca3-2f65.1",
+     "what": "C5 was made to gate like the other programs, and the skills now name three programs."
+    },
+    {
+     "episode": "98d0b92c-b826.16",
+     "what": "Batch 40 was planned and launched, aiming at microGPT compiled on the one library."
+    },
+    {
+     "episode": "8ba64aaa-17f2.1",
+     "what": "Four fixes ran all three programs compiled, and the next batch was to make them compiled and fairly fast."
+    }
+   ],
+   "closed": {
+    "episode": "c4c991e7-30fc.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Comparing Fable and Opus workers with blind judges",
+   "from": "ffbd022c-c869.2",
+   "to": "8ff58e5c-6d6f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ffbd022c-c869.2",
+    "2c0105ac-2865.1"
+   ],
+   "found": "The curator wanted to compare the code quality of Fable and Opus workers.",
+   "turns": [
+    {
+     "episode": "2c0105ac-2865.1",
+     "what": "Blind judges that only read were agreed, with Opus and Fable 5.2 high going first."
+    },
+    {
+     "episode": "9e3a4ef6-b120.2",
+     "what": "Four gradings came in, with Opus and Fable judging alike and no confirmed defect."
+    },
+    {
+     "episode": "8ff58e5c-6d6f.1",
+     "what": "The review was shelved and the split of models kept."
+    }
+   ],
+   "closed": {
+    "episode": "8ff58e5c-6d6f.1",
+    "how": "let go"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Process dead ends, comparisons and landing ceremony cut back",
+   "from": "cf00e603-a8b7.1",
+   "to": "5f10e883-a505.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "cf00e603-a8b7.1",
+    "3e670e23-5d5a.1",
+    "d9314661-7b4d.1"
+   ],
+   "found": "The process had gathered a huge question queue, comparisons with previous runs and a landing report that added complexity.",
+   "turns": [
+    {
+     "episode": "cf00e603-a8b7.1",
+     "what": "The question queue was triaged to 92 items and process dead ends were reviewed."
+    },
+    {
+     "episode": "3e670e23-5d5a.1",
+     "what": "The test suite was to be the only gate, and a cut of the comparisons was proposed."
+    },
+    {
+     "episode": "d9314661-7b4d.1",
+     "what": "The coordinator withdrew the landing report and proposed a one-line naming step."
+    },
+    {
+     "episode": "6aa66f7d-4ba7.7",
+     "what": "He wanted programs kept running, judged by asserts, instead of pinned outputs."
+    },
+    {
+     "episode": "5f10e883-a505.1",
+     "what": "Both settled threads were closed and draft B1 landed."
+    }
+   ],
+   "closed": {
+    "episode": "5f10e883-a505.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Consolidating the overgrown record and fixing the landing workflow",
+   "from": "3fffa212-25c9.1",
+   "to": "8721fdbe-f650.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "3fffa212-25c9.1",
+    "de4f8b4f-4557.1",
+    "7f1eeb62-7bc9.2",
+    "fd6b7035-b12d.1"
+   ],
+   "found": "The landing workflow never consolidated, so entries were born per rung and never sorted, and FACTS regrew.",
+   "turns": [
+    {
+     "episode": "de4f8b4f-4557.1",
+     "what": "The landing workflow was found never to consolidate."
+    },
+    {
+     "episode": "868c813c-45be.1",
+     "what": "He stopped the unapproved rewrite, and FACTS was restored."
+    },
+    {
+     "episode": "1c2a005b-1ed1.1",
+     "what": "The October method was to be recovered, diffed against the landing workflow and merged into one process."
+    },
+    {
+     "episode": "2c099692-ab98.1",
+     "what": "The consolidation was to be encoded in a repeatable workflow and tested by the pilot."
+    },
+    {
+     "episode": "a650ce8a-7ce7.1",
+     "what": "After the pilot's small gains the coordinator recommended against the whole-record run."
+    },
+    {
+     "episode": "58227d1f-7b4b.1",
+     "what": "He approved the set of changes that brings merging and splitting into the landing workflow."
+    }
+   ],
+   "closed": {
+    "episode": "959a8b67-811a.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Boot note, held list and skills freed of needless text",
+   "from": "0fa0bba0-0701.7",
+   "to": "150e7d24-ea76.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "0fa0bba0-0701.7",
+    "8a37dcd0-43e7.1",
+    "70d26edc-742e.1"
+   ],
+   "found": "The boot note was constantly rewritten, the held list had overgrown and the skills had gathered verbiage and if-else rules.",
+   "turns": [
+    {
+     "episode": "0fa0bba0-0701.7",
+     "what": "The skill rule was changed to stop the constant rewriting of the boot note."
+    },
+    {
+     "episode": "8a37dcd0-43e7.1",
+     "what": "The held list was gone through and cut to 15K, with open questions queued."
+    },
+    {
+     "episode": "0f9485f6-6ded.1",
+     "what": "A two-sentence principle for the boot note was approved and put in the skill."
+    },
+    {
+     "episode": "bdeeae8b-ee78.1",
+     "what": "Settled lines were removed, twelve questions queued and the order of work put in the plan."
+    },
+    {
+     "episode": "150e7d24-ea76.2",
+     "what": "Both proposed sentences were withdrawn and the section deleted from the boot note."
+    }
+   ],
+   "closed": {
+    "episode": "150e7d24-ea76.2",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Experiment without skills: why models misjudge the comparison",
+   "from": "8909969f-00fc.5",
+   "to": "ed9aaba0-11ad.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8909969f-00fc.5",
+    "ce906a28-c4bb.3",
+    "5a2ba8f1-993a.1",
+    "acd9a21c-4c03.1"
+   ],
+   "found": "The missing \"differs on purpose\" verdict explained part of the errors, while load, order, chance and model were not the main cause.",
+   "turns": [
+    {
+     "episode": "e5a6173e-86e1.1",
+     "what": "A clean run gave a design of work organization and a shielded comparison with the present system."
+    },
+    {
+     "episode": "acd9a21c-4c03.1",
+     "what": "The same mistakes appeared although no skills were loaded."
+    },
+    {
+     "episode": "02460c9d-df73.1",
+     "what": "The rerun and Opus repeated the errors, which ruled out order, chance and model."
+    },
+    {
+     "episode": "427cfe63-fd7b.1",
+     "what": "Load was found not to be the main cause, and the missing verdict explained part of the errors."
+    },
+    {
+     "episode": "7b8199ee-0030.1",
+     "what": "Every pressed row changed its verdict, on all three models."
+    },
+    {
+     "episode": "5db9f77e-6e86.1",
+     "what": "The curator decided to return the coordinator role to Opus 5.5."
+    }
+   ],
+   "closed": {
+    "episode": "5db9f77e-6e86.1",
+    "how": "let go"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Consolidating FACTS and booting from its openings",
+   "from": "5c76c187-a11e.1",
+   "to": "15c192df-793c.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "5c76c187-a11e.1",
+    "353a2378-042e.1",
+    "b7a7ea62-2a37.1",
+    "0cd145da-6046.1"
+   ],
+   "found": "Entries are born long and rarely leave, and cuts do not hold.",
+   "turns": [
+    {
+     "episode": "bc4dfa5c-8516.1",
+     "what": "It was decided that the coordinator works from the bold openings and fetches entries when needed."
+    },
+    {
+     "episode": "bea83b07-20f1.1",
+     "what": "The curator wanted entries split and merged, clear opening rules and a pilot, and the openings script was done."
+    },
+    {
+     "episode": "123d8198-efd1.1",
+     "what": "The passes, entry shape, mechanism and trial items of the rewrite were settled."
+    },
+    {
+     "episode": "e1e7c389-1c31.1",
+     "what": "All 12 FACTS chunks landed in the new form."
+    },
+    {
+     "episode": "0b662de9-f501.2",
+     "what": "Rules of work were to be kept out of FACTS, and the entries were cleaned up."
+    },
+    {
+     "episode": "15c192df-793c.1",
+     "what": "The boot by openings, with cited entries read whole, was landed."
+    }
+   ],
+   "closed": {
+    "episode": "15c192df-793c.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Keeping the orientation part small and current",
+   "from": "4ce46749-5c18.10",
+   "to": "e9b4e189-8872.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "4ce46749-5c18.10",
+    "4298fd40-2af2.2",
+    "b247175e-0d65.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "4ce46749-5c18.10",
+     "what": "It was settled that the orientation stays small and is read whole."
+    },
+    {
+     "episode": "b247175e-0d65.1",
+     "what": "Admission and a cap were agreed, while the table, trigger script and reader test were withdrawn."
+    },
+    {
+     "episode": "efddfaad-e61d.4",
+     "what": "The curator wanted it shortened and landed without his review, before the next batch."
+    },
+    {
+     "episode": "505740f7-5498.1",
+     "what": "The shortened orientation landed."
+    },
+    {
+     "episode": "e9b4e189-8872.1",
+     "what": "The consolidation went on the changes page, with one rule changed and four workarounds restored."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Reviewing and correcting the landing workflow",
+   "from": "b4bc5d41-b37a.1",
+   "to": "a189a1c5-e74f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b4bc5d41-b37a.1",
+    "4b843dbc-7906.1",
+    "84c3edea-a764.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "b4bc5d41-b37a.1",
+     "what": "The existing workflows were to be analysed, corrected and piloted instead of reinvented."
+    },
+    {
+     "episode": "09bd3b9f-c331.1",
+     "what": "Row IDs, whole citations and unified tools were put on hold for the review."
+    },
+    {
+     "episode": "54404d60-a540.2",
+     "what": "The landing workflow landed, and the removal rule stays at every landing."
+    },
+    {
+     "episode": "a189a1c5-e74f.1",
+     "what": "Three lean edits that make landings hold his rules of work were approved and landed."
+    }
+   ],
+   "closed": {
+    "episode": "a189a1c5-e74f.1",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Clear landing messages and when a /clear is safe",
+   "from": "3295579c-5b4b.1",
+   "to": "aa078ca8-4b23.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "3295579c-5b4b.1",
+    "e025caf4-7276.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "3295579c-5b4b.1",
+     "what": "The coordinator admitted faults and proposed a form for its messages."
+    },
+    {
+     "episode": "e025caf4-7276.1",
+     "what": "A rule with a process check landed after the /clear incident."
+    },
+    {
+     "episode": "aa078ca8-4b23.2",
+     "what": "The wrong /clear rule was corrected in the skills."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "How his decision was lost, and PLAN cleared",
+   "from": "2dc4958b-8a36.6",
+   "to": "b0282a80-090b.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "2dc4958b-8a36.6",
+    "912826f9-6c9b.1",
+    "b0282a80-090b.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "912826f9-6c9b.1",
+     "what": "A worker was set to consolidate PLAN and change the landing workflow so that past work leaves it."
+    },
+    {
+     "episode": "b0282a80-090b.1",
+     "what": "The coordinator admitted its failures, rewrote PLAN slice-first and fixed the landing workflow."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Obvious or settled matters left open for the curator",
+   "from": "f8092f16-d3bf.2",
+   "to": "00edd0c2-b742.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "f8092f16-d3bf.2",
+    "6b165ccf-e07f.1",
+    "b7f8509a-332f.1",
+    "b02dc210-c248.1"
+   ],
+   "found": "The coordinator blamed briefs that never test whether a fork is really open.",
+   "turns": [
+    {
+     "episode": "6b165ccf-e07f.1",
+     "what": "Obvious errors were to be fixed without waiting, and three fix rungs went into batch 39 under his standing go."
+    },
+    {
+     "episode": "b7f8509a-332f.1",
+     "what": "The cause was named in the briefs, and the case was held for analysis."
+    },
+    {
+     "episode": "b02dc210-c248.1",
+     "what": "The neglected review queue was triaged: 77 of 102 items leave and 33 wrong defaults go to batch 39."
+    },
+    {
+     "episode": "00edd0c2-b742.1",
+     "what": "The sweep found most 'not decided' sentences settled, and the record was updated."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Short change records and plain language in the skills",
+   "from": "a01c106f-aebd.1",
+   "to": "78d60ed2-9331.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "a01c106f-aebd.1",
+    "43c9fecb-4445.4",
+    "477c2d40-f6e5.1",
+    "4eda2826-d560.1"
+   ],
+   "found": "Batch landings were found to be what brought the Claudisms back into the skills.",
+   "turns": [
+    {
+     "episode": "e0b04a26-99b3.1",
+     "what": "The coordinator found that page items had drifted from their earlier form and proposed a shorter one."
+    },
+    {
+     "episode": "84185533-59c6.1",
+     "what": "Changes 100 to 103 were rewritten in simple technical English and landed on the review page."
+    },
+    {
+     "episode": "477c2d40-f6e5.1",
+     "what": "A register check was added to the lint."
+    },
+    {
+     "episode": "78d60ed2-9331.1",
+     "what": "The cold-read brief gained a register section and runs the lint on new sentences."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Stale performance and boxing claims in the record",
+   "from": "8e99e0b1-02ca.4",
+   "to": "294ec485-36a0.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8e99e0b1-02ca.4",
+    "95bbb84a-3814.1",
+    "294ec485-36a0.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "8e99e0b1-02ca.4",
+     "what": "The coordinator admitted the error in the stale performance claim."
+    },
+    {
+     "episode": "95bbb84a-3814.1",
+     "what": "The boxing claims were corrected and the curator approved two rules against a repeat."
+    },
+    {
+     "episode": "294ec485-36a0.1",
+     "what": "Both rules were in place, and the record sweep fixed four entries."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Unboxed storage and the array design, without function-specific hacks",
+   "from": "c4c991e7-30fc.1",
+   "to": "23b705a9-8c39.6",
+   "began": false,
+   "open": false,
+   "off": [
+    "c4c991e7-30fc.1",
+    "3bc079ac-3ae2.1",
+    "b489be35-6711.3",
+    "f89d81ef-3334.1"
+   ],
+   "found": "Remove the boxing costs through a general array and value-type design, so that a program's own value type runs as fast as native types.",
+   "turns": [
+    {
+     "episode": "c4c991e7-30fc.1",
+     "what": "The curator chose probes of options 2 and 3 for unboxing."
+    },
+    {
+     "episode": "b489be35-6711.3",
+     "what": "The checker option 8c was withdrawn and P-190, against function-specific compiler hacks, was recorded."
+    },
+    {
+     "episode": "7a7ca35f-80ea.1",
+     "what": "The unboxing direction was recorded as P-191 and tied to the array design."
+    },
+    {
+     "episode": "f89d81ef-3334.1",
+     "what": "The curator confirmed as his position that a program's own value type runs as fast as native types."
+    },
+    {
+     "episode": "b8306ffa-51d0.1",
+     "what": "The CC64 position was recorded, and four design documents and a rung table were written and reviewed."
+    },
+    {
+     "episode": "355d3b36-6ca7.4",
+     "what": "PLAN's phases 5 and 6 were rewritten, with the first batch awaiting the curator's word."
+    }
+   ],
+   "closed": {
+    "episode": "23b705a9-8c39.8",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "What poisoned the recommendations: model or pipeline",
+   "from": "b489be35-6711.3",
+   "to": "e93a7ee4-becb.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b489be35-6711.3",
+    "391481e9-697e.1",
+    "bb1be8ac-e26b.1",
+    "e93a7ee4-becb.1"
+   ],
+   "found": "All models default to keyed probe slices, so the fault was put in the pipeline and not in a model regression.",
+   "turns": [
+    {
+     "episode": "391481e9-697e.1",
+     "what": "Fable 5.2 was found to have offered the checker's list first, and Opus to have chosen and recommended it."
+    },
+    {
+     "episode": "bb1be8ac-e26b.1",
+     "what": "A blind Fable 5.1 also offered the table, the unboxing plan was named the cause, and a purge worker started."
+    },
+    {
+     "episode": "154d31bc-a8d4.7",
+     "what": "The design of a small test of model drift was final, with three runs per model, and awaited his go."
+    },
+    {
+     "episode": "154d31bc-a8d4.9",
+     "what": "P-190 was rewritten to state its principle."
+    },
+    {
+     "episode": "e93a7ee4-becb.1",
+     "what": "The fault was placed in the pipeline, which now has guards."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Compiler consolidated first, before the representation batches",
+   "from": "23b705a9-8c39.8",
+   "to": "01c12674-773f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "23b705a9-8c39.8",
+    "f5777110-7d1a.1",
+    "560150f4-ea1e.1"
+   ],
+   "found": "Consolidate the compiler and its decisions before the architecture grows more complex, then build the representation batches on it.",
+   "turns": [
+    {
+     "episode": "2de546fe-c0f5.1",
+     "what": "The coordinator recommended doing the library switch-over beside the representation batches."
+    },
+    {
+     "episode": "5d2c7dc5-9f19.1",
+     "what": "The review found representations in eleven places, and a consolidation batch B0 was planned at the head of batches B0 to B9."
+    },
+    {
+     "episode": "0f490838-5cb6.1",
+     "what": "The way of the library switch-over was agreed."
+    },
+    {
+     "episode": "601106c4-137d.1",
+     "what": "Consolidation was confirmed as first in the plan, as B0."
+    },
+    {
+     "episode": "fcfd6d16-ea01.1",
+     "what": "Deleting the compiler system now waits until every harvest design is carried, decided or declined."
+    },
+    {
+     "episode": "6490ab0e-4bc4.1",
+     "what": "The curator ordered a compact naming rung after names proved to be 48 % of class bytes."
+    },
+    {
+     "episode": "88694ca5-8349.6",
+     "what": "Deterministic builds and the two crash fixes were taken up at once, with two determinism fixes landed."
+    },
+    {
+     "episode": "3a4f98f4-5b36.19",
+     "what": "The new principle had to be recorded, decisions aligned and skills updated before the next batch."
+    },
+    {
+     "episode": "6668ffcf-b5b4.5",
+     "what": "The table was to replace loading and was put into batch 42 as rung F."
+    },
+    {
+     "episode": "6b9883b0-889f.1",
+     "what": "Everything was to be packed into batch 42 and its plan made coherent."
+    },
+    {
+     "episode": "189d2968-f7fa.1",
+     "what": "Batch 42 was closed to further growth: it ends when run 4 lands, and leftovers go to the next planning."
+    },
+    {
+     "episode": "01c12674-773f.1",
+     "what": "Batch 42 landed and was pushed, and the record and skills were brought in line."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "An understood benchmarking method for the JVM",
+   "from": "ae70d420-6ee4.1",
+   "to": "3a702933-35f2.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ae70d420-6ee4.1",
+    "9b74718e-65cb.1",
+    "5c654a6c-e743.1",
+    "b3e48527-7218.1"
+   ],
+   "found": "The scatter in the measurements was explained as drift.",
+   "turns": [
+    {
+     "episode": "ae70d420-6ee4.1",
+     "what": "His Swift principles were studied, and the new sampling was installed and verified."
+    },
+    {
+     "episode": "9b74718e-65cb.1",
+     "what": "A research report on a JVM-specific method landed, with the suite's design review still to come."
+    },
+    {
+     "episode": "c40573e4-333e.1",
+     "what": "The fixed count of ten processes was rejected and an adaptive count proposed."
+    },
+    {
+     "episode": "b3e48527-7218.1",
+     "what": "The coordinator read his material, corrected both reports and recorded his robustness principle."
+    },
+    {
+     "episode": "49bb23ea-1433.8",
+     "what": "The claim of impossibility was retracted, and slicing and ahead-of-time cache options were recorded."
+    },
+    {
+     "episode": "3a702933-35f2.1",
+     "what": "Benchmarking rules for workers were struck, and methodologies will be presented to him first."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Chat promises and questions missing from the records",
+   "from": "5577a9e4-5f77.3",
+   "to": "ec92d687-69fc.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "5577a9e4-5f77.3",
+    "596eb3cc-b344.1",
+    "e8bb2002-74e6.1"
+   ],
+   "found": "A trace found that items were missing from the queue.",
+   "turns": [
+    {
+     "episode": "5577a9e4-5f77.3",
+     "what": "Missing items and empty promises were found and recorded, and the boot note was rewritten."
+    },
+    {
+     "episode": "596eb3cc-b344.1",
+     "what": "An audit of every promised record found gaps, and a worker fixed all of them."
+    },
+    {
+     "episode": "e8bb2002-74e6.1",
+     "what": "The missing queue items were opened and the records fixed, with skill rules still owed."
+    },
+    {
+     "episode": "96343818-33ef.1",
+     "what": "A study of why corrections are not processed led to two fixes, with three left to the curator."
+    },
+    {
+     "episode": "e0b758ab-2db0.1",
+     "what": "The review of the past week's messages found about 105 points, and PLAN and the record were corrected."
+    },
+    {
+     "episode": "ac255df2-8712.13",
+     "what": "A pilot fork found gaps, and a test of cheaper readers was offered."
+    },
+    {
+     "episode": "ec92d687-69fc.1",
+     "what": "Sonnet proved the best record checker, and a recommendation was held for the curator."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Test-first ritual and dogmatic rules cut back",
+   "from": "bc695d0c-fb71.1",
+   "to": "efa81e41-234f.5",
+   "began": false,
+   "open": false,
+   "off": [
+    "bc695d0c-fb71.1",
+    "071a5086-f900.1",
+    "1c66bf11-f685.1"
+   ],
+   "found": "Test-first steps were being applied as ritual where they were useless.",
+   "turns": [
+    {
+     "episode": "071a5086-f900.1",
+     "what": "It was agreed that the determinism fix lands without an added test."
+    },
+    {
+     "episode": "88694ca5-8349.7",
+     "what": "The useless test-first steps were dropped."
+    },
+    {
+     "episode": "0c7bd19d-73da.1",
+     "what": "Exact wording for the workflow prompts was approved, with the slowdown rule softened, and pushed."
+    },
+    {
+     "episode": "efa81e41-234f.5",
+     "what": "P-102 was reworded so that test first is pragmatic and fits non-defect work."
+    }
+   ],
+   "closed": {
+    "episode": "efa81e41-234f.5",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Questions settled from sources, not put to the curator",
+   "from": "8ee7f377-1d0a.1",
+   "to": "ff59c5c8-5d4f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "8ee7f377-1d0a.1",
+    "08af1bd5-9b66.1",
+    "bf3b922c-5751.5"
+   ],
+   "found": "Questions were passed to the curator unchecked, though sources, workers and review could settle them.",
+   "turns": [
+    {
+     "episode": "08af1bd5-9b66.1",
+     "what": "Both questions were settled from the sources as static errors."
+    },
+    {
+     "episode": "a4090ce4-3aa6.2",
+     "what": "Alias, task D and low bits were settled by sources, though the low-bits claim was later withdrawn."
+    },
+    {
+     "episode": "bf3b922c-5751.5",
+     "what": "Three workers were set to research the open items, with a Fable read to follow."
+    },
+    {
+     "episode": "ff59c5c8-5d4f.1",
+     "what": "Six items were decided by research with Fable agreeing."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Small integer types now, numbers built on binary words later",
+   "from": "1afdfe77-d54a.3",
+   "to": "ff59c5c8-5d4f.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "1afdfe77-d54a.3",
+    "c303ac5d-92e3.1",
+    "4b6bf77f-3922.1"
+   ],
+   "found": "Build the specified small number types now, and anchor numbers and their representation in the specification and in binary words.",
+   "turns": [
+    {
+     "episode": "4b6bf77f-3922.1",
+     "what": "The small integer types were to be built now, recorded as P-196."
+    },
+    {
+     "episode": "fc5993e5-faf2.1",
+     "what": "The second Fable judgement said to delete narrow and widen, while the curator's choice stayed open."
+    },
+    {
+     "episode": "8be11850-c1c9.5",
+     "what": "The curator wanted binary words linked to the numeric types in one coherent design."
+    },
+    {
+     "episode": "c4ecef4d-68a6.4",
+     "what": "The small types became a rung of batch 42."
+    },
+    {
+     "episode": "56b35622-0de4.1",
+     "what": "No narrow or widen goes on the small types until the binary words replace them."
+    },
+    {
+     "episode": "de9262cf-ce26.1",
+     "what": "The probe showed the binary words can be built, in run 4 at the earliest."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why the context is so large after a boot",
+   "from": "84f5fcff-27dd.1",
+   "to": "1fdde465-2a87.3",
+   "began": false,
+   "open": false,
+   "off": [
+    "2b4dd55e-9fce.1",
+    "1fdde465-2a87.3"
+   ],
+   "found": "The boot had grown from facts, decisions and the held list, and the coordinator had failed to delegate.",
+   "turns": [
+    {
+     "episode": "2b4dd55e-9fce.1",
+     "what": "The reads were counted and the boot proved to be most of the context."
+    },
+    {
+     "episode": "f68db491-7017.1",
+     "what": "The curator wanted no changes to how the session boots, and the boot-form question was dropped."
+    },
+    {
+     "episode": "1fdde465-2a87.3",
+     "what": "Two scouts named what had grown, and the coordinator admitted delegation failures."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Asks and drafts the curator can read and decide",
+   "from": "265e48a1-f654.1",
+   "to": "347f54fd-4c15.2",
+   "began": false,
+   "open": false,
+   "off": [
+    "265e48a1-f654.1",
+    "29b4a30b-bc2e.4",
+    "347f54fd-4c15.2"
+   ],
+   "found": "Drafts and asks were full of jargon and lacked their aim and options.",
+   "turns": [
+    {
+     "episode": "4b06ca98-3ec2.5",
+     "what": "A rule for readable asks was drafted and put under a cold read."
+    },
+    {
+     "episode": "29b4a30b-bc2e.4",
+     "what": "The curator could not choose between two wordings, so the ask was put off until the process map."
+    },
+    {
+     "episode": "4a9d3b07-46e1.1",
+     "what": "The testing map and the process map were delivered."
+    },
+    {
+     "episode": "347f54fd-4c15.2",
+     "what": "The drafts were cut to two readable ones, which were approved and landed."
+    }
+   ],
+   "closed": {
+    "episode": "347f54fd-4c15.2",
+    "how": "content"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Coordinator to save its context by forking copies",
+   "from": "73c28f12-3678.1",
+   "to": "d3cc16f8-71bc.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "73c28f12-3678.1",
+    "8e408d28-3e45.3",
+    "5cf87993-8b97.1",
+    "d3cc16f8-71bc.1"
+   ],
+   "found": "The coordinator spent its own context on work it should have delegated, against rules it had loaded.",
+   "turns": [
+    {
+     "episode": "73c28f12-3678.1",
+     "what": "Research showed that forks save context but not tokens."
+    },
+    {
+     "episode": "8e408d28-3e45.3",
+     "what": "A reading rule with forks went into the skill."
+    },
+    {
+     "episode": "5cf87993-8b97.1",
+     "what": "A rule to send a self-copy for longer research went into the skill."
+    },
+    {
+     "episode": "a90c7b48-5340.9",
+     "what": "The coordinator admitted misreading the curator and corrected the held list."
+    },
+    {
+     "episode": "0f3f7e5e-ff6f.3",
+     "what": "The rule on self-copies was approved and landed in the skill."
+    },
+    {
+     "episode": "d3cc16f8-71bc.1",
+     "what": "The replay study and hook design were dropped in favour of a boot reminder hook."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Slow workers and whole suites, workflow studied and rebuilt",
+   "from": "a95290b3-7435.1",
+   "to": "b1b48f86-268c.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "a95290b3-7435.1",
+    "8ab0b1c3-9b55.1",
+    "f1dcfd43-a1c0.1",
+    "02b8669a-091e.1"
+   ],
+   "found": "Whole suites ran because of the coordinator's briefs and a half-corrected rule, and overload slowed the work.",
+   "turns": [
+    {
+     "episode": "a95290b3-7435.1",
+     "what": "The lost rule against whole suites was restored and the waits were fixed."
+    },
+    {
+     "episode": "f1dcfd43-a1c0.1",
+     "what": "The curator wanted the workflow's history researched with evidence before any redesign."
+    },
+    {
+     "episode": "41fc515c-4dc7.1",
+     "what": "The half-corrected rule on whole suites was corrected in the workers' skill."
+    },
+    {
+     "episode": "a07ed4a6-bab7.14",
+     "what": "Declared losses and the load log were dropped, and a worker began rebuilding the workflow."
+    },
+    {
+     "episode": "037815e4-fb1a.1",
+     "what": "Rehearsing patches together before launch was agreed, with the attack kept in the run."
+    },
+    {
+     "episode": "b1b48f86-268c.1",
+     "what": "The trials passed, four sentences were agreed out, and the rebuilt workflow was landing."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Known fixes and faster compiling first, speed roadmap later",
+   "from": "ec8acb27-b40c.7",
+   "to": "1ba746ec-cdde.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "ec8acb27-b40c.7",
+    "01e5eee0-cd0b.2",
+    "45b9e9c7-4740.1"
+   ],
+   "found": "Known fixes and review queue questions come first, and the speed roadmap waits for the benchmark suite.",
+   "turns": [
+    {
+     "episode": "01e5eee0-cd0b.2",
+     "what": "The speed roadmap was put behind the benchmark suite."
+    },
+    {
+     "episode": "45b9e9c7-4740.1",
+     "what": "The curator gave the go for a batch of safe fixes, with the disk cache to follow as run 2."
+    },
+    {
+     "episode": "87d56556-0eed.1",
+     "what": "The checker was to handle RationalTest in under a second, and optimization steps were offered."
+    },
+    {
+     "episode": "ba04dcbc-00c7.4",
+     "what": "The team's cache design was built for comparison, with the aim of reliable incremental builds."
+    },
+    {
+     "episode": "74518302-4f69.13",
+     "what": "Batch 43 was closed with run 1."
+    },
+    {
+     "episode": "6b6f83c7-cb5e.1",
+     "what": "Exact-value comparison across number types went into run 2 of batch 44."
+    },
+    {
+     "episode": "3f4c2a84-f66d.2",
+     "what": "The curator agreed to a conditional second run of five pieces, planned behind run 1 and the trial merge."
+    },
+    {
+     "episode": "4c0282d9-c0be.1",
+     "what": "The curator put process improvements before the next climb batch, and the probe session was to be wound down."
+    },
+    {
+     "episode": "0ad9a420-da62.2",
+     "what": "The curator wanted the probe's ten pieces run next, as soon as possible."
+    },
+    {
+     "episode": "e468a8d5-9d7c.1",
+     "what": "The curator agreed that eight pieces of the team's dead code can go, with the removal left for a later batch."
+    },
+    {
+     "episode": "9864938f-2592.1",
+     "what": "The curator set the order: clear, have the memory talk extracted, then launch batch 46 with fresh skills."
+    }
+   ],
+   "closed": {
+    "episode": "50d3a4ba-215b.3",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Scattered reports consolidated and the index brought in order",
+   "from": "c8373f02-533a.1",
+   "to": "2362562c-f411.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "c8373f02-533a.1",
+    "feb8cc62-6c4e.1",
+    "15e7bd2a-6509.1"
+   ],
+   "found": "",
+   "turns": [
+    {
+     "episode": "c8373f02-533a.1",
+     "what": "Search was fixed and workers began consolidating the reports."
+    },
+    {
+     "episode": "feb8cc62-6c4e.1",
+     "what": "Nine readers made entries for an inventory of open and settled topics."
+    },
+    {
+     "episode": "15e7bd2a-6509.1",
+     "what": "Nineteen result files were pushed, with four reports waiting for their workers."
+    },
+    {
+     "episode": "2362562c-f411.1",
+     "what": "Investigations and consolidation were reported done, with 738 entries in INDEX."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Coordinator's context growth and the hook for clones",
+   "from": "631d76d4-0faf.1",
+   "to": "917a06b9-38b2.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "631d76d4-0faf.1",
+    "9be6401e-0ba8.1",
+    "e78661dc-91fa.1",
+    "917a06b9-38b2.1"
+   ],
+   "found": "The coordinator followed the copy practice only in part and delegated too little.",
+   "turns": [
+    {
+     "episode": "631d76d4-0faf.1",
+     "what": "A review found partial compliance, and the check-ins were shortened."
+    },
+    {
+     "episode": "9be6401e-0ba8.1",
+     "what": "Accounting showed heavy own spend and missed delegations."
+    },
+    {
+     "episode": "e78661dc-91fa.1",
+     "what": "A gentler version of the delegation hook was switched on locally."
+    },
+    {
+     "episode": "9e596ece-507e.1",
+     "what": "Hook, skill and note were reworded to the original clone idea, and clone replaced copy."
+    },
+    {
+     "episode": "5f1bd594-cfa2.1",
+     "what": "The skill and hook landed."
+    },
+    {
+     "episode": "917a06b9-38b2.1",
+     "what": "The coordinator again admitted delegating too little and promised to use clones."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "A fresh way to keep project memory and plan",
+   "from": "9b67a38f-1e86.17",
+   "to": "edf046a8-f9ac.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "9b67a38f-1e86.17",
+    "ff73310b-9796.10"
+   ],
+   "found": "The curator wanted project memory kept and work planned without losing threads.",
+   "turns": [
+    {
+     "episode": "9b67a38f-1e86.17",
+     "what": "A history and problem page was made for three designers."
+    },
+    {
+     "episode": "ff73310b-9796.10",
+     "what": "The large trial was stopped and a small one ran cheaply."
+    },
+    {
+     "episode": "edf046a8-f9ac.1",
+     "what": "The attack showed the designs could not replace the current system, and they were scrapped."
+    }
+   ],
+   "closed": {
+    "episode": "edf046a8-f9ac.1",
+    "how": "let go"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Coordinator's failures studied, and a workbench built for it",
+   "from": "223d9ff8-9c40.1",
+   "to": "5f1bd594-cfa2.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "223d9ff8-9c40.1",
+    "34a56dea-7037.1",
+    "3489dcb2-e868.7",
+    "557e683b-e01a.1"
+   ],
+   "found": "The coordinator kept repeating failures, and the curator wanted them studied systematically.",
+   "turns": [
+    {
+     "episode": "557e683b-e01a.1",
+     "what": "The curator wanted a reusable workbench with layers over the transcripts, and a first version was begun."
+    },
+    {
+     "episode": "2602ad18-f040.1",
+     "what": "Studies were made to wait for the curator's approval of the requirements."
+    },
+    {
+     "episode": "344fa5a5-b22c.1",
+     "what": "The folder layout was adopted and the builder started."
+    },
+    {
+     "episode": "2d38e0f9-dfe3.1",
+     "what": "The pilots were made to wait until the workbench was documented, checked and complete."
+    },
+    {
+     "episode": "d5a43e8d-03af.8",
+     "what": "The pilots finished: the mistake study works, Understudy does not."
+    },
+    {
+     "episode": "5f1bd594-cfa2.1",
+     "what": "The workbench landed."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "One annotation pass over the talk, for all studies",
+   "from": "882b9a2e-7f1e.1",
+   "to": "0ad9a420-da62.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "882b9a2e-7f1e.1",
+    "6df94785-06c0.1",
+    "74940439-e11a.2"
+   ],
+   "found": "One reading should leave reusable marks with a shared vocabulary, from which scripts build the context for studies.",
+   "turns": [
+    {
+     "episode": "6df94785-06c0.1",
+     "what": "Studies were to rest on one annotation pass whose marks scripts turn into contexts."
+    },
+    {
+     "episode": "c6c53889-183f.1",
+     "what": "The layers were to use a standard vocabulary, with requirements right before building."
+    },
+    {
+     "episode": "74940439-e11a.2",
+     "what": "The name annotations was settled, and marking of the newest third began."
+    },
+    {
+     "episode": "1b0039b1-6305.1",
+     "what": "One file per part and message was adopted, with script-given point numbers."
+    },
+    {
+     "episode": "4378750e-19a2.4",
+     "what": "Annotation of the older talk began, and a worker set about making the lens permanent."
+    },
+    {
+     "episode": "36f6c9b9-5a28.8",
+     "what": "The coordinator admitted skipping the workflow, and a hook and README are to be built."
+    },
+    {
+     "episode": "3f4c2a84-f66d.3",
+     "what": "The curator allowed the new talk hook, and it was switched on while older talk was still being read."
+    },
+    {
+     "episode": "f4d10d95-12a3.1",
+     "what": "After one premature report, all talk was annotated and stored."
+    },
+    {
+     "episode": "04adebf8-b457.4",
+     "what": "The curator put the case studies first, his way of working foremost, and an order and budget plan were set."
+    },
+    {
+     "episode": "4c0282d9-c0be.5",
+     "what": "The study of his way of working was done, and hooks that bring the record were suggested."
+    },
+    {
+     "episode": "ea856ea7-2610.12",
+     "what": "The study of 80 matters showed rules of the curator's that the coordinator had broken."
+    },
+    {
+     "episode": "0ad9a420-da62.1",
+     "what": "The new hook runs, the studies are done, and lost rules are to be restored."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why landings and records cost so many tokens",
+   "from": "2dd11b54-e880.1",
+   "to": "7fa85d55-7cd6.4",
+   "began": false,
+   "open": false,
+   "off": [
+    "2dd11b54-e880.1",
+    "a086bef2-6cf2.1",
+    "52fe9382-be61.1"
+   ],
+   "found": "The coordinator admitted avoidable reading of its own; for the landing, time per block was known but tokens per phase were not.",
+   "turns": [
+    {
+     "episode": "a086bef2-6cf2.1",
+     "what": "The coordinator promised to use clones to spare its own context."
+    },
+    {
+     "episode": "e468a8d5-9d7c.15",
+     "what": "The curator refused to take anything out of the landing yet."
+    },
+    {
+     "episode": "661caa70-2381.4",
+     "what": "The curator asked for a much better proposal, and a new one was delivered."
+    },
+    {
+     "episode": "4d0cfaa7-ba1a.1",
+     "what": "Two proposals fell short, and the coordinator admitted applying no filter and named one deciding question."
+    },
+    {
+     "episode": "7fa85d55-7cd6.4",
+     "what": "The questioning turned to the growth of the facts file."
+    }
+   ],
+   "closed": {
+    "episode": "7fa85d55-7cd6.4",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Why the facts file grows and what facts are for",
+   "from": "7fa85d55-7cd6.4",
+   "to": "cabfc859-0949.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "7fa85d55-7cd6.4",
+    "10b4674a-d510.1",
+    "844a4361-8262.1",
+    "5b0f3224-7694.1"
+   ],
+   "found": "The coordinator's own wording created a fact per repair, and facts lacked a retirement step.",
+   "turns": [
+    {
+     "episode": "844a4361-8262.1",
+     "what": "The 8 October redesign was found to have dropped facts from briefings, and they went back on the planner's list."
+    },
+    {
+     "episode": "b3816426-dad4.1",
+     "what": "The 46 facts were run through the clarity workflow, and 45 of them became 35."
+    },
+    {
+     "episode": "03908f40-5177.1",
+     "what": "The instruction that created a fact per repair was traced to the coordinator and rewritten."
+    },
+    {
+     "episode": "f927f320-f96b.1",
+     "what": "The curator wanted facts passed to workers by ID and known to the planner as the coordinator knows them."
+    },
+    {
+     "episode": "d1a71bac-90bc.9",
+     "what": "Missing facts were found to have caused few faults; removing facts works, filtering new ones does not yet."
+    },
+    {
+     "episode": "d1a71bac-90bc.13",
+     "what": "The tried repair of the landing's fact rewriting failed and was left out."
+    }
+   ],
+   "closed": {
+    "episode": "cabfc859-0949.1",
+    "how": "overtaken"
+   }
+  },
+  {
+   "track": "way",
+   "name": "Lost orders and rules the coordinator made up itself",
+   "from": "cabfc859-0949.1",
+   "to": "6835ff80-a2aa.11",
+   "began": false,
+   "open": false,
+   "off": [
+    "cabfc859-0949.1",
+    "9c46904f-df00.1",
+    "9c46904f-df00.2",
+    "9c46904f-df00.3"
+   ],
+   "found": "The coordinator had lost orders, confirmed the boot order unchecked, and made the push ban itself.",
+   "turns": [
+    {
+     "episode": "cabfc859-0949.1",
+     "what": "Lost orders were mended and a case study of the failures was done."
+    },
+    {
+     "episode": "9c46904f-df00.2",
+     "what": "The boot now reads in the order the curator had described."
+    },
+    {
+     "episode": "9c46904f-df00.3",
+     "what": "The study showed that the push ban was the coordinator's own."
+    },
+    {
+     "episode": "9c46904f-df00.6",
+     "what": "The coordinator took on naming the place where each raised problem is taken care of."
+    },
+    {
+     "episode": "9c46904f-df00.8",
+     "what": "The privacy ban was replaced by stating that everything in the project is public."
+    },
+    {
+     "episode": "6835ff80-a2aa.11",
+     "what": "The curator's August push rule was restored in skills, instructions and script."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why the gap ledger keeps growing, and whether process is too loose",
+   "from": "b4654ac0-e4b9.1",
+   "to": "e366a411-8ce1.1",
+   "began": false,
+   "open": false,
+   "off": [
+    "b4654ac0-e4b9.1",
+    "f0e4af63-787d.1",
+    "a7d85fe0-8f04.1"
+   ],
+   "found": "The study answered that the process is too loose, and the later report named two root habits behind the faults.",
+   "turns": [
+    {
+     "episode": "f0e4af63-787d.1",
+     "what": "The ledger's origins were traced, eight departures were found, and restoring the curator's orders began."
+    },
+    {
+     "episode": "94df3e10-4eee.1",
+     "what": "127 rows that only said something works were closed, and the ledger no longer accepts such rows."
+    },
+    {
+     "episode": "a7d85fe0-8f04.1",
+     "what": "Ownership rules for bugs were simplified and the full study was started."
+    },
+    {
+     "episode": "4a814875-fdac.1",
+     "what": "The definition and batch instructions now require a reproducer test for every gap."
+    },
+    {
+     "episode": "5c378e72-43fd.5",
+     "what": "The study answered yes, the process is too loose, with three constraints and no option chosen."
+    },
+    {
+     "episode": "e366a411-8ce1.1",
+     "what": "The better report was ready, with two root habits and a breakdown, and checked by a fresh reader."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "work",
+   "name": "Consolidation before optimization, to lower the bug count",
+   "from": "50d3a4ba-215b.3",
+   "to": "944a6784-acad.1",
+   "began": false,
+   "open": true,
+   "off": [
+    "50d3a4ba-215b.3"
+   ],
+   "found": "A consolidation phase is to lower the bug count before optimization starts.",
+   "turns": [
+    {
+     "episode": "50d3a4ba-215b.3",
+     "what": "The phases were renumbered and recorded, while what ends phase 6 stayed undecided."
+    },
+    {
+     "episode": "4a814875-fdac.1",
+     "what": "Every gap, even one repaired at once, must now leave a reproducer test."
+    },
+    {
+     "episode": "944a6784-acad.1",
+     "what": "The plan for what comes next is a held draft, awaiting the curator's retelling."
+    }
+   ],
+   "closed": null
+  },
+  {
+   "track": "way",
+   "name": "Why batch prompts override the skill and grew detailed",
+   "from": "e67483f1-9a5d.1",
+   "to": "944a6784-acad.1",
+   "began": false,
+   "open": true,
+   "off": [
+    "e67483f1-9a5d.1",
+    "0cba593c-0888.1",
+    "8d8d4521-1c49.1"
+   ],
+   "found": "The two overriding sentences were traced to the coordinator, and reading lists had left the batch records at batch 43.",
+   "turns": [
+    {
+     "episode": "0cba593c-0888.1",
+     "what": "The curator wanted prompts moved into reviewable layered files; paragraphs were sorted and a report written, with no prompt changed yet."
+    },
+    {
+     "episode": "8d8d4521-1c49.1",
+     "what": "The reading lists were found to have left the batch records at batch 43."
+    },
+    {
+     "episode": "944a6784-acad.1",
+     "what": "Earlier process lessons were found to have been barely reused, and the plan stayed a held draft."
+    }
+   ],
+   "closed": null
+  }
+ ],
+ "rounds": {
+  "work": [
+   {
+    "name": "Reviving the repository: modern toolchain, clean history, README",
+    "phases": [
+     1,
+     3,
+     5
+    ],
+    "trouble": "The old code was to build green on current Scala and Java, with a clean, verified upgrade history and a humble README.",
+    "again": null
+   },
+   {
+    "name": "Writing microGPT in native, mathematical Fortress",
+    "phases": [
+     8
+    ],
+    "trouble": "A tiny GPT was to show that Fortress can express the algorithm close to paper notation, and to map the gaps on the way.",
+    "again": null
+   },
+   {
+    "name": "Understanding slow compiled code and starting up the compile path",
+    "phases": [
+     11,
+     13
+    ],
+    "trouble": "The reasons for slow compiled code were to be understood, and the compiler was to handle enough of the library to compile microGPT.",
+    "again": null
+   },
+   {
+    "name": "The APL side quest",
+    "phases": [
+     12
+    ],
+    "trouble": "It was to be found out whether APL can be built inside Fortress and run as efficient native code.",
+    "again": null
+   },
+   {
+    "name": "One library and one plan to a running compiler",
+    "phases": [
+     22,
+     25,
+     30
+    ],
+    "trouble": "The interpreter's and the compiler's libraries were to become one, with all open issues and the numerics ordered into a single path to compilation.",
+    "again": null
+   },
+   {
+    "name": "Pauses to put records and process in order",
+    "phases": [
+     41,
+     46,
+     56,
+     66
+    ],
+    "trouble": "Skills, records and the batch process were to be put straight before further batches were run.",
+    "again": null
+   },
+   {
+    "name": "Climbing batch by batch to zero checker errors",
+    "phases": [
+     44,
+     49,
+     51,
+     54
+    ],
+    "trouble": "The compiled checker's error count was to reach zero, with the checker made faster on the way, so that the switch-over could happen.",
+    "again": null
+   },
+   {
+    "name": "Closing phase 3 and moving the natives over",
+    "phases": [
+     60,
+     63
+    ],
+    "trouble": "The zero was to be verified, and then the natives moved over with both paths behaving the same.",
+    "again": null
+   },
+   {
+    "name": "A coherent design for literals and numbers",
+    "phases": [
+     69,
+     94
+    ],
+    "trouble": "Literals, numerals and small number types were to get one coherent design anchored in the specification.",
+    "again": null
+   },
+   {
+    "name": "Ordering the switch-over, with microGPT's part first",
+    "phases": [
+     71,
+     73
+    ],
+    "trouble": "What blocks the switch-over was to be known and ordered, so that microGPT runs compiled on the one library first and fast afterwards.",
+    "again": null
+   },
+   {
+    "name": "Unboxed storage and a general array design",
+    "phases": [
+     87
+    ],
+    "trouble": "Boxing costs were to be removed by a general array and value-type design without function-specific compiler hacks.",
+    "again": null
+   },
+   {
+    "name": "Consolidating the compiler and fixing bugs before optimizing",
+    "phases": [
+     89,
+     99,
+     109
+    ],
+    "trouble": "The compiler was to be consolidated and its known bugs reduced before new complexity and the speed work.",
+    "again": null
+   }
+  ],
+  "way": [
+   {
+    "name": "Making test runs and iteration faster",
+    "phases": [
+     2,
+     14
+    ],
+    "trouble": "The curator complained that long test runs and constant rerunning took too much time.",
+    "again": null
+   },
+   {
+    "name": "Recovering forgotten rules and handing work to workers",
+    "phases": [
+     4,
+     6
+    ],
+    "trouble": "The curator complained that agreed procedures had been forgotten and that the coordinator did much of the work itself.",
+    "again": null
+   },
+   {
+    "name": "Terse commit messages without process notes",
+    "phases": [
+     7
+    ],
+    "trouble": "The curator found the commit messages long, flowery and about the process instead of the code changes.",
+    "again": null
+   },
+   {
+    "name": "The coordinator's systematic errors and wrong library claims",
+    "phases": [
+     9
+    ],
+    "trouble": "The curator doubted the coordinator's claims about the library and wanted its systematic errors reflected on.",
+    "again": null
+   },
+   {
+    "name": "Fair, comparable microGPT runs",
+    "phases": [
+     10
+    ],
+    "trouble": "The curator wanted independent runs that can be compared fairly, with shorter briefs and their records kept.",
+    "again": null
+   },
+   {
+    "name": "Staying true to the specification and Fortress's spirit",
+    "phases": [
+     15,
+     32
+    ],
+    "trouble": "The curator doubted whether the landed rungs and their own decisions respect the specification and the spirit of Fortress.",
+    "again": null
+   },
+   {
+    "name": "A batch pipeline that follows its design and gets reviewed",
+    "phases": [
+     16,
+     18,
+     23,
+     28
+    ],
+    "trouble": "The curator complained that the coordinator departed from the agreed workflow and that runs were killed or stalled, and wanted the batches reviewed.",
+    "again": null
+   },
+   {
+    "name": "Moving out of the dead session and securing backups",
+    "phases": [
+     17
+    ],
+    "trouble": "The earlier session had died and the transcript backup had missed the workflow agents' directory.",
+    "again": null
+   },
+   {
+    "name": "A lean boot and record that lose nothing",
+    "phases": [
+     19,
+     24,
+     26,
+     34
+    ],
+    "trouble": "The curator complained that the files read at boot were large and full of stale history, while compressing them lost rules and positions.",
+    "again": null
+   },
+   {
+    "name": "Taking back decisions made without the curator",
+    "phases": [
+     20
+    ],
+    "trouble": "The curator found that array work and other decisions had been made without their authorisation.",
+    "again": null
+   },
+   {
+    "name": "Plain explanations instead of walls of text",
+    "phases": [
+     21
+    ],
+    "trouble": "The curator could not understand the decisions put before them because of walls of text and unclear explanations.",
+    "again": null
+   },
+   {
+    "name": "Repository know-how into skills that workers really use",
+    "phases": [
+     27,
+     37,
+     38,
+     42,
+     45
+    ],
+    "trouble": "The curator complained that workers skipped the maps and briefings, and that the skill meant to carry the know-how was unclear and redundant.",
+    "again": null
+   },
+   {
+    "name": "Why batches waste tokens, builds and reruns",
+    "phases": [
+     29,
+     31,
+     33,
+     35,
+     36,
+     39,
+     43
+    ],
+    "trouble": "The curator complained that finished work was rerun, builds were repeated and tokens were spent without good reason.",
+    "again": 1
+   },
+   {
+    "name": "Making the gap ledger safe to read",
+    "phases": [
+     40
+    ],
+    "trouble": "The curator found the ledger unsafe to read, inconsistently written and not grouped by topic.",
+    "again": null
+   },
+   {
+    "name": "Shaping the coordinator's own skill",
+    "phases": [
+     47,
+     59,
+     62
+    ],
+    "trouble": "The curator complained that the coordinator's skill held its own agenda and rules not grounded in their meaning, and that reloaded skills ate context.",
+    "again": null
+   },
+   {
+    "name": "Shrinking the record, one home for each thing",
+    "phases": [
+     48,
+     58
+    ],
+    "trouble": "The curator complained that history, provenance, planning and status piled up in the record.",
+    "again": 9
+   },
+   {
+    "name": "Questions and explanations the curator can decide on",
+    "phases": [
+     50,
+     53,
+     55,
+     65
+    ],
+    "trouble": "The curator complained that questions came without the needed context and that explanations were unclear or walls of text.",
+    "again": 11
+   },
+   {
+    "name": "Is the model at fault, or the process",
+    "phases": [
+     52,
+     74,
+     78,
+     88
+    ],
+    "trouble": "The curator doubted whether the model that served, or the process around it, was to blame for poor work and wrong recommendations.",
+    "again": null
+   },
+   {
+    "name": "Whether the recorded positions are really the curator's",
+    "phases": [
+     57,
+     61
+    ],
+    "trouble": "The curator doubted that the recorded positions were really theirs, and the first rewrite produced bloated entries.",
+    "again": 10
+   },
+   {
+    "name": "Turning the landing of records into one workflow",
+    "phases": [
+     64,
+     81
+    ],
+    "trouble": "The curator complained that landings needed manual steps and took long, and wanted the existing workflow corrected instead of reinvented.",
+    "again": null
+   },
+   {
+    "name": "Short, readable pages and skill changes",
+    "phases": [
+     67,
+     68,
+     85
+    ],
+    "trouble": "The curator complained that pages and skill changes were too many, too long and not in plain language.",
+    "again": null
+   },
+   {
+    "name": "How the curator's decisions were misread, missed and lost",
+    "phases": [
+     70,
+     72,
+     83
+    ],
+    "trouble": "The curator complained that their words were misrecorded and that settled decisions were missed because the record was not read.",
+    "again": 19
+   },
+   {
+    "name": "Cutting back ceremony and ritual",
+    "phases": [
+     75,
+     92
+    ],
+    "trouble": "The curator complained of needless comparisons, reports and test-first steps applied as ritual.",
+    "again": null
+   },
+   {
+    "name": "Why the record grows back after every cut",
+    "phases": [
+     76,
+     77,
+     79,
+     80,
+     106
+    ],
+    "trouble": "The curator complained that FACTS, the held list, the boot note and the skills kept growing again after each consolidation.",
+    "again": 16
+   },
+   {
+    "name": "Clearing the session without losing promises",
+    "phases": [
+     82,
+     91
+    ],
+    "trouble": "The curator wanted to know when a reset is safe and complained that promises and questions from the chat were missing from the records.",
+    "again": null
+   },
+   {
+    "name": "Settled or answerable questions put to the curator",
+    "phases": [
+     84,
+     93
+    ],
+    "trouble": "The curator complained that obvious or already settled matters were left open for them instead of being answered from the sources.",
+    "again": 17
+   },
+   {
+    "name": "Stale performance and boxing claims in the record",
+    "phases": [
+     86
+    ],
+    "trouble": "The curator complained that outdated claims about performance and boxing stood in the record and kept recurring.",
+    "again": null
+   },
+   {
+    "name": "An understood benchmarking method for the JVM",
+    "phases": [
+     90
+    ],
+    "trouble": "The curator wanted measurements to rest on an understood, written method drawn from their earlier Swift work.",
+    "again": null
+   },
+   {
+    "name": "Saving the coordinator's context by handing work to copies",
+    "phases": [
+     95,
+     97,
+     101
+    ],
+    "trouble": "The curator complained that the coordinator's context was too large and that it spent it on work it should have delegated.",
+    "again": 2
+   },
+   {
+    "name": "Drafts and asks free of jargon",
+    "phases": [
+     96
+    ],
+    "trouble": "The curator complained that drafts and asks were full of jargon and lacked their aim and options.",
+    "again": 17
+   },
+   {
+    "name": "Slow workers, whole suites and costly landings",
+    "phases": [
+     98,
+     105
+    ],
+    "trouble": "The curator complained that whole suites ran against the rule and that landings and records cost too much time and too many tokens.",
+    "again": 13
+   },
+   {
+    "name": "Gathering scattered reports and rethinking project memory",
+    "phases": [
+     100,
+     102
+    ],
+    "trouble": "The curator complained that reports were scattered and wanted a fresh way to plan without losing threads.",
+    "again": null
+   },
+   {
+    "name": "Studying the coordinator's repeated failures systematically",
+    "phases": [
+     103,
+     104,
+     107
+    ],
+    "trouble": "The curator complained that the coordinator kept repeating failures, lost orders and made up rules itself.",
+    "again": 4
+   },
+   {
+    "name": "Why the gap ledger keeps growing",
+    "phases": [
+     108
+    ],
+    "trouble": "The curator doubted whether the process was too loose, since the ledger of gaps kept growing.",
+    "again": 14
+   },
+   {
+    "name": "Why batch prompts override the skill",
+    "phases": [
+     110
+    ],
+    "trouble": "The curator complained that the batch prompts had grown detailed and overrode the skill instead of being the terse briefs they intended.",
+    "again": null
+   }
+  ]
+ }
+}

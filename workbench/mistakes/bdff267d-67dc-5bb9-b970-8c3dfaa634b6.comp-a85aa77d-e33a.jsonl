@@ -1,0 +1,2 @@
+{"lens": "mistakes", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-a85aa77d-e33a", "on": {"conversation": "44fc2bf02642", "annotations": "0dacab4627fd"}, "by": "Opus, mistakes.py of 25 December, workbench/reading-blocks/studies/mistakes", "made": "2026-12-31T07:45Z"}
+{"id": "791bc89c-cb09", "kind": "Keeps the written record badly", "what": "Wrote a note on the history of a change into the generator's template, where it does not belong, instead of the commit message.", "sure": 3, "full": 78, "made": "be01c22c-45a8", "against": "not named", "calls": 2}
