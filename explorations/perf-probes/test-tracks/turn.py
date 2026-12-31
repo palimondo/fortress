@@ -13,10 +13,14 @@ another later tree than origin/main, for a trial.
     turn.py build        ant compileAll: the rungs change the harness, which is Java.
     turn.py run [TEST..] the tests that these files reach, or the named ones, in one JVM against the one library.  For
                          each that fails it prints what the harness said, and which of the cases below it looks like.
+                         It exits 1 if one fails.
     turn.py promote TEST..  moves a test whose failure the one library ends to one_library_tests/, as a plain test
-                         (git mv; without XXX; link, run, PASS); its companion that only links goes.
+                         (git mv; without XXX; link, run, PASS), with what it imports beside it; its companion that
+                         only links goes.  Where another test needs that import too, it says so and moves nothing.
     turn.py table LOG..  writes table.tsv: what became of each test file of the start commit, with its verdict in the
                          logs of the tracks' runs.  It stops if a file is not accounted for.
+
+A TEST is a .test file, with its folder or, where only one folder has it, without.  test_turn.py beside this holds the tests.
 
 The cases of a test that fails against the one library, and what to do:
   gone       an XXX that passes, or that is refused no longer: `turn.py promote`; its row keeps its gap until the
@@ -24,6 +28,7 @@ The cases of a test that fails against the one library, and what to do:
   message    the expected text differs in a name or a rendering of the library: respell the key.
   name       a name of the prelude's: respell it, see RULES and LOOK.
   prelude    the program tests the prelude itself: git mv to prelude_tests/, which goes with it.
+  key        the harness reads no such key: it is misspelt, or belongs to a step that the file does not ask for.
 """
 import collections, glob, io, os, re, subprocess, sys, tarfile
 
@@ -129,18 +134,33 @@ class Folder:
         return out
 
 
+def place(test):
+    """A test file as the harness takes it, folder/X.test."""
+    test = re.sub(r'^(.*/)?ProjectFortress/', '', test)
+    at = [d + test for d in ([''] if '/' in test else [d + '/' for d in TURNED + [ONE, PRELUDE]]) if os.path.isfile('%s/%s%s' % (PF, d, test))]
+    if len(at) != 1: sys.exit('%s: %s' % (test, 'in more than one folder, ' + ', '.join(at) if at else 'no such test file'))
+    return at[0]
+
+
 def promote(test):
     """A gone failure: its program and its test file to one_library_tests/ under the name without XXX."""
+    test = place(test)
     d, f = test.split('/')
-    keys = props(open('%s/%s' % (PF, test)).read())
-    prog, name = keys.get('tests', f[:-5]).split()[0], re.sub('^XXX', '', f[:-5])
-    for ext in ('.fss', '.test'):
-        if os.path.exists('%s/%s/%s%s' % (PF, ONE, name, ext)): sys.exit('%s/%s%s is there already' % (ONE, name, ext))
-    for t in glob.glob('%s/%s/*.test' % (PF, d)):              # the companion that only links the same program
-        k = props(open(t).read())
-        if t.endswith('/' + f) or k.get('tests', os.path.basename(t)[:-5]).split() != [prog]: continue
-        if [s for s in STEPS if s in k] == ['link']: git('rm', '-q', '-f', t)
-        else: print('left: %s names the same program' % os.path.relpath(t, PF))
+    tests = Folder(d).tests()
+    prog, name = tests[test]['progs'][0], re.sub('^XXX', '', f[:-5])
+    beside = sorted(tests[test]['own'] - {test, '%s/%s.fss' % (d, prog)})
+    for x in [name + '.fss', name + '.test'] + [b.split('/', 1)[1] for b in beside]:
+        if os.path.exists('%s/%s/%s' % (PF, ONE, x)): sys.exit('%s/%s is there already' % (ONE, x))
+    same = [t for t, v in tests.items() if t != test and v['progs'] == [prog]]
+    links = [t for t in same if tests[t]['steps'] == ['link']]              # the companion that only links the same program
+    for t, v in tests.items():
+        shared = v['own'].intersection(beside)
+        if shared and t not in [test] + links:
+            sys.exit('%s stays: %s needs %s too. Take the XXX off where it is, or copy what it imports.' % (test, t, ', '.join(sorted(shared))))
+    for t in links: git('rm', '-q', '-f', 'ProjectFortress/' + t)
+    for t in same:
+        if t not in links: print('left: %s names the same program' % t)
+    for b in beside: git('mv', 'ProjectFortress/' + b, 'ProjectFortress/%s/%s' % (ONE, b.split('/', 1)[1]))
     for ext in ('.fss', '.test'):
         git('mv', 'ProjectFortress/%s/%s%s' % (d, prog if ext == '.fss' else f[:-5], ext), 'ProjectFortress/%s/%s%s' % (ONE, name, ext))
     p = '%s/%s/%s.fss' % (PF, ONE, name)
@@ -246,9 +266,12 @@ def cases(lines):
 BAD = re.compile(r'UNEXPECTED|Missing expected|Did not see expected|did not satisfy|Did not satisfy|Failed to satisfy|^\s*FAIL$|in an XXX test', re.M)
 
 
-def verdict(text):
+def verdict(case, text):
+    step, prog = case
     if not BAD.search(text): return 'ok'
     if re.search(r'Missing expected|Did not see expected', text): return 'gone'
+    if step != 'run' and re.match(r'\s*Saw failure, but did not satisfy', text): return 'gone'      # nothing was refused, so its key found nothing
+    if step == 'run' and prog.split('/')[-1].startswith('XXX') and 'PASS' in text and not re.search(r'FAIL|Exception|Error', text): return 'gone'
     if re.search(r'Could not load', text): return 'name'            # it did not link
     if re.search(r'atisfy', text): return 'message'
     return 'name'
@@ -274,14 +297,24 @@ def run(tests):
     env = dict(java(), FORTRESS_LIBRARY='one', FORTRESS_THREADS='4', JAVA_FLAGS='-Xmx3g -Xss64m')
     print('%d test files in one JVM: the first compile of the library takes minutes' % len(tests), flush=True)
     p = subprocess.run([ROOT + '/bin/fortress', 'junit'] + tests, cwd=PF, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+    if failures(p.stdout): sys.exit(1)
+
+
+def failures(out):
+    """Prints each failing case of a run's output, and the harness's own count of them, and says whether there are any."""
     bad = 0
-    for (step, prog), text in cases(p.stdout.split('\n')).items():
-        v = verdict(text)
+    for (step, prog), text in cases(out.split('\n')).items():
+        v = verdict((step, prog), text)
         if v == 'ok': continue
         bad += 1
         said = [l[:200] for l in text.strip().split('\n') if not re.match(r'\s+at |.*Picked up _JAVA_OPTIONS|F?$', l)]
         print('\n%-8s %s %s\n    %s' % (v, step, prog, '\n    '.join(said[-6:] if v == 'message' else said[:8])))
-    print('\n%s; %d cases to look at' % (re.findall(r'OK \(\d+ tests?\)|Tests run:.*|$', p.stdout)[0] or 'no suite ran:\n' + p.stdout[-600:], bad))
+    for file, keys in sorted(set(re.findall(r'(\S+\.test): nothing reads (.*)', out))):
+        bad += 1
+        print('\n%-8s %s: nothing reads %s' % ('key', re.sub('.*/ProjectFortress/', '', file), keys))
+    count = re.findall(r'OK \(\d+ tests?\)|Tests run:.*|$', out)[0]
+    print('\n%s; %d cases to look at' % (count or 'no suite ran:\n' + out[-600:], bad))
+    return bad or not count.startswith('OK')
 
 
 # ---- What became of each test file. ------------------------------------------------------------------------------------
@@ -290,7 +323,7 @@ def table(logs):
     c = commits()
     start, end = c['start'][0], c['verified'][0]
     seen = {}
-    for l in logs: seen.update({k: (verdict(t), re.sub(r'\.log$', '', os.path.basename(l))) for k, t in cases(open(l, errors='replace')).items()})
+    for l in logs: seen.update({k: (verdict(k, t), re.sub(r'\.log$', '', os.path.basename(l))) for k, t in cases(open(l, errors='replace')).items()})
     tree = lambda d, h: {x[len('ProjectFortress/'):] for x in git('ls-tree', '-r', '--name-only', h, '--', 'ProjectFortress/' + d).split('\n') if x}
     now = {f for d in TURNED + [ONE, PRELUDE] for f in tree(d, end)}
     blob = lambda h: dict((l.split('\t')[1][len('ProjectFortress/'):], l.split()[2]) for l in git('ls-tree', '-r', h, '--', 'ProjectFortress').split('\n') if l)
@@ -338,7 +371,7 @@ if __name__ == '__main__':
     elif verb == 'take': take(rest)
     elif verb == 'respell': respell()
     elif verb == 'build': build()
-    elif verb == 'run': run(rest)
+    elif verb == 'run': run([place(t) for t in rest])
     elif verb == 'promote': [promote(t) for t in rest]
     elif verb == 'table': table(rest)
     else: sys.exit(__doc__)
