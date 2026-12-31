@@ -13,7 +13,7 @@ States: design, design stands, building, with the reader, ready.
 | branch | state | brings | leaves open |
 |---|---|---|---|
 | `probe/takes` | design, since 10:06 UTC on 31 December |  |  |
-| `probe/dispatch` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/dispatch` | design, since 10:06 UTC on 31 December | design stands, building, since 10:36 UTC on 31 December | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
 | `probe/members` | design, since 10:06 UTC on 31 December |  |  |
 | `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
 
