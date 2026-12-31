@@ -27,10 +27,10 @@ On trial, on this machine only:
 
 ## The seven questions, put to them
 
-By topic and act alone, without a search for words: 18 calls of 2 to 8 seconds, 80,000 characters. A scout over the raw talk takes 20 minutes and more.
+By topic and act alone, without a search for words: 15 calls of 2 to 8 seconds, 80,000 characters to read, half of them from one topic asked without a stretch of time.
 
 1. **When did the cycle work?** Not answered. The marks know fault and have no word for praise.
-2. **What had happened when he ordered the index?** Half. `growth of the reports index and its study` gives his purpose, 29 September: "so that everybody working in this repository doesn't have to rediscover facts". The order itself is older and stands under another topic.
+2. **What had happened when he ordered the index?** Half. `growth of the reports index and its study` gives his purpose, 29 September: "so that everybody working in this repository doesn't have to rediscover facts". The order itself isn't in the answer, and no other topic that I tried held it.
 3. **Whose memory are the facts?** Answered. 24 November: "facts are recording the deviations from your knowledge". 30 November: "The facts must be in coordinator's context when it is making decision, planning the next batch", and the workers read those that the brief names. 25 December: an entry should retire when it no longer earns its place.
 4. **Where did he see himself?** Half, scattered over ten topics: "help me with the high level judgment" (26 September), "want to supervise you more closely" (5 December), "I must grab hold of this project's reins" (24 December).
 5. **When did the learning first not come through?** Answered, once `mistakes` and `agreements` were in: 19 August, a day after the start, an agreement of the day before was forgotten. In his words first on 20 September: "I don't know whose fault is it that we do not know what we already know".
