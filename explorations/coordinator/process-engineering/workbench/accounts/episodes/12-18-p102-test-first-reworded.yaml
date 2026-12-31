@@ -1,0 +1,93 @@
+episode: >-
+  P-102, "test first", reworded to start from the goal of a change: a draft
+  that listed the kinds of change that need no test was refused, a worker went
+  back to all that the curator had said on testing since September, and of
+  three wordings the curator took the shortest
+when: 2026-12-18 to 2026-12-19
+matter: >-
+  P-102 said that every edit of source code in the original tree starts from a
+  failing test. Two days before, the curator had ruled for single cases that
+  this does not apply: for the compiler's unstable output, which no program can
+  notice, for clean-ups, for a rename, and for tests that only move to another
+  folder. The text still said every edit, and a worker reads the text and not
+  the talk. So a worker on a clean-up would write a useless test, unless its
+  brief happened to except the case.
+wrong: >-
+  The first draft, put to the curator on 18 December: a defect that is fixed
+  leaves a test that fails without the fix. A change that no program can
+  observe, such as a refactoring, a rename, a test moved or a property of the
+  build, gets no new test. A new check is added only for a named failure that
+  nothing already catches.
+
+  The curator refused it. The purpose had been test-driven development: one
+  starts with the goal, with a test that observes it where one is needed, and
+  uses sense where that does not fit.
+why: >-
+  By the worker who looked into it, the draft came from another reader's
+  summary, that every defect must leave behind a permanent check. That
+  describes the test as what a repair leaves behind. The curator had set the
+  rule in September for each change or addition, with the test before the work,
+  driving it. So a new feature had no place in the draft. Its last sentence
+  would even have forbidden the first test of a feature, which fails only
+  because the feature does not exist yet.
+
+  The draft also turned the curator's rulings into a list of exempt kinds. Then
+  a worker asks which item of the list a change is, and not what the change is
+  for. The draft named no goal anywhere, though each case that the curator had
+  ruled can be read at once from the goal of the change.
+method: >-
+  1. The brief for the second try sent an Opus worker to the curator's own
+  words in the transcripts, not to the record's account of them, from the day
+  the rule was set and at every later mention of testing. It called the refused
+  draft "a wrong turn to learn from, not a base". It asked for two or three
+  wordings that state the purpose, and for no list of cases.
+
+  2. The worker tried each wording on cases: how would a worker read it on each
+  change that the curator had ruled, on an ordinary repair and on a new
+  feature, and what does it leave to judgement? This showed what one word can
+  do. A wording that spoke of "behaviour" could have brought back the test of
+  the compiler's output that the curator had stopped, since that output is a
+  behaviour too. The words "a Fortress program can observe" cannot.
+
+  3. The worker and the coordinator recommended the longest of the three, since
+  it names refactoring, where workers had gone wrong. The curator took the
+  shortest, which is the nearest to the curator's own words: "Work on source
+  code in the original tree starts from its goal. Where a Fortress program can
+  observe the goal, the test that observes it comes first: the worker writes it
+  into the suite or finds it there, says how it will fail, sees it fail that
+  way, then makes the change and sees it pass; the test stays in the suite.
+  Where no program can observe the goal, no test is made up for it, and the
+  worker says what shows the goal met. Sense decides where the practice
+  applies, not the rule's letter." The worker skill was brought in line the
+  same day.
+worked: >-
+  Each case that the curator had ruled comes out of the new text as it was
+  ruled, by the worker's trial. The rename does so without being an exception.
+  It gives an operator the name under which the team's own test calls it, and
+  the suite already held an expected failure for want of that name. So the test
+  that observes the goal was there before the work.
+
+  The run of climb batch 42 on 19 December had the new text in its
+  instructions. All four tasks in it that wrote a test for a goal wrote it
+  before their first edit. Two other tasks had a test that passes before the
+  change as well as after it, and no skeptic counted that as a defect.
+open: >-
+  On 19 December neither P-102 nor the worker skill said why the worker has to
+  see the test fail: it shows that the test observes a goal that is not met
+  yet, and that it fails for the reason that the change removes. And a question
+  for the curator was not yet put: whether work that leaves every program as it
+  was gets a test that guards this.
+from:
+  matter: e1296dcc-8fca.3,4,5
+  wrong: e1296dcc-8fca.6 b5a979b5-8df8.1,2,3,4,5
+  why: 2d0b01dd-5a07.1
+  method: 2d0b01dd-5a07.2 a3c0166d-bfef.1,2,3,4 427c6612-896a.1
+  worked: a3c0166d-bfef.5 da4896d1-a8bc.1
+  open: 18d9ffa1-20e5.6
+commits: 7c67a775f1 P-102, 138ab709b4 378aeead0d the worker skill
+workers: ab4c2fabcb097614d the wordings
+docs: >-
+  reviews/p102-test-first-2026-12-18.md, reviews/batch-42b-review.md,
+  coordinator/process-engineering/test-rules-map-2026-12-19.md
+phases: 92
+kind: a rule that lists cases, a rule that lost its purpose

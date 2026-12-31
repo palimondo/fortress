@@ -1,0 +1,100 @@
+episode: >-
+  Workarounds in the worker skill `fortress-repo`: 98 passages taught workers
+  to live with defects that nobody repaired, since the landing workflow added a
+  sentence for each new trap and no plan took up the gap ledger; from this came
+  P-180, that a defect is repaired as the work goes
+when: 2026-11-22 to 2026-11-24
+matter: >-
+  On the page that shows changes of the worker skill, the curator read a
+  sentence telling workers that the numeral `00.5` is counted with two digits
+  where it has three. The curator asked why such things are pushed along and
+  swell the skill, when they could be repaired. It was the third time. On 8
+  November it had been another defect of the interpreter, and on 22 November
+  its comparison of tuples, which works only up to three elements.
+wrong: >-
+  From 5 to 23 November the skill grew from 185K to 234K characters, not
+  counting the file of its sources, and the open defects in the gap ledger from
+  489 to 553. An inventory of the skill found 98 passages that teach a way
+  around a defect whose repair needs no decision, 23 whose repair needs one
+  first, 50 that planned work would remove, and 18 that were no defect. 17 of
+  the 98 named a defect that had no row in the ledger.
+why: >-
+  By the review of the way of working that Fable wrote that day, two
+  instructions did it. The landing workflow told the worker who updates the
+  skill to add a sentence for each new trap that a worker could fall into. When
+  a cold reader, who reads a changed text without knowing its story, remarked
+  that something would have to be searched for, the answer was another
+  sentence. And nothing told a planner to take up a defect. A batch was planned
+  from the lines of the running phase in PLAN and from the list that the last
+  batch's review had made, so a defect beside that path stayed. The phases did
+  not forbid a repair. They never asked for one.
+method: >-
+  1. The inventory. One Opus worker read the whole skill. For each such passage
+  it noted the words, the ledger row and its state, whether a decision of the
+  curator's settles what is right, the size of the repair, and which text can
+  go when the repair lands. A passage counted as removed by planned work only
+  if the record says so at a place that can be cited: "the switch-over will fix
+  it" without a citation did not count. Passages whose repairs touch the same
+  file were marked, so that a batch can be cut from the list.
+
+  2. The batch, climb batch 35. The curator gave a go for small repairs that
+  need no decision. The planner cut eight rungs, the tasks of a batch, from the
+  98 passages, and ran each defect first to see that it is there. With each
+  repair its passage leaves the skill.
+
+  3. The rule, P-180 in POSITIONS: a defect is repaired as the work goes, and
+  not only written into the ledger or taught in a skill.
+
+  4. The instruction at the source was turned around. For a new trap the worker
+  who updates the skill adds no sentence, and names the ledger row to the
+  coordinator, who plans the repair.
+
+  5. How much a batch has to repair. P-180 did not say it at first, so a
+  planner could not tell when a batch had done enough. The curator decided on
+  24 November: each rung repairs the open ledger rows that cite the files which
+  it edits and that need no decision, or says in its report why a row stays.
+not_taken: >-
+  To repair only what the 98 passages name. That can be counted and comes to an
+  end, but leaves the 400 and more open rows that no passage names.
+
+  To let no batch open more rows than it closes. That punishes a batch for
+  finding defects, so the balance was only to be reported.
+worked: >-
+  Climb batch 35 ran in two parts on 23 November, five rungs and then three,
+  and all eight landed. They closed 15 rows and made 14 passages of the skill
+  needless. They also opened 18 rows, and 12 of these were older defects, or
+  remaining forms of a repaired one, that the workers' probes had met. So the
+  balance of a batch says as much about finding as about repairing.
+open: >-
+  At least 84 of the 98 passages stood as before. The comparison of longer
+  tuples was not repaired, since the specification does not define it and so
+  the curator had to decide first.
+
+  On 24 November the coordinator announced two more changes. The planner's
+  manual was to have a plan list the open rows of each rung's files, and the
+  script that closes a row was to name the lines of the skill that can go.
+  Neither was made in these days. So the rule of point 5 stood in POSITIONS,
+  and in no instruction that a planner or a worker is given.
+from:
+  matter: 5100b548-f69c.1,2 9a236b21-1677.2,3,4
+  wrong: 833127c6-ed3d.4,5
+  why: dd0c078c-04ee.1,2,3
+  method: >-
+    833127c6-ed3d.4,5 9c6f7723-465c.2,3 0be614dd-5534.1,3 10c1b14a-8cc2.1
+    31d16498-679d.1 d78c1bc2-e6e5.9,10,11 c7bf1876-9895.1,2 efa3eed2-da27.2,5
+    e9282f80-7367.1,2
+  not_taken: d78c1bc2-e6e5.11,12,13 22b103a7-b8e2.9,11
+  open: 0a9a93ad-9f40.16 dd0c078c-04ee.5,6 e9282f80-7367.3
+commits: >-
+  161b673e65 the inventory, 403a0e60cb the landing workflow's order, 0a83a70498
+  and 1caac80b3b the two parts landed, f0a9679df2 P-180 with the rule on the
+  files
+workers: >-
+  ab861ac648b1bd102 the inventory, aa3656c46b59d0ca2 the planner,
+  ab17b1add1f911d63 the process review
+docs: >-
+  compile-ladder/plan-35/probes/skill-workarounds.md,
+  reviews/process-dead-ends-2026-11-23.md, coordinator/CLIMB-BATCH-35.md,
+  reviews/batch-35-review.md, reviews/batch-35b-review.md
+phases: 73, 75
+kind: a fault that is taught and not repaired, a store that only fills

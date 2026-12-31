@@ -1,0 +1,126 @@
+episode: >-
+  Review queue, the list of questions that wait for the curator: 270 open items
+  18 days after a clean-up had left 65, since each default that a batch landed
+  was filed there for a later review; a triage left 92, and since then only
+  consequential questions go in
+when: 2026-11-23 to 2026-11-24
+matter: >-
+  The review queue is the list of what waits for the curator's word. In a plan
+  for the work on speed the curator met the short name Q501, which stands for
+  item 501 of the queue. The curator asked whether there were over 500 open
+  questions, and by what procedure they are worked off.
+wrong: >-
+  There was no procedure. The queue had 270 open items in 624K characters, and
+  planned work needed the answers to only some 34 of them.
+
+  A planner gives each design question of a batch a default, which is built
+  unless the curator picks another way. Each default that had landed went into
+  the queue for the curator's later review, 10 to 28 a batch, and left it only
+  at the curator's word on that one item. 185 of the 270 were such defaults:
+  they told what had been built, and asked nothing. In 16 days 266 items had
+  come in and some 64 had gone out.
+
+  The same item also stood in up to six files, and the copies drifted. On 17
+  November the coordinator had put a question to the curator that was long
+  closed, since two of its copies were out of date.
+why: >-
+  The clean-up of 5 November had cut the queue down and left the rule that
+  fills it as it was. It had taken 312 items down to 65, and had moved 117
+  landed decisions into a file for a page that the curator was to read. That
+  page was never built. The coordinator's skill went on saying that every
+  decision that can be undone lands and is put to the curator later, one a
+  message. By the coordinator's own account it should have changed this rule
+  then.
+
+  Fable, which reviewed the way of working on 23 November at the curator's
+  order, gave the general form. The landing workflow, the agents that bring the
+  record up to date after each batch, fills the queue by itself, and only a
+  person's word empties it.
+method: >-
+  1. A triage, which is one verdict for each item. One Opus worker checked all
+  270 on the tree as it stood and called each settled or stale (111), not
+  consequential (67), or consequential and open (92). For a settled one it
+  named the decision, the commit or the ledger row that had settled it. An item
+  is not consequential if four things hold: it bends no decision of the
+  curator's, it touches neither the text nor the speed of microGPT, the program
+  that the project is measured by, it follows from principles on record, and it
+  can be undone. The old labels did not count. Of the 92 that stayed 18 had
+  been marked routine, and 6 marked consequential went. Each item that stayed
+  got a line that names the planned work that needs its answer.
+
+  2. The worker changed the queue itself, on a branch, and the coordinator
+  merged it. That took 22 minutes. The sorts before it had ended as lists of
+  proposals: one of 15 November had found 99 items to close, and eight days
+  later nobody had closed them.
+
+  3. An item that is not consequential goes only if its decision stands
+  elsewhere, in a FACTS entry or a row of the gap ledger. 11 of the 67 had no
+  such place yet. The worker drafted the missing entries, and another worker
+  wrote them into the record the same day. The coordinator had first told the
+  curator that all 67 items stood in the record, and corrected that.
+
+  4. The rule, after the curator's yes to its exact words. The queue holds only
+  questions. A decision that is not consequential is closed when it lands,
+  stated in FACTS, and named to the curator in one line. A consequential one
+  lands with its default, and its question goes into the queue with the work
+  that needs the answer. The questions are put to the curator in the order of
+  that work.
+
+  5. The same night the rule went into everything that writes the queue: four
+  instruction files of the landing workflow
+  (`coordinator/tools/record-landing/`), the script that runs a batch, and
+  `queue-check.py`, which since then refuses an open item that is not
+  consequential.
+
+  6. The next morning, one home for each question. Its text stands in the
+  queue, and every other file gives only its number.
+not_taken: >-
+  A report to the curator after each landing, of some ten lines on what a
+  program does differently now. The Fable review had proposed it, so that the
+  curator still learns of the defaults that no longer reach the queue. In the
+  drafts it had grown to a new step of the landing with two new terms. The
+  curator asked what it improves and whether it pays for itself. It did not,
+  since the review of each batch already ends with a section that tells the
+  curator just this. What had to be mended was one step in the coordinator's
+  skill. It told the coordinator to name each landed decision and to put the
+  items for the curator on a list, and its second half was struck.
+worked: >-
+  92 items in 369K characters stayed, 41 of them needed by planned work. At the
+  next landing, on the morning of 24 November, the coordinator named twelve
+  decisions in one line each, and only one of them went into the queue as a
+  question.
+
+  The triage had a cost that nobody had planned for. It gave the file a new
+  opening paragraph, with other counts. The landing workflow that ran the same
+  afternoon stopped, since its check of the file knew only the old one, until
+  the coordinator had changed the check.
+open: >-
+  Nothing said at what moment the coordinator puts the questions to the
+  curator. On 24 November it told the curator that nothing waited, while by its
+  own later count eleven questions in the queue did. After that it read the
+  queue out as a list, and put a question that its own skill already answered.
+
+  51 of the 92 questions were needed by no planned work. By the new rule these
+  come last, so nothing brings them up.
+from:
+  matter: cf00e603-a8b7.1,2,4 8ca82513-ee2b.1
+  wrong: 8ca82513-ee2b.2,3,4,5 d78c1bc2-e6e5.7
+  why: 8ca82513-ee2b.3,6,7 9a2478d3-0f7f.2 d78c1bc2-e6e5.7
+  method: >-
+    9a2478d3-0f7f.1 0b5091a8-0326.1,2 068b8b9d-b260.14 57c5540a-48fc.2
+    24f446be-1301.18 904d9699-f69a.1 16550230-10a2.2,5 82f83110-ef58.1,2
+  not_taken: >-
+    d9314661-7b4d.1,3,4 5aa602ed-682c.1,2 ee93986a-7e0e.4,5,6,7
+    ab7dbb4b-4459.2,3,4,5,6 1ddf681e-fd10.2
+  worked: 0b5091a8-0326.2 086c3727-d3c5.8 3981c146-3d14.1 02ae000b-02df.1
+  open: 22b103a7-b8e2.4,5 e3d0d0c5-3b7d.3 f2de9084-64b2.1
+commits: >-
+  14fc69873f the triage, 249f54adad merged, c00e592a59 the eleven missing
+  entries, e7afa05020 the rule in the skill, 5e6bd1b311 the rule in the tools,
+  642b87f881 one home for a question
+workers: adb051ed4833fcaec the triage, ab17b1add1f911d63 the Fable review
+docs: >-
+  coordinator/evidence/queue-triage-2026-11-23.md,
+  reviews/process-dead-ends-2026-11-23.md
+phases: 75
+kind: a store that only fills, a clean-up that leaves the rule as it was

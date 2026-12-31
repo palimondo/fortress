@@ -1,0 +1,130 @@
+episode: >-
+  The gate compared test output with an earlier run: its step 7, the "ladder
+  regression", held what 85 programs print against a baseline of 19 September,
+  for eight weeks after the curator's rule that a test's own asserts are the
+  check (P-103); now the interpreter's suite runs compiled there, judged by its
+  asserts
+when: 2026-11-23 to 2026-11-24
+matter: >-
+  The gate is the set of checks that a merged batch has to pass. On a page of
+  drafts for the coordinator's skill the curator met a sentence on differences
+  that "the gate's comparisons hide", and asked what is compared with what, and
+  where that comes from.
+wrong: >-
+  Step 7 of the gate compiled and ran 85 test programs, and was red if one of
+  them printed something else than on 19 September. A second comparison ran
+  where the brief of a task asked for it: what each interpreter test prints
+  before a change and after it. Java line numbers and object hashes differ in
+  every run, so they were hidden there, and each hidden difference was listed
+  for the curator to look at.
+
+  The curator had ruled on 29 September and 2 October that a value that matters
+  is asserted inside its test, and that nothing else that a test prints is
+  checked. That stood in the record as P-103. The coordinator explained the
+  comparison to the curator twice that night before it looked the rule up.
+
+  Nobody had looked at what step 7 does. In 51 gates it never once reported a
+  difference, and the set of 85 had not grown since its first day, though far
+  more of the suite compiled by now.
+why: >-
+  The step was the coordinator's own idea. It came on 19 September as the fifth
+  of six points in a message that the curator answered with a go, saying that
+  it stayed unread. The hiding came from one stop of a batch on 26 September,
+  at three tests that differed only in line numbers and hashes. The curator let
+  that batch be pushed. The record of the next one made a default of this
+  answer, and later it became a rule. On 13 October one commit wrote the
+  curator's rule into the coordinator's skill, and a few lines below it a
+  sentence that takes the comparisons for granted.
+
+  The step's name hid it further. The record called it the ladder regression,
+  and the coordinator gave the curator the same three options for the 85
+  programs twice before it said what they are: programs of the team's own test
+  suite for the interpreter, each with asserts, run a second time, compiled.
+  With that said, there was nothing left to choose.
+method: >-
+  1. Two Sonnet scouts fetched evidence and judged nothing. One brought all
+  that the curator had said on testing from the transcripts, whole, each
+  message with the one that it answered. The other brought from git and the
+  talk where the 85 programs came from, and what was said that day. The curator
+  had remembered them as the team's demos, which are to be kept running. That
+  is another decision, about other programs.
+
+  2. The curator asked what the tools had been built for, before anything
+  useful went out with them. So an Opus worker listed every place in the
+  skills, the scripts and the record that runs, describes or reads such a
+  comparison. Of the 73 places 12 were to be deleted, 42 reworded and 19 kept.
+  The worker was also asked who reads each result, and whether another test
+  covers each of the 85. It found that step 7 was the only check of 79 of them
+  on the compiled path. The other thing that the step measured, how far the
+  compiler gets with each program, was read by no skill and no script.
+
+  3. So the check stayed, and only the comparison went. The coordinator had
+  wanted a new test for each of the 79. The curator refused that, since the
+  programs check themselves already.
+
+  4. A worker counted what passes today, with each of the two libraries that a
+  program can be compiled against. Of 888 programs of the interpreter's suite
+  185 passed by their own verdict with the compiler's library and 76 with the
+  interpreter's. The curator remarked that the gate had just run the 85, so
+  only the rest needed a count.
+
+  5. The new step 7 runs the programs of a list,
+  `compile-ladder/gate/suite-compiled.tsv`. Each stands there once, under the
+  interpreter's library if it passes there and else under the compiler's. At
+  first there were 197. The step judges a program as the interpreter's test
+  runner does, by its asserts, its exit code and the refusal that its `.test`
+  file may expect. A listed program that fails makes the gate red, unless the
+  batch had declared beforehand that it leaves the list.
+
+  6. The list grows in two ways. Each gate also tries the test programs that
+  the batch added or changed, and those that pass join. And a worker whose
+  change on the compiled path makes an old program pass adds it to the list.
+worked: >-
+  The first gate with it, on 24 November, ran 278 listed programs, and all
+  passed. 81 of these had been added by one task of that batch, whose change
+  had made them pass. Of 14 more that this gate tried, six joined the list.
+
+  While the step was being built it showed a defect that nobody knew: whether
+  one program passes could depend on what the compile of another had left in
+  the caches. The step took some 15 minutes, where the old one had taken 4.
+open: >-
+  The tried programs that failed were listed in a file that nobody read. The
+  review of that batch found two unknown faults there: a new test that takes a
+  program for valid which the specification refuses, and a crash where a
+  failing `assert` should print its message. It proposed that somebody reads
+  each such line.
+
+  The curator had asked twice how many programs run compiled by now. The count
+  stands in a report, and no message of these days gives it to the curator.
+
+  Checks that compare counts and times with an earlier run stayed, by the
+  coordinator's own reading of the rule. It had asked the curator to object if
+  that was wrong, and got no answer.
+from:
+  matter: 3e670e23-5d5a.1,2 1dc043a0-117d.3,4
+  wrong: >-
+    21657909-84da.2 d0304429-daec.3,4,5 c50bc687-ebf9.1,2 835b39b7-f526.2,3
+    b69a44a8-e187.2 a4bdf5c9-ac2a.3
+  why: >-
+    6afcfb04-e21e.2,3,4,5 34534a08-84a6.1,2 21657909-84da.3 835b39b7-f526.1
+    7520e699-6372.1 93335b6f-27b0.2 c5e05e22-6a26.1
+  method: >-
+    d0304429-daec.2 6aa66f7d-4ba7.7,9,10,11,13 21ecab36-a46c.2
+    b69a44a8-e187.1,2,3,4 887098bf-e91d.8 1982b901-86e9.1 f85a08aa-5b85.2,4
+    bbca07ae-6cbb.1 12a2abc2-f64b.1
+  open: a497e8eb-4dab.1 620e0dc6-689e.1 b69a44a8-e187.5,7
+commits: >-
+  a0fcf0a966 the step of September, f6bc1aa753 rule and contradiction in one
+  commit, 4ae3c24021 the inventory, 2ce35f7b4c P-103's new words, 0308671be8
+  the new step and its first list, 3a0bae976c the 81 programs, 53fab60d75 the
+  skill
+workers: >-
+  a072378dc3519ff41 the curator's words, a03b712145844f27b the origin of the
+  85, a24d49445afa02d22 the inventory, a4a7daf197747f318 the count,
+  a428f269b880f459d the new step
+docs: >-
+  coordinator/process-engineering/output-comparisons-2026-11-23.md,
+  compile-ladder/suite-compiled-2026-11-24/REPORT.md,
+  coordinator/tools/suite-compiled/README.md, reviews/batch-36-review.md
+phases: 75
+kind: a check that nobody questioned, a rule that did not reach the skill
