@@ -1,0 +1,57 @@
+# The slow end of an answer: the transcript backup's hook, 29 September 2026
+
+## The days, before I opened the account
+
+**What brought it up.** At 15:51 UTC the curator wrote that after each answer the app took a long time to show it as finished and to offer the play button, with which they have answers read aloud (`e2782edf-8ef0`). They suspected the Stop hook that backs up the transcripts, asked whether the transcript holds its timing, and set the bounds: "let's not break a working system", "just analysis now".
+
+**The measurement** (`7deb92e5-a527`, one minute later). The session's own transcript records how long each Stop hook ran. Over 88 stops since 10:00 the backup took a median of 31 s, once 8 minutes. A second cause lay on top: after 43 of the 88 stops the platform's git-check hook found untracked or uncommitted files and forced one more short turn (the "."), after which both hooks ran again. The coordinator offered three steps: (1) ignore two `__pycache__` folders, so that the second round falls away, (2) run the backup detached, (3) make it incremental, only if 1 and 2 were not enough. It recommended 1 and 2.
+
+**The order** (`ea0a73ff-0f91`). The curator took 1 and 2 and asked to understand 3. They had assumed that only the new part is copied: "I have a empathy for the machine. I don't want to be doing unnecessary work. Also, I don't want to break it", and if it is made smarter, "you must test it thoroughly". The coordinator read the copier and answered (`7fdf1374-b54f`): only changed files are written, but every transcript is read and parsed in full, twice, at every stop. It excluded the caches locally and gave one worker both 2 and 3, with five tests to pass before the live scripts were exchanged by an atomic rename.
+
+**The stall.** That worker (`a4f700e7f088b77e3`) measured: the copier 17 s of about 20 s of local work, the push a median of 7 s more. Then auto mode's permission check blocked every command it ran, even `ls`. Nothing live had changed (`fc399ae0-eb69`). The curator switched to manual approval (`70e85ce9-f64a`). The coordinator sent the same worker a message and said that it was resumed; it never took another turn, and only the curator's question three minutes later showed it (`fcbf5dff-a267`, `90d2420d-dcfb`). A fresh worker (`afdfdbd065cecabd7`) got the measurements, the drafts and the same tests, and finished in 38 minutes.
+
+**What came of it** (`784fa3dc-7338`, 16:56; commit `974d9be791` on `transcripts-blinded`). The hook notes a request, starts a detached runner and returns in 0.008 s. The runner makes one pass per request in 9 to 13 s, about 1 s of it copying. Old and new copier gave identical output on 1,012 files. Three things came out on the way:
+- The first diagnosis was wrong in its cause. Removing the double reading took a full run only from 21.5 to 19.4 s. Profiling showed that the time went into building the 161 MiB transcript as one Python string, 640 MB because of a single emoji. Working on bytes brought it to 7.7 s, and skipping unchanged files to 1 s or less. The coordinator did not tell the curator this.
+- The detached `git gc` inherited the backup's lock, so snapshots requested while it ran were silently skipped. (32 of 2,077 recorded runs had ended in under 1 s.) This is repaired.
+- The price: a container that dies within about 10 s of a turn's end loses that turn's snapshot. A stale lock on the branch's ref has to be removed by hand.
+
+**The curator's check.** They asked whether the backups really reach the branch, and the coordinator compared the last saved record with the live transcript and the branch on GitHub (`964e9932-8f23`, `eefa1a04-fa16`). They said the play button now came quickly and asked for the timings: median 26 s before, 12 ms after (`b66d61f5-7181`, `27471c05-e42c`).
+
+**The side cost of manual mode.** It held for the whole session, so batch 6.5b's gate judge waited about 30 minutes for a yes to a read-only command, while the curator was away (`462601cd-7e48`).
+
+**The git check.** What delay remained was the forced second turn. The curator did not remember that hook; it is the platform's (`2d6cfcc7-73e2`). They switched to manual mode themselves, since auto mode would refuse, and had it disabled (`010d4a42-4544`). The coordinator replaced the script with one that does nothing, after finding that the push loop covers what it protected (`9bff78aa-f0a4`). The launcher restores it at each start of the process. The coordinator had promised to switch it off again after each restart; auto mode refused to let it schedule that, and it said so and left it to the curator (`e71333e6-6dfc`).
+
+**Afterwards.** `74ecbba76e` (18:07) brought the documentation and the reference copies on main up to date. On 30 September the git check was back (`94c98a1a-7d32`, `5e45322c-ce61`), and the curator turned it off by hand several times in October, until a tracked script did it from 19 October (`cafb1de5-9197`, `e98654d7-be8e`). The detached backup is still the way it runs.
+
+**What I would pass on.** Measure from the recorded hook times before changing anything. Profile before believing a cause that was found by reading. Run old and new side by side on real data, and exchange the live script by rename. A worker whose conversation has tripped the permission check is not resumed but replaced. Manual mode stops everything else that runs, so ask for it briefly and say when it can end.
+
+---
+
+# The account against these days
+
+I checked the account against the talk, the briefs and reports of both workers, and the two commits. Its figures and its order of events hold. I found no false statement about 29 September.
+
+**1. Its last paragraph was overtaken, and it reads as if it still held.** "So after a restart it takes the curator to switch the check off again, by manual approval or by adding a permission rule." This was true that evening. The curator did it by hand several times in October (`97c408c6-d85c`, `d546d4d9-5417`, `5d14813e-86a4`, `4f008503-69f2`) and then ordered a script (`cafb1de5-9197`, `e98654d7-be8e`). Since commit `02ac0fb152` of 19 October, `.claude/hooks/git-check-off.sh` does it at every start and at every turn's end. A reader with a git-check reminder before them would ask the curator for a switch to manual mode that is no longer needed. One sentence with the date and the file's name repairs this. Likewise, the section points only to `remote-container.md` for the two weak points of the backup; the text in use now is `.claude/skills/cloud-container/references/hooks.md`, which has both, and the command that shows whether a pass succeeded.
+
+**2. It does not say what was offered, and who decided what was built.** The coordinator offered three steps and recommended two: no second round, and the backup in the background. It called the incremental copying "only worth doing if 1 and 2 aren't enough". The curator, who did not want the machine to do needless work, had it made smarter as well, on condition of thorough tests (`ea0a73ff-0f91`). The account gives the condition under `test` and the saving under `worked`, but "The work on bytes and the skipping spare the machine" stands there as the worker's result, not as the curator's wish. Somebody who was there misses the turn of the talk that they would remember best ("I have a empathy for the machine"). Somebody who was not there does not learn that the copying was rebuilt for a reason other than the wait.
+
+**3. It does not say that the curator was never told of the wrong explanation.** The coordinator had told them twice that the double parsing was the waste (`7fdf1374-b54f`, `fc399ae0-eb69`). The second worker's report refuted it. The message that announced the result (`784fa3dc-7338`) gives the new times and the reason "now that only new records are copied", which is not exact either: a changed transcript is still read whole. I searched the talk up to 5 October for the emoji, the 640 MB and the profile and found nothing. The account tells the true cause well, so a curator who reads it learns something new there without being told that it is new. For a coordinator the lesson is to pass on a correction when a report overturns what it has said.
+
+**4. It does not say why the git check could be switched off without harm.** The check guards against unpushed work. The coordinator named what covers this instead, the loop that pushed main every 4 minutes, or a backup branch while a batch held main (`9bff78aa-f0a4`). Without that sentence the step looks like the removal of a nuisance, and a reader in a session without such a loop could copy it.
+
+**5. Smaller.**
+- The stuck worker was noticed by the curator and not by the coordinator, which had just reported it as resumed (`44c862fd-f7cc`, `fcbf5dff-a267`). The account says only that the coordinator "stopped it after three minutes". The lesson, to look for a first new call after resuming a worker, is lost with that.
+- The coordinator asked twice for auto mode back, as soon as the work that needed manual approval was done. The account tells the cost of manual mode, but not this remedy.
+- "The git check still forced a further turn whenever commits were not pushed" leaves out the uncommitted files of a batch or a worker, which set it off again the next day (`94c98a1a-7d32`).
+
+**What it has better than my page.** It sets out the chain of explanations step by step, with what each person had and had not read at the time; that is the most useful part, and mine has it in three sentences. It explains why one emoji makes the string four times as large. It says plainly that for the wait alone the background run was enough. It explains the two medians, 31 s and 26 s, by their hours. It keeps the five tests in a form that can be used again. It marks the cause of the refusals as a guess. Nothing in it belongs to other days or to another matter; it rightly leaves out the search for the POPL paper, which ran through the same messages.
+
+## The three things
+
+**Would somebody who was there find the days again?** Yes: the late button, the question, the detour over the two explanations, the blocked worker, manual approval, the waiting judge, the check at the end and the git check are all there in their order. They would miss their own part in the decision to spare the machine, and that it was they who noticed the silent worker.
+
+**What would somebody with the like work do differently because of it?** They would take the times from the session's own records, profile before they build on a cause that was only read from the code, compare old and new output on the real data, exchange a live script by renaming, close the lock's descriptor for background children, and replace a worker that the permission check has blocked. They would also know that manual approval holds up every other agent. On the git check they would be led wrong, as said under 1.
+
+**Grade: 4.** It needs the repair under 1, and one sentence each for 2, 3 and 4.
+
+**What in its build brought this about.** The field `open` states how things stood on the last evening in the present tense, without a date and without a look at what came later, so it ages into a false instruction. The fields follow the fault (`wrong`, `why`, `done`, `test`), and none asks what was offered, who chose, and what the curator was told. So the decision and the missing correction had no place, and the curator appears mainly at the beginning and in the permissions.

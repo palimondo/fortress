@@ -1,0 +1,39 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "09-29-decisions-audit",
+   "topic": "the review of the curator's decisions on Fortress's types and library against what its designers intended, the questions that came out of it, and the paper of 2019 by the designers' group (POPL 2019, Park, Hong, Steele and Ryu)",
+   "from": "2026-09-29",
+   "to": "2026-09-29",
+   "phases": [
+    30,
+    32,
+    33
+   ],
+   "files": [
+    "09-29-decisions-audit",
+    "09-29-popl-paper-at-second-hand"
+   ],
+   "why": "Your answer at noon on which instance of a generic function runs made you ask for the review of all your decisions; when the paper was being fetched that afternoon, you sent the same judge back to hold its verdicts against it, and your last answer replaced the one from noon and one that the review had brought."
+  },
+  {
+   "name": "09-29-slow-transcript-backup",
+   "topic": "the hooks that run at the end of each of the coordinator's answers, above all the backup of the transcripts, and how long they take",
+   "from": "2026-09-29",
+   "to": "2026-09-29",
+   "phases": [
+    32
+   ],
+   "files": [
+    "09-29-slow-transcript-backup"
+   ],
+   "why": "It ran in the same afternoon, and a remark in it on the PDFs that the backup takes out made you ask for the paper of 2019, but the work on the backup itself had nothing to do with the decisions on the language, before or after that remark."
+  }
+ ],
+ "beside": [
+  "09-19-git-check-hook touches 09-29-slow-transcript-backup: it also tells how the platform's git check was switched off by hand on the evening of 29 September, which the talk about the slow backup had led to, and what became of that later.",
+  "09-22-two-instances-of-one-trait seems to come before 09-29-decisions-audit: the paper of 2019 was first fetched on 23 September for the question of that account, and the flat number types chosen there are among the decisions that the review judged.",
+  "10-06-worker-open-questions touches 09-29-decisions-audit: the curator decided on the paper's rule because the designers' later work replaces their earlier work, and that account tells how the rule to follow the later source was withdrawn for the workers a week later."
+ ]
+}

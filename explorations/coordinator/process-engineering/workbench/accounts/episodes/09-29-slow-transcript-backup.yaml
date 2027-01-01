@@ -1,146 +1,137 @@
 episode: >-
-  Transcript backup too slow: the Stop hook held back the end of every answer
-  for a median of 26 seconds, until it ran in the background; the cause was
-  found by a profile, after two wrong explanations
+  Transcript backup too slow: the project's Stop hook held back the end of each
+  answer for half a minute; moved to the background, tested against the old
+  script, and its real cost found by a profile
 when: 2026-09-29
 matter: >-
-  The curator has answers read aloud, with a button that the app shows only
-  when an answer has ended. The button came late. At the end of each turn a
-  hook of the project, the Stop hook, copies the transcripts of the session and
-  its workers to a git branch of their own and pushes it. The curator asked
-  whether this was the delay and whether it could be faster, without breaking a
-  backup that works.
-wrong: >-
-  It was the hook. The session's own transcript records how long each hook
-  takes. Over the 88 turns since ten that morning the backup had taken a median
-  of 31 seconds, and once 8 minutes. After 43 of the 88 another Stop hook, the
-  cloud platform's git check, found files that were not committed and forced a
-  further turn, and at the end of that turn the backup ran once more.
-why: >-
-  First explanation, by the coordinator, who had read the hook's script but not
-  the copying script that it calls: each run copies all 830 MB of transcripts
-  again. The curator had expected that only what is new gets copied, and asked.
-  Then the coordinator read the copying script. It writes only what has
-  changed, but it reads and parses every transcript whole, and that twice.
+  The curator has answers read aloud, by a button that the app shows only when
+  an answer has ended. The button came late. At the end of each turn a Stop
+  hook of the project copies the transcripts of the session and its workers to
+  a git branch of their own and pushes it. The curator suspected this hook and
+  asked whether it could be faster, without breaking a backup that works.
+course: >-
+  The session's transcript records how long each hook ran. Over the 88 turns
+  since ten that morning the backup had taken a median of 31 seconds, and once
+  8 minutes. After 43 of them it ran twice: the cloud platform's own Stop hook,
+  the git check, had found files that were not committed and had forced a
+  further turn.
 
-  Second explanation: the double parsing. The coordinator wrote it as the cause
-  into the brief of a worker, who was to measure the parts of a run and to
-  build a script that parses once and skips files that have not changed. The
-  worker timed each part on a scratch copy. The copying took 17 of the 20
-  seconds of local work, and the push a median of 7 seconds more. It put the 17
-  seconds down to the parsing, as the brief had, and looked no further into
-  them.
+  The coordinator offered three steps: keep Python's cache folders out of the
+  git check, run the backup in the background, and, only if that was not
+  enough, copy only what is new. It also said that each run copies all 830 MB
+  of transcripts again. The curator, who had expected that only the new part is
+  handled, accepted the first two steps, but wanted to spare the machine
+  needless work too, and asked for thorough tests if the script was made
+  smarter.
 
-  A second worker measured the script that the first had drafted. A full copy
-  took 19.4 seconds in place of 21.5. So it made a profile, and parsing was
-  under one second for a transcript of 161 MB. But a single emoji makes Python
-  store the whole text with four bytes for each character. The coordinator's
-  transcript became a string of 640 MB, and building this string and then the
-  output from it took 7 to 8 seconds each.
+  Only now did the coordinator read the copying script, and it took its
+  statement back. The script writes only what has changed, but it reads and
+  parses every transcript whole, and that twice. The coordinator gave the
+  background run and the smarter copying to one worker, with the double parsing
+  named as the cause.
 
-  Besides, snapshots got lost. The backup holds a lock while it runs, so that
-  two never run at once. When git started its clean-up (`git gc`) in the
-  background, the clean-up inherited the lock, and until it had ended each new
-  backup found the lock taken and gave up without a word. The first worker
-  found this by reading. Of 2,077 recorded runs 32 had ended within a second,
-  which it took for such lost ones.
-done: >-
-  The hook now only leaves a request and starts a runner in the background. The
-  runner holds the lock, makes one pass for each request, and looks for a
-  further request after it has let go of the lock. Git's clean-up no longer
-  gets the lock, since the runner starts it with the lock's file descriptor
-  closed (`9>&-`). The copying script works on bytes and never builds a whole
-  transcript as one text. It keeps the size and the time of change of each
-  source, and skips those that are as they were. The files that had set off the
-  git check, Python's cache folders, were excluded from git.
+  The worker timed the parts of a run on a scratch copy. Copying took 17
+  seconds and the push about 7, and it put the 17 down to the parsing, as its
+  brief did. In the script it also found how snapshots could get lost. The
+  backup holds a lock, so that two never run at once. Git's clean-up in the
+  background inherited this lock, and until it ended each new backup gave up
+  without a word.
 
-  The two scripts, `backup.sh` and `backup_transcripts.py`, run from the
-  backup's own branch, `transcripts-blinded`. The copies on main, in
-  `explorations/coordinator/transcript-backup/`, are for reading and do not
-  run.
+  Then the permission check of auto mode began to refuse every command of this
+  worker, even a listing of files. Nothing live had been touched. The curator
+  switched the session to manual approval. The coordinator sent the same worker
+  a message and reported it as resumed, but it never took another turn. This
+  came out when the curator asked why no requests for approval came. A fresh
+  worker, with the measurements, the drafts and the same tests, did the work in
+  38 minutes.
+
+  It first ran the draft that parses once. A full copy took 19.4 seconds in
+  place of 21.5, so the double parsing was not the main cause. A profile showed
+  that parsing the coordinator's transcript of 161 MiB took under one second.
+  But a single emoji makes Python store a whole text with four bytes for each
+  character, and building strings of 640 MB took most of the time. The worker
+  rewrote the script to work on bytes, and a full copy took under 8 seconds.
+
+  With the new scripts in place, the curator asked for proof that the backups
+  arrive. The coordinator compared the branch on GitHub with the live
+  transcript, and nothing was missing but what had been written since the last
+  pass.
+
+  Manual approval applies to every agent of the session. The coordinator had
+  said that nothing else running needed it. While the curator was away, a
+  worker of the running batch 6.5b waited some 30 minutes for a yes to a
+  command that only read. The coordinator then promised to say, at such a
+  switch, that a running batch will wait for approvals too.
+
+  The git check still forced further turns, now over the batch's commits, which
+  are held back until its landing. The curator wanted it off and switched to
+  manual approval again for this. The coordinator put a script that does
+  nothing in its place. A loop that pushed every four minutes already covered
+  forgotten pushes.
+method: >-
+  The hook only leaves a request, a file, and starts a runner in the background
+  if none holds the lock. The runner makes one pass for each request, and looks
+  for a last one after it has let go of the lock. It pushes whenever the branch
+  is ahead of GitHub, so the next pass completes one that was cut off. Its
+  commands run with the lock's file descriptor closed (`9>&-`), so none
+  inherits the lock. Each pass writes a line to `.backup.log`. The copying
+  script skips each source whose size and time of change are as recorded.
+
+  The scripts that run lie on the branch `transcripts-blinded`. Those on main
+  are copies for reading.
 test: >-
-  The curator's condition was thorough testing. The brief named five tests that
-  all had to pass before the live scripts were touched, and said to leave the
-  live ones as they are if one fails.
+  All of this had to pass before the live scripts were touched.
 
-  1. The old and the new script copy all transcripts, 1,012 files with 958 MB,
-  to two fresh places, and the results are the same byte for byte.
+  1. The old and the new script copy all transcripts, 958 MB, into two fresh
+  folders, and the results are the same byte for byte.
 
   2. A second run of the new one writes nothing.
 
-  3. Records are appended to a scratch transcript for each special case, such
-  as contents that the backup must take out (the file HANDOVER and pages of
-  copyrighted PDFs), a last line cut short, and growth past the size at which a
-  file is split. After each step old and new are the same.
+  3. Records are added to a scratch transcript for each special case, such as a
+  last line cut short. After each step old and new agree.
 
-  4. The hook runs in a scratch clone with a scratch remote: it returns at
-  once, two quick calls give two passes that do not overlap, and what a run
-  killed halfway leaves behind is finished by the next. A hook that was called
-  during git's clean-up made its pass.
-
-  5. The times before and after.
+  4. The hook runs in a scratch clone that pushes to a scratch remote. It
+  returns at once, two quick calls give two passes that do not overlap, and the
+  next run completes one that was killed.
 
   The new files were then put in place by renaming and not by editing, since
-  the hook could be running at any moment, and the shell reads a script while
-  it runs it.
-permission: >-
-  The permission check of auto mode began to refuse the first worker while it
-  was writing the new scripts, and from then on refused each of its commands,
-  even a listing of files. The check pointed to something earlier in the
-  worker's conversation. The coordinator guessed that it was the rewriting of a
-  hook. What it was is not known. The curator switched the session to manual
-  approval. The coordinator told the same worker to go on. The message reached
-  it, but it made no further call. The coordinator took it that the refusals in
-  its conversation kept it stuck, and stopped it after three minutes. A fresh
-  one, which got the measurements and the drafts of the first, did the work in
-  37 minutes. Its brief said that each command goes to the curator for
-  approval, and that it should write a script for each step and run it once.
+  the shell reads a script while it runs it.
+outcome: >-
+  A turn now waits about 0.01 seconds for the backup, and the curator saw the
+  button come quickly. For this the background run alone was enough. The new
+  copying script spares the machine: with one new record in the coordinator's
+  transcript it takes 1 second in place of 22.
 
-  Manual approval applied to every agent of the session, and not only to this
-  one. The judge of the running batch 6.5b waited some 30 minutes for a yes to
-  a command that only read, until the curator came back and saw the question.
-worked: >-
-  By the session's records a turn now waits 0.01 seconds for the backup. From
-  noon to the change, over 98 runs, it had been a median of 26. The 31 seconds
-  above were counted from ten to shortly before four. The curator saw the
-  button come quickly. For this wait, running in the background was enough.
-
-  The work on bytes and the skipping spare the machine. With one new record in
-  the coordinator's transcript the copying takes 1 second in place of 22, and a
-  whole pass in the background some 10, the rest being the commit and the push.
-
-  The coordinator then compared the branch on GitHub with the live transcript:
-  only the records written after the last snapshot were missing.
+  The coordinator reported the new times to the curator, but not that the
+  double parsing, which it had twice named as the waste, had been the wrong
+  explanation.
 open: >-
   A container that dies within some 10 seconds after a turn loses the snapshot
-  of that turn. If git is killed while it moves the branch, a lock can remain
-  that has to be removed by hand, and until then every backup fails. Both stand
-  in `explorations/coordinator/remote-container.md`.
+  of that turn. If git is killed while it moves the branch, a lock on the
+  branch can remain, and every later backup fails until somebody removes it by
+  hand. The log then shows `commit=failed`.
 
-  The git check still forced a further turn whenever commits were not pushed.
-  That evening the curator asked for it to be switched off, and changed the
-  session to manual approval for this, expecting auto mode to refuse it. The
-  coordinator then put an empty script in its place. The platform writes the
-  old one anew at each restart of the session's process. The coordinator wanted
-  to schedule the same change for after the next restart, and auto mode refused
-  that. So after a restart it takes the curator to switch the check off again,
-  by manual approval or by adding a permission rule.
+  The platform writes its git check anew at each start of the session's
+  process. Auto mode refused to let the coordinator schedule the emptying for
+  after the next restart, so it would take the curator's manual approval or a
+  permission rule.
 from:
-  matter: e2782edf-8ef0.1,2,3,4
-  wrong: 7deb92e5-a527.1,3
-  why: 7deb92e5-a527.2 ea0a73ff-0f91.3,6 7fdf1374-b54f.1,2,3 fc399ae0-eb69.3,4
-  done: 7deb92e5-a527.3,4,5 ea0a73ff-0f91.1 7fdf1374-b54f.4,6,7
-  test: ea0a73ff-0f91.5 7fdf1374-b54f.8,9,13
-  permission: >-
-    fc399ae0-eb69.1,5 70e85ce9-f64a.1 44c862fd-f7cc.1 fcbf5dff-a267.1
-    90d2420d-dcfb.1,2,3 8eb5ddf2-8ebc.1 462601cd-7e48.1,3 2bcce168-c37a.5,11
-  worked: 27471c05-e42c.1 b66d61f5-7181.1 eefa1a04-fa16.1
-  open: >-
-    784fa3dc-7338.2 27471c05-e42c.2 010d4a42-4544.1,2 9bff78aa-f0a4.1,2
-    e71333e6-6dfc.1,2,3
+  matter: e2782edf-8ef0.1,2,3,4,5
+  course: >-
+    7deb92e5-a527.1,2,3,4,5,6 ea0a73ff-0f91.1,3,4,5,6,8
+    7fdf1374-b54f.1,2,3,4,6,7 fc399ae0-eb69.1,3,4,5 70e85ce9-f64a.1,2
+    44c862fd-f7cc.1 fcbf5dff-a267.1 27f04a53-dbfa.2 90d2420d-dcfb.1,2,3
+    964e9932-8f23.1 eefa1a04-fa16.1 b66d61f5-7181.1,2 27471c05-e42c.1,2
+    8eb5ddf2-8ebc.1 462601cd-7e48.1,3 2bcce168-c37a.5,11 7535a063-fb08.1
+    2d6cfcc7-73e2.1 010d4a42-4544.1,2 9bff78aa-f0a4.1,2,3
+  method: 7fdf1374-b54f.6,7
+  test: ea0a73ff-0f91.5,8 7fdf1374-b54f.8,12,9,13
+  outcome: 784fa3dc-7338.1 27471c05-e42c.1 7fdf1374-b54f.3 fc399ae0-eb69.3
+  open: 784fa3dc-7338.2 9bff78aa-f0a4.2 e71333e6-6dfc.1,2,3
 commits: >-
   974d9be791 the new scripts, on the branch transcripts-blinded, 74ecbba76e
-  their copies and the description on main
+  their copies and the description on main, eb907bed29 Python's cache folders
+  ignored
 workers: >-
   a4f700e7f088b77e3 the measuring and the first draft, afdfdbd065cecabd7 the
   profile, the tests and the switch

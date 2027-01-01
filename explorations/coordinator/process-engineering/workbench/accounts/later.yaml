@@ -135,7 +135,8 @@
     what: >-
       The hook has run in the background since then and writes a log line with
       the result of the push for each pass, so a refused push can be seen. The
-      episode 09-29-slow-transcript-backup has this change.
+      episode evidence/before-the-rewrite/09-29-slow-transcript-backup has this
+      change.
     docs: coordinator/remote-container.md
   2026-09-30:
     what: >-
@@ -366,7 +367,7 @@
     what: >-
       The curator reversed the decision on `floor`: on a floating-point number
       it returns a floating-point number, P-68 since. The episode
-      09-29-decisions-audit has the matter.
+      evidence/before-the-rewrite/09-29-decisions-audit has the matter.
     from: 73a037c8-fa65.4
   2026-10-02:
     what: >-
@@ -622,22 +623,6 @@
     from: 7f5a625b-7cee.3,4
     commits: 1ee3b0bc54 8caa42acde
 09-29-decisions-audit:
-  2026-10-12:
-    what: >-
-      Two statements of the judgement about history proved wrong and were
-      corrected at the curator's wish. The compiler's own library was not flat
-      from the start but went flat in 2009, and it was not Steele who flattened
-      it.
-    from: 0dbdcb7f-c788.1
-    commits: 799e9dfc9d e2c9551e2c
-09-29-landing-batch-n:
-  2026-09-30:
-    what: >-
-      In batch 7b the review passed two findings on to the next batch, with no
-      judge, no second review and no new gate, so the changed rules held at
-      their first use.
-    docs: reviews/batch-7b-review.md
-09-29-popl-paper-at-second-hand:
   2026-10-08:
     what: >-
       The container was replaced, and the PDF and its text, which lay only in
@@ -660,6 +645,21 @@
     commits: afc1d8c392
     docs: >-
       reviews/array-judgements-popl-check.md, reviews/popl2019-provenance.md
+  2026-10-12:
+    what: >-
+      Two statements of the judgement about history proved wrong and were
+      corrected at the curator's wish. The compiler's own library was not flat
+      from the start but went flat in 2009, and it was not Steele who flattened
+      it.
+    from: 0dbdcb7f-c788.1
+    commits: 799e9dfc9d e2c9551e2c
+09-29-landing-batch-n:
+  2026-09-30:
+    what: >-
+      In batch 7b the review passed two findings on to the next batch, with no
+      judge, no second review and no new gate, so the changed rules held at
+      their first use.
+    docs: reviews/batch-7b-review.md
 09-29-slow-transcript-backup:
   2026-10-08:
     what: >-
