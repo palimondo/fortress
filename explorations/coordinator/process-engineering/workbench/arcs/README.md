@@ -98,6 +98,12 @@ With a control sample (`control.md`) and a final report (`final.md`), these run 
 
 **Where it lands:** `SUBJECT/arc.yaml` stays. `SUBJECT/evidence/` and `SUBJECT/reports/` are of the one time. Each step is committed and pushed when it is done. **The cost:** some 1.4M tokens by the steps of the trial that remain, an estimate. `test_make.py` tries the runner without a model, and `test_arc.py` the commands.
 
+## The second and the third arc
+
+**What reaches a worker of a batch** (`worker-ground/`), and **orders and rules when their texts are written anew** (`rewritten-texts/`). The first is step 3 of `PLAN.md`, "The way to the next batch". The second came from the reader who finds the subjects: 17 episodes tell of orders that fell out when a text was written anew, and the next step of that way writes skills and role files anew. Neither asks for a control sample or a final report. Each `subject.yaml` was tried with `--on`, `--trail` and `make.py desks` on 1 January 2027 at 02:54 UTC.
+
+**Who decided that they start:** the coordinator, in the night of 1 January 2027, on the curator's "Continue autonomously. See you in the morning." (`abadae0c-425b`, 01:48 UTC), since the tokens that were left of the week lapse at its reset at 10:00 UTC. The curator had agreed to the critical path, which has the first of them. They had heard at 01:44 UTC (`76d3f287-0ab8`) that the coordinator would take the second one next, and had not answered. When these two start, the curator has seen neither the arc on FACTS nor these subjects.
+
 ## The reader who finds the subjects
 
 **A step before the arcs, to which the curator agreed: a reader who finds the subjects.** Proposed by the coordinator at 01:13 UTC on 1 January 2027 (`b6a6348d-ff98`); the curator at 01:15, on "That would test the lens and our lists at the same time": "Agreed." (`c9e4f9b7-0ad3`). The curator hoped that the subjects "should come up as arcs unprompted if that workbench lens works well" (`f6f9f11b-7d50`). In the coordinator's plan somebody names the subject first, so nothing would come up that nobody had thought of. So before the arcs, a fresh reader goes through all the episodes in short form, without having seen any of the lists on this page, and names the subjects that keep coming back, each with its episodes. Its result is then held against the lists. What it finds and the lists lack, they missed. What the lists have and it does not find is either missing from the episodes (next section) or never gave any trouble.

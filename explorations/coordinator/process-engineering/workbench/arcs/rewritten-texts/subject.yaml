@@ -1,0 +1,31 @@
+# The subject of the third arc; what the fields are for: ../facts/subject.yaml.
+# It says what belongs to the subject, and nothing of what the coordinator or
+# the curator believes to have happened to it.
+title: orders and rules when their texts are written anew
+words: \brewrit(e|es|ing|ings|ten)\b|written anew|\brewrote\b|\btexts\b
+file: >-
+  .claude/skills/fortress-repo/SKILL.md,
+  .claude/skills/coordinator/SKILL.md,
+  explorations/coordinator/README.md,
+  explorations/coordinator/climb-batch-workflow.md,
+  explorations/coordinator/batch-roles/every-role.md
+until: 2026-12-31T16:00
+text: >-
+  **The subject: orders and rules when their texts are written anew.** The
+  curator says in the talk how the work is to be done. The coordinator and the
+  workers also make rules of their own. What is to hold beyond the day goes
+  into a text that somebody reads before the work: a skill and its parts, the
+  coordinator's protocol, which stood in `explorations/coordinator/README.md`,
+  the prompts and role files of a workflow, a manual, or `CLAUDE.md`.
+
+  These texts are written anew again and again: shortened, sorted, moved,
+  reworded, or made from scratch. The subject is what that does to what stood in
+  them. To it belong the way of an order from the curator's words into a text;
+  why and how a text was written anew, by whom, and from what; what was kept,
+  changed, dropped or added by it, and whether anybody meant that; how it was
+  noticed, and when; and what was done so that a text says after a rewriting
+  what it is to say.
+
+  Whether a rule that stands in a text is then followed belongs here only where
+  the wording or its place had to do with it. How the facts of the record are
+  made and kept is an arc of its own, `facts`.

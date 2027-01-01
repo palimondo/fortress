@@ -1,0 +1,33 @@
+# The subject of the second arc; what the fields are for: ../facts/subject.yaml.
+# It says what belongs to the subject, and nothing of what the coordinator or
+# the curator believes to have happened to it.
+title: what reaches a worker of a batch
+words: >-
+  \bbrief(s|ed|ing|ings)?\b|reading lists?|\brole (files?|texts?)\b|\bprompts?\b|batch records?
+file: >-
+  explorations/coordinator/climb-batch-workflow.js,
+  explorations/coordinator/climb-batch-workflow.md,
+  explorations/coordinator/batch-roles/rung.md,
+  explorations/coordinator/batch-roles/planner.md,
+  explorations/coordinator/tools/facts-extract.sh
+until: 2026-12-31T16:00
+text: >-
+  **The subject: what reaches a worker of a batch.** Changes to the Fortress
+  tree are made in climb batches: several changes at once, called rungs, each
+  built by a worker of its own and attacked by another, the skeptic, before all
+  are merged and tested together. A worker starts with nothing but what it is
+  given and what it then opens.
+
+  To the subject belongs all that is meant to tell it what it has to know and
+  do, and the way of each piece to it: what the coordinator and the planner
+  know and decide before the launch; the working plan, PLAN; the rows of the
+  gap ledger, the list of what is broken or missing; the batch's own record,
+  `explorations/coordinator/CLIMB-BATCH-NAME.md`, with a section and a reading
+  list for each rung; the prompts, which stood in the batch's script and stand
+  in files for each role today; the briefs that the coordinator types by hand;
+  and the workers' skill, `fortress-repo`. And what the worker then did with
+  it: what it opened, used, passed over, or found out by itself.
+
+  How the facts of the record are made and kept is an arc of its own, `facts`.
+  Here they count where they reach a worker or do not. What becomes of a text
+  when it is written anew is an arc of its own too.
