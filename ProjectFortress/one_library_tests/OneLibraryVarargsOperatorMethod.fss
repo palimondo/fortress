@@ -1,0 +1,27 @@
+(* An operator that a trait declares twice, once with a varargs parameter and once with two: an application to two operands runs the most specific one that takes them (basic/overloading.tex, section "Overloading Resolution"; advanced/operator-definitions.tex, section "Infix Operator Declarations"). *)
+component OneLibraryVarargsOperatorMethod
+export Executable
+
+trait V extends Object
+  opr FE(self, ys: ZZ32...): String = "V, ZZ32... " || |ys|
+  opr FE(self, b: Any): String = "V, Any"
+end
+object Inherits extends V end
+object Overrides extends V
+  opr FE(self, ys: ZZ32...): String = "Overrides, ZZ32... " || |ys|
+end
+
+run(): () = do
+    held: Any = 3
+    other: V = Overrides
+    assert(Inherits FE "s", "V, Any", "a String")
+    println("REACHED")
+    assert(Inherits FE 3, "V, ZZ32... 1", "a number")
+    assert(Inherits FE held, "V, ZZ32... 1", "a number held at Any")
+    assert(other FE "s", "V, Any", "a String, one declaration overridden")
+    assert(other FE held, "Overrides, ZZ32... 1", "a number there")
+    assert(Inherits FE 3 FE 4, "V, ZZ32... 2", "three operands")
+    println("PASS")
+  end
+
+end
