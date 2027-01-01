@@ -1,11 +1,12 @@
-<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches the speed or the readability of microGPT's three programs; adds to the language something that the team did not specify, or bends what it did specify; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 727. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
+<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches the speed or the readability of microGPT's three programs; adds to the language something that the team did not specify, or bends what it did specify; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 728. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
 
 ## When each item is needed
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): the planning of the next batch, from the list of climb batch 46's review and the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
-**Counts**, 58 open items, all consequential:
+**Counts**, 59 open items, all consequential:
 - Before the next batch is planned: 1.
+- Before the batch that lands the dispatch rungs of the probes gets its go: 1.
 - Before phase 6, the consolidation, can end: 1.
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
@@ -17,7 +18,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before the repair of R-1700: 1.
 - Before the repair of R-1713: 1.
 - Before the rung that takes R-1469's repair or P-186's dynamic grain: 1.
-- Before the names rung: 3.
+- Before the names rung: 2.
 - Before the prelude's deletion rung: 3.
 - Q-walk, after the switch-over: 2.
 - Before microGPT compiles: 6.
@@ -25,11 +26,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before rung C7a: 1.
 - Before rung L4a: 2.
 - Before microGPT runs fast: 2.
-- No planned work: 15.
+- No planned work: 16.
 - To be put to him, with no planned work waiting: 3.
 
 **Before the next batch is planned** (PLAN, phase 6).
 - **727.** What may keep a rung from mending a known gap that it has in hand: the one question left of the constraints that the study of the ledger's gaps proposed. Its first form was put to him in chat at 13:35 UTC on 2026-12-29 and never answered; the message for its new form is ready (`process-engineering/next-steps-2026-12-31/two-asks.md`). No default: until he answers, P-180 holds as it stands.
+
+**Before the batch that lands the dispatch rungs of the probes gets its go** (PLAN, "The way to the next batch", steps 6 to 9; the planning itself does not wait, since the default can be planned and taken back). The names rung waits for it too.
+- **35.** A call that runs a declaration whose size nothing in the call gives (R-446): refused at the call, at the declaration, or a Fortress run-time error. Default, the probe session's of 2027-01-01, not the curator's word: a run-time error that names the declaration and the size, as `probe/dispatch` builds it, also where the body never reads the size.
 
 **Before phase 6, the consolidation, can end** (PLAN, phase 6; and so before the first rung for speed).
 - **726.** What state ends the consolidation: how many bugs, or which kinds, may stand open in the gap ledger when the optimization work starts. No default.
@@ -74,7 +78,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Before the names rung** (PLAN, phase 4, step 4: the names batch, which moves the compiled path onto the one library, after the representation program by P-33, and its line "His answers needed before the switch-over").
 - **30.** Way 4a, by which the checker reads a size known only at run time as fixed for one call, under his decision on sizes. Default: way 4a, as built.
-- **35.** A call above a sized declaration's domain (R-446): refused at the call, at the declaration, or a Fortress run-time error. No default.
 - **212.** The self-typed rule widened to the team's `Containment` mixins (P-146), or the mixins refused or edited. Default: widened, as built.
 
 **Before the prelude's deletion rung** (PLAN, phase 4, step 4: the deletion rung lands only once each design of the prelude-harvest is carried into the one library, decided by the record, or declined by his word, his gate in P-37; since the research of 2026-12-20 under his rule of about 10:0x UTC that day `CompilerSystem` is decided by the record, and the harvest's carried designs are in the one library (F-610, F-138, F-616, F-617, F-600, F-601), so that only the two declines wait for his word).
@@ -109,6 +112,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **688.** How dispatch gets fast: the design's static choice and stamping rule first, then the residual of dynamic call sites measured, or `invokedynamic` as a goal of its own (the verifier dossier's question 2). Default: the static choice first, the residual measured after the representation batches, the coordinator's order of 11:34 UTC on 2026-12-14.
 
 **No planned work waits on them.** Each stays because it is consequential: it reads a decision of his, touches the model, or chooses where the record and the three principles do not settle. Several are among climb batch 35's "forks that wait for you" (`coordinator/CLIMB-BATCH-35.md`, section 2).
+- **728.** Two members of one signature in one type, under `where` clauses that cannot both hold: refused, or accepted so that each instance has its own. Default, the probe session's: refused, as the compiled checker does on `main`. He was told of it on 2027-01-01 and has not answered.
 - **701.** The class loader's refusal of a size outside its kind or of a class whose size condition fails: a `java.lang.Error`, or a Fortress exception that a program's `catch` takes. Default: the patch's `java.lang.Error`, the planner's at the update of climb batch 42 (its fork X23), landed by rung Z of its run 1.
 - **215.** P-26's sentence "The implementers' later word also outweighs unfinished text.", which no word of his states. Default: as it reads.
 - **219.** P-43's reason for route A, which quotes his words that were about the other side. Default: as it reads.
@@ -198,7 +202,16 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: R-1713, R-1541; `compile-ladder/rung-checker-accepts-what-dies/REPORT.md`, section 3; `compile-ladder/climb-batch-44b/RECORD.md`, "The items for the curator"
    - Needed by: the repair of R-1713.
 
-### Overloading and the Meet Rule (4)
+### Overloading and the Meet Rule (5)
+
+728. **May a type declare two members of one signature whose `where` clauses cannot both hold?** In `object Bits[\nat b\]()` a method `size(): String where { b > 0 } = "some"` beside `size(): String where { b = 0 } = "none"`: no instance has both. Found by the reader of the third rung of `probe/members`, which builds the curator's decision on R-773 (a member is there unless its own clause states a condition that fails). That decision says nothing of a second member beside it. He was told in chat at 00:58 UTC on 2027-01-01, as the third of three things that he had not heard when he decided, that such a pair is still refused, and was asked whether one of them changes his mind (`db0f556f-00eb`). He has not answered.
+   - Landed: the compiled checker refuses the pair, 'There are multiple declarations of size with the same parameter type', on `main` as on the branch. Walk on the branch runs it, and gives each instance its own member; on `main` it refuses the form with trait constraints. So the two paths differ until walk runs the checker (P-12, P-209).
+   - Default, the probe session's: refused, as now. It is loud, and nothing in the library or in a gated program asks for more. The author writes one member with an `if` or a `typecase`, or an inherited member with one override under a clause.
+   - The other ways: (2) accept two whose clauses cannot both hold; (3) accept also the pair that the team sketched, `opr /` in `IntegerValue`, one with `where { mag =/= 0 }` and one without a clause, where the one with the clause is meant (`Specification-1.0-frozen/appendices/internal-document.tex`, "`where` Clauses on Methods").
+   - What the sources say, and it does not speak for the default: the No Duplicates Rule asks whether each declaration is applicable to every call to which the other is (`Specification/advanced/overloading.tex`; F-223), and by that the two `size` pass. The team's sketch shows that its authors meant to tell two declarations of one signature apart by a clause, but it is a sketch in an internal note. No paper has a `where` clause on a declaration.
+   - Its cost: (1) nothing. (2) the checker shows that two conditions exclude each other, for sizes by the evaluator's comparisons and for trait constraints by the exclusion of the bounds, and the code generator gives the two other names in the template's class and chooses at the run. (3) that, and a new meaning of "more specific", which today reads the parameter types alone.
+   - Home: `explorations/perf-probes/members/record.md` on `probe/members`, "A decision not taken: two members of one signature under clauses that exclude each other"; P-151; R-773; `HELD.md`, "The probes' state for the next batch's planning"
+   - Needed by: no planned work. The third rung of `members` lands the same under any answer.
 
 6. **The Meet Rule's closed-trait case for generic families.** Item 26 gave the Meet Rule a case for two closed traits: declarations over the listed types cover their intersection. The text applies it to declarations with static parameters too; the checker refuses it there. The functional-method form, accepted since batch 8, died at run time until climb batch 33b's rung N closed R-566, and it runs now (`compiler_tests/ComprisesMeetGenericTrait.test`); the function form is still refused (R-546).
    - Landed: The text as batch 7b's rung S wrote it; the checker's refusal gated by expected failures; R-546 holds the departure.
@@ -327,11 +340,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Needed by: the switch-over (PLAN, phase 4, "His answers needed before the switch-over"); way 4a cleared ten library calls from the distance, which another way puts back.
 
 35. **A call above a sized declaration's domain (item 17).** When a call's static argument type lies above a sized declaration's domain, the call is not refused, and at run time both paths run that declaration with no size. Where it reads its size, the compiled run dies with a Java exception.
-   - Landed: As is; no default (R-446).
-   - The other way: (a) The checker's call-site refusal extended to such declarations; (b) refuse at the declaration a size that occurs in no parameter type, the dead sizes' route; (c) a Fortress run-time error in place of the Java one.
-   - Its cost: Waits for the switch-over.
+   - Landed: As is on `main` (R-446). Built on `probe/dispatch` (`650a7f95cf`, `6faf6544e7`) and not landed: (c), the run stops with 'A call runs ev (SizeNotGivenCompiled, 7:1-30), and neither its arguments nor its type give the static argument n'.
+   - The ways: (a) The checker's call-site refusal extended to such declarations; (b) refuse at the declaration a size that occurs in no parameter type, the dead sizes' route; (c) a Fortress run-time error in place of the Java one. Default, the probe session's of 2027-01-01, not the curator's word: (c).
+   - What weighs for (c), the coordinator's reading: P-40 lets a declaration declare a size that none of its types uses, which rules out (b). Under (a), `ev(s)` for a string `s` held as `Any` would be refused as well, which runs `ev(x: Any)` today and is right.
+   - What (c) changes beside the message: a program stops that runs today. `ee[\nat n\](x: ZZ32): ZZ32 = 1` beside `ee(x: Any): ZZ32 = 2`, called with 5 held as `Any`, never reads `n` and prints 1 on `main` and under walk; on the branch its compiled run ends with the error (`explorations/perf-probes/dispatch/programs/SizeNotGivenUnread.fss` there), for a function, a dotted and a functional method, and for an operator parameter too. No library component and no gated program has the form. For the stop: P-40 has a call refused that cannot fix a size of the declaration that it would choose, and the checker refuses `ee(5)` so, whether the body reads the size or not (F-69). Against it: P-40's title makes an unknown size an error only where it is used, and the two paths then differ on this program until walk does the same (P-209).
+   - Its cost: (c) is built; walk still says 'undefined variable [n]'. (a) and (b) are not built.
    - Home: PLAN, "Pavol's answers, in the order they are needed", item 17; R-446 and its earlier text in `explorations/fortress-gap-ledger-history.md`; `compile-ladder/rung-unknown-size-arm/REPORT.md` (10-02: 14)
-   - Needed by: the switch-over (PLAN, "Pavol's answers", item 17), since the compiled run dies where the declaration reads its size (R-446).
+   - Evidence: `explorations/perf-probes/dispatch/REPORT.md` on `probe/dispatch`, "A size that nothing gives (R-446)".
+   - Needed by: the batch that lands `probe/dispatch`, before its go, since the default lands with its first rung; and the switch-over (PLAN, "Pavol's answers", item 17).
 
 37. **The array decisions after the switch-over.** Forks 4 to 6 of the arrays: the element width (`RR64` or `RR32`), the model's sized types (decision D, 21 model lines out and 29 in), and what puts each number type's unboxed store, `double[]` first, under the generic traits (decision A). Decision D is answered since 2026-12-10 (P-87) and built by climb batch 40b's rung Z (`5c15ef575`; F-487). Decision A is answered since 2026-12-13 by his position P-192: an array's unboxed layout comes from the compiler's one table of representations, applied by the class loader as it stamps the class, by the element type's representation, never by a name. The element width stays open.
    - Landed: Decision D, by his answer (P-87); decision A decided by P-192, not yet built; for the element width, nothing built; `RR64` as written. Plain explainers are to be prepared before the switch-over.
