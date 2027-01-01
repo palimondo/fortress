@@ -1,0 +1,4 @@
+tests=WhereBoundMemberOrderCompiled
+link
+run
+run_out_contains=PASS

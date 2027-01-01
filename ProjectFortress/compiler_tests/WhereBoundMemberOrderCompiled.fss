@@ -1,5 +1,5 @@
 (* Of two overloads of a type, one more specific than the other only where its where clause holds: a call runs it where the clause holds and the arguments fit it, whatever type the caller knows of the receiver and of the argument, and the other one elsewhere (trait-parameters.tex, section "Where Clauses"; overloading.tex, section "Overloading Resolution"). *)
-component XXXWhereBoundMemberOrderCompiled
+component WhereBoundMemberOrderCompiled
 export Executable
 
 trait Shape end

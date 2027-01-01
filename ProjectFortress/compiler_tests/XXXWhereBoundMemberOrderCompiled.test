@@ -1,5 +1,0 @@
-# The class plan compares two declarations without what the where clause of one of them states; the expected failure turns red when it compares them where the clause holds, and a dispatch method tests the clause.
-tests=XXXWhereBoundMemberOrderCompiled
-run
-run_out_contains=REACHED
-run_err_contains=shape own =/= own own
