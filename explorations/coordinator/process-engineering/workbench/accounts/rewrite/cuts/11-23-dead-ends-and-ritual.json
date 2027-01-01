@@ -1,0 +1,136 @@
+{
+ "pieces": {
+  "12-16-test-first-by-rote": {
+   "a": "16 and 17 December: which changes need a test, from the brief for the repair of the compiler's changing class files to the plan of climb batch 42, the three questions and the prompts of the batch script",
+   "b": "16 and 17 December: the repair itself, whether the search for its cause had gone far enough, and the review of declarations that share one name in the JVM"
+  }
+ },
+ "groups": [
+  {
+   "name": "11-23-skill-taught-workarounds",
+   "topic": "the passages of the worker skill `fortress-repo` that tell workers about defects of the interpreter and the compiler, climb batch 35, and which open rows of the gap ledger a batch takes up",
+   "from": "2026-11-22",
+   "to": "2026-11-24",
+   "phases": [
+    73,
+    75,
+    76
+   ],
+   "files": [
+    "11-23-skill-taught-workarounds"
+   ],
+   "why": "It stays apart from the review of dead ends, though that review took the matter up as one of its nine points: this talk had begun hours earlier with your comments on the page of skill changes, and it had a batch and a decision of its own."
+  },
+  {
+   "name": "11-23-gate-compared-outputs",
+   "topic": "step 7 of the gate, which compiles and runs 85 test programs, and what the gate compares with an earlier run",
+   "from": "2026-11-23",
+   "to": "2026-11-24",
+   "phases": [
+    75
+   ],
+   "files": [
+    "11-23-gate-compared-outputs"
+   ],
+   "why": "You came upon it while you read the drafts that the review of dead ends had brought about, but from your question on it was about testing alone, with searches of its own and a new step of the gate at the end."
+  },
+  {
+   "name": "11-23-process-review-dead-ends",
+   "topic": "the review queue, on which questions wait for the curator, how items come onto it and leave it, and the review of the whole way of working that the curator ordered from Fable",
+   "from": "2026-11-23",
+   "to": "2026-11-24",
+   "phases": [
+    75,
+    76
+   ],
+   "files": [
+    "11-23-review-queue-landed-defaults",
+    "11-23-process-review-dead-ends"
+   ],
+   "why": "You ordered the clearing of the queue and the Fable review in one message, the new rule for the queue was drafted out of that review, and the report after each landing that you turned down that night was one of its proposals."
+  },
+  {
+   "name": "11-23-revival-page-stale",
+   "topic": "the revival page, the project's public account of itself, its chart, and how it is kept up to date",
+   "from": "2026-11-23",
+   "to": "2026-11-24",
+   "phases": [
+    75
+   ],
+   "files": [
+    "11-23-revival-page-stale"
+   ]
+  },
+  {
+   "name": "12-16-changing-class-files",
+   "topic": "the compiler's class files, which came out differently from one compile of the same source to the next, the search for the cause, and the review of the names that the compiler gives to declarations in the JVM",
+   "from": "2026-12-16",
+   "to": "2026-12-17",
+   "phases": [
+    92,
+    93
+   ],
+   "files": [
+    "12-16-test-first-by-rote/b"
+   ],
+   "why": "The repair was the occasion of the quarrel about test first, but your question whether the search had covered the defect or only its pattern opened a piece of work on the compiler itself, with four reviewers and fourteen findings, that would not fit beside that quarrel in one account."
+  },
+  {
+   "name": "12-16-prelude-rule-by-letter",
+   "topic": "the operators ⊞ and ∔ for saturating and wrapping arithmetic in the compiler's prelude and in the one library, and the decisions P-38, P-26 and P-73 that bear on them",
+   "from": "2026-12-16",
+   "to": "2026-12-17",
+   "phases": [
+    92,
+    93
+   ],
+   "files": [
+    "12-16-prelude-rule-by-letter"
+   ],
+   "why": "It came up in the same night and in the same reading of the plan of climb batch 42 as the talk on test first, but it is about the meaning of two operators, and it went on the next night with the question who had written them so."
+  },
+  {
+   "name": "12-16-test-first-by-rote",
+   "topic": "test first, the decision P-102: which changes begin with a test, in the repair of the compiler's changing class files, in the plan of climb batch 42, in the prompts of the batch script and in the wording of P-102",
+   "from": "2026-12-16",
+   "to": "2026-12-19",
+   "phases": [
+    92,
+    93
+   ],
+   "files": [
+    "12-16-test-first-by-rote/a",
+    "12-18-p102-test-first-reworded"
+   ],
+   "why": "In the night to 16 December you ruled case by case where no test is needed, and two days later the coordinator put a new wording of P-102 to you that was drawn from these very rulings, so the second talk finishes what the first had left open."
+  },
+  {
+   "name": "12-17-effort-below-xhigh",
+   "topic": "the effort level at which the coordinator's session and its workers run",
+   "from": "2026-12-17",
+   "to": "2026-12-18",
+   "phases": [
+    92,
+    93
+   ],
+   "files": [
+    "12-12-effort-below-xhigh"
+   ]
+  }
+ ],
+ "beside": [
+  "12-16-held-list-corrections tells of the study that you ordered at the end of the same night as 12-16-test-first-by-rote and 12-16-prelude-rule-by-letter; it takes its cases from both, and it proposed the three questions as a rule and the rewording of P-102.",
+  "12-18-prompts-repeat-the-skill goes straight on from the end of 12-16-test-first-by-rote: it tells how the new wording of P-102 reached the prompts of the batch script.",
+  "12-16-questions-the-sources-settle begins with two questions that the review in 12-16-changing-class-files had left open in the night to 17 December.",
+  "12-18-week-review brought up again some points left to the curator, among them the wording of P-102, with which the second half of 12-16-test-first-by-rote begins.",
+  "11-18-expected-failure tells of an earlier talk on test first, some four weeks before 12-16-test-first-by-rote.",
+  "12-14-ten-process-rule tells of a measuring rule that you had refused as cargo cult two days before 12-16-test-first-by-rote; the second Fable reader of that night counted it among its cases.",
+  "11-24-held-list has the talk of 24 November on when a line leaves the held list, which was one of the proposals of the review in 11-23-process-review-dead-ends.",
+  "11-24-boot-note-and-skill-text goes on the next morning with the same page of skill drafts, and with the sentence on naming each landed decision that came out of 11-23-process-review-dead-ends.",
+  "11-24-facts-grew-back shares the afternoon of 24 November with the end of 11-23-skill-taught-workarounds: the question which open rows a batch repairs was put to the curator while FACTS was being consolidated.",
+  "12-28-open-rows-order-lost tells what became, a month later, of the decision with which 11-23-skill-taught-workarounds ends.",
+  "12-08-landed-defaults takes up the review queue again two weeks after 11-23-process-review-dead-ends.",
+  "12-23-gate-last-step tells of the same step 7 of the gate a month after 11-23-gate-compared-outputs.",
+  "12-24-worker-effort asks a week later whether the effort level that 12-17-effort-below-xhigh restored pays for the workers."
+ ]
+}

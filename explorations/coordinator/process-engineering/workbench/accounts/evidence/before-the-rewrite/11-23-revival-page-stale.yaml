@@ -1,0 +1,85 @@
+episode: >-
+  Revival page, the project's public account of itself, out of date with 15
+  stale statements, since a script renews only one block and the chart after
+  each landing
+when: 2026-11-23 to 2026-11-24
+matter: >-
+  The page, `revival-story.html` in
+  `explorations/coordinator/process-engineering/`, tells an outside reader, and
+  the curator, what the revival has done and where it stands. The curator found
+  it out of date again and its chart in need of care.
+wrong: >-
+  Nine statements were false or out of date, and six more were true but no
+  longer the best account. The date at the top said 5 November. The text on the
+  running phase told 3 of its 18 batches. One section said that the curator had
+  still to decide something that the block "Where it stands" above it called
+  landed. The line on what comes next had said "no batch is planned yet" at
+  seven landings, while batches ran. In the chart two lines had left their
+  panels, on 16 and on 21 November, and on a phone its writing was 6 pixels
+  high.
+why: >-
+  By the design of 5 November a script, `update.py` in
+  `explorations/coordinator/tools/revival-page/`, rewrites only two parts of
+  the page after each landing. One is the block "Where it stands", seven
+  bullets from the running phase to the next batch. The other is the chart,
+  which shows how the gap ledger, FACTS, POSITIONS and INDEX have grown since
+  September. The other text changes when a phase ends. An earlier way, a writer
+  after every landing, had made the page grow out of hand. But the running
+  phase had gone on for 18 batches.
+
+  The rest was in the scripts. The one for the block took a planned batch from
+  PLAN, the project's plan, only if its line named the phase's first subject,
+  the native bindings, and since 17 November no line did. The chart had fixed
+  limits for its axes and fixed texts. Neither fails with an error. Each goes
+  on writing something that was once true.
+method: >-
+  1. An Opus worker checked every statement of fact on the page against the
+  tree and the record. For each stale one it noted the place, what is true, the
+  source that shows it, and since which commit it has been false. It also
+  listed for each part of the page who updates it. That list gave the cause at
+  a glance: a script for one block and the chart, nobody for the rest.
+
+  2. The coordinator put three questions to the curator, each with three
+  options: when the text is updated, what form the block has, and what becomes
+  of the chart. It recommended a larger way in each: a writer after each
+  landing, a new form for the block, two new charts. For the text the curator
+  chose to have it brought up to date once, and after that only when a phase
+  ends, as before. For the chart the curator chose the repair of the old one.
+  On the block the curator asked back what problem a new form would solve, and
+  why the page had been designed as it is. The coordinator had not looked at
+  the page's history. So it had recommended for the text the very way that had
+  failed before, and in the block nothing was wrong but the line on what comes
+  next.
+
+  3. A second Opus worker mended the page. Its brief gave the curator's three
+  choices with their reasons, and a limit: the text may grow by a tenth at
+  most. It said that the first worker's list of faults is evidence, and that
+  the curator's choices decide what is done. The worker brought the text to the
+  last landing. It made the script take the next batch from PLAN whatever its
+  subject, and tried that on PLAN as it had stood at three earlier landings,
+  where it named the right batch each time. In the chart the limits and labels
+  are now computed from the data.
+worked: >-
+  The page was up to date within an hour of the curator's remark, and its text
+  9.9 percent longer. At the next landing, on 24 November, the script stopped
+  at a sentence of PLAN whose form had changed. It was mended the same morning,
+  since the script had stopped there and had not written something false.
+open: >-
+  The text of a phase that goes on for long falls behind again by design. The
+  script depends on the wording of single sentences in PLAN.
+from:
+  matter: d2651dd4-7400.5,6,7
+  wrong: 9ad0f802-d380.2,3 6aa66f7d-4ba7.6
+  why: a67d2820-6b99.6,7 c91aed8c-386b.5
+  method: >-
+    9ad0f802-d380.4,5,8,10,12 c91aed8c-386b.1,2,3,4,5,6 a67d2820-6b99.1,5,6,7,8
+  worked: 5246c9f3-c700.1,3,5 feafce05-5c0f.4
+commits: >-
+  4b0e3abd6a the review, 0a02c78480 the update, 4e5003f4b6 the script mended
+  after its stop, a5ea530560 the page at the next landing
+workers: af428dfd1f6f7dc44 the review, af93317045e95e16b the update
+docs:
+  "coordinator/process-engineering/evidence/revival-page/\
+  revival-page-review-2026-11-23.md, coordinator/tools/revival-page/README.md"
+phases: 75
+kind: public texts, stale or false text

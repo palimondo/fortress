@@ -1,100 +1,145 @@
 episode: >-
-  P-38, no repairs in the compiler's prelude, followed by its letter, would
-  have left the saturating and wrapping operators, ⊞ and ∔, with opposite
-  meanings in the two libraries; P-26 nearly did the same
+  Saturating and wrapping operators (⊞ BOXPLUS, ∔ DOTPLUS) reversed in the
+  compiler's prelude: to be repaired there despite P-38, and the
+  specification's meaning chosen over Steele's later code
 when: 2026-12-16 to 2026-12-17
 matter: >-
-  The compiled path still had a library of its own, the prelude. It is to be
-  deleted once compiled programs use the interpreter's library, which is then
-  the one library. By the specification ⊞ saturates, so it stops at the largest
-  number, and ∔ wraps, so it goes round to the smallest. In the prelude it is
-  the other way about, and some 65 lines in eleven test programs assert that.
-  One task of climb batch 42 was to bring these operators into the one library.
-wrong: >-
-  The plan gave the one library the specification's meaning, and left the
-  prelude and the 65 lines as they were, to be written anew in some later
-  batch. Until then the same line of a test would have meant opposite things,
-  depending on the library that it is compiled against. The coordinator
-  explained this to the curator as harmless and known. For the lines it cited a
-  second rule, that the tasks of one batch cannot build on each other's work.
-why: >-
-  P-38 says that the prelude's text is not repaired and that its defects go
-  with it. The coordinator had cited it without asking what it protects. Its
-  purpose is to spend no work on text that will be deleted. Here keeping the
-  defect made work, and a trap. The second rule did not apply at all, since the
-  same task could write the lines anew.
-method: >-
-  The curator quoted the coordinator's explanation of the plan back to it, and
-  asked whether it finds this sane. Asked so, the coordinator dropped its
-  defence at once, but first kept the prelude as it was. The curator then named
-  the rule that stood in the way, and gave the reason in the right order: this
-  piece moves into the one library, therefore it has to be correct, therefore
-  it is repaired. The coordinator had wanted to write a trade into the rule,
-  that the prelude is repaired where a defect costs more than its repair. That
-  went out in favour of the curator's reason.
+  By the specification ⊞ saturates: it stops at the largest number. ∔ wraps: it
+  goes round to the smallest. Minus and times have such pairs too. The
+  compiler's prelude, the library that the compiled path is to lose at the
+  switch-over, had the two meanings the other way round. The gap ledger listed
+  that as a defect (R-348), and some 65 test lines asserted it by the plan's
+  count. The one library, which stays, had no saturating operators. A rung of
+  climb batch 42 was to declare them there.
 
-  A worker then changed three things in one go, 16 minutes after the curator
-  had named the rule. P-38 now says that the prelude's text "is not repaired,
-  since the switch-over deletes it; but a piece of the prelude that moves into
-  the one library must be correct, so its defect is fixed in the prelude". The
-  task in the plan of climb batch 42 now repairs both operators in the prelude
-  and writes the test lines anew. The third change was to a step of the same
-  plan. By it the coordinator was to search, before the launch, for every test
-  with one of these operators, and to keep it away from the tasks that move
-  tests to the one library. The search stays, and a test that it finds is now
-  simply rewritten. A second worker corrected PLAN, the plan of the whole
-  project, and the row of the gap ledger, which both still said the old thing.
-second_case: >-
-  The next night, late on 16 December, a scout found where the swap came from.
-  Guy Steele, of the original team, had written the two so in September 2011,
-  for every integer type and with a test, seven months after the
-  specification's last draft. P-26 lets the team's later word decide. So the
-  coordinator recommended to give ⊞ and ∔ the opposite meaning in the one
-  library, and to change the specification.
+  Before the launch the curator read in the batch's plan that the prelude has
+  the two swapped, and that its tests stay as they are. That worried and
+  confused the curator.
+course: >-
+  The coordinator explained the plan. P-38 said that the prelude's text is not
+  repaired and that its defects go with it. So only the one library was to get
+  the specification's meaning. The test lines were left to a later rung, since
+  rungs of one batch cannot build on each other. Until then the same symbol
+  would mean opposite things in the two libraries.
 
-  Before that it had sent a second scout, to date the paragraphs on these
-  operators in the specification that the team had begun anew in 2012 and left
-  unfinished, and to look for a text of the team's that chooses between the two
-  meanings. Steele's commit gives no reason. The paragraphs of 2012 are the
-  specification's old ones word for word, in a file that was copied as a whole.
-  No text of the team's notices the conflict.
+  The curator asked whether that was sane, and said that the coordinator reads
+  rules by their letter and does not ask what they are for. The coordinator
+  gave way, but by half: the same rung could change the test lines, and the
+  prelude would stay as it was. So the curator named the rule that stood in the
+  way, P-38. Its purpose was another, to save work on text that will be
+  deleted, and here it gave the same tests two meanings. The swap was to be
+  repaired in the prelude.
 
-  The curator did not decide by which text came last, but by which of the two
-  meanings makes sense as a whole. A number held in a box does not go over, and
-  a dot shows it leaking out. That speaks for the specification's meaning. The
-  names of the multiplications made Steele's set look like a slip besides,
-  since his commit had made the operators for plus, minus and multiplication in
-  one go. The specification forms its names from the ordinary sign ×, and there
-  is a symbol for × in a box and for × with a dot. Steele formed his from the
-  name of the cross product of vectors, and for these two names there is no
-  symbol. And the team's text of 2012 had left the old meaning in force. So
-  Steele's code was taken as a mistake, for ⊞ and ∔ too, and not as the team's
-  later word.
-worked: >-
-  Both decisions, P-38 and P-73, which is the one on these operators, say since
-  then why they hold, and not only what is to be done. The plan of climb batch
-  42 gives each operator one meaning in both libraries.
+  The coordinator agreed for a reason of its own, and told a writer to put it
+  into P-38: the prelude is repaired where keeping a defect costs more than the
+  repair. The curator corrected the reason. This piece moves from the prelude
+  into the one library, so it has to be correct, and therefore it is repaired.
+  The writer learned this in time, and the trade of costs never came into the
+  record.
+
+  The writer also met something that the curator's words did not cover. The
+  prelude calls its products `BOXCROSS` and `DOTCROSS`, the specification
+  `BOXTIMES` and `DOTTIMES`. It planned the specification's names, and asked
+  for a review or the curator's word. The coordinator kept the choice without a
+  check and only mentioned it to the curator.
+
+  In the evening the curator came back to that. Who had coined the prelude's
+  names, and for what reason? Steele, of the original team, had once renamed
+  `INVERSE` to `CONVERSE`. If this was the same case, the later name should win
+  and the specification follow. The coordinator admitted that it should have
+  looked before.
+
+  `git blame` ended where the conversion to git had cut the history, and a
+  search of the whole history ran out of time. A Sonnet scout then went through
+  the commits of the one file with `git log --follow`. Steele had brought in
+  the whole family on 8 September 2011, seven months after the last draft of
+  the specification. He did it alike for both integer types that the prelude
+  then had, with a test and without a reason. So the reversed meaning was his
+  too, and what the ledger called a defect could be the team's later word. The
+  rung was put on hold.
+
+  The team had begun the specification anew in 2012. A second scout found the
+  old paragraphs on these operators there, byte for byte. Steele himself had
+  copied them in with their whole file, eight months after his reversal. No
+  text of the team's notices the conflict.
+
+  The coordinator put the choice to the curator and recommended Steele's
+  meaning, with the specification to be revised. By P-26 the team's later
+  decision wins, and code counts as one where it was built alike for all types.
+  The text of 2012 was only a copy. So the coordinator went by the words of a
+  rule once more, though it named the weak point itself, that Steele gave no
+  reason.
+
+  The curator looked at what the symbols say, and chose the specification's
+  meaning. What is enclosed in a box does not go over, and the dot shows
+  something escaping. For the product, only the times sign exists with a box
+  and with a dot, so its names are taken. The text of 2012 affirmed the
+  meaning. Steele's set seemed inconsistent, and the curator took it for a
+  mistake.
+
+  The writer who recorded this in P-73, the entry on these operators, added ⊡
+  (`BOXDOT`) as a second spelling of the saturating product, and named it as a
+  wording to check. The coordinator passed it on without saying that it was an
+  addition. In the morning the curator asked whether the coordinator had
+  adopted this on its own. It was the specification's own sentence, and on
+  learning that the curator kept it.
+
+  On floating-point numbers the same boxed signs round toward zero, and other
+  signs to nearest, up or down. The library had none of them, and the curator
+  wanted this part of the specification complete. Processors can round so, but
+  a Sonnet worker found no way to it from Java. So it has to be corrected in
+  software, which is slower. The curator wanted that said in the documentation
+  of the implementation and not in the specification, which defines the
+  language in the abstract.
+outcome: >-
+  P-38 now says that the prelude's text "is not repaired, since the switch-over
+  deletes it; but a piece of the prelude that moves into the one library must
+  be correct, so its defect is fixed in the prelude".
+
+  P-73 says for both paths that the boxed operators saturate and the dotted
+  ones wrap, with the curator's reasons. It calls Steele's commit a mistake.
+
+  By its plan the rung now gives the prelude the specification's meaning and
+  names, and changes each test line once. Then every test means the same under
+  both libraries.
+
+  P-195 is new: all the rounding operators are to be built, on the JVM with a
+  correction in software.
 open: >-
-  The task waited for the launch of climb batch 42, so nothing of this was
-  built yet.
+  The rung was planned and not built, since climb batch 42 waited for its
+  launch. The rounding operators had no date.
+
+  P-26 stayed as it was. By its words, code that is alike for all types still
+  counts as the team's decision, also where no reason is given. Nobody took up
+  what this case means for it.
+
+  The worker skill did not have P-38's exception yet.
 from:
-  matter: bdceb805-c1ea.1
-  wrong: bdceb805-c1ea.1 dbe15dbc-a6d3.1,4 a2f56d83-2121.2
-  why: 74aafbfb-2529.1,4 e2b5360c-58b2.2
-  method: >-
-    dbe15dbc-a6d3.1 74aafbfb-2529.2,3 e433947e-e5d3.2 f61a5f52-c52a.1,2
-    0f072c05-5639.1,2,5 e969d925-775c.2
-  second_case: >-
-    43ca9264-51bb.1,2,3 0b9a4d9a-235a.1,2,3,4 d90c07cd-d7b2.1,2,3
-    43022128-5d1c.2,3
-  worked: 24eec936-8384.1,2
+  matter: 2fca21db-3589.1 bdceb805-c1ea.1
+  course: >-
+    bdceb805-c1ea.1 dbe15dbc-a6d3.1,4 a2f56d83-2121.1,2,3 74aafbfb-2529.1,2,4
+    e2b5360c-58b2.1,2,3,5 e433947e-e5d3.2 f61a5f52-c52a.1,2 0f072c05-5639.3
+    b758a5c9-8be4.1,2,3,4,5,6 115cd1b7-2dfe.2,5 c6357fdb-1421.1,2
+    43ca9264-51bb.1,2,3,4,5 0b9a4d9a-235a.1,2,3,4 d90c07cd-d7b2.1,2,3
+    24eec936-8384.3 3e503096-86e9.1,2 d7591624-f2db.1,2,3 1afdfe77-d54a.1,2,3
+    423522d6-2391.1,3,4,5 17a03bec-d5a1.1 34f4cb02-1856.1,4 368ba98c-1f26.2,3
+    3a442398-ea17.1
+  outcome: >-
+    0f072c05-5639.1,2,5 e969d925-775c.2 24eec936-8384.1,2,4
+    43022128-5d1c.3,4,5,6 c6dec4b9-8e2e.1
+  open: 1fe37fd2-523f.1,2 1ec27478-0e0b.4
 commits: >-
-  422b23a683 P-38 and the task, fb683faf90 PLAN and the ledger row, d8364ed7ac
-  P-73
+  422b23a683 P-38 and the rung, fb683faf90 PLAN and the ledger row, 8dbf40f748
+  the hold, d8364ed7ac P-73 and P-38, facc47e724 the curator's word on ⊡,
+  e559e7ce6b P-195, 9ce7d8189b Steele's commit of 2011, 91e71e62ee the
+  specification's paragraphs of 2012
 workers: >-
-  a7318be0ab142a4c6 P-38, a88a7344dee3db381 the texts that still said the old
-  thing, ac1d0065271b4921c who wrote the swap, a93ea16dcf6caec47 P-73
-phases: 92
+  a7318be0ab142a4c6 P-38 and the rung, a88a7344dee3db381 PLAN and the ledger
+  row, ac1d0065271b4921c who wrote the swap, aaa5ac1ac9c64bcaf the paragraphs
+  of 2012, a93ea16dcf6caec47 P-73, a4809d15685aafa2b rounding on the JVM,
+  adfde050226a9d81d P-195
+docs: coordinator/CLIMB-BATCH-42.md
+phases: 92, 93
 kind: >-
   Fortress itself, questions and decisions of the curator, rule followed by its
-  letter
+  letter, claim without a look

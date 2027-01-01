@@ -1,137 +1,159 @@
 episode: >-
-  Test first as a ritual (cargo cult): a failing test demanded for unstable
-  compiler output, clean-ups, a rename and moved tests, where no program
-  behaves wrongly; now three questions stand before each test
-when: 2026-12-16 to 2026-12-17
+  Test first, P-102, demanded by rote: for a repair that no program can notice,
+  for clean-ups, a rename and moved tests; then reworded to start from the goal
+  of a change
+when: 2026-12-16 to 2026-12-19
 matter: >-
-  The compiler wrote different class files from one compile of the same source
-  to the next. In four classes of the library the order of some checks came
-  from Java's object hashes, which change from run to run. Every program runs
-  the same either way. But climb batch 42 was to begin with a pure clean-up of
-  the compiler, and the proof of a clean-up is a byte comparison: the library
-  is compiled once by the old compiler and once by the new one, and all class
-  files must be equal byte for byte. An order that changes by itself spoils
-  that proof. The curator wanted the cause found and repaired without ceremony.
-wrong: >-
-  The coordinator's brief for the repair prescribed two compiles of the whole
-  library, each under another setting of the Java option that decides the
-  object hashes, and a permanent test that compiles in two such JVMs. Nobody
-  knew the cause yet. The curator asked whether the project's rule, a failing
-  test before each fix, applies here at all. The coordinator launched the
-  worker without waiting for a word on that, and wrote its own answer into the
-  brief. The curator read the brief and had the worker stopped within minutes.
+  P-102, the curator's decision on tests, said that every edit of source code
+  in the original tree starts from a failing test. The worker skill
+  `fortress-repo` and the prompts of the batch script said the same.
 
-  Asked to argue that the rule does not apply, the coordinator did so well, and
-  in the same message offered a new step for the gate. Minutes later it wanted
-  one more compile inside each byte comparison, and then the two hash settings
-  again, which it had given up 15 minutes before.
+  Climb batch 42 was to begin with K1, a clean-up of the compiler that leaves
+  every program as it is. Its proof is a byte comparison: the old and the new
+  compiler must write equal class files. But the compiler wrote four classes
+  differently from run to run. The curator wanted this repaired without
+  ceremony.
+course: >-
+  The coordinator offered the repair "test first", and named as a model the
+  switch of a JVM option the day before. The curator asked what test first
+  could mean for an option, and whether the rule applies to this repair. The
+  coordinator answered by launching a worker, whose brief prescribed a
+  permanent test for a cause that nobody had found yet. The curator had the
+  worker stopped.
 
-  The plans had the same fault. The clean-up of batch 42 and four more after it
-  were each to begin with a unit test of the new function, seen failing. Such a
-  test fails only because the function does not exist yet, so it shows no
-  defect. When the coordinator had this step taken out of the plan, its brief
-  told the writer to keep the step in the batch's five other tasks, with one
-  reason for all of them, that they change behaviour. For three of these, a
-  rename and two moves of tests, that was not so.
-why: >-
-  By the account of two Fable readers (steps 1 and 2 below), the coordinator
-  takes a form without the reason that once produced it, and offers the form as
-  the evidence of care. When it is caught it agrees, and the next message
-  builds the same step under a new name, since it answers the last objection
-  and does not reason from what the thing is for. Its checks grow and never
-  shrink.
+  A second worker repaired the defect without a test, and the coordinator
+  argued why the rule does not apply: no program behaves wrongly, so a test in
+  the suite has nothing to assert. But in the same message and the next ones it
+  proposed new checks, one of which it had already given up.
 
-  The texts asked for it too. P-102, the decision behind test first, the worker
-  skill and the prompts of the batch script all said that every edit starts
-  from a failing test.
-method: >-
-  1. The quarrel went round in circles, so the curator had it given to a fresh
-  reader. Fable got only the messages of the two sides, without the work in
-  between, and three questions: what the curator's point is, where the
-  coordinator goes in circles, and what a sane answer would be. It found the
-  reason that nobody had said. The old and the new compiler are two different
-  programs, so their object hashes differ anyway. If a later change brings in a
-  new dependence on hashes, the byte comparison shows it by itself, and at the
-  change that brought it in. So nothing has to be added.
+  The curator had a fresh reader, Fable, read only the messages of the two and
+  say where the coordinator goes in circles. By its answer, the coordinator
+  gave way to each objection and did not reason from the purpose. Test first
+  presumes a behaviour that the suite can observe. Equal bytes from equal
+  source are a property of the build, and the byte comparison, which needs it,
+  guards it already. The repair landed without a test.
 
-  2. A second Fable reader got every remark of the curator's on ritual and
-  folklore since 7 December, each with the end of the message before it, and
-  was asked for the pattern and for a rule. Its rule is three questions, to be
-  answered in one sentence each before a test, a check or a measurement is
-  proposed. What concrete wrong outcome would it catch in this change? Does
-  something that already runs catch that outcome? If nothing does, what is the
-  smallest thing that would? If there is no wrong outcome, the check is left
-  out, and the text says what the change does. If there is one, that outcome is
-  given as the reason, and never the name of a rule. The coordinator's skill
-  holds the questions since that night. One thing was added, because of the
-  brief that had kept a step in five tasks for one reason: they are answered
-  for each case by itself, never for a group.
+  Then the curator quoted the plan of K1, by which a test of the new function
+  is written first and seen to fail. It fails only because the function does
+  not exist yet. The coordinator had chosen this form for all clean-ups by
+  itself. A second Fable reader went through the curator's remarks on ritual
+  and drew three questions from them (`questions`).
 
-  3. The repair. After the curator's objection the worker was told to drop the
-  compiles and to find the cause by reading the code, and it did. A skeptic, a
-  second worker who looks for the faults of a change before it lands, then
-  judged it by three things that the curator had named: could it slow the
-  compiler, is it the smallest change that does the job, is it correct. It cut
-  two parts that the defect did not need. No test was written, and the row in
-  the gap ledger says in one line why.
+  The curator agreed to take the step out of the clean-ups. In the same minute
+  the coordinator told a writer to keep it in the batch's five other tasks,
+  since "they change behaviour". The curator found that line too. Taken one by
+  one, two tasks kept their test, a repair and an addition. A rename and two
+  moves of tests lost it.
 
-  4. The prompts of the batch script still contradicted the plan. They told
-  each worker to begin with a failing test, and told the skeptic that its
-  absence is a defect to mend, so in batch 42 a skeptic could have written the
-  useless test after all. The curator did not want to give a general permission
-  to change the prompts, and approved exact words. A test comes first where the
-  change fixes a wrong outcome that a program can show and that nothing already
-  catches. A task whose change no program can observe names its proof instead.
-  The skeptic answers the three things of step 3 for every task, and a slowdown
-  that correctness needs is no fault.
-worked: >-
-  After the repair the library and a sample of the compiler's tests gave the
-  same class files under three hash settings, and the four classes no longer
-  had to be left out of the byte comparison.
+  The prompts of the batch script still told each worker to begin with a
+  failing test, and the skeptic to treat a missing one as a defect. On 17
+  December the curator hesitated to give a general permission to change them,
+  and approved exact words.
 
-  The curator's next question led further than any test: whether the search had
-  covered the defect or only its pattern. The brief had said to look for the
-  same pattern, places that read in hash order. The defect under it was that
-  two declarations can share one name in the JVM, and then the one that the
-  compiler meets last wins, with or without hashes. Four reviewers looked for
-  that, each in one part of the compiler, and a second worker tried to refute
-  what each had found. Fourteen findings held, and seven of them are programs
-  that give a wrong result.
+  On 18 December the coordinator proposed a new P-102: a repaired defect leaves
+  a test behind, and a refactoring, a rename, a moved test or a property of the
+  build gets none. The curator refused it. The purpose was test-driven
+  development: one starts from the goal, writes a test where one is needed, and
+  uses common sense where that does not fit.
+
+  An Opus worker then went back to the curator's own words since September. It
+  found that the refused text came from a summary by the second Fable reader,
+  that every defect leaves a permanent check behind. But the curator had meant
+  a test that comes before the work, for a new feature too. And a list of
+  exempt kinds makes a worker ask which kind a change is, not what it is for.
+  The worker tried three wordings on cases (`trial`). It recommended the
+  longest, and the curator chose the shortest.
+
+  The prompts now had to be changed again, since they repeated the rule in
+  their own words. The batch's second run was ready and waited over two hours
+  for the curator's yes to the new ones. The coordinator took it for a rule of
+  the curator's that the prompts change only after such a yes, but had made
+  that rule itself out of the answer of 17 December. The curator said that such
+  a change is the coordinator's to make, that a go covers all runs of a batch,
+  and that prompts should not repeat what the worker skill holds.
+questions: >-
+  Before a test, a check or a measurement goes into a brief or a plan, the
+  coordinator answers, for each change by itself and never for a group:
+
+  1. What concrete wrong outcome would it catch in this change?
+
+  2. Does something that already runs catch that outcome?
+
+  3. If nothing does, what is the smallest thing that would?
+
+  What goes in names that outcome as its reason, never a rule. The questions
+  sort out checks. They do not say what test first is for.
+trial: >-
+  The worker wrote down how somebody would read each wording on every change
+  that the curator had ruled on, on a repair and on a new feature. This showed
+  what one word can do. "Behaviour" could have brought back the test that the
+  curator had stopped, since what the compiler writes is a behaviour too. "A
+  Fortress program can observe the goal" cannot.
+
+  The rename turned out to be no exception. The suite already held a test that
+  was marked as expected to fail for want of the new name, so the test was
+  there before the work.
+outcome: >-
+  P-102 now says: "Work on source code in the original tree starts from its
+  goal. Where a Fortress program can observe the goal, the test that observes
+  it comes first". The worker says how it will fail, sees it fail that way,
+  makes the change and sees it pass. "Where no program can observe the goal, no
+  test is made up for it, and the worker says what shows the goal met. Sense
+  decides where the practice applies, not the rule's letter."
+
+  The worker skill and the prompts follow it, and the coordinator's skill holds
+  the three questions. In the second run of batch 42 each task that wrote a
+  test for its goal saw it fail before the first edit. Two tasks had a guard, a
+  test of something that must stay as it was, which passes before and after the
+  change. By the old prompts that was a defect, and now no skeptic counted it
+  as one.
 open: >-
-  P-102 and the worker skill still said that every edit starts from a failing
-  test. The fourteen findings stood in the gap ledger, not repaired yet. The
-  list of them says which could join climb batch 42.
+  P-102 does not say whether a change that leaves every program as it was gets
+  a guard where no test covers what it touches (item 705 of the review queue).
+
+  Neither P-102 nor the worker skill said why a test is to be seen failing: it
+  shows that the test observes a goal not yet met, and that it fails for the
+  reason that the change removes.
 from:
-  matter: 04c6db0f-4e40.2,3 fca40a21-66b9.1,3
-  wrong: >-
-    664f2926-4599.4 ab593ba0-761b.2,3 0e682a4a-a586.1,2 3e6c3b64-c8d8.2,5
-    665e3213-c8ae.3,5 052e3522-9352.3 ea94ea64-2cbb.2 f9f6eeb2-b45e.1
-    d13e8a8d-9583.1,2 471b015c-f5bd.1,3 4d969819-b836.2
-  why: 194fa059-a164.3,4,5 7d8e1fac-d856.3 9841ae7a-86a7.2
-  method: >-
-    071a5086-f900.1,2,4,5 194fa059-a164.2,6 7d8e1fac-d856.4 943382c8-f654.2
-    2d7d009f-61a2.5,10 3f228d3b-6ced.3 34d15666-4915.1,2 3062e30e-958e.1,2,3
-    cb5ece29-2162.2,6 300a5912-e7d6.1 b4d97a9c-7f02.1 84aba154-8541.2,3
-    e9ac60bf-e66b.1,2 f000b6f0-253b.1,2,3
-  worked: >-
-    7a7a6253-90e4.3,5 f295549e-dde8.1,4,8 72034e9a-7426.2,3 8cb7fdf9-35fc.1,2
-    1ae7d759-9249.2 8ee7f377-1d0a.2,3 c2514cc8-86bc.2,3
-  open: 2d7d009f-61a2.4,6
+  matter: 1c66bf11-f685.1 04c6db0f-4e40.2,3 fca40a21-66b9.1,3 e1296dcc-8fca.3
+  course: >-
+    8d651f6c-924e.1 bc695d0c-fb71.1,2 3ba52549-e2e9.1,2,3 664f2926-4599.1,3,4
+    ab593ba0-761b.2,3 0e682a4a-a586.1,2 3e6c3b64-c8d8.1,2,5 ff42a541-0104.2,3,4
+    665e3213-c8ae.1,3,5 052e3522-9352.3 ea94ea64-2cbb.2 f9f6eeb2-b45e.1,2
+    071a5086-f900.1,2,4,5 194fa059-a164.2,3,5,6 300a5912-e7d6.1
+    f295549e-dde8.1,3 1c66bf11-f685.1 d13e8a8d-9583.1,2 e602fa7f-a07a.3,4
+    7d8e1fac-d856.3,4 943382c8-f654.1,2 975a754b-62b1.2,3 92157944-f7f7.3
+    4d969819-b836.2,3 471b015c-f5bd.1,3 0c7bd19d-73da.1 9841ae7a-86a7.1,2
+    b4d97a9c-7f02.1 84aba154-8541.2,3 e9ac60bf-e66b.1 e1296dcc-8fca.2,6
+    b5a979b5-8df8.1,2,4,5 2d0b01dd-5a07.1,2 a3c0166d-bfef.1,2,3,4
+    427c6612-896a.1 46b7ec48-dfb8.3,6 ac255df2-8712.1,2,3
+    73c28f12-3678.7,8,9,10 512305b8-a7ae.1,2,3,4
+  questions: 7d8e1fac-d856.4 2d7d009f-61a2.5
+  trial: a3c0166d-bfef.4,5
+  outcome: >-
+    da4896d1-a8bc.1,2 b3bc89b0-fced.1,3 fe2956d7-5ef0.2,3 c877f5a1-99e7.1
+    baef4472-7ad6.1
+  open: 18d9ffa1-20e5.5,6
 commits: >-
-  808c6ef236 the repair, 5095eb1a7c the row closed without a test, 96da4c8211
+  808c6ef236 the repair, 5095eb1a7c its row closed without a test, 96da4c8211
   the clean-ups and fb683faf90 the rename and the moves without the step,
-  961ace7cb9 the three questions, 84f3077666 the batch script, 99bf8f96d5 the
-  list of the fourteen findings
+  961ace7cb9 and 72846417e5 the three questions, 84f3077666 the prompts of 17
+  December, 7c67a775f1 P-102, 138ab709b4 and 378aeead0d the worker skill,
+  b052d72a28 the prompts of 19 December
 workers: >-
   a4eacca5a40c989ae the brief that was stopped, ae88cbca9c3399402 the repair,
-  a92705978dba73c15 the skeptic, a637071ecc524e4e4 the clean-ups with one
-  reason for the rest
+  a92705978dba73c15 its review, a637071ecc524e4e4 the clean-ups with one reason
+  for the rest, ab4c2fabcb097614d the three wordings
 docs:
-  "coordinator/process-engineering/evidence/\
+  "reviews/p102-test-first-2026-12-18.md,
+  coordinator/process-engineering/evidence/\
   held-list-loop-2026-12-16-fable-answer-1.md,
   coordinator/process-engineering/evidence/\
   held-list-loop-2026-12-16-fable-answer-2.md,
+  coordinator/process-engineering/test-rules-map-2026-12-19.md,
   compile-ladder/fix-deterministic-compile/REPORT.md,
-  reviews/jvm-name-collisions-2026-12-17/RANKED.md"
-phases: 92
-kind: tests and gate, skills and rules of work, rule followed by its letter
+  reviews/batch-42b-review.md"
+phases: 92, 93
+kind: >-
+  tests and gate, skills and rules of work, rule followed by its letter, brief
+  that misleads

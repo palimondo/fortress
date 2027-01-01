@@ -1,0 +1,119 @@
+episode: >-
+  Effort level of the coordinator and its workers below the curator's `xhigh`:
+  it fell unnoticed at a change of model, and was low in headless sessions all
+  along; only an effort named in the launch held
+when: 2026-12-17 to 2026-12-18
+matter: >-
+  The effort is a setting that says how much a model thinks before it answers.
+  `xhigh` was the curator's default for Opus 5.5, as coordinator and as worker.
+  On the morning of 17 December 94 % of the week's quota was used, and the
+  coordinator had launched a worker at `high`, to save quota. When this worker
+  and two others had ended, the curator asked since when the coordinator's own
+  session had been at `high`.
+course: >-
+  The coordinator looked into the transcript of its session, which records the
+  effort with each answer. The session had run at `xhigh` until 12 December,
+  23:44 UTC. Then the curator had typed `/model claude-fable-5`, right after a
+  compaction, and from the next answer on it ran at `high`. The change back to
+  Opus 5.5 on 15 December did not raise it again. No message had told of the
+  fall. The coordinator inferred that a change of model sets the effort back to
+  the model's default, and said that no line of the transcript states this.
+
+  The curator set the session to `xhigh` and called this the default for Opus
+  5.5, as coordinator and as worker. The coordinator took that for a new rule.
+  It noted it on the held list, for the next change of its skill, and planned
+  to name `xhigh` for each Opus agent in two scripts, that of the climb batch
+  and that which brings the record up to date after a batch. The curator
+  refused the note: this was no change but the standing practice, and should
+  already be so. The coordinator took back the note and the change of the
+  scripts. What stayed was a step in the list of things to do before the launch
+  of climb batch 42: see that the session runs at `xhigh`, since a worker for
+  which no effort is named takes over the session's.
+
+  The curator then gave another cause: a server with the wrong version of
+  Claude Code, and the machine of that day no longer had this fault. On 15
+  December such a version number, out of date in the server's record of the
+  session, had made the app refuse the choice of Opus 5.5. The coordinator
+  found this likelier than its own guess. The transcript shows the same version
+  before and after the fall, and bears out neither cause. The check before the
+  launch stayed.
+
+  On 18 December six workers held the past week's talk against the record. The
+  one that read 17 December found that the practice was written in no skill.
+  The coordinator's skill named `xhigh` only for a worker that writes a long
+  report, and the promise to look at the effort after each change of model
+  stood nowhere. The note that the curator had found needless had been the only
+  one. So the skill got the rule on the same day. In the night before, the
+  curator had asked whether a design was being written at `xhigh`. It was,
+  since the coordinator had named the effort in the launch.
+workers_below: >-
+  By the transcripts, 54 Opus workers that the coordinator launched with the
+  Agent tool between the fall and the repair ran below `xhigh`, 35 at `medium`
+  and 19 at `high`. They wrote records, ran probes, and made and checked
+  repairs of the compiler.
+
+  An effort that was named in the launch always held: more than 50 workers were
+  launched at `xhigh` in these days and ran at it. Without one, it depended on
+  the session's model as well. While the session ran on Fable at `high`, the
+  workers ran at `medium`, all 35. After it was back on Opus, still at `high`,
+  they ran at `high`, 6 of them. The other 13 at `high` the coordinator had
+  sent so itself. It told the curator of one, the worker of that morning.
+
+  The coordinator had told the curator of 49 workers, since it had counted in
+  the folder of one session only. The transcripts of the other five lie in
+  those of two more.
+
+  The headless sessions were below `xhigh` for another reason. The coordinator
+  starts the skill writer, and other writers of the record, by scripts that
+  take the effort from `WRITER_EFFORT` in
+  `explorations/coordinator/tools/tiers.sh`, and this was empty. Such sessions
+  ran at `medium` also from 10 to 12 December, before the fall, and on 18
+  December, when the skill writer wrote the rule itself. Both times the
+  coordinator's session stood at `xhigh`.
+outcome: >-
+  An effort holds for sure only if it is named in the launch: by the option
+  `effort` of the Agent tool, by the same option of `agent()` in a workflow
+  script, or by `--effort` for a headless session.
+
+  On 18 December the coordinator's skill got the rule that every Opus worker
+  runs at `xhigh`, with these three ways to set it. The curator sets the
+  session's effort. The coordinator was to look at it before the launch of a
+  batch and after each change of the session's model, and to tell the curator
+  if it was below `xhigh`.
+
+  The check was made that day before the first run of batch 42, and the session
+  was at `xhigh`. The script named an effort only for the agent that checks the
+  disk, `low`. All its other Opus agents ran at `xhigh` that day.
+open: >-
+  What had lowered the session's effort was not settled.
+
+  The skill now said that a worker without an effort of its own takes over the
+  session's. The 35 workers at `medium` and the headless sessions speak against
+  that. Nobody remarked on it in these days, and `WRITER_EFFORT` stayed empty.
+
+  Nobody looked at whether the work of the 54 workers was worse for it. The
+  coordinator said only that all had finished and that nothing showed a wrong
+  result.
+from:
+  matter: 3803b213-696f.2 55002e6d-ff02.1 6d692ebd-a4c4.2 cfe0f1e1-979c.4
+  course: >-
+    dce6a22b-b8b7.1,2 6d692ebd-a4c4.1,2 cfe0f1e1-979c.1,2,5 3d21f59f-cc60.1
+    ba2e6546-f1f3.1,2,4 6b47363e-08c5.1,2 74afcde9-42ee.1 ddf6b659-a6b5.1,2
+    441ea8c1-a3b1.3 c6ac842c-4170.1
+  workers_below: cfe0f1e1-979c.4 ba2e6546-f1f3.3
+  outcome: 06ed548d-418e.2
+  open: ddf6b659-a6b5.2 ba2e6546-f1f3.3
+commits: >-
+  e282d48a28 the note on the held list and the planned change of the scripts,
+  1f136335f2 both taken back and the check before the launch, dd8b529769 the
+  curator's reading of the cause, 3c2718950e the rule in the coordinator's
+  skill, 4d309329e0 the same after its cold read, with the check before a
+  launch
+workers: >-
+  aa15fff5a281cef21 the probe of type aliases, launched at `high` to save
+  quota, acfea9aa1d2a7166c the reader of 17 December in the week review
+docs: >-
+  coordinator/process-engineering/week-review-2026-12-18/evidence/w5.md,
+  coordinator/CLIMB-BATCH-42.md
+phases: 92, 93
+kind: models and effort, skills and rules of work, failure without a sign

@@ -1,131 +1,151 @@
 episode: >-
-  Process review by Fable for dead ends in the flow of information and
-  decisions: nine stores that fill faster than anybody empties them; fixes in a
-  workflow's instructions held, noted ones were not made
+  Review queue, the questions that wait for the curator, back at 270 items;
+  sorted down to 92, and Fable's review of the whole process for dead ends:
+  nine stores that fill by themselves and empty only by hand
 when: 2026-11-23 to 2026-11-24
 matter: >-
-  The curator had found 270 open items in the review queue, the list of
-  questions that wait for the curator, and no way of working them off. So the
-  curator ordered a review of the whole way of working by Fable, the largest
-  model, for dead ends in the flow of information and decisions, with fixes.
-  The review calls a store a dead end if it takes items in and has no working
-  way to let them out. A store is here any list or file in which something
-  waits.
+  In a plan the curator met the short name Q501. It stands for item 501 of the
+  review queue, the list of what waits for the curator's word. The curator
+  asked whether over 500 questions were open, and how they are worked off.
+
+  No procedure existed. 270 items were open, and planned work needed the
+  answers to some 34. A planner gives each design question of a batch a
+  default, which is built unless the curator decides otherwise. By the
+  coordinator's skill each landed default went onto the queue for review, and
+  left it only at the curator's word. A clean-up of 5 November had cut the
+  queue from 312 items to 65, and had left this rule as it was.
+course: >-
+  1. The coordinator offered to sort the queue and change the rule. The curator
+  agreed, and also ordered a review of the whole way of working by Fable, the
+  largest model. It was to find dead ends in the flow of information and
+  decisions, and propose fixes.
+
+  2. The review found nine dead ends, stores that take items in and have no
+  working way to let them out. Behind most of them it saw one cause. The
+  landing workflow, the agents that bring the record up to date after each
+  batch, writes into these stores by itself, and only the curator's word takes
+  anything out. In 16 days 266 items had come into the queue and some 64 had
+  gone out. 185 of the 270 were landed defaults, which asked nothing.
+
+  3. Besides the queue, the review named the page that shows the curator each
+  change of the worker skill, questions copied into up to six files, defects
+  that became sentences in the worker skill and were not repaired, and sorts
+  that ended as a list of proposals which nobody carried out.
+
+  4. Four fixes needed the curator's yes to the exact words. The first closed a
+  landed default at its landing. It brought a new step with it, a report to the
+  curator after each landing. The curator asked twice what this improves and
+  whether it pays for itself. Then the coordinator saw that the review of each
+  batch already ends with such a section. It withdrew the report, and only
+  struck the sentence that sent each landed decision to the curator's list.
+
+  5. The curator refused, without a reason, that the page of skill changes show
+  only new or changed rules. One home for each question, the queue, was
+  approved. The fourth fix, on the held list, was withdrawn, as the episode
+  11-24-held-list tells.
+
+  6. The review also asked which open rows of the gap ledger a batch has to
+  repair. The coordinator put this to the curator in the middle of its long
+  message on the review, got no answer, and did not ask again.
+
+  7. The next day, with workers busy, it told the curator that nothing waited
+  on them, while eleven questions lay in the queue. The curator asked why it
+  had not brought them, since this was the time for it. Now it put the question
+  on the ledger rows alone, and had the answer within five minutes. The answer
+  stands in the episode 11-23-skill-taught-workarounds.
+
+  8. The second question was whether a batch may start at the planner's
+  defaults without asking. The skill and the curator's earlier words, both
+  quoted in the question, already answered it. It was open only because the
+  coordinator had once narrowed the curator's rule by itself, and it had not
+  checked the item before asking. It was withdrawn. A sentence of the skill
+  that still said to ask first was struck at the curator's order.
 method: >-
-  1. The brief gave the order in the curator's words. It listed what the
-  curator had met, such as the queue and a skill that teaches workarounds, as
-  "the problem, not its diagnosis", and told the reviewer to find the causes
-  itself.
+  The review's brief gave the curator's order, and then what the curator had
+  met, with the words "They are the problem, not its diagnosis; find the causes
+  yourself."
 
-  2. The reviewer read the skills, the workflows' instructions, the record and
-  git. It ran nothing and read no transcript.
+  It asked of each flow where it enters, where it is kept, who uses it and what
+  takes it out.
 
-  3. It asked four things of each store: what puts items in, where they are
-  kept, who takes them out and by what event, and what it costs that they stay.
+  Growth was measured from git alone: a loop over the commits that changed a
+  file gives its open items at each. The report holds the commands.
 
-  4. It measured from git alone. A loop over the commits that changed a file
-  gives the file's size and the number of its open items at each of them, so
-  what came in and what went out became numbers a day. The commands stand in
-  the review's report, `explorations/reviews/process-dead-ends-2026-11-23.md`,
-  under "The measurements".
+  Each fix says what it costs and gives up, and the findings are sorted by
+  whose word they need. The brief preferred a fix that removes a store to one
+  that adds a step, and still the review proposed the report after each
+  landing.
+clearing: >-
+  One Opus worker gave each item of the queue a verdict, checked on the tree:
+  111 were settled or stale, each with what had settled it. 67 were not
+  consequential, and 92 were consequential and open.
 
-  5. It sorted its findings by whose word each one needs. One would change a
-  decision of the curator's, and came with options. Four change how the curator
-  and the coordinator work together, and need the curator's yes to the exact
-  words. The rest are the coordinator's own to make.
-wrong: >-
-  The review counted nine dead ends, in the order of what they cost the
-  curator:
+  An item is not consequential if it goes against no decision of the curator's
+  and bends none, does not touch microGPT, the program by which the project is
+  measured, follows from principles on record, and can be undone. It goes only
+  if its default stands in FACTS or the gap ledger. Nine had no such place. The
+  worker drafted the missing entries, and another filed them. Until then the
+  coordinator had wrongly told the curator that all were on record.
 
-  1. The review queue. Some 17 items a day went in, and about 3 out.
+  The worker changed the queue itself, on a branch, so that nothing was left to
+  carry out but the merge. The file's new head stopped the next landing
+  workflow, whose check knew only the old one.
+outcome: >-
+  The queue holds only questions. A decision that is not consequential is
+  closed when it lands, stated in FACTS and named to the curator in one line. A
+  consequential one lands with its default, and its question goes into the
+  queue with the work that needs the answer. The same night this went into the
+  instructions and scripts that fill the queue. At the next landing twelve
+  decisions were named, and one became a question.
 
-  2. The page that shows the curator each change of the worker skill. 11 items
-  a day went in, and about 3 out.
-
-  3. One question, copied into up to six files.
-
-  4. A defect that became a sentence in the worker skill on how to get around
-  it, and was not repaired.
-
-  5. A file of 117 landed decisions that the curator was to read and never saw.
-
-  6. Sorts and reviews that ended as a file of proposals, since carrying them
-  out is a second task that nobody starts.
-
-  7. The boot note, which hands the state of the work to the coordinator's next
-  session. It also held lists of owed work, with lines up to 30 days old.
-
-  8. The held list, where the coordinator notes points of the curator's to come
-  back to. A line left it only when the list was trimmed.
-
-  9. Files that only cost tokens at each reading, such as `sources.md`, which
-  says where each sentence of the worker skill comes from and was larger than
-  the skill.
-why: >-
-  By the review, one cause stands behind most of the nine. The workflow that
-  brings the record up to date after each landing writes by itself into the
-  review queue, PLAN (the project's plan), the worker skill, the page of its
-  changes, FACTS and INDEX. Each of these lets an item go only at a word of the
-  curator's, who works on a phone, one message at a time. No rule sets a size
-  at which the inflow stops. The review also gave the price: the record work
-  after climb batch 34 wrote 4.1M tokens, and the whole run of the next batch,
-  34b, 2.0M.
-done: >-
-  Of the four that needed a yes the curator took two. First, the review queue
-  holds only questions, and a decision that is not consequential is closed when
-  it lands. This one had come with a report to the curator after each landing,
-  which was withdrawn when the curator asked what it is good for. Second, each
-  question has one home, the queue.
-
-  The curator refused the other two. The page of skill changes was to show only
-  new or changed rules, and to drop an item after two landings, read or not.
-  The curator gave no reason for that no. The held list was to name for each
-  line the event that ends it, and a line whose event had not come after two
-  landings was to be put to the curator or dropped. The curator puts points
-  there to come back to them, so none goes without the curator's word.
-
-  The one that would change a decision, which open defects a batch has to
-  repair, the curator decided on 24 November: each worker of a batch repairs
-  the open rows of the gap ledger on the files that it edits, or says in its
-  report why one stays.
-
-  Of the coordinator's own, two were made by the next night. The order to add a
-  sentence to the worker skill for each new trap was turned around in the
-  landing workflow's file `skill-task.md`, and PLAN's first section was cut
-  from 16.2K to 4.7K characters.
-worked: >-
-  What went into the instruction files of the landing workflow
-  (`coordinator/tools/record-landing/`) was in force at the next landing, on 24
-  November, with nobody having to think of it. Of twelve landed decisions one
-  went into the queue as a question. The worker that updates the skill was told
-  by its task to add no sentence for the new defects and to name them to the
-  coordinator.
+  The landing workflow also no longer adds a sentence to the worker skill for
+  each new defect. What stood in a workflow's instructions was carried out
+  without anybody having to think of it.
 open: >-
-  The rest of the coordinator's own was not carried out: one list for owed work
-  that a worker empties at each landing, the source of a new sentence of the
-  worker skill written into the message of its commit and no longer into the
-  growing `sources.md`, a script that names the lines of the skill to delete
-  when a ledger row is closed, and the rule that a worker who sorts a store
-  also changes it. The coordinator had noted them on the day of the review as a
-  line in the boot note's list of owed work. That list was one of the nine dead
-  ends which the review had just found.
+  The queue had 99 open items at the end of these days. 51 of the 92 were
+  needed by no planned work. They come last, and nothing brings them up.
+
+  Other fixes were the coordinator's own to make, such as one list for owed
+  work that a worker empties at each landing. Most were not made. They were
+  noted in the boot note's list of owed work, itself one of the nine dead ends.
+  The removal of the old copies of the questions was noted there too.
+
+  A file of 117 decisions, set aside on 5 November for the curator to read and
+  never shown, held 13 open questions. These were not put back into the queue.
 from:
-  matter: 9a2478d3-0f7f.2 cf00e603-a8b7.4
+  matter: cf00e603-a8b7.1,2,4 8ca82513-ee2b.1,2,3,4,5,6
+  course: >-
+    8ca82513-ee2b.7,10 9a2478d3-0f7f.1,2 0a9a93ad-9f40.6,7
+    d78c1bc2-e6e5.1,3,4,5,6,7,9,14 0b5091a8-0326.1,2 49cc805b-111a.1,2,3,4,5
+    d9314661-7b4d.1,3,4 5aa602ed-682c.1,2,4,5 ee93986a-7e0e.4,5,6,7
+    ab7dbb4b-4459.2,3,4,5,6 187ef66b-7fc8.1 82f83110-ef58.1,2 b734ea38-9e79.2,4
+    b624d798-d8b8.3 d152b069-4293.4,5 22b103a7-b8e2.3,4,5,6 c7bf1876-9895.1,2
+    ec7d1661-54c1.3,4 95740eef-0426.1,2 f2de9084-64b2.1 e3d0d0c5-3b7d.3
+    8c64d2cb-70f7.1
   method: 9a2478d3-0f7f.2 d78c1bc2-e6e5.6
-  wrong: d78c1bc2-e6e5.7
-  why: d78c1bc2-e6e5.7,8
-  done: >-
-    d78c1bc2-e6e5.1,3,4,5,9,14,15,16,17 31d16498-679d.1 187ef66b-7fc8.1
-    ab7dbb4b-4459.2,5 82f83110-ef58.1 b734ea38-9e79.2,4 e9282f80-7367.1,2
-  worked: 086c3727-d3c5.8
+  clearing: >-
+    0b5091a8-0326.1,2 068b8b9d-b260.14,15 57c5540a-48fc.2 24f446be-1301.18
+    3981c146-3d14.1 02ae000b-02df.1
+  outcome: >-
+    904d9699-f69a.1 16550230-10a2.2,5 97ada4d6-0572.2 086c3727-d3c5.8
+    31d16498-679d.1
+  open: d78c1bc2-e6e5.16,17 dd0c078c-04ee.5,6
 commits: >-
-  021521d809 the review, 403a0e60cb no more trap sentences, 91cd1db440 the
-  skill's tasks at the next landing, 2c8b0f234b the rest as a line in the boot
-  note, 145afe0134 PLAN's first section, e7afa05020 the queue's rule,
-  f0a9679df2 which defects a batch repairs
-workers: ab17b1add1f911d63 the review, a737e123feb8a1e5b PLAN's first section
-docs: reviews/process-dead-ends-2026-11-23.md
-phases: 75
+  021521d809 the review, 14fc69873f the sorted queue, 249f54adad merged,
+  c00e592a59 the missing entries, 49a9f1fcb1 the check of the queue's head,
+  403a0e60cb no more sentences for new defects, e7afa05020 the queue's rule in
+  the skill, 5e6bd1b311 the rule in the tools, 642b87f881 one home for a
+  question, 2c8b0f234b the other fixes as a line in the boot note, f0a9679df2
+  the answer on the ledger rows, 23d4c2eed7 the second question withdrawn,
+  bf8e946daa the sentence on asking first struck
+workers: >-
+  ab17b1add1f911d63 the review, adb051ed4833fcaec the sorting,
+  a97ddde72095ec6bd the missing entries, a0e8e7ff89b3afe61 the cold read of the
+  drafts, a428f269b880f459d the rule in the tools
+docs: >-
+  reviews/process-dead-ends-2026-11-23.md,
+  coordinator/evidence/queue-triage-2026-11-23.md
+phases: 75, 76
 kind: >-
-  studies of the past work, questions and decisions of the curator, store that
+  questions and decisions of the curator, studies of the past work, store that
   only fills

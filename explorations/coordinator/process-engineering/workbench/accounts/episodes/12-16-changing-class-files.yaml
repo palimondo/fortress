@@ -1,0 +1,175 @@
+episode: >-
+  Class files that differ between two compiles of one source (deterministic
+  build): hash order was only the symptom, two declarations under one JVM name
+  the fault; a review found 14 more such faults
+when: 2026-12-16 to 2026-12-17
+matter: >-
+  The compiler could write different class files for the same source. Climb
+  batch 42 was to begin with a clean-up of the code generator, and a clean-up
+  is proved by a byte comparison: the class files of the old and the new
+  compiler must be equal. A probe had found by chance that four classes of the
+  library came out in two forms, and the plan left these out of the comparison.
+  The curator asked why the fault is not repaired, and had one worker look for
+  the cause, repair it, and search the compiler for the same pattern, without a
+  batch around it.
+course: >-
+  The first worker was stopped after four minutes, since its brief prescribed a
+  permanent test before anybody knew the cause. The second was to compile the
+  whole library twice, until the curator had that dropped in favour of reading
+  the code. No test was added, since no program behaves differently. The proof
+  was that two compiles now match. The guard for later is the byte comparison
+  itself: it sets two different compilers side by side, so a new dependence on
+  hashes shows at the change that brings it in.
+
+  The cause was found within the hour. The code generator names a dispatch
+  method, which chooses among overloaded declarations at run time, by the JVM
+  signature of a declaration. Two declarations of `narrowToRange` have the same
+  signature. The one met last won, and the compiler met them in the order of
+  Java's identity hashes, which can change from run to run. So the method got a
+  longer or a shorter list of checks, though both led to the same code. Now the
+  wider list always wins. Three more such places in the code generator were
+  repaired, and the worker asked whether to repair one in the type checker.
+
+  The curator had a skeptic, a second worker who looks for faults, judge the
+  patch before it landed: does it slow the compiler, is it the smallest change
+  that does the job, is it correct? Meanwhile the curator asked which rule of
+  the language had been applied wrongly. None had: the compiler had confused
+  two declarations. This led to the question that turned the work. Had the
+  search covered this fault everywhere, or only reads in hash order? Only
+  these, because the brief had said "the same pattern". The curator had the
+  place in the checker repaired too, and had Fable, the largest model, review
+  the whole.
+
+  Fable named the fault under it. The compiler identifies a declaration by its
+  JVM signature, which several declarations can share, and no rule says what
+  happens then. A fixed order makes that accident repeatable and does not
+  resolve it. The curator proposed an adversarial review of everything of this
+  kind, whose ranked findings would fill batch 42.
+
+  For the checker, Fable had proposed from reading where to sort. The next
+  worker built this in a copy, and the output still changed, since the compile
+  never comes through that place. The worker found the right one.
+
+  The next evening the curator asked for fully deterministic builds, and
+  whether the review had run. It had not, and was started. The one known
+  exception, a counter that had nothing to do with hashes, was repaired, and
+  the build seemed deterministic. Three minutes later a reviewer reported two
+  further sources, and the work on these brought out three more (`causes`).
+
+  Last, the curator asked whether there are tests for such cases, and tests
+  that hold the interpreter and the compiled path to one answer. One test held
+  a part of one finding, and none compared the two paths. So the curator had a
+  worker design a set of cases at the edges of dispatch: cases of one family
+  share a file, none is tested twice, and existing tests are the home for new
+  cases. Fable reviewed and improved the design in the curator's place.
+causes: >-
+  What had made the bytes change, and the comparison that shows it:
+
+  1. The order of identity hashes. Compile in separate JVMs under the default,
+  `-XX:hashCode=0` and `-XX:hashCode=3`. A plain second compile often draws the
+  same order and proves little.
+
+  2. What the JVM had compiled before. Counters for task classes, temporary
+  variables and the variables of syntax templates ran on across components.
+  Compile a component alone, and again after others in one JVM. Each component
+  now has counters of its own.
+
+  3. The folder of the source, which stood in generated names and in every
+  class file. Compile the same source in two folders, and search the jars for
+  the folder's name.
+method: >-
+  The review of colliding names:
+
+  1. The brief of the four reviewers describes the kind of fault, and not the
+  symptom: "anywhere distinct Fortress entities (declarations, instances,
+  types, closures, tasks) collapse onto one JVM name, descriptor or cache key,
+  or a choice among them depends on incidental order".
+
+  2. Each has one area: code generator, class loader and run time, type
+  checker, generated names.
+
+  3. For each place the reviewer writes the smallest program that goes wrong,
+  and runs it compiled and under the interpreter. What no run shows stays a
+  suspicion. Nothing is repaired.
+
+  4. A second worker for each area tries to refute the findings. Where it can,
+  it changes one detail, such as a letter of a name, so that nothing collides
+  and the fault must vanish.
+
+  5. One worker ranks: wrong results first, then crashes, then changed bytes,
+  and within each what lies nearest to microGPT.
+outcome: >-
+  As far as the comparisons show, a component's class files now depend on its
+  source alone, and batch 42 compares every class.
+
+  The review gave fourteen faults, seven wrong results and seven crashes.
+  Nearly all go wrong in the same way at each compile, so no comparison of
+  bytes would have found them. Among them:
+
+  - A declaration whose one parameter is a pair is kept apart from those with
+  two parameters, so a call with two arguments can run the wrong one.
+
+  - Instances of generic methods are kept under a hash, and what is found there
+  is never checked, so a call can run another instance.
+
+  - An object named `task0` has the name of a class that the compiler makes,
+  and the compile dies.
+
+  The design of the dispatch tests has 100 cases, 58 of them already tested. Of
+  40 others, 25 went wrong on at least one path, and 13 of these were new
+  defects.
+
+  Batch 42 grew from six tasks to sixteen, which are to repair nine of the
+  fourteen faults.
+open: >-
+  Batch 42 waited for the curator's go. Five of the fourteen faults were left
+  for later, the pair parameter among them, since its repair touches what the
+  clean-up edits. Two places where a file's folder could still reach a class
+  file were left, since no run shows it.
+from:
+  matter: >-
+    04c6db0f-4e40.1,2,3 bdc80a0b-964a.1 29118601-56a7.1,2 fca40a21-66b9.1,2,3
+  course: >-
+    0e682a4a-a586.1,2 3e6c3b64-c8d8.2,5 3f228d3b-6ced.2,3,4 34d15666-4915.1,2,3
+    7a7a6253-90e4.3,4,6,7 194fa059-a164.2,6 300a5912-e7d6.1 909afd88-0f77.1,2
+    3062e30e-958e.1,2,3 c00094fc-e778.1 b8e5d98b-0300.1 5b1652c3-405c.1
+    b5d5341e-bb30.1 72034e9a-7426.1,2,3,5 8cb7fdf9-35fc.1,2,3
+    9e5e1037-b253.2,3,6 283efe51-d583.1,2 cb5ece29-2162.2,3 a4ae9ecf-4a62.2,3,9
+    b7b6a100-e864.1,3,4 8bd0ea8c-0f02.1,2 1ae7d759-9249.1,2 0345dc75-e621.1
+    76dcc632-9870.1,2,3,4 3d9588e9-9e6a.1,2 824eeb29-54d4.1,2 9dbf4fef-7d2c.1
+    b426c6cb-4930.1,2 f5d0006d-f3a1.1,2 12f61977-df5d.1,2
+  causes: >-
+    7a7a6253-90e4.3,4,5,6 ff1e0a18-0625.2,3 8b407e13-9e87.1,3 76dcc632-9870.2,3
+    375285c8-1a3f.2,3 86519957-f9d1.4 7a1949bf-f0e2.1,2
+  method: 1ae7d759-9249.2,3,4,5 db16460a-14aa.2,3 a5413235-5e53.1
+  outcome: >-
+    7a1949bf-f0e2.1 a5413235-5e53.1 c2514cc8-86bc.2 f085861f-3957.2
+    76dcc632-9870.6,7 9edb8168-cad3.1 1fe37fd2-523f.1 1b8b013e-2ef1.1,2
+  open: 1b8b013e-2ef1.9 a5413235-5e53.2,10,11,12 7a1949bf-f0e2.3,4
+commits: >-
+  808c6ef236 the first repair, 9aacbb04ca the one in the checker, 45c00cbbf1
+  the task classes, 406622cbf3 temporaries, templates and folders, 059a990bb5
+  the fact on equal class files (F-354), 99bf8f96d5 the ranked list, c035ec0c10
+  the two questions settled, d90e35fd11 the design of the tests after its
+  review, 0dcc71ff83 and 9ebf30d829 batch 42 filled
+workers: >-
+  a4eacca5a40c989ae the brief that was stopped, ae88cbca9c3399402 the cause and
+  the first repair, a92705978dba73c15 its skeptic, a6ec1abb9841726a3 the
+  checker, a5768e696a5a0fb7a its skeptic, a8e696808dfa1a88a the task classes,
+  a16075672015d1a4a temporaries and folders, a0d57ac3527a2aba0 the review of
+  the code generator, aaebbbfd73ce50e5c of the run time, a1d07be30e67eab66 of
+  the checker, ae95f2b0e6946467e of generated names, ae7038c2a422b5fcb the
+  ranking, a6e8595c7ace4b37d the design of the tests, acdee5f966d28eb23 its
+  review
+docs: >-
+  compile-ladder/fix-deterministic-compile/REPORT.md,
+  compile-ladder/fix-deterministic-compile/evidence/fable-review.md,
+  compile-ladder/fix-deterministic-compile/CHECKER.md,
+  compile-ladder/fix-deterministic-compile/NAMES.md,
+  reviews/jvm-name-collisions-2026-12-17/RANKED.md,
+  reviews/jvm-name-collisions-2026-12-17/SETTLED.md,
+  reviews/dispatch-edge-suite-2026-12-17.md
+phases: 89, 92, 93
+kind: >-
+  Fortress itself, tests and gate, check that misses the fault, brief that
+  misleads
