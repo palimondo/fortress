@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 07:05 UTC on 2027-01-01, for the compaction that the curator proposed at 06:58. The note before it: `git show e9ba49615d:explorations/coordinator/BOOT.md`. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 07:00 UTC on 2027-01-01, for the compaction that the curator proposed at 06:58. The note before it: `git show e9ba49615d:explorations/coordinator/BOOT.md`. -->
 
 # Boot note
 
-**State at 07:05 UTC on 1 January 2027** (one hour later his time).
+**State at 07:00 UTC on 1 January 2027** (one hour later his time).
 
 ## 0. The boot: the light one, in the regime of diligent cloning
 
@@ -55,7 +55,7 @@ For the skill writer's next task, all on the held list: loading both skills befo
 ## 4. The probes and the next batch
 
 - **The state:** `HELD.md`, "The probes' state for the next batch's planning". Ready: `probe/takes` `fc448065b9` (never `705681368d` or `1a98e82ecc`), `members` `75384132be` on `wip/members-two-rungs`, `probe/test-tracks` `b359e15ccb`. `dispatch` is not.
-- **Why it takes so long, told him at 07:05 UTC:** since 20:18 his time the sixth round of fresh reader, faults, repair, next reader, mostly on functions that take any number of values. The reader that runs should end at about 10:00 to 10:30 UTC, then repairs, then every test once; estimated end 10:30 to 12:00 UTC. Your proposal to him, open: this reader is the last; afterwards only what the probes make worse than `main` is mended there, and the batch's skeptics and gate take the rest.
+- **Why it takes so long, told him at 07:00 UTC:** since 20:18 his time the sixth round of fresh reader, faults, repair, next reader, mostly on functions that take any number of values. The reader that runs should end at about 10:00 to 10:30 UTC, then repairs, then every test once; estimated end 10:30 to 12:00 UTC. Your proposal to him, open: this reader is the last; afterwards only what the probes make worse than `main` is mended there, and the batch's skeptics and gate take the rest.
 - **The way to the batch:** `PLAN.md`, "The way to the next batch". Steps 1 to 3 are done, 4 waits for him, 5 is the probes, 6 the plan. By his condition, of the extra roots only "when a top-level variable gets its value" joins. Beside the path, when `dispatch` stands: the list of the gaps that the probes leave, and whether they end the two other questions of PLAN's "What unboxed numbers have to pass".
 
 ## 5. What waits for him, one at a time, after step 4
