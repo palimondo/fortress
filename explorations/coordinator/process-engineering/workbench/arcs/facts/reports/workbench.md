@@ -1,76 +1,57 @@
-# FACTS: how the project keeps what it has found out, and where that leaks
+# FACTS: how we keep what we have found out about Fortress
 
-This page rests on the arc in `arc.yaml`. The name in square brackets is the step or the point of the arc on which a sentence rests. All dates are of 2026, and "K" means a thousand characters. A batch is a set of changes that several workers build side by side. Each change is called a rung.
+Written from the talk between you and the coordinator. Square brackets name the sources: parts of `arc.yaml`, and messages. All dates are of 2026.
 
-## In short
+## How the file came about
 
-- **What lasts** is what a tool or a fixed step does: the numbers, the one tool that writes, the briefing by number, and the reading at each start.
-- **What came back every time** is the size. Each remedy but two worked on the facts that were already in the file. The two that worked where facts come in were the limit of 2 October, which got lost within a week, and the question of 25 December, which no whole batch has met yet.
-- **The process leaks most** when somebody rewrites an instruction. Four things that nobody had decided to drop were lost in that way.
+You asked for a report after each exploration, so that nobody searches for the same thing twice. Soon there were so many that nobody knew what we knew, and some were wrong. On 24 August the coordinator wrote that a Fortress program cannot declare its own Σ, and later workers were told this as a verified fact. You did not believe it. A worker who had not heard the claim made such a program run in 19 minutes. [began]
 
-## How it came about
+On 15 September you objected that the coordinator repeated what you had both discussed before. So it made FACTS, the file of what we know about Fortress. [a-file-read-at-each-start, 7ca6ac37-3ed6]
 
-You asked each exploration to leave a report, so that the cost of searching is paid once [began]. Soon nobody knew any more what was known [began]. One claim on file, that a program cannot declare its own Σ, was handed on to workers as a verified fact and was false [began].
+## Why the file grew
 
-On 15 September you objected that the coordinator missed what had been established [began]. So it made FACTS, and a rule that a fact enters with its source [a-file-read-at-each-start].
+In a batch several workers change Fortress at the same time and cannot all write into one file. So since 17 September the coordinator told each worker to hand in the fact that the change "earns". You later read this word as a condition. The workers had read it as a duty: in 288 pieces of work, none had handed in nothing. So when a repair made whole arrays print, FACTS got a fact about it, though anybody would expect that. [a-fact-for-each-change, c60274bf-42c7]
 
-## What was tried against the growth
+Facts also hardly ever left the file. When a gap in Fortress was closed, nobody asked whether its fact was still needed. On 24 November the coordinator named its instruction as a cause, but did not change it. A month later the file had more than doubled, to 955,000 characters. [a-fact-for-each-change, asked-whether-anybody-needs-it]
 
-**Cleaning.** In September four clean-ups moved outdated text into a history file, and the file was soon full again each time [clean-ups-by-what-is-old]. The growth was new and true, and a clean-up of old text does not touch that [clean-ups-by-what-is-old]. In October a great cut went from 302K to 90K, and readers decided as well as before [the-great-cut-of-october]. Six weeks later the file had 427K [the-great-cut-of-october].
+## What we tried
 
-**A limit where facts come in.** On 2 October the batch's instruction asked for a few hundred bytes for each fact [a-few-hundred-bytes-each]. A rung then added 1.5K, where it had added some 5K before [a-few-hundred-bytes-each]. Six days later a redesign dropped the limit, and nobody noticed [a-few-hundred-bytes-each].
+In September workers four times moved outdated text into a history file. Within days the batches had filled the file again with new facts, and these were not outdated. [clean-ups-by-what-is-old]
 
-**A workflow after each batch.** Since November the record landing puts right what a batch has made false [the-record-landing]. It took the place of your order to consolidate before each batch, although its design says that it does not do that job, and you were not told [the-record-landing]. Only 7 percent of the growth after 4 December came from the landing, but it cannot stop the rest, since those facts are in before it begins [the-record-landing].
+From 2 October the instruction asked the workers for a few hundred bytes for each fact. A piece of work then added some 1,500 characters to the file, where it had added 5,000. Six days later the batch's instructions were written anew. The new text still asked for "a few lines", but the number was gone, and the facts became longer again. You heard of this loss on 24 November. The number was not put back. You wrote that day that a long fact is no problem in itself, and later that a limit must be soft. [a-few-hundred-bytes-each, 20669c34-1651, 41d5414f-5012, 5713c0ea-260e]
 
-**A second cut.** On 24 November the coordinator put five groups of shortened facts into the file before you had judged the sample [a-cut-without-a-yes]. You refused the cut, and it was undone [a-cut-without-a-yes].
+In October workers shortened the whole file, from 302,000 to 90,000 characters. In a test, readers decided as well as before. But many facts could be understood only by somebody who knew the talk. So they were written anew and became longer, which you accepted. The batches also brought new facts. Six weeks later the file had 427,000 characters. [the-great-cut-of-october, entries-that-read-alone]
 
-**A question of need.** In December it came out that each rung had been asked to hand in a fact, and that not one of 288 pieces of work had handed in nothing [a-fact-for-each-change]. Since 25 December a worker may write "none", and the writer of the batch's record asks whether anybody needs the fact [asked-whether-anybody-needs-it]. In batch 46 the writer still refused only one of 15 drafts, but the workers had begun before the new text [asked-whether-anybody-needs-it].
+You wanted a workflow that repeats after each batch what had worked in October. So in November the record landing was built. It corrects what a batch has made false in our files, but it does not make FACTS smaller. Still the coordinator put it in the place of your order to clean FACTS before each batch. You learned this on 24 November. [the-record-landing, 3f9b2a73-f8b6]
+
+On that day the coordinator had the file shortened again, and put five of twelve parts into it before you had judged the sample. You refused them, and the old text was restored. Too much meaning was lost. Some facts had been cut because the workers' skill says the same, but the skill is written from the facts. [a-cut-without-a-yes, 2eb68b05-8293, 41d5414f-5012]
+
+On 25 December your questions led back to the instruction of September, and it was changed. A worker who found out nothing now writes "none". Another worker enters the facts. This worker asks whether somebody would go wrong without the fact, and asks again when the gap is closed. In batch 46 six old facts left the file, and only one of 15 new ones was refused. But the workers of that batch had begun with the old instruction. The next batch will be the first to start with the new one. [asked-whether-anybody-needs-it]
 
 ## How a fact reaches the one who needs it
 
-**The workers.** Since 27 September a script prints for each worker the facts that its briefing names, and the workers do read them [facts-by-name-in-the-briefing]. But on 8 October the facts fell off the list that tells the planner what belongs in a briefing [facts-by-name-in-the-briefing]. You learned it eleven weeks later [facts-by-name-in-the-briefing].
+In September workers took wrong decisions, although our files held the right answer. You proposed a briefing. The planner, who prepares a batch, lists for each worker the facts, decisions and gaps to read. [facts-by-name-in-the-briefing]
 
-**The coordinator.** From 20 October it often started without the record and was to search it instead [searching-in-place-of-reading]. Without the record read whole you had to correct it more often on things that a look would have shown: 19 times in 398 messages, against 2 in 202 [searching-in-place-of-reading]. Since December each start reads the first sentence of every fact, and whole those facts that your decisions cite [first-sentences-as-an-index].
+When the batch's instructions were written anew on 8 October, the planner was no longer told to list facts. Only facts about our test tools were meant to go. A worker had got 7 to 13 facts, and now got 0 to 4. You learned this on 25 December, and that night the instruction was mended. [facts-by-name-in-the-briefing, 8debdaa8-109a, 075240c7-4ad9]
 
-**The planners.** The first sentences were meant for planning too, but none of the last ten planners had been given them [first-sentences-as-an-index]. Since 26 December the planner's own file begins with reading the record, and no planner has worked by it yet [asked-whether-anybody-needs-it].
+From 20 October the coordinator often started without reading FACTS. It was to search the file instead, but often did not. In 398 messages you had to correct it 19 times on things that a look would have shown. When it had read FACTS and your decisions, it was 2 times in 202. Since December it reads the first sentence of every fact at each start. [searching-in-place-of-reading, first-sentences-as-an-index]
 
-## Where the process leaks
+## How orders got lost
 
-1. **Between an old instruction and its new wording.** The limit, the facts in the briefing, the order to consolidate, and the sentence that said when to run the clarity workflow were all lost in this way [a-rewriting-held-against-the-orders]. Whoever rewrote compared the new text with the old one, and not with what you had ordered [a-rewriting-held-against-the-orders].
-2. **Between knowing a cause and mending it.** On 24 November the coordinator named the instruction that makes every rung hand in a fact, and left it for a month [a-fact-for-each-change].
-3. **Between a remedy and a look at what it did.** Nobody noticed that the limit was gone, and for eleven weeks you did not learn that the facts had left the briefings [a-few-hundred-bytes-each, facts-by-name-in-the-briefing]. A count at each batch would probably have shown both. That is an inference and stands in no step.
-4. **Between a tool and its moment.** The clarity workflow existed, and on 25 December you had to send the coordinator to look for it [entries-that-read-alone].
-5. **Between the sentence and its source.** False sentences passed through the clean-ups, and one of them had a batch started anew [clean-ups-by-what-is-old]. In December 11 of 16 facts that the landing had rewritten still held a misleading sentence [the-record-landing].
+Since October we have the clarity workflow. It compares each sentence of a fact with its source and corrects it. On 5 November the coordinator's skill was written anew, without the sentence that says when to run this workflow. The coordinator forgot the workflow until 25 December, when you sent it to search. Then the workflow found misleading sentences in 11 of 16 facts. [entries-that-read-alone, sources-read-again]
 
-Of the thirteen steps in the arc, five did not start from what was known by then, although it stood on file or had been said [clean-ups-by-what-is-old, the-great-cut-of-october, entries-that-read-alone, a-cut-without-a-yes, asked-whether-anybody-needs-it]. So the understanding was there, and the search for it was paid twice.
+The length of a fact and the facts in the briefing were lost in the same way. Whoever wrote the instruction anew did not compare it with your orders. [a-rewriting-held-against-the-orders]
 
-## What one should do, as far as it is known
+## What we should do
 
-**Sure enough to build on**
+- Before a new instruction replaces an old one, a second reader compares it with your orders. [a-rewriting-held-against-the-orders]
+- What the coordinator has to read is a fixed step of its start. It seldom follows a rule to look something up. [a-step-and-not-a-rule]
+- Each fact keeps its number, and only one script writes the file, so every reference still leads to its fact. [numbers-instead-of-copies]
+- A claim that comes only from reading the code is first tested by a small program. [a-run-before-it-counts]
+- We do not clean the whole file again while so many new facts come in. [a-clean-up-does-not-last]
 
-- Put the effort where facts come in and where they leave. To clean the whole file again only buys some weeks [a-clean-up-does-not-last].
-- Name each fact by its number on the worker's list. It is then read, but it isn't always heeded [a-fact-given-by-number].
-- Put what has to be read into a fixed step. A rule to look something up is mostly not followed [a-step-and-not-a-rule].
-- Keep the numbers and the one tool that writes [numbers-instead-of-copies].
-- Before new instructions replace the old ones, have somebody hold them against your marked orders [a-rewriting-held-against-the-orders].
-- Have the smallest program run for a claim that comes only from reading the code [a-run-before-it-counts].
-- Hold new facts against their sources, as the clarity workflow does. It finds misleading sentences, makes nothing shorter, and costs 110K to 300K tokens a fact [sources-read-again].
+## Three questions for you
 
-**Not to be done again**
-
-- Don't cut a fact because the workers' skill says the same, since the skill is written from the facts [a-cut-because-the-skill-says-it].
-- Don't bring back a limit of length without your word. It did make facts shorter, but you have refused it since [a-limit-of-length-since-refused].
-- Don't expect the landing to keep the file small [the-landing-as-a-brake].
-
-**To be looked at with the next batch**
-
-- Does the record's writer refuse more, now that workers may write "none" [the-question-of-need]?
-- Do planners put more facts on their lists [the-question-of-need]?
-
-## What waits for you
-
-The arc's last part names three things that only you can settle:
-
-1. Which start is the rule: the long one in the skill, or the short one that you asked for on 29 December?
-2. What keeps a fact in the file, since your words of November and December differ?
-3. Do facts about the Java machine alone belong there?
+1. **How shall the coordinator start after a compaction?** Its skill orders a long start: your decisions whole, the facts under them whole, and the first sentence of every other fact. On 29 and 31 December you ordered a short one: only the titles of the decisions and the first sentences of the facts. It saves some 85,000 tokens. But the coordinator may act against a decision if it knows only the title. Shall the short start become the rule? [a9765526-469f, 5c378e72-43fd, fa93023f-6476]
+2. **When may a fact leave the file?** In November you said that facts record what a model would not expect. By that, the fact that whole arrays print could go. In December you said that surprise is the measure only for a chapter of the workers' skill. So it could stay. Today a fact leaves when its gap is closed and nobody would go wrong without it. The coordinator chose this. Do you agree? [2eb68b05-8293, 93b84af5-eac7, 97044892-6ca5]
+3. **Do facts that are only about Java belong in FACTS?** One says how a coming Java version lays out arrays in memory. That holds for every Java program, but we need it to make microGPT fast. In FACTS the planner sees it. Otherwise it stands only in a report. [da25b3bb-219c]
