@@ -1,0 +1,9 @@
+(* The same with the varargs declaration alone: not found between two operands (open). *)
+component Mi
+export Executable
+opr BUZ(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+run(): () = do
+  s: String = "s"
+  println((s BUZ 3))
+end
+end

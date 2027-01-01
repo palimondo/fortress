@@ -1,0 +1,31 @@
+(* Type assumptions beside varargs methods. *)
+component As
+export Executable
+trait Takes
+  k(x: Any, ys: ZZ32...): String = "T Any, ZZ32... " || |ys|
+  m(x: Any): String = "T Any"
+  n(x: Any, ys: ZZ32...): String = "T Any, ZZ32... " || |ys|
+  n(x: String, ys: ZZ32...): String = "T String, ZZ32... " || |ys|
+  n(x: (String, Any), ys: Boolean...): String = "T (String, Any), Boolean... " || |ys|
+end
+object O extends Takes
+  k(x: Any, ys: ZZ32...): String = "O Any, ZZ32... " || |ys|
+  m(x: Any, ys: ZZ32...): String = "O Any, ZZ32... " || |ys|
+end
+k(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+run(): () = do
+  s: String = "s"
+  b: Boolean = true
+  q: Object = 3
+  v: () = ()
+  p: Any = (s, q)
+  r: Any = (s, b)
+  t: Takes = O
+  println((O asif Takes).k(s, q) ", " (O asif Takes).k(s, b) ", " (O asif Takes).k(p) ", " (O asif Takes).k() ", " (O asif Takes).k(v))
+  println((O asif Takes).m(s, q) ", " (O asif Takes).m(s, b) ", " (O asif Takes).m(p) ", " (O asif Takes).m())
+  println(t.m(s, q) ", " t.m(s, b) ", " t.m(p) ", " t.m())
+  println(O.k((s asif Any), (q asif Object)) ", " k((s asif Any), (q asif Object)) ", " k((s asif String), (4 asif ZZ32)))
+  println(t.n(s, q) ", " t.n(s, b) ", " t.n(p) ", " t.n(r) ", " t.n(b, q))
+  println((O asif Takes).n(s, 3))
+end
+end

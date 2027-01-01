@@ -1,0 +1,24 @@
+(* An operator, and a name, that a trait declares with a varargs parameter and with two (finding 8). *)
+component Mf
+export Executable
+trait V extends Object
+  foo(self, ys: ZZ32...): String = "V self, ZZ32... " || |ys|
+  foo(self, b: Any): String = "V self, Any"
+  opr FO(self, b: ZZ32): String = "V self, ZZ32"
+  opr FO(self, b: Any): String = "V self, Any"
+  opr FE(self, ys: ZZ32...): String = "V self, ZZ32... " || |ys|
+  opr FE(self, b: Any): String = "V self, Any"
+end
+object W extends V
+  foo(self, ys: ZZ32...): String = "W self, ZZ32... " || |ys|
+  opr FO(self, b: ZZ32): String = "W self, ZZ32"
+end
+run(): () = do
+  s: String = "s"
+  n: Any = 3
+  v: V = W
+  println("1 " foo(v, 3) ", " foo(v, s) ", " foo(v, n) ", " foo(W, 3))
+  println("2 " (v FO 3) ", " (v FO s) ", " (v FO n) ", " (W FO 3))
+  println("4 " (v FE 3) ", " (v FE s) ", " (v FE n) ", " (W FE 3))
+end
+end

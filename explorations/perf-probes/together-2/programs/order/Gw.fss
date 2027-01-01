@@ -1,0 +1,29 @@
+(* A generic varargs method, inherited, own and overloaded, where it takes its values as one tuple (finding 3). *)
+component Gw
+export Executable
+trait H
+  m(x: Any): String = "H Any"
+  k(x: Any): String = "H Any"
+end
+object O extends H
+  m[\T\](x: T, ys: ZZ32...): String = "O T, ZZ32... " || |ys|
+  k(x: Any, ys: ZZ32...): String = "O Any, ZZ32... " || |ys|
+  j[\T\](x: T, ys: ZZ32...): String = "T, ZZ32... " || |ys|
+  j(a: String, b: String): String = "String, String"
+end
+f[\T\](x: T, ys: ZZ32...): String = "T, ZZ32... " || |ys|
+f(a: String, b: String): String = "String, String"
+run(): () = do
+  h: H = O
+  p: Any = ("a", "b")
+  q: Any = ("a", 3)
+  v: Any = ()
+  w: Any = (3, "b")
+  a: Any = "a"
+  println(h.k("a", "b") ", " h.k(p) ", " h.k(q) ", " h.k(v) ", " h.k(a))
+  println(h.m("a", "b") ", " h.m(p) ", " h.m(q) ", " h.m(v) ", " h.m(a))
+  println(O.m("a", "b") ", " O.m(p) ", " O.m(q) ", " O.m(v) ", " O.m(a))
+  println(f("a", "b") ", " f(p) ", " f(q) ", " f(v) ", " f(a) ", " f(w))
+  println(O.j("a", "b") ", " O.j(p) ", " O.j(q) ", " O.j(v) ", " O.j(a) ", " O.j(w))
+end
+end

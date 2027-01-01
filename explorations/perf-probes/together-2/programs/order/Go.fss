@@ -1,0 +1,14 @@
+(* Two inherited generic methods of one and of two parameters, at a pair (open). *)
+component Go
+export Executable
+object Red end
+trait H
+  k[\T\](x: T): String = "T"
+  k[\T extends Red\](x: T, y: ZZ32): String = "T, ZZ32"
+end
+object O extends H end
+run(): () = do
+  p: (ZZ32, String) = (3, "a")
+  println(O.k(p))
+end
+end

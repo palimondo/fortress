@@ -1,0 +1,9 @@
+(* The declarations that Oa imports. *)
+component Pa
+export Pa
+f(x: (Any, String), ys: Boolean...): String = "(Any, String), Boolean... " || |ys|
+g(x: (Any, String)): String = "(Any, String)"
+h(x: String, ys: Boolean...): String = "String, Boolean... " || |ys|
+k(x: Any, y: String): String = "Any, String"
+m(x: (Any, String), ys: Boolean...): String = "(Any, String), Boolean... " || |ys|
+end

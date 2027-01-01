@@ -1,0 +1,23 @@
+(* A conditional varargs method beside an unconditional one of two parameters, at instances where the clause holds and where it fails; a local function. *)
+component Ml
+export Executable
+trait C[\E\]
+  m(x: Any, ys: ZZ32...): String where { E extends Object } = "C Any, ZZ32... " || |ys|
+  m(a: Any, b: Any): String = "C Any, Any"
+end
+object D[\E\](e: E) extends C[\E\]
+  k(x: Any, ys: ZZ32...): String where { E extends Object } = "D Any, ZZ32... " || |ys|
+  k(a: Any, b: Any): String = "D Any, Any"
+end
+run(): () = do
+  s: String = "s"
+  p: Any = (s, 3)
+  c: C[\String\] = D[\String\](s)
+  e: C[\Any\] = D[\Any\](s)
+  println(c.m(p) ", " c.m(s, 3) ", " c.m(s, s) ", " c.m(s) ", " c.m((s, s, s)))
+  println(D[\Any\](s).k(s, 3) ", " e.m(s, 3) ", " e.m(s, s))
+  lf(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys| || s
+  a: Any = ()
+  println("5 " lf(p) ", " lf(s, s) ", " lf(s, 3) ", " lf(s, p) ", " lf() ", " lf(a))
+end
+end

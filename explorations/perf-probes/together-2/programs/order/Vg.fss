@@ -1,0 +1,39 @@
+(* The () handed over as it is, and an expression that the checker reads twice (finding 9). *)
+component Vg
+export Executable
+object Red end
+k(x: Any, ys: ZZ32...): String = shown(x) " " || |ys|
+shown(x: Any): String = "one"
+shown(x: (Any, Any)): String = "pair"
+shown(x: ()): String = "void"
+trait T
+  m(x: Any, ys: ZZ32...): String = "m " shown(x) " " || |ys|
+  j(self, x: Any, ys: ZZ32...): String = "j " shown(x) " " || |ys|
+end
+object O extends T end
+run(): () = do
+  n: ZZ32 = 3
+  p: (ZZ32, String) = (n, "a")
+  q: (ZZ32, ZZ32) = (n, n)
+  v: () = ()
+  a: Any = ()
+  println(k(p))
+  println("x " (k(p)))
+  println(k(q))
+  println("x " (k(q)))
+  println(k(v))
+  println("x " (k(v)))
+  println(k(a))
+  println("x " (k(a)))
+  println(O.m())
+  println("x " (O.m()))
+  println("x " (O.m(p)))
+  println("x " (O.m(q)))
+  println("x " (O.m(n, "a")))
+  println("x " (O.m(n, n)))
+  println(j(O, p))
+  println("x " (j(O, p)))
+  println("x " (j(O, ())))
+  println("x " (k(n, n)))
+end
+end
