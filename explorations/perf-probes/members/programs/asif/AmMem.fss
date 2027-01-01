@@ -1,0 +1,47 @@
+(* A member under a clause, an entry under a clause, a method that answers (), two result types, and a condition through a conditional entry (R-774: walk says "mine mid" first). *)
+component AmMem
+export Executable
+
+trait Shown end
+trait Heavy end
+object Word extends Shown end
+object Stone extends Heavy end
+object Anvil extends { Shown, Heavy } end
+object Plain end
+trait Sized[\T\]
+  size(): String = "sized"
+  noted(): () = println("sized noted")
+  num(): Any = 1
+end
+trait Mid[\T\] extends Sized[\T\]
+  size(): String = "mid"
+end
+trait Bag[\T\] extends { Sized[\T\], Mid[\T\] where { T extends Heavy } }
+  size(): String where { T extends Shown } = "bag"
+  noted(): () where { T extends Shown } = println("bag noted")
+  num(): String where { T extends Shown } = "two"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  size(): String = "mine " || (self asif Bag[\T\]).size()
+  noted(): () = (self asif Bag[\T\]).noted()
+  num(): String = "seven"
+end
+object Nest[\T\](x: T) extends { Shown where { T extends Heavy } } end
+object Deep[\T\]() extends Bag[\Nest[\T\]\]
+  size(): String = "deep " || (self asif Bag[\Nest[\T\]\]).size()
+end
+num[\T\](b: Bag[\T\]): Any = (b asif Bag[\T\]).num()
+text(a: Any): String = typecase a of
+    String => "string"
+    else => "other"
+  end
+
+run(): () = do
+  println(Mine[\Plain\](Plain).size() || ", " || Mine[\Word\](Word).size() || ", " || Mine[\Stone\](Stone).size() || ", " || Mine[\Anvil\](Anvil).size())
+  Mine[\Plain\](Plain).noted()
+  Mine[\Word\](Word).noted()
+  println(text(num(Mine[\Plain\](Plain))))
+  println(text(num(Mine[\Word\](Word))))
+  println(Deep[\Stone\]().size() || ", " || Deep[\Plain\]().size())
+end
+end
