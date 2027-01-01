@@ -72,11 +72,15 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   }
 
   /**
-   * Whether a dispatch among f and g tries f before g: f is the more specific at some number of
-   * values that both take, or, where neither is at any, the two take the same values at one and
-   * f takes fewer numbers of values, as a declaration beside the expansion of one with a varargs
-   * parameter (overloading.tex, sections "Applicability for Functionals with Varargs and Keyword
-   * Parameters" and "Overloading Resolution").
+   * Whether a dispatch among f and g tries f before g, each as it takes the values one by one: f
+   * is the more specific at some number of values that both take, or, where neither is at any, the
+   * two take the same values at one and f takes fewer numbers of values, as a declaration beside
+   * the expansion of one with a varargs parameter (overloading.tex, sections "Applicability for
+   * Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). Where the two
+   * have no order so at any number of values, f is before g too if it is the more specific there
+   * as it takes them as one tuple: its turn for that one comes after its first. The other way
+   * round is no order of the two, since g's turn for one tuple is after f's first wherever g
+   * stands (beforeTogether), and among three it could close a circle.
    */
   def before(f: Functional, g: Functional): Boolean = {
     val fa = makeArrowFromFunctional(f, true).get
@@ -88,23 +92,56 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     val (f, g) = (Signature.of(fa), Signature.of(ga))
     if (f.varargs.isEmpty && g.varargs.isEmpty) lteq(fa, ga)
     else {
-      def at(a: ArrowType, s: Signature, n: Int) =
-        s.readings(n).headOption.map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
-                                                        a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
-      val answers = (0 to (f.plain.size max g.plain.size) + 1).toList.flatMap(n =>
-        for (x <- at(fa, f, n); y <- at(ga, g, n)) yield (lteq(x, y), lteq(y, x)))
-      if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
+      val answers = numbers(f, g).flatMap { n =>
+        val pairs = for (x <- at(fa, f, n, false).iterator; y <- at(ga, g, n, false).iterator) yield (lteq(x, y), lteq(y, x))
+        pairs.find(a => a._1 || a._2)
+      }
+      if (answers.isEmpty) f.takesTogether && moreSpecific(fa, f, true, ga, g, false)
+      else if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
       else answers.contains((true, true)) &&
         (f.varargs.isEmpty || g.varargs.isDefined && f.plain.size > g.plain.size)
     }
   }
 
+  /* The numbers of values at which two declarations, one with a varargs parameter, can differ in their order. */
+  private def numbers(f: Signature, g: Signature): List[Int] =
+    (0 to List(f, g).flatMap(s => s.plain.size :: Signature.expansionToOne(s.domain).map(Signature.valuesOf(_)).toList).max + 1).toList
+
+  /* The declaration's arrows for n values at its turn in a dispatch: one with a varargs parameter has a turn of its own for all of them as one tuple. */
+  private def at(a: ArrowType, s: Signature, n: Int, together: Boolean): List[ArrowType] =
+    s.readings(n).filter(r => s.varargs.isEmpty || r.whole == together).
+      map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
+                             a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
+
+  /* Whether f is the more specific at some number of values, each at one of its turns. */
+  private def moreSpecific(fa: ArrowType, f: Signature, fTogether: Boolean, ga: ArrowType, g: Signature, gTogether: Boolean): Boolean =
+    numbers(f, g).exists(n => at(ga, g, n, gTogether).exists(y =>
+      at(fa, f, n, fTogether).exists(x => lteq(x, y) && !lteq(y, x))))
+
+  /**
+   * Whether a dispatch tries f before g as g takes all the values as one tuple
+   * (Signature.takesTogether): f is the more specific there at some number of values, as it takes
+   * them one by one, or, where together holds, all as one tuple too. So g can come both before f
+   * and after it: (x: Any, ys: ZZ32...) before (a: Any, b: Any) at a string and a ZZ32, and after
+   * it at two strings.
+   */
+  def beforeTogether(f: Functional, together: Boolean, g: Functional): Boolean =
+    beforeTogether(makeArrowFromFunctional(f, true).get, together, makeArrowFromFunctional(g, true).get)
+
+  private def beforeTogether(fa: ArrowType, together: Boolean, ga: ArrowType): Boolean = {
+    val (f, g) = (Signature.of(fa), Signature.of(ga))
+    g.takesTogether && moreSpecific(fa, f, together, ga, g, true)
+  }
+
+  /** Whether a call that g takes can run f in its place: f comes before g in some way in which g takes values. */
+  def replaces(fa: ArrowType, ga: ArrowType): Boolean = before(fa, ga) || beforeTogether(fa, false, ga)
+
   /** The same of two methods, by the types that declare them and by what each takes beside its receiver, a type schema. */
-  def before(fSelf: Type, fd: Type, gSelf: Type, gd: Type): Boolean = {
+  def replaces(fSelf: Type, fd: Type, gSelf: Type, gd: Type): Boolean = {
     def arrow(self: Type, d: Type) =
       makeArrowType(NU.getSpan(d), false, clearStaticParams(d), ANY, makeEffect(NU.getSpan(d)),
                     toJavaList(getStaticParams(d)), none[WhereClause], some(SMethodInfo(self, -1)))
-    before(arrow(fSelf, fd), arrow(gSelf, gd))
+    replaces(arrow(fSelf, fd), arrow(gSelf, gd))
   }
 
   // An answer below a domain without static parameters needs no inference, so it is asked first.

@@ -945,6 +945,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	signatures = sig :: signatures
                            }
                            var index = 1
+                           // the pairs of signatures that the Return Type Rule refuses
+                           var refusedByReturnType = List[((ArrowType,Option[Int],Option[JavaFunctional]), (ArrowType,Option[Int],Option[JavaFunctional]))]()
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
                                        val (f1, s1, thirds, returnAtOne) =
@@ -976,6 +978,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                } 
                                            }
                                        }*/
+                                       val before = errors
                                        if (! a1 ) {
                                 	      invalidOverloadingError(containingKindAndName, name, first._1, second._1)
                                        } else if (lowerByReceiver(first._1, second._1, oracle)) {
@@ -986,6 +989,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	      returnTypeCheck(name, fr, sr, oracle)
                                 	      returnTypeCheck(name, sr, fr, oracle)
                                        } 
+                                       if (a1 && !(errors eq before)) refusedByReturnType = (first, second) :: refusedByReturnType
                                }
                                  )
                                  index += 1
@@ -1014,34 +1018,64 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                              else if (!validOverloading(va, pa, signatures, isMethod, oracle))
                                invalidOverloadingError(containingKindAndName, name, va._1, pa._1)
                              // where the signatures are ordered, as a varargs type Any holds a tuple,
-                             // the loop above checked their return types
-                             else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
+                             // the loop above reported the pair
+                             else if (!refusedByReturnType.contains((v, p)) ||
+                                      !oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
                                val (fa, ga) = if (lower) (declaredArrows.get(va._1), declaredArrows.get(pa._1)) else (va, pa)
                                returnTypeCheck(name, fa, ga, oracle)
                                returnTypeCheck(name, ga, fa, oracle)
                              }
                            }
-                           // A dotted method whose one parameter takes a call's arguments as one
+                           // A declaration whose one parameter takes a call's arguments as one
                            // tuple (takesOneTuple) meets a varargs one at every number of arguments
                            // that the varargs one takes, so the pair is read at each of those numbers
                            // but one, which the loop above reads, its expansion there as one tuple
                            // (atOneParameter). The first number that refuses the pair reports it.
-                           if (isMethod)
-                             for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
-                                  da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
-                                  (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
-                                  if p._2.isEmpty && takesOneTuple(p))
-                               (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
-                                 val before = errors
-                                 val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
+                           for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
+                                da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
+                                (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
+                                if p._2.isEmpty && takesOneTuple(p, isMethod))
+                             (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
+                               val before = errors
+                               val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
+                               if (!validOverloading(f1, s1, thirds, isMethod, oracle))
+                                 invalidOverloadingError(containingKindAndName, name, va._1, p._1)
+                               else if (returnAtOne || !isMethod) {
+                                 returnTypeCheck(name, f1, s1, oracle)
+                                 returnTypeCheck(name, s1, f1, oracle)
+                               }
+                               !(errors eq before)
+                             })
+                           // A varargs declaration's expansion to one parameter takes a call's
+                           // arguments as one tuple too (ofOneTuple), so it is read beside each other
+                           // declaration at each number of arguments but one, which is read above.
+                           // Where the varargs one has the other's parameters at that number, its
+                           // receiver makes it the more specific there, and no call is left to the two.
+                           for (v <- signatures; w <- ofOneTuple(v, isMethod); p <- signatures; if !(p eq v)) {
+                             val single = if (isMethod) 2 else 1
+                             val dv = varargsArity(v, isMethod)
+                             val dp = varargsArity(p, isMethod)
+                             val others = if (dp > 0) (dp - 1 to past).toList.flatMap(readAt(p, dp, _)) else List(p)
+                             def inPlaceOf(va: ArrowType, pa: ArrowType) = isMethod &&
+                               (oracle.lteq(va, pa) || lowerByReceiver(va, pa, oracle)) &&
+                               oracle.lteq(withoutSelf(pa, 0), withoutSelf(va, 0))
+                             others.filter(pa => { val n = arityOf(pa._1)
+                                                   n != single && !(n >= dv - 1 && readAt(v, dv, n).exists(va => inPlaceOf(va._1, pa._1))) }).exists(pa => {
+                               val before = errors
+                               if (oracle.equiv(w._1, pa._1))
+                                 duplicateError(name, w._1, w._2, pa._1, pa._2, isMethod)
+                               else {
+                                 val (f1, s1, thirds, _) = atOneParameter(w, pa, signatures, isMethod)
                                  if (!validOverloading(f1, s1, thirds, isMethod, oracle))
-                                   invalidOverloadingError(containingKindAndName, name, va._1, p._1)
-                                 else if (returnAtOne) {
+                                   invalidOverloadingError(containingKindAndName, name, w._1, pa._1)
+                                 else {
                                    returnTypeCheck(name, f1, s1, oracle)
                                    returnTypeCheck(name, s1, f1, oracle)
                                  }
-                                 !(errors eq before)
-                               })
+                               }
+                               !(errors eq before)
+                             })
+                           }
     }
 
     /* The number of elements of a signature's domain: of a tuple, its elements; of any other
@@ -1066,15 +1100,40 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         (a, s._2, s._3)
       }
 
+    /* A varargs declaration at its expansion to one parameter, which takes the arguments of a
+     * call as one tuple where that parameter's type holds it; none for a functional method, which
+     * takes self beside the parameter, and none where the signature is that expansion. */
+    private def ofOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional]), isMethod: Boolean)
+                          : Option[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+      val d = varargsArity(s, isMethod)
+      def one(a: ArrowType): Option[ArrowType] = ((a.getDomain, isMethod) match {
+        case (STupleType(_, es, None, Nil), false) if d == 2 && es.size == d => Some(es.head).filter(Signature.canHoldTuple(_))
+        case (STupleType(info, receiver :: t :: rest, None, Nil), true) if d == rest.size + 2 && rest.size < 2 && Signature.canHoldTuple(t) =>
+          Some(STupleType(info, t match {
+            case STupleType(_, es, None, Nil) if !es.isEmpty => receiver :: es
+            case _ => List(receiver, t) }, None, Nil))
+        case _ => None
+      }).map(t => NF.makeArrowType(NU.getSpan(a), t, a.getRange, a.getInfo.getStaticParams))
+      if (d == 0 || s._2.isDefined) None
+      else one(s._1).map(a => {
+        val e = exclusionArrows.get(s._1)
+        if (e != null) one(e).foreach(exclusionArrows.put(a, _))
+        val r = declaredArrows.get(s._1)
+        if (r != null) one(r._1).foreach(x => declaredArrows.put(a, (x, r._2, r._3)))
+        (a, s._2, s._3)
+      })
+    }
+
     /* The declarations of a set as the Meet Rule offers them for a pair of n arguments: each
-     * signature, and each varargs declaration's expansion at n, where its signature has another
-     * number of elements. */
+     * signature, and each varargs declaration's expansions at n, one by one, where its signature
+     * has another number of elements, and to one parameter that is a tuple of n (ofOneTuple). */
     private def declarationsAt(signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
                                n: Int, isMethod: Boolean)
                               : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
       signatures ++ signatures.flatMap(s => {
         val k = varargsArity(s, isMethod)
-        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None })
+        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None }) ++
+      signatures.flatMap(ofOneTuple(_, isMethod)).filter(s => arityOf(s._1) == n)
 
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
                                at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
@@ -1145,8 +1204,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * and they are judged as the type parameter beside any other one parameter type. A bound
      * that admits no such tuple excludes it, as the count did. A dotted method whose one
      * parameter has the type Any, which holds every tuple and (), takes every call of the other
-     * too, so that pair is read so as well (overloading.tex, "Applicability to Dotted Method
-     * Calls"; advanced/overloading.tex, "Subtype Rule"); since Any names no type parameter, the
+     * too, as one of the library's type Index takes a pair, so that pair is read so as well
+     * (overloading.tex, "Applicability to Dotted Method Calls"; advanced/overloading.tex,
+     * "Subtype Rule"); since these name no type parameter, the
      * Return Type Rule reads it as answered here too, which the fourth element says, where
      * beside a type parameter's type it reads the written pair. The third element is what the
      * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
@@ -1161,9 +1221,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  (ArrowType,Option[Int],Option[JavaFunctional]),
                                  List[(ArrowType,Option[Int],Option[JavaFunctional])],
                                  Boolean) = {
-      def loneAny(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
-        case STupleType(_, List(_, _: AnyType), None, Nil) => true
-        case _ => false
+      def named(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
+        case STupleType(_, List(_, _: VarType), None, Nil) => false
+        case _ => true
       }
       def grouped(a: ArrowType): Option[ArrowType] = a.getDomain match {
         case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
@@ -1188,17 +1248,21 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         if (grouped(other._1).isEmpty) signatures
         else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
       if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+      else if (takesOneTuple(first, isMethod)) (first, atOne(second), thirdsFor(second), named(first))
+      else if (takesOneTuple(second, isMethod)) (atOne(first), second, thirdsFor(first), named(second))
       else (first, second, signatures, false)
     }
 
-    /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
-     * a type parameter or Any, may be or holds the tuple that a dotted call passes. */
-    private def takesOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional])): Boolean = s._1.getDomain match {
-      case STupleType(_, List(_, _: VarType), None, Nil) => true
-      case STupleType(_, List(_, _: AnyType), None, Nil) => true
-      case _ => false
+    /* A declaration whose one parameter's type may be or holds the tuple that a call passes, as
+     * a type parameter, Any or the library's Index does, and which is no tuple type, whose
+     * elements are parameters; a dotted method has its receiver first in its domain. */
+    private def takesOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional]), isMethod: Boolean): Boolean = {
+      def holds(t: Type) = !t.isInstanceOf[TupleType] && Signature.canHoldTuple(t)
+      (s._1.getDomain, isMethod) match {
+        case (t, false) => holds(t)
+        case (STupleType(_, List(_, t), None, Nil), true) => holds(t)
+        case _ => false
+      }
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,

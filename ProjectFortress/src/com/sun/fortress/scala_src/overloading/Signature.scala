@@ -105,6 +105,24 @@ final class Signature private (val staticParams: List[StaticParam],
   }
 
   /**
+   * Whether it has a varargs parameter and takes, at its expansion to one parameter, values as
+   * one tuple that it does not take one by one: (x: Any, ys: ZZ32...) two strings,
+   * (x: Any, ys: Any...) the (), which is no value, and (xs: (String, ZZ32)...) a string and a
+   * number, but (xs: Any...) none.
+   */
+  def takesTogether: Boolean = {
+    def bounds(t: Type) = t match {
+      case v: VarType => staticParams.find(_.getName.getText == v.getName.getText) match {
+        case Some(p) => toListFromImmutable(p.getExtendsClause)
+        case None => List(v)
+      }
+      case _ => List(t)
+    }
+    varargs.isDefined && Signature.expansionToOne(domain).exists(t =>
+      bounds(t).forall(Signature.canHoldTuple(_)) && (plain.nonEmpty || !bounds(t).forall(_.isInstanceOf[AnyType])))
+  }
+
+  /**
    * The same declaration at static arguments, for some or all of its static parameters. Those
    * that are left are renamed apart from the names that the arguments mention. A bound of a
    * parameter that gets its argument is not kept; a condition is, with the arguments in it.
@@ -260,6 +278,20 @@ final class UnreadCondition(val node: Node) extends Condition {
 }
 
 object Signature {
+
+  /**
+   * How many values an argument of the type hands over: a tuple its elements, also where it is
+   * held as one value or is one of several tuples of one size, and () none; else one, also where
+   * the value can be a tuple when it runs.
+   */
+  def valuesOf(t: Type): Int = t match {
+    case STupleType(_, es, None, _) => es.size
+    case SUnionType(_, es) => es.map(valuesOf).distinct match {
+      case List(n) => n
+      case _ => 1
+    }
+    case _ => 1
+  }
 
   /** The one type that a varargs declaration takes at its expansion to one parameter; none where it has none. */
   def expansionToOne(domain: Type): Option[Type] = domain match {

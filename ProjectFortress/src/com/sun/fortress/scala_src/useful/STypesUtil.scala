@@ -460,6 +460,22 @@ object STypesUtil {
     if (ignoreLifted) params.exists(!_.isLifted) else !params.isEmpty
   }
 
+  /** Whether a declaration of the arrow has a varargs parameter. */
+  def hasVarargs(a: ArrowType): Boolean = a.getDomain match {
+    case t: TupleType => t.getVarargs.isSome
+    case _ => false
+  }
+
+  /** The arrow with another domain. */
+  def withDomain(a: ArrowType, domain: Type): ArrowType = {
+    val SArrowType(info, _, range, effect, io, method) = a
+    SArrowType(info, domain, range, effect, io, method)
+  }
+
+  /** The arrow of a varargs declaration's expansion to one parameter; any other arrow as it is. */
+  def toOneParameter(a: ArrowType): ArrowType =
+    Signature.expansionToOne(a.getDomain).map(withDomain(a, _)).getOrElse(a)
+
   /**
    *  Get all the static parameters out of the given type.
    */
@@ -1515,10 +1531,6 @@ object STypesUtil {
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],
                           bestArrow: ArrowType)(implicit analyzer: TypeAnalyzer): List[Overloading] = {
-    def varargs(ty: ArrowType) = ty.getDomain match {
-      case t: TupleType => t.getVarargs.isSome
-      case _ => false
-    }
     // The place of self among a functional method's parameters; -1 for a dotted method.
     def selfPlace(ty: ArrowType) = toOption(ty.getMethodInfo).map(_.getSelfPosition)
     if (applicable.isEmpty || selfPlace(bestArrow) == Some(-1)) return applicable
@@ -1534,12 +1546,14 @@ object STypesUtil {
       val self = selfPlace(arrow)
       private val compared = scala.collection.mutable.Map[Visible, Boolean]()
       def atOrBelow(m: Visible): Boolean = compared.getOrElseUpdate(m,
-        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || varargs(a))) oracle.before(arrow, m.arrow)
+        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || hasVarargs(a))) oracle.replaces(arrow, m.arrow)
         else isSubtype(arrow.getDomain, m.arrow.getDomain))
       def mayMeet(ty: ArrowType) = {
         val sps = getStaticParams(arrow)
         val inScope = if (sps.isEmpty) analyzer else analyzer.extend(sps, getWhere(arrow))
-        !inScope.definitelyExcludes(arrow.getDomain, ty.getDomain)
+        // A varargs declaration can take the values one by one, and all of them as one tuple.
+        def ways(a: ArrowType) = if (hasVarargs(a)) List(a, toOneParameter(a)) else List(a)
+        ways(arrow).exists(a => ways(ty).exists(b => !inScope.definitelyExcludes(a.getDomain, b.getDomain)))
       }
       // The receiver's dispatch at this functional method's header runs d: a functional
       // method with self at the same place, without static parameters of its own.

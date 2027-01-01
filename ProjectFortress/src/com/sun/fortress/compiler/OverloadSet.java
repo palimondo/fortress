@@ -390,9 +390,11 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             new java.util.IdentityHashMap<TopSortItemImpl<TaggedFunctionName>, Integer>();
         for (int fi = 0; fi < pofuns.length; fi++) {
             TaggedFunctionName f = pofuns[fi].x;
+            boolean twoWays = Signature.of(f.tagF).get().takesTogether();
             int i = 1; // for self
             /* Count the number of functions in LSTSF that are more
-             * specific than or equal to f.
+             * specific than or equal to f, or come between f's two ways
+             * of taking the values.
              * Also record any more-specific-than relationship encountered.
              */
             for (int gi = 0; gi < pofuns.length; gi++) {
@@ -403,7 +405,8 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                             System.err.println(g.toString() + " is <= " + f.toString());
                         i++;
                         pofuns[gi].edgeTo(pofuns[fi]);
-                    }
+                    } else if (twoWays && canRunFor(f, g) && !fLessSpecThanG(g, f))
+                        i++;
                 }
             }
             atOrBelow.put(pofuns[fi], i);
@@ -441,9 +444,9 @@ members.get(0) + "\n" +
             int i = atOrBelow.get(item);
             if (computeSubsets) {
 
-                if (i > 1) {
-                    /* There's at least one function more specific than f. */
-                    if (i == lessSpecificThanSoFar.size()) {
+                if (i > 1 || Signature.of(f.tagF).get().takesTogether()) {
+                    /* There's at least one function more specific than f, or one can be where f takes all the values as one tuple. */
+                    if (i > 1 && i == lessSpecificThanSoFar.size()) {
                         /*
                          * If f is more specific than or equal to every member
                          * of LSTSF, then it is the principal member.
@@ -463,11 +466,12 @@ members.get(0) + "\n" +
                         subLSTSF.add(f);
                         for (TaggedFunctionName g : lessSpecificThanSoFar) {
                             if (!(f == g)) {
-                                if (fLessSpecThanG(f, g)) {
+                                if (canRunFor(f, g)) {
                                     subLSTSF.add(g);
                                 }
                             }
                         }
+                        if (subLSTSF.size() == 1) continue;
                         OverloadSet subset = makeSubset(subLSTSF, f, this);
                         subset.overloadSubsets = overloadSubsets;
                         subset.takeItsName();
@@ -548,6 +552,11 @@ members.get(0) + "\n" +
         boolean result =  oa.before(g.tagF, f.tagF);
 	//	System.err.println("Answer to: Is " + g + " more specific than " + f + "? " + result);
         return result;
+    }
+
+    /** Whether a call that f takes can run g in its place (OverloadingOracle.replaces). */
+    private boolean canRunFor(TaggedFunctionName f, TaggedFunctionName g) {
+        return fLessSpecThanG(f, g) || oa.beforeTogether(g.tagF, false, f.tagF);
     }
 
     @Override
@@ -1133,12 +1142,11 @@ members.get(0) + "\n" +
         ArmCalls calls = new ArmCalls(mv);
         List<Arm> arms = new ArrayList<Arm>();
         List<TaggedFunctionName> declarations = new ArrayList<TaggedFunctionName>(), functionsToCall = new ArrayList<TaggedFunctionName>();
-        for (TaggedFunctionName f : specificDispatchOrder) {
-            TaggedFunctionName run = getFunctionToCall(f);
-            if (calls.callsPrincipal && f.equals(principalMember)) continue;
-            for (Arm arm : calls.arms(run, f, dispatched)) {
+        for (Turn turn : calls.turns) {
+            TaggedFunctionName run = getFunctionToCall(turn.f);
+            for (Arm arm : calls.arms(run, turn, dispatched)) {
                 arms.add(arm);
-                declarations.add(f);
+                declarations.add(turn.f);
                 functionsToCall.add(run);
             }
         }
@@ -1160,6 +1168,17 @@ members.get(0) + "\n" +
         if (calls.callsPrincipal) calls.emitPrincipal();
     }
 
+    /* A member as a dispatch method tries it: as it takes the values one by one, or all as one tuple. */
+    private static final class Turn {
+        final TaggedFunctionName f;
+        final boolean together;
+
+        Turn(TaggedFunctionName f, boolean together) {
+            this.f = f;
+            this.together = together;
+        }
+    }
+
     /*
      * Writes the arms of this set's dispatch method: where it has the values of a call, how each
      * arm tests them, and how it hands them to its declaration.
@@ -1172,6 +1191,8 @@ members.get(0) + "\n" +
         private final List<Type> taken;
         /* The place of the principal member's varargs array among the count parameters; -1 where it has none. */
         final int array;
+        /* What it tries, in the order in which it does. */
+        final List<Turn> turns;
         /* Whether the first value, where a call gives no other, can be a tuple or (): it hands over its elements, and () none. */
         private final boolean oneIsMore;
         /* Whether the method ends with the call of that member, which takes what the method took. */
@@ -1200,9 +1221,50 @@ members.get(0) + "\n" +
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
+            turns = turns();
             boolean lists = array >= 0;
-            for (TaggedFunctionName f : specificDispatchOrder) lists |= !takesAsGiven(getFunctionToCall(f), f);
+            for (Turn turn : turns) lists |= turn.together || !takesAsGiven(getFunctionToCall(turn.f), turn.f);
             free = lists ? counter + 1 : first + count;
+        }
+
+        /*
+         * What this method tries, one after the other: each member, and one that can take all the
+         * values as one tuple as well once more for that, after those that are more specific than
+         * it is there.  The principal member takes each call.  Where this method calls it in the
+         * end with the values as they are, all as one tuple too, it has a turn only before others.
+         * What would come after it is left out.
+         */
+        private List<Turn> turns() {
+            List<Turn> turns = new ArrayList<Turn>();
+            List<TaggedFunctionName> order = Arrays.asList(specificDispatchOrder), waiting = new ArrayList<TaggedFunctionName>();
+            for (int i = 0; i < order.size(); i++) {
+                TaggedFunctionName f = order.get(i);
+                List<TaggedFunctionName> later = order.subList(i + 1, order.size());
+                boolean principal = f.equals(principalMember);
+                if (principal && callsPrincipal) {
+                    if (!later.isEmpty() || !waiting.isEmpty()) turns.add(new Turn(f, false));
+                } else {
+                    turns.add(new Turn(f, false));
+                    if (principal && later.isEmpty()) break;
+                    if (takesTogether(getFunctionToCall(f), f) && !(callsPrincipal && oa.beforeTogether(principalMember.tagF, true, f.tagF))) waiting.add(f);
+                }
+                for (TaggedFunctionName g = ready(waiting, later); g != null; g = ready(waiting, later)) {
+                    waiting.remove(g);
+                    turns.add(new Turn(g, true));
+                }
+            }
+            return turns;
+        }
+
+        /* The first of waiting, as it takes all the values as one tuple, that none of later and none of waiting precedes; null where there is none. */
+        private TaggedFunctionName ready(List<TaggedFunctionName> waiting, List<TaggedFunctionName> later) {
+            for (TaggedFunctionName g : waiting) {
+                boolean ready = true;
+                for (TaggedFunctionName f : later) ready = ready && !oa.beforeTogether(f.tagF, false, g.tagF);
+                for (TaggedFunctionName f : waiting) ready = ready && (f == g || !oa.beforeTogether(f.tagF, true, g.tagF));
+                if (ready) return g;
+            }
+            return null;
         }
 
         /* The place of self in what run takes, which is f or the closure that a call of f reaches; NO_SELF where it takes none. */
@@ -1211,14 +1273,15 @@ members.get(0) + "\n" +
         }
 
         /*
-         * The arms for the member f, one for each way in which this method can have the values
-         * that f takes; run is f, or the closure that they call for a generic method.
+         * The arms for the turn's member f, one for each way in which this method can have the
+         * values that f takes; run is f, or the closure that they call for a generic method.
          */
-        List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
+        List<Arm> arms(TaggedFunctionName run, Turn turn, Arm.Call dispatched) {
+            TaggedFunctionName f = turn.f;
             Signature signature = signature(run, f);
             List<Arm> arms = new ArrayList<Arm>();
-            if (array < 0 && takesAsGiven(run, f)) {
-                add(arms, run, f, signature, dispatched, null);
+            if (turn.together || array < 0 && takesAsGiven(run, f)) {
+                add(arms, run, f, signature, dispatched, turn.together ? Arm.Listed.together() : null);
                 return arms;
             }
             Type varargs = signature.varargsType().unwrap(null);
@@ -1244,6 +1307,12 @@ members.get(0) + "\n" +
                 add(arms, run, f, signature, dispatched, new Arm.Listed(n + more, false));
             add(arms, run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true));
             return arms;
+        }
+
+        /* Whether f, a varargs declaration that run is of, can take all the values beside a method's receiver as one tuple too, beside taking them one by one. */
+        private boolean takesTogether(TaggedFunctionName run, TaggedFunctionName f) {
+            boolean takesOneAsGiven = array < 0 && count == 1 && takesAsGiven(run, f);
+            return selfIndex() == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(f, f).takesTogether();
         }
 
         /* Adds the arms for one way of having the values, those after the first where they can apply to a call. */
@@ -1286,7 +1355,7 @@ members.get(0) + "\n" +
             if (listed != null) {
                 List<Type> each = new ArrayList<Type>();
                 for (int i = 0; i < listed.count; i++)
-                    each.add(array < 0 ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
+                    each.add(array < 0 || oneIsMore || listed.together ? null : i < array ? values.get(i) : varargsOf(principalMember.tagF));
                 values = each;
             }
             // the type of a closure's self is the value's to tell
@@ -1310,7 +1379,10 @@ members.get(0) + "\n" +
                            }, argumentsWritten, listed, free, ways);
         }
 
-        /* Makes the array of the values from the varargs array and the values before it, from the one value, or from each. */
+        /*
+         * Makes the array of the values from the varargs array and the values before it, from the one value, or from each.
+         * One value that is a tuple gives its elements (overloading.tex, section "Applicability to Named Functional Calls").
+         */
         void emitList() {
             if (array < 0 && count != 1) {
                 mv.visitLdcInsn(count);
@@ -1568,7 +1640,7 @@ members.get(0) + "\n" +
             }
             mv.visitLdcInsn(CodeGen.varargsFactory(f.tagA, arm.varargs));
             emitDescriptor(mv, arm.varargs, arm);
-            if (arm.listed != null) {
+            if (arm.listed != null && !arm.listed.together) {
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitLdcInsn(arm.plain - (receiver(closure) != Naming.NO_SELF ? 1 : 0));
             } else {
@@ -2203,12 +2275,12 @@ members.get(0) + "\n" +
         return null;
     }
 
-    /** The members of this set at least as specific as f, f among them. */
+    /** The members of this set that a call which f takes can run, f among them. */
     public Set<TaggedFunctionName> membersAtOrBelow(TaggedFunctionName f) {
         Set<TaggedFunctionName> result = new HashSet<TaggedFunctionName>();
         result.add(f);
         for (TaggedFunctionName g : lessSpecificThanSoFar)
-            if (g != f && fLessSpecThanG(f, g)) result.add(g);
+            if (g != f && canRunFor(f, g)) result.add(g);
         return result;
     }
 
