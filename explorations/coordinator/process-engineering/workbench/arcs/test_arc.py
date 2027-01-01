@@ -62,7 +62,7 @@ out = arc('--points', 'nobody looked')[0]; check('what nobody looked at, the ste
 me = 'explorations/coordinator/process-engineering/workbench/arcs/arc.py'
 check('   and with the file in which a remedy stands today', 'Today: ' + me in arc('boot', 'one-home')[0] and '(Today: %s)' % me in arc('--points', 'works')[0] and '#' not in arc('boot', 'end')[0].replace('## What we know now', '').replace('### ', ''), arc('boot', 'one-home')[0])
 out = arc('--unused', 'boot')[0]; check('the episodes that it leaves out', '10-24-boot-skipped-again' in out, out); check('   and not the one that it names', '10-10-boot-note-and-held-list' not in out and arc('--unused', 'boot', p)[0] == out, out)
-for what, n in ((me, 1), ('10-10-boot-note-and-held-list', 2), ('d3ad4aff-37d2.5', 2), ('86956080-1d45', 3), ('050ae4f4c0', 3), ('d3ad4aff-37d2.1', 0), ('08-21-wall-of-text', 0)):
+for what, n in ((me, 1), (os.path.dirname(me), 1), (os.path.dirname(me) + '/', 1), (os.path.dirname(me)[:-1], 0), ('10-10-boot-note-and-held-list', 2), ('d3ad4aff-37d2.5', 2), ('86956080-1d45', 3), ('050ae4f4c0', 3), ('d3ad4aff-37d2.1', 0), ('08-21-wall-of-text', 0)):
     out = arc('--of', what)[0]; check('what belongs to %s: %d parts' % (what, n), len(re.findall(r'^boot ', out, re.M)) == n, out)
 subprocess.run([sys.executable, HERE + '/arc.py', '--stamp', p, '2026-12-20T10:00', 'a test'], env={**os.environ, 'ARCS': tmp}, check=True)
 s = open(p).read(); old = subprocess.run(['git', '-C', HERE, 'rev-list', '-1', '--before=2026-12-31T20:00:00Z', 'main'], capture_output=True, text=True).stdout.strip(); open(p, 'w').write(re.sub(r'base: \w+', 'base: ' + old, s))

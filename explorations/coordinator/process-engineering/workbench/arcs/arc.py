@@ -8,7 +8,8 @@
 #                                     a form, how it went, or how the step started, in quotes: --steps 'rule in a text' 'came back'
 #   arc.py --points [STATE]           across all arcs: what we know, or only one state of it, such as 'nobody looked', which also gives the steps after which nobody looked
 #   arc.py --of WHAT...               the arcs, steps and points that an episode, a message (ID, with its point or without), a commit or a report belongs to.
-#                                     With the path of a skill, a role's file, a tool or a hook: the remedies that stand there today, and what came of them
+#                                     With the path of a skill, a role's file, a tool or a hook: the remedies that stand there today, and what came of them. A folder
+#                                     stands for all that lies in it
 #   arc.py --stale [facts]            what has come since an arc was made: new and changed episodes, his messages on the subject, the file's commits,
 #                                     and the remedies that no longer stand where the arc says
 #   arc.py --unused facts [FILE]      the episodes whose first line or matter speaks of the subject, and which the arc, or a FILE of this form, does not name
@@ -144,6 +145,7 @@ def points(asked):
         if s == 'nobody looked': l += ['  %s %s, a step: %s' % (a, n, one(x['what'])) for a, d in every().items() for n, x in d['steps'].items() if x.get('held') == s and not any(n in several(y.get('steps')) and y.get('state') == s for y in d['known'].values())]
         if l: out += ['%s: %d' % (s, len(l))] + l
     return out or ['none']
+def stands(what, paths): return what in paths or any(p.startswith(what.rstrip('/') + '/') for p in paths)      # a file, or a folder with what lies in it
 def belongs(what):                                       # directly, or through an episode that the part names
     m = E.ID.match(what); ids = lambda s: {(a, p) for i in s.split() for a, _, ps in [i.partition('.')] for p in (ps.split(',') if ps else [''])}; out = []; through = set()
     asked = what.split('.')[0][:13]; wanted = set(what.partition('.')[2].split(',')) - {''}
@@ -156,7 +158,7 @@ def belongs(what):                                       # directly, or through 
     for a, d in every().items():
         for n, x in parts(d):
             named = EPISODE.findall(x.get('episodes', ''))
-            direct = what in named or m and hits(x.get('from', '')) or not m and re.fullmatch(r'[0-9a-f]{8,40}', what) and re.search(r'\b' + what[:8], x.get('commits', '')) or what.split('explorations/')[-1] in several(x.get('docs')) or what in [p for p, _ in places(x)]
+            direct = what in named or m and hits(x.get('from', '')) or not m and re.fullmatch(r'[0-9a-f]{8,40}', what) and re.search(r'\b' + what[:8], x.get('commits', '')) or stands(what.split('explorations/')[-1], several(x.get('docs'))) or stands(what, [p for p, _ in places(x)])
             if direct or through & set(named): out.append('%s %s: %s%s' % (a, n, one(x['what']), '' if direct else ' (through the episode %s)' % ', '.join(sorted(through & set(named)))))
     return out or ['no arc rests on it' + (', but the episode %s does' % ', '.join(sorted(through)) if through else '')]
 def newer(name, d):                                      # what has come since the arc was made
