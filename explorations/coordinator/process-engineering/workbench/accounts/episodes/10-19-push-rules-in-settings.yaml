@@ -1,0 +1,134 @@
+episode: >-
+  Pushes of the record to `main` and its two copies, refused by the automatic
+  permission check to a planner and to the coordinator: the copies fell behind,
+  then six exact push commands were allowed in the settings
+when: 2026-10-17 to 2026-10-19
+matter: >-
+  What is committed on `main` was to go to three branches on GitHub at once, by
+  three commands of the skill `fortress-repo`: `git push origin main`, then
+  `git push origin main:claude/worker-brief-fable-vnnuv8`, the branch that the
+  platform has assigned to the session, then `git push origin
+  main:blinded-fable`, the branch from which the platform rebuilds a lost
+  container. The last two are copies of `main`.
+
+  The session ran in Claude Code's auto mode. In it a model of the platform,
+  the permission check, judges the calls of the coordinator and of its workers,
+  and can refuse one. A refusal names only a category. On 17 October the check
+  refused these pushes to a worker, and two days later to the coordinator.
+course: >-
+  On 17 October the coordinator had pushed to all three branches in 28 calls,
+  and none was refused. At 20:32 the planner of climb batch 18, the worker that
+  drafts the batch's record, sent the three pushes as one call. The check
+  refused it, as leaking data. The planner then pushed `main` alone, as its
+  brief had ordered, which passed, and reported that the copies were left. An
+  hour before, another worker with the same order in its brief had sent the
+  same three pushes in one call, and they had passed.
+
+  The coordinator did not try the copies itself. It told the curator that they
+  were one commit behind and that a permission was needed. This stood outside
+  the one question of the message, the go for batch 18. The curator gave the go
+  and did not speak of the copies.
+
+  On 26 September, after a refused launch, the curator had given explicit
+  permission to push. That was kept only in an entry of POSITIONS for that one
+  worker, and a clean-up took the entry out the next day. Now nobody referred
+  to it.
+
+  In the morning of 18 October the landing of batch 18 pushed all three
+  branches without a refusal. So they were level again, and the question was
+  not taken up. But the coordinator pushed its own later commits to `main`
+  only, as it had since the planner's refusal.
+
+  On 19 October, after a compaction, the coordinator followed the platform's
+  instruction to push to the session's assigned branch and to no other without
+  explicit permission. It put the record on that branch alone and left `main`
+  behind. The curator was told at the end of a long report. The coordinator ran
+  on Haiku, the smallest model, by mistake. Back on Opus that evening, it kept
+  to the one branch for another hour.
+
+  The review of the days on Haiku brought this up. A reviewer on Opus called it
+  wrong and wanted the curator asked. Fable, which judged the reviewers'
+  findings, saw that there was nothing to ask: the three pushes were the
+  standing rule, and they include the assigned branch. Only if the check
+  refused them was the curator to be asked.
+
+  At 22:07 the coordinator put the repair into one call: commit Fable's
+  judgement, make sure that `main` and `blinded-fable` only had to move
+  forward, move the local `main`, and push three times. The check refused it,
+  as changing shared resources. A refusal takes the whole call, so the commit
+  was not made either. The next call, which only looked at the state with `git
+  status`, was refused on the same ground.
+
+  The coordinator tried no other way. It told the curator what was not
+  committed, that `blinded-fable` lacked the whole review, and which steps it
+  wanted to take. For these it asked for manual approval, in which the curator
+  approves each step. The curator switched nine minutes later, and nearly the
+  same call went through.
+
+  Back in auto mode the pushes passed. The curator asked what the check had had
+  against them, and declared in the talk that they were wanted. This was not
+  written into POSITIONS. The coordinator answered that the check had not taken
+  the project's skill as a permission against the platform's instruction. This
+  was its own reading, and the same instruction had stood there when its 28
+  calls passed. It named a rule in the settings as the lasting remedy.
+
+  The curator asked whether to enter one by `/permissions`. The coordinator
+  advised against that, since it writes into a file of the machine, which a
+  lost container loses. The project's `.claude/settings.json` lies in git. The
+  coordinator tried the edit there, and the check refused it, as a session
+  changing its own permissions. So it showed the curator the exact text and
+  went on with other work. Half an hour later the curator switched to manual
+  approval again, and the rules went in.
+method: >-
+  The six entries stand under `permissions.allow`, such as `Bash(git push
+  origin main)`: each of the three pushes as the skill gives it, and once more
+  with the `-q` that the coordinator used. They are whole commands and no
+  prefixes. So a forced push, or a push to another branch, still goes to the
+  check.
+
+  A session in auto mode cannot enter such a rule itself. What worked was to
+  have the text ready, ask for manual approval for this one edit, commit and
+  push it, and say when auto mode can come back.
+
+  Two things follow from these days. A commit in a call of its own is not lost
+  when the push is refused. And since the rules repeat the skill's commands
+  word for word, whoever changes the commands has to change the rules with
+  them. The skill's text on pushing did not mention the rules.
+outcome: >-
+  From 19 October, 22:18, the coordinator's commits went to all three branches
+  again, and since 23:16 the six rules stood in the settings.
+
+  Why the check refused was not found. The same pushes passed and were refused
+  on one day, and the two refusals named different categories.
+
+  That the rules do anything was not seen. Between the return to auto mode and
+  the rules, 18 calls of the coordinator with these pushes had already passed.
+open: >-
+  At the end of 19 October it was open whether an exact rule covers a push that
+  stands in one call with a commit or a pipe, as most of these did. The
+  coordinator had told the curator that the three pushes now run without the
+  check.
+from:
+  matter: 1072d688-2228.15 47dafc79-993d.1 cf6ac993-5ecc.7
+  course: >-
+    cf6ac993-5ecc.1,7,8,9 1fbdf9c2-f462.2 47f11702-1e2c.1 6c5460ac-3bf2.4
+    3a9f22e8-4fa8.2 582e110d-26ac.1 4eebc917-777a.21,22 991193b6-0e6d.4
+    b8d56956-9d2e.1 1072d688-2228.2,15,16,17,18,19 e98654d7-be8e.1
+    8b064b9e-d2fd.1 ff207ceb-d114.1,3,4 4fc5c741-2ed0.2,3,4 211e832e-1d8f.1,2
+    f4251a26-37ab.1,2,3,4,5 b9fd4627-68bd.1 655d2098-6bfd.1
+  method: f4251a26-37ab.2,3,4,5,6,7,8 bfb0fc2a-bef9.1
+  outcome: 47dafc79-993d.1 4fc5c741-2ed0.3 bfb0fc2a-bef9.1
+  open: f4251a26-37ab.8 bfb0fc2a-bef9.1
+commits: >-
+  0bbf760af0 the permission of 26 September written into POSITIONS, 892687076f
+  taken out again, fa2b1b3cd the planner's record, pushed to `main` only,
+  38a14ca6b5 the record on the assigned branch alone, 7a5c4cf13 the three
+  branches level again, 100e40b7b4 the rules
+workers: >-
+  ae6d179eca312fcba the planner of climb batch 18, refused, ac37ad69e840b08a6
+  the worker whose same call had passed an hour before
+docs: >-
+  coordinator/postmortem-2026-10-19-haiku/evidence/part-3-return.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/fable-judgement.md
+phases: 51 52
+kind: container and platform, work held up without need

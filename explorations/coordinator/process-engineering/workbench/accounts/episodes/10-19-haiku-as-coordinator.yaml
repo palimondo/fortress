@@ -1,0 +1,169 @@
+episode: >-
+  Wrong model for the coordinator: three days on Haiku, the smallest, seen by
+  nobody; how its own acts were reviewed and mended, and the model check, a
+  Stop hook, that raises an alarm since then
+when: 2026-10-16 to 2026-10-20
+matter: >-
+  The curator picks the model of the coordinating session, Opus or Fable. On 19
+  October the curator asked why the app showed Haiku. The transcript names the
+  model of every reply, and it gave the answer: on 16 October the curator's
+  phone app had sent the command `/model claude-haiku-5-5` together with a
+  message. Every reply since then had come from Haiku, through climb batches 17
+  and 18. The curator had not meant to switch, and how it came about was not
+  settled.
+
+  The platform had told the session of the change at once, in its context, and
+  the coordinator told nobody. The boot note went on naming Opus through 16
+  commits. At two boots the coordinator did not compare this line with the
+  model that was really answering.
+course: >-
+  First it was settled which work was Haiku's. The workers had run on the
+  models that their launches named, so Opus had written and checked the code,
+  and Fable had read the plans. Haiku had done the coordinator's own part:
+  messages and questions to the curator, briefs, commits to the record. This
+  part had had no second reader.
+
+  The curator wanted all of it judged by Opus, with one pass by Fable over what
+  the reviewers mark. Design decisions that rested on Haiku's recommendation
+  were to be judged on their merits, also where the curator had approved them.
+
+  Meanwhile the curator asked for a mechanical alarm. The coordinator named two
+  forms: an alarm at the end of a turn, or in addition a hook that refuses
+  every tool call on a small model, which would really stop the work. The
+  curator chose the alarm alone.
+
+  The review found that all eight changes of the two batches could stand. The
+  faults lay in what the coordinator had said and recorded:
+
+  - A question to the curator had old figures and a false statement about the
+  specification.
+
+  - A choice that departs from the specification came with the remark that the
+  curator need not decide it.
+
+  - Two reports of workers had been shortened and filed as the workers' own
+  text, and defects that one of them had named were lost.
+
+  - A line of the held list, where the curator's remarks are only kept for
+  later, was cited as the curator's approval.
+
+  - After batch 18 its review, the update of the workers' skill and the cold
+  reads were left out.
+
+  - The record had been pushed to one branch in place of three. The coordinator
+  went on with this for an hour after it was on Opus again. Nobody looked at
+  how many of the other faults Opus would have made too.
+
+  The repair was done the same night, after the curator had approved by hand
+  some pushes that the platform's permission check refused. The boot note was
+  written anew as a whole, since patches had left false lines standing.
+
+  Ten questions to the curator were left, each with a default. On what an
+  integer raised to a negative power gives, the curator found that no option
+  fits, and had an idea of their own. Fable, asked about it, came to the same
+  recommendation as before, but showed what the idea could do and what not, and
+  the curator agreed (P-153).
+
+  Twice the curator lost sight of what the questions were for, and asked
+  whether an answer corrects Haiku or only agrees with it. What helped was to
+  sort them by kind: a go for stopped work, questions put badly or never,
+  choices that had landed without the curator's yes, and ways of working.
+
+  Three times the curator suspected Haiku again: at the clumsy first version of
+  the alarm, at 67 changes after cold reads, and at an explanation that had
+  failed three times. Each time it was Opus.
+review: >-
+  1. A script made an index of the transcript, which was too large to read,
+  with a line for each message, launch, commit and edit.
+
+  2. Three Opus reviewers, each for one stretch of time, judged 86 acts in 25
+  minutes. For each they wrote who had decided it, whether a yes of the
+  curator's or a review by Fable covered it, a verdict with its evidence, and
+  what to redo. A text of the record was held against the curator's words or
+  the worker's returned text, a message against the record, number by number. A
+  brief was searched for an expected answer or a decision of the coordinator's
+  own.
+
+  3. The model was no excuse: "Judge the act as an Opus coordinator following
+  the skill would have been judged; no allowance for the tier."
+
+  4. For each wrong text they gave the line as it stands and as it should read.
+  So one worker could make the fixes in 18 minutes.
+
+  5. Fable judged only the acts marked as consequential or unclear. It sorted
+  what follows into fixes, work for Opus, questions to the curator, and what is
+  not worth redoing.
+model_check: >-
+  `.claude/hooks/model-check.sh` reads the model of the last reply from the
+  transcript whenever a turn of the session ends. If it is neither Opus nor
+  Fable, the session is told to put the alarm first in its reply, to send it to
+  the curator's phone, and to do nothing else until the curator has switched
+  back or said to go on. If the hook finds no reply, it says so too.
+
+  Workers are not checked. Sessions that a script starts are, unless it sets
+  `FORTRESS_HEADLESS=1`. The boot now begins with asking the platform which
+  model serves.
+outcome: >-
+  The faults lay where the coordinator has no second reader. The notice in the
+  context was the one early sign. Such a notice belongs in the next reply to
+  the curator and in the boot note.
+
+  Fable's defaults for the questions are to be weighed apart from its verdicts.
+  Of the four on Fortress that were answered by noon of 20 October, two held.
+  One was withdrawn before it was put, since it would have left a library that
+  does not compile, and against one the curator decided.
+
+  The coordinator's skill now also says that a line of the held list is never
+  cited as the curator's yes.
+open: >-
+  The alarm comes only when the first turn on a wrong model ends, and relies on
+  that model to obey. It is silent at a change from one Opus or Fable to
+  another, which only the coordinator can then report. It had not yet met a
+  real case.
+
+  Five of the ten questions had no answer, among them who decides on changes to
+  the coordinator's own skill.
+from:
+  matter: >-
+    ab0187ab-6e71.1,2 83521cda-ad18.1,4 92cc2e40-28db.3 e85122dc-0bf3.1,2,3
+  course: >-
+    83521cda-ad18.3 e85122dc-0bf3.5,6,7,12,14,15,16 92cc2e40-28db.5,6
+    53952482-c78d.1,2,3 9f2cc39f-edd6.1,2 2e734237-c39a.1 90c337fd-9b2e.1,2
+    ae4bec26-e6d8.4,5 cafb1de5-9197.1 a13f116a-aef3.1,2
+    1072d688-2228.2,3,4,5,6,8,9,12 5cee2c16-ed5b.4 991193b6-0e6d.2,3,4,6
+    47dafc79-993d.3,4 920a51d5-c920.1 5027894d-06b3.1 dfa25e09-d57e.2,3,4
+    3f0eb660-0eb7.2,11 5cb42734-1462.3,4,5,6 30d8e5a0-72b5.1
+    ac7dfd03-86a5.1,2,3 fc4ffb89-5443.2,7 57cee117-923e.2,3 2642157b-de62.3,4
+    0813fd5c-0341.1 baaa7d83-cf5a.1,2 7279f23b-8d77.2,3,6 98833427-e598.6,7
+    e98654d7-be8e.1 cf6ac993-5ecc.6
+  review: e85122dc-0bf3.14 53952482-c78d.3 9f2cc39f-edd6.1,2,3
+  model_check: >-
+    ae4bec26-e6d8.4 fb355ce1-01bf.1 ba8b5139-919f.1,3 7279f23b-8d77.5
+    c01cf618-19de.2
+  outcome: >-
+    e85122dc-0bf3.12 1072d688-2228.3,14 76fff693-a8dc.1,8 c2785166-4201.2
+    4f8c05e6-ae76.1 c01cf618-19de.3 83521cda-ad18.4
+  open: f453aafe-6709.1 c2835993-fe75.17 991193b6-0e6d.5
+commits: >-
+  12a6e553f9 the index and its scripts, 5315996823 the last of the three
+  reviews, 7a5c4cf132 the pass by Fable, ba93d28ece to ada547c0bf the fixes,
+  8638f54bc6 the boot note written anew, 56d0d67a88 0d3219b7b3 1569092661 the
+  three versions of the hook, fd0cf67dd8 the boot's first step, c302e46130
+  Fable on the negative power, 1466bf153c the boot note of 20 October with what
+  was still owed
+workers: >-
+  a071b5f75c0dedd77 ae2497dc10cb2401c a4c6f1607e60e9064 the three reviewers,
+  a74a8feac8d1d357c the pass by Fable, ab672197df35840c6 the fixes,
+  ab2a309fb3be6eb3c the question on the power, rewritten
+docs:
+  "coordinator/postmortem-2026-10-19-haiku/evidence/README.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/\
+  part-1-evening-and-morning.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/part-2-batches.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/part-3-return.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/fable-judgement.md,
+  reviews/integer-power-fable-judgement.md"
+phases: 52, 53, 54, 55
+kind: >-
+  models and effort, studies of the past work, failure without a sign, stale or
+  false text

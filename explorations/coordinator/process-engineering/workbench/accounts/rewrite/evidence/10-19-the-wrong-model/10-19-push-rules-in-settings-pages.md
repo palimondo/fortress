@@ -1,0 +1,58 @@
+# The refused pushes and the allow rules in the settings, 17 to 19 October
+
+Times are UTC.
+
+## The days, before I opened the account
+
+**What the rule was.** The `fortress-repo` skill (`references/committing.md`) asked for three pushes after every commit on `main`: `main`, then `main` to the session's branch `claude/worker-brief-fable-vnnuv8`, then `main` to `blinded-fable`. The platform rebuilds a lost container from `blinded-fable`. The part also said: if a push is refused, push nothing more and report it. The session ran in auto mode, in which a model of the platform judges calls before they run. On 17 October the coordinator pushed in this way many times, chained in one call with `git commit`, and no push was refused.
+
+**The planner, 17 October, 20:32.** The planning worker of climb batch 18 (`ae6d179eca312fcba`) sent the three pushes as one call, each piped into `tail`. The check refused the whole call, with the ground "Data Exfiltration". The worker then pushed `main` alone, which went through, and reported the rest. Its brief had named only the push to `main`; the other two it had from the skill. The coordinator reported the refusal to the curator: the two branches were one commit behind, and "if you want them mirrored, the permission has to be given" (cf6ac993-5ecc). That stood below the description of the batch, and the one ask of the message was the go for batch 18. The curator gave that go and said nothing on the branches (1fbdf9c2-f462). At the launch the coordinator named it again as open (e05cc1cf-6100). The landing of batch 18 then pushed all three branches at 04:41 on 18 October, so the gap closed without anybody settling the cause.
+
+**The record leaves `main`, 19 October, 16:49.** After that landing the coordinator pushed its record commits to `main` only. After a compaction it noticed that the session's own instructions name one branch, and put the record there alone (3a9f22e8-4fa8, 582e110d-26ac). It told the curator in the last lines of a long message, with the offer to push `main` too (4eebc917-777a). It was running on Haiku then, which nobody knew until 21:04. The coordinator on Opus kept the practice for another hour. The review of the Haiku days (`postmortem-2026-10-19-haiku/part-3-return.md`, entry 17, and `fable-judgement.md`) found it wrong: the three pushes were the curator's standing rule, so going back needed no question. `main` stood at `0edf14207` and `blinded-fable` at batch 18's landing, without the whole review.
+
+**The coordinator is refused, 22:07.** One chained call was to commit the judgement, move `main` to the session branch's head and make the three pushes. The check refused it as "Modify Shared Resources", so nothing in it ran, the commit included. The next call, a `git status` with a `git log` and a `tail`, was refused on the same ground (ea95f316-ff3b). The coordinator stopped, said what was not committed and why `blinded-fable` matters, and asked the curator to switch to manual approval for three named steps (1072d688-2228). The curator switched at 22:17 (e98654d7-be8e). Nearly the same command ran at 22:18 and brought all three branches to `7a5c4cf13` (8b064b9e-d2fd). Back in auto mode, the curator quoted the refusal, angry: "I hereby declare I want this" (ff207ceb-d114). The pushes at 22:21 and 22:22 went through in auto mode.
+
+**The rules.** The coordinator explained that the check reads the conversation, so these words should count, and that a permission rule would be the lasting fix (4fc5c741-2ed0). That the session's one-branch instruction had caused the refusal was its reading; the refusal gives only the label. The curator asked how to do it, and whether with `/permissions` (211e832e-1d8f). The coordinator tried the edit of `.claude/settings.json` and was refused again, as "Self-Modification". It showed the curator the exact text, and gave the reason for the committed file: `/permissions` would write a local file that a lost container loses and that other sessions don't read (f4251a26-37ab). It reminded the curator three times while other work went on. At 23:16 the curator switched to manual, and the edit went in as `100e40b7b4`: six exact commands, the three pushes with and without `-q`. At 23:17 the session was back in auto mode (655d2098-6bfd, bfb0fc2a-bef9, eb6d91b1-2b1d).
+
+**What came of it.** The record was on `main` again and the three branches were level. The coordinator said that the three pushes now run without the check, and that a force push or another branch still goes to it. Nobody tested the first half: the pushes had been passing in auto mode since 22:21 without a rule, and most were still chained with a commit. The rules held exact text, and nothing tied them to the skill that teaches the command. On 5 November the skill changed to one atomic push, and the rules no longer matched. Workers were refused again until this was found on 30 November (9ddb4881-0844, `c455506e49`). Then it also came out that workers wrote `cd`, `tail` or `echo` around the command (a7830001-915e), as the planner had on 17 October. Today the skill says to send the push alone in its call, exactly as it stands.
+
+**What I would tell a successor.** A refusal refuses the whole call, so commit in one call and push in another. The check is not consistent: the same push passes and is refused on the same day, with different labels. Stop at a refusal, say what is not saved, and ask for manual approval for named steps. You cannot add the allow rule yourself in auto mode, so have its text ready for the curator. If the skill's push command changes, the rule in the settings changes with it.
+
+## The account against the days
+
+I read `episodes/09-26-refused-pushes.yaml` after the page above was saved. I judge only its part on 17 and 19 October. What it tells of 26 September I did not check, except for the permission that it says was lost: it stood in POSITIONS with the commit `0bbf760af0` and was taken out by `892687076f`, as the account says.
+
+### What it lacks, the weightiest first
+
+1. **That the rules went stale.** The account ends with six rules in the settings, and only its list of documents points to a later study. On 5 November the skill's push command became one atomic push (`8580e0100a`), and the six exact rules no longer matched it. Nobody noticed until workers had been refused on 29 and 30 November; then a rule for the new command was added (`c455506e49`). This lies after the account's days, but it is the lesson of its remedy: an exact rule has to change in the same commit as the command that it allows. A reader who was not there takes the six rules for the cure that still holds. One sentence would do.
+2. **Why there was anything to push on 19 October.** After a compaction, at 16:49, the coordinator read the platform's one-branch instruction as an order and put the record on the session's branch alone (3a9f22e8-4fa8, 582e110d-26ac, 4eebc917-777a). `main` stayed behind, and `blinded-fable` had nothing since batch 18's landing. The review of that evening called this wrong by the curator's standing rule, and the refused call was the repair. The account says only that a commit and its pushes stood in one command. So somebody who was there misses the occasion, and somebody who was not there misses a second trap: the same platform instruction also draws the coordinator away from the three branches, without any refusal.
+3. **What was special in the refused call of 19 October.** It held more than a commit and three pushes. It also moved the local `main` by force to the session branch's head (`git branch -f main HEAD`) and switched to it (ea3e21c6-ab00). Whether the check minded this nobody knows, but the section "why" compares the refused calls and should name it.
+4. **How the matter stood with the curator.** On 17 October the coordinator told the curator of the refusal below the plan of a batch and outside the one ask, and got no answer on it. The gap closed by itself when batch 18 landed and pushed all three branches. On 19 October the curator was angry that the check stood in the way of something long ordered: "I hereby declare I want this" (ff207ceb-d114). The account keeps neither. The curator would look for the second one first.
+
+### What it has wrong, or too strong
+
+- **The explanation by the one-branch instruction.** The account gives it as the coordinator's reading and says that it does not explain all. But its two counterexamples are a worker and a launch. The stronger one is the coordinator itself: under the same instruction it pushed to all three branches in more than twenty calls on 17 October, and none was refused. Without this the reading looks better than it is.
+- **"No worker was refused a push command that its own brief gave it."** The planner's refused call began with `git push origin main`, which its brief gave. What holds is that this command passed when it stood alone. So the case speaks as much for sending each push alone as for naming it in the brief.
+
+Nothing else in this part is wrong. "13 seconds after the refusal" is counted from the refused call; the refusal itself came about three seconds before the second push. That changes nothing for a reader.
+
+### What is not of these days' matter
+
+Nothing disturbs. The part is bound to 26 September by the comparison of the briefs and by the lost permission, and both belong there.
+
+### What it has better than my page
+
+1. **The planner broke the skill's rule in part.** The rule was to push nothing more after a refusal, and the planner sent `main` again at once. I had quoted the rule and not seen this.
+2. **The permission that was lost.** The curator had already given one on 26 September, and a clean-up of POSITIONS removed it, so on 17 October the coordinator asked for what it had been given. I did not know this.
+3. **The caution about the rules.** I counted the coordinator's pushes again: 18 calls passed in auto mode between 22:21 and 23:15, before the rules went in. So the number is right, and so is the conclusion that the day does not show whether the rules do anything.
+4. **The comparison of two workers.** An hour before the planner, a worker with the same line in its brief sent the same chained command, and it passed. I checked this in both transcripts.
+
+### The three answers
+
+**Would somebody who was there find the days again?** Yes for the refusals, the two switches to manual approval and the rules. They would miss why the branches had drifted apart, and the curator's outburst.
+
+**What would somebody with the like work do differently?** They would commit in a call of its own, since a refusal takes the whole call. They would stop and ask for manual approval for named steps, and would know that in auto mode the coordinator cannot add the rule itself. They would quote the curator's permission in a worker's brief. They would not learn to keep the rule and the skill's command together, nor to send the push alone in its call. The account leaves the second as an open question, and the skill has settled it since as a precaution.
+
+**Grade: 4.** The facts are right and carefully weighed. It needs one sentence on the later fate of the rules, two on the record's stay on the session's branch, and the counterexample in "why".
+
+**What in the way it is built brought this about.** The account is cut by the refusal. What the check let pass, and what the coordinator did of its own accord, such as leaving `main`, falls outside the cut, though it is the other half of the same matter. The field `when` ends with the day on which the remedy went in, so the remedy's failure has no place except in the list of documents. And the lessons are scattered: the reader has to draw them from "wrong", "done" and "open".

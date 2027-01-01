@@ -1,0 +1,59 @@
+{
+ "pieces": {
+  "09-26-refused-pushes": {
+   "a": "26 September: the curator's order that workers commit and push their own files, the refusals of that night and of noon, and the curator's permission",
+   "b": "17 and 19 October: the refused pushes of a planner and of the coordinator to the three branches, the manual approval, and the entries in the settings"
+  }
+ },
+ "groups": [
+  {
+   "name": "09-26-workers-push-their-own",
+   "topic": "the commits and pushes of the workers that the coordinator launches by hand, and the platform's automatic permission check, in the night and at noon of 26 September",
+   "from": "2026-09-26",
+   "to": "2026-09-26",
+   "phases": [
+    22,
+    25
+   ],
+   "files": [
+    "09-26-refused-pushes/a"
+   ],
+   "why": "This talk began with the curator's order of that night that workers commit their own files and ended at noon with the curator's permission to push; the next refusal came three weeks later, and the coordinator then no longer spoke of this permission."
+  },
+  {
+   "name": "10-19-push-rules-in-settings",
+   "topic": "the pushes of the record to the three branches `main`, the session's branch and `blinded-fable`, and the platform's automatic permission check, from 17 to 19 October",
+   "from": "2026-10-17",
+   "to": "2026-10-19",
+   "phases": [
+    51,
+    52
+   ],
+   "files": [
+    "09-26-refused-pushes/b"
+   ],
+   "why": "The review of the three days on Haiku brought up that two branches had been left behind, but from the refusal on the talk went its own way, to what the platform allows and to a rule in the settings, and the account of the review is full without it."
+  },
+  {
+   "name": "10-19-haiku-as-coordinator",
+   "topic": "the model that the coordinating session runs on and how this is checked, and the review of what the coordinator did from 16 to 19 October",
+   "from": "2026-10-19",
+   "to": "2026-10-20",
+   "phases": [
+    51,
+    52,
+    53
+   ],
+   "files": [
+    "10-16-haiku-as-coordinator",
+    "10-19-review-of-haiku-window"
+   ],
+   "why": "Both begin with the same message of the curator's in the evening of 19 October, and the check of the model was asked for and built while the reviewers of those three days were at work, in the same hour and often in the same messages."
+  }
+ ],
+ "beside": [
+  "11-30-refused-pushes goes on from 10-19-push-rules-in-settings: it is about the rules in the settings that were made on 19 October; six weeks lie between, so it is the same subject and probably not the same talk.",
+  "10-20-review-queue seems to go on from 10-19-haiku-as-coordinator: the questions whose purpose the curator asked about on the morning of 20 October were those that the review of the three days had left.",
+  "09-19-git-check-hook seems to touch 10-19-haiku-as-coordinator: the script that switches off the platform's git check was asked for on 19 October in the same message as the check of the model, and was written half an hour after it."
+ ]
+}
