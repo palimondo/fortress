@@ -32,7 +32,7 @@ Each way was measured on the coordinator's 12,820 messages since August, 291 of 
 
 - **A rule in a text.** That is what we have. It was broken 13 times in its first eight days.
 - **The Stop hook alone.** It finds the same sentences, but he has read them by then. He would get the message twice.
-- **To put the open questions before the coordinator each time he writes.** It had them in view on many of the 324 occasions: 144 times something was open, and often the same message named it. So this does not stop the sentence. But it belongs into step 4, where the coordinator must write the message again and needs to know what is true.
+- **To put the open questions before the coordinator each time he writes.** In several of the 324 cases, the message itself names what is open, and says in the next sentence that nothing waits. So this alone does not stop it. But it belongs into step 4, where the coordinator must write the message again and needs to know what is true.
 - **To put a line with the open questions under each message of its own accord.** Then the false sentence would stand beside the truth. But he would hear the same line under every message, and the sentence would still be there.
 - **To cut the sentence out and send the rest.** The coordinator would not learn of it, and what it remembers would no longer be what he read.
 - **A mod,** the newer way to change Claude Code. It could do the same, but the documentation does not say that it can hold back an answer, and it needs more around it.
