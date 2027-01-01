@@ -4725,3 +4725,28 @@
       batch 44b: `n SEQV 7` is `true`, and `=` compares two numbers by their
       exact values (P-165, P-173).
     commits: 0e4c105cce d64982b2c4
+10-25-check-weakened-by-a-misreading:
+  2026-10-28:
+    what: >-
+      A briefing to the curator again gave a reading error as the cause. The
+      curator remembered that a worker had raised the point, and had it checked
+      again. That was right in part: two skeptics had raised it.
+
+      The date of the team's count was corrected once more, from 8 May to 10
+      March 2009.
+    from: b165c2b1-fcbd.3 93a00a58-4a66.3,5 7d7865b5-7924.1,2
+    commits: 7eb28fe689 27d56aee5c
+    docs: coordinator/postmortem-2026-10-28/evidence/row-816-recheck.md
+  2026-10-29:
+    what: >-
+      The curator confirmed P-158 knowing that the specification says less, and
+      asked why it was put again. The specification's sentence was dated to
+      March 2008, before the check.
+    from: c3379414-17c8.4,5 fcbe7ae9-1853.1,2 3d98efec-16e9.1
+    commits: b78d9a8a48
+  2026-10-30:
+    what: >-
+      The repair landed with batch 22c: the count, the 12 lines, the tests and
+      the revised specification.
+    from: 08ca6575-0395.1
+    commits: cc47b637d8

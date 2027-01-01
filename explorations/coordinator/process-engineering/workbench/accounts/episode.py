@@ -1,4 +1,4 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 1,250 words in the fields of text it asks for a cut, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
@@ -93,8 +93,8 @@ def check(f):
     bad += ['field missing: ' + k for k in NEED if not d.get(k)]
     kinds = [k.strip() for k in d.get('kind', '').split(',')]
     bad += ['kind: not in the lists ABOUT and SORT of this script: ' + k for k in kinds if k not in ABOUT + SORT]
-    size = len(' '.join(s.split()))        # the breaks and the indentation don't count
-    if size > 5000: print('%s: %d characters. A question, no fault: are these two matters, each with a file of its own?' % (os.path.basename(f), size))
+    size = sum(len(str(v).split()) for k, v in d.items() if k not in ('from', 'commits', 'workers', 'docs', 'phases', 'kind'))
+    if size > 1250: print('%s: %d words in the fields of text. No fault, but it is heard, so some 1,000 are enough: cut it as write.md says.' % (os.path.basename(f), size))
     src = d.get('from') or {}
     if not isinstance(src, dict) or any(not isinstance(v, str) for v in src.values()): return bad + ['from: for each field its IDs, with a space between them']
     new = form(d)

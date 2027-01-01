@@ -1,4 +1,4 @@
-<!-- What an episode is and how its account is written: the brief of the writer in the rewriting of the old episodes (`run.py`). The form that three accounts were written by, which the curator accepted on 31 December 2026: `../evidence/against-their-days/write-new.md`. -->
+<!-- What an episode is and how its account is written: the brief of the writer in the rewriting of the old episodes (`run.py`), which ended on 1 January 2027. The one for new stretches is `../write.md`. The form that three accounts were written by, which the curator accepted on 31 December 2026: `../evidence/against-their-days/write-new.md`. -->
 
 # Write an episode down
 
