@@ -1306,9 +1306,9 @@ members.get(0) + "\n" +
             if (varargs == null) {
                 /* Beside self a tuple is one value of two. */
                 int n = only instanceof TupleType && selfIndex() == Naming.NO_SELF ? ((TupleType) only).getElements().size() : least;
-                /* One that answers a declaration which it overrides takes each call of it. */
+                /* One that answers a declaration which it overrides takes each call of it, and one parameter that holds a tuple takes any number of values, and none. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
-                if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
+                if ((overrides || selfIndex() == Naming.NO_SELF) && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
                     add(arms, run, f, signature, dispatched, Arm.Listed.together());
                 else if (n >= array || oneIsMore)
                     add(arms, run, f, signature, dispatched, new Arm.Listed(n, false));
