@@ -913,17 +913,24 @@ members.get(0) + "\n" +
                     mv.visitInsn(Opcodes.DUP);
                     mv.visitVarInsn(Opcodes.ASTORE, localIndex);
                 }
-                mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                loadDescriptor(mv, rttiOwner);
                 if (variance != CONTRAVARIANT) mv.visitInsn(Opcodes.SWAP);
                 mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
                 if (variance == INVARIANT) {
                     mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
                     mv.visitVarInsn(Opcodes.ALOAD, localIndex);
-                    mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                    loadDescriptor(mv, rttiOwner);
                     mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
                 }
             }
             mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+        }
+
+        /* Any has a class for its descriptor, and its own class no field for that. */
+        private static void loadDescriptor(MethodVisitor mv, String owner) {
+            boolean any = owner.equals(Naming.ANY_TYPE_CLASS);
+            mv.visitFieldInsn(Opcodes.GETSTATIC, any ? Naming.stemClassToRTTIclass(owner) : owner,
+                              any ? Naming.RTTI_SINGLETON : Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }
     }
     
