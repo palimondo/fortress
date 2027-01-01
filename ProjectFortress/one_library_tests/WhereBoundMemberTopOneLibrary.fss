@@ -1,0 +1,59 @@
+(* A call to an inherited member, in a type whose override takes more and whose overload between the two is there under a where clause alone: where the clause fails, the override runs (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex). *)
+component WhereBoundMemberTopOneLibrary
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  kind(a: Sq): String = "base"
+  due(a: Sq): String
+  named(self, a: Sq): String = "base"
+  gen[\U\](a: Sq, u: U): String = "base"
+  many(a: Sq, xs: Sq...): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  override kind(a: Any): String = "any"
+  kind(a: Shape): String where { V extends Shape } = "cond"
+  override due(a: Any): String = "any"
+  due(a: Sq): String where { V extends Shape } = "cond"
+  override named(self, a: Any): String = "any"
+  named(self, a: Shape): String where { V extends Shape } = "cond"
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Shape, u: U): String where { V extends Shape } = "cond"
+  override many(a: Any, xs: Any...): String = "any"
+  many(a: Shape, xs: Shape...): String where { V extends Shape } = "cond"
+end
+trait Mid[\V\] extends Base
+  override kind(a: Any): String = "any"
+  kind(a: Shape): String where { V extends Shape } = "cond"
+  override due(a: Any): String = "any"
+  due(a: Sq): String where { V extends Shape } = "cond"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+object LeafPlain extends Mid[\Plain\] end
+trait Sized[\nat n\] extends Base
+  override kind(a: Any): String = "any"
+  kind(a: Shape): String where { n > 3 } = "cond"
+  override due(a: Any): String = "any"
+end
+object Four extends Sized[\4\] end
+object Three extends Sized[\3\] end
+
+all(b: Base, s: Sq): String = b.kind(s) || " " || b.due(s) || " " || named(b, s) || " " || b.gen(s, 1) || " " || b.many(s, s)
+two(b: Base, s: Sq): String = b.kind(s) || " " || b.due(s)
+
+run(): () = do
+    assert(all(Bag[\Ring\](Ring), Sq), "cond cond cond cond cond", "where the clause holds")
+    println("REACHED")
+    assert(all(Bag[\Plain\](Plain), Sq), "any any any any any", "where it fails")
+    assert(two(Leaf[\Ring\](Ring), Sq), "cond cond", "inherited, where the clause holds")
+    assert(two(Leaf[\Plain\](Plain), Sq) || " " || two(LeafPlain, Sq), "any any any any", "inherited, where it fails")
+    assert(Four.kind(Sq) || " " || two(Four, Sq), "cond cond any", "a condition on a size that holds")
+    assert(Three.kind(Sq) || " " || two(Three, Sq), "any any any", "a condition on a size that fails")
+    println("PASS")
+  end
+
+end
