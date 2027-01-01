@@ -1,0 +1,153 @@
+episode: >-
+  Check of the record against the talk, for dropped promises and the curator's
+  words: six Opus workers read a week, 106 findings; then a small check on
+  trial, Sonnet found 17 of 19 faults, a copy 8
+when: 2026-12-18 to 2026-12-19
+matter: >-
+  In the night to 18 December the coordinator told the curator that the 8- and
+  16-bit integer types had never been part of climb batch 42. The curator said
+  that this had been agreed, and a scout, a small worker that only searches,
+  found their words of the day before in the transcript: build them now. The
+  plan had never got them. The curator saw the probable cause in the
+  coordinator's full context of 577K tokens. They ordered a check as the first
+  step after the weekly limit's reset: a worker gathers only what the two had
+  said, and compares it with the record, also for dropped promises. Then the
+  record and the plan are corrected.
+course: >-
+  On 18 December six Opus workers read seven days of messages in twenty
+  minutes, and two more corrected the record in 35. They found 106 faults:
+  dropped promises, decisions of the curator's that the record lacked or had
+  otherwise, work in the wrong place of the plan, and false accounts of the
+  curator's words. Many promises had stood only in the chat or in the boot
+  note, and were lost when the coordinator next rewrote that note. Sentences of
+  the coordinator's that the curator had left unanswered stood in POSITIONS as
+  decisions.
+
+  The report gave the curator some points only by number, such as P-102, which
+  could not be judged without the text. The coordinator then put them one at a
+  time, with text, history and options.
+
+  One of them, whether `narrow` and `widen` stay on the integer types, should
+  not have been put. The curator had put it off that same night until batch 42
+  had landed. A reviewer had found this, and the new item in the review queue
+  quoted it, but the item was filed as an open question with a default, and the
+  coordinator asked from it. After three searches by a scout it was withdrawn.
+
+  Then the curator asked why a probe was not running, the one that should build
+  the integer types on binary words, plain bit patterns of a fixed width. They
+  had said in the night that it should probably be built now, and a reading by
+  Fable said "launches now, beside batch 42's run". The coordinator made of it
+  "beside the batch's run, not in it", the last of nine steps in the message to
+  itself that started the morning's work. The reviewers had not been told to
+  check this message. Two opened it all the same, and neither noticed the lost
+  "now". When the probe started, the planner had already placed the work that
+  rests on it.
+
+  On 19 December it came out that the second run of the batch had waited for a
+  yes by a rule that the coordinator itself had made out of one answer of the
+  curator's. In the small types, the probe, POSITIONS and this rule the fault
+  was the same: the coordinator took its own wording for the curator's and
+  worked on from it.
+
+  In the same talk the curator proposed that such a check should come by
+  itself: every few turns a hook starts a copy of the coordinator, which has
+  the whole conversation, mends the record, and reports only what changes the
+  running work. A hook can only remind the coordinator to start one, so a pilot
+  was started by hand, and in 95 seconds it mended several false lines. But a
+  study of the research advised a fresh, cheap reader, since a copy shares the
+  coordinator's blind spots. The curator asked whether Haiku could do it, and
+  so the trial below was made.
+
+  A worker then mended what was still open. It searched all texts in use for
+  the false rule, by its words and by its subject, and found lines that no
+  reader had named.
+method: >-
+  The week's review:
+
+  1. A script took the messages of both from the transcript, without tool
+  calls, and cut them into six windows. It missed those that the curator had
+  sent while the coordinator was working, which the transcript keeps under
+  another type, `queued_command`. A reviewer noticed it, and they were added.
+
+  2. Each reviewer read one window and changed nothing. A finding gave the
+  time, the exact words, what the record says now and where, and the
+  correction. Findings were sorted by what they need: a correction, a place in
+  the plan, or a question to the curator, and that only where the curator had
+  decided nothing.
+
+  3. Two workers corrected, each with files of its own, and checked every quote
+  in the transcript. What was not the curator's went from POSITIONS into the
+  history, with the reason, and nothing was put in its place. A correction that
+  would change a decision of the curator's was listed and not made.
+test: >-
+  The trial: a copy, a fresh Sonnet and a fresh Haiku checked the same three
+  hours of talk against the same state of the record. Is each promise kept, and
+  does it stand in a file from which work starts? Does the record hold each
+  point of the curator's in their words? Which texts has a correction of the
+  curator's made false? A fresh Opus worker judged, since the coordinator's own
+  record was in question. There were 19 real faults, 11 of which matter.
+
+  Sonnet found 17, with 10 of the 11, and gave three mild false alarms. The
+  copy found 8, all among the 11, and gave no false alarm. It missed a line of
+  PLAN, read at every boot, that the coordinator believed mended. It had been
+  asked to report less than the others. Haiku found 11 and missed the lines in
+  PLAN and the batch record on which work would act. The copy and Sonnet
+  together found all that matter. Each cost about a dollar.
+outcome: >-
+  PLAN got one list of what batch 42 holds. Of the sentences taken out of
+  POSITIONS, the curator gave two back. P-102 was worded anew from the
+  curator's own words.
+
+  The coordinator's skill now said: only what the curator said is given as
+  theirs; a promised question gets its item in the same turn; whoever acts on a
+  finding carries out each of its clauses or tells which one was left out.
+
+  For a regular check the judge recommended the copy every few turns, with
+  repairs at once, and a fresh Sonnet before a compaction or after a landing.
+open: >-
+  Whether such a check comes regularly. Nothing was built. The coordinator told
+  the curator that the recommendation waits with the other held points, but the
+  held list had only the idea of the copy, and not the result. The curator also
+  wanted to know from months of transcripts what each compaction loses, and
+  this was put off.
+from:
+  matter: >-
+    bca27ca5-130c.2,3 f6a13426-a0ea.1,2 7931f486-afff.1,2,3 6b9883b0-889f.2
+    651e9868-5226.4,5
+  course: >-
+    62357f96-8ba3.2,3,9,27,28 58ea5e18-435a.3,4,8 3def736b-1af4.4
+    c0705510-e410.1 fb879413-d2df.1,5 efa81e41-234f.1,3,4 c91ba1fd-5a0f.1,4
+    66bc6ac4-b50f.2,3,4 75f1663c-6aa6.1,2 ac255df2-8712.2,11,13,20
+    83a6d10a-b80b.8,9 73c28f12-3678.8,9 512305b8-a7ae.2,3 1c5968b7-7b04.2,6
+    b3b5ec4d-2f35.4 2fc9b2cc-4752.10,11 66d2936a-ffee.8,9 977d246f-07fe.1
+  method: c776fedd-2a6e.3,4 62357f96-8ba3.2
+  test: >-
+    9cef2852-f944.1 353d9afd-20ee.1 5d49a7e8-b465.1 a8526dd9-8bb9.1,2
+    e8550a78-836e.7,8,9
+  outcome: >-
+    62357f96-8ba3.14,16 58ea5e18-435a.2 5844cbeb-4ec4.1 b5a979b5-8df8.1,2
+    427c6612-896a.1 f6b36330-6d10.1,2 e8550a78-836e.10,11,13
+  open: e8550a78-836e.12 2fc9b2cc-4752.7 66d2936a-ffee.10
+commits: >-
+  d659d77ff9 the first window's findings, aa688f3214 POSITIONS and FACTS,
+  37c466b0bf the held list, e19fb7229a the review queue, 354a5f752a PLAN,
+  3c2718950e the skill, 048dd9a5e1 and cb69d4a3d8 the two sentences that came
+  back, 7c67a775f1 P-102, 7c67a775f1 P-102, 7c67a775f1 P-102, c4556b42b3 the
+  copy's repairs, a4424f3e9d the judgement, 6f56e184a0 1c743e3921 91c81e8fdc
+  the finds that were still open
+workers: >-
+  a12532aa6641d036a one of the six reviewers, a89452764cfd5d083 the corrections
+  of the record, a8e913eed05b503a7 those of the queue and PLAN,
+  aa48e30ef11ad37de the copy, aa2b6523109e47e66 Sonnet, aa949a2a6dc01ca83
+  Haiku, a78c2323710a155aa the judge, a9c854f4c5b5f123d the last repairs
+docs:
+  "coordinator/process-engineering/week-review-2026-12-18/REPORT.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/\
+  CORRECTIONS-record.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/\
+  CORRECTIONS-plan.md, reviews/self-check-readers-2026-12-19.md,
+  reviews/coordinator-fork-join-2026-12-19.md"
+phases: 91, 97
+kind: >-
+  the record, studies of the past work, the curator's word lost or bent,
+  comparison or trial

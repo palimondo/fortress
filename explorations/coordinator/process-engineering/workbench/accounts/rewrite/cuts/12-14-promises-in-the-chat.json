@@ -1,0 +1,54 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-14-promises-in-the-chat",
+   "topic": "what the coordinator had promised the curator in the chat, and where it was written down for the sessions after a clear: from the morning of 14 December, when the curator wanted to clear the session, to the fresh sessions of 15 December and the questions on the prelude's designs (the harvest)",
+   "from": "2026-12-14",
+   "to": "2026-12-15",
+   "phases": [
+    91
+   ],
+   "files": [
+    "12-14-promises-in-the-chat"
+   ],
+   "why": "It came to its end on the afternoon of 15 December, when the questions stood in the review queue; the talk on the held list began that night from another quarrel, the one over test first, and shares with it only your word that the boot note is not to be rewritten at each turn."
+  },
+  {
+   "name": "12-16-held-list-corrections",
+   "topic": "the held list, on which the coordinator keeps what the curator says about its work: the curator's questions about it in the night to 16 December, the study that the curator ordered then, and what became of the study's proposals by 18 December",
+   "from": "2026-12-16",
+   "to": "2026-12-18",
+   "phases": [
+    91,
+    92
+   ],
+   "files": [
+    "12-16-held-list-corrections"
+   ],
+   "why": "It began with your question how large the held list is and ended when the last of the study's proposals landed on 18 December; the review of the week ran on that same day, but it was ordered for another reason and only came across the points that were still on the list."
+  },
+  {
+   "name": "12-18-talk-against-the-record",
+   "topic": "the checking of the record and PLAN against what the curator and the coordinator had said to each other: the review of the past week before climb batch 42, and the talk of the next day on a smaller check of this kind that comes by itself, with its trial",
+   "from": "2026-12-18",
+   "to": "2026-12-19",
+   "phases": [
+    91,
+    97
+   ],
+   "files": [
+    "12-18-week-review",
+    "12-19-self-check-readers"
+   ],
+   "why": "On 19 December, a day after the review of the week, you named that review as the thing that a copy of the coordinator could do by itself every few turns, and then asked which model had done it and whether a cheaper one could; the trial of the three checkers answered that."
+  }
+ ],
+ "beside": [
+  "12-16-test-first-by-rote tells of the quarrel in the night to 16 December out of which the questions about the held list in 12-16-held-list-corrections came, and of the new wording of P-102, which was the second of that study's five proposals.",
+  "12-18-prompts-repeat-the-skill and 12-16-test-first-by-rote both tell how the second run of climb batch 42 waited for the curator's yes to new prompts; out of the same messages on 19 December came the idea of the self-check in 12-18-talk-against-the-record, and the checkers then looked for what was left of that false rule.",
+  "12-19-coordinator-copies-itself begins in the same hour of 19 December as the trial in 12-18-talk-against-the-record, and with the same first copy; there the copy is to spare the coordinator's context, here it is to check the record.",
+  "12-17-one-question-asked-eight-times tells of the question on `narrow` and `widen` that a new item of the review queue brought back on 18 December, which 12-18-week-review mentions among the things that failed.",
+  "12-23-lost-points-inventory and 12-24-inventory look for lost points and promises in the talk again, four and five days after the trial in 12-18-talk-against-the-record."
+ ]
+}

@@ -2035,17 +2035,25 @@
       this.
     from: 77805097-158f.2,3,4 952b2329-54cd.12 36368c81-6b2b.1
     commits: d431442f39
-12-18-week-review:
-  2026-12-19:
+12-18-talk-against-the-record:
+  2026-12-22:
     what: >-
-      The curator wanted such a check to come by itself and in small pieces,
-      and which reader can make it was tried.
-    from: ac255df2-8712.13 2fc9b2cc-4752.8,9,10,11
+      The coordinator said that forking had been researched and tested on 19
+      December and then never built into how it works. The rule on copies for
+      the coordinator's own reading went into the skill that day, the
+      self-check did not.
+    from: 22c0567c-467c.2,5 1f8172a2-21ef.5
   2026-12-23:
     what: >-
       Of the 24 questions that the review opened, most still stood in the
       review queue. The report lists them by number.
+
+      A copy read six hours of talk and found nine promises that stood in no
+      file. The coordinator admitted that it had said on 19 December the
+      recommendation waits with the held points, and had never written it
+      there.
     docs: coordinator/process-engineering/week-review-2026-12-18/REPORT.md
+    from: c695d03c-93d6.1,11,12
 12-19-coordinator-copies-itself:
   2026-12-25:
     what: >-
@@ -2076,21 +2084,6 @@
       evidence/before-the-rewrite/12-26-push-ban has this.
     from: 211302d8-fcef.1,2,5
     docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
-12-19-self-check-readers:
-  2026-12-22:
-    what: >-
-      The coordinator said that forking had been researched and tested on 19
-      December and then never built into how it works. The rule on copies for
-      the coordinator's own reading went into the skill that day, the
-      self-check did not.
-    from: 22c0567c-467c.2,5 1f8172a2-21ef.5
-  2026-12-23:
-    what: >-
-      A copy read six hours of talk and found nine promises that stood in no
-      file. The coordinator admitted that it had said on 19 December the
-      recommendation waits with the held points, and had never written it
-      there.
-    from: c695d03c-93d6.1,11,12
 12-22-whole-suites-in-rungs:
   2026-12-24:
     what: >-
