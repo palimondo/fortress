@@ -539,9 +539,9 @@ public final class ClassPlan {
                 takesAll(a, b) && takesAll(b, a);
         }
 
-        /** Whether a dispatch tries a before b, of which one has a varargs parameter. */
-        boolean before(Member a, Member b) {
-            return oracle.before(a.owner, a.schema, b.owner, b.schema);
+        /** Whether a call that b takes can run a in its place, where one of the two has a varargs parameter. */
+        boolean replaces(Member a, Member b) {
+            return oracle.replaces(a.owner, a.schema, b.owner, b.schema);
         }
 
         /** Whether the result of a lies strictly below that of b. */
@@ -675,7 +675,7 @@ public final class ClassPlan {
     /**
      * Whether a call that top takes can run o in top's place: o replaces top at some instances
      * (replacesAtSome), or o is the more specific one, or of two of which one has a varargs
-     * parameter the one that a dispatch tries first (OverloadingOracle.before).  At parameter
+     * parameter one that a dispatch can try first (OverloadingOracle.replaces).  At parameter
      * types that are equal place by place, a declaration below top does so too whose bounds leave
      * out some of top's static arguments: one that takes them all replaces top.  The two are
      * compared where both are there: the dispatch tests o's where clause.
@@ -683,7 +683,7 @@ public final class ClassPlan {
     private boolean moreSpecific(Member o, Member top, View slot) {
         if (replacesAtSome(o, top) || replacesAtSome(top, o)) return replacesAtSome(o, top);
         View v = both(o, top, slot);
-        return (o.varargs == null && top.varargs == null ? v.takesMore(top, o) : v.before(o, top)) ||
+        return (o.varargs == null && top.varargs == null ? v.takesMore(top, o) : v.replaces(o, top)) ||
             v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
     }
 
