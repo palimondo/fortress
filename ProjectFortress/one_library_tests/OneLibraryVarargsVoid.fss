@@ -36,6 +36,7 @@ run(): () = do
     assert(beside(v), "Any, ZZ32... 0", "the same at a variable of type ()")
     assert(H.alone(v), "Any, ZZ32... 0", "a method at a variable of type ()")
     assert(alone(held), "Any, ZZ32... 0", "() held at Any")
+    assert(H.alone(held), "Any, ZZ32... 0", "a method there")
     assert(none(held), "()", "beside a declaration without parameters")
     assert(none(one), "Any, ZZ32... 0", "one value there")
     assert(H.none(held), "()", "a method beside one without parameters")
