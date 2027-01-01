@@ -1,0 +1,127 @@
+episode: >-
+  Gap ledger, what a gap is and what gets a row: the texts had drifted from the
+  curator's words in eight places, so that a defect with a test needed no row
+  and 129 rows told of what works
+when: 2026-12-28 to 2026-12-29
+matter: >-
+  The gap ledger lists what is broken or missing in Fortress, one numbered row
+  for each gap. In the talk about a study of the ledger the curator told the
+  coordinator to say what a gap is by the skill, and then wanted to know how
+  the ledger had come about.
+wrong: >-
+  The coordinator answered from the workers' skill, and had to take the answer
+  back 22 minutes later, since the skill no longer said what the curator had
+  said. A worker found eight places where the texts departed from the curator's
+  words. The heaviest: a defect that is left for later and has a test needed no
+  row, though the curator wants each gap that is found on the ledger. No file
+  that a batch's workers get asked them to mend the open rows of the files that
+  they edit. No text called the ledger the inventory for the planning, and the
+  planner was not sent to it. Nothing told a finder to ask first whether the
+  original team had meant the behaviour. 129 rows told of something that works,
+  to which the curator had objected twice.
+why: >-
+  The curator had never defined a gap in one piece, so each text had its own
+  short form, and none named what the curator had decided since. The rest had
+  come about step by step, by the worker's report. On its first day the ledger
+  got two purposes: the curator wanted the gaps kept for later repair, and the
+  coordinator also a sheet of checked facts, so rows on what works got in. A
+  rule of 19 September on tests took the row for granted and left it out of its
+  list, and the rewrite of the skill on 25 December stated the missing row as
+  normal.
+method: >-
+  1. The search went to a fresh worker, who starts from a brief alone, and not
+  to a copy of the coordinator, which would have brought the coordinator's view
+  of the ledger along. That view was what the curator had just refused.
+
+  2. The worker searched all of the curator's messages since August for the
+  ledger, gaps, rows, defects and the words around them, also for "letter",
+  which dictation makes of "ledger". It read each hit with its surroundings,
+  looked through the marks that readers had left on the messages for what the
+  words had missed, and set the git history beside it.
+
+  3. Its report tells each turn of the ledger with who proposed and who decided
+  it. It marks whose words a sentence rests on. The definition stands in it as
+  the worker's own conclusion, and under it the curator's messages for each
+  part. Then the texts of the day are laid against it, place by place. That
+  gave the list of eight.
+
+  4. The coordinator gave seven of the eight places to one worker, the skill
+  writer, and kept the eighth, the rows on what works, for itself. These were
+  restorations of what the curator had ordered, and so waited for no yes. The
+  task was to look first why a rule was missing, and to go by the messages and
+  not by the report's retelling. The definition stands once, in `records.md`,
+  and the other places point there. The file with the skill's sources names the
+  messages for each part, and says that the wording is not the curator's.
+
+  5. A fresh reader read the changed texts. The curator got the definition word
+  for word, with the request to name any sentence that was not meant so.
+result: >-
+  "A gap is a place where the Fortress in this tree is not what it is meant to
+  be. What it is meant to be, the specification says first, then the team's
+  papers and library, and the decisions of the curator. One of these is that
+  both paths give the same answer. Where the sources disagree, or are all
+  silent, the open question is a gap too. What the team built so on purpose is
+  no gap, unless a source or a decision speaks against it."
+done: >-
+  A defect that is left for later gets its test and its row. The finder asks
+  first whether the team meant it so. A worker mends the open rows whose fault
+  lies in the files that it edits, or says why one stays. Whoever plans a batch
+  reads the list of all open defects. That day it had 623, and 216 of them were
+  named neither in PLAN, the long-term plan, nor in the queue of questions for
+  the curator. For each of these the planner now has to choose a change in the
+  batch, a place in PLAN, or a reason to wait. Two new commands print the
+  lists: `ledger.py find --defects`, and the same with `--unplanned`.
+
+  At the curator's order the rows on what works were closed, after 109 of their
+  old programs had been run again. Two of the 129 stayed open, since each held
+  a question. The status that marked such a row, `POSITIVE-VERIFIED`, is gone
+  from the rules, and the tool refuses it, so that none can come in. This last
+  step went beyond the order, by the choice of the coordinator's side.
+
+  On 29 December the curator read the definition and found a hole. After the
+  sentences that stand here under `definition` it said "Each gap that the work
+  meets and a run shows gets a row, unless it is repaired at once", and nothing
+  of a test. So a small fault that is mended in passing could come back unseen.
+  The instructions for a batch's workers had asked for a test only if the
+  worker did not mend the gap. Now each gap that a program can show leaves this
+  program in the suite for good, and the worker sees it fail before the repair.
+worked: >-
+  The curator read the definition in the chat, and it was there that the
+  missing test was seen, after a fresh reader had passed the text. Whether
+  workers follow the new rules nobody could see, since no batch ran in these
+  days.
+open: >-
+  The messages of the commits `af119126ac` and `74bf564037` name what the
+  review of the next batch has to count: whether each defect left for later has
+  its row, whether the open rows and the unplanned defects are accounted for,
+  and whether each repair made in passing left a test that had failed first.
+
+  The curator's decision (P-180) speaks of the rows that cite an edited file,
+  and the new text of those whose fault lies in it. The curator had been told
+  of this and had not answered.
+from:
+  matter: f0e4af63-787d.2 6d0f4271-0071.1
+  wrong: 25febdcd-ca4e.3 2a5d8ef7-bffb.2,3,4,7
+  why: 2a5d8ef7-bffb.1
+  method: >-
+    edb167b4-064d.1,5 f1a1b120-65a6.1,2 2a5d8ef7-bffb.5,6,7 1ba746ec-cdde.1,2,4
+  result: 1ba746ec-cdde.3
+  done: >-
+    1ba746ec-cdde.5,6 94df3e10-4eee.1 aa51b9fb-69a1.1,2,4 4a814875-fdac.1
+    526db359-6bb5.2 b9b5cc94-baeb.1,3,4
+  worked: 4a814875-fdac.1
+  open: 1ba746ec-cdde.8,9 b9b5cc94-baeb.6
+commits: >-
+  ff545eb811 the ledger by the curator's words, 34dca5443f the 127 rows,
+  bdc9ec3713 the status refused, 10beef906f the test of a repaired gap,
+  af119126ac 74bf564037 what to count
+workers: >-
+  a7c59cef470d77670 how the ledger came about, a885e5dabc25e7dc0 the texts,
+  a83c77912588ec8c0 the rows on what works, a1331be6f2c9711fb the test of a
+  repaired gap
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  how-the-ledger-came-about.md,
+  coordinator/process-engineering/positive-rows-2026-12-02.md"
+phases: 108, 99
+kind: gap ledger, skills and rules of work, the curator's word lost or bent

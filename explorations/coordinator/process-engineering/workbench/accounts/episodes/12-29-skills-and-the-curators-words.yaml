@@ -1,0 +1,150 @@
+episode: >-
+  Skills and role files held against the curator's own words after their
+  rewriting as principles: seven corrections on who decides what, and dropped
+  orders brought back by sharpening a principle, not by clauses
+when: 2026-12-29 to 2026-12-31
+matter: >-
+  Both skills, `coordinator` and the workers' `fortress-repo`, had been
+  rewritten as principles on 25 December, and on the 23rd the batch's role
+  files, which tell each kind of agent in a climb batch its job. The rewriting
+  of the skills had lost eight rules that nobody had decided to drop. Seven
+  came back as extra clauses, which the curator refused as a tangle. These were
+  then sharpened into principles or struck, three of them without the curator
+  hearing which.
+
+  On the 28th two more losses showed by accident: the order to read
+  `records.md` before the record is used, and the order that a worker mends the
+  open gap ledger rows of the files that it edits. The second had stood only in
+  the batches' plans, until one planner trimmed it. About half of the known
+  gaps beside a change then went unmentioned. Both orders were put back that
+  night.
+
+  On the 29th the curator asked for the rest. What had been dropped of the way
+  of working was to be restored, as motivation and process and not as "if this,
+  then that". The coordinator was to say the order back first.
+course: >-
+  The coordinator did so, with the rule on open rows written both ways. As a
+  tangle: if a row cites an edited file, it is mended, unless it needs a
+  decision. As motivation and process: a defect is cheapest to mend while
+  somebody has its file open, so work on a file begins with what the ledger
+  knows about it, and ends with the ledger saying what is left and why. The
+  curator never said whether this was meant. The coordinator asked three more
+  times, always as one point in a long message, and the order lay for two days.
+
+  On the 31st the coordinator asked which decisions must wait for the curator's
+  word. The curator replied that this was on record, in their own words. A
+  general search had brought only a general line. A fresh worker now asked kind
+  by kind, such as microGPT, money or deletions, and for each brought the
+  curator's latest words, or said that there were none. Then it laid the skills
+  and decisions beside them. In seven places these departed from them: some
+  things waited without need, and others went on without the curator hearing of
+  it.
+
+  The curator had no capacity for a review. They let the seven corrections land
+  at once, to be looked at later, and asked whether the rewritten skill had to
+  be reworked with this knowledge. The coordinator proposed to hold it against
+  the curator's orders section by section.
+
+  Four of the eight lost rules still stood in no text. A clone, a copy of the
+  coordinator, found that the curator had never decided against them. The
+  coordinator advised to leave three out, since no harm without them had been
+  found, and to bring back one, that a second session runs no batch. The
+  curator handed the whole matter over: settle it from their words, and sharpen
+  principles in place of adding rules.
+
+  A clone had this done for both skills and the role files in half an hour. All
+  four rules came back, also the three advised against, since as cases of a
+  wider principle they needed no clause. The one on the second session became
+  "One session decides, and all the others hand their work to it", because two
+  that decide would act on two pictures.
+method: >-
+  1. The orders were gathered from the marks on the curator's messages and from
+  studies of lost orders, and not from the old text.
+
+  2. Each missing order was taken as a case of a principle that stood there.
+  The skill writer got the curator's words and what the text was to bring
+  about, and looked first for the sentence that leads past the order, since to
+  change that one is better than to add one.
+
+  3. The texts were to end no longer than before, and the writer listed each
+  struck sentence with what covers it now. By that list three cuts came back,
+  since each held something that the curator had complained of.
+
+  4. Three fresh readers got the new texts and some eight moments each, such as
+  a worker's last message saying that its report could not be saved. They said
+  what they would do and by which sentence, and in nearly all moments it was
+  what the curator had ordered. What was mended after them had no second
+  reader.
+result: >-
+  These wait for the curator's word: the order of the work, the go for a batch,
+  what the sources leave open in the language, what reverses a decision of
+  theirs, microGPT's speed and readability, the replacing of a whole design of
+  the original team's, how curator and coordinator work together, large
+  spending, and how speed is measured. The rest goes on without them, though a
+  choice of weight is brought to them.
+
+  Two points are only a reading of the curator's words. Defaults stay, although
+  the curator had written on 24 December that running with them must end. And a
+  changed line of microGPT is made first and shown afterwards, unless it reads
+  worse or runs slower, though the curator's word of 10 December was about the
+  loaders of its weight files.
+outcome: >-
+  Four of the seven corrections were reworded within the hour, so the skills
+  have the valid words, and `skills-settled.md` has nine places old beside new.
+
+  Three sentences in the role files had ranked a prompt or a role file above
+  the skill. They are gone, and the skill says that no brief stands above it.
+  The review after a batch names each known gap that was passed by, and who
+  should have brought it. Before any text that steers work is rewritten,
+  `skill-rewrite.md` has the curator's orders gathered, since an order that the
+  old text had lost already is else missed again.
+
+  No batch had run, so nobody had seen whether the new sentences work. The
+  landing commits say under `Remedy-test:` what will show it.
+open: >-
+  The curator's review was still to come. Their words did not settle whether a
+  changed prompt needs their yes (review-queue item 703), whether a worker may
+  leave a known gap and say why (item 727), when in quiet times they want to
+  hear of a landed batch, and from which size a run needs a go.
+
+  The curator planned to have the skills and the batch workflow mended once
+  more, by what the episodes teach.
+from:
+  matter: >-
+    2c9c421a-c3f5.1,2,3,4,5,6 47c64684-033d.2 8a0d8f99-2430.1,2
+    1ba746ec-cdde.5,7 2a5d8ef7-bffb.4 f54e276b-81d9.1,5
+  course: >-
+    4f6ba6ce-ccdd.1,7,10 4b14ed54-fb5b.7 841438d2-a0d3.9,10 5c378e72-43fd.10,11
+    5fb96fd3-7963.8,12 03e68d48-e1e4.1,2 ab5a6139-5951.10,12 821d339e-8331.1,2
+    ffec0ad4-8e19.5,6,7,8 952e91ba-95bd.5,8,12 9c3fad30-9822.4,6
+    56a5d855-1a44.3 8a0d8f99-2430.1,4,5,6,7 2492abf6-17f6.1,2,3
+    36368c81-6b2b.1,3
+  method: 3c57dfcc-c62d.1,2,5,6 2492abf6-17f6.3
+  result: 821d339e-8331.1,4 4346de23-0698.3
+  outcome: >-
+    dbeeaf0d-3a47.3,4,5,6 3c57dfcc-c62d.3 36368c81-6b2b.1,3 77805097-158f.2
+    6b3814f2-8a2c.3
+  open: >-
+    36368c81-6b2b.4,5 821d339e-8331.4 ffec0ad4-8e19.7 587f9612-8335.2,3
+    9ce2dae2-e301.1
+commits: >-
+  4c30d165bb who decides what, d1bbbfa4ca the seven corrections, 32546be77f
+  what waited for review, 4652d9800e the coordinator's skill, 56a1c1221a the
+  workers' skill, effca517b8 the role files, d431442f39 all of it landed
+workers: >-
+  a22126a5451ce90b0 who decides what, a0b9a2d2d91559e3c the seven corrections,
+  a7ddbccb2db732447 what waited for review, a640ecc5114e2d42d the eight rules,
+  abfd7681d6b247855 the settling
+docs:
+  "coordinator/process-engineering/next-steps-2026-12-31/who-decides-what.md,
+  coordinator/process-engineering/next-steps-2026-12-31/\
+  who-decides-what-old-and-new.md,
+  coordinator/process-engineering/next-steps-2026-12-31/\
+  what-waits-for-his-review.md,
+  coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md,
+  coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
+  lost-orders.md"
+phases: 108, 110
+kind: >-
+  skills and rules of work, questions and decisions of the curator, rule lost
+  in a rewrite, the curator's word lost or bent

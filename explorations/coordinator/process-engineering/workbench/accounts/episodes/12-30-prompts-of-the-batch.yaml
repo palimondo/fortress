@@ -1,0 +1,173 @@
+episode: >-
+  Prompts of the climb batch and the other workflows: detailed plans that
+  ranked themselves above the workers' skill `fortress-repo`, traced and
+  sorted; no brief stands above the skill now, and the move of all prompts into
+  readable files was ordered and not begun
+when: 2026-12-30 to 2026-12-31
+matter: >-
+  In a climb batch several changes, the rungs, are made side by side. A planner
+  writes the record, the batch's plan, with a section for each rung. A worker
+  makes the rung and a skeptic attacks it. All load the skill `fortress-repo`,
+  on how to work here.
+
+  On 30 December the curator asked why half of the known gaps beside a change
+  were passed over in silence after climb batch 42, where it had been one in
+  ten. Until then the records had asked each rung to say which open gaps of its
+  files stay, and why. That line stood in no skill, only in the plans, each
+  copied from the last. When the plan of batch 43 was made short, it became a
+  ban on all gaps beyond the section's own.
+
+  The curator saw a deeper cause, that the prompts micromanage and so override
+  the skill. What had been meant was a terse brief, and the worker finds the
+  rest through its skills.
+course: >-
+  Three late prompts were nearer to an implementation plan, down to the lines
+  of code. The curator called them the wrong sample and asked for the whole
+  project. So a script measured the first prompts of 343 rungs and 58 earlier
+  workers. The prompts turned out to be older than the skill and never cut back
+  to lean on it. They had 4,000 characters in August, 80,000 by batch 10,
+  33,000 after a redesign, and 55,000 again by batch 42, since each fault of a
+  run left a paragraph and hardly any was taken out. Workers loaded the skill
+  all the same, and most looked up the open gaps of their files. But no prompt
+  asked them to mend these.
+
+  Two sentences stood out: a rung's section "is the whole of what is asked",
+  and where the batch's files differ from the skill, "they hold". The curator
+  bet that the coordinator had bent the curator's words, so a fresh worker
+  traced both.
+
+  The first was bent on its way. The curator had wanted workers to read only an
+  extract, and skeptics were opening the whole record to find their section. So
+  a planner had the prompt hold all that a rung needs, and called it "the whole
+  of what the record asks of this rung, so you need not open the record". Later
+  rewrites dropped the second half, and a remedy against reading too much had
+  become a limit on the work. Under the second sentence lay no word of the
+  curator's and no known reason. No fault was found that either had stopped.
+
+  The finding was not new. On 16 November the curator had asked whether briefs
+  suppress the skill, and got no answer. On 19 December the curator said that
+  the skills cannot make up for a mistake in such a brief. Four days later the
+  prompts were moved into files, and both sentences went along, made stronger.
+
+  The curator then ordered that the prompts of workflows go into files open to
+  review, in layers, with a report first. Two more things came out meanwhile.
+  The list of what each rung reads first had left the record with batch 43 too,
+  and no message was found that told the curator. It lies in
+  `explorations/compile-ladder/plan-N/manifest/listsN.py`. And worker and
+  skeptic get the same section word for word, so a case that the planner did
+  not think of is named to neither.
+
+  On 31 December the coordinator proposed to repair the prompts by the report.
+  The curator held this back as a draft, since the principles behind the work
+  did not show in it. Hours later the curator had open points of the skills
+  settled from words already given, and in that pass the ranking sentences
+  went.
+paragraphs: >-
+  Most paragraphs had answered real faults, which could come back. So each of
+  the 70 that every worker or skeptic gets was set beside its fault and the
+  passage of the skill that covers it. 30 can go, since the skill says the
+  same. 17 belong into the skill, since workers outside a batch need them too.
+  23 say who hands what to whom, and stay.
+
+  For one ordinary rung 1,600 characters were left in place of 31,500. Nobody
+  has tried whether a worker does as well with that.
+
+  In five places prompt and skill contradicted each other, for example on
+  whether a worker who applies a finished patch mends the open gaps of its
+  files. These had to be settled with the ranking, or nothing would say which
+  text holds.
+layers: >-
+  By the report, files alone do not help: nine tenths of the standing text lay
+  in files already, the two sentences too. What was missing is a rule for what
+  one text may do to another. From the top the layers are the curator's
+  decisions, `CLAUDE.md`, the skills, a role, a workflow, a batch, a rung. Each
+  says only what it alone knows. A lower text adds, points up, and does not
+  repeat, since copies drift apart. It may ask for less than the skill if it
+  names the rule, the reason and who does that work instead. If the skill is
+  wrong for one case, the skill is mended.
+test: >-
+  The report proposed a script that compares, before each launch, what workers
+  are told with the batch before, and lists the sentences that forbid, limit or
+  rank. On past runs it showed all four that had changed unseen. But its filter
+  held their very words, and with general words it showed one. So a reader has
+  to go through the changes too.
+outcome: >-
+  Both sentences are gone, and a third like them in the role file for the gate,
+  the full test run. The workers' skill says once that no brief stands above
+  it. If one goes against a rule without a reason, the worker does what the
+  rule is for and reports it. The contradictions are settled. No batch has run
+  by these texts yet.
+
+  On 31 December the curator also said how workflows are to be kept. Those that
+  belong to the process lie beside the coordinator's skill. Their scripts hold
+  only a brief prompt that names a file next to them, and workflows share a
+  prompt by naming the same file. The reason is that a prompt inside JavaScript
+  is hard to read. The coordinator's skill has only the part on files beside
+  the script. The workflow that writes episodes already shares one with the
+  clarity workflow.
+open: >-
+  The move of the workflows was not begun. The coordinator had said the order
+  back and got no answer. That afternoon the curator laid out a sequence, as a
+  plan and no go: the episodes, the skills, the batch's prompts, the next
+  batch.
+
+  Also not begun were the comparison before a launch, files for the briefs that
+  the coordinator types, the work through the 70 paragraphs, and a trial of the
+  terse brief. Whether a changed prompt needs the curator's yes or only has to
+  be visible is not settled.
+from:
+  matter: 9b08785a-28b7.1 f54e276b-81d9.1,5 e67483f1-9a5d.3,4,5,9
+  course: >-
+    a86b6c8a-77d9.1,3,4 0cba593c-0888.1,2 c611c7cb-5260.2,3,5
+    259dbe40-fabb.1,2,3,4,6,7 331f4a43-d2de.1,2 aab39742-5e38.1
+    77805097-158f.1,2,3,4,5,6 51976f3f-56f4.2 ac255df2-8712.3,5
+    7c689500-94b3.2,4,5 8d8d4521-1c49.3 e7d2b462-0c10.1,5 3a9e178d-94d4.1,2,3
+    1dd3c67f-11e1.1,2,3 27eff5cf-4f2c.1,2 2492abf6-17f6.1,2,3 3c57dfcc-c62d.3
+  paragraphs: >-
+    259dbe40-fabb.8 7c689500-94b3.1 95324e2d-fa75.1,2 952b2329-54cd.12,13
+    9e4695bd-067e.9
+  layers: 95324e2d-fa75.3 3a7fb177-7d40.7
+  test: 1dd3c67f-11e1.5 9e4695bd-067e.2,3
+  outcome: 36368c81-6b2b.1,3 5d99a077-0a69.10,11,12,15,17,18 1c0f90c7-8a34.2,3
+  open: >-
+    6c3ab1aa-e02e.2,3,12 16aeb427-f1d4.7 587f9612-8335.1,2,3,6
+    aa613ba1-aae8.2,4 1dd3c67f-11e1.4,5,12 9e4695bd-067e.4 36368c81-6b2b.4
+commits: >-
+  256df07e50 e020159857 the two sentences, e26f6a9bd4 the role files that kept
+  both, 64b86bac61 the record of batch 43 without the reading list, 273d8110e6
+  the prompts measured, 6d59180351 the sentences traced, e8237e82cf the
+  paragraphs, 43105fe553 the report, 47215da2ed the report corrected,
+  d1bbbfa4ca the rule on files in the coordinator's skill, d431442f39 no brief
+  above the skill, 6732afe55c the shared cold read
+workers: >-
+  ab2cc2e52db8ddca7 the three late prompts, aa29864f8e3884c7d a1d949b518da07c35
+  ad72a530d61f9bd17 the prompts measured, af2cfd1fe85824854 the curator's words
+  on briefs, afbb40ac264748bdc the two sentences, acc621501d0d01c23 the
+  paragraphs, a9d2ea832b3825b0c the report, a16072a2c50eaa279 the reading
+  lists, ab852784765201f05 the second reader, abfd7681d6b247855 the skills
+  settled
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  prompts-over-time.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  what-a-rung-gets.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  his-words-on-briefs.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/REPORT.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  the-two-sentences.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  standing-paragraphs.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  how-often-before.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  where-each-prompt-stands.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  where-the-reading-list-stands.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  told-diff.py,
+  coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md"
+phases: 108, 110
+kind: >-
+  workers and briefs, climb batch, the curator's word lost or bent, practice
+  that nobody decided

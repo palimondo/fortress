@@ -722,7 +722,8 @@
     what: >-
       A remedy of 2 October against skeptics who read the whole plan had become
       the sentence that a rung's section is the whole of what is asked. The
-      episode 12-30-prompt-above-the-skill has this.
+      episode evidence/before-the-rewrite/12-30-prompt-above-the-skill has
+      this.
     from: 77805097-158f.3
     commits: 256df07e50
 10-03-batch-designs:
@@ -1403,7 +1404,8 @@
       had been put to the curator without the planner's half. That half came
       into the role files on 28 December. On the 29th it was put to the curator
       as a new result of the ledger study, and nobody had opened the review.
-      The episode 12-28-open-rows-order-lost has this.
+      The episode evidence/before-the-rewrite/12-28-open-rows-order-lost has
+      this.
     from: 7e839703-7c95.3 2d4fe543-2360.4,7
     commits: f0a9679df2 af119126ac
   2026-12-31:
@@ -1428,7 +1430,7 @@
       Climb batch 37 took small defects by their size, and its plan first had
       to settle how P-180's sentence on the rung's files is meant. The episodes
       evidence/before-the-rewrite/11-29-small-fixes-by-size and
-      12-28-open-rows-order-lost go on from there.
+      evidence/before-the-rewrite/12-28-open-rows-order-lost go on from there.
     commits: 0c1ee941ec
   2026-12-16:
     what: >-
@@ -1543,7 +1545,7 @@
       By a trace the plan of climb batch 37 is the origin of "fixes no row
       beyond its section's", which had a ground there and was copied without
       it. The seed stood in the coordinator's own brief for the planner. The
-      episode 12-28-open-rows-order-lost has this.
+      episode evidence/before-the-rewrite/12-28-open-rows-order-lost has this.
     from: 113d02c0-0907.3 c60d7ad8-11e6.2
     docs: coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md
   2026-12-31:
@@ -2088,11 +2090,12 @@
     what: >-
       The two sentences that put the prompt above the skill were traced, and 70
       standing paragraphs sorted, 30 of which repeat the skill. On 31 December
-      the ranking sentences went. The episode 12-30-prompt-above-the-skill has
-      this.
+      the ranking sentences went. The episode
+      evidence/before-the-rewrite/12-30-prompt-above-the-skill has this.
 
       The curator found that the prompts still put themselves above the skill.
-      The episode 12-30-prompt-above-the-skill has this.
+      The episode evidence/before-the-rewrite/12-30-prompt-above-the-skill has
+      this.
     from: 77805097-158f.2,3,4 952b2329-54cd.12 36368c81-6b2b.1
     commits: d431442f39
 12-18-week-review:
@@ -2297,14 +2300,15 @@
 
       One more loss of the rewrite came out, the sentence that sent every
       worker to `records.md`. The page of 25 December had listed it. The
-      episode 12-28-reviewer-without-the-rules has this.
+      episode evidence/before-the-rewrite/12-28-reviewer-without-the-rules has
+      this.
     from: 47c64684-033d.1,2,3 194eb9fb-6208.1,2
     commits: 29551f0ec3 b992e10d64
   2026-12-31:
     what: >-
       Four of the eight lost rules still stood in no text. They came back as
       cases of a sharpened principle. The episode
-      12-29-dropped-rules-by-principle has this.
+      evidence/before-the-rewrite/12-29-dropped-rules-by-principle has this.
     from: 8a0d8f99-2430.3 3c57dfcc-c62d.2 36368c81-6b2b.3
     commits: d431442f39
 12-24-workbench:
@@ -2327,8 +2331,8 @@
       coordinator to it. It wrote the method down in eight steps and named what
       is missing: one text, more than one trigger, the big picture as a step,
       fixed terms. The method was then used on a whole report, with collecting
-      and ranking of the triggers as a new step. The episode 12-28-ledger-study
-      has this.
+      and ranking of the triggers as a new step. The episode
+      evidence/before-the-rewrite/12-28-ledger-study has this.
     commits: 404cf4c0a3
     docs:
       "coordinator/process-engineering/question-walkthrough-2026-12-25/\
@@ -2367,7 +2371,7 @@
     what: >-
       The line on the open rows that stay had dropped out of the plan of climb
       batch 43, and nobody had noticed for days. The episode
-      12-28-open-rows-order-lost has this.
+      evidence/before-the-rewrite/12-28-open-rows-order-lost has this.
     from: f54e276b-81d9.1,5
   2026-12-31:
     what: >-
@@ -2387,21 +2391,32 @@
       evidence/before-the-rewrite/12-25-landing-leaves-false-sentences has
       this.
     commits: 2c91720c6b a74b8bbc1f
-12-28-reviewer-without-the-rules:
-  2026-12-29:
+12-28-what-a-gap-is:
+  2026-12-30:
     what: >-
-      The measure that the second review had mended, whose lines hold the
-      fault, was refused all the same. The curator's plain rule took its place,
-      and what had been taken of the review is marked as overtaken in part.
-    from: d51aa533-a6d7.2,3 75a7fb4d-55bf.1,2
-    docs:
-      "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
-      what-was-taken.md"
+      A row that is divided has each part run before it is filed, and a part
+      whose gap is gone gets no line. Not checked a second time.
+
+      The coordinator took back that its rewrite of the role files had dropped
+      the order on open rows. The order had never stood there. The episode
+      evidence/before-the-rewrite/12-28-open-rows-order-lost has this.
+    from: f54e276b-81d9.2,3
+    commits: 37df4e149c 179fc08cdd
   2026-12-31:
     what: >-
       No batch had run since, so nobody had counted whether more agents open
       records.md. The next count is due after the next batch's review.
-    commits: 29551f0ec3 90d2c807b3
+
+      The ledger as an inventory for the planning got its rule. A change starts
+      at a place in the code that is the root of several open rows (P-213). The
+      episode evidence/before-the-rewrite/12-28-ledger-study has this.
+
+      The order to look for other dropped parts of the process was carried out
+      without the curator's answer to how it had been understood, at the
+      curator's order to settle it from their words. The episode
+      evidence/before-the-rewrite/12-29-dropped-rules-by-principle has this.
+    commits: 29551f0ec3 90d2c807b3, ede55345c2 d431442f39
+    from: 03e68d48-e1e4.6 36368c81-6b2b.1,6 2492abf6-17f6.2
 12-28-rows-judged-by-sonnet:
   2026-12-31:
     what: >-
@@ -2416,26 +2431,3 @@
     docs:
       "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
       by-part.md, reviews/roots-2026-12-31/REPORT.md"
-12-28-what-a-gap-is:
-  2026-12-30:
-    what: >-
-      A row that is divided has each part run before it is filed, and a part
-      whose gap is gone gets no line. Not checked a second time.
-
-      The coordinator took back that its rewrite of the role files had dropped
-      the order on open rows. The order had never stood there. The episode
-      12-28-open-rows-order-lost has this.
-    from: f54e276b-81d9.2,3
-    commits: 37df4e149c 179fc08cdd
-  2026-12-31:
-    what: >-
-      The ledger as an inventory for the planning got its rule. A change starts
-      at a place in the code that is the root of several open rows (P-213). The
-      episode 12-28-ledger-study has this.
-
-      The order to look for other dropped parts of the process was carried out
-      without the curator's answer to how it had been understood, at the
-      curator's order to settle it from their words. The episode
-      12-29-dropped-rules-by-principle has this.
-    from: 03e68d48-e1e4.6 36368c81-6b2b.1,6 2492abf6-17f6.2
-    commits: ede55345c2 d431442f39

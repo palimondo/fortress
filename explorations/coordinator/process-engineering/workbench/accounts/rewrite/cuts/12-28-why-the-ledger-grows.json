@@ -1,0 +1,98 @@
+{
+ "groups": [
+  {
+   "name": "12-28-ledger-study",
+   "topic": "the study of why the gap ledger keeps growing, its reports, and what the batches did with the open rows of the files that they edit (P-180)",
+   "from": "2026-12-28",
+   "to": "2026-12-31",
+   "phases": [
+    108,
+    109,
+    110
+   ],
+   "files": [
+    "12-28-ledger-study",
+    "12-28-open-rows-order-lost"
+   ],
+   "why": "In the night to 30 December you took the study's report apart, and your question what had changed after climb batch 42 was one of the sentences in it that you wanted followed; the answer told what had become of your order to mend the rows as the work goes, and it went into the second report."
+  },
+  {
+   "name": "12-28-rows-judged-by-sonnet",
+   "topic": "how the rows of the gap ledger were judged for the study of 28 December: the question put to the judges, and the trial of Sonnet beside Opus",
+   "from": "2026-12-28",
+   "to": "2026-12-29",
+   "phases": [
+    108
+   ],
+   "files": [
+    "12-28-rows-judged-by-sonnet"
+   ],
+   "why": "It belongs to the same study, but it is a piece of work with an end of its own, on how to put a question to many judges and test them, and beside the two reports it would not fit into five minutes."
+  },
+  {
+   "name": "12-28-what-a-gap-is",
+   "topic": "what the gap ledger, the numbered list of what is broken or missing in Fortress, is for and what gets a row on it, and Fable's reading of the plan for a study of the ledger",
+   "from": "2026-12-28",
+   "to": "2026-12-29",
+   "phases": [
+    108
+   ],
+   "files": [
+    "12-28-reviewer-without-the-rules",
+    "12-28-what-a-gap-is"
+   ],
+   "why": "One message of yours on the evening of 28 December began both: you refused an argument that had come from Fable's review and asked what a gap is by the skill; the report on how the ledger came about, which followed from that, was then what Fable had to read before its second review."
+  },
+  {
+   "name": "12-29-skills-and-the-curators-words",
+   "topic": "the texts of both skills and of the batch's role files after their rewriting of 23 and 25 December, held against the curator's own words, also on who decides what",
+   "from": "2026-12-29",
+   "to": "2026-12-31",
+   "phases": [
+    108,
+    110
+   ],
+   "files": [
+    "12-29-dropped-rules-by-principle",
+    "12-31-who-decides-what"
+   ],
+   "why": "Your order of 29 December on what the rewrite had dropped lay until the morning of the 31st, when the seven places on who decides led you to ask what else was waiting for your review; from there both were settled from your words within the hour."
+  },
+  {
+   "name": "12-30-prompts-of-the-batch",
+   "topic": "the prompts by which the workers of a climb batch and of the other workflows are told their work: who writes them, how they stand to the workers' skill, where they are kept, and how the curator sees them",
+   "from": "2026-12-30",
+   "to": "2026-12-31",
+   "phases": [
+    108,
+    110
+   ],
+   "files": [
+    "12-30-prompt-above-the-skill",
+    "12-30-prompts-changed-unseen"
+   ],
+   "why": "In one and the same message you had the paragraphs of the prompts held against the skill and ordered the report on prompts in files that you can review; it came out of the talk on the ledger report that night, but went on to a subject and a report of its own."
+  },
+  {
+   "name": "12-31-findings-found-again",
+   "topic": "what the coordinator and its workers use of the earlier studies of the way of working and of the annotated conversation, and how one finds something in them",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "phases": [
+    110
+   ],
+   "files": [
+    "12-31-findings-found-again"
+   ]
+  }
+ ],
+ "beside": [
+  "12-24-skills-as-principles tells of the rewriting of both skills whose losses 12-29-dropped-rules-by-principle and 12-28-reviewer-without-the-rules are about, and of the eight rules that were put back as clauses on 25 December and struck again.",
+  "12-25-orders-lost-from-the-texts looks for orders of the curator's that are missing from the working texts, three days before 12-29-dropped-rules-by-principle, which goes on with the same question; days and other talks lie between them.",
+  "12-25-question-walkthrough is the talk from which the coordinator took the curator's way of asking, by which the second report in 12-28-ledger-study was made.",
+  "12-23-role-texts-cut (12-22-role-texts-cut in the cut of its stretch) tells how the role files of 23 December were made, to which 12-30-prompt-above-the-skill, 12-30-prompts-changed-unseen and 12-28-open-rows-order-lost go back.",
+  "12-18-prompts-repeat-the-skill met the same sentence, that the brief holds where it differs from the skill, twelve days before 12-30-prompt-above-the-skill traced it.",
+  "11-23-process-review-dead-ends tells of the review of 23 November from which, by 12-28-open-rows-order-lost and 12-31-findings-found-again, the wording of P-180 and an early finding on the planning from the ledger came.",
+  "12-24-workbench and 12-24-annotations tell how the conversation and its marks were made, whose use 12-31-findings-found-again counts."
+ ]
+}

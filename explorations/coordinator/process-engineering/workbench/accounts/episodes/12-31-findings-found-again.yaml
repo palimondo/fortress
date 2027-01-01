@@ -1,137 +1,138 @@
 episode: >-
-  Earlier studies of the way of working not used: nine findings after climb
-  batch 46 stood in reports on file, and seven were worked out again; the
-  studies are now listed by the question that they answer
+  Earlier studies of the way of working not used: nine findings stood in
+  reports on file, and seven were worked out again; the studies are now listed
+  by question, and a map leads down into the annotated conversation
 when: 2026-12-31
 matter: >-
-  Since climb batch 46 had landed on 26 December no other batch had run, and
-  the work had gone mostly into the way of working. On 31 December the
-  coordinator proposed what should come next, and the curator held that plan
-  back. Among the reasons: each post-mortem calms the worry of the moment and
-  ends in a partial solution of a problem that is poorly understood. The
-  curator asked how often the coordinator and its workers had consulted earlier
-  documents on the way of working in this round, which they were supposed to
-  find by INDEX, the list of all notes. The curator also asked whether the
-  annotated conversation had been used enough.
-wrong: >-
-  Both had hardly been used. Of 55 agents that the coordinator had sent for
-  such work since 26 December, 14 opened an earlier document of this kind,
-  eight of them only after the curator's questions of 30 December. One of the
-  55 briefs named one, and three told the agent to look for any. Four agents
-  asked INDEX for something. 39 looked into the past conversation, with some
-  280 calls, and three of them asked the annotations, the marks that readers
-  had left on it.
+  After climb batch 46 had landed on 26 December the work went mostly into the
+  way of working: why the gap ledger grows, and why the prompts of a batch
+  stand above the workers' skill. On 31 December the curator held back the
+  coordinator's plan for what should come next. They feared that work was being
+  redone, and asked how often the coordinator and its workers had gone back to
+  earlier documents on the way of working since that batch, and whether the
+  annotated conversation had been used enough. In it, readers have marked what
+  each point of a message does.
+course: >-
+  A copy of the coordinator counted it in eleven minutes. Of 55 agents sent for
+  such work 14 had opened an earlier document, and one brief had named one. Of
+  the 39 that had looked into the conversation, three had asked the
+  annotations. All nine findings of the round stood in an earlier document, and
+  seven had been worked out again. One was that planners do not plan from the
+  ledger. A review of 23 November had said so, with the remedy that the planner
+  gives each rung, that is each change of a batch, the open rows of its files.
+  The coordinator had told the curator this as new. It had also called the
+  clause "or says in its report why a row stays" its own, the way out by which
+  rows stayed open. It came from the same review.
 
-  Nine findings of the round were checked. All nine stood in an earlier
-  document. One had been known, one in part, and seven were found anew. Two
-  examples show the price. On 29 December the coordinator put to the curator,
-  as the result of a study, that a planner should hand each rung the open rows
-  of its files. A review of 23 November had said that, and nobody had opened
-  it. And three copies of the coordinator measured the prompts of 343 rungs to
-  see whether they stand above the skill, before anybody opened two surveys of
-  19 December, one of all processes and one of the rules on tests, that said
-  so.
-why: >-
-  The rule was there. The coordinator's skill said the whole time to look first
-  whether a thing is known. It spoke of what stands on record, and did not say
-  that the project's own way of working had been studied too, nor where. INDEX
-  alone would not have done it. Of sixteen short searches for the nine findings
-  ten gave no line, since a report's line there gives its subject and not each
-  thing that it found. The review of November came up only for the words of its
-  title. A search by words in the conversation has the same weakness, since a
-  message has only the words of its minute. A list of the earlier studies had
-  existed since 24 December, ordered by study and not by question, and nobody
-  had opened it in this round.
+  The curator had complained in September, and again on 19 December, that what
+  is known already is not looked up. The rule to look first had stood in the
+  coordinator's skill all the time. But it did not say that the way of working
+  had been studied too, nor where. INDEX, the list of all notes, would not have
+  been enough: ten of sixteen short searches for the nine findings gave no
+  line, since a report's line there names its subject and not each thing that
+  it found. A list of the earlier studies, `STUDIES.md`, had existed for a
+  week, ordered by study, and nobody had opened it in this round.
+
+  A quarter of an hour after reporting the count, the coordinator did the same
+  again. It asked the curator seven questions on how the project was meant to
+  work, which the sources could not answer, as it said. The curator answered
+  that most of it was on file in their own words, and that the coordinator
+  should see what the lenses answer, build what was missing, and come back only
+  with the rest. A lens is a set of finds on one matter, tied to the messages
+  by their IDs; the annotations are one of several.
+
+  What existed answered three of the seven questions, and two by half. Nothing
+  marked what the curator had been content with. And two stores were there that
+  nobody could use. The annotations held 2,212 chains of messages, each on one
+  matter, and no command showed them. The finds of three large studies of the
+  conversation lay in a scratch folder. These became the lenses `way` (what
+  makes the curator object), `mistakes` (the coordinator's) and `agreements`.
+  New were `phases`, `pleased` (what the curator called good) and the program
+  `map.py`, which leads from a phase to its chains and on to the messages.
+
+  With these a worker answered all seven questions in some 25 searches, one of
+  them by words. `way` and `pleased` carried furthest. What the curator says in
+  passing, over months, was found by topic in the annotations. Of three further
+  questions that the coordinator then asked, the curator said of the first that
+  it too was on record, and it was.
+
+  The curator asked whether the skill sends the coordinator to these tools at
+  the right moment. It did not. It named them for a study, and a question is
+  not one. Its list of commands began with searches by time and by words. A
+  copy of the coordinator had the text mended and ordered `STUDIES.md` by
+  question.
+
+  Two more ways to look back came on the same day. `workbench.py --origin`
+  tells who first typed a sentence, on whose order, and where it went. A
+  timeline tells all rounds of work on the process, but is a rough draft, since
+  its worker had filled in a fixed form.
 method: >-
-  How it was counted, in ten minutes, by one copy of the coordinator, that is a
-  worker that starts with the coordinator's whole conversation:
+  The count, for whoever repeats it:
 
-  1. A script went over the transcripts of all agents since climb batch 46 had
-  landed and listed which files of that kind each had opened. It kept apart
-  whether the brief named the file or the agent had found it, and whether the
-  conversation was asked by its marks or by words. Agents with another job,
-  such as judges of single rows, were counted by themselves.
+  1. A script goes over the transcripts of all agents since the landing. It
+  lists which earlier documents each opened, whether its brief had named them,
+  and whether the conversation was asked by its marks or by words.
 
-  2. Then came what the brief called "the test that matters". The findings of
-  the round were written down as a list. Each was looked up in INDEX, in the
-  annotations and by words: does an earlier document hold it, since when, with
-  what remedy, what became of the remedy, and was this known when the finding
-  was made again?
+  2. Each finding of the round is looked up in INDEX, in the annotations and by
+  words: which earlier document holds it, with what remedy, and was it known
+  when the finding was made again?
+trial: >-
+  The new text of the skill was tried on two questions about the past, each
+  given to one fresh session with the old text and one with the new. It showed
+  little. All four read `STUDIES.md` within their first eight calls. The new
+  text led to the map sooner, by the eighth and the fourth call against the
+  13th and the twelfth, and to a search for words hardly later. But all four
+  had been told to answer from what is on file. Whether the skill turns
+  somebody to the studies who does not think of them was not tried.
+outcome: >-
+  `STUDIES.md`, in `process-engineering/workbench/`, begins with what one asks
+  and gives under each question the finding and its report. A study is finished
+  only when its line stands there and its lens is listed in the skill.
 
-  3. For each finding a few short searches were put to INDEX, as somebody would
-  who does not know the report.
-done: >-
-  The list of the earlier studies, `workbench/STUDIES.md`, got a new first part
-  that day. It is ordered by the questions that one asks, such as how the work
-  gets chosen or what the workers are told, and under each stand the findings
-  in a line and the report. A study counts as finished only when its line
-  stands there.
-
-  The coordinator's skill names the moments at which the past of the project's
-  own work is asked: when the curator asks about it, before somebody is sent to
-  look into it, and before a finding is told as new. It gives the way in
-  levels. The studies come first, which the coordinator reads itself, then a
-  map of the conversation by its phases (`workbench/phases/map.py`), then the
-  marks (`marks.py`), then the messages, and a search by words last. The way
-  down through the conversation goes to a worker, with the found studies named
-  in the brief. The folder `workbench/` lies in
-  `explorations/coordinator/process-engineering/`, and `marks.py` in
-  `scripts/annotate/` of the coordinator's skill.
-
-  The map was built the same morning. The annotations already held 2,212 chains
-  of messages, each on one matter, and no command had ever shown them. A new
-  reading of these gave the phases, and the map leads from a phase to its
-  chains and from there to the messages. Three large studies of the
-  conversation, which had lain in a scratch folder since 25 December, were
-  stored so that they can be asked.
-worked: >-
-  The coordinator had put seven questions on the past to the curator, who
-  answered that most of the answers were on file in the curator's own words.
-  With the new map and the older marks a worker found an answer to each of the
-  seven in about 25 searches, only one of them by words. Before the map, three
-  of the seven could have been answered, two by half, and two not at all.
-
-  The new text of the skill was tried on two questions. For each, one fresh
-  session worked by the old text and one by the new. The two with the new text
-  went to the list of studies, the map and the marks first. Of the two with the
-  old text one was still at work when the coordinator compared them. The other
-  had found the list and the map too, but later, and had done several counts
-  itself as well. The answers to each question were filed side by side. A
-  comparison of how good they are was not found. Whether the next round of such
-  work finds less a second time nobody could see yet.
+  The skill names the moments to look: when the curator asks how something came
+  about, before somebody is sent to find out, and before a finding is told as
+  new. The coordinator then reads the earlier studies itself. A worker, whose
+  brief names the studies found, goes down through the conversation: the map
+  first, then the marks (`marks.py`), then the messages, and a search for words
+  last. This stands in `references/analysis.md`, "Finding out what happened".
 open: >-
-  The messages of the commits `665afb809b` and `b05e0fd6b2` say what to count
-  at the next round of such work: how many agents open the list of studies or
-  ask the marks before they search by words, against 14 and 3 of 55, and how
-  many findings are made twice, against seven of nine. INDEX still does not
-  name the findings of a report.
+  Whether fewer findings are made twice can only be seen in a next round of
+  such work. The commit `b05e0fd6b2` says what to count then: how many agents
+  open `STUDIES.md` or ask the marks before they search for words, against 14
+  and 3 of 55, and how many findings are made again, against seven of nine.
+  INDEX still does not name the findings of a report. The new lenses do not
+  grow with the conversation: somebody has to run them again.
 from:
-  matter: 27eff5cf-4f2c.1,5,6,7,8,9
-  wrong: 2d4fe543-2360.1,2,4,5 e9732cad-390c.6,7
-  why: 2d4fe543-2360.3
+  matter: 27eff5cf-4f2c.1,2,5,6,7,9
+  course: >-
+    2d4fe543-2360.1,2,3,4,7 867914f5-fb2a.2 f51cddc5-5969.2 524d6180-7144.1
+    0a925be4-9661.1,7,9,10,14 3404425b-3064.9 9ac55057-f562.2
+    bfb85f6b-60a8.1,2,3,4,5 5fb96fd3-7963.1,2,3,12 03e68d48-e1e4.1,2
+    821d339e-8331.1 5d99a077-0a69.5,6 6c3ab1aa-e02e.9,10 c60d7ad8-11e6.1
+    27eff5cf-4f2c.10 87435225-5e1d.2,8 f9613a3b-e135.4
   method: e9732cad-390c.8,9
-  done: 5d99a077-0a69.4,5,6 6c3ab1aa-e02e.9,10,11 bfb85f6b-60a8.1,2,3
-  worked: >-
-    524d6180-7144.1 0a925be4-9661.1,2,4,13 bfb85f6b-60a8.4 5fb96fd3-7963.1,2,3
 commits: >-
-  97d913a94e the count, 665afb809b the studies by question, 8c2d90d2da
-  93790904f5 b05e0fd6b2 the skill, fdf27302bd bbf470efda the phases and the
-  map, 72fa2fc4be the seven questions
+  97d913a94e the count, fdf27302bd bbf470efda the phases and the map,
+  72fa2fc4be the seven questions, 665afb809b the studies by question,
+  8c2d90d2da 93790904f5 b05e0fd6b2 the skill, eedd7db59e the trace, 259faba67d
+  the timeline
 workers: >-
-  a648ea87b4110f05e the count, ad994c5bf28784ec3 the skill and the list of
-  studies, afea7dfe628455f06 the map, a3cbb1a6ff26b7454 the seven questions,
-  a04ecb359aa2b8ae9 a996d2f30ed71662a sessions with the old text,
-  aabe215486610f43e a73f4f08572a9a75b with the new
+  a648ea87b4110f05e the count, afea7dfe628455f06 the lenses and the map,
+  a3cbb1a6ff26b7454 the seven questions, ad994c5bf28784ec3 the skill and the
+  list of studies, a04ecb359aa2b8ae9 a996d2f30ed71662a sessions with the old
+  text, aabe215486610f43e a73f4f08572a9a75b with the new, ab9eec9bf538a84b3 the
+  fresh reader, a54cf431674ff7bcf the trace, a5baca8e230235764 the timeline
 docs:
   "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
   reuse-in-this-round.md,
   coordinator/process-engineering/workbench/STUDIES.md,
   coordinator/process-engineering/workbench/phases/PHASES.md,
   coordinator/process-engineering/next-steps-2026-12-31/seven-questions.md,
-  coordinator/process-engineering/next-steps-2026-12-31/DRAFT.md,
+  coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md,
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
-  the-boot-since-summer.md,
+  lost-orders.md,
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
-  lost-orders.md"
+  the-boot-since-summer.md"
 phases: 110
-kind: studies of the past work, on file and not used
+kind: >-
+  studies of the past work, on file and not used, rule known and not followed
