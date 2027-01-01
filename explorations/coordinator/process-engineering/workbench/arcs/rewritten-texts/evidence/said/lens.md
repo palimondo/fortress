@@ -1,0 +1,6 @@
+`arc.yaml` is mended and sound in the check. `lens.md` is written, a good page. There is no `report.md`, since no control sample was named.
+**Newly in the arc:** facts left the workers' reading lists on 8 October. The curator also refused to have September's check dropped. Comparing with the old text is a fixed step for one part of the workers' skill, and 25 of its 29 reports list faults. It finds most losses, not all, and today's method no longer asks for it in most cases.
+**Points that changed:** principles went from "works" to "nobody looked", and settling losses by name from "nobody has tried" to "works". Exact words became "notes do not work", since it isn't shown that the words alone help. The list, the clause and the cold read are worded more narrowly.
+**Corrected at the sources:** the 45 percent growth is for all three skills together. Six lost rules, not five, came from the trial part. Six skeptics, not 49, show that the skill wins over the prompt.
+**Not followed:** the check wanted the page of changes back as a step; for length it stands inside a point. I left out how often orders get lost, because the two counts on file group differently, and say only that it is not shown to get rarer.
+**Length:** some 2,600 to 2,700 words by my estimate, so still a little over 2,500.
