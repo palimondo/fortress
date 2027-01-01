@@ -200,13 +200,20 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       /* A varargs one at n arguments; one without a varargs parameter as it is. */
       def at(n: Int): Option[Declared] =
         if (least.forall(_ + 1 == n)) Some(this)
-        else each.flatMap(_.oneByOne(n)).map(_.copy(least = least, each = each))
+        else each.flatMap(_.oneByOne(n)).map(_.spread.copy(least = least, each = each))
+
+      /* A dotted method's one parameter of a tuple type as its elements (tupleParamSpread). */
+      def spread: Declared =
+        if (byReceiver.isEmpty) this else withDomains(a => Some(tupleParamSpread(a.getDomain))).getOrElse(this)
 
       /* A varargs one at its expansion to one parameter, which takes the arguments of a call as
-       * one tuple where that parameter's type holds it; none for a functional method, which takes
-       * self beside the parameter, and none where the signature is that expansion. */
+       * one tuple where that parameter's type holds it, the signature itself where it is that
+       * expansion, for a dotted method with the tuple's elements in place of the parameter; none
+       * for a functional method, which takes self beside the parameter. */
       def ofOneTuple(isMethod: Boolean): Option[Declared] =
         if (self.isDefined) None
+        else if (least == Some(0) && Signature.canHoldTuple(arrow.getDomain) ||
+                 isMethod && least == Some(1) && size > 2) Some(this)
         else each.flatMap(_.withDomains(a => {
           val s = Signature.of(a)
           (s.plain, isMethod) match {
@@ -247,13 +254,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         case Some(d) => each.copy(byReceiver = each.withDomains(a => { val s = Signature.of(a)
                                     Some(Signature.domainOf(d :: s.plain.drop(1), s.varargs, s.keywords)) }).map(_.arrow))
       }
-      def spread(d: Declared) = if (declarer.isEmpty || f.parameters.size != 1) d else d.withDomains(a => Some(tupleParamSpread(a.getDomain, f))).get
-      if (!toListFromImmutable(f.parameters).exists(NU.isVarargsParam(_))) spread(whole)
-      else {
-        val one = whole.oneByOne(whole.size + 1).getOrElse(whole) // whole where a parameter has no type, which is refused
-        val read = spread(one)
-        read.copy(least = Some(whole.size), each = if (read.size == one.size) Some(whole) else None)
-      }
+      if (!toListFromImmutable(f.parameters).exists(NU.isVarargsParam(_))) whole.spread
+      else // whole where a parameter has no type, which is refused
+        whole.oneByOne(whole.size + 1).getOrElse(whole).spread.copy(least = Some(whole.size), each = Some(whole))
     }
 
     /* A dotted method's receiver as specificity, the Meet Rule and the Return Type Rule read it:
@@ -273,9 +276,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * then reads the two at one parameter type (overloading.tex, "Meet Rule"). A parameter of
      * type (), the tuple of no elements, leaves the receiver alone, as a method of no
      * parameters has it. */
-    private def tupleParamSpread(dom: Type, f: JavaFunctional): Type = dom match {
-      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil)
-           if f.parameters.size == 1 && elems.size != 1 =>
+    private def tupleParamSpread(dom: Type): Type = dom match {
+      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil) if elems.size != 1 =>
         if (elems.isEmpty) receiver else STupleType(info, receiver :: elems, None, Nil)
       case _ => dom
     }
@@ -871,10 +873,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // varargs at its own number, a varargs one at each, so the pair is read at
                            // each such number as the expansions have it, beside a varargs declaration
                            // as beside a plain one (overloading.tex, "Applicability for Functionals
-                           // with Varargs and Keyword Parameters"). Each number past one more than
-                           // the most elements that a signature of the set has is read as that one is,
-                           // so the numbers up to it stand for every number.
-                           val past = signatures.map(_.size).max + 1
+                           // with Varargs and Keyword Parameters").
+                           // past is one more than the most elements that a signature of the set or the
+                           // one tuple of a varargs declaration (ofOneTuple) has, and the numbers up to
+                           // it stand for every number. No declaration without varargs and no one tuple
+                           // has as many elements, so a declaration takes that many arguments one by one
+                           // or by one type that holds tuples of any size, as Any. One by one, both the
+                           // last argument at past and the one before it go to the varargs parameter, so
+                           // a larger number only repeats the last place of each declaration. Where the
+                           // varargs types of two are tuples, the one tuple of either meets the other at
+                           // its own number of elements, which is below past.
+                           val past = (signatures ++ signatures.flatMap(_.ofOneTuple(isMethod))).map(_.size).max + 1
                            for ((v, i) <- signatures.zipWithIndex; p <- signatures.drop(i + 1);
                                 n <- ((v.least, p.least) match {
                                         case (Some(l), Some(m)) => (math.max(l, m) to past).filter(n => n != l + 1 || n != m + 1)
@@ -923,9 +932,12 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // A varargs declaration's expansion to one parameter takes a call's
                            // arguments as one tuple too (ofOneTuple), so it is read beside each other
                            // declaration at each number of arguments but one, which is read above.
-                           // Where the varargs one has the other's parameters at that number, its
-                           // receiver makes it the more specific there, and no call is left to the two.
-                           for (v <- signatures; w <- v.ofOneTuple(isMethod); p <- signatures; if !(p eq v)) {
+                           // A signature that is that expansion is read above beside one without
+                           // varargs too. Where the varargs one has the other's parameters at that
+                           // number, its receiver makes it the more specific there, and no call is left
+                           // to the two.
+                           for (v <- signatures; w <- v.ofOneTuple(isMethod); p <- signatures;
+                                if !(p eq v) && (!(w eq v) || p.least.isDefined)) {
                              val single = if (isMethod) 2 else 1
                              val others = p.least match {
                                case Some(l) => (l to past).toList.flatMap(p.at(_))

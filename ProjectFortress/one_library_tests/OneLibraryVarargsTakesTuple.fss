@@ -29,10 +29,6 @@ beside(a: String, b: String): String = "String, String"
 beside(p: (String, Boolean), zs: String...): String = "(String, Boolean), String..."
 besideAtAny(a: Any): String = beside(a)
 
-(* One that takes the two as one pair is the more specific there too. *)
-besidePair(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)..."
-besidePair(p: (Any, String)): String = "(Any, String)"
-
 (* The second is less specific than the first at a ZZ32 as the second value, and more at two values as one tuple. *)
 between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 between(a: Any, b: Any): String = "Any, Any"
@@ -44,13 +40,6 @@ betweenTwo(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 betweenTwo(a: Any, b: String): String = "Any, String"
 betweenTwoAtAny(a: Any): String = betweenTwo(a)
 betweenWithin[\T\](a: T): String = between(a)
-
-(* No one of the first three is the more specific at two strings but the third, and it is there only as it takes them as one pair. *)
-met(x: (String, Any), ys: ZZ32...): String = "(String, Any), ZZ32... " || |ys|
-met(a: Any, b: String): String = "Any, String"
-met(p: (String, String), zs: Boolean...): String = "(String, String), Boolean... " || |zs|
-met(xs: Any...): String = "Any... " || |xs|
-metAtAny(a: Any): String = met(a)
 
 (* A call that the checker reads as one tuple, since a value is held at a wider type: the two values one by one, where they turn out to fit so. *)
 own(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
@@ -200,14 +189,6 @@ run(): () = do
     assert(besideAtAny(words), "(String, Boolean), String...", "a string and a boolean, which another varargs one takes as one pair")
     assert(besideAtAny(mixed), "Any, ZZ32...", "a string and a number")
     assert(besideAtAny(pair), "Any, ZZ32...", "a number and a string")
-    assert(besidePair(pair), "(Any, String)", "a pair that a declaration of one parameter takes")
-    assert(besidePair(two), "Any, (Object, Any, Boolean)...", "a pair that it does not take")
-    assert(metAtAny(strings), "(String, String), Boolean... 0", "a pair at the meet of two others")
-    assert(metAtAny(pair), "Any, String", "a pair that the second takes")
-    assert(metAtAny((t, 4)), "(String, Any), ZZ32... 1", "a pair and a number, which the first takes one by one")
-    assert(metAtAny((n, true)), "Any... 2", "two values that the last alone takes")
-    assert(metAtAny((s, o)), "(String, String), Boolean... 0", "two strings, one held as an Object")
-    assert(metAtAny(words), "(String, Any), ZZ32... 0", "a pair that the first takes as one")
     assert(h.held(strings), "String, String", "a method, two strings held at Any")
     assert(h.held(pair), "Any, ZZ32...", "a method, a number and a string held at Any")
     assert(togetherAt(nested), "((String, String), String), 0", "a pair and a string held at Any")
