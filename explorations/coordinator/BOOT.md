@@ -2,6 +2,8 @@
 
 # Boot note
 
+**OUT OF DATE since the night to 1 January 2027, until the note is written anew (07:50 his time):** sections 1, 2 and 4 tell what was. What holds now: `PLAN.md`, "The way to the next batch"; `process-engineering/workbench/arcs/README.md` (the layer is called "arc", and three arcs stand); `HELD.md`, "The probes' state for the next batch's planning" (never `probe/takes` at `705681368d`); and the ask that waits for him, step 4, `process-engineering/next-steps-2026-12-31/step-4-from-the-arcs.md`, put to him at 06:50 UTC.
+
 **State at 22:35 UTC on 31 December 2026** (one hour later his time).
 
 ## 0. The boot: the light one, and lighter than last time
