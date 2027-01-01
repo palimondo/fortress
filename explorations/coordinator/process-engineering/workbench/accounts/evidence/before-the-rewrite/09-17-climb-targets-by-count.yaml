@@ -1,0 +1,97 @@
+episode: >-
+  Climb targets chosen by a wrong count, the first missing name at which a test
+  program stops; a count of all missing names showed that the small rungs do
+  not lead to microGPT
+when: 2026-09-17 to 2026-09-19
+matter: >-
+  The compiler's library lacks many names that the interpreter's library has.
+  The ladder is a run of 410 test programs, 381 of them the interpreter's own
+  tests, through the compiler, and it notes where each one stops. The climb of
+  17 September took its rungs from it: the name at which most programs stop
+  came first. The aim behind the climbs is one program, microGPT, compiled. The
+  curator asked what the next climb would hold, whether its work can be done in
+  parallel at all, and whether some design has to come first.
+wrong: >-
+  The climb raised the programs that pass from 59 to 81, and microGPT still
+  stopped where it had stopped before, at the array types that the compiler's
+  library lacks. The new first name of the list, `ImmutableArray` with 26
+  programs, was one of these. No rung could take it, since it needs a decision
+  that is the curator's: how arrays are stored. The coordinator still gave the
+  list as the measure of what comes next.
+why: >-
+  The list counts each program once, under the first missing name that the
+  compiler's output reports. But the compiler reports all missing names of a
+  program in one go. A worker read all of them for the 139 programs that stop
+  at missing names. Of the 26 programs under `ImmutableArray` only two lack
+  nothing else, and of the 20 under `LexicographicOrder` none. `Maybe` is the
+  first missing name of two programs, and it is missing in 59. So the list says
+  which names stand in front, and not which programs a rung sets free.
+
+  In the climb itself none of the 22 new passes had come from a rung that added
+  a missing name for such a program. They came from rungs that worked on a
+  later phase: the type check, the code generator, the run.
+method: >-
+  1. Count for each program all that it lacks. The ladder keeps the compiler's
+  whole output of each program, so nothing had to be run again. The worker
+  collected every name that the output calls undefined or not defined. It
+  credited a rung with a program only if the rung adds all of the program's
+  missing names and the output has no other error.
+
+  2. Sort the rungs by what stands behind them: free, or waiting for a decision
+  that is the curator's. By this count all 14 free rungs together would move 38
+  programs on, mostly to the next phase and not to a pass. 303 of the 381 tests
+  of the interpreter did not pass, and 104 of these waited for arrays, for
+  sizes in types, or for the library's general loops and sums.
+
+  3. Measure by the goal and not by the test programs. For batch 1 the
+  coordinator counted how often microGPT itself uses each name, in the two
+  versions of it that were to be compiled, the APL program and the flat one:
+  `MOD` 32 times, `exp` 8, `log` 7, `round` 3, and `Maybe`, `ceiling` and
+  `recordTime` never. So the rung with the integer operators and the rung with
+  the functions on floating-point numbers, third and seventh by the count of
+  test programs, came first and second. The coordinator also held the ten
+  faults that the repair batch had left unrepaired (rows 319 to 328 of the gap
+  ledger) against the two programs. None of the ten stopped these programs
+  where they stood then, so none was put before the rungs. One of them, that a
+  top-level variable which an api exports does not link, was going to stop both
+  later.
+worked: >-
+  Partly. Batch 1 brought the passes from 81 to 85. A full run of the ladder on
+  19 September confirmed the 85. It also sent the 18 files of the two microGPT
+  programs through the compiler, and none of them compiled. Each stopped at one
+  of four missing names, `Array`, `Vector`, `ImmutableArray` and `Char`. By the
+  coordinator's reading all four names wait for the decision about arrays, and
+  until it is taken no other rung of the ladder brings microGPT closer.
+
+  `Maybe` had been taken into batch 1 although microGPT does not use it,
+  because so many programs lack it. But with this rung not one more program
+  passed. Two test programs had lacked only `Nothing`, the empty case of
+  `Maybe`, which came with this rung, and even they still failed. They write it
+  with a type, `Nothing[\ZZ32\]`, as the interpreter's library does. The rung
+  declared it without one, `Nothing`, as the specification does.
+
+  The recount also answered the question about parallel work. The free rungs
+  can be built side by side because they are small. The rungs that would move
+  much need each other, and no size of batch makes them independent.
+open: >-
+  How arrays are stored. The report of 17 September lists what a sketch for
+  this decision has to hold: the three possible shapes, their measured cost,
+  and a trial of whether the class loader can choose the storage by type. When
+  batch 1 had landed, the sketch was not written yet. Work on sizes in types
+  could start without it.
+from:
+  matter: 02cb2cd0-1f5e.1,2,3 40d8d003-7440.3
+  wrong: 90911a77-cd95.2,3 c96d74f5-369e.10,11,13
+  why: 2b0b906b-e380.3 40d8d003-7440.3
+  method: 2b0b906b-e380.2 ab6d01a4-083d.10,12,13
+  worked: 3b6e5bbd-0962.1,2,11 5e110840-2224.1,2 2b0b906b-e380.2
+  open: 2b0b906b-e380.8,9 653cbf40-4b34.6
+commits: >-
+  266e437a5c the climb's record, 18e4b0c51f the survey, cb242a2d8c batch 1's
+  choice, 6b788f0ccf batch 1 landed, 44a1db973c the full run of 19 September
+workers: a519a005694054281 the full run of the ladder
+docs: >-
+  coordinator/next-climb.md, coordinator/next-climb/candidates.md,
+  coordinator/CLIMB-BATCH-1.md, compile-ladder/CLIMB.md
+phases: 14, 15, 18
+kind: climb batch, wrong measure for the goal

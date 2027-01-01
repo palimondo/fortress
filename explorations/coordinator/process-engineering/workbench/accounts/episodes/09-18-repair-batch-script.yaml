@@ -1,0 +1,156 @@
+episode: >-
+  Batch workflow script, its first whole form: a costly judge only after a
+  refusal, workers that push to `wip/` branches, all stages in one file; a
+  machine restart and a broken-off turn cost little
+when: 2026-09-18 to 2026-09-19
+matter: >-
+  The repair batch, two rungs R1 and R2 that repaired faults of the first
+  climb, had to be run again. Its first run had died with its container on 17
+  September. The workers had been forbidden to commit, so the work of four
+  agents was lost. The recovered script ended after the skeptics. The later
+  stages were to have been added by resuming the run, which only its own
+  session can do.
+
+  On 18 September the coordinator wanted to add these stages and launch. The
+  curator first wanted to talk the script through. Fable, the costly model, was
+  available again, and was to judge where work goes back for a new design:
+  seldom, and with its context prepared.
+course: >-
+  An agent for which the script names no model takes that of the session. The
+  coordinator now ran on Fable, so all workers would have done so too. The
+  coordinator proposed Opus for all, and a judge on Fable for three moments: a
+  skeptic refuses a rung, a worker stops at what it takes for a decision of the
+  curator's, or the merged tree is red. Its reason was that workers had decided
+  badly when a refusal made them redesign under pressure. The curator agreed
+  and added two things. The script names the model family, `opus`, and no
+  version. The judge gets no model, so it follows the session to Opus when
+  Fable has run out.
+
+  Then the curator asked whether workers could commit as they go, on temporary
+  branches. The coordinator saw that the ban had served only a clean history,
+  and that a worker's branch need never be merged. The curator allowed the
+  agents of a workflow to push to `wip/` branches of their own.
+
+  A small trial showed that two agents run at once on this machine and that the
+  name `opus` works. The completed script went into the repository, as the
+  curator wished, and the launch was written down in steps, since a compaction
+  came before it.
+
+  The batch started at 22:57. At 23:22 the platform restarted the machine. The
+  disk survived, the run did not. The coordinator added a paragraph for workers
+  whose branch already holds commits, and launched the script again at 23:28.
+  The curator asked why the run was not resumed. A resume gives back the
+  results of finished agents and starts all others from their prompts, and here
+  none had finished. The record kept only that a dead run is never resumed,
+  which is right only where no agent has finished.
+
+  The new workers checked for some 20 minutes what they had inherited, and
+  found a data race in a test and a fault in R1's change. R2 was approved. R1
+  was refused, since it made a working program overflow the stack. The judge
+  ordered a repair, a second skeptic approved it, and at 03:22 both rungs
+  landed behind one green gate.
+
+  In the morning the script was copied for the next climb, the four rungs of
+  batch 1. At 07:46, half an hour after the launch, a turn of the coordinator's
+  was interrupted, and the run died in the same second. At 07:50 the
+  coordinator called the batch healthy, from the pushed branches alone. Only at
+  08:22 did it look at the agents' last records and the running Java processes.
+  It told the curator that a message of theirs had cut the turn. The curator
+  denied having interrupted anything, and by the transcript that message was
+  sent two minutes after the death. The batch went on from its branches and
+  landed at 11:35.
+
+  Meanwhile a worker had measured the repair batch and proposed eight changes
+  to the script. The coordinator also wanted to change the order, since a
+  finished rung had waited 42 minutes for its skeptic. A second reviewer
+  replayed batch 1 and found that this would save 0.3 minutes: the time lay in
+  the last stages, which follow one another. So the gate was put beside the
+  review instead. On the curator's go a worker built all this in.
+method: >-
+  1. Before the launch the coordinator makes a worktree for each rung on a
+  branch `wip/<name>`, cut from the common base, and pushes the empty branch.
+
+  2. Worker and skeptic commit there at each milestone and push at once: the
+  failing test, the change with its passing test, the report.
+
+  3. The gather applies the net change of an approved branch (`git diff
+  BASE...wip/<name>`) to `main` and makes one commit.
+
+  4. A worker on a branch with commits is told: "Committed work is yours to
+  verify, not to redo: read it as you would a colleague's, re-run its checks
+  rather than trusting its logs, and continue from where it stops."
+
+  5. During the run the coordinator checks every 30 minutes whether the agents
+  live. This also saves their transcripts, since the backup runs only at the
+  end of a turn.
+
+  6. The judge gets the worker's report and the skeptic's verdict in its brief,
+  and a list of what else to read. It builds and tests nothing. It orders a
+  repair in numbered steps, which an Opus worker carries out, or drops the
+  rung, or puts a question to the curator. A second refusal drops the rung.
+outcome: >-
+  The branches saved the work twice in twelve hours. They cost 2.5 percent of
+  the repair batch's time.
+
+  The judge was called twice for six rungs, each time after a refusal, and both
+  repairs were approved. But it was not as lean as had been wanted. The
+  coordinator had reckoned with 40,000 tokens and a handful of calls. It became
+  42 calls and 215,000 tokens in the repair batch, and hardly less in batch 1,
+  since the judge opened the change, the reports and every cited passage
+  itself, as its brief asked.
+
+  Two ledger rows that a skeptic had recommended were overlooked until the
+  review found it, because the skeptic's form had a field for required
+  corrections and none for recommendations. Since the evening of 19 September
+  the form has it. The script, `climb-batch-workflow.js`, now serves any batch:
+  only a marked block at its head changes, the manifest.
+open: >-
+  Whether Opus would have ruled as well as Fable was not tried. The two bad
+  rungs of the first climb had passed their skeptics, so this judge would not
+  have seen them. No worker had stopped and no merged tree had been red, so two
+  of the three moments were untried.
+
+  What a worker does between two milestones is still only on the disk. What had
+  interrupted the turn at 07:46 was not known.
+from:
+  matter: >-
+    9286998b-c52b.2,3,4 83b0cf54-8c67.3 9c544ac1-de1f.2,12
+    c0f6021a-fc07.3,4,5,8,9,12
+  course: >-
+    a4b028d1-ba15.3,4,5,6,7,8 fe12b7c5-44f5.1,2,3,4,8,9,11
+    ccc32edc-9e50.1,2,3,4,7,9,10,11,12 b1263b52-7e1f.1 570325de-4574.1
+    db8133c1-fd39.1 ea0fe80c-70ab.1,2,3 b44b21ea-dcad.1
+    41cfb4dc-a893.1,2,3,4,5,6 cc22d53c-c790.2,3,4 87bd335c-a520.2
+    1d5da440-465f.2 8b0553af-c585.1,2,5 78db2f7b-8466.1,2,4,5 2504aebe-a3c0.1
+    d2ca515a-cf25.1 bdcd6308-83c6.1,6 4ffc5bd6-4611.9 2093d155-8dbd.1,2,3
+    23e32a2d-a178.1 0a5f65ad-66ee.1,2 f6432d59-ab0c.6,7,8,24
+    ab6d01a4-083d.1,13,18 c6e8e090-a590.1,2,3 a22a3e04-2c62.1,2,3,4,5
+    de95a0d7-ee3e.3 106aa291-6351.2 3b6e5bbd-0962.1 015e07f6-2acf.1
+    3b6e5bbd-0962.12 653cbf40-4b34.8 71d73dc3-5485.2,7 73c26132-d5a8.8,9
+    f7b88309-9b45.1,6,7,16,17 34534a08-84a6.1
+  method: >-
+    ccc32edc-9e50.3,4,5,6 41cfb4dc-a893.3,7 01981e82-a387.1 a4b028d1-ba15.5,6,7
+    41cfb4dc-a893.2 ccc32edc-9e50.7 a22a3e04-2c62.4
+  outcome: >-
+    2093d155-8dbd.4,5 106aa291-6351.2 3b6e5bbd-0962.8 a4b028d1-ba15.5
+    71d73dc3-5485.5,7 f7b88309-9b45.9,16,17 c2ccafb7-b915.1
+  open: 7e7461d7-086a.2 c96d74f5-369e.3 bdcd6308-83c6.6 de95a0d7-ee3e.3
+commits: >-
+  4aae6fdf5e the recovered script, aebca84cf8 the whole script with judge and
+  branches, 49ee5e91a8 the launch as five steps, 1ab188abe6 the paragraph for a
+  second start, e6db75e8e5 the restart in the record, 66c016c80f the repair
+  batch landed, cb242a2d8c the copy for batch 1, 6b788f0ccf batch 1 landed,
+  a0fcf0a966 the script for any batch
+workers: >-
+  a7c27665c35438cab the judge on R1, aacbe9dfc09c1edd0 the judge on N,
+  ac7ebf49398e71e55 the review of the repair batch, a699ddf2ae89f0b62 the
+  attack on the plans, a051ee14afa3e3bfe the changes of the script
+docs: >-
+  coordinator/repair-batch-workflow.js, coordinator/batched-climb-plan.md,
+  coordinator/remote-container.md, coordinator/repair-batch-review.md,
+  coordinator/process-decisions-review-1.md,
+  coordinator/climb-batch-workflow.md,
+  compile-ladder/repair-r1-atomic-static/JUDGE.md,
+  compile-ladder/rung-integral-ops/JUDGE.md
+phases: 16, 18
+kind: climb batch, models and effort, new way of working

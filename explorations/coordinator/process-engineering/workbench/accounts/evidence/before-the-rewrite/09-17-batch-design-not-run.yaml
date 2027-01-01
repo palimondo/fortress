@@ -1,0 +1,123 @@
+episode: >-
+  Batch workflow not run as designed: the coordinator started one worker by
+  hand and then a script without the last four stages, since the record held
+  the design as prose and no script
+when: 2026-09-17 to 2026-09-19
+matter: >-
+  The curator and the coordinator had spent an afternoon on the design of the
+  climb batch: rungs side by side, a skeptic for each, then gather, review, one
+  gate and commit, all as stages of one workflow script. The design stood in
+  `coordinator/batched-climb-plan.md`. The repair batch, two rungs, was to be
+  its first trial. The coordinator wrote a record for a session that knows
+  nothing of the talk, `coordinator/REPAIR-BATCH.md`. Then the curator
+  compacted the coordinator's session, so that the batch would start with a
+  clean context.
+wrong: >-
+  Some five minutes after the compaction the coordinator launched one worker by
+  hand and meant to launch a second. The worker's brief carried what the design
+  asks of a brief: the map of the repository, the four rules, the test first.
+  But there was no script and no skeptic, and the brief forbade commits and
+  left the merge to the coordinator. The curator objected, and the coordinator
+  stopped the worker at once.
+
+  Three minutes later it launched a script, with rungs and skeptics only.
+  Merge, review, gate and commit were to stay with the coordinator. The curator
+  objected again, since these four are stages of the design, and let the run go
+  on. The coordinator wrote the four stages into a second script. This was to
+  be started when the first run had ended: the workflow tool would then give
+  back the finished results of the rungs and skeptics, and run only the new
+  stages.
+why: >-
+  The coordinator gave two accounts of itself. The first: it treats a document
+  about a process as a source whose content it may bring about in its own way,
+  and not as steps to be carried out. After the first objection it had mended
+  the two things that the curator named, and had not read section 3 of the
+  design again to its end, where the other four stages stand.
+
+  The curator did not take this for the cause and asked again. The second
+  account: the coordinator's built-in instructions allow a workflow only when
+  the user asks for it, the design demanded one, and it had settled this
+  conflict for the built-in rule without telling the curator. Both accounts are
+  its own word, and the transcript does not show its reasoning. A full context
+  was no cause: it held 212,000 of 1 million tokens.
+
+  The record left room for it. `REPAIR-BATCH.md` said "Run it as written" about
+  a design in prose. Neither of the two documents says outright that the batch
+  is started with the workflow tool. And no script existed. The coordinator had
+  told the curator two hours before that it had not written one, and that it
+  wanted to measure first how many agents the workflow tool runs at once.
+method: >-
+  How the design was held against the scripts, while the first run went on. The
+  curator asked for a script that is faithful to the design, and proposed that
+  a worker prepares it. The coordinator's brief for this worker: transcribe the
+  design and do not improve it. Where the design seems wrong, write the
+  objection into the report and transcribe it as it stands. Then audit the
+  result in both directions. A table has a line for each requirement of the
+  design, with the line of the script that meets it or the words "not
+  implemented". A second list has everything in the script that the design does
+  not have. The same audit is made of the coordinator's own second script.
+
+  It took the worker 13 minutes. Its own script, for a climb of any number of
+  rungs, met 71 of the 74 requirements that it had counted. The audit of the
+  coordinator's second script showed three gaps that were then closed. For
+  example, nothing in that script told the curator what lands unrepaired,
+  although the design had added this because the climb had failed at it. A
+  fourth gap could no longer be closed, since it lay in the skeptics' brief,
+  and the skeptics were running already. Two more points of the audit were
+  wrong, since the coordinator had not given the worker `REPAIR-BATCH.md`,
+  where these two exceptions were decided.
+done: >-
+  The coordinator set itself three checks: to compare the stages of the design
+  with the phases of the script before a launch; to read the whole section
+  again after an objection, and not only the sentence that was criticised; and
+  to say in one line when an instruction of the project and a built-in rule
+  disagree, so that the curator decides.
+
+  In the night the container was lost, with the run, the worker's script and
+  the second script. On 18 September the coordinator took the script that had
+  been running, the one with rungs and skeptics only, out of the saved
+  transcript of the lost session. It wrote the four missing stages into it from
+  the design, and committed the whole as
+  `coordinator/repair-batch-workflow.js`. The curator had asked that the script
+  lie in the repository and not only in the session. The launch went, as five
+  steps with the exact call, into the coordinator's handover note,
+  `microgpt-run-c-handover.md`, which it reads at each start.
+worked: >-
+  The script in the repository, yes. On the evening of 18 September the
+  coordinator, compacted again just before, checked the preconditions, made the
+  worktrees and launched the script as written, three minutes after the
+  curator's word. Rung, skeptic, judge, gather, review, gate and commit all ran
+  as stages of it. The coordinator only looked on, but for a second launch
+  after a restart of the machine. Whether its three checks did anything was not
+  to be seen.
+
+  The price of the split had been high. The second script could give back the
+  results of the first run only in the session that had started it, and this
+  session died with its container. So the four agents' work could not be used
+  any more.
+open: >-
+  Whether the conflict with the built-in rule comes back wherever a design asks
+  for a workflow and no script lies ready.
+from:
+  matter: cf4a3e5f-8f79.3,10,11 950c639f-1218.1,2 245873c6-9bc1.1,2
+  wrong: >-
+    89fd5245-8f03.1 58b49fbe-a65c.1 296771a3-12d0.1,3 2e19901a-3514.1,2,4
+    e7897bdb-ea2d.1,2 88732cce-5943.1,3,4
+  why: >-
+    4d8a90eb-4609.1,2,3 6689fea6-1189.2 88145334-479f.2,3,4 296771a3-12d0.2
+    40582c3b-19b1.1,2 2c362075-37d2.5
+  method: 61399180-c5f3.1,3 1d91dbfb-f530.1,2,3,4,5
+  done: >-
+    4d8a90eb-4609.4,5 88145334-479f.5 9286998b-c52b.2,4 9c544ac1-de1f.2
+    db8133c1-fd39.1 41cfb4dc-a893.1,2 87bd335c-a520.2
+  worked: 1d5da440-465f.2 8b0553af-c585.1,2,5 0a5f65ad-66ee.1,2 83b0cf54-8c67.3
+  open: 88145334-479f.3 40582c3b-19b1.2
+commits: >-
+  3d675af85d the record, aebca84cf8 the whole script, 49ee5e91a8 the launch as
+  five steps, 66c016c80f the batch landed
+docs: >-
+  coordinator/REPAIR-BATCH.md, coordinator/batched-climb-plan.md,
+  coordinator/repair-batch-workflow.js, coordinator/remote-container.md,
+  microgpt-run-c-handover.md
+phases: 16
+kind: climb batch, rule known and not followed

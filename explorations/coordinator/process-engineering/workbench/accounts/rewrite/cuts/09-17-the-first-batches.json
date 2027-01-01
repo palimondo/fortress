@@ -1,0 +1,169 @@
+{
+ "pieces": {
+  "09-14-transcript-backup-silent": {
+   "a": "17 September: no snapshot had reached GitHub for three days, the large file written in parts, the proof that nothing was lost, and the packing of the git objects",
+   "b": "18 September: the transcripts of the workflow agents that the backup had never taken, how this was proved, and the repair and its test"
+  },
+  "09-17-batch-design-not-run": {
+   "a": "the evening of 17 September: the record for the repair batch, the two launches after the compaction, the coordinator's accounts of the cause, and the script held against the design",
+   "b": "18 September: the whole script put into the repository, the launch written down as five steps, and the run as written"
+  },
+  "09-17-lost-container": {
+   "a": "the frozen session, what was lost with it, the move into another container, and the manual for such a case",
+   "b": "the evening of 18 September and the night after it: workers that commit on branches of their own, all stages in one script, and the restart of the machine 25 minutes after the launch"
+  }
+ },
+ "groups": [
+  {
+   "name": "09-17-batch-design-not-run",
+   "topic": "the start of the repair batch on the evening of 17 September: its record, the compaction before it, the launch, and the talk about the launch",
+   "from": "2026-09-17",
+   "to": "2026-09-17",
+   "phases": [
+    15,
+    16
+   ],
+   "files": [
+    "09-17-batch-design-not-run/a"
+   ],
+   "why": "This talk was about why the coordinator had not run the batch as designed, and it broke off when the session froze that evening; the script of the next day was made in another talk, after the loss of the container."
+  },
+  {
+   "name": "09-17-climb-targets-by-count",
+   "topic": "what the next climb should take up: how the rungs are chosen, whether they can be built side by side, and what they do for microGPT",
+   "from": "2026-09-17",
+   "to": "2026-09-19",
+   "phases": [
+    13,
+    14,
+    15,
+    18
+   ],
+   "files": [
+    "09-17-climb-targets-by-count"
+   ],
+   "why": "You asked about the next targets and about the use of the specification in one message, but the two went separate ways at once: the targets rested until batch 1 was chosen on 19 September, while the specification led on to the reviews and the repairs, and each fills an account."
+  },
+  {
+   "name": "09-17-lost-container",
+   "topic": "the session that froze on the evening of 17 September while the repair batch ran, and the day after it in another container",
+   "from": "2026-09-17",
+   "to": "2026-09-18",
+   "phases": [
+    16,
+    17
+   ],
+   "files": [
+    "09-17-lost-container/a",
+    "09-14-transcript-backup-silent/b"
+   ],
+   "why": "You expected to rebuild the lost work from the transcripts, and the search for them showed what the backup had never saved; so its repair became the first step of the recovery."
+  },
+  {
+   "name": "09-17-one-gate-per-batch",
+   "topic": "the time on the clock that a climb takes: where the hours of the climb of eight rungs went, the plan for climbing in batches, and what the first two batches took",
+   "from": "2026-09-17",
+   "to": "2026-09-19",
+   "phases": [
+    14,
+    18
+   ],
+   "files": [
+    "09-17-one-gate-per-batch"
+   ]
+  },
+  {
+   "name": "09-17-rungs-against-the-specification",
+   "topic": "whether the rungs of the climb fit the specification and the original team's intent, and what the workers and skeptics of the next batches are told about it",
+   "from": "2026-09-17",
+   "to": "2026-09-19",
+   "phases": [
+    13,
+    15,
+    18
+   ],
+   "files": [
+    "09-17-rungs-against-the-specification"
+   ]
+  },
+  {
+   "name": "09-17-transcript-backup",
+   "topic": "the backup of the transcripts to GitHub on 17 September, and the disk space that its snapshots take",
+   "from": "2026-09-17",
+   "to": "2026-09-17",
+   "phases": [
+    14
+   ],
+   "files": [
+    "09-14-transcript-backup-silent/a"
+   ],
+   "why": "This began with your question about the last commit on GitHub and was settled the same afternoon; the other gap in the backup came to light a day later, in the talk about the lost container, and is told there."
+  },
+  {
+   "name": "09-18-repair-batch-script",
+   "topic": "the workflow script of the repair batch, as it was worked out on the evening of 18 September: which model does what, where the workers keep their work, and where the script lies; and how it ran in the night and in batch 1",
+   "from": "2026-09-18",
+   "to": "2026-09-19",
+   "phases": [
+    16,
+    18
+   ],
+   "files": [
+    "09-18-judge-on-fable",
+    "09-17-lost-container/b",
+    "09-17-batch-design-not-run/b"
+   ],
+   "why": "The judge on Fable, the commits on branches and the script in the repository were settled in one talk of half an hour, went into one commit, and were tried together in the same night; three files had each told a third of it."
+  },
+  {
+   "name": "09-19-batch-killed-by-an-interrupt",
+   "topic": "climb batch 1 on the morning of 19 September: how the coordinator watches a batch that runs in the background, and what can stop one",
+   "from": "2026-09-19",
+   "to": "2026-09-19",
+   "phases": [
+    18
+   ],
+   "files": [
+    "09-19-batch-killed-by-an-interrupt"
+   ]
+  },
+  {
+   "name": "09-19-defects-without-a-test",
+   "topic": "which tests of the climbs stay in the gate, and the four decisions about the process that were taken before batch 2",
+   "from": "2026-09-19",
+   "to": "2026-09-19",
+   "phases": [
+    18
+   ],
+   "files": [
+    "09-19-defects-without-a-test"
+   ]
+  },
+  {
+   "name": "09-19-git-check-hook",
+   "topic": "the cloud platform's own Stop hook, which reminds the session to commit and push, from the first talk about it on 19 September to that of 19 October",
+   "from": "2026-09-19",
+   "to": "2026-10-19",
+   "phases": [
+    18,
+    19,
+    34,
+    50,
+    52
+   ],
+   "files": [
+    "09-19-git-check-hook"
+   ],
+   "why": "This one is a doubtful case, since ten days lie between your first remark and the next talk; it stays whole because that remark is a single exchange, too little for an account, and the silent answers that it brought were what the talk of 29 September began from."
+  }
+ ],
+ "beside": [
+  "09-19-own-reading seems to belong beside 09-19-batch-killed-by-an-interrupt: the batch that had died that morning was the reason why the coordinator first advised against a compaction while a batch runs.",
+  "09-15-library-route-unpriced seems to touch 09-17-climb-targets-by-count: the look back at the choice of the library quotes the survey of 17 September.",
+  "09-19-decisions-without-a-yes seems to touch 09-17-rungs-against-the-specification: the rungs of batch 1 decided for themselves where the specification is silent, as the talk of 17 September had settled it, and that file tells what came of these decisions.",
+  "09-27-run-resumed-not-relaunched seems to go back to 09-18-repair-batch-script: whether a run can be resumed after a restart was first asked in the night of 18 September, when the repair batch was launched a second time.",
+  "09-20-workers-on-fable seems to touch 09-18-repair-batch-script: that an agent without a model takes the session's was found for the script on 18 September, and came up again for workers launched by hand.",
+  "09-29-slow-transcript-backup seems to touch 09-19-git-check-hook: the question about the platform's hook came up while the curator checked how fast the Stop hooks had become.",
+  "11-03-backup-failed-silently seems to touch 09-17-transcript-backup: in both the backup stopped without a message because the hook hides a failure, but seven weeks lie between."
+ ]
+}

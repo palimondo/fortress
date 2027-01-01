@@ -108,7 +108,8 @@
     what: >-
       An interrupt of the coordinator's turn again killed what ran in the
       background, this time climb batch 1, and the coordinator again reported
-      it as healthy. The episode 09-19-batch-killed-by-an-interrupt has this.
+      it as healthy. The episode
+      evidence/before-the-rewrite/09-19-batch-killed-by-an-interrupt has this.
     from: 206400f5-a99a.1 a22a3e04-2c62.1,2,3
 08-30-link-in-a-long-message:
   2026-09-08:
@@ -150,20 +151,13 @@
       comparison of strategies only tables of time and tokens were found. Not
       checked a second time.
     docs: process-records/09-run-c.md
-09-14-transcript-backup-silent:
+09-17-lost-container:
   2026-09-29:
     what: >-
       The hook has run in the background since then and writes a log line with
       the result of the push for each pass, so a refused push can be seen. The
       episode 09-29-slow-transcript-backup has this change.
     docs: coordinator/remote-container.md
-09-17-climb-targets-by-count:
-  2026-09-20:
-    what: >-
-      The curator asked whether the climb had been busy work, climbing a local
-      minimum.
-    from: a8f646c0-386d.8
-09-17-lost-container:
   2026-09-30:
     what: >-
       Since that day each rung's worker makes its own worktree, by a command in
@@ -175,6 +169,12 @@
       pushed was taken over in under two hours, and the new machine started
       from a branch that had not been pushed for six hours. The episode
       evidence/before-the-rewrite/12-07-container-rebuild has this.
+09-17-climb-targets-by-count:
+  2026-09-20:
+    what: >-
+      The curator asked whether the climb had been busy work, climbing a local
+      minimum.
+    from: a8f646c0-386d.8
 09-17-one-gate-per-batch:
   2026-10-02:
     what: >-

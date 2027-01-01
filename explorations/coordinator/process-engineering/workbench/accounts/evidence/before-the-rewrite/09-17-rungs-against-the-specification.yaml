@@ -1,0 +1,171 @@
+episode: >-
+  Rungs against the specification: a climb landed with every test green and one
+  of eight rungs in violation, since the brief sent the workers to the
+  interpreter's library and not to the specification
+when: 2026-09-17 to 2026-09-19
+matter: >-
+  A rung closes one gap of the compiler. The curator wants the gaps closed as
+  the specification and the original team meant it, and not by whatever makes a
+  test pass. After the first climb, eight rungs, the curator asked whether the
+  workers had looked up the specification and the team's intent, or had
+  invented solutions of their own.
+wrong: >-
+  Two reviewers judged the eight landed rungs.
+
+  Rung 3 violated the specification. It compiled variables that are declared at
+  the top level of a program. When such a variable was changed inside `atomic`,
+  the change was not part of the transaction. No test of the gate could have
+  shown this: every compiled test of `atomic` changed a local variable, and the
+  gate ran with a single thread.
+
+  Rung 7 deviated and did not say so. It let compiled programs do arithmetic on
+  integer literals at run time. It had not found that a phase of the compiler
+  already does a part of this before the type check. And it did not mention a
+  comment of the team's in the interpreter's library, which says not to enable
+  the operators on integer literals before coercion is implemented.
+
+  Three rungs were sound, and three deviated in a way that could be defended.
+why: >-
+  A worker went through all 1,638 tool calls of the climb's 36 agents. The
+  planner's brief gave each missing name with the place where the interpreter's
+  library declares it, and said to read that declaration. The specification
+  stood in this brief once, among the things that a rung must not change. The
+  brief for writing the change called it the reference, in half a sentence, and
+  asked for nothing from it.
+
+  So the interpreter's library was opened 77 times, and the prose of the
+  specification 7 times, all in one repair after a refusal. 18 more calls
+  opened the part of the specification that is generated from the declarations
+  of the library (`Specification/library/apis/`). It is the library's own text,
+  so it cannot serve as a second witness for the library. The project has a map
+  of the repository (`coordinator/map/`), with a part on where each feature of
+  the language is implemented, one on the phases of the compiler, one on the
+  tests and one on where the team wrote its reasons down. None of these four
+  parts was opened, although the brief named the first of them.
+
+  The report's conclusion: the workers had done what the brief said. The
+  skeptics could not catch it either. Their brief had five checks: a small
+  change, its own test, a green gate, programs that got further, the record.
+  None asked whether the change fits the specification.
+method: >-
+  The review. Two workers had four rungs each, and read the commit first and
+  the rung's own report after it. The brief had them hold each rung against
+  three standards and keep these apart: what the specification says, what the
+  team had built in the code, that is in the interpreter's library and in the
+  unfinished drafts of the compiler's library, and what papers, comments and
+  old commits say. It gave five verdicts to choose from: in the spirit; a
+  deviation argued and defensible; one argued but wrong; one that nobody
+  argued; a violation. Only a sentence of the specification makes a violation.
+  That the interpreter does otherwise makes none, and that the reviewer would
+  have done otherwise is no finding at all. The brief also named the places
+  where the coordinator expected trouble, to be verified and not taken over.
+  Both were done within 20 minutes.
+done: >-
+  The brief was built anew for the next two batches: the repair batch, which
+  repaired rung 3 and a fault that rungs 6 and 7 had only recorded, and batch
+  1.
+
+  1. Every agent gets the parts of the map by name, each with a line on what it
+  answers.
+
+  2. Four rules, each with the mistake of the climb that led to it. (a) Where
+  does this fix belong? To be answered before the first change. (b) Has the
+  team solved this here already, and in how many ways? To be answered with file
+  and line. Rung 3 had followed one precedent, the wrong one, where the same
+  file held two right ones. (c) The standard is the prose of the specification,
+  and not the part that is generated from the library. (d) The interpreter is
+  evidence and no judge. If it and the compiled program differ, that is a
+  question, and the specification answers it. If the specification is silent,
+  the worker thinks harder, decides and writes the reasoning down.
+
+  3. The skeptic must write programs of its own and run each with the
+  interpreter and compiled. In the climb four findings of the skeptics had come
+  from such programs, which nobody had asked for, and they were the best ones.
+
+  4. A decision has to be named as a decision, with what was not taken. What
+  lands unrepaired is told to the curator, and not only written into the
+  ledger.
+
+  5. In batch 1 the coordinator also pasted the passages of the specification
+  into each brief. A rung's report began with four lines (problem,
+  specification, precedent, deviation), each with file and line. The skeptic
+  had to open every one, and to refuse the rung if a line was missing or did
+  not say what the report claimed.
+not_taken: >-
+  Two rules that the coordinator wrote that afternoon and took back within
+  minutes. By the first a rung stops where the compiled program and the
+  interpreter differ. The curator refused it: the interpreter has faults too,
+  55 rows of the ledger at that time, and it never checks types. By the second
+  a rung stops where the specification is silent. The curator held that such a
+  difference is no reason to stop, but the reason to think harder, to look at
+  the design around it, to choose the best way and to go it.
+
+  The coordinator had also blamed rungs 6 and 7 for landing with a wrong result
+  that they knew of. The curator remembered it otherwise, and their ledger row
+  bore this out: they had found the fault, proved that no change in the library
+  reaches it, and named the place of the repair.
+worked: >-
+  What the brief asked an answer for was done. A review of the repair batch
+  counted in the same way as the study of the climb:
+
+  Calls that opened the prose of the specification: 0.4 percent in the climb,
+  5.9 percent in the repair batch.
+
+  Calls that opened the generated part: 18 in the climb, none in the repair
+  batch.
+
+  The map: in the climb nobody opened the four parts named above, in the repair
+  batch 8 of 11 agents opened the map.
+
+  Decisions named with their alternative: none in the climb, 22 in the repair
+  batch.
+
+  Citations of the specification: the climb had written three without opening
+  the file, and all three were wrong; in the repair batch 18 of 20 had been
+  opened at the cited line.
+
+  What the brief only named, without asking for an answer, was not done. The
+  team's papers, the research notes and the notes inside the specification were
+  opened by nobody.
+
+  In one place the brief misled although it was right. It named a fault, debug
+  messages that are built even when debugging is off, said that an earlier rung
+  had repaired it in one function, and told the worker not to repair it again.
+  The worker took the matter as settled. But 22 more places in the same two
+  files had the same fault. With the rung's change some of them crashed a
+  program that had worked, and the skeptic refused the rung for that.
+open: >-
+  How to get the original team's own reasons read. How to give a precedent so
+  that a worker looks for the same fault elsewhere. The review of the repair
+  batch proposed that the worker counts the places that have the fault and
+  gives the number. This came into the script on 19 September, and no batch had
+  run with it.
+from:
+  matter: 02cb2cd0-1f5e.4 ade172b4-aecc.1,2
+  wrong: 7e7461d7-086a.2,5,6,7 6ebaafdc-ce8f.2
+  why: 71f05d8d-0cfb.1 499da686-b5ed.6 7e7461d7-086a.8 02cb2cd0-1f5e.4
+  method: bfb73464-b2b8.1,2,3,4,5
+  done: >-
+    43f804b0-7136.6,7,8 950c639f-1218.4,5 010b801a-1594.1,2,3 b5da01fe-dae9.2
+    3f006cc8-eb3a.3 ab6d01a4-083d.15
+  not_taken: >-
+    33a3ffb3-89e5.2,3 b5da01fe-dae9.1,3 9cc059eb-2338.1,3 73b7ff78-0ffc.1,2
+    c45aaee9-9896.1,3 3f006cc8-eb3a.1,2
+  worked: 71d73dc3-5485.3,4,5 2093d155-8dbd.3
+  open: 71d73dc3-5485.3,7
+commits: >-
+  6b3e98ed11 the briefs of the climb, 49738c3ccc the two reviews, 18e4b0c51f
+  the study of the climb's calls, 54cfc4d9e4 5cbca6ade6 940b7ca467 ffb58a405e
+  the rules as they changed, 3d675af85d the record with the new brief,
+  aebca84cf8 the script with it, cb242a2d8c batch 1's briefs, 0de59a8a2e the
+  review of the repair batch
+workers: ac7ebf49398e71e55 the review of the repair batch
+docs: >-
+  reviews/rung-conformance-1-4.md, reviews/rung-conformance-5-8.md,
+  coordinator/next-climb/provenance.md, coordinator/REPAIR-BATCH.md,
+  coordinator/repair-batch-workflow.js, coordinator/CLIMB-BATCH-1.md,
+  coordinator/repair-batch-review.md, coordinator/map/README.md
+phases: 15, 18
+kind: >-
+  climb batch, Fortress itself, brief that misleads, check that misses the
+  fault

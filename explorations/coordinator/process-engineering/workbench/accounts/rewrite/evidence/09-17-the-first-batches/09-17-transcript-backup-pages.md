@@ -1,0 +1,55 @@
+# 17 September: the backup of the transcripts, and the disk space of its snapshots
+
+## What these days were (written before the account was opened)
+
+**What brought it up.** At 11:07 UTC, while a long workflow (the climb of the compile ladder) was running, the curator asked whether the hook was still committing the transcripts: seen from outside, the last commit on GitHub, `2cdfee6`, was three days old. They asked for a worker to investigate and to fix or push (8af295f4-85e7). Nobody on the inside had noticed. The coordinator did the work itself and launched no worker.
+
+**What was wrong.** There were two faults (91f5f1d5-1ce8, commit `6d2796d70f`).
+- The file of the main session had passed GitHub's limit of 100 MiB for one file. The snapshot of 14 September 20:13, with 104.8 MB, was the last to arrive; the one of 20:20, with 104.9 MB, was refused, and so was every later one. The script `backup.sh` sends the errors of the push to `/dev/null` and always exits with 0. So sixty snapshots were committed locally and none arrived.
+- The worktree from which the hook runs was gone from the container, so on this day the hook could not run at all.
+
+The coordinator first made the worktree anew and ran the hook. That push hung, with 219 file versions of together 10 GB before it (work 0393306b-eac4 and 67f81274-66e6).
+
+**The repair, done by 11:18.** `backup_transcripts.py` now writes a transcript over 64 MiB in parts, `<session>.jsonl.parts/000.jsonl` and so on. It cuts at line ends, so all parts but the last stay the same from one snapshot to the next. The local branch was set back to the last state that GitHub had, and one new snapshot was pushed; it carries everything, since transcripts only grow at the end. The sixty old commits were kept under the local ref `transcripts-oversize`. The coordinator then checked on GitHub's side that nothing was unpushed. It also named what it left: a second hook, registered in the project's settings at a path that does not exist, and the branch `transcripts-blinded` of another container, which had stopped on the same day.
+
+**The curator's worry.** At 11:57 they asked whether something had stayed out of the branch, and what "parked" and "oversize" meant (460b2f3f-b410). They saw no need to delete anything yet. The coordinator now checked what it had only argued before (863ae068-9f58): all 323 files of the last parked snapshot are on GitHub, and the parked bytes of each are the exact beginning of the pushed ones. What only the parked commits hold is the times of the snapshots. It advised against rewriting and pushing them.
+
+**The disk.** The same check showed 21 GB of loose git objects in the clone, with 3.2 GB free. Each snapshot stores the whole file again, and a loose object is not stored as a difference from the one before. The coordinator put the packing off, because it locks the repository and the workers of the climb were committing. It started the packing after the climb, at about 14:41 (90911a77-cd95). A restart of the container killed it without harm, and it was started again (a0721c7e-0ff2). At 15:12 it was done: 21.27 GiB had become one pack of 609 MB, and 24 GB were free instead of 3.0, with nothing deleted (8de97303-97b2).
+
+**Making it last.** The curator asked whether the hook should pack, or whether that was overkill, or whether now and then would do (1614a1a8-7962). The coordinator found `gc.auto = 0` in the clone's configuration. It supposed that the container's set-up writes this, so that each new container would have it again (73f8e847-9131). So the hook script itself now ends with `git -c gc.auto=1000 gc --auto` (commit `443adbdbc9`, e8cffc5f-52b8): it costs almost nothing below a thousand loose objects, and packs in the background above. The threshold is lower than git's 6,700 because these objects are large, 1.4 MB on average. The coordinator offered parts of 8 MiB instead of 64, to write less with each snapshot. The curator saw no benefit in it and wanted to go on to the slow iteration loop (e0b259e8-71fb), and the offer was dropped (cf91b029-f9ce). That was the last message on the topic that day.
+
+**What stayed open.**
+- The script still swallows the errors of a push. The cause of these three silent days was mended, but not the silence.
+- The line in `FACTS.md` that was promised at 11:18 was not written that day. It came on 18 September with `172ddabf17`, together with `explorations/coordinator/remote-container.md`.
+- The proof covered the files that the backup collects. On the next day it came out that the backup had never collected the transcripts of workflow agents, which lie one folder deeper, and that those of a lost batch were gone (9c544ac1-de1f). The commit `264d19c890` mended this, and brought the parts and the packing to the script of the other branch.
+
+## The account held against these days
+
+The account is `09-14-transcript-backup-silent.yaml`. I judge only its part on 17 September: the first fault, points 1, 4 and 5 of `done`, and the sentences of `worked` and `open` that belong to it. I did not check its part on 18 September, except where it touches this day. I found no false statement about 17 September in it. What follows is mostly what it lacks. The weightiest comes first.
+
+**What it lacks or misleads in**
+
+1. **How the branch got out of a history that could not be pushed.** Point 1 of `done` says that large transcripts are now written in parts. That alone would not have helped: the sixty waiting commits still held the file that was too large, and GitHub would have refused them again. What helped was to keep them under another name (`transcripts-oversize`), to set the branch back to the last state that GitHub had, and to take one new snapshot (91f5f1d5-1ce8, `6d2796d70f`). This was sound only because a transcript grows at its end alone, so that the newest snapshot holds all the older ones. Somebody with a refused push before them needs this step most, and the account leaves it out. Without it, point 4 is also hard to follow, since it speaks of "the sixty snapshots" and never says what was done with them.
+
+2. **The sentence in `open` that `backup.sh` still hides its errors is no longer true as it stands.** It was true at the end of these days. Since 29 September at the latest (`74ecbba76e`) the script writes a line for each pass into `.backup.log` in the worktree, with `push=ok` or `push=failed`. Git's own message came into that line later. The hook still gives no alarm by itself, so somebody has to read the line. A reader in later months would either ask git by hand or mend what is mended. The account should say that this was so until then, and name the log.
+
+3. **The full disk cannot be found from the title.** The title names two faults of the backup. The 21 GiB of loose objects stand only in point 5 of `done`, though they took up half of the day's talk on this topic. Somebody whose disk is full, and who looks through the titles, passes this account by. Two things that they would need are missing too. The packing was put off until the climb was over, because it locks the repository while workers commit (863ae068-9f58). And it brought the free space from 3.0 to 24 GB without deleting anything (8de97303-97b2).
+
+4. **The curator is missing after the first message.** The comparison of the 323 files has no occasion in the account. It was made because the curator had not understood the report of the repair and feared that something was left behind (460b2f3f-b410); until then the coordinator had only argued that nothing was lost. The packing in the hook was the curator's suggestion (1614a1a8-7962). The curator also turned down the offer to cut the parts to 8 MiB, since they saw no benefit in it (e0b259e8-71fb, cf91b029-f9ce). Somebody who was there misses these three turns. Somebody who was not there could make the same offer again.
+
+5. **The lesson of the lost worktree stands only as a cause.** The account says that the coordinator removed all worktrees to free disk space. It does not say how this could happen: one command listed the worktrees and, in the same call, removed every one but the main one. The list named `/home/user/fortress-transcripts [transcripts]`, but nobody could read it before the removal. The report to the curator then spoke of "five stale worktree copies" under `.claude/worktrees/` only (235eac1d-717c). The `from` line gives this message as the source, but it does not carry the statement. The call itself does, in the raw transcript at 02:04:58.
+
+**What it has better than my page**
+
+- It names why the worktree was gone. I had written only that it was gone, as the coordinator did on that day. I checked it: the call at 02:04:58 removed it, the last of the sixty snapshots is from 01:53:36, and at 11:07 there was no worktree left. This is the most valuable sentence of the part, because the days themselves never said it.
+- It explains what the backup is, with its two scripts, the worktree and the hook, before it tells what broke. A reader who was not there can follow it.
+- It says that each backup branch runs its own copy of the scripts, so that a repair on one does not reach the other.
+- It says that the transcripts of the agents of the climb are not in the backup. I checked this: the branch `transcripts` holds 176 files of directly started workers and none of a workflow.
+
+**Would somebody who was there find the days again?** In part. They would know the morning again: the question about the three days, the limit of 100 MiB, the sixty snapshots. They would not find their own worry about the parked commits, nor the talk about packing in the afternoon, which has become one paragraph without people or order.
+
+**What would somebody with the like work do differently because of it?** They would look on GitHub, and not at the hook, to see whether a backup arrives. They would keep large files under the limit by cutting them at line ends, and they would put the packing into the script and not into the settings of the clone. They would probably be more careful with worktrees when they free disk space, though the account does not tell them so. They would not learn how to free a branch whose waiting commits are refused, nor that one should not pack while workers commit.
+
+**Grade: 3.** What it says is right, and in one place it knows more than the days did. But the decisive step of the repair is missing, the disk is hidden, and one sentence has gone out of date.
+
+**What in the way it is built brought this about.** The account joins two faults of two days under what they share, the silence of the script. What does not fit under that was pushed to the margin: the disk became a point in a list, and the removal of the worktree became a clause in the cause. The fields `wrong`, `why`, `method` and `done` also take the order out of the day, so the question that set off each step has no place. `method` is given wholly to the second fault, so nobody noticed that the way out of the first one is told nowhere. And `open` is written in the present tense without a date, so it goes out of date without a sign.

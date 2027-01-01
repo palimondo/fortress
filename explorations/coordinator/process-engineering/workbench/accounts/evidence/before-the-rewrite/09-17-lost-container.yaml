@@ -1,0 +1,115 @@
+episode: >-
+  Container lost with the repair batch in it, 800,000 tokens of uncommitted
+  work, since the workers had been forbidden to commit; since then each rung
+  commits to a `wip/` branch and pushes at every milestone
+when: 2026-09-17 to 2026-09-19
+matter: >-
+  The coordinator's session and its workers run in a cloud container that can
+  be lost at any time. Then only what has been pushed is left. A climb batch
+  works for hours in worktrees on the disk.
+wrong: >-
+  In the evening of 17 September the coordinator's session froze while the
+  repair batch was running. Its last saved record is of 20:31. The first two
+  rung workers and their skeptics had finished, one rung had been refused, and
+  its repair had begun. The next morning the container could not be set up
+  again. The work of the four finished agents was lost: nothing of it was
+  committed, and their transcripts were not in the backup. The curator had
+  expected to rebuild the files from the transcripts and to go on at the
+  repair.
+why: >-
+  Why the session froze is not known. The container could not come back, since
+  the platform sets a container up by cloning the branch from which its session
+  was made, and it reported that this branch was not found in the repository.
+  What had become of the branch, the record does not say.
+
+  The loss itself came from the design of the batch. The workers were not to
+  commit, and should leave their changes in the worktree. The reason was the
+  form of the history: one clean commit for each rung, with its test and its
+  record. The coordinator saw a day later that the ban did not follow from
+  this. A worker's branch need never be merged, so the commits on it do not
+  show in the history.
+
+  The batch had also been cut in two. The coordinator had started a script with
+  the rungs and skeptics, and wanted to run the other stages afterwards by
+  resuming that run. The workflow tool can resume a run only in the session
+  that started it.
+done: >-
+  The work moved into the container of another session, which had the
+  repository and the tools. There the local branch was moved forward by 156
+  commits to `main` on GitHub, which held all that had been pushed. The script
+  of the batch was recovered from the saved transcript, since the call that
+  starts a workflow holds the whole script. The batch could be run anew because
+  its record, `coordinator/REPAIR-BATCH.md`, had been written on the day of the
+  loss for a session that had not been there. It names both repairs with their
+  places in the code, and what the briefs must say.
+
+  The curator asked whether the workers could commit as they go, on temporary
+  branches. The design since then:
+
+  1. Each rung's worktree is on a branch of its own, `wip/<name>`, cut from the
+  common base and pushed before the start. The worker, the skeptic and the
+  worker of a repair commit there at each milestone and push at once: the
+  failing test with its output, the change with its passing test, the report.
+  For pushing to such branches the workers needed the curator's word. It was
+  given for all workflow agents.
+
+  2. The gather, the stage that puts the rungs together, takes the net change
+  of an approved branch against the base (`git diff BASE...wip/<name>`),
+  applies it to `main` and makes the one commit from it. The branch itself is
+  never merged.
+
+  3. A worker whose branch already holds commits is told to read them, its
+  worktree and its logs, to run the checks again and not to trust the logs, not
+  to redo the work, and to go on from where it stops. This came into the brief
+  after the restart of 18 September.
+
+  4. All stages are in one script, so that no run has to be resumed.
+
+  5. Whenever the coordinator pushes `main`, it also moves the branch from
+  which the platform clones its container, `claude/worker-brief-fable-vnnuv8`,
+  to the same commit. So a container that is set up anew starts from the
+  current work.
+
+  What to do after such a loss stands in one manual,
+  `coordinator/remote-container.md`. The coordinator had first put the accident
+  and a new status file into what every session reads at its start. The curator
+  had this taken out again: it should lie in one place for the case that it
+  happens, and not weigh on each session.
+worked: >-
+  Yes, on the first night of the new design. On 18 September at 23:22, 25
+  minutes after the launch, the platform restarted the machine, and the run was
+  gone. The branches held the failing tests of both rungs and the first rung's
+  change with its passing test. The disk had survived too. Six minutes later
+  the batch ran again, with new workers on the same branches.
+
+  The review of the batch counts 20 minutes in which the new workers checked
+  what they had taken over. This was not wasted: they found two faults in it.
+  All the commits and pushes together cost 2.5 percent of the time. At 03:22
+  both rungs landed.
+open: >-
+  What a worker does between two milestones is still only on the disk. At the
+  first check-in after the restart, one rung had 30 minutes of such work.
+from:
+  matter: 755541fd-5352.2,3 fe12b7c5-44f5.8
+  wrong: >-
+    bd3fa10a-3e99.1 ab233a45-37ed.1,2 83b0cf54-8c67.2,3 ac7b2fe7-2777.2
+    9c544ac1-de1f.3
+  why: >-
+    83b0cf54-8c67.5 9c544ac1-de1f.8,12 fe12b7c5-44f5.8 ccc32edc-9e50.2
+    88732cce-5943.4
+  done: >-
+    755541fd-5352.3 83b0cf54-8c67.1,4 9c544ac1-de1f.2 fe12b7c5-44f5.9,11
+    ccc32edc-9e50.1,3,4,5,11 b1263b52-7e1f.1 41cfb4dc-a893.1,2,3
+    01981e82-a387.1 78db2f7b-8466.5 79ff9ca7-a3d0.1 6526dd2f-d2bb.1
+    29f40ea7-4089.4,5 8c9ae3da-2bcf.1,2
+  worked: 78db2f7b-8466.1,2,4,5 0a5f65ad-66ee.1
+  open: bdcd6308-83c6.6
+commits: >-
+  172ddabf17 the manual, 07635bf643 the boot as it was, aebca84cf8 the script
+  with the branches, 1ab188abe6 the clause for a second start, e6db75e8e5 the
+  restart
+docs: >-
+  coordinator/remote-container.md, coordinator/REPAIR-BATCH.md,
+  coordinator/batched-climb-plan.md, coordinator/repair-batch-review.md
+phases: 16, 17
+kind: container and platform, climb batch, work lost

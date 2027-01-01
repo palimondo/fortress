@@ -1,0 +1,89 @@
+episode: >-
+  Climb batch 1 killed by an interrupt: when a turn of the coordinator's is
+  broken off, the workflow in the background dies with it; it went unnoticed
+  for half an hour and was blamed on a message of the curator's
+when: 2026-09-19
+matter: >-
+  A climb batch runs in the background for hours. Meanwhile the coordinator
+  looks after it every 30 minutes, in a short turn that a timer starts, and the
+  curator goes on writing. Both want to know whether the batch is alive, and
+  what can stop it.
+wrong: >-
+  Batch 1 was started at 07:15 UTC. At 07:46:42 both of its workers stopped in
+  the middle of their work. At 07:50 and again at 07:51 the coordinator told
+  the curator that the batch was healthy and well along. Only the next check,
+  at 08:22, found it dead. Two days before, the coordinator had also called a
+  worker healthy that had been dead for some minutes, and found out more than
+  an hour later.
+why: >-
+  The transcript holds what happened. The timer had started a turn of the
+  coordinator's at 07:46:30. Twelve seconds later this turn was broken off,
+  with the mark "Request interrupted by user". Both workers' transcripts end at
+  the same instant. So a workflow, although it runs in the background, is bound
+  to the coordinator's turn. What sent the interrupt is not known. The curator
+  denied having interrupted anything.
+
+  The coordinator explained it otherwise: a message of the curator's had
+  arrived during the turn and had cut it off. The curator asked whether that
+  message really was the moment that killed the run, and the coordinator
+  answered "Yes, to the millisecond". What agreed to the millisecond was only
+  the end of the turn with the end of the two workers' transcripts. When the
+  message had come, the coordinator did not look up. By the transcript the
+  curator sent it at 07:48:34, 112 seconds after the interrupt. So it could not
+  have been the cause.
+
+  The false reports of health had a cause of their own. On the 19th the
+  coordinator had looked at the branches, and they showed what the workers had
+  pushed before they died. On the 17th it had searched the list of processes
+  for a build, and had found its own search.
+done: >-
+  The batch was started again at 08:24 from the same base. No agent had
+  finished, so the workflow tool had no result that it could have given back.
+  The new workers read the branches and worktrees of the dead ones, checked
+  what they found and went on, and were done after 14 and 17 minutes.
+
+  A check of a running batch asks first whether it is alive: the time of the
+  last record in the transcript of each agent (`agent-*.jsonl`, in the folder
+  of the run below the session's `subagents/workflows/`), and the number of
+  running Java processes. Only then comes what has been pushed.
+
+  The coordinator asked the curator to write only between its turns, and never
+  during a check. This request rests on the explanation that the times
+  disprove, so it had no ground. The coordinator did not take it back on that
+  day.
+worked: >-
+  To start again from the branches cost about half an hour of two workers: the
+  last steps of the dead ones, and the checks by which the new ones verified
+  what they took over. Nothing had to be done again from the beginning. One of
+  the new workers found a gap that the first one and the brief had missed.
+
+  The new check: the coordinator's next reports named the last record of each
+  agent, and they were right.
+open: >-
+  What had broken off the turn. Whether a worker that the coordinator starts
+  directly, and not in a workflow, dies in the same way. The coordinator wrote
+  into FACTS that it does not. But the worker on which it based this had been
+  started four minutes after the interrupt, so it shows nothing. At the end of
+  the day the sentence still stood in FACTS.
+from:
+  matter: ab6d01a4-083d.2 63baec16-73e6.5
+  wrong: >-
+    206400f5-a99a.1 d1e99abb-499e.2 c6e8e090-a590.3 a22a3e04-2c62.3
+    33f865cc-0386.1 8ebeb2a6-bf22.1
+  why: >-
+    de95a0d7-ee3e.3,6 a22a3e04-2c62.1,2,3 63baec16-73e6.2 015e07f6-2acf.1
+    8ebeb2a6-bf22.1
+  done: c6e8e090-a590.1,2,4 a22a3e04-2c62.4,5,7 63baec16-73e6.6
+  worked: a22a3e04-2c62.5,6 c73f90ab-99f1.2
+  open: c6e8e090-a590.3 de95a0d7-ee3e.3 d1e99abb-499e.1
+commits: fa25b55083 the note of the interrupt in FACTS
+workers: >-
+  ac7563d634a94a1d5 and acdf459048ff1d241 the two workers that died,
+  ae00790bb0279c246 and a9dd4886a1b93205e those that went on
+docs: >-
+  coordinator/remote-container.md,
+  coordinator/interrupt-archaeology/judgement.md
+phases: 18
+kind: >-
+  container and platform, climb batch, failure without a sign, claim without a
+  look

@@ -1,89 +1,136 @@
 episode: >-
-  The cloud platform's git check, a Stop hook that is not the project's: 779
-  times it told the session to push what a running batch must not push, until a
-  hook of the project emptied it at each start
+  Git-check hook, the cloud platform's Stop hook that tells the session to
+  commit and push, also while a batch must not: answered silently, emptied by
+  hand seven times, then by a hook of the project
 when: 2026-09-19 to 2026-10-19
 matter: >-
-  The platform puts a program of its own into each session,
-  `~/.claude/stop-hook-git-check.sh`. It runs when a turn of the coordinator's
-  ends. If it finds files that git does not know, changes that are not
-  committed, or commits that are not pushed, it tells the session to commit and
-  push, and forces a further turn.
-wrong: >-
-  While workers and batches run, all three are normal. A batch gathers its
-  commits on `main` and pushes them only when the gate is green. So to obey the
-  hook would put untested work on GitHub.
+  The cloud platform puts a program of its own into each session,
+  `~/.claude/stop-hook-git-check.sh`. When a turn of the coordinator's ends, it
+  looks in the main checkout for changes that are not committed, files that git
+  does not know, and commits that are not pushed. If it finds any, it tells the
+  session to commit and push, and forces a further turn. In these days it spoke
+  about 750 times.
 
-  By a count over the transcripts the hook spoke 779 times between 8 September,
-  when it began, and 19 October, and 114 times on 29 September alone. The
-  curator first objected to the coordinator's answers to it on 19 September.
-why: >-
-  The hook looks at the repository and cannot know that a batch is running. Nor
-  can it be changed for good from within: the platform's launcher starts the
-  session with settings of its own, and writes the script anew at each start of
-  the session's process, about every 13 hours and after each restart of the
-  machine. In automatic mode, where a check decides on permissions in the place
-  of the curator, this check also refused each step by which the coordinator
-  would have turned the hook off by itself.
-first_try: >-
-  1. Explaining. The coordinator answered each reminder with the reason why it
-  does not comply. On 19 September the curator did not want to hear this any
-  more.
+  Here all three are normal while work is running. A climb batch gathers its
+  commits on the local `main` and pushes them only when the gate, the full
+  check, is green. To obey the hook would then put untested work on GitHub. On
+  19 September the coordinator twice explained in the talk why it did not
+  comply, and the curator asked for the reminders to be handled silently.
+course: >-
+  Silence came first. The protocol already called the hook mere advice while
+  work is held back for the gate. Now it also said that a reminder is declined
+  without a word. Since the forced turn cannot be refused, the coordinator
+  ended it with a single dot.
 
-  2. Silence. A rule went into `explorations/protocol.md`, which the
-  coordinator read at each start: such a reminder is advice, and gets no
-  answer. The coordinator then wrote a dot. The forced turn remained, and the
-  reminders rose from 31 on 19 September to 114 on the 29th.
+  The dot had a side effect. On 23 September it came out that the curator had
+  never seen the result of a probe. It stood in a turn that ended with the dot,
+  and the app folds away all of a turn but its last text. So a result is
+  delivered only as the final text of its turn.
 
-  3. By hand. On 29 September the curator asked what this hook was, and whether
-  it could be turned off. The coordinator gave its script an empty body, with a
-  copy of the original beside it, while the curator had set the session to
-  manual approval for this. In that mode the step went through. The script came
-  back with the next start. A timer that would do the same after each restart
-  was refused by the permission check. So up to 16 October the curator set the
-  session to manual approval seven times for this one step. As long as this
-  lasted, each command of the agents of a running batch waited for an approval.
+  The dot also saved nothing, since each forced turn reads the coordinator's
+  whole context again: some 2M tokens for three replies about files that the
+  gate of a stopped batch had left behind. So the causes that were only
+  untidiness were removed. The gate now wrote its output into the ignored
+  folder `tmp/` until the landing, workers committed their own files, and
+  Python's cache folders were excluded. For what a running batch leaves on
+  `main`, the hook went on speaking.
 
-  4. Less to complain about. Almost half of the reminders were about files that
-  git did not know. On 30 September the coordinator put the folder with the
-  workers' worktrees on the clone's own ignore list (`.git/info/exclude`). On
-  each of the days from 2 to 4 October the hook still spoke 17 to 29 times.
-done: >-
-  On 19 October the coordinator was building another hook for the project, and
-  the curator asked whether this one could also do what had been done by hand:
-  see whether the platform's script is empty, and empty it if not. The
-  permission check refused to let the coordinator write such a script. So the
-  curator set the session to manual approval once more and let the coordinator
-  write it. This one approval was enough, since the project's hooks then run
-  without being asked for.
+  On 29 September the curator asked why the app was so slow to show an answer
+  as ended. Most of the wait was the project's own transcript backup, another
+  Stop hook. But after 43 of 88 answers the git check had forced a second turn,
+  and the backup ran again. The curator wanted the hook gone, and switched the
+  session to manual approval for it, since in auto mode a check of the
+  platform's judges each command and would refuse this one.
 
-  The hook is `.claude/hooks/git-check-off.sh`, 20 lines, and
-  `.claude/settings.json` runs it at each start of the session and at the end
-  of each turn. If the platform's script is not empty, the hook saves it beside
-  itself and puts three lines in its place that read the input and end with
-  success.
-worked: >-
-  Seen only on the first evening: the hook had been tried on a copy, and then
-  the platform's script was empty. A restart had not come yet.
+  The platform writes the script anew at each start of the session's process.
+  So the coordinator gave it an empty body and kept the original. It tried to
+  have a timed check-in repeat this after each restart, and auto mode refused,
+  as tampering with logging. The coordinator did not look for a way round. It
+  told the curator that the step needed manual approval each time, or a
+  permission rule. The hook came back that same night, and at first stayed on.
+
+  On 12 October the curator read a page on which the coordinator's rules were
+  sorted by what two models had said in an interview. Beside the rule of
+  silence stood "Not asked". It meant that the interview had no question on it,
+  but the curator took it to mean that nobody had ordered the silence, and
+  confirmed the order: a dot is fine, and after a restart the coordinator says
+  that the hook is back, so that it can be emptied. From 13 to 16 October the
+  curator switched to manual approval six times for this. It held until the
+  next restart, about twice a day, and until the switch back each command of a
+  running batch waited for the curator.
+
+  On 14 October the curator also switched once when the hook was off already.
+  The chat was full of dots, but these were the coordinator's answers to its
+  timed check-ins on a batch. From outside, the two kinds could not be told
+  apart.
+
+  On 17 and 18 October the hook was right four times. The coordinator ran on
+  the small model Haiku, and finished work had been left behind, among it the
+  record of climb batch 17, unpushed, and the boot note, uncommitted. The
+  reminder made it look, and it pushed them. It left alone what was unfinished.
+
+  On 19 October the curator asked for an alarm in case the coordinator ever ran
+  on a small model again, and whether a Stop hook could be extended for it. The
+  coordinator advised a hook in the project's own settings, since a restart
+  undoes any change to the platform's script. The curator agreed and asked
+  whether such a hook could also empty that script. Auto mode refused to let
+  the coordinator write this. It built the alarm, kept the question open, and
+  asked for manual approval once, together with some refused pushes. Two
+  minutes after the switch the script was in place.
+method: >-
+  `.claude/settings.json` runs `.claude/hooks/git-check-off.sh` at each start
+  of the session and at the end of each turn. If the platform's script is not
+  the empty body, three lines that read the input and end with success, the
+  hook saves it beside itself as `stop-hook-git-check.sh.orig` and writes the
+  empty body in its place. It was tried on a copy first.
+
+  One approval was enough, because the project's hooks run without being
+  approved, and one at the start of the session runs just when a restart has
+  undone the step. The project had had such a hook, for the boot, since 27
+  September. So this way was open on the 29th, but it was not among those that
+  the coordinator named.
+outcome: >-
+  On the evening of 19 October the platform's script was empty. The step by
+  hand had shown that this is enough: no reminder came between an emptying and
+  the next restart. If one still comes, it is answered silently, and nothing
+  unready is committed or pushed for it.
+
+  With the hook went a net for finished work that stays unpushed. In September
+  a loop in the background had pushed every four minutes, but it ended in the
+  night after the 29th and was not started again. What remains is the rule to
+  push after each commit, and that rule had failed on 17 October, when the hook
+  caught it.
 open: >-
-  Whether the platform writes its script before the project's hook runs at a
-  start, or after it, had not been seen. If after, the platform's script works
-  again until the end of the first turn. Then both hooks run at the same time,
-  so the platform's can speak once before it is emptied. What it guarded
-  against, work of the coordinator's own that stays unpushed, now rests on a
-  rule: outside a batch the coordinator pushes after each commit of the record.
+  No restart had yet been seen with the switch in place. The Stop hooks of a
+  turn run at the same time, so the platform's may still speak once before it
+  is emptied. Nothing that looks for forgotten commits had taken the hook's
+  place.
 from:
-  matter: 2d6cfcc7-73e2.1
-  wrong: 7250ab52-4103.1 65870b0d-c302.1 27471c05-e42c.2 1512a282-90af.1
-  why: 2d6cfcc7-73e2.1 9bff78aa-f0a4.2 e71333e6-6dfc.1 f453aafe-6709.3
-  first_try: >-
-    7250ab52-4103.1 65870b0d-c302.1 1512a282-90af.1,2 e97c830c-57f1.2
-    010d4a42-4544.1,2 9bff78aa-f0a4.1,2,4 e71333e6-6dfc.1,2 8bcd1e48-7171.1,2
-    eb7e26aa-f791.1,2 130774ef-d123.1 0536d42a-720e.2 5d14813e-86a4.1,2
-    4f008503-69f2.1,2
-  done: cafb1de5-9197.2 f453aafe-6709.3,4 e98654d7-be8e.1,2 47dafc79-993d.2
-  worked: 47dafc79-993d.2
-  open: 47dafc79-993d.1,2
-commits: 16448f2d64 the rule of silence, 02ac0fb152 the hook
-phases: 18, 52
+  matter: 2d6cfcc7-73e2.1 7250ab52-4103.1 65870b0d-c302.1 1512a282-90af.1,2
+  course: >-
+    1512a282-90af.1,2,3 5f0828b1-5f39.1,2 e97c830c-57f1.2 e468cec7-c1b7.1,3
+    ce999514-902a.12 ab85eabc-7b5e.3 eeabe7da-ddf3.1,4 e2782edf-8ef0.1,2
+    7deb92e5-a527.1,3 7fdf1374-b54f.4 27471c05-e42c.1,2 7535a063-fb08.1
+    010d4a42-4544.1,2 9bff78aa-f0a4.1,2,3,4 e71333e6-6dfc.1,2,3 5e45322c-ce61.1
+    8bcd1e48-7171.1,2,3 7f0104e2-1f1c.1,2,3,4,5 81934490-a3a0.2
+    eb7e26aa-f791.1,2 db007d2c-5c57.1,2 97c408c6-d85c.1 d546d4d9-5417.1
+    0536d42a-720e.2 6c00a284-93f4.1 10e7103b-d7b0.1 e8ce72b6-b57a.1,2
+    fc1db0f4-1602.1,2 5d14813e-86a4.1,2 4f008503-69f2.1,2 9c59bb1a-6457.1
+    1c81b7bb-c02a.1 e6bee272-1bb8 a09aaa91-7bf9 b37e7c6f-c6fd.1 ce1aef37-844e.1
+    90c337fd-9b2e.1,2 ae4bec26-e6d8.1,3 cafb1de5-9197.1,2 f453aafe-6709.1,3,4
+    1072d688-2228.17,18 e98654d7-be8e.1,2
+  method: >-
+    cafb1de5-9197.2 f453aafe-6709.4 47dafc79-993d.2 ae2d6423-8451.1,2
+    e71333e6-6dfc.1,2,3
+  outcome: >-
+    47dafc79-993d.1,2 4fc5c741-2ed0.3 c01cf618-19de.4 9bff78aa-f0a4.3
+    e6bee272-1bb8
+  open: 47dafc79-993d.2
+commits: >-
+  16448f2d64 the rule of silence, 9ed2a2109e the gate's output under tmp/,
+  74ecbba76e how the hook comes back and is emptied, 02576ed612 the push loop
+  ended, c3ec0c441a no push loop runs any more, 02ac0fb152 the switch,
+  fd0cf67dd8 the skills changed to it
+docs: coordinator/process-engineering/rule-sort.md
+phases: 18 19 23 34 47 50 52
 kind: container and platform, waste of tokens or time

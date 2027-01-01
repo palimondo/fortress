@@ -1,0 +1,57 @@
+# What the next climb should take up, 17 to 19 September 2026
+
+## The days, read before the account
+
+**What brought it up.** On 17 September the first climb ended: eight rungs (small additions to the compiler or its library), done one after another in about eight and a half hours, 59 passes became 81 (90911a77-cd95). Each rung had been the top of a list: all 410 test programs are compiled, each is counted under the first missing name it stops on, and the name that stops the most files comes first. The new top was `ImmutableArray` (26 files) and `LexicographicOrder` (20). The curator had worried about the time the climb took (884781ed-8ba1) and asked whether rungs must follow one another (e0b259e8-71fb). The answer was that only one pair in eight depends on another (cf91b029-f9ce); an attack on the design found a second pair (7f12a1a7-6740). A design for batches with one test gate came of it. Asked where the project stood, the coordinator said that the climb had walked up to the array decision, which is the curator's, and that microGPT fails for want of array types, not of numerics (c96d74f5-369e).
+
+**The question and the survey.** At 17:15 the curator asked what would realistically be in the next climb, whether doing it in parallel is misguided, whether some design must come first, and how the problems of the rungs had been defined (02cb2cd0-1f5e). Three surveys and a synthesis answered (commit 18e4b0c51f, `explorations/coordinator/next-climb.md`; told in 2b0b906b-e380):
+
+- The count by first missing name misleads. The compiler reports all missing names of a file at once. Only 2 of the 26 files lack `ImmutableArray` alone, none of the 20 lack `LexicographicOrder` alone; `Maybe` heads only 2 files but is missing in 59 of 139.
+- The fourteen rungs that touch no reserved decision move 38 files together, mostly by one phase. 104 of the 303 failing tests wait for arrays, sizes in types (`nat`) or the generator tower. None of the 22 new passes had come from a rung that only added a missing name.
+- The small rungs can be built side by side because they are small; those that would move the ladder hang together. So: one batch at most, mainly to try the machinery, and beside it a written sketch for the array decision, and `nat` checking, which waits for no decision.
+
+**What was done with it.** The survey's question, more small rungs or the array sketch, got no answer that evening. The reviews had found rung 3 against the specification, and the curator wanted the repairs first; they recalled the ranking by count and understood the eight rungs as what comes before the arrays (cf4a3e5f-8f79, 40d8d003-7440). The repairs became the first parallel batch, and a lost container stretched them to the 19th.
+
+On 19 September the curator said to take the next targets, and left to the coordinator whether new ledger rows go to the front (f6432d59-ab0c). The coordinator changed the measure: not files unblocked, but what the two microGPT programs themselves name (`MOD` 32 times, `exp` 8, `log` 7, `round` 3) (ab6d01a4-083d, `CLIMB-BATCH-1.md`). Yet two of the four rungs, `Maybe` and the timers, are named by neither program; they were kept for the ladder. The array sketch was mentioned in the last sentence of a long message. Batch 1 landed at 11:35: 81 to 85 passes, no merge conflict, three of the four new passes from the timers, and `Maybe` brought none: its two files moved one phase and stop there on the spelling that the rung chose (3b6e5bbd-0962, `baseline-2026-09-19/MOVES.md`).
+
+**How it ended.** Only then were the eighteen pieces of the two programs themselves put through the compiler. What had been known from three small kernels since before the climb was now measured for the whole: every one still stops at the first wall, on `Array`, `Vector`, `ImmutableArray` or `Char`; nothing else on the ladder brings microGPT closer (5e110840-2224). `Char` comes in through an imported library, so adding it moves nothing (ab7cc0da-d260). The curator was given seven items in jargon, asked what a "fork" is (fca9e6f3-ac30) and refused to decide on such a text (bdae94ab-f609). As three yes-or-no questions it worked (92e1e4d1-6085): the array design was ordered (a9ed8f2a-9398), written by a fresh worker, and the curator ruled at once that arrays are `double[]` and that the sizes in types are not sidestepped (39557e32-042d). Both forks were thus closed within an hour of a readable question, two days after the survey had named them. The revised design orders the rungs: checker for `nat`, then arrays, which takes ten of the eighteen pieces to the checker (7841c140-0e78). Batch 2, three small rungs, was prepared with the plain statement that microGPT does not move and the pass count stays at 85; its stated worth is the trial of the rebuilt machinery and one defect microGPT will meet later (ac9acbde-8c34). At the end of the 19th it waited for a "go" (9f7b988c-2fdb).
+
+**What I would tell a successor.** Measure a batch by compiling the target program itself, before choosing. A list by first error shows where files stop, not what frees them. That rungs can be built side by side says nothing of their worth. When the survey says that a decision is the gate, put the decision to the curator, alone and in plain words, and do not let it trail behind another batch.
+
+---
+
+## The account, held against the days
+
+The account tells the same course as my page, and its turns are in the right order with the right cause. I checked its numbers against the survey, `CLIMB.md`, the run of 19 September and the two batch records. All but one point below hold.
+
+**What it has wrong, the weightiest first**
+
+1. *Where the 22 passes came from.* The account says: "They came from work on the checker's calls, the code generator and the run." That is not what happened, and a reader draws the wrong lesson from it. By `CLIMB.md`, the passes came from rungs 3, 4, 6 and 7. Only rung 3 was code generation (8 passes). Rung 4 wrote eight comparing forms of `assert` and `deny` into the compiler's library, and rungs 6 and 7 gave bodies to operators of `IntLiteral` that had only thrown an error (90911a77-cd95). So 14 of the 22 passes came from filling in the library where a name was there already, but a form or a body was missing. "The checker's calls" and "the run" are the phases in which the tests had stopped, not the work that freed them. Somebody who chooses rungs next time should learn that a test which stops late is close to a pass, and that a small library edit can bring it there. The account teaches that library work brought nothing.
+
+2. *The judgement on the second measure is the account's own and goes a little too far.* "So the new measure had failed like the old one" was said by nobody in those days. As to order it is true: the counted names could not matter yet. But `MOD`, `exp` and `log` are needed by microGPT in any case, and that rung work was not lost. The old count led to names that microGPT never uses. A reader could take from the sentence that counting the names in the target program is worthless, where it is only silent about what stands in front.
+
+**What it lacks**
+
+3. *The one rung of batch 2 that lies on microGPT's path.* The account speaks of "three small rungs" and gives only the trial of the script as the reason for the batch. The coordinator called the repair of exported variables "the real content": both versions of microGPT export `corpus` in this way and will crash there as soon as arrays exist (ac9acbde-8c34, and already ab6d01a4-083d). It is also the one target of these days that was found by reading the program for defects and not by a count. One clause would do.
+
+4. *That the plan had the order already.* Before the ladder was run, the coordinator's plan put the checker's sizes as step 4 and the arrays as step 5, "decide here whether arrays are backed by `double[]`", and the three kernels were known to fail on `Array` (7fb1d364-49f6, 22dab143-309b). The account opens with a library "without arrays", but tells the order "first sizes, then arrays" only at the end, as a result of the design. So the reader does not see that the climb by counts moved the work off an order that was already right. Nor is it told that the sizes, which "could start at once", were not started until the curator tied them to the arrays on the evening of the 19th.
+
+5. *A pointer that may lead nowhere.* It sends the reader to `09-17-one-gate-per-batch` for the time that was won. Among the new accounts that lie beside it there is none of this name; the nearest is `09-17-batch-design-not-run`. I did not look among the old ones.
+
+**What is not of this matter.** Nothing that disturbs. The last paragraph of `open`, on which library the compiler is to use, is at the edge, but it belongs: this was one of the two decisions that held the rungs back.
+
+**What it has better than my page**
+
+- The beginning. I started with the end of the first climb. The account shows where the ladder came from, and that the first report itself warned, on the first night, that the count of first names misleads and that the larger block lay in the imported interfaces (a78295ab-ce66, `REPORT.md`). So the survey found again what was on file. That is the sharpest thing in the account.
+- `method`, which tells how the recount was made closely enough to do it again, and adds that such a count holds only for the run it was read from, with the seven tests of batch 2 that became one.
+- `Char`: five files stop on it, and none contains it. I checked the five; that is right.
+- That the second reserved decision changed silently, from "which library" on the 17th to "sizes in types" on the 19th. I had missed this.
+- The fact that settles why storage must be decided first.
+
+**Would somebody who was there find the days again?** Yes. The ranking, the survey, the advice that trailed at the end of long messages, the repairs, the changed measure, the jargon and the three plain questions are all there, in order. They would stop at the sentence on the 22 passes. They would perhaps miss the curator's anger on the evening of the 19th, which the account gives only as "could not decide anything from such compressed text"; this changes nothing for the work.
+
+**What would somebody with the like work do differently?** They would recount by whole sets of missing names before choosing. They would send the target program through the compiler first and ask what stands in front of it. They would put the decision that blocks the path to the curator as one plain question with its consequences, and not in the fifth of seven points. These are the right lessons, and the account lets the events teach them. Through point 1 they could wrongly pass over the cheap library edits for tests that stop late.
+
+**Grade: 4.** Correct the sentence on the 22 passes, add a clause on the exported variable and one on the plan's order, and check the pointer; then it needs no more.
+
+**What in the way it is built brought the faults about.** The error in point 1 comes from shortening a table of phases ("typecheck to pass", "run to pass") into kinds of work, without going back to what the rungs had edited. The survey sentence from which it was taken names only the phases and the rung numbers, and the account has dropped the numbers. The account also follows one thread, counts against arrays, and this thread smooths away what does not fit it: a rung found by reading the program, library rungs that did bring passes, and a plan that had been right from the start.

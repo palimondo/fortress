@@ -1,173 +1,162 @@
 episode: >-
-  Climb batches, why several rungs share one gate: eight rungs one after
-  another, a gate in each, had taken 8 hours 37 minutes; now rungs are built
-  side by side and gated once after the merge
+  Climb batches, several rungs built side by side and one gate for all: where
+  the 8 hours 37 minutes of the first climb went, how the plan was attacked,
+  and why the first two batches brought no clear gain in time
 when: 2026-09-17 to 2026-09-19
 matter: >-
   In a climb the compiler learns to compile more of the test programs, one
-  small change at a time. Each change is a rung: a worker writes it, a second
-  one, the skeptic, judges it, and the gate, the full run of both test suites,
-  has to be green. After the first climb the curator wanted rungs to be
-  finished much faster. The worry was time on the clock, and not tokens.
-wrong: >-
-  The climb of 17 September took 517 minutes for eight rungs. Of its 36 agents
-  no two ever worked at the same time.
-why: >-
-  A worker measured it from the times of each tool call in the transcripts. The
-  gate took 130 minutes, a quarter, since it stood inside every rung. It fills
-  all four cores of the machine, so two rungs with a gate each would not end
-  sooner side by side. 41 of these minutes told nothing. Three times a worker
-  had sent the output through `tail`, which cut off the summary that it had to
-  read, and ran the suite again. In two rungs the skeptic ran the gate again on
-  an unchanged tree, since nothing proved that the recorded result belonged to
-  it.
+  small change, a rung, at a time. The first climb had landed eight rungs one
+  after another. Each had a planner, a worker, a skeptic who judges it, and the
+  gate, the full run of both test suites. The curator was worried about the
+  time on the clock, and not about the tokens, and had a worker find out where
+  it went.
+course: >-
+  The measurement. The worker took the time of each tool call from the
+  transcripts. No two of the 36 agents had ever worked at the same time. Of 517
+  minutes the gate took 130, the planners 107, and the build of the Java and
+  Scala code only two. 41 of the gate's minutes told nobody anything: workers
+  had cut off the summary with `tail` and ran the suite again, or a skeptic
+  gated an unchanged tree. 42 percent of the agents' time was the model's own
+  thinking.
 
-  42 percent of the time was the model's own thinking. 417 calls only looked up
-  what an earlier agent had known already. And the script was a plain loop,
-  although the workflow tool can run agents in parallel.
+  The plan. Most rungs don't depend on each other. But the gate fills all four
+  cores, so two rungs with a gate each end no sooner side by side. So several
+  rungs are built side by side without it, then merged, and one gate tests them
+  together. The worker of a rung also plans it.
 
-  The curator's first question had spoken of builds and had meant the tests:
-  why does the whole suite run again for a change that touches one small part?
-  The coordinator answered about builds, and this was cleared up only after the
-  measurement.
+  Fewer tests. The curator asked why the whole suite runs for a change to one
+  small part. Within the compiler's tests a selection hardly works, since every
+  compiled program uses the compiler's library. But a survey found that a batch
+  may leave out `ant testSystem`, the tests of the interpreter, if it changes
+  only library files that the compiler alone reads. The exact conditions stand
+  in `next-climb.md`.
+
+  The first attack. The curator had the written plan attacked by an independent
+  worker, who replayed the eight landed rungs as if they had been a batch.
+  Their source files merged, but for one pair that the plan's rules keep apart.
+  The files of the record conflicted in every pair. A new worktree first has to
+  build the library, for 145 seconds. Only two agents can run at once. And the
+  saving was 58 minutes for eight rungs, not 111, once the climb was reckoned
+  without its wasted gates.
+
+  What the curator settled. By a standing order the full suite stays green. The
+  curator explained that this is about tests that are written first, seen to
+  fail and kept for good, so one gate for a batch is in line with it. When the
+  gate was red, the plan dropped rung after rung. The curator refused this: the
+  cause is looked for and repaired in the merged tree. The curator also doubted
+  that a skeptic without a gate result is weaker. In the climb no objection of
+  a skeptic had rested on a red suite.
+
+  Is speed what is missing? The curator asked whether building in parallel was
+  misguided. Partly, by the survey: the rungs that can be built side by side
+  are independent because they are small, and all 14 of them together would
+  bring 38 test programs further, most by one phase. 104 of the 303 that did
+  not pass waited for larger decisions, such as how arrays are stored.
+
+  The repair batch, two rungs, was the trial. Two starts were lost, one with
+  its container and one by a restart of the machine. The third took 235
+  minutes, where its review reckons 150 for the old way.
+
+  Batch 1, four rungs, was started twice, since an interrupt of the
+  coordinator's turn had killed the first run after 31 minutes. The second took
+  200 minutes. Two rungs waited 42 minutes for their skeptics, because a free
+  place went to the next rung's worker. The coordinator wanted to change this
+  order, and the curator had a fresh reviewer attack the idea. A replay with
+  the measured times saved 0.3 of 129 minutes, so the order stayed.
 method: >-
-  1. The coordinator chooses up to four rungs that change no common declaration
-  and do not need each other. At most one of them is in Java or Scala, since
-  such a rung needs the full build, and this build compiles all of the Scala
-  code anew each time.
+  A batch, as it stood after the attack and the first trial:
 
-  2. Each rung gets a worktree of its own. The folder `ProjectFortress/build`
-  is copied into it. With a symbolic link instead of the copy, the compiler of
-  the worktree writes into the caches of the main tree. Each rung also gets its
-  own temporary folder for Java (`java.io.tmpdir`). The reason:
-  `experiment/env.sh`, which each agent loads before it builds or runs
-  something, deleted all temporary folders of the parser generator, also those
-  that a neighbour was using.
+  1. Choose up to four rungs that change no common declaration and do not need
+  each other, at most one of them in Java or Scala.
 
-  3. The rung's worker writes a test, sees it fail, makes the change, and runs
-  only this test and the few programs that the change can affect. It runs no
-  gate.
+  2. Give each a worktree, and copy `ProjectFortress/build` into it. With a
+  symbolic link its compiler writes into the caches of the main tree. Each also
+  gets its own temporary folder for Java, since `experiment/env.sh` deletes the
+  parser generator's folders under `/tmp`, also a neighbour's.
 
-  4. The skeptic judges the rung in the same worktree, before anything is
-  merged and with programs of its own. So a refused rung costs no gate.
+  3. The worker writes the test, records how it fails, makes the change, and
+  runs this test and the programs that the missing name had blocked. It
+  searches the test programs for other declarations of each name that it adds,
+  since otherwise only the full run shows such a clash. It pushes each
+  milestone to a branch, `wip/<name>`, in case the run breaks off.
 
-  5. The three files of the record that every rung has to extend (FACTS, the
-  gap ledger, and the coordinator's handover note,
-  `microgpt-run-c-handover.md`) are taken away from the workers. Each writes
-  its lines into a file of its own, and a later stage of the batch, the gather,
-  puts them in.
+  4. The skeptic judges the rung before the merge, so a refused rung costs no
+  gate. After a refusal a judge rules, and the rung is repaired once.
 
-  6. The gather puts the approved rungs into the main tree, one commit for
-  each. One reviewer reads the merged change and the record, which nobody else
-  has seen together. Then the gate runs once. If it is red, the cause is looked
-  for in the merged tree and repaired there.
+  5. Each worker writes its lines for FACTS, the gap ledger and the handover
+  note into a file of its own. The gather, the stage that brings the rungs into
+  the main tree, puts them in.
 
-  7. All agents of a batch start with the same text: the rules, the list of the
-  rungs and the exact commands. What stands there need not be looked up by each
-  of them.
-test: >-
-  The curator had the written plan attacked by an independent worker before it
-  was used. The coordinator's brief told this worker to check each claim
-  against the repository, to assume that the author was optimistic, and not to
-  improve the plan politely. It also named the places where the coordinator
-  expected a fault, such as what a new worktree needs before it can compile.
-  The worker replayed the eight landed rungs as if they had been a batch, and
-  had 14 findings within 17 minutes. Four of them changed the plan most:
+  6. One reviewer reads the merged change and the record. Then the gate runs
+  once, with its output in a file.
 
-  The source files of seven rungs merged without a conflict in all 21 pairs.
-  The eighth rewrote the same lines as another one, and the plan's rules keep
-  such a pair out of one batch. But FACTS conflicted in all 28 pairs, and the
-  rules said nothing about it.
+  The attack. The brief told the worker to find where the plan does not work,
+  costs more than it says or quietly gives up a check, to verify every claim in
+  the repository, and to take the author for an optimist. In both attacks the
+  replay of finished work, with its real changes and times, settled most.
+outcome: >-
+  Both batches landed with one gate each, green at the first run. In the repair
+  batch the gate's share of the time fell from 25 to 5 percent.
 
-  By its manual, the workflow tool runs two agents at once on this machine and
-  not four. A measurement on the next day bore this out. The plan kept four
-  rungs in a batch, since what it saves for certain is gates, one instead of
-  four, and that does not depend on how many agents run at once. Only the
-  building takes longer, since the four rungs are built in two rounds of two.
+  The rungs were not clearly done sooner, and the plan's guess of two hours for
+  eight was far off. The repair batch was slower. Batch 1 took 50 minutes for a
+  rung, without its lost start, and the climb 60, but these were other rungs.
 
-  A new worktree starts with an empty cache, and first builds the library for
-  145 seconds.
+  What makes a batch long is the refused rung and the stages at the end. In
+  batch 1 the refused rung, with judge, repair and second skeptic, was 98
+  minutes of work that can't overlap. Gather, review, gate and commit took
+  another 71. In the repair batch more thorough work came on top, and the
+  review did not call it waste.
 
-  The coordinator had counted the saving against the climb with all its waste,
-  111 minutes for eight rungs. Against a climb with one gate for each rung it
-  is 58.
-
-  The coordinator had also written that a skeptic without the result of the
-  gate knows less than before. The curator doubted it and asked in which cases
-  skeptics had sent work back. The same worker went through the nine skeptic
-  runs of the climb: one refusal and 26 remarks, and none rested on a red
-  suite, since no run of a suite had been red. Only one kind of fault needs the
-  full run, a test that already declares a name that the rung adds. Two
-  skeptics had found a cheap way to see it: to search the test programs for a
-  declaration of each name that the rung adds. This search became a step of
-  every rung.
-not_taken: >-
-  To drop one rung after another when the merged gate is red. The curator
-  refused it: this does not find the cause, and the aim is one tree in which
-  everything runs.
-
-  To let a skeptic start before the next rung's worker. In batch 1 a finished
-  rung had waited 42 minutes for its skeptic, and the coordinator wanted to
-  change the order for that. A reviewer replayed the batch with the measured
-  times of its agents: 128.4 minutes instead of 128.7. So the order stayed. The
-  reviewer recommended two other changes: to run the gate at the same time as
-  the review of the merged change, for some 15 minutes a batch, and to start
-  the rung with the longest expected work first.
-worked: >-
-  For the gate, yes. Two batches landed this way, each with one gate, and both
-  gates were green at the first run. The first was the repair batch, two rungs
-  that repaired faults of the climb. In it the gate's share of the time fell
-  from 25 to 5 percent, and nothing conflicted when the rungs were put
-  together.
-
-  Whether a rung is done sooner, the two batches do not settle. The repair
-  batch was slower: 235 minutes for its two rungs, where a review reckons 150
-  for the old way. Batch 1 took 200 minutes for four rungs, and some 30 minutes
-  of an earlier start, which had been killed, came on top. That is 50 to 58
-  minutes for each rung, where the eight rungs of the climb had taken 60 on
-  average. But these were other rungs, and no report reckons what the four
-  would have taken the old way. Only a part ran side by side: in batch 1 one
-  agent was alone for 55 percent of the time. 71 minutes of this were the last
-  four stages (gather, review, gate, commit), which follow each other. Of the
-  85 minutes that the repair batch took longer, the review counts 40 for the
-  new stages that gather, review and commit, 15 for the judge who ruled on a
-  refusal, and 30 for deeper work: the agents made 478 tool calls for each
-  rung, in the climb 205.
-
-  The common text at the start saved little. In the repair batch 119 calls
-  still read the files of the record.
+  So the gate is to run beside the review, which by the reviewer's reckoning
+  saves 15 minutes a batch, and the longest rung is to start first. The curator
+  gave the go without reading the reasons, and both went into
+  `climb-batch-workflow.js` on 19 September.
 open: >-
-  Whether a batch lands rungs faster than the climb did. The plan had expected
-  some two hours for eight, and neither batch came near that. The gate at the
-  same time as the review, and the longest rung first, stood in the script from
-  19 September, and no batch had run with them.
+  No batch had run yet with these two changes, or without the interpreter's
+  tests.
+
+  The curator had asked whether Fortress could notice by itself that a source
+  has changed, so that caches need not be cleared. The worker sent to probe
+  this died, and although the curator wanted it restarted, the question was not
+  taken up again.
 from:
-  matter: 884781ed-8ba1.1,2,4
-  wrong: 1dd809d0-b66b.3
-  why: >-
-    1dd809d0-b66b.2,3,4,5 807c1efd-8935.1 8ca98702-7618.1,2,3 33f865cc-0386.2
-    cf91b029-f9ce.2,3
+  matter: 884781ed-8ba1.1,2,3,4,5
+  course: >-
+    1dd809d0-b66b.2,3,4,5 e0b259e8-71fb.4,5 cf91b029-f9ce.2,3 2af0e7ff-6f4f.3,4
+    8ca98702-7618.1,2,3,4 33f865cc-0386.2,4,7 02cb2cd0-1f5e.2 2b0b906b-e380.2,4
+    0e133d42-ec03.1,2 48e16ab3-3f0b.1,2,3,5,7,8,9,10 e8975eea-bb41.1,2,4
+    570325de-4574.1 850e7deb-f2d7.2,3,4 7f12a1a7-6740.2,4,6
+    afb9cb68-abdc.2,3,4,5 c96d74f5-369e.1,3,4,5 c61064a7-8e2a.6,7
+    cf4a3e5f-8f79.3,8 83b0cf54-8c67.3 78db2f7b-8466.1,2 0a5f65ad-66ee.1,2
+    71d73dc3-5485.6 c6e8e090-a590.2,3 3b6e5bbd-0962.1,12,14 653cbf40-4b34.8
+    73c26132-d5a8.2,8,9 f7b88309-9b45.1
   method: >-
-    98a6d8c9-aabb.2,3 48e16ab3-3f0b.6,7 7f12a1a7-6740.3,5 c61064a7-8e2a.6,7
-    c96d74f5-369e.1,5,6 21874c29-3f6a.8 40582c3b-19b1.1
-  test: >-
-    0e133d42-ec03.2 48e16ab3-3f0b.1,2,3,5,8 7f12a1a7-6740.4 afb9cb68-abdc.2,3,5
-    c96d74f5-369e.3,4,5
-  not_taken: c61064a7-8e2a.6,7 653cbf40-4b34.8 f7b88309-9b45.1,7,8
-  worked: 0a5f65ad-66ee.1,2 c04703d2-33c1.1 71d73dc3-5485.6 3b6e5bbd-0962.1,12
-  open: c2ccafb7-b915.1
+    21874c29-3f6a.7,8 950c639f-1218.3 48e16ab3-3f0b.6,7 e8975eea-bb41.3
+    7f12a1a7-6740.3,5 98a6d8c9-aabb.2,3,4 c96d74f5-369e.5,6 2af0e7ff-6f4f.2,6
+    72696022-f818.3,4 807c1efd-8935.3,4 41cfb4dc-a893.2,3,6
+  outcome: >-
+    0a5f65ad-66ee.2 3b6e5bbd-0962.1,12 71d73dc3-5485.6 f7b88309-9b45.1,7,8
+    34534a08-84a6.1,2 c2ccafb7-b915.1
+  open: >-
+    2b0b906b-e380.4 e0b259e8-71fb.6 cf91b029-f9ce.4,5 8ebeb2a6-bf22.1,2
+    ff1dda68-628f.4
 commits: >-
   1ef07c6ed1 the measurement, 3f3f766a29 the plan, e93b20efb2 the attack,
-  3cbcfffb6f d763de58d2 ce17ae93bc the plan after it, 66c016c80f the repair
-  batch landed, 6b788f0ccf batch 1 landed, a0fcf0a966 the script of 19
-  September
+  3cbcfffb6f d763de58d2 ce17ae93bc the plan after it and the curator's answer
+  in POSITIONS, 18e4b0c51f 2ab1d6d8df the rule for leaving out the
+  interpreter's tests, aebca84cf8 the trial of the two agents and of the cache,
+  66c016c80f the repair batch landed, 0de59a8a2e its review, 6b788f0ccf batch 1
+  landed, ff7d7a319f the second attack, a0fcf0a966 the script of 19 September
 workers: >-
   ac7ebf49398e71e55 the review of the repair batch, a699ddf2ae89f0b62 the
-  replay of batch 1
+  second attack with the replay of batch 1, a051ee14afa3e3bfe the change of the
+  script
 docs: >-
   coordinator/iteration-cost.md, coordinator/batched-climb-plan.md,
-  coordinator/batched-climb-review.md, coordinator/repair-batch-review.md,
+  coordinator/batched-climb-review.md, coordinator/next-climb.md,
+  coordinator/next-climb/worlds.md, coordinator/repair-batch-review.md,
   coordinator/process-decisions-review-1.md,
-  coordinator/repair-batch-workflow.js
-phases: 14, 18
+  coordinator/climb-batch-workflow.md
+phases: 14, 16, 18
 kind: climb batch, tests and gate, waste of tokens or time, new way of working
