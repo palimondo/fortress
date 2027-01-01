@@ -4,14 +4,18 @@
 # makes the page of the arcs themselves.
 #
 #   python3 reports.py SUBJECT      writes the page, and holds its words against the three files
+#   python3 reports.py NAME         the same for a single text that is not an arc's, one of TEXTS below: pages/NAME.html
 #
-# Then publish it with the Artifact tool, with url = the one under PAGE: a publish without the URL makes a second page. The look and the buttons for the
+# Then publish it with the Artifact tool, with url = the one under PAGE or TEXTS: a publish without the URL makes a second page. The look and the buttons for the
 # reading voice are those of the other pages (pages/skills-old-new/house.css and buttons.js): a button for each report, each section and each part of one.
 # What stands in square brackets, a source, is shown as generated content, so the voice leaves it out. The list of sources stands at the report's foot,
 # where no button takes it in.
 import html, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE.split('/explorations/')[0]
 PAGE = {'facts': 'https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke'}
+TEXTS = {'long-context': dict(url='https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8', path='explorations/coordinator/process-engineering/long-context-2027-01-01/WALKTHROUGH.md', title='Your words on the dumb zone',
+    made='From a fresh session that read your words first', eyebrow='Fortress revival &middot; 1 January 2027',
+    search='Questions and answers on what a long conversation does to an AI coding assistant: what one project saw over five months, what counts show and cannot show, what the documentation says, and six proposals. A reader selects a section to have it read aloud and comments on it. One reading column. Also called context rot, a case study or a retrospective.')}
 PAGES = ROOT + '/explorations/coordinator/pages/'; LOOK = PAGES + 'skills-old-new/'; BLOB = 'https://github.com/palimondo/fortress/blob/main/'
 REPORTS = [('final', 'The final report', 'out of the arc and the control sample together'),
            ('workbench', 'The report on the arc', 'out of the talk, by the workbench alone'),
@@ -58,11 +62,11 @@ def cut(lines, mark):                                                     # what
         if l.startswith(mark + ' '): parts.append((l[len(mark) + 1:].strip(), []))
         else: parts[-1][1].append(l)
     return parts
-def one(subject, i, rep, title, made):
-    raw = re.sub(r'<!--.*?-->\s*', '', open('%s/%s/reports/%s.md' % (HERE, subject, rep), encoding='utf-8').read(), flags=re.S).strip().split('\n')
+def one(path, above, rep):
+    raw = re.sub(r'<!--.*?-->\s*', '', open(path, encoding='utf-8').read(), flags=re.S).strip().split('\n')
     if not raw[0].startswith('# '): sys.exit(rep + ': no title')
     (_, lead), *secs = cut(raw[1:], '##'); refs, out = '', []
-    out.append('<section class="part" id="%s">\n<h2><span class="num">%d of %d. %s, %s</span>%s</h2>\n%s' % (rep, i, len(REPORTS), title, made, text(raw[0][2:], rep), blocks(lead, rep)))
+    out.append('<section class="part" id="%s">\n<h2><span class="num">%s</span>%s</h2>\n%s' % (rep, above, text(raw[0][2:], rep), blocks(lead, rep)))
     for k, (name, lines) in enumerate(secs, 1):
         if name == 'Sources': refs = '<div class="refs"><p class="refs-title">Sources</p>\n%s\n</div>' % blocks(lines, rep, True); continue
         (_, first), *subs = cut(lines, '###')
@@ -81,15 +85,20 @@ def same(body, raw):                                                      # the 
         sys.exit('The page differs from the file:\n  page: %s\n  file: %s' % (got[max(0, at - 60):at + 80], want[max(0, at - 60):at + 80]))
     return len(want.split())
 def main():
-    subject = sys.argv[1] if len(sys.argv) > 1 else ''
-    if not os.path.isdir('%s/%s/reports' % (HERE, subject)) or not subject: sys.exit('Name a subject that has a folder reports')
-    made = [(rep, title, *one(subject, i, rep, title, how)) for i, (rep, title, how) in enumerate(REPORTS, 1)]
+    subject = sys.argv[1] if len(sys.argv) > 1 else ''; single = TEXTS.get(subject)
+    if single: made = [(subject, single['title'], *one(ROOT + '/' + single['path'], single['made'], subject))]
+    elif subject and os.path.isdir('%s/%s/reports' % (HERE, subject)):
+        made = [(rep, title, *one('%s/%s/reports/%s.md' % (HERE, subject, rep), '%d of %d. %s, %s' % (i, len(REPORTS), title, how), rep)) for i, (rep, title, how) in enumerate(REPORTS, 1)]
+    else: sys.exit('Name a subject that has a folder reports, or one of ' + ', '.join(TEXTS))
     counts = [same(body, raw) for _, _, body, raw, _ in made]
-    toc = '\n'.join('<li><a class="p" href="#%s">%s</a>\n<ul>\n%s\n</ul></li>' % (rep, title, '\n'.join('<li><a href="#%s-%d">%s</a></li>' % (rep, k, text(n, rep)) for k, n in secs)) for rep, title, _, _, secs in made)
+    entry = lambda rep, secs: '\n'.join('<li><a href="#%s-%d">%s</a></li>' % (rep, k, text(n, rep)) for k, n in secs)
+    toc = entry(subject, made[0][4]) if single else '\n'.join('<li><a class="p" href="#%s">%s</a>\n<ul>\n%s\n</ul></li>' % (rep, title, entry(rep, secs)) for rep, title, _, _, secs in made)
     css = open(LOOK + 'house.css', encoding='utf-8').read().strip() + '\n' + CSS; js = open(LOOK + 'buttons.js', encoding='utf-8').read()
-    name = subject.upper() if subject == 'facts' else subject.replace('-', ' ')
-    page = '''<title>%s: three reports</title>
-<meta name="claude:search" content="Three reports on how one project collects and keeps what it has found out about its code, and where that leaks: one from its conversations, one from its files, and a final one out of both. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.">
+    name = (subject.upper() if subject == 'facts' else subject.replace('-', ' ')) + ': three reports'
+    look = single or dict(title=name, eyebrow='Fortress revival &middot; the workbench &middot; 1 January 2027', search='Three reports on how one project collects and keeps what it has found out about its code, and where that leaks: one from its conversations, one from its files, and a final one out of both. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.')
+    first = '' if single else '\n<p class="standfirst">Two ways to the same questions, each without the other, and the final report out of both. The final one comes first.</p>'
+    page = '''<title>%s</title>
+<meta name="claude:search" content="%s">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -98,9 +107,8 @@ def main():
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; the workbench &middot; 1 January 2027</p>
-<h1>%s: three reports</h1>
-<p class="standfirst">Two ways to the same questions, each without the other, and the final report out of both. The final one comes first.</p>
+<p class="eyebrow">%s</p>
+<h1>%s</h1>%s
 </header>
 
 <nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
@@ -111,9 +119,9 @@ def main():
 </div>
 <script>
 %s</script>
-''' % (name, css, name, toc, '\n\n'.join(m[2] for m in made), js)
+''' % (look['title'], look['search'], css, look['eyebrow'], look['title'], first, toc, '\n\n'.join(m[2] for m in made), js)
     ids = re.findall(r'\bid="([^"]+)"', page); twice = sorted({i for i in ids if ids.count(i) > 1}); lost = sorted(set(re.findall(r'href="#([^"]+)"', page)) - set(ids))
     if twice or lost: sys.exit('ids that stand twice: %s; links to nowhere: %s' % (twice, lost))
-    out = PAGES + 'arc-reports-%s.html' % subject; open(out, 'w', encoding='utf-8').write(page)
+    out = PAGES + ('%s.html' if single else 'arc-reports-%s.html') % subject; open(out, 'w', encoding='utf-8').write(page)
     print('%s: %s; the words are those of the files' % (out[len(ROOT) + 1:], ', '.join('%s %d words' % (m[0], n) for m, n in zip(made, counts))))
 if __name__ == '__main__': main()

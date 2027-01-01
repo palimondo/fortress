@@ -62,9 +62,10 @@
     commits: 7266ed23c4
   2026-12-25:
     what: >-
-      A count of mistakes that somebody named compared contexts from about 250K
-      to 785K with each other, and found them level. It can say nothing about
-      less than 250K, so whether the limit of 200K was right stays open. The
+      A count of mistakes that somebody named found contexts of about 200K to
+      785K level, and the most mistakes under 200K, in 126 turns of the older
+      talk. Named mistakes are a blunt yardstick, so whether the limit of 200K
+      was right stays open. The
       episode evidence/before-the-rewrite/12-25-full-context has the count.
     docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
 08-23-commit-messages:
@@ -3429,8 +3430,8 @@
       episode evidence/before-the-rewrite/12-25-why-the-boot-is-large has this.
 
       `12-25-full-context` counted the coordinator's mistakes that somebody
-      named, in contexts from about 250K to 785K, and found them level. It does
-      not test the cause that the curator assumed this night, a decline beyond
+      named, and found no rise with the size. That yardstick is too blunt to
+      settle the cause that the curator assumed this night, a decline beyond
       some 200K.
     from: 4b6ff496-db11.5,6
   2026-12-26:
@@ -3522,10 +3523,10 @@
 12-19-coordinator-copies-itself:
   2026-12-25:
     what: >-
-      A count of mistakes that somebody named found contexts from about 250K to
-      785K level, and the coordinator took the curator's reason for the copies,
+      A count of mistakes that somebody named found no rise with the size of the
+      context, and the coordinator took the curator's reason for the copies,
       that it follows instructions worse in a full context, out of the skill.
-      The count does not test that reason below 250K. The episode
+      Named mistakes are too blunt a yardstick to settle that. The episode
       evidence/before-the-rewrite/12-25-full-context has this.
 
       The coordinator chose a fresh worker and not a clone, since a clone would
