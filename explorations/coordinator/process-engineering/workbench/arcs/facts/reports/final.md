@@ -1,3 +1,4 @@
+<!-- Out of date since 1 January 2027: some of its sentences rest on faults of the first report and of the arc, which are mended now. It is written anew after the curator has read the two reports beside it, and stands on no page. -->
 <!-- How the project handles FACTS, where a fact gets lost, and what should plug each hole before the next batch: out of the arc and the control sample. Proposals of 1 January 2027. -->
 
 # FACTS: how we handle them, and where we plug the holes

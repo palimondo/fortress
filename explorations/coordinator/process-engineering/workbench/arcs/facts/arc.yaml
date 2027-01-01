@@ -135,10 +135,13 @@ steps:
       1.5K characters, where it had added some 5K.
     held: came back
     after: >-
-      The redesign of 8 October dropped the limit unnoticed, and a rung added
-      2.3K. In November the curator refused limits of length.
+      The redesign of 8 October kept "a few lines" and dropped the number. A
+      rung added 2.3K. Nobody noticed until a report of 24 November, which the
+      coordinator brought to the curator. The number was not put back. The
+      curator wrote that day that a long fact is no problem in itself, but that
+      the sum can be too large, and on 30 November that a limit has to be soft.
     episodes: 09-29-boot-size, 10-12-record-consolidation
-    from: 41d5414f-5012.6,7 5713c0ea-260e.4
+    from: 41d5414f-5012.6,7 5713c0ea-260e.4 20669c34-1651.2,3
     commits: >-
       6a9661477e the limit, e020159857 the redesign without it, 8dc1a74d97 a
       rung before the limit, 9d2e4c8563 one under it, 7fd8fddc86 one after it
@@ -240,7 +243,8 @@ steps:
     before: >-
       The curator had ordered a workflow that does after every batch what had
       worked in October. By its design the landing does not do that, though the
-      skill said so, and the curator was not told.
+      skill said so. The curator was told of it only on 24 November, when they
+      asked.
     start: found out once more
     done: >-
       One agent lists what has become false, writers rewrite it, and a checker
@@ -352,16 +356,17 @@ known:
     steps: >-
       clean-ups-by-what-is-old, a-few-hundred-bytes-each,
       the-great-cut-of-october
-  a-limit-of-length-since-refused:
+  a-limit-of-length:
     state: works
     what: >-
-      A limit of length makes new facts shorter. The curator has refused it
-      since, and it is not to come back without their word.
+      A limit of length makes new facts shorter. The curator accepts only a
+      soft one, which a fact may pass where its matter needs it, and refuses to
+      cut for the sake of cutting.
     shown: >-
       The growth for each rung shows it, though the redesign of 8 October
       changed other things too.
     form: rule in a text
-    today: nowhere, since the curator refused it
+    today: nowhere, since the number of 2 October was not put back
     steps: a-few-hundred-bytes-each
   a-cut-because-the-skill-says-it:
     state: does not work

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# Puts the three reports on one subject on a page for the curator, word for word: the one on the arc alone first, then the control sample, and the
-# final one, the synthesis, last (SUBJECT/reports/workbench.md, control.md, final.md). The page is explorations/coordinator/pages/arc-reports-SUBJECT.html. page.py beside it
+# Puts the two reports on one subject on a page for the curator, word for word: the one from the talk first, then the one from the reports on file
+# (SUBJECT/reports/workbench.md, control.md). The synthesis, final.md, stood last until 1 January 2027: it is written anew after he has read the two, and END says so
+# on the page. The page is explorations/coordinator/pages/arc-reports-SUBJECT.html. page.py beside it
 # makes the page of the arcs themselves.
 #
-#   python3 reports.py SUBJECT      writes the page, and holds its words against the three files
+#   python3 reports.py SUBJECT      writes the page, and holds its words against the files
 #   python3 reports.py NAME         the same for a single text that is not an arc's, one of TEXTS below: pages/NAME.html
 #
 # Then publish it with the Artifact tool, with url = the one under PAGE or TEXTS: a publish without the URL makes a second page. The look and the buttons for the
@@ -17,9 +18,9 @@ TEXTS = {'long-context': dict(url='https://claude.ai/artifact/HtBEDqTwQw6qtm7cua
     made='From a fresh session that read your words first', eyebrow='Fortress revival &middot; 1 January 2027',
     search='Questions and answers on what a long conversation does to an AI coding assistant: what one project saw over five months, what counts show and cannot show, what the documentation says, and six proposals. A reader selects a section to have it read aloud and comments on it. One reading column. Also called context rot, a case study or a retrospective.')}
 PAGES = ROOT + '/explorations/coordinator/pages/'; LOOK = PAGES + 'skills-old-new/'; BLOB = 'https://github.com/palimondo/fortress/blob/main/'
-REPORTS = [('workbench', 'The report on the arc', 'out of the talk, by the workbench alone'),      # the curator's order: each way first, and the synthesis last
-           ('control', 'The control sample', 'out of the index and the reports on file alone'),
-           ('final', 'The final report', 'the synthesis, out of the arc and the control sample together')]
+REPORTS = [('workbench', 'From the talk', 'written without our reports'),      # the curator's order: each way first, and the synthesis last
+           ('control', 'From our reports', 'written without the talk')]       # the synthesis, when it is written anew: ('final', 'Both together', 'written after you had read the two')
+END = 'The report that brings the two together will be written anew after you have read them.'
 CSS = '''.src::after { content: attr(data-t); font-family: var(--mono); font-size: .7em; color: var(--muted); overflow-wrap: anywhere; }
 a.src { text-decoration: none; }
 a.src::after { color: var(--accent); }
@@ -94,9 +95,9 @@ def main():
     entry = lambda rep, secs: '\n'.join('<li><a href="#%s-%d">%s</a></li>' % (rep, k, text(n, rep)) for k, n in secs)
     toc = entry(subject, made[0][4]) if single else '\n'.join('<li><a class="p" href="#%s">%s</a>\n<ul>\n%s\n</ul></li>' % (rep, title, entry(rep, secs)) for rep, title, _, _, secs in made)
     css = open(LOOK + 'house.css', encoding='utf-8').read().strip() + '\n' + CSS; js = open(LOOK + 'buttons.js', encoding='utf-8').read()
-    name = (subject.upper() if subject == 'facts' else subject.replace('-', ' ')) + ': three reports'
-    look = single or dict(title=name, eyebrow='Fortress revival &middot; the workbench &middot; 1 January 2027', search='Three reports on how one project collects and keeps what it has found out about its code, and where that leaks: one from its conversations, one from its files, and a final one out of both. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.')
-    first = '' if single else '\n<p class="standfirst">Two ways to the same questions, each without the other: first the talk, then the record. The synthesis of both comes last.</p>'
+    name = (subject.upper() if subject == 'facts' else subject.replace('-', ' ')) + ': two reports'
+    look = single or dict(title=name, eyebrow='Fortress revival &middot; the workbench &middot; 1 January 2027', search='Two reports on how one project collects and keeps what it has found out about its code, and where that gets lost: one from its conversations, one from its files. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.')
+    first = '' if single else '\n<p class="standfirst">Two ways to the same questions, each without the other: first from the talk, then from our reports on file.</p>'
     page = '''<title>%s</title>
 <meta name="claude:search" content="%s">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -119,7 +120,7 @@ def main():
 </div>
 <script>
 %s</script>
-''' % (look['title'], look['search'], css, look['eyebrow'], look['title'], first, toc, '\n\n'.join(m[2] for m in made), js)
+''' % (look['title'], look['search'], css, look['eyebrow'], look['title'], first, toc, '\n\n'.join(m[2] for m in made) + ('' if single else '\n<p>%s</p>' % END), js)
     ids = re.findall(r'\bid="([^"]+)"', page); twice = sorted({i for i in ids if ids.count(i) > 1}); lost = sorted(set(re.findall(r'href="#([^"]+)"', page)) - set(ids))
     if twice or lost: sys.exit('ids that stand twice: %s; links to nowhere: %s' % (twice, lost))
     out = PAGES + ('%s.html' if single else 'arc-reports-%s.html') % subject; open(out, 'w', encoding='utf-8').write(page)
