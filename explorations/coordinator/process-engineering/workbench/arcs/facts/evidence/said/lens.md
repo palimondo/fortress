@@ -1,0 +1,6 @@
+`arc.yaml` is sound, though it still runs over 2,500 words, some 3,100 as printed with headings; `lens.md` and `report.md` are written.
+- **New steps:** the cut of 24 November that the curator refused, and the weeks of starts without the record. Two older steps went into the landing's step and into `known`.
+- **New points:** no cut because the skill says the same; an end tied to the gap; rewritten instructions held against the curator's orders; a tool that refuses line numbers. I dropped the point on a limit for the start.
+- **Corrected points:** the limit of length works, but the curator has refused it since. The sharper check found 48 other faults. "True and lasting" is now "finds misleading sentences". A fact given isn't always heeded. The rule on repairs that a test holds already exists.
+- **Not followed, by the trail:** the starts without the record began on 20 October, not the 22nd. The 54K put back on 30 September were mostly taken out again within five hours. The six facts of 29 December were mended the day their rows closed, so they show no lasting error.
+- **Left out:** figures that stand only in reports, such as faults with and without a fact in the briefing. `lens.md` names them as a gap of the workbench.
