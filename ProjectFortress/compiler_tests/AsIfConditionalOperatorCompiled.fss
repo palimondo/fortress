@@ -1,5 +1,5 @@
 (* A functional method and an operator called at type assumptions, in code that does not decide the where clause of the one that the assumed type declares: the call runs that one at an instance where the clause holds, and the inherited one at an instance where it does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
-component XXXAsIfConditionalOperatorCompiled
+component AsIfConditionalOperatorCompiled
 export Executable
 
 trait Shown end

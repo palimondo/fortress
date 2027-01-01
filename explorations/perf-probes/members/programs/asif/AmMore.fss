@@ -1,0 +1,38 @@
+(* The call in a trait's method, in a function expression, in a tuple's element, with a size condition beside one on a type. *)
+component AmMore
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Sized[\T, nat n\]
+  size(a: Any): String = "sized"
+  size(a: Shown): String where { T extends Shown } = "shown"
+  size(a: Word): String where { T extends Shown, n > 2 } = "big"
+end
+trait Inner[\T, nat n\] extends Sized[\T, n\]
+  mine(a: Any): String = "inner " || (self asif Sized[\T, n\]).size(a)
+  twice(): String = (self asif Sized[\T, n\]).size(Word asif Word) || "/" || (self asif Sized[\T, n\]).size(Word asif Shown)
+  later(): String = do
+    f = fn (s: Word): String => (self asif Sized[\T, n\]).size(s asif Word)
+    f(Word)
+  end
+  nested(b: Sized[\Two[\T\], n\]): String = (b asif Sized[\Two[\T\], n\]).size(Word asif Word)
+end
+object Two[\T\]() extends { Shown where { T extends Shown } } end
+object O[\T, nat n\]() extends Inner[\T, n\] end
+object Q[\T, nat n\]() extends Sized[\T, n\] end
+all[\T, nat n\](o: O[\T, n\]): String = do
+  (a, b) = (o.twice(), o.later())
+  a || "; " || b || "; " || o.nested(Q[\Two[\T\], n\]()) || "; " || o.mine(1)
+end
+ops[\T, nat n\](o: O[\T, n\], v: Any): String = (o asif Sized[\T, n\]).size(v)
+
+run(): () = do
+  println(all(O[\Plain, 1\]()))
+  println(all(O[\Word, 1\]()))
+  println(all(O[\Plain, 3\]()))
+  println(all(O[\Word, 3\]()))
+  println(ops(O[\Word, 3\](), Word) || "; " || ops(O[\Word, 3\](), 1) || "; " || ops(O[\Word, 1\](), Word) || "; " || ops(O[\Plain, 3\](), Word))
+end
+end

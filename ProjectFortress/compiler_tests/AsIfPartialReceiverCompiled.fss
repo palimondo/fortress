@@ -1,0 +1,38 @@
+(* A dotted call of an overloaded method on an assumed receiver, with an argument that is not an assumption, runs the body that the assumed trait gives, chosen by the argument's run-time type (type-annotation.tex, section "Type Assumption"). *)
+component AsIfPartialReceiverCompiled
+export Executable
+
+trait Named
+    pick(x: Named): String = "Named picks Named"
+    pick(x: Leaf): String = "Named picks Leaf"
+end
+
+object Leaf extends Named
+    pick(x: Named): String = "Leaf picks Named"
+    pick(x: Leaf): String = "Leaf picks Leaf"
+end
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Both[\T\]
+    both(a: Any, b: Any): String = "any any"
+    both(a: Word, b: Any): String where { T extends Shown } = "word any"
+    both(a: Word, b: Word): String where { T extends Shown } = "word word"
+end
+object Ob[\T\](x: T) extends Both[\T\] end
+values[\T\](b: Both[\T\], c: Any, d: Any): String = (b asif Both[\T\]).both(c, d)
+mixed[\T\](b: Both[\T\], c: Any, d: Any): String = (b asif Both[\T\]).both(c asif Any, d)
+
+run(): () = do
+    n: Named = Leaf
+    assert((Leaf asif Named).pick(n), "Named picks Leaf", "the body that Named gives, at the argument's run-time type")
+    w = Ob[\Word\](Word)
+    p = Ob[\Plain\](Plain)
+    assert(values(w, Word, Word) || ", " || values(w, Word, Plain) || ", " || values(w, Plain, Word), "word word, word any, any any", "overloads under a clause that holds")
+    assert(values(p, Word, Word), "any any", "and under one that does not")
+    assert(mixed(w, Word, Word), "any any", "an assumption at one of the arguments too")
+    println("PASS")
+  end
+
+end

@@ -186,6 +186,8 @@ import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.runtimeSystem.RTHelpers;
+import com.sun.fortress.scala_src.overloading.Condition;
+import com.sun.fortress.scala_src.overloading.ExtendsCondition;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.typechecker.CFormula;
@@ -7071,9 +7073,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return sig.substring(0, sig.indexOf(')') + 1);
     }
 
-    /* The trait that an assumption names, or null where it names no trait. */
+    /* The trait that an assumption names, or null where it names no trait.  Refused where it names a static parameter, whose trait the instance alone tells. */
     private TraitType assumedTrait(AsIfExpr x) {
         Type t = x.getAnnType();
+        if (t instanceof VarType) throw sayWhat(x, "Can't compile a call at a receiver that is assumed to have the type of a static parameter yet");
         if (!(t instanceof TraitType)) return null;
         TraitType tt = (TraitType) t;
         if (!(typeAnalyzer.typeCons(tt.getName()).ast() instanceof TraitDecl)) return null;
@@ -7097,62 +7100,226 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * Emits the static call of the body that trait t gives the method named name,
-     * declared in t or inherited by it, for a call whose parameters other than self
-     * have the JVM signature callParams; self and the arguments are on the stack, self first.
-     * Answers false, emitting nothing, where t gives the method no body.
+     * A method that a call at a type assumption can run, and what tells that it takes the
+     * arguments: conditions on types, and, by an argument's place, the parameter's type where
+     * the argument's value tells, null elsewhere.
      */
-    private boolean emitBodyGivenBy(ASTNode x, TraitType t, IdOrOp name, int selfIndex, String callParams) {
-        List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> found =
-            new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        boolean anyBody = false;
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(t, name, selfIndex)) {
-            if (!hasBodyInItsTrait(m._1(), m._3())) continue;
-            anyBody = true;
-            // A method with static parameters has its body in a closure's class, which this call does not reach.
-            if (!m._1().staticParameters().isEmpty()) continue;
-            if (sigParams(Naming.removeNthSigParameter(traitBody(m).signature(), 0)).equals(callParams))
-                found.add(m);
+    private final class AssumedMethod {
+        final Functional method;
+        final TraitType owner;
+        /* Null where no static method of a trait holds its body. */
+        final Entry body;
+        /* Whether body takes the arguments one by one. */
+        final boolean oneEach;
+        /* The types of its parameters beside self, and that of what it answers. */
+        final List<Type> parameters;
+        final Type result;
+        final List<Condition> conditions = new ArrayList<Condition>();
+        final Type[] byValue;
+        private final Signature signature;
+
+        AssumedMethod(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m, int selfIndex, int arguments) {
+            method = m._1();
+            owner = m._3();
+            signature = Members.signatureOf(m, typeAnalyzer);
+            parameters = new ArrayList<Type>(signature.parameterTypes());
+            if (selfIndex != Naming.NO_SELF) parameters.remove(selfIndex);
+            body = method.staticParameters().isEmpty() && hasBodyInItsTrait(method, owner) ? traitBody(m) : null;
+            oneEach = body != null && body.parameters.size() == arguments + 1 && signature.varargsType().isNone();
+            result = signature.resultType().unwrap(null);
+            byValue = new Type[arguments];
         }
-        if (found.isEmpty()) {
-            if (anyBody)
-                throw sayWhat(x, "Can't find the body that " + t + " gives " + name.getText() + " at " + callParams);
-            return false;
+
+        boolean isTested() {
+            for (Type t : byValue) if (t != null) return true;
+            return !conditions.isEmpty() || !oneEach;
         }
-        /* The most specific body: the one whose trait lies below every other's. */
-        scala.Tuple3<Functional, StaticTypeReplacer, TraitType> best = found.get(0);
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : found)
-            if (typeAnalyzer.lteq(m._3(), best._3())) best = m;
-        addLineNumberInfo(x);
-        traitBody(best).call(mv);
-        return true;
+
+        /*
+         * Whether it may take args, with what tells that it does: an assumed type, in which an
+         * instance puts its static arguments, or the value of another argument.  Where known
+         * says that neither can add to what the checker knows, one that no such test is made
+         * for takes none, since the call would name it.
+         */
+        boolean mayTake(List<Expr> args, boolean known, TypeAnalyzer types) {
+            TypeAnalyzer inside = Members.withOwn(signature, types);
+            boolean byPlace = parameters.size() == args.size();
+            for (Type t : parameters) known &= !isOpen(t);
+            for (int j = 0; j < args.size(); j++) {
+                boolean assumed = args.get(j) instanceof AsIfExpr;
+                Type given = assumed ? ((AsIfExpr) args.get(j)).getAnnType() : args.get(j).getInfo().getExprType().unwrap(null);
+                known &= assumed && !isOpen(given);
+                if (!byPlace || given != null && inside.lteq(given, parameters.get(j))) continue;
+                if (given != null && inside.definitelyExcludes(given, parameters.get(j))) return false;
+                if (!assumed) byValue[j] = parameters.get(j);
+                else if (isOpen(given) || isOpen(parameters.get(j))) conditions.add(new ExtendsCondition(given, parameters.get(j)));
+                else if (oneEach) return false;
+            }
+            return oneEach || !known;
+        }
+
+        /* Whether it runs in the place of o where both take the arguments: its parameter types lie below o's, or they are o's and its trait lies below o's. */
+        boolean isBelow(AssumedMethod o, TypeAnalyzer types) {
+            TypeSchemaAnalyzer schemas = new TypeSchemaAnalyzer(types);
+            Type taken = Members.schemaBesideSelf(signature), takenByO = Members.schemaBesideSelf(o.signature);
+            return schemas.subtypeED(taken, takenByO) &&
+                (!schemas.subtypeED(takenByO, taken) || types.lteq(owner, o.owner) && !types.lteq(o.owner, owner));
+        }
+
+        boolean sameAs(AssumedMethod o) {
+            for (int j = 0; j < byValue.length; j++)
+                if ((byValue[j] == null) != (o.byValue[j] == null)) return false;
+            return method == o.method && conditions.size() == o.conditions.size();
+        }
+    }
+
+    /* What such a call runs where the conditions hold: the first of the methods that takes the arguments, as the last one does in any case. */
+    private final class AssumedMethods {
+        final List<Condition> conditions;
+        final List<AssumedMethod> methods = new ArrayList<AssumedMethod>();
+
+        AssumedMethods(List<Condition> conditions) {
+            this.conditions = conditions;
+        }
+
+        AssumedMethod last() {
+            return methods.get(methods.size() - 1);
+        }
+
+        boolean sameAs(AssumedMethods o) {
+            if (methods.size() != o.methods.size()) return false;
+            for (int i = 0; i < methods.size(); i++) if (!methods.get(i).sameAs(o.methods.get(i))) return false;
+            return true;
+        }
     }
 
     /*
-     * Refuses a call of the method named name at a type assumption of trait t where another
-     * declaration that takes args, the arguments besides self, runs in the place of the one that
-     * is found here, or is more specific, if a condition holds that names a static parameter in
-     * scope (trait-parameters.tex, section "Where Clauses"): the call writes one body.
+     * What a call of the method named name at the type assumption of the trait t can run, for
+     * the arguments args beside self, whose JVM parameters are callParams.  An assumed type is
+     * both the static and the dynamic type (type-annotation.tex, section "Type Assumption"), so
+     * the call runs the most specific declaration of t that takes the assumed types, and the
+     * values of the other arguments.  The code that holds the call serves every instance of the
+     * static parameters around, and these can decide which declaration that is: whether a
+     * condition holds under which t has one (trait-parameters.tex, section "Where Clauses"), and
+     * whether a parameter takes an assumed type.  Of the answers the first one whose conditions
+     * hold applies, and the last one has none.  Null where t gives the method no body.
      */
-    private void refuseUndecided(ASTNode x, TraitType t, IdOrOp name, int selfIndex, List<Expr> args) {
-        for (scala.Tuple2<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, String> u : Members.undecided(t, name, typeAnalyzer))
-            if (((HasSelfType) u._1()._1()).selfPosition() == selfIndex && mayTake(u._1(), selfIndex, args))
+    private List<AssumedMethods> methodsGivenBy(ASTNode x, TraitType t, IdOrOp name, int selfIndex, List<Expr> args, String callParams) {
+        List<AssumedMethods> answers = new ArrayList<AssumedMethods>();
+        AssumedMethod chosen = null; // the checker's
+        for (scala.Tuple3<List<Condition>, List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>, TypeAnalyzer> there :
+                 Members.runningUnder(t, name, typeAnalyzer)) {
+            AssumedMethods answer = new AssumedMethods(there._1());
+            TypeAnalyzer types = there._3();
+            boolean anyway = answer.conditions.isEmpty(), anyBody = false;
+            AssumedMethod last = null;
+            List<AssumedMethod> tested = new ArrayList<AssumedMethod>();
+            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : there._2()) {
+                if (((HasSelfType) d._1()).selfPosition() != selfIndex) continue;
+                AssumedMethod m = new AssumedMethod(d, selfIndex, args.size());
+                anyBody |= hasBodyInItsTrait(m.method, m.owner);
+                if (anyway ? m.body != null && sigParams(Naming.removeNthSigParameter(m.body.signature(), 0)).equals(callParams)
+                           : m.method == chosen.method) {
+                    /* The most specific body: the one whose trait lies below every other's. */
+                    if (last == null || (anyway ? types.lteq(m.owner, last.owner) : m.isBelow(last, types))) last = m;
+                } else if (m.mayTake(args, anyway, types)) {
+                    if (m.isTested()) tested.add(m);
+                    else if (!anyway && (last == null || m.isBelow(last, types))) last = m;
+                }
+            }
+            if (last == null && anyway) {
+                if (anyBody) throw sayWhat(x, "Can't find the body that " + t + " gives " + name.getText() + " at " + callParams);
+                return null;
+            }
+            if (anyway) chosen = last;
+            if (last != null) {
+                /* Another one that takes the arguments runs in the last one's place, if it lies below it, and before those above it. */
+                final AssumedMethod otherwise = last;
+                tested.removeIf(m -> !m.isBelow(otherwise, types));
+                while (!tested.isEmpty()) {
+                    AssumedMethod next = tested.get(0);
+                    for (AssumedMethod m : tested) if (m.isBelow(next, types)) next = m;
+                    tested.remove(next);
+                    answer.methods.add(next);
+                }
+                answer.methods.add(last);
+            }
+            boolean called = last != null;
+            for (AssumedMethod m : answer.methods) called &= m.body != null && (m.method == chosen.method && answer.methods.size() == 1 || m.oneEach && chosen.oneEach);
+            if (!called) {
+                String under = "";
+                for (Condition c : answer.conditions) under += (under.isEmpty() ? ", if " : " and ") + c;
                 throw sayWhat(x, "Can't compile a call of " + name.getText() + " at the type assumption " + t +
-                              " yet: another declaration of it is there if " + u._2());
+                              " yet, which can run a declaration that is abstract, has static parameters, or takes the arguments together" + under);
+            }
+            AssumedMethods before = null;
+            for (AssumedMethods a : answers) if (answer.conditions.containsAll(a.conditions)) before = a;
+            if (before == null || !before.sameAs(answer)) answers.add(answer);
+        }
+        if (answers.isEmpty()) return null;
+        Collections.reverse(answers);
+        return answers;
     }
 
-    /* Whether the method m may take args, the arguments besides self: false only where the static type of one excludes its parameter's. */
-    private boolean mayTake(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m, int selfIndex, List<Expr> args) {
-        List<Param> params = new ArrayList<Param>(m._1().parameters());
-        if (selfIndex != Naming.NO_SELF) params.remove(selfIndex);
-        if (!params.isEmpty() && NodeUtil.isVarargsParam(params.get(params.size() - 1))) return true;
-        if (params.size() != args.size()) return params.size() == 1 || args.size() == 1;
-        for (int i = 0; i < args.size(); i++) {
-            Option<Type> given = args.get(i).getInfo().getExprType();
-            Option<Type> taken = NodeUtil.optTypeOrPatternToType(params.get(i).getIdType());
-            if (given.isSome() && taken.isSome() && typeAnalyzer.definitelyExcludes(given.unwrap(), m._2().replaceIn(taken.unwrap()))) return false;
+    /* Writes the call, whose value is of the type range, of the one of answers (methodsGivenBy) that applies, for self and the arguments on the stack. */
+    private void emitOneOf(ASTNode x, List<AssumedMethods> answers, Type range) {
+        addLineNumberInfo(x);
+        AssumedMethod chosen = answers.get(answers.size() - 1).last();
+        if (answers.size() == 1 && answers.get(0).methods.size() == 1) {
+            chosen.body.call(mv);
+            return;
         }
-        return true;
+        List<Entry.Passed> held = chosen.body.parameters;
+        int[] slots = new int[held.size()]; // self stays on the stack
+        for (int j = slots.length - 1; j > 0; j--) {
+            slots[j] = mv.createCompilerLocal("assumed$" + j, held.get(j).desc);
+            mv.visitVarInsn(ASTORE, slots[j]);
+        }
+        Label end = new Label();
+        for (AssumedMethods answer : answers) {
+            Label otherwise = new Label();
+            unlessHold(answer.conditions, otherwise);
+            for (AssumedMethod m : answer.methods) {
+                Label next = new Label();
+                unlessHold(m.conditions, next);
+                for (int j = 1; j < slots.length; j++) {
+                    if (m.byValue[j - 1] == null) continue;
+                    mv.visitVarInsn(ALOAD, slots[j]);
+                    InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmTypeDesc(m.byValue[j - 1], thisApi(), Flatten.Role.CAST_TARGET));
+                    mv.visitJumpInsn(IFEQ, next);
+                }
+                for (int j = 1; j < slots.length; j++) {
+                    mv.visitVarInsn(ALOAD, slots[j]);
+                    if (!m.body.parameters.get(j).desc.equals(held.get(j).desc))
+                        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(m.parameters.get(j - 1), thisApi(), Flatten.Role.CAST_TARGET));
+                }
+                m.body.call(mv);
+                if (m.result instanceof BottomType) castToBottom(mv);
+                else Conversion.convert(mv, typeAnalyzer, thisApi(), Left.at(m.result), Wanted.at(range));
+                mv.visitJumpInsn(GOTO, end);
+                mv.visitLabel(next);
+            }
+            mv.visitLabel(otherwise);
+        }
+        mv.visitLabel(end);
+        for (int j = 1; j < slots.length; j++) mv.disposeCompilerLocal(slots[j]);
+    }
+
+    /* Goes to otherwise unless the conditions, over the static parameters around, hold at the instance that runs. */
+    private void unlessHold(List<Condition> conditions, Label otherwise) {
+        for (Condition c : conditions) {
+            Set<String> operators = new HashSet<String>();
+            if (c instanceof ExtendsCondition) {
+                operators.addAll(OverloadSet.operatorsAround(((ExtendsCondition) c).tested(), typeAnalyzer));
+                operators.addAll(OverloadSet.operatorsAround(((ExtendsCondition) c).bound(), typeAnalyzer));
+            }
+            OverloadSet.emitCondition(mv, c, null, thisApi(), operators, otherwise);
+        }
+    }
+
+    /* Whether the type t names a static parameter around, so that an instance can give it other supertypes. */
+    private boolean isOpen(Type t) {
+        return t == null || namesStaticParameterOfContext(t) || !OverloadSet.operatorsAround(t, typeAnalyzer).isEmpty();
     }
 
     /* Whether trait t can have more than one method named name at self position selfIndex (Members.overloaded). */
@@ -7167,19 +7334,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private boolean assumedReceiverCall(MethodInvocation x, AsIfExpr obj, Type domain_type, Type range_type) {
         TraitType t = assumedTrait(obj);
         if (t == null) return false;
-        IdOrOp method = x.getMethod();
-        List<Expr> args = callArgList(x.getArg());
-        refuseUndecided(x, t, method, Naming.NO_SELF, args);
-        if (assumptionCount(args) != args.size() && methodIsOverloaded(t, method, Naming.NO_SELF))
-            throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
-        String callParams = sigParams(NamingCzar.jvmSignatureFor(domain_type, range_type, thisApi()));
-        boolean hasBody = false;
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(t, method, Naming.NO_SELF))
-            if (hasBodyInItsTrait(m._1(), m._3())) hasBody = true;
-        if (!hasBody) return false;
+        List<AssumedMethods> answers = methodsGivenBy(x, t, x.getMethod(), Naming.NO_SELF, callArgList(x.getArg()),
+                                                      sigParams(NamingCzar.jvmSignatureFor(domain_type, range_type, thisApi())));
+        if (answers == null) return false;
         above(compile(obj, Wanted.ANY),
               () -> evalArguments(x, Collections.singletonList(x.getArg()), Taken.at(domain_type)));
-        return emitBodyGivenBy(x, t, method, Naming.NO_SELF, callParams);
+        emitOneOf(x, answers, range_type);
+        return true;
     }
 
     /*
@@ -7194,16 +7355,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Option<MethodInfo> omi = arrow.getMethodInfo();
         if (omi.isSome()) {
             /* A functional method: dispatched on self, and on the others where it is overloaded. */
-            if (!all) throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
+            if (!(args.get(0) instanceof AsIfExpr)) throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
             int selfIndex = omi.unwrap().getSelfPosition();
             if (selfIndex != 0)
                 throw sayWhat(x, "Can't compile a type assumption at a functional method whose self is not its first parameter yet");
             TraitType t = assumedTrait((AsIfExpr) args.get(0));
             if (t == null) return false;
-            refuseUndecided(x, t, x.getOriginalName(), selfIndex, args.subList(1, args.size()));
             String sig = NamingCzar.jvmSignatureFor(arrow.getDomain(), arrow.getRange(), thisApi());
-            String callParams = sigParams(Naming.removeNthSigParameter(sig, selfIndex));
-            return emitBodyGivenBy(x, t, x.getOriginalName(), selfIndex, callParams);
+            List<AssumedMethods> answers = methodsGivenBy(x, t, x.getOriginalName(), selfIndex, args.subList(1, args.size()),
+                                                          sigParams(Naming.removeNthSigParameter(sig, selfIndex)));
+            if (answers == null) return false;
+            emitOneOf(x, answers, arrow.getRange());
+            return true;
         }
         IdOrOp n = x.getNames().get(0);
         if (n.getApiName().isSome()) {
@@ -7221,6 +7384,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         boolean overloaded = topLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig));
         if (!overloaded)
             return false; // a call of one declaration, which no argument's type changes
+        for (Expr a : args) all &= !(a instanceof AsIfExpr) || !isOpen(((AsIfExpr) a).getAnnType());
         if (!all) {
             partiallyAssumedCall(x, pkgClass, mname, NamingCzar.ownName(mname, overloaded), sig, args);
             return true;
@@ -7231,22 +7395,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return true;
     }
 
-    private static final String ASSUMPTION_PARTIAL_GENERIC =
-        "Can't compile a type assumption at some arguments but not all of a call that a generic declaration can take yet";
+    private static final String ASSUMPTION_PARTIAL_TOGETHER =
+        "Can't compile a type assumption at an argument of a call that a declaration can take with others as one tuple or in a varargs parameter yet";
 
     /*
      * A call of an overloaded function of this component with an assumption at
-     * some of its arguments and not at the others, whose arguments are on the
-     * stack; mname and sig name the declaration that the checker resolved, and
-     * ownMname its own method, apart from the dispatch method mname.  The
-     * call reaches the declarations that take each assumed argument at its
-     * assumed type and that the others' static types do not exclude, and it
-     * chooses among them by the others' run-time types, as walk does
-     * (OverloadSet.membersUnderAssumptions).  One reached, the call runs it;
-     * every declaration that the resolved one's dispatch method holds, it runs
-     * that method; else a dispatch method among them alone, in a class of its own,
-     * refused where one of them is a functional method, whose arm calls it through
-     * its receiver, which dispatches again on every argument's run-time type.
+     * some of its arguments and not at the others, or at a type that names a
+     * static parameter around, whose arguments are on the stack; mname and sig
+     * name the declaration that the checker resolved, and ownMname its own
+     * method, apart from the dispatch method mname.  The call reaches the
+     * declarations that can take each assumed argument at its assumed type and
+     * that the others' static types do not exclude.  It chooses among them by
+     * the others' run-time types, as walk does, and by the assumed types at the
+     * instance that runs, where these tell (OverloadSet.membersUnderAssumptions).
+     * One reached, the call runs it; every declaration that the resolved one's
+     * dispatch method holds, it runs that method; else a dispatch method among
+     * them alone, in a class of its own, refused where one of them is a
+     * functional method, whose arm calls it through its receiver, which
+     * dispatches again on every argument's run-time type.
      */
     private void partiallyAssumedCall(FunctionalRef x, String pkgClass, String mname, String ownMname,
                                       String sig, List<Expr> args) {
@@ -7265,12 +7431,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 others.add(t.isSome() ? t.unwrap() : null);
             }
         }
-        Set<OverloadSet.TaggedFunctionName> reached = os.membersUnderAssumptions(resolved, assumed, others);
-        if (reached == null) throw sayWhat(x, ASSUMPTION_PARTIAL_GENERIC);
+        Set<OverloadSet.TaggedFunctionName> tested = new HashSet<OverloadSet.TaggedFunctionName>();
+        Set<OverloadSet.TaggedFunctionName> reached = os.membersUnderAssumptions(resolved, assumed, others, tested);
+        if (reached == null) throw sayWhat(x, ASSUMPTION_PARTIAL_TOGETHER);
         addLineNumberInfo(x);
         if (reached.size() == 1) {
             mv.visitMethodInsn(INVOKESTATIC, pkgClass, ownMname, sig);
-        } else if (reached.equals(os.membersAtOrBelow(resolved))) {
+        } else if (tested.isEmpty() && reached.equals(os.membersAtOrBelow(resolved))) {
             mv.visitMethodInsn(INVOKESTATIC, pkgClass, mname, sig);
         } else {
             for (OverloadSet.TaggedFunctionName f : reached)
@@ -7284,9 +7451,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             dcw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
             dcw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER + ACC_FINAL,
                       owner, null, NamingCzar.internalObject, null);
-            os.generateDispatchAmong(reached, resolved, mname, dcw);
+            List<Integer> descriptors = new ArrayList<Integer>();
+            if (!tested.isEmpty())
+                for (int j = 0; j < assumed.size(); j++)
+                    if (assumed.get(j) != null) {
+                        descriptors.add(j);
+                        pushDescriptor(assumed.get(j));
+                    }
+            String among = os.generateDispatchAmong(reached, resolved, mname, descriptors, dcw);
             dcw.dumpClass(owner);
-            mv.visitMethodInsn(INVOKESTATIC, owner, mname, sig);
+            mv.visitMethodInsn(INVOKESTATIC, owner, mname, among);
         }
     }
 
@@ -7985,13 +8159,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* Pushes the descriptor of the type t, which a call's code names. */
     private void pushDescriptor(Type t) {
-        final Set<String> operators = new HashSet<String>();
-        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
-            @Override public void forOpArg(OpArg a) {
-                if (typeAnalyzer.env().staticParam(a.getId()).isDefined()) operators.add(a.getId().getText());
-            }
-        });
-        OverloadSet.emitDescriptor(mv, t, null, thisApi(), operators);
+        OverloadSet.emitDescriptor(mv, t, null, thisApi(), OverloadSet.operatorsAround(t, typeAnalyzer));
     }
 
     /** Makes a varargs parameter's array of the values on the stack: the factory's name, the descriptor of the elements' type, a list and the place in it of the first one (RTHelpers.varargsArray). */

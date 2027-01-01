@@ -1,5 +1,5 @@
 (* A call with a type assumption at some of its arguments chooses among the declarations that take the assumed types, a generic one among them, by the run-time types of its other arguments (type-annotation.tex, section "Type Assumption"). *)
-component XXXAsIfPartialGenericCompiled
+component AsIfPartialGenericCompiled
 export Executable
 
 trait Named

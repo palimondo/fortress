@@ -43,6 +43,9 @@ opr ODOT(a: Leaf, b: Leaf): String = "Leaf ODOT Leaf"
 
 caption(x: Named): String = "caption " || x.name
 
+picked[\T extends Named\](x: T): String = (Leaf asif Named).pick(x asif T)
+whoAt[\T extends Named\](x: T): String = who(x asif T)
+
 run(): () = do
     assert(Leaf.name, "Leaf", "Leaf's own getter")
     assert((Leaf asif Named).name, "Named", "the getter that Named gives")
@@ -64,6 +67,10 @@ run(): () = do
     assert((Leaf asif Named) PLUS (Leaf asif Named), "Named PLUS", "the operator method that Named gives, over two assumptions")
     assert(Leaf ODOT Leaf, "Leaf ODOT Leaf", "the operator at two Leafs")
     assert((Leaf asif Named) ODOT (Leaf asif Named), "Named ODOT Named", "the operator at two Nameds, over two assumptions")
+    assert(picked[\Leaf\](Leaf), "Named picks Leaf", "the overloaded method at a static parameter that is Leaf")
+    assert(picked[\Named\](Leaf), "Named picks Named", "the overloaded method at a static parameter that is Named")
+    assert(whoAt[\Leaf\](Leaf), "Leaf", "the overload at a static parameter that is Leaf")
+    assert(whoAt[\Named\](Leaf), "Named", "the overload at a static parameter that is Named")
     n = Leaf asif Named
     assert(n.name, "Leaf", "a bound assumption is the value, whose getter dispatches")
     assert(who(n), "Leaf", "a bound assumption is the value, whose overload dispatches")
