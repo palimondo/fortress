@@ -1,0 +1,14 @@
+(* A type parameter at two places beside types that exclude each other (not mended).  Both f take (3, ('s', 3), 's'), and the two calls with these values run different ones, on the start commit too. *)
+component B1
+export Executable
+f[\T\](x: T, y: T, z: String): String = "T, T, String"
+f(x: ZZ32, y: (String, ZZ32), z: Any): String = "ZZ32, (String, ZZ32), Any"
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  a: Any = (s, n)
+  b: Any = s
+  c: (String, ZZ32) = (s, n)
+  println(f(n, a, s) ", " f(n, c, b))
+end
+end

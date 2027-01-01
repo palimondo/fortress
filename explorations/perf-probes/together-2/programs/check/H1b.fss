@@ -1,0 +1,16 @@
+(* The set of H1 with one call, which the start commit and probe/dispatch check too (finding 1).  The start commit refuses it at the compile, probe/dispatch runs 'O Any'.  Now refused. *)
+component H1b
+export Executable
+trait T1
+  m(xs: (Any, String)...): String = "T (Any, String)... " || |xs|
+end
+object O1 extends T1
+  m(x: Any): String = "O Any"
+  m(): String = "O ()"
+  m(a: (Any, String), b: (Any, String), cs: (Any, String)...): String = "O (Any, String), (Any, String), (Any, String)... " || |cs|
+end
+run(): () = do
+  p: Any = (3, "s")
+  println(O1.m(p))
+end
+end

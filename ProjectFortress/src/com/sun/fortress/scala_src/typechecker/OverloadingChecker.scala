@@ -921,19 +921,22 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            }
                            // A declaration whose one parameter takes a call's arguments as one
                            // tuple (takesOneTuple) meets a varargs one at every number of arguments
-                           // that the varargs one takes, so the pair is read at each of those numbers
-                           // but one, which the loop above reads, its expansion there as one tuple
-                           // (atOneParameter). The first number that refuses the pair reports it.
+                           // that the varargs one takes, so the pair is read at each of those numbers,
+                           // its expansion there as one tuple (atOneParameter); at one argument too
+                           // where the varargs one is a dotted method that takes a tuple there, whose
+                           // elements are read as parameters (spread), else the loop above reads that
+                           // number. The first number that refuses the pair reports it.
                            for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
                                 if a.least.isDefined != b.least.isDefined;
                                 (v, p) = if (a.least.isDefined) (a, b) else (b, a);
                                 if p.self.isEmpty && takesOneTuple(p, isMethod))
-                             (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(refused(_, p))
+                             (v.least.get to past).flatMap(n =>
+                               v.at(n).filter(va => n != p.size || isMethod && va.size != p.size)).exists(refused(_, p))
                            // A varargs declaration's expansion to one parameter takes a call's
                            // arguments as one tuple too (ofOneTuple), so it is read beside each other
                            // declaration at each number of arguments but one, which is read above.
                            // A signature that is that expansion is read above beside one without
-                           // varargs too. Where the varargs one has the other's parameters at that
+                           // varargs. Where the varargs one has the other's parameters at that
                            // number, its receiver makes it the more specific there, and no call is left
                            // to the two.
                            for (v <- signatures; w <- v.ofOneTuple(isMethod); p <- signatures;
@@ -1202,9 +1205,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                           oracle: OverloadingOracle): Unit = {
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(List(d)).headOption
-        else toMethodArrows(List(d)).headOption.map(_.returned)
+        else toMethodArrows(List(d)).headOption
       (arrow(o), arrow(p)) match {
-        case (Some(oa), Some(pa)) =>
+        case (Some(od), Some(pd)) =>
+          // a varargs o in the place of a p without varargs is read at p's number of parameters
+          val (oa, pa) = ((if (equal && pd.least.isEmpty) od.at(pd.size).getOrElse(od) else od).returned, pd.returned)
           if (equal) {
             returnTypeCheck(name, oa, pa, oracle)
             returnTypeCheck(name, pa, oa, oracle)

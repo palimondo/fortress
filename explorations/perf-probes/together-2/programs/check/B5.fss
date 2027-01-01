@@ -1,0 +1,10 @@
+(* B3 as dotted methods (not mended).  The start commit dies of it, VerifyError.  Here and on probe/dispatch it prints 'generic 2', though both take the three values. *)
+component B5
+export Executable
+object O
+  m[\T\](x: Object, ys: T...): String = "generic " || |ys|
+  m(a: Any, b: String, c: ZZ32): String = "plain"
+end
+held(a: Object, b: Any, c: Any): String = O.m(a, b, c)
+run(): () = println(held("s", "t", 3))
+end

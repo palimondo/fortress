@@ -1,0 +1,11 @@
+(* Two local functions that tie at a pair of strings (not mended).  The checker accepts them, since nothing holds the functions of a block against the overloading rules; the code generator refuses each block with two functions of one name (R-1203). *)
+component Lp
+export Executable
+run(): () = do
+  f(a: Any, b: String): String = "Any, String"
+  f(a: String, b: Any): String = "String, Any"
+  f(a: Any): String = "Any"
+  a: Any = ("s", "s")
+  println(f(a))
+end
+end

@@ -1,0 +1,18 @@
+(* A method that takes pairs, inherited beside an own one of type Any (finding 1).  A pair fits both, and neither is more specific.  At 51892dd9a1 one value on one object runs two bodies: 'T (Any, String)... 1, O Any, T (Any, String)... 1'.  Now refused. *)
+component H1
+export Executable
+trait T1
+  m(xs: (Any, String)...): String = "T (Any, String)... " || |xs|
+end
+object O1 extends T1
+  m(x: Any): String = "O Any"
+  m(): String = "O ()"
+  m(a: (Any, String), b: (Any, String), cs: (Any, String)...): String = "O (Any, String), (Any, String), (Any, String)... " || |cs|
+end
+run(): () = do
+  t: T1 = O1
+  p: Any = (3, "s")
+  q: (Any, String) = (3, "s")
+  println(t.m(q) ", " O1.m(p) ", " t.m(3, "s"))
+end
+end
