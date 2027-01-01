@@ -1,0 +1,5 @@
+component ImportedGenericLib
+export ImportedGenericLib
+g(x: Any, y: String): String = "Any, String"
+g[\T\](x: T): String = "T"
+end

@@ -2,7 +2,7 @@
 
 # When a compiled program may run a declaration
 
-The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe/takes`, `b914c5fbdd`, merged in, and the repairs of its reader (`9edb588a81`, `READER.md`). "Before" is `d1bbbfa4ca`, and the last change of the code is `102a79894f`.
+The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe/takes`, `b914c5fbdd`, merged in, and the repairs of its reader (`9edb588a81`, `READER.md`). "Before" is `d1bbbfa4ca`, and the last change of the code is `7859bf8b46`.
 
 ## What the branch brings
 
@@ -48,6 +48,9 @@ The branch can be taken whole, and that is what ran. To take it in rungs: these 
 | `3360dc2874`, `0fc7adcb4b` | one value held at `Any` at a call that names a varargs declaration hands over its elements (R-1310's note). Lands with the third rung |
 | `ded904dd7e`, `551964eea6`; `386ea92674`, `89a8cba135` | what the third rung broke: one value beside `self` was taken apart; two declarations without an order between them, one with a varargs parameter, stopped the compiler. Land with the third rung |
 | `26c60c0689`, `564692a1d6`; `83a737fd13`, `102a79894f` | a tuple made of a call's values where one of them is a tuple or a function, the repair taken from `probe/together-2` (`3afdeff9a0`); a pair that the call assumes to be an `Any`, and a pair beside `self`, are one value. Land with the third rung |
+| `04a6350857`, `bf7cec834e`; `d686d6e70d`, `49153d5de2`, `ee763e2656`, `5e0a65c4b6` | from the readers of `probe/together-2`: an operator's varargs method beside one of two parameters; `()` at methods; an own method of one parameter beside an inherited varargs one, in the dispatch and in the checker. Land with the third rung |
+| `a8d79aa17b`, `0f0f52bb92`; `5f2e50f1e8`, `cb3bc68f8c`; `26164a0db9`, `7859bf8b46` | **a varargs declaration that takes all the values as one tuple,** in the dispatch, and the overloading rules for it, which refuse a set where the dispatch would have to pick. The third rung may not land without them |
+| `b11eba22c5`, `fb11173340` | a dispatch whose parameter type holds `Any` within a pair in a pair died, `NoSuchFieldError`, on the base too. Needs no other commit by its subject; I built it only here |
 | `3976ee3505`, `37b08d9ab8` | the reader's: a dispatch runs a declaration at the intersection of two unrelated bounds, which takes back a part of `5692e80f02`; each of an open number of values has a say in the instance. Lands with the fourth rung |
 | `f9a88b7e70`; `2ae03bc465`, `1044e0082d` | a gated program that asked for the wrong answer; a function whose parameter type lies above the one that is asked (R-851). Land with the first rung, the second pair on the reader's code |
 | `43058de2ff` | the run time names no class of the compiler any more (`RunTimeAloneJUTest`). Lands with the third rung |
@@ -67,8 +70,26 @@ The branch can be taken whole, and that is what ran. To take it in rungs: these 
 | a tuple made of a call's values, 'argument type mismatch' (`83a737fd13`) | the reader of `probe/together-2`. Its program needs that branch, but `put[\T\](p: (T, String))` beside `put(xs: Any...)` dies here alone |
 | `f(p asif Any)` took the pair `p` apart (`102a79894f`) | a comparison with walk |
 | two values beside `self` were read as the pair that a functional method takes (`102a79894f`) | a comparison with walk |
+| an operator's varargs method beside one of two parameters, `StackOverflowError` (`bf7cec834e`); an abstract varargs method beside an own one of one parameter, `AbstractMethodError` at the run (`5e0a65c4b6`); `()` and a pair held at `Any` at a dotted method ran the less specific one (`49153d5de2`, `ee763e2656`) | the last reader of `probe/together-2` |
+| a pair held at `Any` ran `two(x: Any, xs: ZZ32...)` beside the more specific `two(a: String, b: String)`, where the base is right for functions (`0f0f52bb92`) | the same reader |
+| sets in which two declarations take a tuple as one value and neither is the more specific were accepted, and the dispatch picked one (`0f0f52bb92`, `cb3bc68f8c`, `7859bf8b46`) | the coordinator's question; then random sets |
 
-All but one are in the third rung, so look at that one with care. To see what else it hides I compared 31 programs of random overload sets, compiled and under walk: 372 names, each with two or three declarations, one of them at least with a varargs parameter, as functions, dotted and functional methods, at numbers, strings and pairs held at `Any` (`trial/random_sets.py`). In 27 of them both paths ran and gave one answer at each call. In one, two calls show the limit of `programs/OneValueAnotherTakes.fss` (below). In three, walk stops at a varargs declaration whose parameters do not take a pair's elements (R-1723), and the compiled path does not.
+All but one are in the third rung, so look at that one with care.
+
+**What two declarations do that both take a call and have no order.** The dispatch has no stop of its own, neither at the compile nor at the run: it runs the first of its arms. So the overloading check has to refuse each such set, and for one tuple of several values it did not. The base was no better: compiled, it ran `(String, Any), ZZ32... 0` where this branch then ran `Any, String`, both without a word. So it does with a tuple of five values as the value of a plain parameter or of a varargs one, for functions; two varargs methods of as many parameters it refused to compile. Now the compile stops, 'Invalid overloading of …', 'There are multiple declarations of … with the same parameter type' or 'For …, the return type of …', for functions, dotted and functional methods, an own declaration beside an imported one, and two imported apis (`XXXOneLibraryVarargsOneTupleRules`, `XXXOneLibraryVarargsTupleElementRules`). Walk picks without a word. One declaration whose own two ways have no order, `f(x: Any, ys: Any...)` at a pair, is not refused here. The dispatch takes the values one by one then. Its refusal goes with the static choice, on `probe/together-2`.
+
+**Random sets of declarations, held against the specification** (`trial/tuple_sets.py`). A model of the rule makes two to four declarations whose plain and varargs parameters hold tuples of two to six elements, tries each call at which the choice can differ, and says whether one most specific declaration exists. The checker reads each set. An odd seed adds declarations until one call at most is without an answer, so that no other refusal hides that one.
+
+| checker | sets | accepted and right | refused and right | accepted, no most specific one | refused, though valid |
+|---|---|---|---|---|---|
+| `0f0f52bb92` | 6,400, seeds 41 to 56 | not kept | not kept | 143, and 20 with `T...` | 3 |
+| `7859bf8b46` | 24,000, seeds 41 to 100 | 11,120 | 12,862 | 0, and 16 with `T...` | 0, and 2 refused for a declaration's own two ways |
+
+- The 16 have one cause, which is older than the probe and needs no varargs parameter: a declaration with a type parameter at two places counts as excluding one whose types there exclude each other (`programs/TypeParameterAtTwoPlaces.fss`, below and a draft row).
+- I ran accepted sets that have a declaration of one `Any`, compiled, each call with its values held there. On `7859bf8b46` up to 40 sets of each of ten seeds: 5,823 calls, none wrong. On earlier states of these repairs, 13 seeds more: 7,861 calls, one of them wrong, in one of the 16 sets.
+- `probe/together-2` at `51892dd9a1`, whose worker wrote the same repairs on other signatures: its checker gives the same counts as this one for seeds 41 to 56: 2,988 sets accepted and 3,408 refused, all rightly, and 4 accepted with `T...`.
+
+**Shorter sets, compiled beside walk.** I compared 31 programs of random overload sets, compiled and under walk: 372 names, each with two or three declarations, one of them at least with a varargs parameter, as functions, dotted and functional methods, at numbers, strings and pairs held at `Any` (`trial/random_sets.py`). In 27 of them both paths ran and gave one answer at each call. In one, two calls were wrong as `programs/OneValueAnotherTakes.fss` was, and are right since `0f0f52bb92`. In three, walk stops at a varargs declaration whose parameters do not take a pair's elements (R-1723), and the compiled path does not. On `0f0f52bb92` once more, seeds 1 to 3: 687 calls, no wrong compiled answer, and 12 where walk stops or differs for that reason. The reader's `order_sets.py`, seeds 11 to 25, with its `compare.py`: 3,383 calls, none wrong.
 
 **What shows that the first move changes no class file:** I compiled 241 programs, those that declare something generic beside others, with `d1bbbfa4ca` and with `0445ff38f4`, and compared the jars entry by entry (`explorations/coordinator/tools/byte-oracle/jarcmp.py`): 193 jars, 6,198 classes, none different. The message of `aa71164946` says 239 programs, which is wrong. The reader could not check this without a build of that commit.
 
@@ -145,11 +166,19 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 | `OneLibraryVarargsOneArgument`, its four steps | 'Any... 1 =/= ZZ32... 1'; '1 =/= 2; a pair held at Any, one declaration'; 'ZZ32... 1 =/= Any... 1' beside `self`; '2 =/= 1; a pair assumed to be an Any' |
 | `OneLibraryVarargsPairChoice`, its last lines | 'argument type mismatch' at `put`; `IncompatibleClassChangeError` at `beside`, and a small program with `besideAt` prints '(T, String)' for 'Any... 2' |
 | `OneLibraryVarargsTakesWhole` | green before too: it holds that a value whose elements the parameters do not take stays one value |
-| `OneLibraryVarargsNoOrder` | the compiler stops, `OptionUnwrapException`. The base compiles and runs it |
+| `OneLibraryVarargsNoOrder`, its first cases | the compiler stops, `OptionUnwrapException`. The base compiles and runs it |
 | `XXXIntersectionInstanceInDispatch` | 'any =/= both', where the run has to stop now |
 | `ArrowDomainAboveCompiled` | 'any =/= twice; two functions on Box[\Circle\]'. The base fails at 'any =/= box; a function on Any' |
 | `XXXArrowOverAnyAtPairInDispatchCompiled` | an expected failure, before and after: 'any =/= pair' |
 | `XXXFunctionalMethodStaticArgsWalk` | asked for 'plain' before, as walk still answers, and as the base did compiled |
+| `OneLibraryVarargsOperatorMethod` | `StackOverflowError`. The base refuses it at the compile |
+| `OneLibraryVarargsVoid` | 'Any =/= Any, Any... 0'; the `()` held at `Any` runs the varargs method beside one without parameters. The base stops in `ClassPlan.joined` |
+| `OneLibraryVarargsBelowOwnAny` | a pair held at `Any` runs the trait's varargs method, and not the object's own |
+| `XXXOneLibraryVarargsOneTupleRules` | 2 of its 8 errors |
+| `OneLibraryVarargsTakesTuple`, `OneLibraryVarargsNoOrder`, `OneLibraryVarargsBetweenImported` | 'Any, ZZ32... =/= String, String; two strings held at Any'; 'Any, Red... 0 =/= Any, Color; held at Any, a blue'; 'Any, ZZ32... 0 =/= Any, Any; a pair held at Any' |
+| `XXXOneLibraryVarargsTupleElementRules` | 1 of its 7 sets is refused; on `cb3bc68f8c` 6 |
+| `OneLibraryVarargsMethodsMeetAtPair` | refused, 'Invalid overloading of m in object O', as on the base. Walk refuses it at load |
+| `GenericMethodAnyInNestedType` | 'NoSuchFieldError: Class fortress.AnyType$Any does not have member field … RTTI', as on the base. Walk runs it |
 | `StaticChoiceJUTest` | says 'open' where the program runs 'g a' |
 
 `FunctionalMethodAtInstanceOfItself` passes before too: it holds what an earlier form of this code broke. Six tests asked for the wrong answer before, and changed: `CrossComponentDispatchGenericCover`, `InheritedGenericTwoStaticParameters`, `OperatorParameterMethods`, `OverridePlainByGenericCompiled`, `InferO2Z64` and `XXXFunctionalMethodStaticArgsWalk`. The last two asked that a call which writes a static argument run the plain declaration.
@@ -191,7 +220,7 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 
 **More dispatch methods are small enough for HotSpot to inline.** In the jar of `FortressLibrary`, 121 methods looked an arm up at run time (`loadClosureClass`). The same 121 are now 132 bytes in the median, from 218, and 26 of them are over the limit of 325 bytes, from 34. 65 look nothing up any more. I timed no program.
 
-These counts are of `65f6155f7f`. No later commit changes a class of either library: 492 classes of the prelude and 2,374 of the one library, 0 different.
+These counts are of `65f6155f7f`. No later commit changes a class of either library, 492 of the prelude and 2,374 of the one library. The last comparison is of `7859bf8b46` with `102a79894f`.
 
 **The reader compared too,** from the old code to `1faa72284a`: MicroGptFlatQuick, MicroGpt and ArrayAlgebra differ only in names. Of the methods of `FortressLibrary`, 14,528 are the same and 360 differ, mostly in names or by fewer tests. More tests stand only in the generic arms of `+ - MIN MAX = CMP NE`, and one each in `array1`, `array2`, `array3` and `print`. The path of a scalar `+` in a `SUM` is unchanged. This stands here in place of a timing, which nobody made.
 
@@ -212,7 +241,17 @@ These counts are of `65f6155f7f`. No later commit changes a class of either libr
 
 No gate, no whole suite, no clean build.
 
-All of these ran on `102a79894f`, the last change of the code:
+On `7859bf8b46`, the last change of the code:
+
+| what | result |
+|---|---|
+| every unit test class, as below | 94 classes, 690 tests, 0 failures |
+| every expected failure of `one_library_tests/` and of `compiler_tests/`, each with its compile half | 36 and 667 tests, all fail as they say |
+| the nearest tests, on the one library and on the prelude | 273 and 112 tests, all pass |
+| the 18 programs of the gate's list for the compiled path that have a varargs parameter (`suite-compiled/run.sh`) | all pass |
+| the classes of both libraries against `102a79894f` | 492 and 2,374, none differs |
+
+The changes since `102a79894f` are about varargs declarations and one test of a descriptor, so the wider search below ran there and not again. On `102a79894f`:
 
 | what | result |
 |---|---|
@@ -227,7 +266,7 @@ All of these ran on `102a79894f`, the last change of the code:
 
 ## The interpreter on the same programs
 
-Walk ran every new or changed test program on `102a79894f`, 68 of them. Of these 35 run as they should, but for `BoolExtendsTwice`, which has to be refused and which only a check of types refuses. `XXXFunctionalMethodTypeConditionCompiled` fails on both paths, and the other 32 are these. The compiled answer is the specification's in each, where it does not stop (R-559, R-446):
+Walk ran every new or changed test program, 68 on `102a79894f` and the 11 that came or changed after it on `7859bf8b46`. Of the 68, 35 run as they should, but for `BoolExtendsTwice`, which has to be refused and which only a check of types refuses. `XXXFunctionalMethodTypeConditionCompiled` fails on both paths, and the other 32 are these. The compiled answer is the specification's in each, where it does not stop (R-559, R-446):
 
 | test | walk | row |
 |---|---|---|
@@ -256,6 +295,17 @@ Walk ran every new or changed test program on `102a79894f`, 68 of them. Of these
 | `XXXIntersectionInstanceInDispatch` | 'any =/= both', an expected failure on both paths | R-591 |
 | `BoolInstancesExcludeCompiled` | refused at load | draft row |
 
+Of the 11, `GenericMethodAnyInNestedType` runs as it should. The others:
+
+| test | walk | row |
+|---|---|---|
+| `OneLibraryVarargsTakesTuple`, `…NoOrder`, `…PairChoice`, `…BetweenImported` | 'Failed to find any matching overload' where a varargs declaration takes the values as one tuple alone | R-1723 |
+| `OneLibraryVarargsBelowOwnAny` | 'U =/= Any, ZZ32, ZZ32... 1' | R-1505 |
+| `OneLibraryVarargsVoid` | refused at load, 'at least one pair of parameters must have excluding types' | R-1289 |
+| `OneLibraryVarargsOperatorMethod` | an operator between three operands does not find its varargs declaration | R-29 |
+| `OneLibraryVarargsMethodsMeetAtPair` | refused at load, though a third declaration takes what the two have in common | R-1780 |
+| `XXXOneLibraryVarargsTupleElementRules`, `XXXOneLibraryVarargsOneTupleRules` | refused at load as they should be, the first by a Java exception, 'Index 2 out of bounds for length 1'. By themselves three of its sets load and run: walk's check does not read a varargs declaration as one tuple | R-1503; R-1723 |
+
 ## What is open
 
 ### A size that nothing gives (R-446)
@@ -282,11 +332,25 @@ Two functions alone can place such bounds too, `on[\T extends Shape\](f: T -> ZZ
 
 `pair[\T\](f: (T, T) -> ZZ32)` beside `pair(f: Any)`, at a function on `Any`, runs the second, quietly; walk runs the first. `Arm` could choose the first. But then the value dies at the cast, since no arrow class holds a function of one parameter as one of two (R-1708). So the two belong together: `XXXArrowOverAnyAtPairInDispatchCompiled`. A size in such a type, `sized[\nat n\](f: Sized[\n\] -> ZZ32)` at a function on `Any`, is passed over as well. There nothing gives `n`, which is item 35's question again.
 
-### What waits for `takes`
+### What goes with a later step
 
-The last commit on `probe/together-2`, on both branches: the order of functions at the call's number of values (R-1510, R-1581), all values as one tuple at a varargs declaration (R-1723, R-1331's second half), and R-1048's pairs. `evalVarargs` splits a tuple in every case where the static type is one. It is one method, and has to read the choice that the checker writes into the tree. `programs/OneValueAnotherTakes.fss` is a program for it: for `w: Any = ("a", "b")`, `two(w)` runs `two(x: Any, xs: ZZ32...)` where walk runs `two(a: String, b: String)`. The dispatch method of a declaration holds only those that are more specific than it at every number of values, and the second is so at two alone. R-1048's dispatch is right here, but the value dies at `(Any, Any)` in the class loader (R-1827), which is no file of this branch.
+`probe/together-2` has steps for the landing, and the branch stands without the fourth of them, **the static choice.** At a call the checker chooses a varargs declaration at its expansion to the call's number of values alone. Its expansion to one parameter, all the values as one tuple, needs `DeclarationChoice` and `STypesUtil.asOneArgument`, the code for the chosen way in `CodeGen`, and the cast at a tuple type in the class loader (R-1827). Without these:
+
+- a call whose values only that expansion takes is refused, R-1723's case, as on the base: `f("a", "b")` for `f(x: Any, ys: ZZ32...)`, and `t.m(("1", "2"))` for a method `m(ps: (Any, Any)...)`. Nothing runs wrong;
+- a declaration whose own two ways have no order is accepted, and takes the values one by one;
+- R-1510, R-1581 and R-1048's pairs stay, and R-1331's second half.
+
+Of the 20 rows that end here, none waits for a later step. R-1308 is closed for every way in which a declaration takes its values: an imported declaration that only the one tuple reaches is found too (`OneLibraryVarargsBetweenImported`).
+
+**Already here of that step:** the dispatch's part of `093f4a2720`, and the overloading rules at one tuple, `db31aa5669`, `8493097898`, `26b3192a7e`, `d8745c59a7`, with their tests, cut to the calls that this checker takes; of its readers' commits `9525c11ad9`, `519add2fe2`, `e957f7f3fb`, `f1cc3f3859`, `11f6f529ea`, `9b317e9715`, `6d930ebed0`, `d67ae4d536`, `93cc09a6fc`. The table in `together-2`'s `REPORT.md` says under which commit each stands.
+
+**Where a merge with `probe/together-2` is not easy:** `OverloadingChecker` and `STypesUtil`. There the signatures are `Declared` and the replacements are in `Members`, here they are the arrows of the team's checker and `providedAndOverridden`. The rules are the same and the text is not, so the text there stands. In `OverloadSet`, `loadDescriptor` of `fb11173340` is not needed there, and its text stands too. Of `OneLibraryVarargsTakesTuple.fss` the file there is the longer one and stands. All else merges by itself, by `git merge-tree`.
 
 `1044e0082d` changes `OverloadSet.ArmCalls`: `arm(…)` has one more argument, `ways`, and an arm is put into the list by `add(arms, …)`. An edit of `probe/together-2` in these lines will conflict.
+
+### What the overloading check still lets through
+
+`p[\T\](x: Object, y: T, z: T)` beside `p(a: Any, b: String, c: ZZ32)`: both take `("s", "t", 3)`, the first at `T = Any`, and neither is more specific (`programs/TypeParameterAtTwoPlaces.fss`). The checker takes the two for excluding each other, since `String` and `ZZ32` do (`OverloadingOracle.excludes`). It did so before the probe. But with three values held at `Any` the base ran a declaration of one `Any`, since it reached no other number of parameters, and this branch runs the second of the two, without a word. Walk refuses the set at load. I have not looked for the cause within that test. It is a test that the whole overloading check rests on, and its repair needs a comparison over both libraries. A draft row.
 
 ### Rows that stay, whose code this branch edits
 
@@ -297,6 +361,8 @@ The last commit on `probe/together-2`, on both branches: the order of functions 
 - **The positional rule** (P-45, F-75) could be narrowed to declarations that a call with written static arguments can reach. Item 60 of the review queue has that question. New for it: the dispatcher's own need of the rule is gone.
 
 ### Smaller things
+
+- **Three deaths that `d1bbbfa4ca` has too,** each loud, where the static call names a generic declaration whose one parameter takes the two values as a tuple. An inherited generic method beside an own varargs one dies with a `ClassCastException` (`programs/InheritedGenericAtTwoTypeVariables.fss`). For an imported generic function beside an own one of two parameters the compile stops, 'Can't find the declarations of the overloaded name at its type' (`programs/ImportedGenericAtTwoValues.fss`); beside an own varargs one the base compiled that, and ran the generic one where the own one is more specific. Both programs run right on `probe/together-2`, so I left them to it, and their draft rows are for the time until then. The third dies there too: an inherited generic method beside an own generic varargs one, at a pair. It belongs to the draft row `Go` of that branch's reader.
 
 - **Two imported generic declarations whose templates share one name** take the plain dispatch where a call writes its static arguments. An element read `a[\T\][i]` carries no mark for them either.
 - **An unread condition** refuses its declaration among others of its name: 'Can't compile a declaration with this where clause among others of its name yet.' No declaration of the libraries and no gated program that runs has one. `where { b = c }` between two `bool` parameters is one (`programs/BoolsEqual.fss`).
