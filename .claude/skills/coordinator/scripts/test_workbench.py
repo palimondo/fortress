@@ -27,6 +27,7 @@ import grow  # noqa: E402
 import lenses  # noqa: E402
 import screens  # noqa: E402
 import touched  # noqa: E402
+import trail  # noqa: E402
 import week  # noqa: E402
 import workbench as w  # noqa: E402
 from rows import rows_of  # noqa: E402
@@ -261,6 +262,28 @@ def main():
               ['§ curator %s +0s typed' % uid(1)[:13], '§ curator %s.1 +1m00s typed' % uid(5)[:13]])
         check('and shows no date', '2021' in shared, False)
         check('a context that has not ended is not shared', refused(w.share, uid(31)[:13], base), 'has not ended')
+
+        # ---- the raw trail of a file
+        kept, trail.ROOT = trail.ROOT, root + '/tree'
+        os.mkdir(trail.ROOT)
+        for day, name_then, holds, subject in (('2021-01-01T09:00:00', 'Good.md', '- one\n' + 'a' * 900 + '\n', 'begun'), ('2021-01-02T09:00:00', 'Good.md', '- one\n- two\n' + 'a' * 900 + '\n', 'a small step'),
+                                              ('2021-01-02T11:00:00', 'Good.md', '- one\n- two\n' + 'b' * 901 + '\n', 'all of it anew'), ('2021-01-03T09:00:00', 'Morning.md', '- one\n- two\n' + 'b' * 901 + '\n', 'moved'),
+                                              ('2021-01-04T09:00:00', 'Morning.md', '- one\n- two\n', 'cut')):
+            for x in os.listdir(trail.ROOT):
+                if x.endswith('.md'):
+                    os.remove('%s/%s' % (trail.ROOT, x))
+            with open('%s/%s' % (trail.ROOT, name_then), 'w') as f:
+                f.write(holds)
+            for x in (['init', '-q', '-b', 'main'], ['add', '-A'], ['-c', 'user.name=x', '-c', 'user.email=x', 'commit', '-q', '-m', subject]):
+                subprocess.run(['git', '-C', trail.ROOT, *x], capture_output=True, env=dict(os.environ, GIT_COMMITTER_DATE=day + 'Z', GIT_AUTHOR_DATE=day + 'Z'))
+        check('the trail of a file, also from before it was moved: its size, its entries, what changed and what was written anew', [(r['subject'], r['path'], r['size'], r['entries'], r['change'], r['anew'])
+              for r in trail.commits('Morning.md')], [('begun', 'Good.md', 907, 1, 907, 0), ('a small step', 'Good.md', 913, 2, 6, 0), ('all of it anew', 'Good.md', 914, 2, 1, 901), ('moved', 'Morning.md', 914, 2, 0, 0),
+                                                       ('cut', 'Morning.md', 12, 2, -902, 0)])
+        told = trail.trail(w, 'Morning.md', base=base)
+        check('   with the curator\'s message that names it between the commits of its day, and the small ones counted', [re.sub(r'^  \d\d:\d\d ([0-9a-f]{10} )?', '', x) for x in told.split('\n')[3:] if x],
+              ['2021-01-01', '+907, 0 anew: begun (as Good.md)', '  = 907 characters, 1 entries', '2021-01-02', '§ curator %s Good morning.' % uid(1)[:13], '+1, 901 anew: all of it anew (as Good.md)',
+               '  = 914 characters, 2 entries; smaller commits, not shown: 1', '2021-01-03', '  = 914 characters, 2 entries; smaller commits, not shown: 1', '2021-01-04', '-902, 0 anew: cut', '  = 12 characters, 2 entries'])
+        trail.ROOT = kept
 
         # ---- a lens: put, joined, stale, removed
         before, by = tree(base), 'Sonnet at medium, prompt.md@abc1234'

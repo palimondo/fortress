@@ -49,6 +49,10 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              words around it. Where readers have marked the talk (the lens "annotations"),
                                              each place says in which point it stands; --points takes another lens of theirs
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
+  workbench.py --trail explorations/coordinator/FACTS.md 2026-10-10 2026-10-14        the raw trail of a file: how it grew and
+                                             shrank in git, day by day, and between that the curator's messages that name
+                                             it; --grep for other words than its name, --all for every commit, no time for
+                                             all of its history (trail.py)
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, a worker's too, and the two after it, in --limit characters
                                              (20000)
 
@@ -928,7 +932,7 @@ def read_file(path):
 # What each command takes besides what it looks at; anything else beside it is refused, since it would do nothing.
 SHOWN = {'who', 'grep', 'calls', 'final', 'last', 'first', 'around', 'after', 'before', 'short', 'state', 'session', 'base'}
 TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'session', 'base'}, rows={'session', 'base'}, workers={'base'}, raw={'next', 'limit'},
-             take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
+             take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(), trail={'grep', 'all', 'base'},
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
              origin={'all', 'base'}, agent={'all', 'base'}, touched={'all', 'base'}, up={'all', 'base'}, down={'all', 'base'},
              inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter'})
@@ -1004,6 +1008,12 @@ def main():
         commit, text = file_at(*o.what)
         say('main stood at %s then' % commit[:10])
         sys.stdout.write(text)
+    elif o.trail:
+        if len(o.what) > 3:
+            p.error('--trail PATH [FROM [TO]]')
+        import trail
+        path, a, b = (o.what + [None] * 2)[:3]
+        sys.stdout.write(trail.trail(sys.modules[__name__], path, a, b or (a if a and len(a) == 10 and len(o.what) == 2 else 'now'), o.grep, o.all, o.base))
     elif o.brief or o.report:
         for x in o.what:
             for one, brief, report in brief_and_report(x):
