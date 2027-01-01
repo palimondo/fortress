@@ -1,0 +1,537 @@
+arc: >-
+  What reaches a worker of a climb batch by briefing, prompt, skill and plan:
+  what a fixed step hands over is read, but the lists and orders behind it kept
+  losing something when a text was written anew, and the newest texts have met
+  no batch yet
+when: 2026-08-24 to 2026-12-31
+began:
+  what: >-
+    Nobody who works on Fortress had learned it, neither the curator nor the
+    agents. So each session was to leave behind what it had learned, and the
+    coordinator was to carry that to the next worker. In August the coordinator
+    typed it into each brief. On 24 August the curator asked it to point to the
+    documents on file instead.
+
+    On 17 September a script ran the first climb, eight changes one after
+    another. A worker's task was one line, and its prompt named the map of the
+    source tree, to be read as needed. None of the 36 agents opened most of the
+    map. One change went against the language's specification, with all tests
+    green. Since then changes are made in climb batches: several side by side,
+    each by a worker and then attacked by a skeptic, and tested together.
+  episodes: 09-17-rungs-against-the-specification
+  from: a676d9ad-9fd6.4,9 340212ad-6573.1 0626b6e2-839b.2 259dbe40-fabb.3
+steps:
+  places-and-questions-in-the-brief:
+    when: 2026-09-17 to 2026-09-27
+    what: The brief names what to read, and asks questions
+    trouble: >-
+      Workers repaired a fault where they stood and did not see the whole.
+      Their brief had asked for nothing from the specification.
+    before: >-
+      That a brief points to earlier research was a rule since August. The
+      script had it as advice.
+    start: from what was known
+    done: >-
+      Each brief named parts of the map, and the places in specification and
+      code that govern the change. The report had to cite them, and the skeptic
+      opened each.
+    form: rule in a text
+    came: >-
+      In the next two batches some three quarters of the agents opened the map.
+      What a brief only mentioned nobody opened.
+    held: came back
+    after: >-
+      By batch 6 a third opened the map. Looking there had never been a step.
+      But the workers' model had changed too, and the briefs had grown fuller.
+      Nobody could tell these causes apart.
+    episodes: 09-17-rungs-against-the-specification, 09-27-mission-briefings
+    from: 0626b6e2-839b.2,3 9fac2184-c49b.1,2
+  a-briefing-as-the-first-step:
+    when: 2026-09-27 to 2026-09-30
+    what: A briefing for each worker, as its first step
+    trouble: >-
+      Workers overlooked the library's own way, a known gap or a decision,
+      sometimes one that their own brief quoted.
+    before: >-
+      The coordinator held that a briefing does not pay, since finding a thing
+      again costs little. The curator refused this: a model learns Fortress
+      from it, and it is worth the wrong decisions that it prevents.
+    start: from what was known
+    done: >-
+      The planner, the worker who prepares a batch, lists what each worker has
+      to know: decisions, gaps, facts, sections of the specification, notes,
+      and code that does the like. A script, `facts-extract.sh`, prints it.
+      Questions to be answered in each report were refused by the curator as a
+      side task.
+    form: step that runs by itself
+    came: >-
+      All workers and skeptics of the next three batches read their briefing.
+      Yet 5 of 17 mistakes were about something printed in it. The skeptics
+      caught 12 of the 17. Before, they had caught 6 of 20.
+    held: in part
+    after: >-
+      The step has run ever since, and the share of such mistakes stayed at a
+      third.
+    episodes: 09-27-mission-briefings
+    from: 431f5a05-a92d.1,4 62c5f173-fb8e.4,5
+  a-skill-for-every-worker:
+    when: 2026-10-03 to 2026-10-10
+    what: One skill that every worker loads
+    trouble: >-
+      How to build and test was scattered over the record, and workers mostly
+      found out anew how to work.
+    before: No worker opened the large notes on the tree at the right moment.
+    start: from what was known
+    done: >-
+      The skill `fortress-repo` has a main text, and a part for each kind of
+      work. An agent loads it by its description.
+    form: home of its own
+    came: >-
+      In batches 11 to 13 the calls to find out how tests are run fell from 254
+      to 60. For two measurements that the skill leaves out they fell only from
+      113 to 75.
+    held: held
+    after: >-
+      Nearly all workers of batches have loaded it since. Its main aim, a true
+      picture of Fortress, was never measured. Its part on how this Fortress
+      differs was hardly opened as long as it was for need only. Since 22
+      October it is read whole, and it has grown back after each cut. The
+      prompts, with 80,000 characters by batch 10, were not cut back to rest on
+      the skill.
+    episodes: >-
+      10-03-three-project-skills, 10-08-reports-into-the-skill,
+      10-08-workers-rediscover, 10-09-skill-effect, 10-21-revival-part-rebuilt,
+      11-30-orientation-outgrows-budget
+    from: 259dbe40-fabb.1,3 0cf3c2d6-0fc1.1,2
+  leaner-briefings:
+    when: 2026-10-08 to 2026-12-25
+    what: Leaner briefings, out of which the facts fell
+    trouble: >-
+      Batches were too dear. By a study of four workers none had named any of
+      the 87 decisions and facts of its briefing before its first repair.
+    before: >-
+      By the end 24 had been named, and the study did not advise shorter
+      briefings. The curator had refused the argument of cost eleven days
+      before.
+    start: found out once more
+    done: >-
+      Only rules of work and facts on the test tools were to go. But the new
+      list of what a briefing holds named no facts at all.
+    form: rule in a text
+    came: >-
+      A briefing had held 7 to 13 facts, and now held 0 to 4. Fable, the
+      largest model, reviewed the change and let it pass. The curator learned
+      of the loss on 25 December.
+    held: came back
+    after: >-
+      The prompts went down to 33,000 characters, and were at 55,000 by batch
+      42, since each fault of a run left a paragraph. The lost facts hardly
+      harmed the workers: of 40 faults drawn at random, a fact would have
+      prevented one or two.
+    episodes: >-
+      10-07-refusal-chain, 10-08-workers-rediscover, 12-25-question-walkthrough
+    from: 8debdaa8-109a.2,3,4 ea2d3357-48f3.2,3 259dbe40-fabb.3
+  a-wrong-premise-handed-on:
+    when: 2026-10-20 to 2026-11-30
+    what: A wrong sentence, which everybody after it built on
+    trouble: >-
+      Three times a batch built what the curator did not want. A worker had
+      noted "Decision: none" on a change that loosened a check of the original
+      team. The coordinator had recorded its own proposal as the curator's
+      decision. A worker had filed a design of the team's as a defect.
+    before: >-
+      The skeptic holds each change against the decisions on record. Here the
+      record was wrong.
+    start: nothing was known
+    done: >-
+      Each time a question of the curator's brought it out, and the work was
+      taken back or done anew. Once the brief of the new trial named the
+      curator's recovered words as its only source.
+    form: one-time work
+    came: >-
+      That trial built the curator's design in two hours. The false defect had
+      passed six stages, and none had asked whether the team had meant it so.
+    held: nobody looked
+    after: >-
+      Since 28 December the skill says that what the team built so on purpose
+      is no gap. No batch has run since.
+    episodes: >-
+      10-25-check-weakened-by-a-misreading, 11-08-static-numerals,
+      11-30-design-repaired-as-defect, 12-28-what-a-gap-is
+  a-lighter-brief-by-hand:
+    when: 2026-10-28 to 2026-12-18
+    what: Lighter briefs, where the coordinator types them
+    trouble: >-
+      Briefs for single workers named each thing to read and each step. To the
+      curator this was micromanaging: with the skill, a few pointers would do
+      as well.
+    before: >-
+      The curator had said on 24 August and on 21 October that the record is
+      pointed to and not copied.
+    start: found out once more
+    done: >-
+      A brief holds what only the coordinator knows, and names entries of the
+      record by number. A first wording forbade every reading list, and the
+      curator took that back the same day.
+    form: rule in a text
+    came: >-
+      Of the next 14 briefs eight had more than 600 words, and nine told how to
+      commit, which the skill does.
+    held: came back
+    after: >-
+      On 16 and 18 December the curator objected to the same again. The rule
+      was for single workers, and never reached the prompts of the batches.
+    episodes: 10-28-worker-briefs
+    from: >-
+      340212ad-6573.1 470a5278-5041.4 3f228d3b-6ced.1 84f5fcff-27dd.1,2
+      259dbe40-fabb.6
+  a-chat-message-before-the-brief:
+    when: 2026-11-07 to 2026-12-23
+    what: The curator's last chat message in front of every brief
+    trouble: >-
+      29 of the 31 agents of batch 27 found a remark of the curator's on
+      another matter before their brief, with the order that it wins over the
+      brief. The tool that starts a batch adds it, if the curator has written
+      in that turn.
+    before: >-
+      Two reviews proposed to launch from another turn. At first nobody did.
+    start: found out once more
+    done: >-
+      From 16 November on the coordinator launched from a turn that a worker's
+      report or a timer had opened.
+    form: habit
+    came: The six runs of 17 November were clean.
+    held: came back
+    after: >-
+      The rule stood in the note for the next start, and left it on 30
+      November. In December agents of batches 38b, 39, 42d and 43 had such a
+      message again. In November none had changed its code for one. For
+      December nobody looked.
+    episodes: 11-07-chat-message-in-every-brief
+    from: c88b1146-a704.1 235201fd-a127.1
+    commits: 92d540309d the rule leaves the note for the next start
+  the-open-gaps-of-a-file:
+    when: 2026-11-23 to 2026-12-28
+    what: Each worker mends the known gaps of its files
+    trouble: >-
+      The skill taught workers to live with defects, and nobody repaired them.
+    before: >-
+      The curator had believed that the planning draws already on the gap
+      ledger, the list of what is broken or missing.
+    start: nothing was known
+    done: >-
+      By the decision P-180 a change also mends the open gaps of the files that
+      it edits, or its report says why one stays. The coordinator promised to
+      put this into the planner's manual, and did not.
+    form: rule in a text
+    came: >-
+      It lived in the plans alone, each copied from the last. So did a ban on
+      gaps outside a worker's section, made for one batch. In the short plan of
+      batch 43 the order to name the gaps fell out. Then half of the known gaps
+      beside a change went unmentioned, where it had been one in ten. The
+      number left behind was the same.
+    held: came back
+    after: >-
+      Since 28 December the order stands in the skill and in the worker's role.
+      No batch has run by it.
+    episodes: >-
+      11-23-skill-taught-workarounds, 12-28-ledger-study,
+      12-30-prompts-of-the-batch
+  one-rule-in-two-texts:
+    when: 2026-12-18 to 2026-12-24
+    what: From prompts inside the script to a file for each role
+    trouble: >-
+      A rule on tests got new words, and the skill had them within ten minutes.
+      The prompts and their manual said the old ones in 31 places, and a
+      running script cannot be changed. Days later skeptics ran whole test
+      suites, since both texts wrongly told them to.
+    before: >-
+      In October a review had met prompt and skill in conflict, and settled
+      only that case.
+    start: found out once more
+    done: >-
+      The skill was corrected during the run, and set above the prompt. Then
+      each role got a file, which the script only names, and the texts were cut
+      to a third.
+    form: home of its own, one-time work
+    came: >-
+      None of the six skeptics that started later ran a whole suite. The
+      cutting had lost some twenty conditions. A second worker found them, and
+      less than half went back in.
+    held: in part
+    after: >-
+      A correction now reaches every agent that starts later. But the files
+      still repeat the skill. On 30 December the two disagreed in five places,
+      which were settled the next day.
+    episodes: >-
+      12-18-prompts-of-the-batch-script, 12-22-whole-suites-in-rungs,
+      12-22-role-texts-cut, 12-30-prompts-of-the-batch
+  work-handed-over-finished:
+    when: 2026-12-23 to 2026-12-25
+    what: The worker gets its change as a finished patch
+    trouble: The curator wanted no worker to improvise during the run.
+    before: >-
+      By a count of 91 changes a worker with a tested patch for the whole
+      change took 27 minutes, and one without 77. A patch for a part saved
+      nothing.
+    start: from what was known
+    done: >-
+      A trial outside the batch, a probe, makes and tests the patch. The worker
+      applies it, and runs the checks that the plan calls left over. The
+      skeptic attacks it as always, since the curator refused to move that out
+      of the run.
+    form: rule in a text
+    came: >-
+      In batch 46 the patches were in after 11 to 19 minutes, but the workers
+      took 54. The plan told worker and skeptic alike where to look for faults.
+      To the curator the search is the skeptic's, and that half of the order
+      had not reached the workers' text.
+    held: in part
+    after: >-
+      The text now says so. Whether it is better is open, since the workers had
+      found 14 faults that the probes had missed.
+    episodes: 12-23-finished-patches, 12-25-finished-patches-searched
+    from: d8316158-c962.2,6
+  the-planner-reads-the-record:
+    when: 2026-12-25
+    what: The planner reads the record before it plans
+    trouble: >-
+      The coordinator had handed the planning to a worker, without what it knew
+      itself. By searching, a planner saw 3 to 23 facts of some 500, and six of
+      ten briefs to planners named none.
+    before: >-
+      On 30 November the curator had said that the coordinator must have the
+      facts in its context when it plans. On 7 December an order of the
+      curator's was found missing from PLAN, the working plan, and batches had
+      been planned from leftovers.
+    start: found out once more
+    done: >-
+      A file for the planner begins with the reading: all decisions, the facts
+      under them, the first sentence of every other fact, and the open gaps.
+      Facts stand again on the list of what a briefing holds.
+    form: step that runs by itself
+    came: No batch has been planned by it yet.
+    held: nobody looked
+    after: The next batch will show how many facts a briefing holds.
+    episodes: >-
+      12-25-question-walkthrough, 12-25-orders-lost-from-the-texts,
+      12-07-decision-missing-from-plan
+    from: 566e1f6e-2cfd.2 16ea08a2-6551.2,3 579ce972-fb2c.4,5
+  no-brief-above-the-skill:
+    when: 2026-12-30 to 2026-12-31
+    what: The skill stands above every brief
+    trouble: >-
+      The curator asked why workers pass over known gaps, and saw detailed
+      prompts that push the skill aside. They called a worker's section "the
+      whole of what is asked".
+    before: >-
+      The curator had asked this on 16 November. A count of that day answered
+      in part, and nothing followed. On 19 December the curator said it again.
+    start: found out once more
+    done: >-
+      A fresh worker traced the sentence. In October it went on "so you need
+      not open the record", against too much reading. Later texts dropped that
+      half, and it became a limit on the work. It is gone, and the skill says
+      that no brief stands above it.
+    form: rule in a text
+    came: >-
+      Of 70 standing paragraphs of the prompts 30 repeat the skill, and they
+      still stand.
+    held: nobody looked
+    after: >-
+      No batch has run since. The curator also ordered the prompts of all
+      workflows into files that can be read. That was not begun.
+    episodes: 12-30-prompts-of-the-batch, 12-29-skills-and-the-curators-words
+    from: 51976f3f-56f4.2 6f3d05db-2fb7.9 ac255df2-8712.3,5 77805097-158f.1,5
+known:
+  a-step-is-read:
+    state: works
+    what: >-
+      What a fixed step tells a worker to run or read, it reads. What a text
+      only recommends is opened by fewer and fewer.
+    shown: >-
+      Every briefing was read where it was counted. The map, as advice, fell
+      from four fifths of the agents to a third.
+    form: step that runs by itself
+    today: >-
+      explorations/coordinator/batch-roles/rung.md "First read what the planner
+      gathered for this rung."
+    steps: places-and-questions-in-the-brief, a-briefing-as-the-first-step
+  how-to-work-in-a-skill:
+    state: works
+    what: >-
+      With a skill on how to build, test and search, workers search far less
+      for it elsewhere. In tokens the skill cost some ten times what this
+      saved.
+    shown: >-
+      Such calls fell by 70 percent for each agent, and by 17 where the skill
+      is silent.
+    form: home of its own
+    today: >-
+      .claude/skills/fortress-repo/SKILL.md "**Ask the record before you search
+      the tree.**"
+    steps: a-skill-for-every-worker
+  an-entry-by-its-number:
+    state: works
+    what: >-
+      A worker fetches an entry of the record by its number. Nobody has to copy
+      it.
+    shown: All 213 facts that briefings gave in December were read whole.
+    form: rule in a text
+    today: >-
+      .claude/skills/coordinator/references/delegating.md "**Point to what is
+      written.**"
+    steps: a-lighter-brief-by-hand, a-briefing-as-the-first-step
+    from: 579ce972-fb2c.1
+  what-is-measured-is-cited:
+    state: works
+    what: >-
+      A brief gives what is measured as known, and names the one thing that is
+      new to measure. "Verify, do not trust" had set off hours of runs.
+    shown: >-
+      Three later workers took 26 to 40 minutes. Their questions differed, so
+      this is a sign and no proof.
+    form: rule in a text
+    today: >-
+      .claude/skills/coordinator/references/delegating.md "What was measured
+      holds until the code under it changes, so give it as known"
+    episodes: 09-28-brief-verify-do-not-trust
+  a-text-read-at-each-start:
+    state: works
+    what: >-
+      A mistake in the skill or in a role's file can be put right while a batch
+      runs, for all agents that start later.
+    shown: None of six later skeptics followed the old order.
+    form: home of its own
+    today: >-
+      .claude/skills/coordinator/references/batch.md "A role's file can be
+      corrected at any time, since a message holds only its name"
+    steps: one-rule-in-two-texts
+  a-finished-patch:
+    state: works
+    what: >-
+      A tested patch for the whole change shortens the run, and not the work in
+      sum. The skeptic is still needed, and the checks called left over have to
+      fit all that the patch changes.
+    shown: >-
+      By a count of 91 changes the worker took a third of the time. In batch 44
+      a plan took a probe's word that nothing more was to be checked, and two
+      valid programs broke.
+    form: rule in a text
+    today: >-
+      explorations/coordinator/batch-roles/rung-patch.md "You do not design it
+      again, and you do not search it for faults"
+    steps: work-handed-over-finished
+  printed-is-not-heeded:
+    state: does not work
+    what: >-
+      A briefing alone does not keep a worker from mistakes about what stands
+      in it, nor does a reason beside each entry. The skeptic catches most of
+      them.
+    shown: In three counts about a third of the mistakes were of this kind.
+    steps: a-briefing-as-the-first-step
+  a-rule-that-lives-in-plans:
+    state: does not work
+    what: >-
+      A rule that stands only in plans, each copied from the last, is lost with
+      the first short one, and one batch's exception becomes a rule. The place
+      failed, not the rule.
+    shown: So it went with the order on open gaps, and with the ban against it.
+    steps: the-open-gaps-of-a-file
+  a-launch-rule-in-a-passing-note:
+    state: does not work
+    what: >-
+      A launch from another turn keeps the curator's chat message out of the
+      briefs. But the rule stood only in the note for the next start, which is
+      written anew again and again, and it fell out. No skill, script or manual
+      has it. A hook was proposed on 16 November, and the curator wanted no new
+      hooks.
+    shown: >-
+      Runs were clean while it stood there, and four batches had a message
+      after it had gone.
+    form: habit
+    today: nowhere, it was dropped from the note on 30 November
+    steps: a-chat-message-before-the-brief
+  a-premise-checked-downstream:
+    state: does not work
+    what: >-
+      Planner, reviewer, worker and skeptic do not catch a wrong sentence of
+      the record, since each compares with it. A question of the curator's did,
+      and then a look at the curator's own words and the team's sources.
+    shown: It happened three times in six weeks.
+    steps: a-wrong-premise-handed-on
+  facts-for-planner-and-worker:
+    state: nobody looked
+    what: >-
+      Whether plans get better when the planner reads the record. Fewer faults
+      of workers are not to be expected: most were a case that nobody had
+      tried, a sentence of the specification, or an effect elsewhere.
+    shown: One reader judged 40 faults on 25 December.
+    form: step that runs by itself
+    today: >-
+      explorations/coordinator/batch-roles/planner.md "Read this before you
+      plan anything."
+    steps: the-planner-reads-the-record, leaner-briefings
+  does-a-detailed-brief-push-the-skill-aside:
+    state: nobody looked
+    what: >-
+      Whether a detailed brief keeps a worker from using the skill. The curator
+      holds so, and did not want a study of it. The counts pull apart. If a
+      brief named some parts of the skill, single workers read 21 percent of
+      the others that they needed, against 30 if it named none, in unlike
+      tasks. In batches, whose prompts named each part in its step, workers
+      read 91 percent.
+    shown: An analysis counted this on 16 November.
+    form: rule in a text
+    today: >-
+      .claude/skills/fortress-repo/SKILL.md "**No brief stands above this
+      skill.**"
+    steps: no-brief-above-the-skill, a-lighter-brief-by-hand
+    episodes: 11-16-boot-and-skill-parts
+  the-order-on-open-gaps:
+    state: nobody looked
+    what: >-
+      Whether workers now mend the known gaps of their files. What the reports
+      mention does not show it.
+    shown: No batch has run by the new text.
+    form: rule in a text
+    today: >-
+      explorations/coordinator/batch-roles/rung-new.md "Mend with it the open
+      rows whose fault lies in a file that you edit."
+    steps: the-open-gaps-of-a-file
+  the-terse-brief:
+    state: nobody has tried
+    what: >-
+      To give a worker of a batch only what the batch alone knows. For one
+      ordinary change 1,600 characters would be left of 31,500. The paragraphs
+      had answered real faults, which could come back.
+    shown: The report of 30 December proposes it.
+    steps: no-brief-above-the-skill
+  a-comparison-before-the-launch:
+    state: nobody has tried
+    what: >-
+      To compare, before a launch, what the workers are told with what those of
+      the batch before were told. The facts and the order on gaps were both
+      lost unseen.
+    shown: >-
+      On past runs a script found four of four such changes by their own words,
+      and one by general words. So somebody has to read.
+    episodes: 12-30-prompts-of-the-batch
+  worker-and-skeptic-on-one-text:
+    state: nobody has tried
+    what: >-
+      Worker and skeptic get the same section of the plan, so a case that the
+      planner did not think of is named to neither. Nothing was done about it.
+    shown: It was found on 30 December.
+    episodes: 12-30-prompts-of-the-batch
+silent: >-
+  That the chat message came back in December stands in no episode.
+  `workbench.py --origin 'the only user voice in this task' --all` lists the
+  runs, and `workbench.py --brief a0aa75019ec346f29` shows one. What those
+  agents made of it, somebody would have to look up there.
+
+  On 30 December the coordinator wrote that the curator's question of 16
+  November had found no answer. The analysis of 16 November has one.
+
+  What the coordinator told its planners stands in no file, only in the
+  transcripts.
