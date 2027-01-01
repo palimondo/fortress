@@ -74,4 +74,29 @@ Found since, 31 December, each with its home until a landing takes it:
 - `together-2`, from `READER-LAST.md`: two quiet wrong values stay open, on `main` too, each with an expected failure and a draft row: an overload under a `where` clause at an instance where it has the same parameter types as the one that is due (`XXXWhereBoundOverloadSameAtInstanceCompiled`), and an argument under `asif` where the value's own type has the other overload (`XXXAsIfArgumentBelowReceiverCompiled`). A third one is refused by name now. `(x asif T).greet()` stays refused: a right way needs a table in every trait, and no source asks for it.
 - The curator's question of 31 December, 15:20 UTC, why a compiled program starts more slowly on the one library: answered, `explorations/perf-probes/start-one-library/NOTES.md`. Its three remedies are untried and belong to no probe; the coordinating session has them for PLAN.
 
+## To take into the record at the landing
+
+This session writes nothing in the record, so here is what the coordinating session has to file, and where each thing stands. Made 1 January 2027, from the inventory of 07:29 UTC.
+
+**Rows, facts, sentences of the skills:** in `explorations/perf-probes/<name>/record.md` on each branch: `takes`, `members` (with the object expressions and the third rung; `ASIF.md` beside it on `probe/together-2`), `dispatch`, `together-2` (the draft rows of both last readers too), `test-tracks`. Not in any of them, or easy to miss:
+
+- A generic function runs at a type that does not satisfy its own bound, on both paths, without an error: `one[\T extends Eq2[\T\]\](a: T)` at a `Sub` (`dispatch`'s `DESIGN.md`, "No constraint is overlooked"; `trial/FBound.fss`). Needs a row.
+- The team's bytecode optimizer stops with a `NullPointerException` at `Compiled3`, `5` and `7`: `test-tracks`' `READER.md`, "Open". Needs a row.
+- An error with an empty text is dropped by `Shell.compileWithErrorHandling`, and the check of conditional `extends` entries stays exponential where every entry brings the same name: `members`' `READER.md`, "What stays open" and finding 8. Each needs a row, or a word that it gets none.
+- `bin/fortress junit` by hand reads the prelude unless `FORTRESS_LIBRARY=one` is set: `test-tracks`' `record.md`, for the skill.
+- Why a compiled program starts about a second later on the one library, with three untried remedies: `explorations/perf-probes/start-one-library/NOTES.md`.
+
+**What a batch must not overlook:**
+
+- The order: `together-2`'s `REPORT.md`, "In which order it lands". `members`' third rung never without `dispatch` and the last commits of `together-2`; `dispatch` and the last commit (steps 3 and 4) in one batch.
+- `takes` alone refuses one valid pair of dotted methods that `main` runs, `r[\U\](x: U): U` beside `r[\A extends Object, B extends Object\](a: A, b: B): (A, B)` (`XXXDottedReturnsItsOwnTuple`). The last commit, step 4, accepts it again (`DottedReturnsItsOwnTuple`). No program of the libraries or the gated folders holds one.
+- `members` with `test-tracks`: `XXX6an.test` and `XXX6m.test` go back to `main`'s text; Git names no conflict.
+- `gate_compare`'s sum rises by 74 with `test-tracks`, and the byte oracle ends with exit code 2 at `CallArgumentsForkCompiled`.
+
+**For the curator, each with its default:**
+
+- A size that nothing in a call fixes: review-queue item 35. Default: a run-time error.
+- Two members of one signature under `where` clauses that exclude each other: the checker refuses them, walk runs them. Default: refused. `members`' `record.md`, "decision not taken".
+- The specification's words "size conditions" cover conditions on booleans too now (`40deb730f3`). Default: the wording stands.
+
 **Safety copies.** Uncommitted trees go to `wip/second-session-snap-<name>`, for a lost container only. Never merge one.
