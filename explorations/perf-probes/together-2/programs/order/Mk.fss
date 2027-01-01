@@ -1,0 +1,19 @@
+(* The same at a function of one Any (open). *)
+component Mk
+export Executable
+f(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+apply1(k: Any -> String, a: Any): String = k(a)
+applyT[\T\](k: T -> String, a: T): String = k(a)
+run(): () = do
+  s: String = "s"
+  p: Any = (s, 3)
+  q: Any = (s, s)
+  z: (String, ZZ32) = (s, 3)
+  a: Any = ()
+  println("1 " apply1(f, s))
+  println("1 " apply1(f, p) ", " apply1(f, q) ", " apply1(f, (s, 3)))
+  println("2 " applyT[\Any\](f, z))
+  println("2 " applyT[\(String, ZZ32)\](f, z))
+  println("7 " apply1(f, a) ", " apply1(f, ()))
+end
+end

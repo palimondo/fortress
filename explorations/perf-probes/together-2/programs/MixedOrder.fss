@@ -1,0 +1,57 @@
+(* A declaration between the two ways in which a varargs one takes the values, as functions and as methods. *)
+component MixedOrder
+export Executable
+
+m1(x: Any, xs: ZZ32...): String = "Any, ZZ32... " || |xs|
+m1(p: (Any, Any)): String = "a pair"
+call(a: Any): String = m1(a)
+
+(* three: the second and the third lie between the first's two readings *)
+m2(x: Any, xs: ZZ32...): String = "Any, ZZ32... " || |xs|
+m2(a: Any, b: Any): String = "Any, Any"
+m2(a: String, b: String): String = "String, String"
+call2(a: Any): String = m2(a)
+
+
+trait T
+  m(x: Any, xs: ZZ32...): String = "Any, ZZ32... " || |xs|
+  m(a: Any, b: Any): String = "Any, Any"
+end
+object O extends T end
+object Q
+  m(x: Any, xs: ZZ32...): String = "Any, ZZ32... " || |xs|
+  m(a: Any, b: Any): String = "Any, Any"
+end
+callT(t: T, a: Any): String = t.m(a)
+gen[\A\](a: A): String = m1(a)
+
+run(): () = do
+    println(call((3, "b")))
+    println(call((3, 4)))
+    println(call(3))
+    println(m1((3, "b")))
+    println(m1(3, "b"))
+    println(m1("a", "b"))
+    println(m1(3, 4))
+    println(m1("b"))
+    o: Object = 4
+    println(m1("b", o))
+    println(gen("a", "b"))
+    println(gen("a", 4))
+    println("-- m2")
+    println(call2((3, "b")))
+    println(call2((3, 4)))
+    println(call2(("a", "b")))
+    println(call2(("a", 4)))
+    println(call2(3))
+    println(m2("a", "b"))
+    println("-- methods")
+    println(callT(O, (3, "b")))
+    println(callT(O, (3, 4)))
+    println(callT(O, 3))
+    println(O.m(3, "b"))
+    println(Q.m(3, "b"))
+    println(Q.m(3, 4))
+  end
+
+end

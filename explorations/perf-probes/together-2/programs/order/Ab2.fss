@@ -1,0 +1,15 @@
+(* The same where the inherited one is abstract (finding 2). *)
+component Ab2
+export Executable
+trait H
+  m(xs: Any...): String
+end
+object O extends H
+  m(x: Any): String = "O"
+end
+run(): () = do
+  h: H = O
+  s: String = "s"
+  println(h.m(3, 4) ", " O.m(3, 4) ", " h.m(s, s) ", " O.m(s, s) ", " h.m(3))
+end
+end

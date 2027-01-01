@@ -1,0 +1,14 @@
+(* Two objects that inherit one operator method at bounds of their own. Compiled, 'Two arms of a dispatch method that their order cannot tell apart'; the base alike. *)
+component TwoBounds
+export Executable
+trait Holds[\T extends Any, opr OP\]
+  opr OP(self, y: T): T = y
+end
+object Five[\T extends Object\]() extends Holds[\T, OTIMES\] end
+object Six[\T extends Any\]() extends Holds[\T, OTIMES\] end
+run(): () = do
+  assert(Five[\String\]() OTIMES "a", "a", "five")
+  assert(Six[\String\]() OTIMES "b", "b", "six")
+  println("PASS")
+end
+end

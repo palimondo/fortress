@@ -444,13 +444,16 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // coercion. A candidate without static parameters is checked alike in
     // every attempt, so it is checked once. A varargs declaration is tried at its expansion to
     // one parameter too (ofOneTuple), but where the one that takes the values one by one applies
-    // and is the more specific, as (Any, Any) is than Any.
+    // and is the more specific, as (Any, Any) is than Any. The value () is one argument and no
+    // value: where no expansion takes none, the two are one.
     private val plain = scala.collection.mutable.Map[(Int, Boolean), Tried]()
     private def attempt(ctx: Option[Type], coerce: Boolean): Attempt = q.declarations.zipWithIndex.flatMap { case (pc, i) =>
       val oneByOne = answered(pc, (i, false), ctx, coerce)
-      oneByOne :: ofOneTuple(q, pc).
+      val one = ofOneTuple(q, pc).
         filter(one => oneByOne.answer.isRight || !moreSpecificAt(q, pc.arrow, one.arrow)).
         map(answered(_, (i, true), ctx, coerce)).filter(_.answer.isLeft).toList
+      val same = one.nonEmpty && oneByOne.answer.isLeft && Signature.readings(pc.arrow.getDomain, values(q)).forall(_.whole)
+      if (same) one else oneByOne :: one
     }
     private def answered(pc: PreAppCandidate, key: (Int, Boolean), ctx: Option[Type], coerce: Boolean): Tried =
       if (getStaticParams(pc.arrow).isEmpty)

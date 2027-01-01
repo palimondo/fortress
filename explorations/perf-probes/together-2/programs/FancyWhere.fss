@@ -1,0 +1,25 @@
+(* A member that comes through an extends entry with a where clause runs at each instance, on both paths, as on the base (R-774): the last line is right as sized. *)
+component FancyWhere
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Sized
+  size(): String = "sized"
+end
+trait Fancy extends Sized
+  size(): String = "fancy"
+end
+object B[\T\](x: T) extends { Sized, Fancy where { T extends Shows } } end
+ask(s: Sized): String = s.size()
+run(): () = do
+  println(ask(B[\Word\](Word)))
+  println(ask(B[\Plain\](Plain)))
+  println(B[\Word\](Word).size())
+  println(B[\Plain\](Plain).size())
+end
+end

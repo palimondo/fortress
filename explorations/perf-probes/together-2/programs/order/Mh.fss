@@ -1,0 +1,12 @@
+(* An operator between two operands does not reach a declaration with a varargs parameter (open). *)
+component Mh
+export Executable
+opr BAZ(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+opr BAZ(a: Any, b: Any): String = "Any, Any"
+opr BUZ(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+run(): () = do
+  s: String = "s"
+  println((s BAZ 3) ", " (s BAZ 3 BAZ 4))
+  println((s BUZ 3 BUZ 4))
+end
+end

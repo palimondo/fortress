@@ -1,0 +1,29 @@
+(* Three declarations of which each pair is ordered by another way of the varargs ones. *)
+component MixedOrder3
+export Executable
+
+
+
+(* the varargs parameter's type is the pair's *)
+p1(xs: (Any, ZZ32)...): String = "(Any, ZZ32)... " || |xs|
+p1(a: Any, b: Any): String = "Any, Any"
+
+q1(xs: (Any, Any)...): String = "(Any, Any)... " || |xs|
+q1(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+q1(a: Any, b: String): String = "Any, String"
+atq(a: Any): String = q1(a)
+
+run(): () = do
+    println("-- p1")
+    println(p1(3, "b"))
+    println(p1(3, 4))
+    println("-- q1")
+    println(atq((3, "b")))
+    println(atq((3, 4)))
+    println(atq((3, true)))
+    println(q1(3, "b"))
+    println(q1(3, 4))
+    println(q1(3, true))
+  end
+
+end

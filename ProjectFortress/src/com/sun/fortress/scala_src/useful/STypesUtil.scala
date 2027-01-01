@@ -1618,7 +1618,9 @@ object STypesUtil {
       def mayMeet(ty: ArrowType) = {
         val sps = getStaticParams(arrow)
         val inScope = if (sps.isEmpty) analyzer else analyzer.extend(sps, getWhere(arrow))
-        !inScope.definitelyExcludes(arrow.getDomain, ty.getDomain)
+        // A varargs declaration can take the values one by one, and all of them as one tuple.
+        def ways(a: ArrowType) = if (hasVarargs(a)) List(a, toOneParameter(a)) else List(a)
+        ways(arrow).exists(a => ways(ty).exists(b => !inScope.definitelyExcludes(a.getDomain, b.getDomain)))
       }
       // The receiver's dispatch at this functional method's header runs d: a functional
       // method with self at the same place, without static parameters of its own.

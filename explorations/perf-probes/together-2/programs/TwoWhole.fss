@@ -1,0 +1,21 @@
+(* Two varargs declarations of which one takes two values only as one tuple. Walk finds no overload for q(3, true). *)
+component TwoWhole
+export Executable
+q(xs: (Any, Any)...): String = "(Any, Any)... " || |xs|
+q(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+r(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+r(xs: (Any, Boolean)...): String = "(Any, Boolean)... " || |xs|
+told[\A\](x: A, ys: ZZ32...): Object = "A, ZZ32... " || |ys|
+told(a: Any, b: String): String = "Any, String"
+qAt(a: Any): String = q(a)
+run(): () = do
+    u: String = told(3, "s")
+    println(u)
+    println(qAt((3, true)))
+    println(qAt((3, 4)))
+    println(q(3, 4))
+    println(q(3, true))
+    println(q("s", "t"))
+    println(r(3, true))
+  end
+end

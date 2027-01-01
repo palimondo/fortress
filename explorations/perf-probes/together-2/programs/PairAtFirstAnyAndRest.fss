@@ -1,0 +1,16 @@
+(* A pair held at Any beside f(x: Any, ys: ZZ32...) and a declaration that takes a pair. *)
+component PairAtFirstAnyAndRest
+export Executable
+
+m1(x: Any, xs: ZZ32...): String = "one and the rest"
+m1(p: (Any, Any)): String = "a pair"
+call(a: Any): String = m1(a)
+
+run(): () = do
+    println(call((3, "b")))
+    println(call((3, 4)))
+    println(call(3))
+    println(m1((3, "b")))
+  end
+
+end

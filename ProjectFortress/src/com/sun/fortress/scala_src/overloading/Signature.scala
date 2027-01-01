@@ -93,8 +93,9 @@ final class Signature private (val staticParams: List[StaticParam],
 
   /**
    * Whether it has a varargs parameter and takes, at its expansion to one parameter, values as
-   * one tuple that it does not take one by one: (x: Any, ys: ZZ32...) two strings, and
-   * (xs: (String, ZZ32)...) a string and a number, but (xs: Any...) none.
+   * one tuple that it does not take one by one: (x: Any, ys: ZZ32...) two strings,
+   * (x: Any, ys: Any...) the (), which is no value, and (xs: (String, ZZ32)...) a string and a
+   * number, but (xs: Any...) none.
    */
   def takesTogether: Boolean = {
     def bounds(t: Type) = t match {
@@ -104,8 +105,8 @@ final class Signature private (val staticParams: List[StaticParam],
       }
       case _ => List(t)
     }
-    varargs.exists(v => Signature.expansionToOne(domain).exists(t =>
-      bounds(t).forall(Signature.canHoldTuple(_)) && !(bounds(t) ++ bounds(v)).forall(_.isInstanceOf[AnyType])))
+    varargs.isDefined && Signature.expansionToOne(domain).exists(t =>
+      bounds(t).forall(Signature.canHoldTuple(_)) && (plain.nonEmpty || !bounds(t).forall(_.isInstanceOf[AnyType])))
   }
 
   /**
