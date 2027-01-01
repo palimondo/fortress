@@ -5,6 +5,15 @@ export Executable
 kind(b: Boolean, xs: ZZ32...): String = "ZZ32... " || |xs|
 kind(b: Boolean, x: String): String = "String"
 
+(* Of three the first is more specific than the second at one value, and the second than the third at two. The third is more specific than the first only where that one takes two values as one tuple: where it takes them one by one, neither is. *)
+trait Color comprises { Red, Blue } end
+object Red extends Color end
+object Blue extends Color end
+three(p: (Any, Any), ys: ZZ32...): String = "(Any, Any), ZZ32... " || |ys|
+three(x: Any, ys: Red...): String = "Any, Red... " || |ys|
+three(a: Any, b: Color): String = "Any, Color"
+threeAtAny(a: Any): String = three(a)
+
 trait Pairs
   m(p: (String, String)): String = "a pair"
 end
@@ -12,6 +21,9 @@ trait Numbers
   m(xs: ZZ32...): String = "ZZ32... " || |xs|
 end
 object Both extends { Pairs, Numbers }
+  three(p: (Any, Any), ys: ZZ32...): String = "(Any, Any), ZZ32... " || |ys|
+  three(x: Any, ys: Red...): String = "Any, Red... " || |ys|
+  three(a: Any, b: Color): String = "Any, Color"
   m(): String = "none"
 end
 
@@ -23,6 +35,23 @@ run(): () = do
     assert(Both.m(n, n), "ZZ32... 2", "a method, numbers")
     assert(Both.m("s", "t"), "a pair", "a method, a pair")
     assert(Both.m(), "none", "a method, nothing")
+    assert(three(n, Red), "Any, Red... 1", "of three, a red beside a number")
+    assert(three(n, Blue), "Any, Color", "of three, a blue")
+    assert(three((n, n), n), "(Any, Any), ZZ32... 1", "of three, a pair and a number")
+    assert(three((n, n), Red), "Any, Red... 1", "of three, a pair and a red")
+    assert(three(n), "Any, Red... 0", "of three, one value")
+    assert(threeAtAny((n, Red)), "Any, Red... 1", "held at Any, a red beside a number")
+    assert(threeAtAny((n, Blue)), "Any, Color", "held at Any, a blue")
+    assert(threeAtAny((n, n)), "(Any, Any), ZZ32... 0", "held at Any, two numbers as one pair")
+    assert(threeAtAny(n), "Any, Red... 0", "held at Any, one value")
+    red: Any = (n, Red)
+    blue: Any = (n, Blue)
+    pair: Any = (n, n)
+    assert(Both.three(red), "Any, Red... 1", "methods, a red beside a number")
+    assert(Both.three(blue), "Any, Color", "methods, a blue")
+    assert(Both.three(pair), "(Any, Any), ZZ32... 0", "methods, two numbers as one pair")
+    assert(Both.three((n, n), n), "(Any, Any), ZZ32... 1", "methods, a pair and a number")
+    assert(Both.three(n), "Any, Red... 0", "methods, one value")
     println("PASS")
   end
 

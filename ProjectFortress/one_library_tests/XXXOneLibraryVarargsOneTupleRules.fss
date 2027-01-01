@@ -1,15 +1,68 @@
-(* An expected failure: a declaration with a varargs parameter stands for each of its expansions, so the rules for overloaded declarations hold for each of them beside another declaration (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+(* An expected failure: a declaration with a varargs parameter stands for each of its expansions, and the one of a single parameter takes all the values of a call as one tuple. So the rules for overloaded declarations hold for that expansion beside another declaration of two parameters (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, sections "Subtype Rule", "Meet Rule" and "Return Type Rule"). *)
 component XXXOneLibraryVarargsOneTupleRules
 export Executable
 
+(* The more specific one has another return type. *)
+returned(x: Any, ys: ZZ32...): ZZ32 = |ys|
+returned(a: String, b: String): String = a
+
+(* Neither is the more specific, and no declaration takes (String, String) alone. *)
+crossed(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+crossed(a: Any, b: String): ZZ32 = 0
+
+(* The two take the same pair. *)
+same(x: (String, ZZ32), ys: ZZ32...): ZZ32 = |ys|
+same(a: String, b: ZZ32): ZZ32 = 0
+
+(* And a method. *)
+object O
+  method(x: Any, ys: ZZ32...): ZZ32 = |ys|
+  method(a: String, b: String): String = a
+end
+
+(* The varargs one takes two numbers one by one, and is the more specific then. The other one returns the pair there. *)
+generic[\U\](x: U): U = x
+generic(xs: ZZ32...): ZZ32 = |xs|
+
+(* The generic one returns the pair where it takes it as one value, and a ZZ32 where it takes the two one by one. *)
+several[\T\](xs: T...): T = xs[0]
+several(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+
+(* An Index holds a pair of indices, so a method that takes one takes the two values as well. *)
+object P
+  index(x: Index): String = "Index"
+  index(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+
 (* An own method of one parameter that holds every tuple does not stand for the inherited one's expansions to more, which are the more specific there, and it is by its receiver. *)
 trait R
-  inherited(xs: Any...): ZZ32 = |xs|
-  overridden(xs: Any...): ZZ32 = |xs|
+  inherited(x: Any, ys: Any...): ZZ32 = |ys|
+  overridden(x: Any, ys: Any...): ZZ32 = |ys|
 end
 object S extends R
   inherited(x: Any): ZZ32 = 0
   override overridden(x: Any): ZZ32 = 0
+end
+
+(* These are valid: the more specific one returns a subtype, a third one takes the meet, at two values or as one pair, and no pair is a ZZ32. *)
+ordered(x: Any, ys: ZZ32...): Any = x
+ordered(a: String, b: String): String = a
+met(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+met(a: Any, b: String): ZZ32 = 0
+met(a: String, b: String): ZZ32 = 1
+metByVarargs(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+metByVarargs(a: Any, b: String): ZZ32 = 0
+metByVarargs(p: (String, String), zs: Boolean...): ZZ32 = 1
+apart(x: ZZ32, ys: ZZ32...): ZZ32 = |ys|
+apart(a: String, b: String): String = a
+object Q
+  metByVarargs(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+  metByVarargs(a: Any, b: String): ZZ32 = 0
+  metByVarargs(p: (String, String), zs: Boolean...): ZZ32 = 1
+  index(x: Index): Any = "Index"
+  index(xs: ZZ32...): ZZ32 = |xs|
+  pair(x: Index): Any = "Index"
+  pair(a: ZZ32, b: ZZ32): ZZ32 = a
 end
 
 run(): () = println("RAN")
