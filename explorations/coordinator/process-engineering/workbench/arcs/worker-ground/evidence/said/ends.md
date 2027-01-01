@@ -1,0 +1,3 @@
+I checked the arc's claims on what reaches a worker of a batch; the page is `/home/user/fortress/tmp/arcs/worker-ground/ends/page.md`.
+Most hold. Five would mislead as they stand: no new hooks (the curator asked for hooks on 25 December), the map read by a third (in December 13 of 138 opened it), the terse brief untried, nothing done about the shared section, and a finished patch shortening the run.
+Every briefing was read at a worker's first launch, and the script has no field for what only the skeptic should know. Not checked: transcripts before 7 December, and most counts taken from reports.
