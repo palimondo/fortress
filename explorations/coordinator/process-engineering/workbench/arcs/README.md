@@ -30,6 +30,8 @@ Two blocks that an arc needs serve every study, and stand where others look for 
 - **The episodes of a subject:** `accounts/episode.py --on 'WORDS' PATH`, by words, by the commits that changed a file, and by what was found later. `--kind 'rule lost in a rewrite'` gives those of one kind of trouble. `--sources NAME` prints what an episode rests on.
 - **The raw trail of a file:** `workbench.py --trail PATH [FROM [TO]] [--grep 'WORDS']`, how it grew and shrank in git, day by day, how much of that came with new entries and how much in old ones, and between that the curator's messages that name it. `--count 'PATTERN'` gives for each day how many lines held something.
 
+**All arcs on one page, to hear and to comment on:** https://claude.ai/artifact/GG6AnpMPUtyZMkrFuwsNzX. `page.py` writes it from the `arc.yaml` files, each arc with what we know now first, and across all of them what was tried by its form. After an arc is made or changed, run it and publish `pages/arcs.html` with that URL.
+
 **An arc grows old.** When new episodes speak of a subject, `--stale` names them, and the arc gets its new steps from them, by `write.md`. No command does that yet.
 
 **The principle that it is held to:** each lesson is paid for once, and every stretch of work starts from what the last one learned. So at each step the arc asks whether the next one started from what was known, or paid for it again.

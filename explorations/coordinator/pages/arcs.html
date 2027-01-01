@@ -1,0 +1,844 @@
+<title>Arcs of our work</title>
+<meta name="claude:search" content="How one project improved its own way of working, told by subject across several months: what was tried, what held, what came back, and what is known now. A reader selects a piece to have it read aloud and comments on it. One reading column with short sections and references at the foot of each. Also called a case history, lessons learned or a retrospective.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* House style: the CSS of the plan's page and of the two pages of skill changes. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; --same: #7b8681;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li, dd { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px 6px; }
+.first li { margin-bottom: .8rem; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts > ol { margin: 0; list-style: none; padding-left: 0; }
+nav.parts > ol > li { margin-bottom: .8rem; }
+nav.parts ul { list-style: none; margin: 0; padding-left: 0; }
+nav.parts ul li { margin: 0; }
+nav.parts a { display: inline-block; padding-block: .3rem; }
+nav.parts a.p { font-weight: 700; }
+.tag { font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: .05em .4em; margin-left: .15rem; white-space: nowrap; }
+.tag.L { color: var(--cut-rule); border-color: var(--cut-rule); font-weight: 600; }
+.tag.S { color: var(--fg); border-color: var(--note-rule); }
+
+section.part { min-width: 0; }
+.page > section.part:not(.intro) { border-top: 1px solid var(--rule); padding-top: 18px; }
+section.part.item { border-top: 1px dashed var(--rule); margin-top: 24px; padding-top: 18px; }
+h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.label { font-weight: 700; margin: .7rem 0 .15rem; }
+.label.L { color: var(--cut-rule); }
+.label.G, .label.K { color: var(--muted); }
+.label.A { color: var(--accent); }
+.say > p { margin-bottom: .5rem; }
+.say ul { margin-bottom: .5rem; }
+q { quotes: "\201C" "\201D"; border-radius: 3px; padding: .05em .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+q.was { background: var(--cut-bg); }
+q.now { background: var(--add-bg); }
+
+/* Both texts, whole, each in a fold. What a closed fold shows is generated content, so the reading voice leaves it out. */
+details.text { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; margin-top: .5rem; min-width: 0; }
+details.text > summary { cursor: pointer; padding: .7rem .8rem; font-size: .92rem; font-weight: 700; color: var(--accent); }
+details.text > summary::after { content: attr(data-name); }
+details.text[open] > summary { border-bottom: 1px solid var(--rule); }
+.words { padding: .7rem .8rem .2rem; }
+.words p, .words li { font-size: .95rem; max-width: none; }
+.words p { margin-bottom: .55rem; }
+.words .head { font-weight: 700; margin-top: .8rem; }
+.words .from { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .2rem 0 .3rem; }
+.words .same { color: var(--same); }
+.words pre { font-family: var(--mono); font-size: .78rem; line-height: 1.5; background: var(--code-bg); border-radius: 4px; padding: .45rem .6rem; margin: 0 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.none { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; }
+.none::after { content: attr(data-text); }
+
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.2em; }
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1.4rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ul { margin: 0 0 .5rem; padding-left: 0; list-style: none; }
+.refs li { margin-bottom: .3rem; max-width: none; overflow-wrap: anywhere; }
+.refs code { background: none; padding: 0; }
+button.sel { font-family: var(--mono); font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: .45em .8em; margin-left: .5rem; vertical-align: .12em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+.words > button.sel { margin: 0 0 .6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; the workbench &middot; arcs up to 2026-12-31</p>
+<h1>Arcs of our work</h1>
+<p class="standfirst">One subject at a time, followed through all the months. First what we know now, then the way there.</p>
+</header>
+
+<nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
+<li><a href="#across">Across all arcs: which remedies held?</a></li>
+<li><a href="#facts">FACTS</a></li>
+<li><a href="#worker-ground">What reaches a worker of a batch</a></li>
+<li><a href="#rewritten-texts">Orders and rules when their texts are written anew</a></li>
+<li><a href="#by-form">What was tried across all arcs, by its form</a></li>
+</ol></nav>
+
+<section class="intro"><p>Glossary</p><dl class="gloss">
+<dt>Rule in a text</dt><dd>remedy that works only if somebody reads and follows it</dd>
+<dt>Step that runs by itself</dt><dd>hook, check or part of a workflow that comes whether anybody thinks of it or not</dd>
+<dt>Home of its own</dt><dd>new place for a thing</dd>
+<dt>One-time work</dt><dd>work that leaves the thing changed, and nothing that keeps it so</dd>
+<dt>In part</dt><dd>some of the trouble stayed away, and some came back</dd>
+<dt>Nobody looked</dt><dd>no sign that anybody asked afterwards whether it helped</dd>
+</dl></section>
+
+<section class="part" id="across">
+<h2>Across all arcs: which remedies held?</h2>
+<ul>
+<li>Rule in a text, 16: 9 came back, 4 in part, 3 nobody looked.</li>
+<li>Script, 1: 1 held.</li>
+<li>Step that runs by itself, 9: 2 held, 1 came back, 4 in part, 2 nobody looked.</li>
+<li>Habit, 3: 2 came back, 1 in part.</li>
+<li>Home of its own, 7: 2 held, 1 came back, 4 in part.</li>
+<li>One-time work, 11: 1 held, 5 came back, 4 in part, 1 nobody looked.</li>
+</ul>
+<p>How they started: from what was known 15, found out once more 17, nothing was known 2, not told 2.</p>
+<div class="refs"><p class="refs-title">How it is counted</p><ul><li>36 steps of 3 arcs. A step that is of two forms counts under both. The steps themselves: <a href="#by-form">below</a>.</li></ul></div>
+</section>
+
+<section class="part" id="facts">
+<h2>FACTS</h2>
+<p>FACTS, what the project has established about Fortress and its tree, and how it reaches whoever needs it: numbers, one writer and a fixed reading at each start held, every clean-up grew back, and the last remedy has not met a whole batch yet</p>
+<section class="part item" id="facts-works">
+<h3>What we know now: works</h3>
+<ul>
+<li id="facts-a-limit-of-length-since-refused">A limit of length makes new facts shorter. The curator has refused it since, and it is not to come back without their word. The growth for each rung shows it, though the redesign of 8 October changed other things too.</li>
+<li id="facts-sources-read-again">The clarity workflow finds misleading sentences, because it holds each against its source. It hardly makes the file smaller, and costs 110K to 300K tokens a fact. Whether its texts stay true nobody has seen. It found such sentences in 11 of 16 facts and in 14 of 26, by one reader's judgement each time.</li>
+<li id="facts-a-run-before-it-counts">A claim from reading the code is tested by the smallest program, and until then stands in FACTS marked as read. "Impossible" is tested by a worker that is not told the claim. On 4 December 15 such claims were run, and three did not hold as written.</li>
+<li id="facts-a-test-by-decisions">Fresh readers decide cases of work from the old and the new text, and the grader does not know which is which. This shows only harm that the cases ask about, and a point or two says nothing. Twice it found cut words whose loss led readers wrong. In November three lost claims passed it unseen.</li>
+<li id="facts-numbers-instead-of-copies">With permanent numbers and one tool that writes, texts change without losing who cites them. Before a fact is removed, all other files have to be searched for its number. The citations have held through every rewriting.</li>
+<li id="facts-a-step-and-not-a-rule">What a fixed step of the start loads is read. What a rule tells the coordinator to look up mostly is not. One part of the skills was read in 12 of 28 cases before the start named it, and in 22 of 25 after.</li>
+<li id="facts-a-fact-given-by-number">A fact on the planner's list is read by the worker, but not always heeded. All 213 facts given so since 4 December were read whole, and 77 percent were named later in the work. Part of that is natural, since a planner gives what fits.</li>
+<li id="facts-an-end-tied-to-the-gap">A warning in the workers' skill leaves when its gap is closed, since each landing checks it gap by gap. Until that landing has ended, workers still read it. All 139 warnings that named a closed gap were gone.</li>
+<li id="facts-a-rewriting-held-against-the-orders">Rewritten instructions lost what nobody had meant to drop: the limit, the facts in the briefing, the moment for the clarity workflow. The old text beside the new one shows such a loss at once. At the next rewriting the old text lacks it too, and only the curator's marked orders show it. On 25 December two readers, apart from each other, put the same two losses first. A program for this let six of eight known losses pass.</li>
+</ul>
+</section>
+<section class="part item" id="facts-does-not-work">
+<h3>What we know now: does not work</h3>
+<ul>
+<li id="facts-a-clean-up-does-not-last">Cleaning does not stop the growth. Done with a test, it makes the start smaller for some weeks, and decisions stay as good. Nobody has yet cut the file after stopping new facts from coming in. After each cut the file came back to about its old size.</li>
+<li id="facts-a-cut-because-the-skill-says-it">No fact about Fortress leaves because the workers' skill says the same, for the skill is written from the facts. Only a rule of work, on how to do a task, leaves for a skill. The cut made by this question was refused and undone.</li>
+<li id="facts-the-landing-as-a-brake">The landing does not keep FACTS small, for the facts are in before it begins. Nor does it hold an old sentence against its source. An order to do so missed the four faults that it was made for, but found 48 others. Nobody tested whether a second look alone would have found them too. A count and a trial of 25 December show it.</li>
+</ul>
+</section>
+<section class="part item" id="facts-nobody-looked">
+<h3>What we know now: nobody looked</h3>
+<ul>
+<li id="facts-a-correction-in-every-place">What the curator corrects is corrected in every text that work still reads. The rule is of 11 December, since a corrected sentence had come back. No later count was found.</li>
+<li id="facts-whether-facts-make-better-work">Facts are meant above all for planning and deciding, and nobody has measured that. Of 40 faults of workers a missing fact would have prevented one or two. Of 35 facts 12 had shaped later work. One reader judged each count.</li>
+<li id="facts-the-question-of-need">Only the next batch can show whether the writer of the record refuses more, and whether planners pass on more facts. An earlier question of need, in the landing, took out sentences, but only four whole facts in three weeks.</li>
+</ul>
+</section>
+<section class="part item" id="facts-nobody-has-tried">
+<h3>What we know now: nobody has tried</h3>
+<ul>
+<li id="facts-a-tool-that-refuses-line-numbers">A tool that refuses a line number in a fact. Lines move with each batch, and one fact was rewritten six times only for that. Since 25 December a text asks for the method's name instead. In the three weeks after 4 December facts with a line number went from 2 to 108.</li>
+</ul>
+</section>
+<section class="part item" id="facts-began">
+<h3>How it came about</h3>
+<p>The project began in August as a curiosity: what do coding agents make of a large tree that neither they nor the curator know? The curator asked each exploration to leave a report, so that the cost of searching is paid once. Soon nobody knew any more what was known.</p>
+<p>A claim on file could also be false. On 24 August the coordinator wrote that a Fortress program cannot declare its own Σ, and later workers were told this as a verified fact. On 30 August a worker that had not been told made it run in 19 minutes.</p>
+<p>On 15 September the curator objected that the coordinator missed what had been established, and had it order its knowledge.</p>
+</section>
+<section class="part item" id="facts-a-file-read-at-each-start">
+<h3><span class="num">15 September</span>A file of facts, read at every start</h3>
+<p>What was established lay scattered in the talk and in reports.</p>
+<p>In August a file of rules was to be read at each start, and hardly was.</p>
+<p>The coordinator made FACTS, and beside it POSITIONS, the file of the curator's decisions. A fact enters with its source, in the commit that establishes it. The coordinator reads both at each start, also when a summary has replaced its full conversation.</p>
+<p>The same evening two things that it had called unknown were found in an older note. So INDEX was added, a list of all notes.</p>
+<p>The file and its reading have stayed.</p>
+<p class="elsewhere">Home of its own, rule in a text. In part. Its start: not told.</p>
+</section>
+<section class="part item" id="facts-a-fact-for-each-change">
+<h3><span class="num">17 September to 25 December</span>Each piece of work hands in a fact</h3>
+<p>In a climb batch several changes, the rungs, are built side by side, each by a worker. All would have written into FACTS at once.</p>
+<p>By the coordinator's rule a fact enters with its change.</p>
+<p>Each worker was asked to hand in the FACTS lines "this rung earns", and a later step wrote them in.</p>
+<p>Of 288 pieces of work not one handed in nothing. So a repair brought a fact even when Fortress then only did what everybody expects.</p>
+<p>It became the main source of the growth. The curator read "earns" as a condition, the workers as a duty. On 24 November the coordinator named this as the cause, and left it.</p>
+<p class="elsewhere">Step that runs by itself. Held. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-clean-ups-by-what-is-old">
+<h3><span class="num">19 September to 30 September</span>Four clean-ups into a history file</h3>
+<p>After four days FACTS had 102 KB, and the curator asked whether outdated facts should stay.</p>
+<p>Each time the file was soon full again. Only on 30 September did the curator ask who made it grow.</p>
+<p>Workers moved outdated text, word for word, into <code>FACTS-history.md</code>. The curator also ordered that the facts of one batch be consolidated before the next.</p>
+<p>Each clean-up took out between 15 and 50 percent of the file.</p>
+<p>The growth was new and true, so taking out old text did not stop it. False sentences stayed too, and one of them had a batch started anew without need.</p>
+<p class="elsewhere">One-time work, home of its own. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-facts-by-name-in-the-briefing">
+<h3><span class="num">27 September to 8 October</span>A briefing for each worker, with the facts it needs</h3>
+<p>Workers decided past what the record held. To look into it was only advice.</p>
+<p>The coordinator had counted that a briefing would save little searching. The curator wanted it for the wrong decisions that it prevents.</p>
+<p>The planner, the worker who prepares a batch, lists for each rung the decisions, known gaps and facts that it needs. A script, <code>facts-extract.sh</code>, prints them as the worker's first step.</p>
+<p>All workers of the next batches read their briefing. Yet 5 of 17 mistakes were about something printed in it.</p>
+<p>The briefing has stayed, but a redesign of 8 October left facts off the planner's list. Before that a briefing held 7 to 13 facts, and afterwards 0 to 4. The curator learned this on 25 December.</p>
+<p class="elsewhere">Step that runs by itself. Came back. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-a-few-hundred-bytes-each">
+<h3><span class="num">2 October to 8 October</span>A limit for each new fact, where it comes in</h3>
+<p>The coordinator's start was hardly smaller after the clean-ups.</p>
+<p>By a count most of the growth came with the batches. Each rung wrote its whole finding into FACTS and again into its report.</p>
+<p>The batch's instruction now asked for a few hundred bytes. 65 old entries were shortened too.</p>
+<p>FACTS went from 311 to 219 KB. In the next three batches a rung added 1.5K characters, where it had added some 5K.</p>
+<p>The redesign of 8 October dropped the limit unnoticed, and a rung added 2.3K. In November the curator refused limits of length.</p>
+<p class="elsewhere">Rule in a text, one-time work. Came back. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-the-great-cut-of-october">
+<h3><span class="num">12 October to 13 October</span>Cut to what a decision needs, with a test</h3>
+<p>FACTS and POSITIONS had 404K characters, all read at each start.</p>
+<p>In September a brief without a measure had hardly shrunk the file, and the first night of this cut repeated that.</p>
+<p>A new brief set some 600 characters for a fact, and a rule: a sentence stays if the reader would act otherwise without it. One reader decided ten cases by the old texts, and one by the new.</p>
+<p>FACTS went from 302K to 90K characters. The new texts got 30 of 30 points, the old ones 28.</p>
+<p>Six weeks later it had 427K. The batches handed in facts as before, and a rewording for clarity had added 81K.</p>
+<p class="elsewhere">One-time work, rule in a text. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-numbers-and-one-writer">
+<h3><span class="num">13 October</span>Permanent numbers, and one tool that writes</h3>
+<p>Facts were cited by title, and a new title cut a fact off from its history.</p>
+<p>The gap ledger, the list of what is broken or missing, had solved this with numbers and one script that writes.</p>
+<p>Each fact got a number, such as F-87, that is never used again. <code>record.py</code> alone writes, and files the old text with the reason.</p>
+<p>All 1,681 citations that had worked still led to the same fact. 66 others pointed to removed ones and were mended.</p>
+<p>Both are still in use.</p>
+<p class="elsewhere">Home of its own, step that runs by itself. Held. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-searching-in-place-of-reading">
+<h3><span class="num">20 October to 17 November</span>Short starts, with the record to be searched</h3>
+<p>Reading all of the record left the coordinator little room.</p>
+<p>In September the curator had refused to have INDEX only searched, since a search finds only what somebody thinks of asking.</p>
+<p>The curator ordered short starts many times, and had them put into the skill as a choice.</p>
+<p>A start took some 170K tokens instead of more than 340K. But corrections that a look would have spared came 19 times in 398 messages of the curator's, against 2 in 202 with the record read.</p>
+<p>Since 17 November each start reads the decisions whole, with the facts that they cite. On 29 December the curator asked for a short start again, with titles and first sentences alone.</p>
+<p class="elsewhere">Rule in a text, habit. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-entries-that-read-alone">
+<h3><span class="num">22 October</span>The clarity workflow</h3>
+<p>Only somebody who knew the talk behind a fact could follow it.</p>
+<p>The workers' skill, the text on how to work here, mostly said already what belongs in a fact. The coordinator had not read it.</p>
+<p>A workflow, <code>record-clarity</code>, takes facts by number. A worker rewrites what fails, a reader without other knowledge says what it means, and a checker holds that against the sources.</p>
+<p>153 of 198 facts were rewritten, and FACTS grew from 140K to 221K characters.</p>
+<p>The workflow was forgotten. On 5 November the one sentence that said when to run it was cut. On 25 December the curator had to recall it.</p>
+<p class="elsewhere">Home of its own. In part. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-the-record-landing">
+<h3><span class="num">1 November to 5 December</span>The record landing, a workflow that mends the record after each batch</h3>
+<p>A batch makes sentences of the record false. Mended by hand, many stayed as they were.</p>
+<p>The curator had ordered a workflow that does after every batch what had worked in October. By its design the landing does not do that, though the skill said so, and the curator was not told.</p>
+<p>One agent lists what has become false, writers rewrite it, and a checker and a judge go over it.</p>
+<p>By a report of 25 December each run mends some 14 misleading places, for 5.9M tokens.</p>
+<p>It does not keep the file small. After 4 December 57 percent of the growth came with the batches, 35 from probes and reviews, and 7 from the landing. And 11 of 16 facts that only the landing had rewritten held a misleading sentence.</p>
+<p class="elsewhere">Step that runs by itself. In part. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-a-cut-without-a-yes">
+<h3><span class="num">24 November to 29 November</span>A second great cut, refused</h3>
+<p>FACTS had 427K characters, and a start that read all of the record took 590K tokens.</p>
+<p>The coordinator treated the growth as new, though rules against it existed.</p>
+<p>Facts were cut to some 600 characters, and left where the workers' skill said the same. Five of twelve groups went into the file before the curator had judged the sample.</p>
+<p>The curator refused it, and all was restored. A milder trial in a copy made texts 10 to 27 percent shorter, and its readers decided somewhat worse.</p>
+<p>FACTS kept its size, since a full run was not worth its price.</p>
+<p class="elsewhere">One-time work. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-first-sentences-as-an-index">
+<h3><span class="num">30 November to 7 December</span>All first sentences at each start, whole facts when needed</h3>
+<p>FACTS had some 170K tokens, and shortening it had failed.</p>
+<p>A worker that knew nothing of the project proposed to load only first lines. Every fact already began with a sentence in bold.</p>
+<p>Facts were split and merged to one subject each, with the main claim first. Each start reads all first sentences, and whole those facts that a decision cites.</p>
+<p>The file hardly shrank. In a test of decisions the new texts did about as well as the old ones.</p>
+<p>The coordinator has kept to it. The sentences were meant for planning too, but none of the last ten planners had been given them.</p>
+<p class="elsewhere">Step that runs by itself, one-time work. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="facts-asked-whether-anybody-needs-it">
+<h3><span class="num">25 December to 26 December</span>The question is put where facts come in, and when a gap closes</h3>
+<p>FACTS had grown from 277K characters in early November to 955K. The curator's questions brought out why: each rung had to hand in a fact, and none left when its gap was closed.</p>
+<p>On 24 November the first cause had been named, and the curator had said that facts record where this Fortress differs from what a model would assume.</p>
+<p>A worker hands in what it found, or "none". The writer of the batch's record asks what somebody would do wrong without it, and asks again when a gap closes. The planner reads the record before it plans. The clarity workflow takes all new facts.</p>
+<p>In batch 46 the writer refused one of 15 drafts, as in the batch before. Six old facts left. Of the 26 that the batch wrote 14 held a misleading sentence, and were corrected.</p>
+<p>The workers of batch 46 had begun before the new texts, and no batch has run since. The curator had ordered one process for all facts, with a small pass after each batch and a full one now and then. There are still two, and no text says when a full pass is due.</p>
+<p class="elsewhere">Step that runs by itself. Nobody looked. Its start: found out once more.</p>
+</section>
+<section class="part item" id="facts-silent">
+<h3>What the sources do not say</h3>
+<p>Which start is the rule now, the long one in the skill or the short one of 29 December. What keeps a fact in the file. In November the curator said that facts record what a model would not assume, and in December that surprise is the measure for the workers' skill only.</p>
+</section>
+<div class="refs"><p class="refs-title">What each part rests on</p><p>Days: 2026-08-24 to 2026-12-31. Built on the talk up to 2026-12-31T16:00 and the episodes of 6782cfb3a2, by make.py, a writer by write.md@a892e6d740.</p><ul>
+<li>Began: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/08-30-sigma-and-vectors-on-the-page.yaml">08-30-sigma-and-vectors-on-the-page</a>, <code>7ca6ac37-3ed6.13,14</code>, <code>a676d9ad-9fd6.7</code></li>
+<li>A file of facts, read at every start: <code>7ca6ac37-3ed6.14</code>, <code>f524c9d3-3fce.11,12</code>, <code>f1ad3950-9caf.5,7</code></li>
+<li>Each piece of work hands in a fact: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-question-walkthrough.yaml">12-25-question-walkthrough</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-facts-grew-back.yaml">11-24-facts-grew-back</a>, <code>97044892-6ca5.1,2,3</code>, <code>e13c73c5-571e.1,2</code></li>
+<li>Four clean-ups into a history file: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-own-reading.yaml">09-19-own-reading</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-24-claude-md-timeless.yaml">09-24-claude-md-timeless</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-29-boot-size.yaml">09-29-boot-size</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-batch-6b.yaml">09-27-batch-6b</a>, <code>c9c874ee-488b.2</code>, <code>c2511074-b44d.5</code>, <code>b88eb4b5-6647.3</code></li>
+<li>A briefing for each worker, with the facts it needs: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-mission-briefings.yaml">09-27-mission-briefings</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-08-workers-rediscover.yaml">10-08-workers-rediscover</a>, <code>8debdaa8-109a.2,3,4</code>, <code>075240c7-4ad9.1,2,3</code></li>
+<li>A limit for each new fact, where it comes in: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-29-boot-size.yaml">09-29-boot-size</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-12-record-consolidation.yaml">10-12-record-consolidation</a>, <code>41d5414f-5012.6,7</code>, <code>5713c0ea-260e.4</code></li>
+<li>Cut to what a decision needs, with a test: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-12-record-consolidation.yaml">10-12-record-consolidation</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-facts-grew-back.yaml">11-24-facts-grew-back</a></li>
+<li>Permanent numbers, and one tool that writes: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-13-record-store.yaml">10-13-record-store</a>, <code>dd1f1b39-a426.1</code></li>
+<li>Short starts, with the record to be searched: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-02-light-and-full-boots.yaml">11-02-light-and-full-boots</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-16-boot-and-skill-parts.yaml">11-16-boot-and-skill-parts</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-24-claude-md-timeless.yaml">09-24-claude-md-timeless</a>, <code>1920fbf4-8b46.7</code>, <code>76055bf8-6942.1</code>, <code>a9765526-469f.2,3</code>, <code>c9041940-18ba.2</code></li>
+<li>The clarity workflow: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-22-positions-and-facts-reworded.yaml">10-22-positions-and-facts-reworded</a>, <code>48e6c034-2f21.1,2,3</code>, <code>90237d07-cdb7.2,3</code></li>
+<li>The record landing, a workflow that mends the record after each batch: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-01-record-landing-workflow.yaml">11-01-record-landing-workflow</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-01-landing-workflow-corrected.yaml">12-01-landing-workflow-corrected</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-record-landing-cost.yaml">12-25-record-landing-cost</a>, <code>e93ef5c7-246f.1</code>, <code>3f9b2a73-f8b6.2,3</code>, <code>9c6bf1ad-bb50.1,2,3</code>, <code>48d5aad5-6b0f.2</code></li>
+<li>A second great cut, refused: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-facts-grew-back.yaml">11-24-facts-grew-back</a>, <code>41d5414f-5012.2,6</code>, <code>5c86806c-638c.2,7</code>, <code>997a929c-7d80.2,3</code>, <code>40680088-299a.8</code></li>
+<li>All first sentences at each start, whole facts when needed: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-30-facts-by-openings.yaml">11-30-facts-by-openings</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-05-what-a-boot-reads.yaml">12-05-what-a-boot-reads</a>, <code>bc4dfa5c-8516.5,6</code>, <code>9768cc9a-abef.2</code></li>
+<li>The question is put where facts come in, and when a gap closes: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-question-walkthrough.yaml">12-25-question-walkthrough</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-orders-lost-from-the-texts.yaml">12-25-orders-lost-from-the-texts</a>, <code>2eb68b05-8293.5</code>, <code>2a0efcef-38d4.1</code>, <code>f70c9cb7-9325.1</code>, <code>c60274bf-42c7.1,2</code>, <code>94781862-6aa5.4,6,12</code>, <code>93341bbe-4f38.3,5,6</code></li>
+<li>A cut because the skill says it: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-04-what-goes-into-the-record.yaml">12-04-what-goes-into-the-record</a></li>
+<li>The landing as a brake: <code>38411436-db6c.2,3,4</code></li>
+<li>Sources read again: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-record-landing-cost.yaml">12-25-record-landing-cost</a>, <code>1320538f-71e4.1,4</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/batch.md">batch.md</a></li>
+<li>A run before it counts: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-04-what-goes-into-the-record.yaml">12-04-what-goes-into-the-record</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-08-stale-rows-and-walls.yaml">12-08-stale-rows-and-walls</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/08-30-sigma-and-vectors-on-the-page.yaml">08-30-sigma-and-vectors-on-the-page</a>, <code>a640137c-43c5.1,2</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/fortress-repo/references/records.md">records.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/record.md">record.md</a></li>
+<li>A correction in every place: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-11-corrected-claim-comes-back.yaml">12-11-corrected-claim-comes-back</a>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/SKILL.md">SKILL.md</a></li>
+<li>A test by decisions: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/consolidation.md">consolidation.md</a></li>
+<li>Numbers instead of copies: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/record.py">record.py</a></li>
+<li>A step and not a rule: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/SKILL.md">SKILL.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/hooks/after-compaction.sh">after-compaction.sh</a></li>
+<li>A fact given by number: <code>579ce972-fb2c.1,4</code>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/planner.md">planner.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/rung.md">rung.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/facts-extract.sh">facts-extract.sh</a></li>
+<li>An end tied to the gap: <code>e79f2594-ade2.1,2</code>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/orientation/admission.md">admission.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/record-landing/sort.md">sort.md</a></li>
+<li>A rewriting held against the orders: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-orders-lost-from-the-texts.yaml">12-25-orders-lost-from-the-texts</a>, <code>8debdaa8-109a.1,3</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>Whether facts make better work: <code>ea2d3357-48f3.2,3</code>, <code>73c020f1-ea49.5</code>, <code>92d5edd3-6cfa.2</code></li>
+<li>The question of need: <code>f2748de8-a532.4</code>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/record.md">record.md</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/rung.md">rung.md</a></li>
+<li>A tool that refuses line numbers: <code>90237d07-cdb7.3</code>, <code>c60274bf-42c7.3</code></li>
+</ul></div>
+</section>
+
+<section class="part" id="worker-ground">
+<h2>What reaches a worker of a batch</h2>
+<p>What reaches a worker of a climb batch by briefing, prompt, skill and plan: a command in the first step is run, but the lists and orders behind it kept losing something when a text was written anew</p>
+<section class="part item" id="worker-ground-works">
+<h3>What we know now: works</h3>
+<ul>
+<li id="worker-ground-a-command-in-the-first-step">A command in a worker's first step is run. A file that a text only names is opened by few, and INDEX by hardly any worker. So the planner has to list what a worker needs from there. In batches 42d, 43 and 46 every agent that had a briefing read it.</li>
+<li id="worker-ground-a-kind-named-on-the-manuals-list">Facts reach the briefings only while the manual's list names them. But naming a kind is not enough to keep it there. Decisions were always named, and still fell from 11.7 for each worker to 1.8. Facts fell from 8.5 to 1.5 once the list left them out. Since they are named again, no batch has run.</li>
+<li id="worker-ground-an-entry-by-its-number">A worker fetches an entry of the record by its number, and nobody has to copy it. In December all 213 facts on the lists were read whole, and 77 percent were named later in the work.</li>
+<li id="worker-ground-how-to-work-in-a-skill">With a skill on how to build and test, workers search far less for it elsewhere. By price the skill cost some ten times what this saved. By the one count, such calls fell by 70 percent for each agent, and by 17 where the skill is silent.</li>
+<li id="worker-ground-a-text-read-at-each-start">A mistake in the skill or in a role's file can be put right while a batch runs, for all agents that start later. Agents at work are shown the file <code>tmp/to-the-agents.txt</code> at each wait. None of six later skeptics followed the old order. The file was used once.</li>
+<li id="worker-ground-a-finished-patch">A tested patch for the whole change, made in a trial before the batch, shortens the worker's part. For large patches it is not shown that the run gets shorter. By the curator's word the skeptic still attacks it during the run, and not everything is to be done so. By a count of 91 changes workers took 27 minutes with such a patch, and 77 without. In batch 46 the plan had the workers look for faults too, which to the curator is the skeptic's task. They took 54 minutes, and found 14 that the trials had missed.</li>
+</ul>
+</section>
+<section class="part item" id="worker-ground-does-not-work">
+<h3>What we know now: does not work</h3>
+<ul>
+<li id="worker-ground-a-sentence-that-ranks-the-brief">A sentence that sets a brief above the skill is obeyed, and then the skill cannot make good the brief's mistake. Whether mere detail does the same, as the curator thinks, nobody has tested, and the curator did not want a study. By such a sentence five reports set a line of the skill aside. One worker would have skipped a suite, had a review not stopped it. In December the skill had to say that it holds over the prompt.</li>
+<li id="worker-ground-printed-is-not-heeded">A briefing alone does not keep a worker from mistakes about what stands in it, nor does a reason beside each entry. The skeptic catches most of them. Five reviews of late September found 24 of 74 mistakes to be of this kind. For today's shorter briefings nobody has counted.</li>
+<li id="worker-ground-a-rule-that-lives-in-plans">A rule that stands only in plans, each copied from the last, is lost with the first short one. So it went with the order on open gaps. Whether workers obey it at its new place, nobody has seen.</li>
+<li id="worker-ground-a-launch-rule-in-a-passing-note">A launch from another turn keeps the chat message out of the briefs. But a rule is lost in a note that is often written anew. On 16 November the curator refused all new hooks, one for this too. On 25 December the curator asked for hooks, so one can be proposed again. By <code>HELD.md</code>, single workers get the message too, and headless sessions do not. Batches 38b, 39, 42d and 43 had a message after the rule had gone.</li>
+<li id="worker-ground-a-premise-checked-downstream">Planner, reviewer, worker and skeptic do not catch a wrong sentence of the record, since each compares with it. The skill now covers one case of three, the design filed as a defect. Against a proposal recorded as the curator's decision there is only a hook, which showed no effect. It happened three times in six weeks.</li>
+</ul>
+</section>
+<section class="part item" id="worker-ground-nobody-looked">
+<h3>What we know now: nobody looked</h3>
+<ul>
+<li id="worker-ground-the-planners-reading">Whether plans get better when the planner reads the record. Fewer faults of workers are hardly to be expected from it. Of 40 faults drawn at random a lost fact would have prevented one or two. Worse plans were not counted.</li>
+</ul>
+</section>
+<section class="part item" id="worker-ground-nobody-has-tried">
+<h3>What we know now: nobody has tried</h3>
+<ul>
+<li id="worker-ground-the-terse-brief">A brief with only what the batch alone knows, now that there is a skill. The curator still wants the knowledge handed over, by number. Without a skill, in September, two of eight changes had defects.</li>
+<li id="worker-ground-a-comparison-before-the-launch">To compare, before a launch, what the workers are told with what the batch before was told. The review in October had not noticed that the facts were gone. On past runs a script found four such losses by their own words, and only one by general words.</li>
+<li id="worker-ground-what-only-the-skeptic-is-to-know">Worker and skeptic get the same section, so a case that the planner did not think of is named to neither. The curator pictures one brief for both. It could name the rule and where that has to hold, and the skeptic would start from the rule. This was proposed on 30 December and not begun.</li>
+</ul>
+</section>
+<section class="part item" id="worker-ground-began">
+<h3>How it came about</h3>
+<p>Nobody who works on Fortress had learned the language before. So each session was to leave behind what it had learned, and the coordinator was to carry that to the next worker. In August the coordinator typed it into each brief. On 24 August the curator asked for pointers to the documents on file instead.</p>
+<p>On 17 September a script ran the first climb of eight changes. A worker's task was one line, and the map of the source tree was named for reading as needed. None of the 36 agents opened most of it. One change went against the specification, with all tests green. Since then changes are made in climb batches: several side by side, each made by a worker and attacked by a skeptic, and then tested together.</p>
+</section>
+<section class="part item" id="worker-ground-places-and-questions-in-the-brief">
+<h3><span class="num">17 September to 27 September</span>The brief names what to read</h3>
+<p>Workers repaired a fault where they stood and did not see the whole.</p>
+<p>Since August a brief was to point to earlier research. In the script this was only advice.</p>
+<p>Each brief named parts of the map, and the places in specification and code that govern the change.</p>
+<p>In batch 1 four fifths of the agents opened the map. What a brief only mentioned nobody opened.</p>
+<p>By batch 6 a third opened the map, and hardly anybody INDEX, the list of all notes. Reading them had never been a step. But the workers' model had changed too.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: from what was known.</p>
+</section>
+<section class="part item" id="worker-ground-a-briefing-as-the-first-step">
+<h3><span class="num">27 September to 30 September</span>A briefing for each worker, as its first step</h3>
+<p>Workers overlooked the library's own way, a known gap or a decision.</p>
+<p>The coordinator held that a briefing does not pay, since finding a thing again costs little. The curator refused this: a model learns Fortress from it, and it prevents wrong decisions.</p>
+<p>The planner, the worker who prepares a batch, lists the decisions, gaps, facts, sections and code that each worker has to know. A script, <code>facts-extract.sh</code>, prints them. The curator refused to have each report answer set questions too.</p>
+<p>All workers and skeptics of the next three batches read their briefing. Yet 5 of 17 mistakes were about something printed in it.</p>
+<p>The step has run ever since.</p>
+<p class="elsewhere">Step that runs by itself. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="worker-ground-a-skill-for-every-worker">
+<h3><span class="num">3 October to 3 November</span>One skill that every worker loads</h3>
+<p>How to build and test was scattered over the record, and workers found it out anew.</p>
+<p>No worker opened the large notes on the tree at the right moment.</p>
+<p>The skill <code>fortress-repo</code> has a main text, and a part for each kind of work.</p>
+<p>In batches 11 to 13 the calls to find out how tests are run fell from 254 to 60.</p>
+<p>Nearly all workers of batches have loaded it since. Whether it gives a true picture of Fortress was never measured. Since 22 October it orders one part to be read whole. In batch 25 nine of 20 agents had done so, and then the prompt ordered it too.</p>
+<p class="elsewhere">Home of its own. Held. Its start: from what was known.</p>
+</section>
+<section class="part item" id="worker-ground-leaner-briefings">
+<h3><span class="num">8 October to 25 December</span>Leaner briefings, out of which the facts fell</h3>
+<p>Batches were too dear. In a study none of four workers had named any of the 87 decisions and facts of its briefing before its first repair.</p>
+<p>By the end 24 had been named, which the curator was not told. The curator had refused the argument of cost eleven days before.</p>
+<p>Only rules of work and facts on the test tools were to go. But the manual's new list of what a briefing holds named no facts at all.</p>
+<p>Briefings had held 8.5 facts on average, and now held 1.5. Fable, the largest model, reviewed the new text and let it pass. The curator learned of the loss on 25 December.</p>
+<p>The prompts, cut from 80,000 characters to 33,000, were at 55,000 by batch 42, since each fault of a run left a paragraph.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-a-wrong-premise-handed-on">
+<h3><span class="num">20 October to 30 November</span>A wrong sentence, which everybody after it built on</h3>
+<p>Three times a batch built what the curator did not want. A worker had noted "Decision: none" on a change that loosened a check of the original team. The coordinator had recorded its own proposal as the curator's decision. And a worker had filed a design of the team's as a defect.</p>
+<p>The skeptic compares with the record. Here the record was wrong.</p>
+<p>Each time a question of the curator's brought it out, and the work was taken back. In one case a new trial got the curator's own words as its only source, and built the right thing in two hours.</p>
+<p>The false defect had passed six stages, and none had asked whether the team had meant it so.</p>
+<p>Since 28 December the skill says that what the team built so on purpose is no gap.</p>
+<p class="elsewhere">One-time work. Nobody looked. Its start: nothing was known.</p>
+</section>
+<section class="part item" id="worker-ground-a-lighter-brief-by-hand">
+<h3><span class="num">28 October to 18 December</span>Lighter briefs, where the coordinator types them</h3>
+<p>Briefs for single workers named each step. To the curator this was micromanaging: with the skill, a few pointers would do as well.</p>
+<p>The curator had said twice that the record is pointed to and not copied.</p>
+<p>A brief holds what only the coordinator knows, and names entries of the record by number. A first wording forbade every reading list, which the curator took back.</p>
+<p>Of the next 14 briefs eight had more than 600 words.</p>
+<p>On 16 and 18 December the curator objected to the same again. The rule never reached the prompts of the batches.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-a-chat-message-before-the-brief">
+<h3><span class="num">7 November to 23 December</span>The curator's last chat message in front of every brief</h3>
+<p>29 of the 31 agents of batch 27 found a remark of the curator's on another matter before their brief, with the order that it wins over the brief. The tool adds it if the curator has written in the turn of the launch.</p>
+<p>Two reviews proposed to launch from another turn. At first nobody did.</p>
+<p>From 16 November on the coordinator launched from a turn that a worker's report or a timer had opened.</p>
+<p>The six runs of 17 November were clean.</p>
+<p>The rule stood in the note for the next start, and left it on 30 November. In December four batches had such a message again. No agent is known to have changed its code for one.</p>
+<p class="elsewhere">Habit. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-the-open-gaps-of-a-file">
+<h3><span class="num">23 November to 30 December</span>Each worker mends the known gaps of its files</h3>
+<p>The skill taught workers to live with defects, and nobody repaired them.</p>
+<p>The curator had believed that planning already draws on the gap ledger, the list of what is broken or missing.</p>
+<p>By the decision P-180 a change also mends the open gaps of the files that it edits, or its report says why one stays. The coordinator promised to put this into the planner's manual, and did not.</p>
+<p>It lived in the plans alone, each copied from the last, and fell out of the short plan of batch 43. Then half of the known gaps beside a change went unmentioned, where it had been one in ten.</p>
+<p>Since 28 December the order stands in the skill and in the worker's role. The short plan had also dropped each worker's reading list, which the curator could read there. The list has not come back, and lies in a file beside the plan.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: nothing was known.</p>
+</section>
+<section class="part item" id="worker-ground-one-rule-in-two-texts">
+<h3><span class="num">18 December to 24 December</span>From prompts inside the script to a file for each role</h3>
+<p>A rule on tests got new words, and the prompts and their manual still said the old ones in 31 places. A running script cannot be changed. Days later skeptics ran whole test suites, since skill and prompt both wrongly told them to.</p>
+<p>In October a review had met prompt and skill in conflict, and settled only that case.</p>
+<p>The skill was corrected during the run, and set above the prompt. Then each role got a file, which the script only names, and the texts were cut to a third.</p>
+<p>None of the six skeptics that started later ran a whole suite. The cut had lost some twenty conditions. Of each it was asked which wrong outcome it stops, and less than half went back in.</p>
+<p>The files still repeated the skill, and disagreed with it in five places until 31 December.</p>
+<p class="elsewhere">Home of its own, one-time work. In part. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-the-planner-reads-the-record">
+<h3><span class="num">25 December</span>The planner reads the record before it plans</h3>
+<p>The coordinator had handed the planning to a worker, without what it knew itself. By searching, a planner saw 3 to 23 facts of some 500.</p>
+<p>On 30 November the curator had said that the coordinator must have the facts in its context when it plans.</p>
+<p>A file for the planner begins with the reading: all decisions, the facts under them, the first sentence of every other fact, and the open gaps. Facts stand on the manual's list again.</p>
+<p>No batch has been planned by it yet.</p>
+<p>The next batch will show whether the facts come back.</p>
+<p class="elsewhere">Step that runs by itself, rule in a text. Nobody looked. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-no-brief-above-the-skill">
+<h3><span class="num">30 December to 31 December</span>The skill stands above every brief</h3>
+<p>To the curator, detailed prompts pushed the skill aside. One sentence in them said that the prompt wins where the two differ. Another called a worker's section "the whole of what is asked".</p>
+<p>The curator had asked about this on 16 November. A count of that day answered in part, and nothing followed.</p>
+<p>A fresh worker found no word of the curator's under either, and both are gone. The one on the section had first gone on "so you need not open the record", which saved reading. Without that half it became a limit on the work. The half on the record still stands in the script, and may stay.</p>
+<p>Of 70 standing paragraphs of the prompts 30 repeat the skill. A few of these went out too.</p>
+<p>No batch has run since. The curator also ordered the prompts of all workflows into readable files. Beyond the batch's roles this was not begun.</p>
+<p class="elsewhere">Rule in a text. Nobody looked. Its start: found out once more.</p>
+</section>
+<section class="part item" id="worker-ground-silent">
+<h3>What the sources do not say</h3>
+<p>That the chat message stood in briefs before November and again in December is in no episode. <code>workbench.py --origin 'the only user voice in this task' --all</code> lists the runs. What those agents thought of it is not stored.</p>
+</section>
+<div class="refs"><p class="refs-title">What each part rests on</p><p>Days: 2026-08-24 to 2026-12-31. Built on the talk up to 2026-12-31T16:00 and the episodes of 88630ce589, by make.py, a writer by write.md@6cd821de48.</p><ul>
+<li>Began: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-17-rungs-against-the-specification.yaml">09-17-rungs-against-the-specification</a>, <code>a676d9ad-9fd6.4,9</code>, <code>340212ad-6573.1</code>, <code>0626b6e2-839b.2</code>, <code>259dbe40-fabb.3</code></li>
+<li>The brief names what to read: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-17-rungs-against-the-specification.yaml">09-17-rungs-against-the-specification</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-mission-briefings.yaml">09-27-mission-briefings</a>, <code>0626b6e2-839b.2,3</code>, <code>9fac2184-c49b.1,2</code></li>
+<li>A briefing for each worker, as its first step: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-mission-briefings.yaml">09-27-mission-briefings</a>, <code>431f5a05-a92d.1,4</code>, <code>62c5f173-fb8e.4,5</code></li>
+<li>One skill that every worker loads: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-03-three-project-skills.yaml">10-03-three-project-skills</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-08-workers-rediscover.yaml">10-08-workers-rediscover</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-09-skill-effect.yaml">10-09-skill-effect</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-21-revival-part-rebuilt.yaml">10-21-revival-part-rebuilt</a>, <code>259dbe40-fabb.1</code></li>
+<li>Leaner briefings, out of which the facts fell: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-07-refusal-chain.yaml">10-07-refusal-chain</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-08-workers-rediscover.yaml">10-08-workers-rediscover</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-question-walkthrough.yaml">12-25-question-walkthrough</a>, <code>8debdaa8-109a.2,3,4</code>, <code>ea2d3357-48f3.2,3</code>, <code>a7d96729-0dba.1</code>, <code>259dbe40-fabb.3</code></li>
+<li>A wrong sentence, which everybody after it built on: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-25-check-weakened-by-a-misreading.yaml">10-25-check-weakened-by-a-misreading</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-08-static-numerals.yaml">11-08-static-numerals</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-30-design-repaired-as-defect.yaml">11-30-design-repaired-as-defect</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-28-what-a-gap-is.yaml">12-28-what-a-gap-is</a></li>
+<li>Lighter briefs, where the coordinator types them: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-28-worker-briefs.yaml">10-28-worker-briefs</a>, <code>340212ad-6573.1</code>, <code>470a5278-5041.4</code>, <code>3f228d3b-6ced.1</code>, <code>84f5fcff-27dd.1,2</code>, <code>259dbe40-fabb.6</code></li>
+<li>The curator's last chat message in front of every brief: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-07-chat-message-in-every-brief.yaml">11-07-chat-message-in-every-brief</a>, <code>c88b1146-a704.1</code>, <code>235201fd-a127.1</code></li>
+<li>Each worker mends the known gaps of its files: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-23-skill-taught-workarounds.yaml">11-23-skill-taught-workarounds</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-28-ledger-study.yaml">12-28-ledger-study</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a>, <code>3a9e178d-94d4.1,2,3</code></li>
+<li>From prompts inside the script to a file for each role: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-18-prompts-of-the-batch-script.yaml">12-18-prompts-of-the-batch-script</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-22-whole-suites-in-rungs.yaml">12-22-whole-suites-in-rungs</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-22-role-texts-cut.yaml">12-22-role-texts-cut</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a></li>
+<li>The planner reads the record before it plans: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-question-walkthrough.yaml">12-25-question-walkthrough</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-orders-lost-from-the-texts.yaml">12-25-orders-lost-from-the-texts</a>, <code>566e1f6e-2cfd.2</code>, <code>16ea08a2-6551.2,3</code>, <code>116c5700-869f.1,3</code></li>
+<li>The skill stands above every brief: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-29-skills-and-the-curators-words.yaml">12-29-skills-and-the-curators-words</a>, <code>51976f3f-56f4.2</code>, <code>6f3d05db-2fb7.9</code>, <code>ac255df2-8712.3,5</code>, <code>77805097-158f.1,2,5</code></li>
+<li>A command in the first step: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/rung.md">rung.md</a></li>
+<li>A kind named on the manuals list: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/climb-batch-workflow.md">climb-batch-workflow.md</a></li>
+<li>An entry by its number: <code>579ce972-fb2c.1</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/delegating.md">delegating.md</a></li>
+<li>How to work in a skill: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/fortress-repo/references/tests-running.md">tests-running.md</a></li>
+<li>A text read at each start: <code>e1033bea-73d3.2</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/batch.md">batch.md</a></li>
+<li>A finished patch: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-23-finished-patches.yaml">12-23-finished-patches</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-finished-patches-searched.yaml">12-25-finished-patches-searched</a>, <code>d8316158-c962.2,6</code>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/rung-patch.md">rung-patch.md</a></li>
+<li>A sentence that ranks the brief: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/fortress-repo/SKILL.md">SKILL.md</a></li>
+<li>A rule that lives in plans: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/rung-new.md">rung-new.md</a></li>
+<li>A launch rule in a passing note: <code>806253a9-ca86.5</code>, <code>4c0282d9-c0be.7,8</code></li>
+<li>A premise checked downstream: <code>6f3d05db-2fb7.10</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/fortress-repo/references/records.md">records.md</a></li>
+<li>The planners reading: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/batch-roles/planner.md">planner.md</a></li>
+<li>The terse brief: <code>9686bda3-dd3a.2,5</code>, <code>566e1f6e-2cfd.3</code></li>
+<li>A comparison before the launch: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a></li>
+<li>What only the skeptic is to know: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a>, <code>8d8d4521-1c49.3</code></li>
+</ul></div>
+</section>
+
+<section class="part" id="rewritten-texts">
+<h2>Orders and rules when their texts are written anew</h2>
+<p>Orders and rules when their texts are written anew: each large rewriting lost some; another reader with the full old text finds most of them early, and only the curator's own orders show what the old text had lost already</p>
+<section class="part item" id="rewritten-texts-works">
+<h3>What we know now: works</h3>
+<ul>
+<li id="rewritten-texts-another-reader-with-the-full-old-text">Somebody other than the writer holds the final form of each file against its full old text, and lists every lost condition. Somebody else decides what a principle covers and what comes back. This finds most losses, and not all. Only one workflow does it today. For all other texts no instruction asks for it. One asks only, for a part that the curator had approved, which of the two texts is better. In four rewritings of October and December it found losses that a list or a test had let through. On 25 December two rules got past it. The curator ordered such a search on the 29th.</li>
+<li id="rewritten-texts-old-home-cleared-last">A rule leaves its old home only when a search has found it in the new one. On 13 October three of 65 entries were still incomplete in the new skill, and waited.</li>
+<li id="rewritten-texts-check-against-the-orders">A strong reader who holds texts and scripts against the curator's own messages finds orders that older texts had lost or bent. It opens the script itself, and asks of each rule who made it, above all where two texts conflict. The tool with smaller readers is no substitute so far: of its 26 finds in the texts of that day 8 held. Strong readers found two lost orders and the fault in the script, and later seven departures on who decides what.</li>
+<li id="rewritten-texts-one-home-and-the-skill-first">A rule stands in the skill alone, and the skill says by name that it holds over the brief. Then a correction reaches every agent that starts later, also in a running batch. A copy in a prompt or a plan keeps the old rule alive, or is lost with the next plan. Whoever corrects a rule asks where else the same work is done. Six skeptics had a prompt that asked for whole suites and a skill that forbade them, and all six followed the skill.</li>
+<li id="rewritten-texts-found-losses-settled-by-name">Each found loss is settled by its name, and first from the curator's own words. Only what these leave open goes to the curator. When the coordinator put the four rules in the chat, the curator had no strength to weigh them, and answered that they be settled from those words. On 25 December four rules vanished unseen. On the 31st they were settled in this way, and all four came back. It was done only this once.</li>
+</ul>
+</section>
+<section class="part item" id="rewritten-texts-does-not-work">
+<h3>What we know now: does not work</h3>
+<ul>
+<li id="rewritten-texts-list-that-is-ticked-off">A list that gives each old rule its new place does not show that its condition came along. A list is of use where it leads the reader to both full texts, or names what covers each struck sentence. In three rewritings something was lost although each line of the list had its place.</li>
+<li id="rewritten-texts-cold-read-as-a-guard">A reader of the new text alone does not see what is gone, and asked for gaps it makes the text grow. It serves clearness, if it reads in the role of those for whom the text is written. In October no cold reader named a changed rule, and a quarter of one part's growth came from such repairs.</li>
+<li id="rewritten-texts-notes-in-place-of-the-words">A rule written from a note or a summary widens what the curator said, or misses it. So the writer now gets the exact words. Whether that alone helps is not shown. Nine of 22 drafts came back. Twice in December a fresh worker got the exact words, and its wording was accepted.</li>
+<li id="rewritten-texts-lost-rule-back-as-a-clause">A rule of conduct does not come back as a chain of cases and exemptions. The curator refuses that, and wants the principle sharpened that should have covered the case. A lost condition of a fact comes back as it was. The curator had the clauses of 25 December struck. Whether they did harm nobody measured.</li>
+</ul>
+</section>
+<section class="part item" id="rewritten-texts-nobody-looked">
+<h3>What we know now: nobody looked</h3>
+<ul>
+<li id="rewritten-texts-rewriting-from-the-orders">Since 31 December the orders are gathered before a text is rewritten, and a worker asks whether the draft's reader would do what was ordered. This question replaced the check against a list. No whole skill has been written so, and no batch has run by the settled texts.</li>
+<li id="rewritten-texts-principles-for-what-nobody-foresaw">A rule with its purpose should lead a model also where no rule names the moment. Whether it does so for the coordinator, in the work and long after the reading, nobody has looked. In one blind test, just after the reading, the new text met 57 of 64 statements, the old one 51, and no skill 52. For the workers a review of the next batch saw nothing worse and nothing better.</li>
+</ul>
+</section>
+<section class="part item" id="rewritten-texts-nobody-has-tried">
+<h3>What we know now: nobody has tried</h3>
+<ul>
+<li id="rewritten-texts-compare-orders-before-a-launch">A comparison, before each batch, of what its workers are told with the batch before, above all what forbids, limits or ranks. It was proposed on 30 December. On past runs a script found all four such changes only when it knew their very words, and otherwise one.</li>
+</ul>
+</section>
+<section class="part item" id="rewritten-texts-began">
+<h3>How it came about</h3>
+<p>The coordinator is the session that talks with the curator, and workers do the work. In August the rules for this stood mostly in the conversation. When the coordinator's context is full, a summary takes its place. On 22 August the curator saw that agreed rules were not followed. A worker who searched the conversation found four that the summaries had dropped.</p>
+<p>So the rules were written into a file, the protocol. From then on whoever wrote that file anew decided which rules went on.</p>
+</section>
+<section class="part item" id="rewritten-texts-protocol-as-six-principles">
+<h3><span class="num">27 September</span>The protocol made from a long list of rules into six principles</h3>
+<p>The coordinator had answered each fault with one more narrow rule. The curator wanted a few principles.</p>
+<p>The coordinator asked the writer to make sure that each dropped rule had a new home.</p>
+<p>A fresh worker on Fable, the largest model, wrote the principles, with a list of what becomes of each old rule. Nobody held the new text against the old.</p>
+<p>Three hours later a worker on another matter found that the oldest rule was gone. An audit, rule by rule, found nine more.</p>
+<p>The coordinator proposed a rule that such a text is checked line by line against the old one. The curator found it too narrow. When the coordinator dropped it, the curator objected again, and wanted a more general rule. The next wording was never answered, and the protocol did not get it.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-cold-readers-as-the-only-check">
+<h3><span class="num">6 October to 25 December</span>Skill texts tested by readers who have only the new text</h3>
+<p>A skill is a text that an agent loads before its work. The curator could not comment on each line, so cold readers looked for what would mislead.</p>
+<p>A first rewriting had cut two rules, which the coordinator saw by comparing the texts.</p>
+<p>In one night of October sixteen writers rewrote the workers' skill. Later each change of a skill got a cold read.</p>
+<p>In the morning the curator found a sentence that allowed what had been refused in September. Only three of sixteen files had been held against the old text. In November each remark of a cold reader brought one more clause. By a report's count the three skills grew by 45 percent in seven weeks.</p>
+<p>On 2 December the skill got the sentence that such a remark is met by a principle. On the 25th the coordinator opened that part, and a minute later ordered clauses.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-redesign-reviewed-in-the-curators-place">
+<h3><span class="num">8 October to 25 December</span>Two orders lost in one night, unnoticed for ten weeks and more</h3>
+<p>In a climb batch several workers make changes side by side, a skeptic attacks each, and one full test run, the gate, checks all. Its script was redesigned overnight to save tokens.</p>
+<p>In September the curator had refused shorter reading lists for the workers. The old script forbade them whole test suites.</p>
+<p>Only facts about tools were to leave the lists, but the new instruction named no facts at all. And the workers' skill now ordered the suites that the script forbade. Fable, who reviewed in the curator's place, let the first pass, and ruled that the skill holds.</p>
+<p>A worker's list held 8.5 facts on average before, and 1.8 after. By a count of December 160 workers and skeptics had run 3 whole suites before, and 521 ran 505 afterwards.</p>
+<p>Nobody told the curator, whose questions brought both out. The workers had obeyed their texts, so their conduct showed no fault.</p>
+<p class="elsewhere">Rule in a text. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="rewritten-texts-coordinator-skill-from-the-full-texts">
+<h3><span class="num">10 October to 13 October</span>The coordinator's skill written from scratch, and checked against the old texts</h3>
+<p>73 rules stood in 249 places. The curator wanted one home for them, and nothing lost that worked.</p>
+<p>A list with short names of the rules had failed, since the curator hardly recognised them.</p>
+<p>A fresh writer never saw the old skill. Another worker held the draft against all old texts. And each of 65 entries left its old home only when it had been found in the new skill.</p>
+<p>All 40 rules of the writer's list were there. Against the full texts seven clauses were gone, and ten had changed their meaning. Three entries had to wait until something was added.</p>
+<p>Two rules dropped on purpose were missed later. And the method went on file with a check against the list, not against the full texts.</p>
+<p class="elsewhere">One-time work. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-words-passed-on-as-notes">
+<h3><span class="num">13 October to 28 December</span>Rules made from short notes of what the curator had said</h3>
+<p>The coordinator keeps the curator's remarks as lines on a list. In October the curator allowed other checks than Fable's for one evening. The note left out "tonight", and the new skill made a general rule of it.</p>
+<p>The same skill said that the coordinator's own proposals stay marked as its own.</p>
+<p>Of 22 rules drafted from such notes in November nine came back. Each time the curator did not recognise a rule, a worker fetched the exact words from the talk, and what had set them off.</p>
+<p>A word about one run kept the workers' skill from its update after three landings. A hesitation became a rule that held up a batch for three hours. A ban on pushing during a batch proved to be the coordinator's own.</p>
+<p>Comparing two texts cannot show this once the older one holds the wider words.</p>
+<p class="elsewhere">One-time work. Came back. Its start: found out once more.</p>
+</section>
+<section class="part item" id="rewritten-texts-comparison-as-a-fixed-step">
+<h3><span class="num">21 October to 24 December</span>One part of the workers' skill, rewritten twice by a workflow that compares</h3>
+<p>The part had grown by an entry for each change, and nobody in a batch read it whole.</p>
+<p>An adviser from outside had traced the growth to the instructions.</p>
+<p>One worker in the workflow went through a table of the old entries, and asked of each whether every condition was kept. After each landing of a batch it checks only the sentences that changed.</p>
+<p>In the two rewritings it found 22 and 18 faults, mostly lost conditions, although in October all 20 test questions had been answered right. Of 29 reports after landings 25 list faults. Many are of another kind: a new sentence says more than its source.</p>
+<p>The losses were mended before the text was used. In December readers who stood in for workers of one area still found rules that had moved to a part which these workers never open.</p>
+<p class="elsewhere">Step that runs by itself. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-order-copied-from-plan-to-plan">
+<h3><span class="num">24 November to 30 December</span>An order that lived only in the plans of the batches</h3>
+<p>The curator had ordered that a worker also mends the known gaps in the files that it edits.</p>
+<p>The coordinator had said that the planner's manual would get it, and it did not.</p>
+<p>One plan asked each worker to list the gaps that stay, and why. Each later plan copied the line.</p>
+<p>When the plan of batch 43 was shortened, the line fell out. As many gaps stayed as before, but now half of them were not named, in place of about one in ten.</p>
+<p>Nobody noticed for five days, since reviews compared the work only with the plan.</p>
+<p class="elsewhere">Habit. Came back. Its start: not told.</p>
+</section>
+<section class="part item" id="rewritten-texts-same-rule-in-skill-and-prompts">
+<h3><span class="num">18 December to 31 December</span>One rule in the skill, and again in the prompts of a batch</h3>
+<p>The decision on when a test comes first got new words. The old ones stood in 31 other places.</p>
+<p>In November a file's header had kept an old rule alive in the same way.</p>
+<p>The curator ruled that prompts do not repeat the skill. On 22 December the rule on whole suites was corrected in the skill first, with the sentence that it holds over the brief.</p>
+<p>Six skeptics started with the mended skill and a prompt that still asked for suites. None ran one. But the correction had left out work outside a batch, and there two suites were ordered the same night.</p>
+<p>On 30 December 30 of 70 standing paragraphs of the prompts still repeated the skill.</p>
+<p class="elsewhere">Rule in a text. In part. Its start: found out once more.</p>
+</section>
+<section class="part item" id="rewritten-texts-role-texts-moved-then-cut">
+<h3><span class="num">22 December to 30 December</span>The prompts of a batch moved into files, and then cut to a third</h3>
+<p>The prompts stood inside a running script and could not be corrected.</p>
+<p>The worker kept a list of 790 old sentences, each with its new place.</p>
+<p>First the texts moved word for word, and a script showed that nothing had changed. Then they were cut. A second worker compared old and new by conditions and exceptions.</p>
+<p>The sentences had their places, and some twenty conditions were missing. Each was asked which wrong outcome it stops, and less than half stayed.</p>
+<p>What was wrong in the old text went along. Two sentences that ranked a prompt above the skill came out stronger.</p>
+<p class="elsewhere">Home of its own, one-time work. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-both-skills-as-principles">
+<h3><span class="num">24 December to 31 December</span>Both skills rewritten as principles in one night</h3>
+<p>Many rules had become a case, an exemption and a rule on which one wins.</p>
+<p>The method on file asked for a list of what must survive, and a check of the draft against it.</p>
+<p>The writers got lists of what each rule protects, and never the old rules. Checkers held the draft against the old text and brought back some 45 facts. The curator let both skills land unread.</p>
+<p>A page made afterwards showed eight rules lost that nobody had decided to drop. Six had stood in the trial part, which was never compared in its final form. Two had passed the checkers, who had been told that a case which a principle covers is not lost.</p>
+<p>The coordinator's skill went from 139,000 characters to 128,000, and had 145,000 a week later. By then 333 changes of the skills waited for a reading by the curator.</p>
+<p class="elsewhere">Rule in a text. In part. Its start: from what was known.</p>
+</section>
+<section class="part item" id="rewritten-texts-lost-rules-put-back">
+<h3><span class="num">25 December to 31 December</span>The lost rules back as clauses, and then as sharper principles</h3>
+<p>The coordinator ordered the eight rules back mostly as clauses, and the curator objected.</p>
+<p>The skill already said that a fault is met by a clearer purpose or a cut.</p>
+<p>A fresh writer sharpened the principle that should have covered each rule, or struck the addition. On 29 December the curator ordered a search for all that had been dropped. A worker set the curator's latest words beside the texts, and the writer listed each struck sentence with what covers it now.</p>
+<p>Four of the eight rules had stood nowhere since the 25th, and the curator had heard only that "the rest" was struck. They came back on the 31st. In seven more places the texts had departed from the curator. By the list three cuts came back.</p>
+<p>No batch has run by these texts, and the curator has not reviewed them.</p>
+<p class="elsewhere">Rule in a text. Nobody looked. Its start: found out once more.</p>
+</section>
+<section class="part item" id="rewritten-texts-texts-held-against-the-orders">
+<h3><span class="num">25 December to 28 December</span>Texts and scripts compared with what the curator had ordered</h3>
+<p>The curator described what the coordinator reads when a session starts. The script did otherwise.</p>
+<p>On 2 October settled words of the curator's had come back as open questions. Nobody spoke of that now.</p>
+<p>Readers had just marked the whole talk. A copy of the coordinator read 617 marked orders, and then the texts. Fable did the same by itself. A tool was built that gives the work to smaller readers.</p>
+<p>Both put the same two lost orders first. Only the copy of the coordinator opened the script and found its fault. Neither found the ban on pushing, because nobody had asked of each rule who made it. The tool named 5 of 8 known losses, and its second reader threw out 3 of these.</p>
+<p>The next session started in the curator's order.</p>
+<p class="elsewhere">One-time work, script. Held. Its start: found out once more.</p>
+</section>
+<section class="part item" id="rewritten-texts-silent">
+<h3>What the sources do not say</h3>
+<p>Whether losses get rarer is not shown. What counted as lost in December was one worker's judgement. Somebody would have to look up, in the review of the next batch, how many known gaps stay unnamed. Whether a changed prompt needs the curator's yes is still open.</p>
+</section>
+<div class="refs"><p class="refs-title">What each part rests on</p><p>Days: 2026-08-22 to 2026-12-31. Built on the talk up to 2026-12-31T16:00 and the episodes of c37742ec42, by make.py, a writer by write.md@6cd821de48.</p><ul>
+<li>Began: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/08-22-rules-lost-to-compactions.yaml">08-22-rules-lost-to-compactions</a></li>
+<li>The protocol made from a long list of rules into six principles: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-keeping-the-record.yaml">09-27-keeping-the-record</a>, <code>3051cf56-2d6c.2,3,4,5</code>, <code>6f04d211-13e1.2</code>, <code>3fcdddec-8bc3.2,3,4</code>, <code>2b00fdfb-0b5d.3</code></li>
+<li>Skill texts tested by readers who have only the new text: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-08-skill-rewrite.yaml">10-08-skill-rewrite</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-07-skill-edits-during-a-batch.yaml">11-07-skill-edits-during-a-batch</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-boot-note-and-skill-text.yaml">11-24-boot-note-and-skill-text</a>, <code>63156bf5-835f.2,3</code></li>
+<li>Two orders lost in one night, unnoticed for ten weeks and more: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-22-whole-suites-in-rungs.yaml">12-22-whole-suites-in-rungs</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-question-walkthrough.yaml">12-25-question-walkthrough</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-07-refusal-chain.yaml">10-07-refusal-chain</a>, <code>08fbf0f3-0856.1,2,3</code>, <code>075240c7-4ad9.1,3</code></li>
+<li>The coordinator's skill written from scratch, and checked against the old texts: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-10-which-rules-to-write.yaml">10-10-which-rules-to-write</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-12-coordinator-skill-written.yaml">10-12-coordinator-skill-written</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-06-branch-deletion-fact.yaml">11-06-branch-deletion-fact</a></li>
+<li>Rules made from short notes of what the curator had said: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-14-second-plan-review.yaml">10-14-second-plan-review</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-30-skill-rule-drafts.yaml">10-30-skill-rule-drafts</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-29-skill-update-cut-off.yaml">11-29-skill-update-cut-off</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-18-prompts-of-the-batch-script.yaml">12-18-prompts-of-the-batch-script</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-push-ban.yaml">12-25-push-ban</a></li>
+<li>One part of the workers' skill, rewritten twice by a workflow that compares: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-21-revival-part-rebuilt.yaml">10-21-revival-part-rebuilt</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-30-orientation-outgrows-budget.yaml">11-30-orientation-outgrows-budget</a></li>
+<li>An order that lived only in the plans of the batches: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-28-ledger-study.yaml">12-28-ledger-study</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-28-what-a-gap-is.yaml">12-28-what-a-gap-is</a>, <code>f54e276b-81d9.1,4,5</code></li>
+<li>One rule in the skill, and again in the prompts of a batch: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-18-prompts-of-the-batch-script.yaml">12-18-prompts-of-the-batch-script</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-22-whole-suites-in-rungs.yaml">12-22-whole-suites-in-rungs</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a></li>
+<li>The prompts of a batch moved into files, and then cut to a third: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-22-role-texts-cut.yaml">12-22-role-texts-cut</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a>, <code>77805097-158f.2,3,4,5</code></li>
+<li>Both skills rewritten as principles in one night: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-24-skills-as-principles.yaml">12-24-skills-as-principles</a>, <code>5c26b273-57d3.1</code>, <code>d31a0a21-af37.2</code>, <code>9c3fad30-9822.2</code></li>
+<li>The lost rules back as clauses, and then as sharper principles: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-24-skills-as-principles.yaml">12-24-skills-as-principles</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-29-skills-and-the-curators-words.yaml">12-29-skills-and-the-curators-words</a>, <code>8a0d8f99-2430.2,3</code>, <code>2c9c421a-c3f5.2,3</code></li>
+<li>Texts and scripts compared with what the curator had ordered: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-orders-lost-from-the-texts.yaml">12-25-orders-lost-from-the-texts</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-25-push-ban.yaml">12-25-push-ban</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/09-29-batch-practice-replaced.yaml">09-29-batch-practice-replaced</a>, <code>0090f771-3097.2,4</code>, <code>93341bbe-4f38.2,13</code></li>
+<li>Another reader with the full old text: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/orientation/preserve.md">preserve.md</a></li>
+<li>Old home cleared last: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/record.md">record.md</a></li>
+<li>Cold read as a guard: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/10-30-skill-rule-drafts.yaml">10-30-skill-rule-drafts</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/11-30-orientation-outgrows-budget.yaml">11-30-orientation-outgrows-budget</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/skill-cold-read-brief.md">skill-cold-read-brief.md</a></li>
+<li>Check against the orders: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>Rewriting from the orders: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>Notes in place of the words: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-08-skill-register.yaml">12-08-skill-register</a>, <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-16-test-first-by-rote.yaml">12-16-test-first-by-rote</a>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>Lost rule back as a clause: <code>2492abf6-17f6.3</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>Principles for what nobody foresaw: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-24-skills-as-principles.yaml">12-24-skills-as-principles</a>, <code>acaf5f91-f828.2</code>, <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/coordinator/references/skill-rewrite.md">skill-rewrite.md</a></li>
+<li>One home and the skill first: <a href="https://github.com/palimondo/fortress/blob/main/.claude/skills/fortress-repo/SKILL.md">SKILL.md</a></li>
+<li>Found losses settled by name: <code>8a0d8f99-2430.3</code>, <code>f8997372-e1c2.2</code>, <code>2492abf6-17f6.1,2</code></li>
+<li>Compare orders before a launch: <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes/12-30-prompts-of-the-batch.yaml">12-30-prompts-of-the-batch</a></li>
+</ul></div>
+</section>
+
+<section class="part" id="by-form">
+<h2>What was tried across all arcs, by its form</h2>
+<section class="part item" id="form-rule-in-a-text">
+<h3>Rule in a text</h3>
+<p><strong>Came back</strong></p>
+<ul>
+<li><a href="#facts-a-few-hundred-bytes-each">A limit for each new fact, where it comes in</a> (FACTS)</li>
+<li><a href="#facts-the-great-cut-of-october">Cut to what a decision needs, with a test</a> (FACTS)</li>
+<li><a href="#worker-ground-places-and-questions-in-the-brief">The brief names what to read</a> (What reaches a worker of a batch)</li>
+<li><a href="#worker-ground-leaner-briefings">Leaner briefings, out of which the facts fell</a> (What reaches a worker of a batch)</li>
+<li><a href="#worker-ground-a-lighter-brief-by-hand">Lighter briefs, where the coordinator types them</a> (What reaches a worker of a batch)</li>
+<li><a href="#worker-ground-the-open-gaps-of-a-file">Each worker mends the known gaps of its files</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-protocol-as-six-principles">The protocol made from a long list of rules into six principles</a> (Orders and rules when their texts are written anew)</li>
+<li><a href="#rewritten-texts-cold-readers-as-the-only-check">Skill texts tested by readers who have only the new text</a> (Orders and rules when their texts are written anew)</li>
+<li><a href="#rewritten-texts-redesign-reviewed-in-the-curators-place">Two orders lost in one night, unnoticed for ten weeks and more</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>In part</strong></p>
+<ul>
+<li><a href="#facts-a-file-read-at-each-start">A file of facts, read at every start</a> (FACTS)</li>
+<li><a href="#facts-searching-in-place-of-reading">Short starts, with the record to be searched</a> (FACTS)</li>
+<li><a href="#rewritten-texts-same-rule-in-skill-and-prompts">One rule in the skill, and again in the prompts of a batch</a> (Orders and rules when their texts are written anew)</li>
+<li><a href="#rewritten-texts-both-skills-as-principles">Both skills rewritten as principles in one night</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>Nobody looked</strong></p>
+<ul>
+<li><a href="#worker-ground-the-planner-reads-the-record">The planner reads the record before it plans</a> (What reaches a worker of a batch)</li>
+<li><a href="#worker-ground-no-brief-above-the-skill">The skill stands above every brief</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-lost-rules-put-back">The lost rules back as clauses, and then as sharper principles</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+</section>
+<section class="part item" id="form-script">
+<h3>Script</h3>
+<p><strong>Held</strong></p>
+<ul>
+<li><a href="#rewritten-texts-texts-held-against-the-orders">Texts and scripts compared with what the curator had ordered</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+</section>
+<section class="part item" id="form-step-that-runs-by-itself">
+<h3>Step that runs by itself</h3>
+<p><strong>Held</strong></p>
+<ul>
+<li><a href="#facts-a-fact-for-each-change">Each piece of work hands in a fact</a> (FACTS)</li>
+<li><a href="#facts-numbers-and-one-writer">Permanent numbers, and one tool that writes</a> (FACTS)</li>
+</ul>
+<p><strong>Came back</strong></p>
+<ul>
+<li><a href="#facts-facts-by-name-in-the-briefing">A briefing for each worker, with the facts it needs</a> (FACTS)</li>
+</ul>
+<p><strong>In part</strong></p>
+<ul>
+<li><a href="#facts-the-record-landing">The record landing, a workflow that mends the record after each batch</a> (FACTS)</li>
+<li><a href="#facts-first-sentences-as-an-index">All first sentences at each start, whole facts when needed</a> (FACTS)</li>
+<li><a href="#worker-ground-a-briefing-as-the-first-step">A briefing for each worker, as its first step</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-comparison-as-a-fixed-step">One part of the workers' skill, rewritten twice by a workflow that compares</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>Nobody looked</strong></p>
+<ul>
+<li><a href="#facts-asked-whether-anybody-needs-it">The question is put where facts come in, and when a gap closes</a> (FACTS)</li>
+<li><a href="#worker-ground-the-planner-reads-the-record">The planner reads the record before it plans</a> (What reaches a worker of a batch)</li>
+</ul>
+</section>
+<section class="part item" id="form-habit">
+<h3>Habit</h3>
+<p><strong>Came back</strong></p>
+<ul>
+<li><a href="#worker-ground-a-chat-message-before-the-brief">The curator's last chat message in front of every brief</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-order-copied-from-plan-to-plan">An order that lived only in the plans of the batches</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>In part</strong></p>
+<ul>
+<li><a href="#facts-searching-in-place-of-reading">Short starts, with the record to be searched</a> (FACTS)</li>
+</ul>
+</section>
+<section class="part item" id="form-home-of-its-own">
+<h3>Home of its own</h3>
+<p><strong>Held</strong></p>
+<ul>
+<li><a href="#facts-numbers-and-one-writer">Permanent numbers, and one tool that writes</a> (FACTS)</li>
+<li><a href="#worker-ground-a-skill-for-every-worker">One skill that every worker loads</a> (What reaches a worker of a batch)</li>
+</ul>
+<p><strong>Came back</strong></p>
+<ul>
+<li><a href="#facts-clean-ups-by-what-is-old">Four clean-ups into a history file</a> (FACTS)</li>
+</ul>
+<p><strong>In part</strong></p>
+<ul>
+<li><a href="#facts-a-file-read-at-each-start">A file of facts, read at every start</a> (FACTS)</li>
+<li><a href="#facts-entries-that-read-alone">The clarity workflow</a> (FACTS)</li>
+<li><a href="#worker-ground-one-rule-in-two-texts">From prompts inside the script to a file for each role</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-role-texts-moved-then-cut">The prompts of a batch moved into files, and then cut to a third</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+</section>
+<section class="part item" id="form-one-time-work">
+<h3>One-time work</h3>
+<p><strong>Held</strong></p>
+<ul>
+<li><a href="#rewritten-texts-texts-held-against-the-orders">Texts and scripts compared with what the curator had ordered</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>Came back</strong></p>
+<ul>
+<li><a href="#facts-clean-ups-by-what-is-old">Four clean-ups into a history file</a> (FACTS)</li>
+<li><a href="#facts-a-few-hundred-bytes-each">A limit for each new fact, where it comes in</a> (FACTS)</li>
+<li><a href="#facts-the-great-cut-of-october">Cut to what a decision needs, with a test</a> (FACTS)</li>
+<li><a href="#facts-a-cut-without-a-yes">A second great cut, refused</a> (FACTS)</li>
+<li><a href="#rewritten-texts-words-passed-on-as-notes">Rules made from short notes of what the curator had said</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>In part</strong></p>
+<ul>
+<li><a href="#facts-first-sentences-as-an-index">All first sentences at each start, whole facts when needed</a> (FACTS)</li>
+<li><a href="#worker-ground-one-rule-in-two-texts">From prompts inside the script to a file for each role</a> (What reaches a worker of a batch)</li>
+<li><a href="#rewritten-texts-coordinator-skill-from-the-full-texts">The coordinator's skill written from scratch, and checked against the old texts</a> (Orders and rules when their texts are written anew)</li>
+<li><a href="#rewritten-texts-role-texts-moved-then-cut">The prompts of a batch moved into files, and then cut to a third</a> (Orders and rules when their texts are written anew)</li>
+</ul>
+<p><strong>Nobody looked</strong></p>
+<ul>
+<li><a href="#worker-ground-a-wrong-premise-handed-on">A wrong sentence, which everybody after it built on</a> (What reaches a worker of a batch)</li>
+</ul>
+</section>
+</section>
+</div>
+<script>
+{
+  // A button selects a text for the reading voice. A section's button takes what is said about it, and stops before the
+  // two folds. A part's button takes in its sections, and stops before the references. An open fold has its own button.
+  const button = (label, from, start, end) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      const r = document.createRange();
+      r.setStart(start, 0);
+      const last = end();
+      if (last) r.setEndBefore(last); else r.setEnd(from, from.childNodes.length);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    });
+    return b;
+  };
+  document.querySelectorAll('section.part').forEach(sec => {
+    const h = sec.querySelector(':scope > h2, :scope > h3');
+    if (!h) return;
+    const item = sec.classList.contains('item');
+    h.appendChild(button(item ? 'Select what is said about this section' : 'Select this part to have it read aloud', sec, h,
+      () => sec.querySelector(item ? ':scope > details, :scope > .none' : ':scope > .refs')));
+  });
+  document.querySelectorAll('details.text').forEach(d => {
+    const w = d.querySelector('.words');
+    d.addEventListener('toggle', () => {
+      if (d.open && !w.querySelector(':scope > .sel')) w.prepend(button('Select this text to have it read aloud', w, w.children[0], () => null));
+    });
+  });
+}
+</script>
