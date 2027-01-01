@@ -1110,6 +1110,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /* The names and descriptors of the dispatch methods that the class or interface being written has by its plan. */
     private final Set<String> dispatchSlots = new HashSet<String>();
 
+    /* The slots there, by their names at their instances (Entry.nameAtInstance), that their declaration leaves to another (ClassPlan.Entry.leaves). */
+    private final Set<String> leftSlots = new HashSet<String>();
+
     /** Whether the class or interface being written has a dispatch method of that name and descriptor by its plan. */
     public boolean dispatchesAt(String name, String desc) {
         return dispatchSlots.contains(name + desc);
@@ -1146,7 +1149,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private Map<IdOrOpOrAnonymousName, Set<Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
         Map<IdOrOpOrAnonymousName, Set<Functional>> out = new HashMap<IdOrOpOrAnonymousName, Set<Functional>>();
         dispatchSlots.clear();
+        leftSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
+            if (e.leaves()) leftSlots.add(e.asked.generic() ? e.name : e.key());
             if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
             dispatchSlots.add(e.key());
             if (e.apart()) continue;
@@ -2759,7 +2764,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         Entry finder = Entry.of(d, Entry.Place.METHOD, null);
         boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(finder.nameAtInstance());
-        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name), overloaded);  //closure table uses the unmangled method name
+        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name),  //closure table uses the unmangled method name
+                                               overloaded && !typeLevelOverloadedNamesAndSigs.isLeft(finder.nameAtInstance()));
         /* A dispatch of the object asks the table itself; a trait's finder answers for the types below it. */
         if (overloaded && !savedInATrait) closureTable(table_name, selfType);
         else generateGenericMethodClosureFinder(NamingCzar.ownName(finder.name, overloaded), table_name,
@@ -9284,6 +9290,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         /* The scope's names, which each of its overload sets takes as it splits. */
         NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();
+
+        if (cg != null) cg.leftSlots.forEach(overloaded_names_and_sigs::leave);
 
         for (Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> entry : overloads.entrySet()) {
                 Set<Functional> fs = entry.getValue();

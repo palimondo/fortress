@@ -775,6 +775,19 @@ public class NamingCzar {
             taken.add(nameAtInstance);
         }
 
+        private final Set<String> left = new HashSet<String>();
+
+        /** A bridge to another's dispatch method takes the name of the one declaration that has it. */
+        public void leave(String nameAtInstance) {
+            take(nameAtInstance);
+            left.add(nameAtInstance);
+        }
+
+        /** Whether the name is left so: no dispatch method has it, nor a closure table under it. */
+        public boolean isLeft(String nameAtInstance) {
+            return left.contains(nameAtInstance);
+        }
+
         private final Set<Functional> chosen = Collections.newSetFromMap(new IdentityHashMap<Functional, Boolean>());
 
         /** A dispatch method or class of the scope chooses among f and others. */
