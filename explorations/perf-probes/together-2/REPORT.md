@@ -16,11 +16,11 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 
 | step | what | what goes with it from here |
 |---|---|---|
-| 1 | **`takes`,** its rungs in the order of its report. Needs nothing | nothing. The two commits on a functional method as a value, here `5781310914` and `7c03e6639c`, stand there as `309488797e` and `15556a66e1` |
-| 2 | **`members`, the first two rungs,** up to `12e7179e89`. By itself it needs nothing | the three conflicts of `07a473a50c`, `1c0bca72ef` with its test in `0c975024fd`, and `b7dea03c64` with `0e8db79d6e` for the object expressions |
+| 1 | **`takes`,** its rungs in the order of its report. Needs nothing | nothing. What was found here and belongs there stands there in its rung: a functional method as a value, here `5781310914`, `7c03e6639c` and the last reader's `e02a2e1a0e`, `ed07711915`, `68a24dbc74`; an own method beside an inherited varargs one, here `f1cc3f3859`. It ends at `fc448065b9` |
+| 2 | **`members`, the first two rungs,** up to `75384132be` on `wip/members-two-rungs`, which is `12e7179e89` and the repair at an inherited varargs method. By itself it needs nothing. In `Members.replaces` the lines of `f1cc3f3859` stand once `takes` is there | the three conflicts of `07a473a50c`, `1c0bca72ef` with its test in `0c975024fd`, and `b7dea03c64` with `0e8db79d6e` for the object expressions |
 | 3 | **`dispatch`,** its rungs in the order of its report | the conflicts of `db67089802`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
 | 4 | **the last commit,** a varargs declaration at each of its expansions. It is written on the steps before it | `c569b53bfb`, `093f4a2720`; `016a481c43`, `db31aa5669`; `8493097898`; `ca9a7ca9a0`, `26b3192a7e`; `97585c4fac`, `d8745c59a7`; `1af3c7fa48`. All of these in one rung: each repairs one before it |
-| 5 | **`members`' third rung,** a member's own `where` clause, with its reader's commits, up to `d442eb38e3`. Needs steps 2, 3 and 4 | the conflicts of `d83a00d355` and `fcc32bcaa5`; `9a3ad1e352`, `8b549f6073`, `8525138d31`; `137e9fd50d`, `da5ad14ad1`; the type assumption, `7432011232`, `0f888abb36`; `6255c4652c`, `417dc979cb`. In one rung too |
+| 5 | **`members`' third rung,** a member's own `where` clause, with its reader's commits, up to `d442eb38e3`. Needs steps 2, 3 and 4 | the conflicts of `d83a00d355` and `fcc32bcaa5`; `9a3ad1e352`, `8b549f6073`, `8525138d31`; `137e9fd50d`, `da5ad14ad1`; an overload under a clause that ran where its clause fails, `f16c0bd3ff`, `7e3db34342`, `78191dc19b`; the type assumption, `7432011232`, `0f888abb36`; `6255c4652c`, `417dc979cb`; `5116803e72`, `43e619acff`, `10a70ec5ec`. In one rung too |
 | any | a call at a pair of an overloaded name, a fault older than the probes | `50f252b36f`, `308b5c1e3b` |
 
 **`members`' third rung is no rung before `dispatch`.** The checker then accepts programs that it refused before, and the code generator without the other steps runs some of them wrong, without a word, where `main` refuses them (`../members/READER-WHERE.md`, its verdict). It needs the arms of `dispatch`, which test a condition, and from here the class plan that keeps the inherited member (`8b549f6073`) and compares two members where the clauses of both hold (`da5ad14ad1`).
@@ -72,6 +72,8 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `d301bf167c` | `probe/together-2-asif`, `912d36f057`: a type assumption is decided where the code runs. One conflict, below |
 | `fb1be3762c` | `probe/dispatch` again, `d52f9e83cc`: texts alone |
 | `6255c4652c`, `417dc979cb` | a type assumption beside a varargs declaration: tests, then code |
+| `73a4f065da` | the reader of the order of varargs declarations, `343765586b`: nine finds, each mended with a test (`READER-ORDER.md`). No conflict |
+| `716a7e2b8c` | the last reader, `b84c53152b`: three repairs and seven draft rows (`READER-LAST.md`). No conflict. It holds the three commits on values that `takes` has too |
 
 The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show.
 
