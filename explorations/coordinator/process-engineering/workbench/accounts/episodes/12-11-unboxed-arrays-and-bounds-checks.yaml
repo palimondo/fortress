@@ -1,0 +1,183 @@
+episode: >-
+  Unboxed arrays for compiled microGPT: probes, a refused fast path for named
+  library functions (P-190), a test whether Fable 5.2 was to blame, a cheap
+  bounds check, and a design by type (P-192)
+when: 2026-12-11 to 2026-12-13
+matter: >-
+  Compiled microGPT took 150 to 200 times as long for a training step as plain
+  Java. Every number was an object on the heap, a box, and arrays held such
+  boxes. Arrays of bare doubles were decided (P-84), but not who chooses this
+  store, nor where arithmetic runs on bare doubles. A first probe of the store
+  alone had made the step slower, since each read now had to make a new box.
+  The curator asked for weighed options.
+course: >-
+  Measure first. The curator chose probes before any decision: unboxing by the
+  code generator where the static type is known, and by the class loader, which
+  makes the copies of generic code. Fable 5.2 planned them, and added the two
+  together, since the library's arithmetic is generic and becomes `RR64` only
+  in the class loader.
+
+  The question about the sizes. The coordinator then put seven open questions,
+  called forks, in one message, and recommended the matrix product as one Java
+  loop, the fastest variant, beside general unboxing. The curator asked whether
+  the sizes in the array types can prove an index in range, so that the bounds
+  checks go, and had Fable 5.2 probe it. They prove more than half of the
+  checked accesses. But most of these lie in functions given to a library
+  function such as `tabulate`, which calls them once for each index, and that
+  it stays inside the array is written nowhere. One way that the report named
+  was a table in the type checker, of library functions trusted to do so.
+
+  A hack as the recommendation. An Opus worker recommended the table, for its
+  gain and because it adds no type to the library, and the coordinator passed
+  this on as its own view. The curator said yes, asked back what the list was,
+  and refused it: a fast path for just the functions that microGPT calls. The
+  Java loop had the same fault, and so had the proof for a plain `for` loop,
+  where the checker would have to know the range's `loop` by name.
+
+  How it had come about. The plan let the scratch builds find library classes
+  by a table of names, and said "The gain does not depend on where the table
+  comes from". Only further down it said that a real build must hold no such
+  table, and reports, facts and review took the builds over with less and less
+  of this reservation. No brief had asked whether a build serves every program.
+
+  The rule, in two versions. The first text of P-190 named only the compiler.
+  So the coordinator still asked about a Java body in the library, though
+  microGPT would then measure Java. The curator answered that the principle had
+  decided this, and had the words mended.
+
+  The cheap check. Fable 5.1, reviewing the report, asked what the probe had
+  skipped: why does a check of two indices cost 15 ns? A further probe showed
+  that `0 <= c < s` had become a chain of library calls with boxed Booleans,
+  too much for the JVM's optimizer. With plain `<` tests in the library's three
+  `offset` functions the cost was gone, and a wrong index still raised the
+  library's error. So speed needs no proof. A general form of the proof stayed
+  in the plans: a library type for an index inside the range, for which
+  overloading picks the unchecked access.
+
+  The forks settled. On 13 December the coordinator put the open forks twice
+  more in one message, still with a guess about the check's cost that the probe
+  had refuted, since nobody had corrected the review. The curator could not
+  answer without a picture of the whole. So the coordinator explained the state
+  from the ground up, one subject a message. Most forks then turned out to
+  follow from earlier decisions. For the last, who chooses the store, the
+  curator named a test: CC64, a complex number that a program defines itself,
+  has to run as fast as the built-in numbers, by the same mechanism. This
+  reversed the coordinator's recommendation, a list of number types in the
+  library, which can never name a program's type.
+measured: >-
+  Time saved at one thread, the first four of a step of 13 to 14 ms.
+
+  - The store of doubles alone: nothing. Without volatile access and the
+  transaction check: 11 to 14 percent.
+
+  - The code generator: 0 to 7 percent.
+
+  - The class loader's pass over the library's generic code, with plain ints as
+  indices: about 30 percent.
+
+  - The product as one Java loop: 55 to 73 percent.
+
+  - Accesses that the sizes prove safe, left unchecked: 19 percent of C5's 5.8
+  ms with the Java loop in place, nothing measurable in C4, and no gain in
+  either while the product is boxed.
+
+  - The plain `<` tests: 16 percent of C5 on that build, 20 percent where the
+  class loader had unboxed the product. So they pay only after the unboxing.
+test: >-
+  The curator held Fable 5.2 to blame for the table, and wanted it compared
+  with 5.1 and 5. The review by 5.1 proved nothing here, since its brief named
+  P-190. A blind 5.1 offered the table too, but had read the plan and the
+  review. A design with 240 runs was refused: the coordinator's brief had
+  demanded statistical proof, where the curator wanted one terse prompt with
+  the context.
+
+  The test that ran gave each model the planner's task and facts, without the
+  texts that treat named tables as normal: three runs each for the three Fables
+  and Opus 5.5, labelled blind. All twelve plans tied a prototype to named
+  library code, and none recommended that as the design. So it was not one
+  model's fault. But the task asked for probes, which says little about a
+  leaning to hacks.
+outcome: >-
+  - P-190: neither compiler nor library gives a named function a speed, a proof
+  or a Java body that other code cannot get by the same general rule. The
+  matrix product stays in Fortress, although the Java loop gained most.
+
+  - P-191 and P-192: how a value is held follows from its type, by one table
+  that code generator and class loader both read. CC64 is held as its two
+  doubles. The design is in `explorations/representation-design/`.
+
+  - In the skills: a build keyed to names may measure, and is no design. A
+  probe's report says so and names the general form, and the coordinator checks
+  recommendations against P-190. The brief for a planner got no such rule,
+  although the fault began in a plan. A brief that compares models leaves out
+  what one was criticised for, and any brief keeps the size and context of the
+  curator's request.
+open: >-
+  Nothing of the design was built, nor the cheap check. Whether an element
+  never written reads as zero, against the specification, lay with the curator.
+from:
+  matter: >-
+    90c92a46-3e1c.1 c4c991e7-30fc.1 98a39820-092e.1,2 d71d6efc-9bfa.4
+    1c87b065-1088.1
+  course: >-
+    90c92a46-3e1c.3,4,5,6 bfc598b7-539f.1,2,3,4,5 a7efe30a-9c5d.1
+    f09a06a2-5451.1 32b148fa-7e69.2,7,8,11 5065b9d5-10bb.1,2,28 3bc079ac-3ae2.1
+    0d182201-066a.1,4 eec1ba79-29e6.1,2 2aa876af-c704.4,5,7
+    54d736e9-0898.5,9,12,14 a9474e91-3cb9.1,2 110072de-cd7c.1 8efdf3e4-6985.1
+    df945cdf-4bd7.1,2 1b71bdad-b719.1 da023e06-bb4b.1,3,4,5,6
+    93b53fb7-10bf.1,2,3 f5a61a29-a2bd.4 a2559bc2-ef4e.4
+    03db95f9-fa79.1,2,6,8,9,10,11 10ef9e6d-4637.1 bf011934-d80f.1
+    7a355c43-3784.1,2,4 7dcb7b75-c69e.2,3 b6ac31a8-b77b.1,2 0fd84d1b-d40b.3
+    71585af7-75b5.2 1db1b5f9-5806.1 bea8010f-f4d2.1 15063f22-b739.2,3,6,9,10
+    5a3e157e-a9c2.1 9c679367-0bc5.1,23 b87f4d1b-d144.1 ae03e124-c941.16
+    1158249e-3889.1,2,5 4e998737-3dbc.1,2,4,5 3407b29a-4386.1 959b9f80-237e.1
+    b31b55a6-945a.1,2,10,11,12,13 f89d81ef-3334.1,3,4,6 0dffeb33-fbd9.1,2,4,6
+    7e119c77-263b.1,2,3
+  measured: >-
+    5065b9d5-10bb.3 1c79bb93-7306.2,3 62dc9cec-9d10.1 021b99e7-73ab.2
+    c047432f-5a71.1 ede47674-3e7a.2,3,4 2aa876af-c704.3,4,5,6 54d736e9-0898.6
+    15063f22-b739.3,7
+  test: >-
+    803499d0-64aa.1 e67cf1b5-2583.1 71585af7-75b5.2 bb1be8ac-e26b.1
+    f7067ed2-3d81.1 869efef0-6a5c.1,2 9797eb1b-8a45.1 b5450d08-5c76.3
+    316f6764-12e4.1,2,3 f45288d6-be48.1,2,4,7 36680839-fcd3.2,6
+    e7bb0e05-18f9.2,3,6 272c43cd-b45f.4,5,6 e93a7ee4-becb.1 7b0e61c5-667e.2,3,4
+    f5a61a29-a2bd.1,4
+  outcome: >-
+    dd8a3a9a-c9e7.2,4 0fd84d1b-d40b.3,5 bf011934-d80f.3 a4a80081-095c.1
+    0dffeb33-fbd9.2,4,6 7e119c77-263b.3 f0411dd3-25bd.1 b31b55a6-945a.4,7,8
+    9d8f2bc0-3ab2.1 93b53fb7-10bf.4 1fa3396e-32b0.1 1ab44a9a-2419.1
+    3e1d15aa-9b66.1 f45288d6-be48.1 7b28d4a5-a602.1,2 f5a61a29-a2bd.1,2,4
+  open: 9d8f2bc0-3ab2.3 49f9f12a-dc8b.2 068001d8-88e3.4 15063f22-b739.7
+commits: >-
+  0de612b31d the plan of the probes, 5c53dfd698 the review with seven forks,
+  7ff25cf8ed fork 8 with the table, 34a26bccb5 P-190 first, 06fe06a1c5 P-190
+  rewritten, 48b6e82a91 the options weighed again, 127e7ecb3c the pass over the
+  texts, b8edd16b8e why the check costs, ac45abdcf7 P-191, bee5c84c12 the test
+  of the models, 61cbb99aa4 fc10d857bb f1ae527fb0 0c4647bf03 the skills,
+  13e683a145 P-192, 817e7d62e5 52ee3ddd04 the four documents, 7584d88f11 their
+  review, 1b782b9775 the table of rungs, e0dd1b599e PLAN
+workers: >-
+  a12fdc5607f66886d the plan of the probes, a559dbab11bacc5ad a9f7c7cb11c4710e2
+  the code generator's and the class loader's probe, a019036e6e8da972c the
+  bounds checks, a0c0376f2e4749b82 fork 8, ae7c34b87b16862e8 why the check
+  costs, a27195dc671d309f4 the pass over the texts, aaf3712b3cf1817b3 the test
+  of the models, a0b421fc874009c18 plain access against the memory model,
+  a8dc0919f402287eb aa0aeb5c3f95f19ff the design documents, ab443a846c5dd820c
+  their review
+docs: >-
+  perf-probes/unboxing-plan/PLAN.md, perf-probes/unboxing-slice2/REPORT.md,
+  perf-probes/unboxing-slice3/REPORT.md, perf-probes/unboxing-sliceH/REPORT.md,
+  perf-probes/sized-bounds/REPORT.md, perf-probes/offset-cost/REPORT.md,
+  reviews/array-design-decisions-2026-12-12.md,
+  reviews/sized-bounds-review-2026-12-12.md,
+  reviews/sized-bounds-blind-2026-12-12.md,
+  reviews/array-store-memory-model-2026-12-13.md,
+  reviews/representation-design-review-2026-12-13.md,
+  coordinator/process-engineering/model-regression-test/DESIGN.md,
+  coordinator/process-engineering/p190-record-pass-2026-12-13.md,
+  representation-design/00-rungs.md
+phases: 87, 88
+kind: >-
+  Fortress itself, questions and decisions of the curator, practice that nobody
+  decided, comparison or trial

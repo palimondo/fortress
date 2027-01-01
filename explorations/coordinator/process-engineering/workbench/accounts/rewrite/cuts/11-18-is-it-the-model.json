@@ -1,0 +1,58 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "11-18-fable-and-opus-workers",
+   "topic": "the comparison of the code that Fable and Opus workers wrote in climb batches 29 to 33b, the blind judges of two rungs, the talk of 18 and 19 November on what the judges had found, and what then became of the instructions for workers and skeptics in climb batches 34 and 34b",
+   "from": "2026-11-18",
+   "to": "2026-11-21",
+   "phases": [
+    73,
+    74
+   ],
+   "files": [
+    "11-18-fable-or-opus-workers",
+    "11-18-expected-failure"
+   ],
+   "why": "The judges of the comparison found test cases that pass without the change; you asked in the same message how that could be under the rule \"test first\" and why the skeptic had not seen it, and your two rules, on the smallest change and on the stated failure, came out of that one talk, with the first batches under them as its end."
+  },
+  {
+   "name": "11-30-coordinator-without-skills",
+   "topic": "the experiment of 30 November, in which the coordinator worked for a day on Fable 5.2 without its skills: how it was set up, the design for organizing the work that a worker without knowledge of the project wrote, the comparison of the present system with that design and the questions put to its workers, and the curator's conclusions of the evening",
+   "from": "2026-11-30",
+   "to": "2026-11-30",
+   "phases": [
+    78
+   ],
+   "files": [
+    "11-30-coordinator-without-skills",
+    "11-30-verdicts-follow-the-question"
+   ],
+   "why": "It was one experiment in one session: the design led to your claim that the project has basically the same, the check of that claim led to the questioning of its verdicts, and you took these for a test of the model too, before you gave the coordinator's role back to Opus that evening."
+  },
+  {
+   "name": "12-11-unboxed-arrays-and-bounds-checks",
+   "topic": "the designs for unboxed arrays in the compiled microGPT: the probes planned late on 11 December, the curator's question of 12 December, 09:41 UTC, whether static sizes can take away the bounds checks, the options that were put to the curator, the decision P-190, and the comparison of Fable 5.2 with other models that followed in the same night",
+   "from": "2026-12-11",
+   "to": "2026-12-13",
+   "phases": [
+    87,
+    88
+   ],
+   "files": [
+    "12-12-keyed-fast-path",
+    "12-12-model-regression-test"
+   ],
+   "why": "Nine minutes after you had refused the checker's list you asked whether Fable 5.2 was behind it; the review by Fable 5.1, the blind run and the test were all tries to answer that, they went on side by side with the work on P-190, and the coordinator's last answer on the test told at which step the measured build had become the recommended design."
+  }
+ ],
+ "beside": [
+  "11-16-test-count-audit tells of the suspicion, two days before 11-18-fable-and-opus-workers, that the tests of climb batch 32 were padded under Fable 5.2; that batch is one of those compared.",
+  "12-16-test-first-by-rote goes back to the rule \"test first\", to which 11-18-fable-and-opus-workers adds the stated failure; some four weeks lie between them.",
+  "11-30-facts-by-openings takes up the idea of reading FACTS by the openings of its entries, which came up in the afternoon of 11-30-coordinator-without-skills, and was decided on there.",
+  "11-30-one-defect-a-row begins with the check of the row 1173 against row 307 on the evening of 30 November, when the folder of the experiment in 11-30-coordinator-without-skills was cleaned up.",
+  "11-30-refused-pushes lies in the same hour as the preparation of 11-30-coordinator-without-skills, but has a question of its own.",
+  "12-11-microgpt-compiled-and-timed tells of the probes of 11 December on the speed of microGPT and of the plan for climb batch 41; 12-11-unboxed-arrays-and-bounds-checks goes on from there, with the probes for the time after that batch.",
+  "12-17-effort-below-xhigh traces the fall of the coordinator's effort to the change of model on 12 December, 23:44 UTC, which lies in the middle of 12-11-unboxed-arrays-and-bounds-checks."
+ ]
+}

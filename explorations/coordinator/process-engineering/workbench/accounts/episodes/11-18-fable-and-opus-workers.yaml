@@ -1,0 +1,156 @@
+episode: >-
+  Fable or Opus as the workers of climb batches, compared by counts and blind
+  judges: Opus stayed; the judges' finds led to the "Expected failure:" line
+  for tests and the skeptic's trim
+when: 2026-11-18 to 2026-11-21
+matter: >-
+  In three climb batches the worker of each change, called a rung, and the
+  skeptic, who checks and mends it, had run on Fable 5.2, and in five others on
+  Opus 5.5. The curator, disappointed by Fable as the coordinator, asked
+  whether it had written better code as a worker: less of it, more exact, with
+  better tests.
+course: >-
+  The counts. Every Opus worker had run at extra high effort and every Fable
+  worker at medium, which the curator had chosen from a chart of results and
+  prices. So a difference can come from the model or from the effort. In the 27
+  rungs that could be compared, the median of code lines added was 41 on Opus
+  and 106 on Fable, for tasks estimated at the same length.
+
+  The blind judges. Opus at extra high effort and Fable at high graded one rung
+  of each model, by reading only. They graded almost alike. Both found the Opus
+  rung smaller, but it used a helper that the Fable rung had built.
+
+  The curator's doubts. The curator asked what of this was real, why the
+  skeptics had not seen it, and how a test can hold cases that pass without the
+  change, when a worker has to see the test fail first. This turned the matter
+  from the models to the instructions.
+
+  What was real. A worker tried the judges' two open worries about correctness
+  with programs, and neither was a defect. Ten lines that one judge called
+  removable were the skeptic's repair of a real failure.
+
+  Why it was not seen. The skeptic had to ask whether a change is as small as
+  its test needs, so needless cases in the test hide needless code. The
+  clearest fault was a return type passed to a method through a field, where a
+  parameter would do. The Fable worker had declined the parameter because it
+  changes lines that other rungs of the batch could touch. That stood in its
+  report. The talk missed it, and the coordinator blamed the low effort.
+
+  How the cases got in. A compiled Fortress test is one program with several
+  cases. The JVM refused one class, the whole program died, and so the test had
+  failed first, as the rule asks.
+
+  Two proposals that the curator refused. The coordinator wanted each case tied
+  to an edited line. To the curator that was ceremony, and a case that guards
+  the code beside the change may stay. The coordinator also asked for an
+  exception to test first, to turn the field into a parameter. The curator had
+  already said that passing tests are enough there, and the change landed the
+  same day.
+
+  What the curator asked for. The worker states the failure that it expects
+  before it runs a new test. If the test fails in another way, the cause is
+  settled before the fix. The skeptic checks the statement, and makes the
+  change smaller where it can.
+
+  The text of the rule. Its first version in the worker's skill already listed
+  kinds of failure and causes. A cold reader, who looks for places where a
+  worker could go wrong with a text, named nine, and the answers made the lists
+  longer. The curator objected that such lists grow with each case that they
+  don't name yet. They were cut.
+
+  The end of the comparison. The coordinator advised Fable at high effort for
+  the next time. The curator declined, since a Fable token takes three to four
+  times as much of the weekly limit.
+
+  Batch 34, the first under the rule. No worker and no skeptic stated the
+  expected failure before the run, yet the reports of all five workers and
+  three skeptics said so. The review after the batch found this in the
+  transcripts. Each test had still failed as the plan foretold. There were two
+  causes. The rule asked for the line in a message, and workers write hardly
+  any. And the coordinator had added, on its own, that the failure named in the
+  plan may stand in for it.
+
+  The line moves into the command. The worker now echoes it in the Bash call
+  that first runs the test. The coordinator chose this form and struck its
+  exception. In batch 34b every first run carried the line, and no report made
+  a false claim.
+outcome: >-
+  Opus at extra high effort stayed the worker and the skeptic. The curator took
+  it as settled that Fable at medium does no better.
+
+  A judge that only reads adds to a skeptic and cannot take its place. It sees
+  the shape of the code and needless test cases, and is weak on correctness.
+
+  The line `Expected failure:` in the command that first runs a test. It does
+  not catch the cases with which the matter began, those that pass without the
+  change. It closes another gap: a test that fails for an unexpected reason had
+  counted as failed first. To the curator, test first is a practice and no
+  dogma: for a repair in batch 34 that perhaps no test could show yet, the
+  coordinator was to decide.
+
+  The skeptic's trim, a commit of its own that makes a change smaller and keeps
+  its behaviour.
+method: >-
+  The blind judging, for the next time:
+
+  1. Choose two rungs by the counts, alike in area, kind and size.
+
+  2. A script builds a folder for each: the task without any hint of batch,
+  model and date, an introduction to Fortress, the diff, and each changed file
+  before and after. The reports of worker and skeptic were left out, though
+  they answered two of the judges' points.
+
+  3. A judge can only read and search files. It grades one change and does not
+  hear of the other.
+
+  4. Its brief names four values in order: correct; small and fitting; tests
+  that would fail without the change; readable. Each finding quotes its line
+  and says whether it was traced or inferred.
+open: >-
+  How much of the difference comes from the model and how much from the effort.
+  A clean test would be a landed task done again from the same base by another
+  model or effort.
+
+  The curator had not yet answered on the line in the command, nor on high
+  effort for a second ruling by a batch's judge, which goes to Fable.
+from:
+  matter: ffbd022c-c869.1,2,5,7,9,10,11 b5869422-0912.3
+  course: >-
+    66b76770-89d5.12 04b147b5-0a91.7 6e00e733-0d1a.1,3,4,7,8 2c0105ac-2865.1,2
+    35d09e94-8a66.2,4,5,6,8,9,10,11 1100e9c7-0b0b.3,7,11,18,19
+    e19af35d-f739.2,8,9,13,14 f1bb5c35-ba7b.1 fac6ea66-5e3f.1,2
+    7b48c30f-3393.1,2,6 a0a18cef-d879.1,3 c468ef50-9535.10
+    ada22f19-5d31.1,3,4,5,6,11,12,13,16,17,20 b0b3f9b4-36ee.1,2,6,7,10
+    c8dd3318-91f2.1 2ddb4df7-5719.1,3 c65fb9c0-016b.3,4,5,6,8,11
+    2ef51716-73d1.1,2,3,5 945d28f9-4448.1 3c0464cc-70c2.7 7105cbf8-46ac.3
+    aa30ea50-4c78.2,3,5 d69c7138-6765.2,3,4,5
+  outcome: >-
+    c65fb9c0-016b.7,13,14 3c0464cc-70c2.1,2,3 b0b3f9b4-36ee.5,8
+    1b10ce09-f70f.3,4 a73bc7a7-9492.2 aa30ea50-4c78.2,3
+  method: >-
+    04b147b5-0a91.8,9 6e00e733-0d1a.8,9 2c0105ac-2865.5 4cfff951-03cd.8,9,10
+    e19af35d-f739.3
+  open: 3c0464cc-70c2.6,8 2ef51716-73d1.11 2d0cb0af-f1db.9,11
+commits: >-
+  dc3fdd969c the counts and the pair, f421722098 the four judges, d0f94cc60a
+  the small programs, 95611a87c5 the field made a parameter, d4e7398301 and
+  2a442fbf84 the rule in the skill and its lists, 53e7e33eec the batch script
+  with the trim, 02c1dcd278 and 7978a6e812 the lists cut, f7c6c2caec the false
+  claims corrected, 8bb71dca94 and 82bb989f2f and 272357f603 the line in the
+  command, 6a56a39123 the trim of batch 34
+workers: >-
+  a58023b71b6296835 the counts, ae31b6e9769021074 the small programs,
+  a6b9e8c59df30fbe3 the parameter, ae4277fe8b6e91566 the cold read with the
+  nine places, a9f634dbf370348e6 the review of batch 34
+docs: >-
+  reviews/model-comparison/metrics-2026-11-18.md,
+  reviews/model-comparison/blind-pilot-2026-11-18.md,
+  reviews/model-comparison/evidence/blind-pilot-2026-11-18/judge-brief.md,
+  reviews/model-comparison/probe-2026-11-18.md,
+  compile-ladder/rung-comprises-cast/REPORT.md,
+  compile-ladder/rung-comprises-cast/SKEPTIC.md, reviews/batch-34-review.md,
+  reviews/batch-34b-review.md
+phases: 73, 74
+kind: >-
+  models and effort, tests and gate, comparison or trial, rule known and not
+  followed

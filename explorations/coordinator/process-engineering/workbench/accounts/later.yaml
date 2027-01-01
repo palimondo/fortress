@@ -1330,7 +1330,10 @@
       XXXSuperscriptAfterCallRefusedCompiled.test and
       XXXInitializerCallReadsLaterMutableWalk.fss, since they were added on 16
       November.
-11-18-expected-failure:
+11-18-fable-and-opus-workers:
+  2026-12-23:
+    what: The roles' texts of the batch moved into files and were written anew.
+    commits: b85d964e26 e26f6a9bd4
   2026-12-25:
     what: >-
       The sentence that a test's program runs through the harness before it is
@@ -1342,16 +1345,6 @@
     what: >-
       The line echoed in the Bash call that first runs the test is still the
       rule, in the worker skill (tests-writing.md, 'The order', step 2).
-11-18-fable-or-opus-workers:
-  2026-11-20:
-    what: Climb batch 34 had one skeptic's trim (rung P, 16 lines).
-    commits: 6a56a39123
-    docs: >-
-      reviews/batch-34-review.md, reviews/batch-35-review.md,
-      reviews/batch-36-review.md
-  2026-12-23:
-    what: The roles' texts of the batch moved into files and were written anew.
-    commits: b85d964e26 e26f6a9bd4
 11-23-gate-compared-outputs:
   2026-11-29:
     what: >-
@@ -1887,7 +1880,7 @@
       the session's effort, which 35 workers of 13 to 15 December contradict.
       It still stood on 31 December.
     commits: 91fccf8516
-12-12-keyed-fast-path:
+12-11-unboxed-arrays-and-bounds-checks:
   2026-12-18:
     what: >-
       P-190's reason was replaced by one that points to P-198, at the curator's
@@ -1895,17 +1888,16 @@
     from: 3def736b-1af4.5,6 e1296dcc-8fca.1
     commits: cb69d4a3d8
     docs: coordinator/process-engineering/week-review-2026-12-18
-  2026-12-31:
-    what: >-
-      The check for two indices still has its old form in the library, `if NOT
-      (0 <= c0 < s0)` (Library/FortressLibrary.fss, `offset`), so the rewriting
-      that was measured on 12 December is not built.
-12-12-model-regression-test:
   2026-12-25:
     what: >-
       Both skills were written anew as principles. A search by words did not
       find the two rules for briefs of 13 December in the new text.
     commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      The check for two indices still has its old form in the library, `if NOT
+      (0 <= c0 < s0)` (Library/FortressLibrary.fss, `offset`), so the rewriting
+      that was measured on 12 December is not built.
 12-13-jvm-benchmark-scatter:
   2026-12-15:
     what: >-
