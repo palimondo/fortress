@@ -12,3 +12,4 @@
 {"id": "091f396a-d20e", "file": "explorations/coordinator/PLAN.md", "version": "c7a60ace1a63", "how": "read", "part": "part, filtered"}
 {"id": "091f396a-d20e", "file": "explorations/coordinator/HELD.md", "version": "4e2cbfac97e6", "how": "read", "part": "part, filtered"}
 {"id": "c6ce49f8-80ca", "file": ".claude/skills/coordinator/references/delegating.md", "version": "a745377ebe81", "how": "loaded"}
+{"id": "83167557-5aa7", "file": "explorations/coordinator/process-engineering/workbench/accounts/rewrite/run.py", "version": "304af6c94c45", "how": "searched", "part": "3-3 11-11 68-68 73-73 91-91, filtered", "words": "resum\\|goes on\\|detach\\|setsid"}
