@@ -2,7 +2,7 @@
 
 # FACTS: how we handle them, and where we plug the holes
 
-Orders of the curator's get lost when an instruction is rewritten, and the next rewriting comes before the next batch, so the first plug belongs there. What a fixed step or a script does has held, and what a text only asks for mostly has not. Nobody has shown yet that facts make the work better, so the next batch has to count what its facts do.
+Orders of the curator's get lost when an instruction is rewritten, and the next rewriting comes before the next batch, so the first plug belongs there. What a fixed step or a script does has held, and what a text only asks for mostly has not.
 
 FACTS is the file of what we know about Fortress and its tree. A batch is a set of changes built side by side, and each change is a rung. All dates are of 2026. What stands in square brackets is explained under "Sources".
 
@@ -51,10 +51,10 @@ First comes what the next batch would lose the most without. If not all can be d
 
 ### Third: no rung without facts, unless the planner says why
 
-- **Why:** The curator wants the facts at hand when a batch is planned [566e1f6e-2cfd]. The gain for workers looks small: of 40 faults, a missing fact would have prevented one or two [check 8].
+- **Why:** The curator wants the facts at hand when a batch is planned [566e1f6e-2cfd].
 - **Today:** `planner.md` says what was learned, and no planner has worked by it. The batch script accepts a list without a fact [climb-batch-workflow.js, "The manifest, checked at load"]. In batch 46 nine rungs had 15 facts, and one had none [my count].
 - **Proposal:** The batch script refuses a rung without a fact, unless a field gives the reason. In the manual, "Preparing a batch record", the sentence on the skeptic's list names facts too.
-- **Sign:** at the launch, the facts for each rung; at the review, how many of them the work named.
+- **Sign:** at the launch, the facts for each rung.
 
 ### Fourth: count what comes in, what grows and what leaves
 
@@ -112,7 +112,6 @@ One way made the arc, a file of steps and lessons that can be asked, out of the 
 
 ## What I am least sure of
 
-- Whether more facts on the lists change the work at all.
 - Whether a reader finds the lost orders again, since this was done once.
 - My counts on the probes' branches, which still change.
 

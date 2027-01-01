@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Puts the three reports on one subject on a page for the curator, word for word: the final one first, then the one on the arc alone, then the control
-# sample (SUBJECT/reports/final.md, workbench.md, control.md). The page is explorations/coordinator/pages/arc-reports-SUBJECT.html. page.py beside it
+# Puts the three reports on one subject on a page for the curator, word for word: the one on the arc alone first, then the control sample, and the
+# final one, the synthesis, last (SUBJECT/reports/workbench.md, control.md, final.md). The page is explorations/coordinator/pages/arc-reports-SUBJECT.html. page.py beside it
 # makes the page of the arcs themselves.
 #
 #   python3 reports.py SUBJECT      writes the page, and holds its words against the three files
@@ -17,9 +17,9 @@ TEXTS = {'long-context': dict(url='https://claude.ai/artifact/HtBEDqTwQw6qtm7cua
     made='From a fresh session that read your words first', eyebrow='Fortress revival &middot; 1 January 2027',
     search='Questions and answers on what a long conversation does to an AI coding assistant: what one project saw over five months, what counts show and cannot show, what the documentation says, and six proposals. A reader selects a section to have it read aloud and comments on it. One reading column. Also called context rot, a case study or a retrospective.')}
 PAGES = ROOT + '/explorations/coordinator/pages/'; LOOK = PAGES + 'skills-old-new/'; BLOB = 'https://github.com/palimondo/fortress/blob/main/'
-REPORTS = [('final', 'The final report', 'out of the arc and the control sample together'),
-           ('workbench', 'The report on the arc', 'out of the talk, by the workbench alone'),
-           ('control', 'The control sample', 'out of the index and the reports on file alone')]
+REPORTS = [('workbench', 'The report on the arc', 'out of the talk, by the workbench alone'),      # the curator's order: each way first, and the synthesis last
+           ('control', 'The control sample', 'out of the index and the reports on file alone'),
+           ('final', 'The final report', 'the synthesis, out of the arc and the control sample together')]
 CSS = '''.src::after { content: attr(data-t); font-family: var(--mono); font-size: .7em; color: var(--muted); overflow-wrap: anywhere; }
 a.src { text-decoration: none; }
 a.src::after { color: var(--accent); }
@@ -96,7 +96,7 @@ def main():
     css = open(LOOK + 'house.css', encoding='utf-8').read().strip() + '\n' + CSS; js = open(LOOK + 'buttons.js', encoding='utf-8').read()
     name = (subject.upper() if subject == 'facts' else subject.replace('-', ' ')) + ': three reports'
     look = single or dict(title=name, eyebrow='Fortress revival &middot; the workbench &middot; 1 January 2027', search='Three reports on how one project collects and keeps what it has found out about its code, and where that leaks: one from its conversations, one from its files, and a final one out of both. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.')
-    first = '' if single else '\n<p class="standfirst">Two ways to the same questions, each without the other, and the final report out of both. The final one comes first.</p>'
+    first = '' if single else '\n<p class="standfirst">Two ways to the same questions, each without the other: first the talk, then the record. The synthesis of both comes last.</p>'
     page = '''<title>%s</title>
 <meta name="claude:search" content="%s">
 <meta name="claude:viewport-fit-sides" content="cover">

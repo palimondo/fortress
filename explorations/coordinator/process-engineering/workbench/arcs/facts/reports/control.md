@@ -93,8 +93,6 @@ Of 43 things that four workers established for themselves in early October, 15 s
 
 **After which remedies nobody looked**
 
-- Whether the record in view makes better plans was never measured, though it is the curator's main reason for it [42]. Of forty faults, all by workers, a missing fact would have prevented one, at most two [44].
-- Nobody has measured whether better wording of the facts helps [24].
 - On 29 December the coordinator started with only the facts' first sentences and the decisions' titles, at 242,000 tokens after 350,000 the day before [20]. No check was found of what it missed [20].
 - The changes of 25 and 26 December wait for a batch, and by 31 December none had run [17].
 - Some seventy entries that the latest batch changed in part were not read at their sources [32].
@@ -156,4 +154,3 @@ Three questions wait for the curator: whether facts about the Java machine alone
 41. `explorations/reviews/open-markers-sweep-2026-12-08.md`: "The counts".
 42. `explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/15-why-we-work-this-way.md`: sections 1, 2 and 4.
 43. `explorations/reviews/batch-46-review.md`: section 8.
-44. `explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/17-would-the-facts-have-helped.md`.

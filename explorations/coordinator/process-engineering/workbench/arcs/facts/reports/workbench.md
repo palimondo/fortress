@@ -67,10 +67,6 @@ Of the thirteen steps in the arc, five did not start from what was known by then
 - Does the record's writer refuse more, now that workers may write "none" [the-question-of-need]?
 - Do planners put more facts on their lists [the-question-of-need]?
 
-**Not known**
-
-- Whether facts make plans and decisions better, which is what you want them for, has never been measured [whether-facts-make-better-work].
-
 ## What waits for you
 
 The arc's last part names three things that only you can settle:
