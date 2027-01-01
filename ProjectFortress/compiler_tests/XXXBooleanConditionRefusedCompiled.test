@@ -1,0 +1,3 @@
+tests=BooleanConditionRefusedCompiled
+compile
+compile_err_WImatches=(?=.*its where clause requires NOT r, which nothing here states\\.)(?=.*its where clause requires NOT true\\.)(?=.*its where clause requires true AND false\\.)(?=.*Off\\[\\\\true\\\\\\] does not meet the where clause of Off: NOT true\\.).*

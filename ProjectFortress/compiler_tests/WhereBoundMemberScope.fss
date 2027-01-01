@@ -23,6 +23,12 @@ object Bits[\nat b\](n: ZZ32) extends Sized[\String\]
   low(): Bits[\b-1\] where { b > 0 } = Bits[\b-1\](n - 1)
   states(): String where { b > 0 } = size() || " " || low().n
 end
+object Flags[\bool p, bool q\]() extends Sized[\String\]
+  size(): String where { NOT p } = "flags"
+  states(): String where { NOT p } = size()
+  both(): String where { p AND q } = "both"
+  states(n: ZZ32): String where { p AND q } = both()
+end
 object Plain[\E\](e: E) extends Sized[\E\]
   without(): String = size()
 end
@@ -32,6 +38,7 @@ run(): () = do
   assert(b.states(), "bag word, of 1", "a member that states the condition")
   assert(b.other(), "of 2", "an overload without a clause, in a member without one")
   assert(Bits[\1\](7).states(), "bits 6", "a size condition")
+  assert(Flags[\false, true\]().states() || " " || Flags[\true, true\]().states(1), "flags both", "boolean conditions")
   assert(Plain[\String\]("").without(), "sized", "an inherited method")
   println("PASS")
 end

@@ -1,0 +1,57 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+index 8cd4914d8a..a6816fccf7 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+@@ -561,13 +561,20 @@ public final class ClassPlan {
+         View v = views.get(name);
+         if (v == null) {
+             List<WhereConstraint> under = has.conditionsTo(m.owner.getName());
+-            views.put(name, v = under.isEmpty() ? plain : new View(where(under)));
++            views.put(name, v = under.isEmpty() ? plain : new View(where(under, analyzer)));
+         }
+         return v;
+     }
+ 
+-    private TypeAnalyzer where(List<WhereConstraint> conditions) {
+-        return analyzer.extendJ(Collections.<StaticParam>emptyList(),
++    /** What is known besides v where both a and b are there: the conditions that their where clauses state (Members.conditionsStatedBy). */
++    private View both(Member a, Member b, View v) {
++        List<WhereConstraint> stated = new ArrayList<WhereConstraint>(has.conditionsStatedBy(a.declaration));
++        stated.addAll(has.conditionsStatedBy(b.declaration));
++        return stated.isEmpty() ? v : new View(where(stated, v.analyzer));
++    }
++
++    private TypeAnalyzer where(List<WhereConstraint> conditions, TypeAnalyzer in) {
++        return in.extendJ(Collections.<StaticParam>emptyList(),
+             Option.some(NodeFactory.makeWhereClause(NodeUtil.getSpan(type), Collections.<WhereBinding>emptyList(), conditions)));
+     }
+ 
+@@ -670,10 +677,12 @@ public final class ClassPlan {
+      * (replacesAtSome), or o is the more specific one, or of two of which one has a varargs
+      * parameter the one that a dispatch tries first (OverloadingOracle.before).  At parameter
+      * types that are equal place by place, a declaration below top does so too whose bounds leave
+-     * out some of top's static arguments: one that takes them all replaces top.
++     * out some of top's static arguments: one that takes them all replaces top.  The two are
++     * compared where both are there: the dispatch tests o's where clause.
+      */
+-    private boolean moreSpecific(Member o, Member top, View v) {
++    private boolean moreSpecific(Member o, Member top, View slot) {
+         if (replacesAtSome(o, top) || replacesAtSome(top, o)) return replacesAtSome(o, top);
++        View v = both(o, top, slot);
+         return (o.varargs == null && top.varargs == null ? v.takesMore(top, o) : v.before(o, top)) ||
+             v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
+index 0776f99ca2..27a0eda93f 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Members.scala
+@@ -140,6 +140,9 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
+         case _ => None }
+       case _ => None }
+ 
++  /** The conditions, at tt, that d's where clause states on the static parameters of the type that declares it. */
++  def conditionsStatedBy(d: Declaration): JavaList[WhereConstraint] = toJavaList(constraints(conditionsOf(d)))
++
+   /** The conditions under which tt extends the type named n, of the ways that lead there the one with the fewest. */
+   def conditionsTo(n: Id): JavaList[WhereConstraint] =
+     toJavaList(paths.get(keyOf(n)).toList.flatMap(ps => constraints(ps.minBy(p => (p.size, p.toList.sorted.toString)))))

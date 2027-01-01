@@ -1,0 +1,49 @@
+(* A type assumption at a type whose member has a clause: a size condition, a scope that states the clause, a function, an entry's clause, an overload that is there only under the clause, and types that decide the clause. *)
+component AsifMore
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Sized[\T\]
+  size(): String = "sized"
+  pick(a: Shows): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  size(): String where { T extends Shows } = "bag"
+  pick(a: Word): String where { T extends Shows } = "bag"
+end
+trait Bits[\nat n\] extends Sized[\Plain\]
+  size(): String where { n > 0 } = "bits"
+end
+trait Lst[\T\] extends { Sized[\T\], Bag[\T\] where { T extends Shows } } end
+object B[\nat n\]() extends Bits[\n\]
+  size(): String = (self asif Bits[\n\]).size()
+end
+object Stated[\T\](x: T) extends Bag[\T\]
+  size(): String where { T extends Shows } = "stated, " || (self asif Bag[\T\]).size()
+end
+object L[\T\](x: T) extends Lst[\T\]
+  size(): String = (self asif Lst[\T\]).size()
+end
+object Of extends Bag[\Word\]
+  size(): String = "of, " || (self asif Bag[\Word\]).size()
+end
+object OfPlain extends Bag[\Plain\]
+  size(): String = "of, " || (self asif Bag[\Plain\]).size()
+end
+over[\T\](b: Bag[\T\], a: Shows): String = (b asif Bag[\T\]).pick(a asif Shows)
+overWord[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).pick(Word asif Word)
+within[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).size()
+run(): () = do
+  println("bits " || B[\1\]().size() || " " || B[\0\]().size())
+  println("stated " || Stated[\Word\](Word).size() || " " || Stated[\Plain\](Plain).size())
+  println("within " || within(Of) || " " || within(OfPlain))
+  println("over " || over(Of, Word) || " " || over(OfPlain, Word) || ", " || overWord(Of) || " " || overWord(OfPlain))
+  println("entry " || L[\Word\](Word).size() || " " || L[\Plain\](Plain).size())
+  println(Of.size() || " " || OfPlain.size())
+end
+end

@@ -484,6 +484,21 @@ object Signature {
     case _ => List(new UnreadCondition(c))
   }
 
+  /**
+   * The arrow at a receiver that has the declaration: without the bounds that its condition asks
+   * of its trait's static parameters, which the receiver's static arguments meet.
+   */
+  def atReceiver(arrow: ArrowType): ArrowType =
+    if (arrow.getInfo.getWhereClause.isNone) arrow
+    else {
+      val s = of(arrow)
+      if (s.ofTrait.forall(s.asked(_).isEmpty)) arrow
+      else {
+        val SArrowType(STypeInfo(span, paren, _, where), dom, range, effect, io, method) = arrow
+        SArrowType(STypeInfo(span, paren, s.staticParams, where), dom, range, effect, io, method)
+      }
+    }
+
   private def boundsOf(p: StaticParam, constraints: List[WhereConstraint]): List[BaseType] = constraints.collect {
     case SWhereExtends(_, n, supers) if n.getText == p.getName.getText => supers }.flatten
 

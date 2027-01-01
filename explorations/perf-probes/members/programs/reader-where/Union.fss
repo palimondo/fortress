@@ -1,0 +1,39 @@
+(* A member with a clause at a union, an intersection, a type variable of two bounds and self of a closed trait. *)
+component Union
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Nord extends Shows
+  show(): String = "nord"
+end
+object Plain end
+trait Tr[\T\]
+  tell(t: T): String where { T extends Shows } = t.show()
+  name(): String = "tr"
+end
+object Aa extends Tr[\Word\] end
+object Bb extends Tr[\Word\]
+end
+trait Closed[\T\] comprises { Cx[\T\] }
+  viaSelf(t: T): String where { T extends Shows } = self.only(t) || only2(self, t)
+  only(t: T): String where { T extends Shows }
+  only2(self, t: T): String where { T extends Shows }
+end
+object Cx[\T\]() extends Closed[\T\]
+  only(t: T): String where { T extends Shows } = "only " || t.show()
+  only2(self, t: T): String where { T extends Shows } = "only2 " || t.show()
+end
+two[\X extends { Tr[\Word\], Object }\](x: X): String = x.tell(Word)
+gen[\S extends Shows, X extends Tr[\S\]\](x: X, s: S): String = x.tell(s)
+run(): () = do
+  b: Boolean = 1 = 1
+  u = if b then Aa else Bb end
+  println(u.tell(Word))
+  println(two(Aa) || gen(Bb, Word))
+  println(Cx[\Nord\]().viaSelf(Nord))
+end
+end

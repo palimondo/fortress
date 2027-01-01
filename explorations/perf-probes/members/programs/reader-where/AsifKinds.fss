@@ -1,0 +1,45 @@
+(* A type assumption at a type whose member has a clause: at each kind of member, in an object that does not state the clause. Each line: at an instance where the clause holds, then at one where it does not. *)
+component AsifKinds
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Sized[\T\]
+  getter tag(): String = "sized"
+  size(): String = "sized"
+  told(self): String = "sized"
+  opr |self|: String = "sized"
+  opr OPLUS(self, other: Any): String = "sized"
+  pick(a: Any): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  getter tag(): String where { T extends Shows } = "bag"
+  size(): String where { T extends Shows } = "bag"
+  told(self): String where { T extends Shows } = "bag"
+  opr |self|: String where { T extends Shows } = "bag"
+  opr OPLUS(self, other: Any): String where { T extends Shows } = "bag"
+  pick(a: Any): String where { T extends Shows } = "bag"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  getter tag(): String = (self asif Bag[\T\]).tag
+  size(): String = (self asif Bag[\T\]).size()
+  told(self): String = told(self asif Bag[\T\])
+  opr |self|: String = |(self asif Bag[\T\])|
+  opr OPLUS(self, other: Any): String = (self asif Bag[\T\]) OPLUS (other asif Any)
+  pick(a: Any): String = (self asif Bag[\T\]).pick(a)
+end
+run(): () = do
+  w = Mine[\Word\](Word)
+  p = Mine[\Plain\](Plain)
+  println("tag " || w.tag || " " || p.tag)
+  println("size " || w.size() || " " || p.size())
+  println("told " || told(w) || " " || told(p))
+  println("opr || " || |w| || " " || |p|)
+  println("opr OPLUS " || (w OPLUS 1) || " " || (p OPLUS 1))
+  println("pick " || w.pick(1) || " " || p.pick(1))
+end
+end

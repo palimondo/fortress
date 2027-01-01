@@ -6464,9 +6464,9 @@ array index.  For example:
 \item[Affected sections] \secref{where-clauses}; the rule \emph{IntExpr} of
 the grammar in \appref{concrete-syntax}.
 \item[Change] A paragraph and a box are added to \secref{where-clauses}.
-The paragraph calls the arithmetic constraints of a \KWD{where} clause its
-size conditions, and says that each is a boolean static expression,
-decided at each instance and computed exactly; that a call, a use of a
+The paragraph calls the arithmetic and the boolean constraints of a
+\KWD{where} clause its size conditions, and says that each is a boolean
+static expression, decided at each instance and computed exactly; that a call, a use of a
 type and a coercion at which a size condition is false, or not computed
 where its sizes are numerals, are static errors, a coercion not applying;
 that at a call or a coercion a condition that names a static parameter of
@@ -6489,9 +6489,9 @@ decision of 18~December 2026, of the curator of the revival, to build the
 first step of the revival's design of size conditions: each condition
 computed exactly wherever its sizes are numerals, by one evaluator that the
 compiled type checker and the interpreter share.
-The text lists arithmetic constraints among the forms of a \KWD{where}
-clause, and the chapter on binary words bounds its words' sizes with them
-(\chapref{lib:binary}), but it says neither when a condition is decided
+The text lists arithmetic constraints and boolean constraints among the
+forms of a \KWD{where} clause, and the chapter on binary words bounds its
+words' sizes with arithmetic ones (\chapref{lib:binary}), but it says neither when a condition is decided
 nor what follows where one is false.
 A condition is a static expression, and static expressions are built from
 literals, operators and static parameters (\secref{constant-values}), so it

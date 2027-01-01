@@ -1,0 +1,36 @@
+(* Conditions that name the type itself. *)
+component SelfNamed
+export Executable
+trait Ord[\T extends Ord[\T\]\]
+  lt(o: T): Boolean
+end
+object Num(v: ZZ32) extends Ord[\Num\]
+  lt(o: Num): Boolean = v < o.v
+end
+object Plain end
+trait Tree[\T\]
+  leaf(): T
+  isDeep(): Boolean where { T extends Tree[\T\] } = true
+  self1(): String where { T extends Ord[\T\] } = if leaf().lt(leaf()) then "lt" else "ge" end
+end
+object Nest extends Tree[\Nest\]
+  leaf(): Nest = Nest
+end
+object Lst[\E\](a: E) extends { Tree[\E\], Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
+  leaf(): E = a
+  lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
+  ordered(): Boolean where { E extends Ord[\E\] } = self.lt(self)
+  viaSort(): Boolean where { E extends Ord[\E\] } = less[\Lst[\E\]\](self, self)
+end
+less[\T extends Ord[\T\]\](x: T, y: T): Boolean = x.lt(y)
+run(): () = do
+  println(Nest.isDeep())
+  l = Lst[\Num\](Num(1))
+  println(l.self1())
+  println(l.ordered())
+  println(l.viaSort())
+  m = Lst[\Lst[\Num\]\](l)
+  println(m.lt(m))
+  println(less(m, m))
+end
+end

@@ -1,0 +1,24 @@
+(* Two overloads that exclude each other where the where clause of one holds have the same parameter types at an instance where it does not; that instance has the other one alone (trait-parameters.tex, section "Where Clauses"). *)
+component XXXWhereBoundOverloadDuplicateCompiled
+export Executable
+
+object Plain end
+trait Shows excludes { Plain }
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Told[\T\](t: T)
+  told(a: Plain): String = "plain"
+  told(a: T): String where { T extends Shows } = a.show()
+end
+
+run(): () = do
+  assert(Told[\Word\](Word).told(Word) || " " || Told[\Word\](Word).told(Plain), "word plain", "where the clause holds")
+  println("REACHED")
+  assert(Told[\Plain\](Plain).told(Plain), "plain", "where it does not")
+  println("PASS")
+end
+
+end

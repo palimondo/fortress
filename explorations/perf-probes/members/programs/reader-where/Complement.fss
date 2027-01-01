@@ -1,0 +1,12 @@
+(* Two members of one signature under conditions that exclude each other. *)
+component Complement
+export Executable
+object Bits[\nat b\]()
+  size(): String where { b > 0 } = "some"
+  size(): String where { b = 0 } = "none"
+end
+run(): () = do
+  println(Bits[\1\]().size())
+  println(Bits[\0\]().size())
+end
+end

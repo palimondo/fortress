@@ -1,0 +1,23 @@
+(* A type assumption on an argument: of a function whose overload is there only under its clause, of an object's method that has a clause and is called on another receiver, and of a method whose overloads the assumed type decides. *)
+component AsifArg
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Sized[\T\] end
+trait Bag[\T\] extends Sized[\T\] end
+object B[\T\](x: T) extends Bag[\T\] end
+f(b: Any): String = "any"
+f[\T\](b: Bag[\T\]): String where { T extends Shows } = "bag"
+callF[\T\](b: Bag[\T\]): String = f(b asif Bag[\T\])
+trait Taker[\T\]
+  take(b: Any): String = "any"
+  take(b: Bag[\T\]): String where { T extends Shows } = "bag"
+end
+object Tk[\T\]() extends Taker[\T\] end
+callT[\T\](t: Taker[\T\], b: Bag[\T\]): String = t.take(b asif Bag[\T\])
+run(): () = do
+  println("function " || callF(B[\Word\](Word)) || " " || callF(B[\Plain\](Plain)))
+  println("method " || callT(Tk[\Word\](), B[\Word\](Word)) || " " || callT(Tk[\Plain\](), B[\Plain\](Plain)))
+end
+end

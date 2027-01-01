@@ -1,0 +1,21 @@
+(* A call of an overloaded function with every argument at a type assumption, in a scope that does not decide the where clause of the more specific declaration: it runs that declaration at an instance where the clause holds, and the other one elsewhere (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component XXXAsIfFunctionClauseCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Bag[\T\] end
+object B[\T\](x: T) extends Bag[\T\] end
+f(b: Any): String = "any"
+f[\T\](b: Bag[\T\]): String where { T extends Shown } = "bag"
+called[\T\](b: Bag[\T\]): String = f(b asif Bag[\T\])
+
+run(): () = do
+  println("REACHED")
+  assert(called(B[\Plain\](Plain)), "any", "where the clause does not hold")
+  assert(called(B[\Word\](Word)), "bag", "where it holds")
+  println("PASS")
+end
+
+end

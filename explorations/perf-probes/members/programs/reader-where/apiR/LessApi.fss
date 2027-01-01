@@ -1,0 +1,13 @@
+(* A component whose members' clauses are not those of the api. *)
+component LessApi
+export LessApi
+trait Shows end
+object Bag[\V\](v: V)
+  getter mark(): String where { V extends Shows } = "d"
+  noClause(): String where { V extends Shows } = "a"
+  other(): String where { V extends Shows } = "b"
+  more(): String = "c"
+  fun(self): String where { V extends Shows } = "e"
+  num(): String = "f"
+end
+end

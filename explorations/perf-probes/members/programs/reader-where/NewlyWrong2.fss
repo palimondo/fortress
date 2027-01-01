@@ -1,0 +1,23 @@
+(* Two overloads of which one is more specific only under its clause: valid only since the clause is read. At Any the clause fails, and pick(a: Shape) is the only one. *)
+component NewlyWrong2
+export Executable
+trait Shape end
+object Sq extends Shape end
+object Holder[\T\](x: T)
+  pick(a: Shape): String = "shape"
+  pick(a: T): String where { T extends Shape } = "its own"
+  how(self, a: Shape): String = "shape"
+  how(self, a: T): String where { T extends Shape } = "its own"
+end
+trait Tr[\T\]
+  told(a: Shape): String = "shape"
+  told(a: T): String where { T extends Shape } = "its own"
+end
+object Ob[\U\]() extends Tr[\U\] end
+object Fixed extends Tr[\Any\] end
+run(): () = do
+  println(Holder[\Sq\](Sq).pick(Sq) || ", " || how(Holder[\Sq\](Sq), Sq) || ", " || Ob[\Sq\]().told(Sq))
+  println("fails:")
+  println(Holder[\Any\](1).pick(Sq) || ", " || how(Holder[\Any\](1), Sq) || ", " || Ob[\Any\]().told(Sq) || ", " || Fixed.told(Sq))
+end
+end

@@ -1,0 +1,17 @@
+(* override over a member that is there only under a narrower condition: at the other instances it overrides nothing. *)
+component OverrideModR
+export Executable
+trait A end
+trait B end
+object Aa extends A end
+trait Base[\T\]
+  cond(x: ZZ32): String where { T extends A } = "base"
+end
+object Bag[\V\](v: V) extends Base[\V\]
+  override cond(x: Any): String = "bag"
+end
+object Bog[\V\](v: V) extends Base[\V\]
+  override cond(x: Any): String where { V extends B } = "bag"
+end
+run(): () = println(Bag[\Aa\](Aa).cond(1))
+end

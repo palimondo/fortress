@@ -1,0 +1,5 @@
+# The class of an instance gets both methods, also the one whose where clause fails there, under one name and descriptor; the expected failure turns red when it gets the other alone.
+tests=XXXWhereBoundOverloadDuplicateCompiled
+run
+run_out_contains=REACHED
+run_err_contains=Duplicate method name

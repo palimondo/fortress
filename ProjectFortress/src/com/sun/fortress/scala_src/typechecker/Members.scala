@@ -278,6 +278,14 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     reading(if (condition.isEmpty) Set()
             else condition.collect { case (text, c) if holds(c.at(args), use) => text }.toSet)
 
+  /* The readings of the name under conditions that hold at no such use for all that is known there,
+   * since each names a static parameter in scope; each reading with these conditions. */
+  private def beside(args: StaticTypeReplacer, use: TypeAnalyzer, name: IdOrOp): List[(Reading, String)] = {
+    val here = at(args, use).conditions
+    def open(text: String) = !condition(text).at(args).mentioned.isEmpty
+    readingsOf(name).map(_.conditions -- here).filter(cs => !cs.isEmpty && cs.forall(open(_))).
+      map(cs => (reading(here ++ cs), cs.toList.map(condition(_).at(args).toString).sorted.mkString(" and "))) }
+
   /** The methods that the bodies of tt's members can name, apart from a condition: its dotted ones,
    *  and the dotted methods, getters and setters that it inherits. */
   def inScope: List[Method] = nameable(providedIn(reading(Set())))
@@ -398,13 +406,17 @@ object Members {
     of(t.getName, analyzer.traits).toList.flatMap { m =>
       val args = argsOf(t, m)
       val reading = m.at(args, analyzer)
-      // an operator parameter's name is the operator that t passes for it
-      val names = if (t.getArgs.stream.anyMatch(_.isInstanceOf[OpArg])) m.names.filter(n => args.replaceIn(n) == name) else List(name)
-      val found = names.toList.flatMap(n => which(reading.named(n)))
-      if (t.getArgs.isEmpty) found
-      else found.map { case (f, r, owner) =>
-        (f, if (r eq noArgs) args else new StaticTypeReplacer(r, args), args.replaceIn(owner).asInstanceOf[TraitType]) }
-    }
+      namesOf(t, m, args, name).flatMap(n => which(reading.named(n))).map(atArgs(t, args, _)) }
+
+  /* The names in m, the members of t, that t's static arguments args make the name: an operator
+   * parameter's is the operator that t passes for it. */
+  private def namesOf(t: TraitType, m: Members, args: StaticTypeReplacer, name: IdOrOp): List[IdOrOp] =
+    if (t.getArgs.stream.anyMatch(_.isInstanceOf[OpArg])) m.names.filter(n => args.replaceIn(n) == name).toList else List(name)
+
+  private def atArgs(t: TraitType, args: StaticTypeReplacer, d: Declaration): Declaration =
+    if (t.getArgs.isEmpty) d
+    else d match { case (f, r, owner) =>
+      (f, if (r eq noArgs) args else new StaticTypeReplacer(r, args), args.replaceIn(owner).asInstanceOf[TraitType]) }
 
   /** The declarations of the name that the type t provides. */
   def provided(t: TraitType, name: IdOrOp, analyzer: TypeAnalyzer): List[Declaration] = at(t, name, analyzer, _.provided)
@@ -415,6 +427,31 @@ object Members {
   /** Of these the ones that a call can run (Named.running). */
   def running(t: TraitType, name: IdOrOp, analyzer: TypeAnalyzer): JavaList[Declaration] =
     toJavaList(at(t, name, analyzer, _.running))
+
+  /**
+   * The declarations that a call can run besides those of running, where conditions hold that name
+   * static parameters in scope at this use, which analyzer does not know to hold; each with the
+   * fewest such conditions that bring it.
+   */
+  def undecided(t: TraitType, name: IdOrOp, analyzer: TypeAnalyzer): JavaList[(Declaration, String)] = {
+    val decided = at(t, name, analyzer, _.running).map(_._1)
+    toJavaList(of(t.getName, analyzer.traits).toList.flatMap { m =>
+      val args = argsOf(t, m)
+      for (n <- namesOf(t, m, args, name) ; (r, under) <- m.beside(args, analyzer, n) ; d <- r.named(n).running ; if !decided.exists(_ eq d._1))
+        yield (atArgs(t, args, d), under)
+    }.distinctBy(_._1._1))
+  }
+
+  /**
+   * Whether a call at the type t can run more than one declaration of the name with self at the
+   * place selfIndex, for all that analyzer knows or if such conditions hold (undecided).
+   */
+  def overloaded(t: TraitType, name: IdOrOp, selfIndex: Int, analyzer: TypeAnalyzer): Boolean = {
+    def several(ds: List[Declaration]) = ds.count(d => selfAt(d._1) == selfIndex) > 1
+    several(at(t, name, analyzer, _.running)) || of(t.getName, analyzer.traits).exists { m =>
+      val args = argsOf(t, m)
+      namesOf(t, m, args, name).exists(n => m.beside(args, analyzer, n).exists { case (r, _) => several(r.named(n).running) }) }
+  }
 
   /**
    * The dotted methods, getters and setters of the name that a value of type t has, each at the

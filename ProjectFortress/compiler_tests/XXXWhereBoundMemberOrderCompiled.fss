@@ -1,0 +1,55 @@
+(* Of two overloads of a type, one more specific than the other only where its where clause holds: a call runs it where the clause holds and the arguments fit it, whatever type the caller knows of the receiver and of the argument, and the other one elsewhere (trait-parameters.tex, section "Where Clauses"; overloading.tex, section "Overloading Resolution"). *)
+component XXXWhereBoundMemberOrderCompiled
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+(* Both in one trait. *)
+trait Holder[\T\]
+  pick(a: Shape): String = "shape"
+  pick(a: T): String where { T extends Shape } = "own"
+  how(self, a: Shape): String = "shape"
+  how(self, a: T): String where { T extends Shape } = "own"
+end
+object H[\T\](t: T) extends Holder[\T\] end
+
+(* One inherited, by an object and by a trait. *)
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+end
+trait Mid[\V\] extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+object LeafRing extends Mid[\Ring\] end
+
+holder[\U\](h: Holder[\U\], s: Shape): String = h.pick(s) || " " || how(h, s)
+bag[\U\](h: Bag[\U\], s: Shape): String = h.kind(s)
+mid[\U\](h: Mid[\U\], s: Shape): String = h.kind(s)
+base(h: Base, s: Shape): String = h.kind(s)
+
+run(): () = do
+  println("REACHED")
+  ring: Shape = Ring
+  sq: Shape = Sq
+  assert(holder(H[\Ring\](Ring), ring), "own own", "both in one trait, where the clause holds")
+  assert(holder(H[\Ring\](Ring), sq), "shape shape", "and with another argument")
+  assert(holder(H[\Plain\](Plain), ring), "shape shape", "and where it does not hold")
+  b = Bag[\Ring\](Ring)
+  assert(bag(b, ring) || " " || base(b, ring) || " " || b.kind(ring), "own own own", "an object's own, where the clause holds")
+  assert(bag(b, sq) || " " || base(b, sq) || " " || b.kind(sq), "base base base", "and with another argument")
+  c = Bag[\Plain\](Plain)
+  assert(bag(c, ring) || " " || base(c, ring) || " " || c.kind(ring), "base base base", "and where it does not hold")
+  assert(mid(Leaf[\Ring\](Ring), ring) || " " || base(LeafRing, ring) || " " || LeafRing.kind(ring), "own own own", "a trait's, where the clause holds")
+  assert(mid(Leaf[\Ring\](Ring), sq) || " " || base(LeafRing, sq) || " " || LeafRing.kind(sq), "base base base", "and with another argument")
+  assert(mid(Leaf[\Plain\](Plain), ring), "base", "and where it does not hold")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,14 @@
+(* The boolean operators of a condition, each at an instance where it holds. *)
+component BoolsI
+export Executable
+object O[\bool b, bool c\]()
+  implies(): String where { b -> c } = "implies"
+  either(): String where { b OR NOT c } = "or"
+  same(): String where { b = c } = "equal"
+end
+run(): () = do
+  println(O[\true, true\]().either())
+  println(O[\true, true\]().same())
+  println(O[\true, true\]().implies())
+end
+end

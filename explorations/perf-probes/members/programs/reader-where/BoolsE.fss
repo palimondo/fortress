@@ -1,0 +1,20 @@
+(* A boolean condition of a trait's member, at the static arguments that an extends clause and a type assumption write. *)
+component BoolsE
+export Executable
+trait P size(): String = "p" end
+trait Q[\bool p\] extends P
+  size(): String where { NOT p } = "q"
+  only(): String where { NOT p } = "only"
+end
+object O1 extends Q[\false\]
+  mine(): String = (self asif Q[\false\]).size()
+end
+object O2 extends Q[\true\]
+  mine(): String = (self asif Q[\true\]).size()
+end
+run(): () = do
+  println(O1.size() || " " || O1.only() || " " || O1.mine())
+  println(O2.mine())
+  println(O2.size())
+end
+end

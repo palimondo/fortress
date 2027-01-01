@@ -1,0 +1,37 @@
+(* 10 overloads of one name, each under a condition of its own: the time of the checks. *)
+component Many10
+export Executable
+trait A0 end
+object P0 extends A0 end
+trait A1 end
+object P1 extends A1 end
+trait A2 end
+object P2 extends A2 end
+trait A3 end
+object P3 extends A3 end
+trait A4 end
+object P4 extends A4 end
+trait A5 end
+object P5 extends A5 end
+trait A6 end
+object P6 extends A6 end
+trait A7 end
+object P7 extends A7 end
+trait A8 end
+object P8 extends A8 end
+trait A9 end
+object P9 extends A9 end
+object Hold[\T\](t: T)
+  f(x: P0): ZZ32 where { T extends A0 } = 0
+  f(x: P1): ZZ32 where { T extends A1 } = 1
+  f(x: P2): ZZ32 where { T extends A2 } = 2
+  f(x: P3): ZZ32 where { T extends A3 } = 3
+  f(x: P4): ZZ32 where { T extends A4 } = 4
+  f(x: P5): ZZ32 where { T extends A5 } = 5
+  f(x: P6): ZZ32 where { T extends A6 } = 6
+  f(x: P7): ZZ32 where { T extends A7 } = 7
+  f(x: P8): ZZ32 where { T extends A8 } = 8
+  f(x: P9): ZZ32 where { T extends A9 } = 9
+end
+run(): () = println(Hold[\P1\](P1).f(P1))
+end

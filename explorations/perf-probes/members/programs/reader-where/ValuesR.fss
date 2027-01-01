@@ -1,0 +1,20 @@
+(* The same at a type that breaks the clause, and at a variable without a bound. *)
+component ValuesR
+export Executable
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+end
+app[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+inGen[\U\](h: Holder[\U\]): String = app(told, h)
+run(): () = do
+  h = Holder[\Plain\](Plain)
+  f: Holder[\Plain\] -> String = told
+  println(f(h))
+  println(app(told, h))
+  println(inGen(h))
+end
+end

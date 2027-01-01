@@ -1,0 +1,36 @@
+(* A member with a clause among overloads, called where the caller does not know whether the clause holds: it runs at each instance where it does. *)
+component OvlVia
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+object Holder[\T\](x: T)
+  pick(a: Any): String = "any"
+  pick(a: T): String where { T extends Shows } = "its own"
+  how(self, a: Any): String = "any"
+  how(self, a: T): String where { T extends Shows } = "its own"
+  viaBare(a: T): String = pick(a)
+  viaSelf(a: T): String = self.pick(a)
+  viaFm(a: T): String = how(self, a)
+end
+byGen[\U\](h: Holder[\U\], u: U): String = h.pick(u) || ", " || how(h, u)
+run(): () = do
+  w = Holder[\Word\](Word)
+  p = Holder[\Plain\](Plain)
+  println("bare " || w.viaBare(Word))
+  println("self " || w.viaSelf(Word))
+  println("fm " || w.viaFm(Word))
+  println("gen " || byGen(w, Word))
+  println("direct " || w.pick(Word) || ", " || how(w, Word))
+  println("fails:")
+  println("bare " || p.viaBare(Plain))
+  println("self " || p.viaSelf(Plain))
+  println("fm " || p.viaFm(Plain))
+  println("gen " || byGen(p, Plain))
+  println("direct " || p.pick(Plain) || ", " || how(p, Plain))
+end
+end

@@ -1,0 +1,27 @@
+(* A narrower return type that is one only under the clause: where the clause fails the inherited method is there, with its type. *)
+component RetDot
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Nord extends Shows
+  show(): String = "nord"
+end
+object Plain end
+trait Base
+  item(): Shows = Nord
+end
+object Bag[\T\](t: T) extends Base
+  item(): T where { T extends Shows } = t
+end
+gen[\T\](b: Bag[\T\]): String = b.item().show()
+asBase(b: Base): String = b.item().show()
+run(): () = do
+  println(gen(Bag[\Word\](Word)) || " " || asBase(Bag[\Word\](Word)))
+  println(gen(Bag[\Plain\](Plain)))
+  println(asBase(Bag[\Plain\](Plain)))
+end
+end

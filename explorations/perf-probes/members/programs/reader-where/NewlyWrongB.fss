@@ -1,0 +1,28 @@
+(* NewlyWrong6 with the bound at the type, and no clause: what the same calls run there. *)
+component NewlyWrongB
+export Executable
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V extends Shape\](v: V) extends Base
+  kind(a: V): String = "own"
+end
+trait Mid[\V extends Shape\] extends Base
+  kind(a: V): String = "own"
+end
+object Leaf[\V extends Shape\](v: V) extends Mid[\V\] end
+object LeafRing extends Mid[\Ring\] end
+mid[\U extends Shape\](h: Mid[\U\], s: Shape): String = h.kind(s)
+base(h: Base, s: Shape): String = h.kind(s)
+bound[\U extends Shape\](h: Bag[\U\], s: Shape): String = h.kind(s)
+run(): () = do
+  r: Shape = Ring
+  s: Shape = Sq
+  b = Bag[\Ring\](Ring)
+  println(b.kind(r) || " " || bound(b, r) || " " || base(b, r) || " " || mid(Leaf[\Ring\](Ring), r) || " " || base(LeafRing, r) || " " || LeafRing.kind(r))
+  println(b.kind(s) || " " || bound(b, s) || " " || base(b, s) || " " || mid(Leaf[\Ring\](Ring), s) || " " || base(LeafRing, s) || " " || LeafRing.kind(s))
+end
+end

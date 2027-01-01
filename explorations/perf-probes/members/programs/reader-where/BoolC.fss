@@ -1,0 +1,15 @@
+(* A boolean condition of a function, called where it holds and through a function that states it, and of overloads. *)
+component BoolC
+export Executable
+object Flagged[\bool p, bool q\]()
+  plain(): String where { NOT p } = "plain"
+  pick(a: Any): String = "any"
+  pick(a: ZZ32): String where { p AND q } = "both"
+end
+f[\bool p\](): String where { NOT p } = "f"
+g[\bool p\](): String where { NOT p } = f[\p\]()
+run(): () = do
+  println(f[\false\]() || g[\false\]() || Flagged[\false, true\]().plain())
+  println(Flagged[\true, true\]().pick(1) || Flagged[\true, false\]().pick(1))
+end
+end

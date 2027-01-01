@@ -1,0 +1,25 @@
+(* The same condition where it fails: refused at the call, at the bare name and in a generic function. *)
+component ThroughR
+export Executable
+trait Shown
+  show(): String
+end
+object Plain end
+object Box[\E\](e: E) extends { Shown where { E extends Shown } }
+  show(): String where { E extends Shown } = "[" || e.show() || "]"
+end
+trait Teller[\T\]
+  item(): T
+  told(): String where { T extends Shown } = item().show()
+end
+trait Boxes[\U\] extends Teller[\Box[\U\]\]
+  bare(): String = told()
+end
+object Ob[\V\](v: V) extends Boxes[\V\]
+  item(): Box[\V\] = Box[\V\](v)
+end
+gen[\W\](o: Boxes[\W\]): String = o.told()
+run(): () = do
+  println(Ob[\Plain\](Plain).told())
+end
+end

@@ -1,0 +1,27 @@
+(* OvlVia with bodies that use the condition: at an instance where it fails the member cannot run. *)
+component OvlUse
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+object Holder[\T\](x: T)
+  pick(a: Any): String = "any"
+  pick(a: T): String where { T extends Shows } = a.show()
+end
+trait Tr[\T\]
+  told(a: Any): String = "any"
+  told(a: T): String where { T extends Shows } = a.show()
+end
+object Ob[\T\]() extends Tr[\T\] end
+run(): () = do
+  println(Holder[\Word\](Word).pick(Word))
+  println(Ob[\Word\]().told(Word))
+  println("fails:")
+  println(Holder[\Plain\](Plain).pick(Plain))
+  println(Ob[\Plain\]().told(Plain))
+end
+end

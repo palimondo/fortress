@@ -1,0 +1,29 @@
+(* Two overloads, one with a clause, whose parameter types are one at an instance where the clause fails. *)
+component DupAt
+export Executable
+object Str end
+trait Shows excludes { Str }
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Holder[\T\](x: T)
+  pick(a: Str): String = "Str"
+  pick(a: T): String where { T extends Shows } = a.show()
+end
+trait Tr[\T\]
+  told(a: Str): String = "Str"
+  told(a: T): String where { T extends Shows } = a.show()
+end
+object Ob extends Tr[\Str\] end
+object Og[\T\]() extends Tr[\T\] end
+run(): () = do
+  println(Holder[\Word\](Word).pick(Word))
+  println(Og[\Word\]().told(Word))
+  println("fails:")
+  println(Holder[\Str\](Str).pick(Str))
+  println(Og[\Str\]().told(Str))
+  println(Ob.told(Str))
+end
+end

@@ -1,0 +1,25 @@
+(* Overloads whose order or exclusion holds only under a clause, asked by a generic function and with an argument of a wide static type: functional methods, an operator, dotted methods. *)
+component NewlyWrong4
+export Executable
+trait Shape end
+object Ring extends Shape end
+object Str end
+trait Holder[\T\]
+  pick(a: Shape): String = "shape"
+  pick(a: T): String where { T extends Shape } = "own"
+  how(self, a: Shape): String = "shape"
+  how(self, a: T): String where { T extends Shape } = "own"
+  opr OPLUS(self, a: Shape): String = "shape"
+  opr OPLUS(self, a: T): String where { T extends Shape } = "own"
+end
+object H[\T\](t: T) extends Holder[\T\] end
+gen[\U\](h: Holder[\U\], s: Shape): String = h.pick(s) || " " || how(h, s) || " " || (h OPLUS s)
+run(): () = do
+  r: Shape = Ring
+  println(gen(H[\Ring\](Ring), r))
+  println(gen(H[\Object\](Str), r))
+  a = H[\Object\](Str)
+  println(a.pick(r) || " " || how(a, r) || " " || (a OPLUS r))
+  println(a.pick(Ring) || " " || how(a, Ring) || " " || (a OPLUS Ring))
+end
+end

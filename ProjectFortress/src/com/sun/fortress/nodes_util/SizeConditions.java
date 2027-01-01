@@ -15,7 +15,8 @@ import edu.rice.cs.plt.tuple.Option;
  * boolean constraints, decided at sizes that are numerals. A condition is a
  * boolean static expression (constant.tex, section "Static Expressions"),
  * computed exactly, each operation as a size is (Naming.sizeOp). Both the
- * checker and walk decide conditions here, from the names that they bind.
+ * checker and walk decide conditions here, from the names that they bind:
+ * a nat or int parameter to its size, a bool one to valueOf its boolean.
  */
 public final class SizeConditions {
 
@@ -48,9 +49,20 @@ public final class SizeConditions {
         return null;
     }
 
+    /** A boolean as the bindings hold it. */
+    public static BigInteger valueOf(boolean b) {
+        return b ? BigInteger.ONE : BigInteger.ZERO;
+    }
+
+    private static Boolean value(BoolRef r, Map<String, BigInteger> vals) {
+        BigInteger v = vals.get(r.getName().getText());
+        return v == null ? null : v.signum() != 0;
+    }
+
     /** The value of a boolean static expression; null where it reads a name that is not bound. */
     public static Boolean decide(BoolExpr e, Map<String, BigInteger> vals) {
         if (e instanceof BoolBase) return ((BoolBase) e).isBoolVal();
+        if (e instanceof BoolRef) return value((BoolRef) e, vals);
         if (e instanceof BoolUnaryOp) {
             Boolean v = decide(((BoolUnaryOp) e).getBoolVal(), vals);
             return v == null ? null : !v;
@@ -72,7 +84,6 @@ public final class SizeConditions {
             if (op.equals("=")) return l.equals(r);
             return null;
         }
-        // A bool static parameter: its arguments are not compared yet (R-406).
         return null;
     }
 
@@ -133,6 +144,7 @@ public final class SizeConditions {
 
     private static boolean isClosed(BoolExpr e, Map<String, BigInteger> vals) {
         if (e instanceof BoolBase) return true;
+        if (e instanceof BoolRef) return value((BoolRef) e, vals) != null;
         if (e instanceof BoolUnaryOp) return isClosed(((BoolUnaryOp) e).getBoolVal(), vals);
         if (e instanceof BoolBinaryOp) return isClosed(((BoolBinaryOp) e).getLeft(), vals) && isClosed(((BoolBinaryOp) e).getRight(), vals);
         return false;
@@ -143,7 +155,7 @@ public final class SizeConditions {
         return show(c, vals) + (decide(c, vals) == null ? ", which is not computed" : "");
     }
 
-    /** The sizes that the static arguments give the nat and int parameters, by name, where an argument computes to a numeral. */
+    /** The values that the static arguments give the nat, int and bool parameters, by name, where an argument computes to one. */
     public static Map<String, BigInteger> bindings(List<StaticParam> params, List<StaticArg> args) {
         return new Sizes().bind(params, args).values;
     }
@@ -160,9 +172,10 @@ public final class SizeConditions {
 
     /** The sizes that static arguments give the nat and int parameters of a declaration, by the parameters' names. */
     public static final class Sizes {
-        /** The size of each parameter whose argument computes to a numeral. */
+        /** The size of each parameter whose argument computes to a numeral, and the boolean of each whose argument has one. */
         public final Map<String, BigInteger> values = new HashMap<String, BigInteger>();
         private final Map<String, IntExpr> written = new HashMap<String, IntExpr>();
+        private final Map<String, BoolExpr> writtenBooleans = new HashMap<String, BoolExpr>();
 
         /** These sizes with those that args give params; none more where the two differ in number. */
         public Sizes bind(List<StaticParam> params, List<StaticArg> args) {
@@ -176,14 +189,39 @@ public final class SizeConditions {
                     written.put(p.getName().getText(), e);
                     BigInteger v = eval(e, none);
                     if (v != null) values.put(p.getName().getText(), v);
+                } else if (NodeUtil.isBoolParam(p) && a instanceof BoolArg) {
+                    BoolExpr e = ((BoolArg) a).getBoolArg();
+                    writtenBooleans.put(p.getName().getText(), e);
+                    Boolean v = decide(e, none);
+                    if (v != null) values.put(p.getName().getText(), valueOf(v));
                 }
             }
             return this;
         }
 
-        /** The condition as it is read at these sizes: each parameter's name replaced by the size written for it. */
+        /** The condition as it is read at these sizes: each parameter's name replaced by the size or boolean written for it. */
         public WhereConstraint at(WhereConstraint c) {
+            if (c instanceof BoolConstraintExpr) {
+                BoolConstraintExpr b = (BoolConstraintExpr) c;
+                return new BoolConstraintExpr(b.getInfo(), (BoolConstraint) at(b.getConstraint()));
+            }
             return substitute(c, written);
+        }
+
+        private BoolExpr at(BoolExpr e) {
+            if (e instanceof BoolRef) {
+                BoolExpr a = writtenBooleans.get(((BoolRef) e).getName().getText());
+                return a != null ? a : e;
+            }
+            if (e instanceof BoolUnaryOp) {
+                BoolUnaryOp u = (BoolUnaryOp) e;
+                return new BoolUnaryOp(u.getInfo(), u.isParenthesized(), at(u.getBoolVal()), u.getOp());
+            }
+            if (e instanceof BoolBinaryOp) {
+                BoolBinaryOp b = (BoolBinaryOp) e;
+                return new BoolBinaryOp(b.getInfo(), b.isParenthesized(), at(b.getLeft()), at(b.getRight()), b.getOp());
+            }
+            return e;
         }
 
         /**
@@ -217,7 +255,10 @@ public final class SizeConditions {
 
     public static String show(BoolExpr e, Map<String, BigInteger> vals) {
         if (e instanceof BoolBase) return ((BoolBase) e).isBoolVal() ? "true" : "false";
-        if (e instanceof BoolRef) return ((BoolRef) e).getName().getText();
+        if (e instanceof BoolRef) {
+            Boolean v = value((BoolRef) e, vals);
+            return v != null ? v.toString() : ((BoolRef) e).getName().getText();
+        }
         if (e instanceof BoolUnaryOp) return "NOT " + show(((BoolUnaryOp) e).getBoolVal(), vals);
         if (e instanceof BoolBinaryOp) {
             BoolBinaryOp b = (BoolBinaryOp) e;

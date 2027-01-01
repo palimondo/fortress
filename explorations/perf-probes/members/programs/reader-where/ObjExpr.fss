@@ -1,0 +1,34 @@
+(* A member with a clause in an object expression, on the static parameter of the function around it. *)
+component ObjExpr
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Sized
+  size(): String = "sized"
+  pick(x: Any): String = "any"
+end
+mk[\T\](t: T): Sized = object extends Sized
+    size(): String where { T extends Shows } = "own " || t.show()
+    pick(x: T): String where { T extends Shows } = "own"
+  end
+object In[\V\](v: V)
+  made(): Sized = object extends Sized
+      size(): String where { V extends Shows } = "in " || v.show()
+    end
+  madeIf(): Sized where { V extends Shows } = object extends Sized
+      size(): String = "if " || v.show()
+    end
+end
+run(): () = do
+  println(mk(Word).size() || " " || mk(Word).pick(Word))
+  println(In[\Word\](Word).made().size() || " " || In[\Word\](Word).madeIf().size())
+  println("fails:")
+  println(mk(Plain).size() || " " || mk(Plain).pick(Plain))
+  println(In[\Plain\](Plain).made().size())
+end
+end

@@ -402,7 +402,8 @@ occur either as a static parameter or as a \KWD{where}-clause variable.
 
 The arithmetic constraints of a \KWD{where} clause, its comparisons and
 equations of \KWD{nat} and \KWD{int} static expressions
-(\secref{static-expr}), are its \emph{size conditions}.
+(\secref{static-expr}), and its boolean constraints are its
+\emph{size conditions}.
 A size condition is a boolean static expression, decided at each instance
 of its declaration at that instance's static arguments, and computed
 exactly: each operation and each comparison is computed on the integers,
@@ -433,8 +434,8 @@ type is made: an instance whose static arguments make a size condition of
 its type false is not made, and the program fails there, with an error
 that names the condition.
 \revision{revival-size-conditions}{This paragraph is new. The Working Draft
-of February 2011 lists arithmetic constraints among the forms of a
-\KWD{where} clause, and says neither when one is decided nor what follows
+of February 2011 lists arithmetic and boolean constraints among the forms of
+a \KWD{where} clause, and says neither when one is decided nor what follows
 where one is false; its grammar takes only a numeral or a name as the
 exponent of a power in a size.}
 

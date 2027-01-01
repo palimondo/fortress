@@ -1,0 +1,27 @@
+(* Several conditions at once, on sizes and types, with arithmetic. *)
+component Mixed
+export Executable
+trait A end
+trait B end
+object Ab extends { A, B } end
+object Aa extends A end
+object V[\T, nat n\](t: T)
+  both(): String where { T extends { A, B } } = "both"
+  apart(): String where { T extends A, T extends B } = "apart"
+  sized(): String where { T extends A, n > 2, n < 9 } = "sized"
+  sum(): String where { n + 1 <= 5 } = "sum"
+  prod(): String where { 2 n = 6 } = "prod"
+  pick(x: Any): String = "any"
+  pick(x: ZZ32): String where { T extends B, n > 2 } = "int"
+end
+stated[\S extends B, nat k\](v: V[\S, k\]): String where { k > 2 } = v.pick(1)
+unstated[\S, nat k\](v: V[\S, k\]): String = v.pick(1)
+run(): () = do
+  v = V[\Ab, 3\](Ab)
+  println(v.both() || " " || v.apart() || " " || v.sized() || " " || v.sum() || " " || v.prod() || " " || v.pick(1))
+  println(stated(v) || " " || unstated(v))
+  println("fails:")
+  println(V[\Aa, 3\](Aa).pick(1) || " " || V[\Ab, 2\](Ab).pick(1))
+  println(unstated(V[\Aa, 3\](Aa)) || " " || unstated(V[\Ab, 2\](Ab)))
+end
+end

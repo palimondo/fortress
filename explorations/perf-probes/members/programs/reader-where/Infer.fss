@@ -1,0 +1,26 @@
+(* Members without a return type, with clauses, that call each other. *)
+component Infer
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+trait Tr[\T\]
+  t0(x: T) where { T extends Shows } = x.show()
+end
+object O[\T\](x: T) extends Tr[\T\]
+  getter c() where { T extends Shows } = "c"
+  a() where { T extends Shows } = b() || self.c
+  b() where { T extends Shows } = t0(x) || self.t0(x)
+  f(self) where { T extends Shows } = a() || self.c
+  opr OPLUS(self, o: O[\T\]) where { T extends Shows } = f(self) || f(o)
+  n() = "n"
+  m() = n() || "m"
+end
+run(): () = do
+  o = O[\Word\](Word)
+  println(o.a() || " " || f(o) || " " || (o OPLUS o) || " " || o.m())
+end
+end

@@ -1,0 +1,17 @@
+(* A clause that binds a variable of its own, and one whose bound names the method's own static parameter: decided at the call. *)
+component BindVar
+export Executable
+trait Word[\nat b\] end
+object W3 extends Word[\3\] end
+object No end
+trait Shows end
+object S3 extends { Word[\3\], Shows } end
+object Seq[\T\](t: T)
+  bits[\nat b\](w: Word[\b\]): ZZ32 where { T extends Word[\b\] } = b
+  mixed[\nat b\](w: Word[\b\]): ZZ32 where { T extends Shows, T extends Word[\b\] } = b
+end
+run(): () = do
+  println(Seq[\W3\](W3).bits(W3))
+  println(Seq[\S3\](S3).mixed(W3))
+end
+end

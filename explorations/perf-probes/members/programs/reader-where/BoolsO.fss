@@ -1,0 +1,18 @@
+(* A member with a bool condition overrides or overloads, or is the body of an abstract one, only where it holds. *)
+component BoolsO
+export Executable
+trait Base
+  kind(): String = "base"
+  need(): String
+end
+object O[\bool b\]() extends Base
+  kind(): String where { NOT b } = "own"
+  need(): String = "need"
+  pick(x: Any): String = "any"
+  pick(x: ZZ32): String where { NOT b } = "int"
+end
+run(): () = do
+  println(O[\false\]().kind() || " " || O[\true\]().kind())
+  println(O[\false\]().pick(1) || " " || O[\true\]().pick(1))
+end
+end
