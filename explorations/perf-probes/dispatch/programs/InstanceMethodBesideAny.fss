@@ -1,0 +1,15 @@
+(* A generic dotted method that a trait's instance gives, beside a plain one at Any, at a value whose type fixes both the trait's static parameter and the method's own.  Compiled, "two any"; walk, "any any" (Specification/basic/overloading.tex, "Overloading Resolution"). *)
+component InstanceMethodBesideAny
+export Executable
+object Two[\A extends Object, B extends Object\](a: A, b: B) end
+trait Holder[\K extends Object\]
+  look(x: Any): String = "any"
+  look[\T extends Object\](x: Two[\K, T\]): String = "two"
+end
+object Numbers extends Holder[\ZZ32\] end
+run(): () = do
+  t: Any = Two[\ZZ32, String\](3, "s")
+  u: Any = Two[\String, String\]("s", "s")
+  println(Numbers.look(t) " " Numbers.look(u))
+end
+end
