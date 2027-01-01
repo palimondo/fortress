@@ -1,0 +1,18 @@
+(* Own varargs methods with the modifier override (not mended).  m and p are refused, 'does not override any inherited declaration', k is not.  The start commit refuses k too. *)
+component Ov
+export Executable
+trait Shape end
+object Circle extends Shape end
+trait T[\E\]
+  m[\U\](x: U): Shape = Circle
+  k(x: E): Shape = Circle
+  f(self, x: Any): Circle = Circle
+  p(x: Any): Shape = Circle
+end
+object O[\E\] extends T[\E\]
+  override m[\U\](x: U, ys: ZZ32...): Shape = Circle
+  override k(x: Any, ys: ZZ32...): Shape = Circle
+  override p(x: Any, ys: Any...): Shape = Circle
+end
+run(): () = println("ok")
+end
