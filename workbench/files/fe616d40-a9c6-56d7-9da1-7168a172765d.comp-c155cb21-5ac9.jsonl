@@ -71,3 +71,4 @@
 {"id": "9f982e4e-bafa", "file": "explorations/coordinator/POSITIONS.md", "version": "442b50132aa2", "how": "read", "part": "P-40", "entries": ["P-40"]}
 {"id": "9f982e4e-bafa", "file": "explorations/coordinator/review-queue.md", "version": "287326350ce3", "how": "searched", "part": "36-36 342-342", "words": "^35\\.\\|^- 35\\|\\*\\*35"}
 {"id": "85d59b1d-db4c", "file": "explorations/coordinator/process-engineering/long-context-2027-01-01/WALKTHROUGH.md", "version": "79f2c578b564", "how": "read"}
+{"id": "1ca31f8b-b743", "file": "explorations/perf-probes/varargs/NOTES.md", "version": "46a6974ed459", "at": "origin/probe/session", "how": "read", "part": "part"}
