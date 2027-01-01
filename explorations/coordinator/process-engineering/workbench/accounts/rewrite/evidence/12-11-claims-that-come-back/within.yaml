@@ -1,0 +1,12 @@
+12-11-microgpt-compiled-and-timed:
+  2026-12-12:
+    what: >-
+      Climb batch 41 landed with the new step of the gate, which only reports,
+      and all three quick checks ran compiled, 7 of 7 each, 143 seconds
+      together.
+
+      By the gate's lines the second step of a quick check took 83 to 104 ms
+      compiled, a cold step and no steady timing. The unboxing probes' results
+      went into the record the same day.
+    commits: 3328cc255b, 7b7266ba84 3328cc255b cd39fb5733
+    docs: compile-ladder/climb-batch-41/gate/summary.txt

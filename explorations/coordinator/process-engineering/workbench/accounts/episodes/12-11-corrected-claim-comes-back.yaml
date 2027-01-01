@@ -1,0 +1,149 @@
+episode: >-
+  FACTS and PLAN repeated a false sentence on compiled speed ("the rest has no
+  measured share") after the curator had corrected it twice; two rules came of
+  it, for the coordinator and for the record landing
+when: 2026-12-11
+matter: >-
+  FACTS holds what is true of the tree, and PLAN what is to be done and in
+  which order. Since 13 November a sentence on speed had stood in both, in the
+  entry F-358 and in PLAN's last phase. A compiled loop had taken about 100
+  times as long as the same loop in Java. Boxing, by which each number is an
+  object of its own, explained a factor of 6 to 7, and "the rest has no
+  measured share".
+
+  The review behind it says that boxing does not explain the distance. And one
+  cost in the rest had been measured in other loops: before each read and write
+  of a mutable variable, compiled code asked whether a transaction was open
+  (STM, software transactional memory). By a probe of 8 October these checks
+  took 64 percent of the time of another loop over an array. F-358 did not say
+  so.
+
+  The coordinator had explained this to the curator on 17 November, and on 30
+  November gave the curator the sentence all the same. The curator answered
+  that the cause was known, and was STM. The coordinator wrote that the entry
+  was at fault, and did not change it. On 4 December a pass over the whole
+  record rewrote the entry and kept the sentence. On 7 December a review
+  weighed speed by boxes alone, the curator named STM again, and only the
+  review was corrected. On 11 December the coordinator answered a question from
+  PLAN, with the sentence, and the curator asked which stale part of the record
+  it came from.
+course: >-
+  The coordinator had a scout fetch, in exact words and without a verdict,
+  every newer measurement, the curator's words on these numbers, and the limits
+  that the entries state themselves. The curator asked what the record says
+  about STM. That led the coordinator to the probe and to F-460: since 9
+  December the check is left out at local variables that nothing else can
+  reach, and that loop ran more than twice as fast. F-358 pointed to F-460 and
+  still said "no measured share". The coordinator had not opened the entries
+  behind PLAN's summary.
+
+  The correction had to wait until a running batch had landed. Meanwhile the
+  curator had microGPT's own programs timed, compiled. About two thirds of a
+  training step lay in the library's matrix product, 10 to 15 percent in making
+  boxes, under 3 percent in transaction checks. So neither boxes nor STM was
+  the largest cost there.
+
+  The curator then asked whether the correction had been forgotten. Only now
+  did the coordinator search the whole record. The claim also stood, in other
+  words, in the title of F-11 and in the reason of the curator's decision P-17,
+  and these lines together had put boxes first in the plan. The coordinator
+  proposed two rules, one for itself and one for the record landing, the
+  workflow that brings the record in line after each climb batch.
+
+  Once the batch had landed, one worker corrected all places in one commit, and
+  put PLAN's list on speed into the order of the measured costs. Its brief gave
+  a search for four wordings, the order to look for others, the measurements,
+  and what was to stay. The worker found the same fault in F-12, in words that
+  the search did not have, by reading also the entries to which F-358 points.
+
+  The two rules lay for almost eight hours, until the curator came upon them
+  while reading back, and approved both. The coordinator's rule went into
+  `references/record.md` of its skill: when the curator corrects a premise,
+  every text that states it is corrected. A cold reader could not tell from the
+  first wording, "in the same session", when that ends, nor which texts count.
+  So it now says: before more work rests on the text; in all that work still
+  reads, also the review queue, the pages, the skills and the briefs of
+  workflows, but not in histories and finished reports; and by a search for the
+  claim's subject as well as its words.
+
+  For the other rule a worker first traced why the record landing had let F-358
+  pass in the night to 10 December. Its first agent, the sort, lists what the
+  record owes, and the later agents keep to this list. F-358 was on it only
+  because a pointer in it had changed, and only this change was judged. Another
+  rule looked for entries that state a changed figure, and F-358 says that
+  there is none. The 64 percent had stood in a row of the gap ledger that the
+  batch closed, and so had left the ledger. The sort had still read the
+  sentence and both figures, and nothing told it to hold them against each
+  other.
+
+  After the workflow was changed (`test`), the whole record was to be checked
+  once in the same way. The coordinator put this off, and the curator had it
+  done that evening. A worker judged 452 places in 12 minutes, and four facts
+  were stale. One of them the script had missed, and a plain search for the
+  words of the claim found it. A clause of the curator's decision P-44 was
+  stale too. The coordinator had promised to bring such a change to the
+  curator, but made it first and showed it afterwards.
+test: >-
+  The worker tried two changes on the run that had failed, in a copy of the
+  tree at that run's commit, and started only the sort anew.
+
+  In two trials the brief had a general rule, to read each entry against what
+  it points to. Both let F-358 stand, since the sort took the sentence as a
+  claim about its own loop, which a figure from another loop does not touch.
+
+  In two more the script that gathers the evidence (`evidence.py`) put each
+  sentence that says that something is not measured beside the figures of all
+  to which its entry points, or pointed before the batch. The brief (`sort.md`)
+  added: "A figure of the same cost in another program or loop measures the
+  same thing." So the claim is false, unless the entry says where the cost was
+  measured. Both trials listed F-358 and F-12 as false. This form went into the
+  workflow.
+outcome: >-
+  The claim is corrected in all places that were found. F-358 now says that
+  boxing does not explain the distance, and where the transaction checks were
+  measured. Both rules are in use.
+open: >-
+  The changed workflow had not yet met a new batch. Only its sort was tried.
+  The script knows a few wordings, and looks only at entries that have a
+  pointer to the figure. The rest is left to the sort's own search.
+from:
+  matter: >-
+    9fa25574-d317.3 5ae0d7cd-e54c.2 0a9121ab-5383.4 de4ea0c6-ffba.1
+    ee4c938f-87f6.1,2,3 f8880921-dc7b.2,3 a0264575-c97e.2,4,5 53d9edcb-2cfa.1
+    82caf8ba-3cb1.1 8e99e0b1-02ca.4 c8b85230-0d49.1,2
+  course: >-
+    c08f99f8-7a48.1,2,3,4 516c01fe-c458.1 82caf8ba-3cb1.1,2,3,4
+    632912c4-e9df.1,2,4,7 006214ed-8bea.1,2 5344b9e8-a626.1,3
+    69152337-59ce.4,5,7 95bbb84a-3814.1,2 74a8846e-fb39.2,3,4,5,6,7,8
+    63f84d5d-7b25.1,2 c4c8f7c9-8b29.1,2 eb78ec88-01e3.1,4,7 294ec485-36a0.1,2,3
+    1e43600b-6bb7.1 25fadd46-9200.1 63a6ca89-8dd0.1 964bbef5-dcaf.1,2
+    62b2fd24-f16f.4 4bb907f1-4f9c.1,2
+  test: eb78ec88-01e3.7,8 294ec485-36a0.1
+  outcome: >-
+    63f84d5d-7b25.1,2 3fec4a1a-6de9.1,2 4bb907f1-4f9c.1 efcd8286-db55.2
+    294ec485-36a0.1
+  open: 3fec4a1a-6de9.1 294ec485-36a0.1
+commits: >-
+  5064f7f80b F-358 as first written, 6c43750b7c the sentence in PLAN,
+  eaa08de312 F-358 rewritten on 4 December, 55b092aa44 the review of 7 December
+  corrected, cd1d0737b1 and 8ea78b8dc7 the record landing that let the sentence
+  pass, b2d54da867 the page on arrays with the sentence, 4db74d73cc the timing
+  of microGPT's programs, 9f5ddbc478 all places corrected, 224f1fbd75 F-358 and
+  P-17 after the next record landing, 94eeedace9 the cause in the workflow and
+  the trials, d8869e320a the change in the workflow, df2927ec45 the
+  coordinator's rule as first worded, 3e163bed63 the same after the cold read,
+  63e0446a64 the check of the whole record, cbad9f2ce6 P-44
+workers: >-
+  a805461d3e41a02de the scout, ae5b54cae08444065 the correction,
+  aaa89ea0ea820e8d1 the cause in the workflow and the trials, aa9362751888c7608
+  the cold read of the rule, a13e63078fa2e1760 the check of the whole record
+docs: >-
+  reviews/plan-review-2026-11-10.md, perf-probes/transactions/REPORT.md,
+  reviews/arrays-timing-2026-12-07.md, perf-probes/microgpt-compiled/REPORT.md,
+  coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md,
+  coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md,
+  coordinator/skill-cold-reads/2026-12-11-premises.md
+phases: 73, 86
+kind: >-
+  the record, skills and rules of work, stale or false text, check that misses
+  the fault

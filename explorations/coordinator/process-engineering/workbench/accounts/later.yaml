@@ -1541,13 +1541,21 @@
       A search for a few wordings found neither lesson for briefs in the
       coordinator's skill: that the reader learns what is recorded already, and
       that a report can be read alone.
-11-30-corrected-claim-comes-back:
+12-11-corrected-claim-comes-back:
   2026-12-12:
     what: >-
       Climb batch 41's record landing was the first to run with the new check,
       and F-358 was rewritten again there.
+
+      Climb batch 41's record landing was the first run with the new check. It
+      pairs F-12, F-302 and F-358 with figures. The sort listed the corrected
+      sentences of F-358, "No share of this loop was measured", and of F-12 as
+      made false, though the first was true of its loop. So the check also asks
+      for longer text around true sentences.
     commits: 3328cc255b
-    docs: compile-ladder/climb-batch-41/record-landing
+    docs: >-
+      compile-ladder/climb-batch-41/record-landing,
+      compile-ladder/climb-batch-41/record-landing/cites.md
   2026-12-16:
     what: >-
       A study found that the rule for a corrected premise was not applied to
@@ -1573,7 +1581,12 @@
       The study of what a landing costs takes F-358 as its example of a false
       sentence that the landing left, and proposes one writer with a fresh
       context who searches for the facts that the new ones contradict.
+
+      The study of what a record landing costs takes F-358 as its example of a
+      false sentence that the workflow left, and proposes one writer with a
+      fresh context who searches for the facts that the new ones contradict.
     docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+    from: c08f99f8-7a48.1 f8880921-dc7b.3
 11-30-design-repaired-as-defect:
   2026-12-28:
     what: >-
@@ -1809,38 +1822,7 @@
       December, which the episode
       evidence/before-the-rewrite/12-24-skills-as-principles has.
     docs: coordinator/tools/record-landing/skill-task.md
-12-10-contradicted-entry-passed:
-  2026-12-12:
-    what: >-
-      Climb batch 41's record landing was the first run with the new check. It
-      pairs F-12, F-302 and F-358 with figures. The sort listed the corrected
-      sentences of F-358, "No share of this loop was measured", and of F-12 as
-      made false, though the first was true of its loop. So the check also asks
-      for longer text around true sentences.
-    commits: 3328cc255b
-    docs: compile-ladder/climb-batch-41/record-landing/cites.md
-  2026-12-25:
-    what: >-
-      The study of what a record landing costs takes F-358 as its example of a
-      false sentence that the workflow left, and proposes one writer with a
-      fresh context who searches for the facts that the new ones contradict.
-    from: c08f99f8-7a48.1 f8880921-dc7b.3
-    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
-12-11-forecast-by-workarounds:
-  2026-12-12:
-    what: >-
-      Climb batch 41 landed with the new step of the gate, which only reports,
-      and all three quick checks ran compiled, 7 of 7 each, 143 seconds
-      together.
-    commits: 3328cc255b
-    docs: compile-ladder/climb-batch-41/gate/summary.txt
-12-11-speed-plan-from-models:
-  2026-12-12:
-    what: >-
-      By the gate's lines the second step of a quick check took 83 to 104 ms
-      compiled, a cold step and no steady timing. The unboxing probes' results
-      went into the record the same day.
-    commits: 7b7266ba84 3328cc255b cd39fb5733
+12-11-microgpt-compiled-and-timed:
   2026-12-13:
     what: >-
       The direction for unboxing was recorded as P-191 and tied to the array

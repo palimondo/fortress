@@ -1,0 +1,44 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-11-corrected-claim-comes-back",
+   "topic": "what FACTS (the entry F-358) and PLAN say about the time that a compiled loop takes against the same loop in Java, with the curator's earlier remarks on it of 30 November, 09:08 UTC, and 7 December, 21:27 UTC; and the work of 11 December on these texts, on the coordinator's skill and on the record landing, the workflow that updates the record after each climb batch",
+   "from": "2026-12-11",
+   "to": "2026-12-11",
+   "phases": [
+    73,
+    86
+   ],
+   "files": [
+    "11-30-corrected-claim-comes-back",
+    "12-10-contradicted-entry-passed"
+   ],
+   "why": "Both files start from the same wrong sentence that you stopped on the morning of 11 December; the coordinator then proposed two rules against a repeat, one for its own search and one for the record landing, you approved both in one message, and each file tells of one of them."
+  },
+  {
+   "name": "12-11-microgpt-compiled-and-timed",
+   "topic": "microGPT's three programs, C4, C5 and the APL program, on the compiled path at the end of climb batch 40: how far each of them runs, where the time of a training step goes, the probes of 11 December, and the plan for climb batch 41",
+   "from": "2026-12-11",
+   "to": "2026-12-12",
+   "phases": [
+    73,
+    86,
+    87
+   ],
+   "files": [
+    "12-11-forecast-by-workarounds",
+    "12-11-speed-plan-from-models"
+   ],
+   "why": "The probe that you had sent to time C4 and C5 was also the one that found that neither ran; you then asked in one message for probes and a next batch that would get all three programs compiled and fairly fast, the probes on both questions ran side by side, and their fixes went into one plan for climb batch 41."
+  }
+ ],
+ "beside": [
+  "12-11-corrected-claim-comes-back and 12-11-microgpt-compiled-and-timed, both of this stretch, part in the first hour of 11 December: some twenty minutes after the wrong sentence was traced, the curator asked why nobody had proposed to time the real programs, and from there the record and the programs were worked on separately.",
+  "11-29-small-fixes-by-size holds the talk of 30 November on what comes after climb batch 37, in which the curator first corrected the sentence of 12-11-corrected-claim-comes-back; eleven days lie between them.",
+  "12-07-decision-missing-from-plan tells how PLAN's phases were rewritten on 7 and 8 December, and 12-11-microgpt-compiled-and-timed starts from the order of work in that PLAN; three days lie between them.",
+  "12-12-keyed-fast-path seems to go on from 12-11-microgpt-compiled-and-timed: the probes on arrays of plain doubles and on arithmetic without boxes, which began late on 11 December, led to the designs that it tells of.",
+  "12-01-landing-workflow-corrected tells of an earlier correction of the record landing, the workflow that is changed again in 12-11-corrected-claim-comes-back; ten days lie between them.",
+  "12-23-finished-patches gives figures on the workers of climb batch 41, to whom the probes of 12-11-microgpt-compiled-and-timed had left their fixes as patches."
+ ]
+}
