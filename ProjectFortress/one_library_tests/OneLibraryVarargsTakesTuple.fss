@@ -40,13 +40,23 @@ betweenTwo(a: Any, b: String): String = "Any, String"
 betweenTwoAtAny(a: Any): String = betweenTwo(a)
 betweenWithin[\T\](a: T): String = between(a)
 
+(* A call that the checker reads as one tuple, since a value is held at a wider type: the two values one by one, where they turn out to fit so. *)
+own(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+own(a: String, b: String): String = "String, String"
+ownPairs(xs: (Any, Any)...): ZZ32 = |xs|
+ownWithin[\T, U\](a: T, b: U): ZZ32 = oneByOne(a, b)
+
 trait Holder
+  own(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+  own(a: String, b: String): String = "String, String"
+  generic(x: Any): String = "Any"
   held(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
   held(a: String, b: String): String = "String, String"
   between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
   between(a: Any, b: Any): String = "Any, Any"
 end
 object H extends Holder
+  generic[\T\](x: T, ys: ZZ32...): String = "T, ZZ32... " || |ys|
   besideSelf(self, xs: Any...): String = "Any... " || |xs|
   besideSelf(self, a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
 end
@@ -153,6 +163,19 @@ run(): () = do
     assert(h.between(pair), "Any, Any", "a method, a pair held at Any")
     assert(h.between(two), "Any, ZZ32... 1", "a method, a pair held at Any whose second is a ZZ32")
     assert(h.between(q), "Any, ZZ32... 0", "a method, one value")
+    assert(oneByOne(s, q), 1, "a number held as an Object, one declaration")
+    assert(oneByOne(s, o), 0, "a string held as an Object")
+    assert(oneByOne((s asif Any), (q asif Object)), 0, "a number assumed to be an Object")
+    assert(own(true, q), "Any, ZZ32... 1", "a number held as an Object, two declarations")
+    assert(own(s, o), "String, String", "two strings there")
+    assert(h.own(true, q), "Any, ZZ32... 1", "a method, a number held as an Object")
+    assert(ownPairs(t, two), 2, "a pair held at Any beside another")
+    assert(ownPairs(t, q), 1, "a number held as an Object beside a pair")
+    assert(ownWithin(s, n), 1, "within a generic function, a number")
+    assert(ownWithin(s, true), 0, "a boolean there")
+    assert(h.generic(s, "t"), "T, ZZ32... 0", "a generic method in place of an inherited one, two strings as one pair")
+    assert(h.generic(t), "T, ZZ32... 0", "a pair in a variable")
+    assert(h.generic(mixed), "T, ZZ32... 1", "a pair held at Any that fits one by one")
     println("PASS")
   end
 
