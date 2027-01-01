@@ -68,3 +68,5 @@
 {"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "47946c8c1e33", "how": "read", "part": "1-1300 bytes"}
 {"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/control.md", "version": "b9afc7ebb6d8", "how": "read", "part": "1-1300 bytes"}
 {"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/page.py", "version": "86e00b322d48", "how": "read", "part": "1-12, filtered"}
+{"id": "9f982e4e-bafa", "file": "explorations/coordinator/POSITIONS.md", "version": "442b50132aa2", "how": "read", "part": "P-40", "entries": ["P-40"]}
+{"id": "9f982e4e-bafa", "file": "explorations/coordinator/review-queue.md", "version": "287326350ce3", "how": "searched", "part": "36-36 342-342", "words": "^35\\.\\|^- 35\\|\\*\\*35"}
