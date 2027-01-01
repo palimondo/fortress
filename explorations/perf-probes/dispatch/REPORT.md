@@ -1,8 +1,8 @@
-<!-- Report of the probe dispatch, 31 December 2026: what the branch brings, how a rung takes it, how each test fails before it, what was run and compared, and what is open. Beside it: DESIGN.md, the design as built; NEEDS.md, what it asks of the probe takes; record.md, what the record takes over; programs/, the small programs of the draft rows; trial/, the programs behind the choice of an instance, with the census's patch. By an Opus worker. -->
+<!-- Report of the probe dispatch, 31 December 2026: what the branch brings, how a rung takes it, how each test fails before it, what was run and compared, and what is open. Beside it: DESIGN.md, the design as built; NEEDS.md, what it asks of the probe takes; READER.md, the reading of the branch by another worker, with its programs in reader/; record.md, what the record takes over; programs/, the small programs of the draft rows; trial/, the programs behind the choice of an instance, with the census's patch. By an Opus worker. -->
 
 # When a compiled program may run a declaration
 
-The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe/takes`, `b914c5fbdd`, merged in. "Before" is `d1bbbfa4ca`.
+The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe/takes`, `b914c5fbdd`, merged in, and the repairs of its reader (`9edb588a81`, `READER.md`). "Before" is `d1bbbfa4ca`, and the last change of the code is `102a79894f`.
 
 ## What the branch brings
 
@@ -17,7 +17,7 @@ The branch is `probe/dispatch`, from `d1bbbfa4ca`, with the first rung of `probe
 
 **The order of two declarations is decided once:** `OverloadingOracle.before`, for the dispatch, for the plan of a class and for the checker's list of what a call can reach (`STypesUtil.reachedOverloadings`), at the number of values that the question is about.
 
-**Of the 24 rows of the brief, 21 end**, 10 of the 11 without an error among them. R-538 and R-1724 end in half, and R-446 gets a message that says what is wrong. Seven rows beside them end too: R-406, R-499, R-1212, R-1764, R-1814, R-1822, R-1848. `record.md` has each with its test.
+**Of the 24 rows of the brief, 20 end**, 9 of the 11 without an error among them. R-538 and R-1724 end in half, R-851 but for two forms, and R-446 gets a message that says what is wrong. Six rows beside them end too: R-406, R-499, R-1764, R-1814, R-1822, R-1848, and R-1212 ends for functions. `record.md` has each with its test.
 
 The four calls of the brief run "a pair of numbers", "the generic one", "anything" and "a box of an operator".
 
@@ -30,7 +30,7 @@ The four calls of the brief run "a pair of numbers", "the generic one", "anythin
 
 ## How a rung takes it
 
-These commits, in this order. In each pair the tests come alone, then the code with the deletion of what it replaces. A rung needs all above it. The first needs nothing and can land alone.
+The branch can be taken whole, and that is what ran. To take it in rungs: these commits, in this order. In each pair the tests come alone, then the code with the deletion of what it replaces. A rung needs all above it, and the later repairs that the table gives it. The first needs nothing and can land alone.
 
 | commit | what |
 |---|---|
@@ -44,12 +44,33 @@ These commits, in this order. In each pair the tests come alone, then the code w
 | `650a7f95cf`, `6faf6544e7` | the message where nothing gives a size (R-446) |
 | `6fd77143a9`; `a323114552`, `47a648910b` | what the third rung lacked: `()` assigned to a field at `Any` ran the field's getter. Lands with the third rung |
 | `ebd8ade970`; `5b327f676a` | what the third rung lacked: a trait's varargs method below an inherited one of the same values. Lands with the third rung |
+| `76df363955`, `6cad1c8ea9`; `8d3cb41fb0`, `e854bd24c5`; `c3668182f1`, `ede938a173` | the reader's, each with its test: a `VerifyError` at a generic declaration of one parameter; a pair or `()` held at `Any` in a dispatch with a varargs declaration; varargs elements of tuple and arrow types. Land with the third rung |
+| `3360dc2874`, `0fc7adcb4b` | one value held at `Any` at a call that names a varargs declaration hands over its elements (R-1310's note). Lands with the third rung |
+| `ded904dd7e`, `551964eea6`; `386ea92674`, `89a8cba135` | what the third rung broke: one value beside `self` was taken apart; two declarations without an order between them, one with a varargs parameter, stopped the compiler. Land with the third rung |
+| `26c60c0689`, `564692a1d6`; `83a737fd13`, `102a79894f` | a tuple made of a call's values where one of them is a tuple or a function, the repair taken from `probe/together-2` (`3afdeff9a0`); a pair that the call assumes to be an `Any`, and a pair beside `self`, are one value. Land with the third rung |
+| `3976ee3505`, `37b08d9ab8` | the reader's: a dispatch runs a declaration at the intersection of two unrelated bounds, which takes back a part of `5692e80f02`; each of an open number of values has a say in the instance. Lands with the fourth rung |
+| `f9a88b7e70`; `2ae03bc465`, `1044e0082d` | a gated program that asked for the wrong answer; a function whose parameter type lies above the one that is asked (R-851). Land with the first rung, the second pair on the reader's code |
 | `43058de2ff` | the run time names no class of the compiler any more (`RunTimeAloneJUTest`). Lands with the third rung |
 | `ee7d93bf2e`, `1faa72284a`; `776f8cce1c`; `65f6155f7f`; `2b4a9e06d7` | the reader for C3, with the *never* that it needs; R-1814's test; what nobody calls any more; R-1290's test, which asserts the right answer now and is an expected failure of walk |
 
-The three commits after `65f6155f7f` that repair the third rung each mend a fault that this branch had made and that its own tests did not show. The comparison of single programs found the first, `RunTimeAloneJUTest` on `probe/together-2` the second, and the interpreter's programs on the compiled path the third.
+**This branch had made these faults, and its own tests did not show them.** Each is mended, with a test:
 
-The message of `aa71164946` says that the class files of 239 programs were compared. It was 241: 193 jars, 6,198 classes, none different.
+| fault | found by |
+|---|---|
+| `()` assigned to a field ran its getter (`47a648910b`) | the comparison of the class files of single programs |
+| the run time named a class of the compiler (`43058de2ff`) | `RunTimeAloneJUTest` on `probe/together-2` |
+| a varargs method below an inherited one, `AbstractMethodError` (`5b327f676a`) | the interpreter's programs on the compiled path |
+| one value beside `self` taken apart (`551964eea6`) | the worker of `takes`, on `probe/together-2` |
+| no order between two declarations, `OptionUnwrapException` in the compiler (`89a8cba135`) | the worker of `takes`, on `probe/together-2` |
+| `twice(f: Box[\T\] -> ZZ32, g: Box[\T\] -> ZZ32)` passed over for two functions on `Box[\Circle\]` (`1044e0082d`) | the new test of the same commit |
+| varargs elements of tuple and arrow types, and a generic declaration of one parameter beside others: two deaths (`ede938a173`, `6cad1c8ea9`) | the reader of this branch |
+| a tuple made of a call's values, 'argument type mismatch' (`83a737fd13`) | the reader of `probe/together-2`. Its program needs that branch, but `put[\T\](p: (T, String))` beside `put(xs: Any...)` dies here alone |
+| `f(p asif Any)` took the pair `p` apart (`102a79894f`) | a comparison with walk |
+| two values beside `self` were read as the pair that a functional method takes (`102a79894f`) | a comparison with walk |
+
+All but one are in the third rung, so look at that one with care. To see what else it hides I compared 31 programs of random overload sets, compiled and under walk: 372 names, each with two or three declarations, one of them at least with a varargs parameter, as functions, dotted and functional methods, at numbers, strings and pairs held at `Any` (`trial/random_sets.py`). In 27 of them both paths ran and gave one answer at each call. In one, two calls show the limit of `programs/OneValueAnotherTakes.fss` (below). In three, walk stops at a varargs declaration whose parameters do not take a pair's elements (R-1723), and the compiled path does not.
+
+**What shows that the first move changes no class file:** I compiled 241 programs, those that declare something generic beside others, with `d1bbbfa4ca` and with `0445ff38f4`, and compared the jars entry by entry (`explorations/coordinator/tools/byte-oracle/jarcmp.py`): 193 jars, 6,198 classes, none different. The message of `aa71164946` says 239 programs, which is wrong. The reader could not check this without a build of that commit.
 
 I built the branch only as a whole at each commit. That the fourth rung stands without the third I have not tried.
 
@@ -69,7 +90,7 @@ This is settled by the text, and no decision of this branch. A declaration that 
 | a type parameter that a value fixes, as `T` by a `Box[\T\]` | that type | `GenericPositionalBox` |
 | one that is a parameter's whole type | its bound under the static type of the call, not at the value's type, and not at the call's argument in the same place | `GenericInstanceUnfixed` |
 | one that only the bounds of others touch, as `T` of the library's `opr APPCOV[\T, A extends T, B extends T\]` | its bound, `Any` | `GenericInstanceUnfixed`, `trial/AppAny.fss` |
-| two bounds without a least one, `T extends {A, B}` | what it had before, since their intersection has no class (R-559): the type of the values where one lies above the others, and that of `()` where no value names `T` | `GenericInstanceBounds` |
+| two bounds without a least one, `T extends {A, B}` | their intersection. Where the values of `T` have one type below both, that type stands for it. An intersection has no descriptor (R-559), so a declaration that names `T` in its parameters or its body stops there with a message | `GenericInstanceBounds`, `XXXIntersectionInstanceInDispatch` |
 | any, where the call writes its static arguments | those, by position | `StaticArgsWritten…` |
 | a size, `bool` or operator that nothing gives | none: the run stops with a message | `SizeNotGivenCompiled` |
 
@@ -119,6 +140,15 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 | `VarFieldAssignedSubtypeRun`, new lines | on `65f6155f7f`, `ClassCastException`. It stored `()` on the base |
 | `RunTimeAloneJUTest`, not new | red from `dc77d19c1b` on: '1 uses: com.sun.fortress.runtimeSystem.RTHelpers$2 uses com.sun.fortress.compiler.WellKnownNames' |
 | `OneLibraryVarargsBelowInheritedPair` | 'Pair =/= Some; two arguments, through the trait of the pair', as on the base. At one or three arguments an `AbstractMethodError`, where the base ran `Some`'s |
+| `PairAtAnyTwoParameters`, the reader's line | 'VerifyError: Bad type on operand stack in arraylength' |
+| `OneLibraryVarargsPairChoice`, the reader's lines | 'at Shape =/= at Circle'; `NoSuchFieldError`; 'Unable to read serialized data for Abstract\=Arrow...' |
+| `OneLibraryVarargsOneArgument`, its four steps | 'Any... 1 =/= ZZ32... 1'; '1 =/= 2; a pair held at Any, one declaration'; 'ZZ32... 1 =/= Any... 1' beside `self`; '2 =/= 1; a pair assumed to be an Any' |
+| `OneLibraryVarargsPairChoice`, its last lines | 'argument type mismatch' at `put`; `IncompatibleClassChangeError` at `beside`, and a small program with `besideAt` prints '(T, String)' for 'Any... 2' |
+| `OneLibraryVarargsTakesWhole` | green before too: it holds that a value whose elements the parameters do not take stays one value |
+| `OneLibraryVarargsNoOrder` | the compiler stops, `OptionUnwrapException`. The base compiles and runs it |
+| `XXXIntersectionInstanceInDispatch` | 'any =/= both', where the run has to stop now |
+| `ArrowDomainAboveCompiled` | 'any =/= twice; two functions on Box[\Circle\]'. The base fails at 'any =/= box; a function on Any' |
+| `XXXArrowOverAnyAtPairInDispatchCompiled` | an expected failure, before and after: 'any =/= pair' |
 | `XXXFunctionalMethodStaticArgsWalk` | asked for 'plain' before, as walk still answers, and as the base did compiled |
 | `StaticChoiceJUTest` | says 'open' where the program runs 'g a' |
 
@@ -161,6 +191,10 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 
 **More dispatch methods are small enough for HotSpot to inline.** In the jar of `FortressLibrary`, 121 methods looked an arm up at run time (`loadClosureClass`). The same 121 are now 132 bytes in the median, from 218, and 26 of them are over the limit of 325 bytes, from 34. 65 look nothing up any more. I timed no program.
 
+These counts are of `65f6155f7f`. No later commit changes a class of either library: 492 classes of the prelude and 2,374 of the one library, 0 different.
+
+**The reader compared too,** from the old code to `1faa72284a`: MicroGptFlatQuick, MicroGpt and ArrayAlgebra differ only in names. Of the methods of `FortressLibrary`, 14,528 are the same and 360 differ, mostly in names or by fewer tests. More tests stand only in the generic arms of `+ - MIN MAX = CMP NE`, and one each in `array1`, `array2`, `array3` and `print`. The path of a scalar `+` in a `SUM` is unchanged. This stands here in place of a timing, which nobody made.
+
 **Of the gated programs,** I compiled with both compilers the 241 that the first commit was compared on, chosen because they declare something generic beside others. 184 have a jar on both sides under one name. 47 jars are equal and 10 differ by the mark alone. In the others 221 classes differ in code: 100 are shorter, 11,584 lines of `javap` from 13,195, and 81 are as long as before. 40 are longer, 4,483 from 3,820, for these reasons:
 
 - a static argument that is invariant is tested in both directions, `NatRtDisp` and its like. Before, `Vec[\ZZ32\]` could pass for `Vec[\Object\]`'s arm (`DispatchInvariantArguments`);
@@ -168,7 +202,7 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 - a value that can be a tuple or `()` is read as one (`VarargsBesideGenericOneParameter`);
 - the arm's instance is found in the value where the method's own static argument was taken unasked (`GenericTiesDeclaredCompiled`).
 
-**One thing can be slower:** a call of a varargs declaration makes its array in each case now, also where a plain declaration then answers.
+**Two things can be slower.** A call of a varargs declaration makes its array in each case now, also where a plain declaration then answers. And a call that names a varargs declaration and has one argument of the static type `Any`, or of a type parameter that can hold a tuple, asks at the run whether that value is a tuple. No other call pays for that.
 
 ## What a static choice reads from it
 
@@ -176,11 +210,20 @@ Each quoted on the commit before its code. For the first three rungs that is wha
 
 ## What was run
 
-No gate, no whole suite, no clean build. "Final" is `65f6155f7f`. "Wide" is `6faf6544e7`, after which the code changed at three points: the *never* of a broken bound, the instance at two unrelated bounds, and the deletion of what nobody called.
+No gate, no whole suite, no clean build.
 
-RUNS
+All of these ran on `102a79894f`, the last change of the code:
 
-**The search.** SEARCH
+| what | result |
+|---|---|
+| every unit test class, by the gate's track for them (`fastTrack` with `id="misc"` in `build.xml`) | 94 classes, 690 tests, 0 failures. `StaticChoiceJUTest`, `SignatureJUTest`, `RunTimeAloneJUTest` and `ComponentStoreJUTest` are among them |
+| every expected failure of `one_library_tests/` and of `compiler_tests/`, each with its compile half | 36 and 667 tests, all still fail as they say. Those that pass since the branch are promoted |
+| the nearest tests, on the one library and on the prelude | 259 and 110 tests, all pass |
+| every other test of the two folders that holds a changed construct | 430 and 213 on the one library, 581 and 647 on the prelude, all pass |
+| the interpreter's programs on the compiled path that hold one, by the gate's tool (`suite-compiled/run.sh`) | S9 |
+| eight of the new programs on one thread | ONE |
+
+**The search** for the gated programs that hold a changed construct: a name declared twice; a varargs, `bool` or operator parameter; a `where` clause; a comprehension. Read from the text by a script, and for `compiler_tests/` and `one_library_tests/` also by what each test's compile writes. Each test found there ran on the final code, and so did the 450 programs of `tests/` that the gate's list runs on the compiled path and that the script found. `not-run.txt` lists the 257 that it did not find and that no run on the branch covered: 53 of `compiler_tests/`, 65 of `one_library_tests/` and 139 of `tests/`. The gate runs them.
 
 ## The interpreter on the same programs
 
@@ -207,6 +250,9 @@ Walk was run on every new or changed test program, 59 of them. It passes all but
 | `OneLibraryVarargsBelowInheritedPair` | refused at load for its functional method; without that and the generic methods it passes | draft row |
 | `CrossComponentDispatchGenericCover` | 'generic =/= tuple' | draft row |
 | `OneLibraryCrossComponentVarargsReach` | 'generic varargs 2 =/= two ZZ32' | draft row |
+| `ArrowDomainAboveCompiled` | 'any =/= twice; two functions on Box[\Circle\]' | draft row |
+| `OneLibraryVarargsTakesWhole` | 'Unification error' | R-1723 |
+| `XXXIntersectionInstanceInDispatch` | 'any =/= both', an expected failure on both paths | R-591 |
 | `BoolInstancesExcludeCompiled` | refused at load | draft row |
 
 ## What is open
@@ -219,23 +265,32 @@ Item 35 of the review queue holds it: refuse the call at compile time, or a run-
 A call runs ev (SizeNotGivenCompiled, 7:1-30), and neither its arguments nor its type give the static argument n
 ```
 
-**One kind of program that ran before dies now.** `programs/SizeNotGivenUnread.fss`: `ee[\nat n\](x: ZZ32): ZZ32 = 1` beside `ee(x: Any): ZZ32 = 2`, called with 5 held as `Any`. Its body never reads `n`. It printed 1 on the base, and does so under walk. So do a dotted method, a functional method, and a function with an operator parameter. I found no library component and no gated program that has it.
+**One kind of program that ran before, and ran right, dies now.** `programs/SizeNotGivenUnread.fss`: `ee[\nat n\](x: ZZ32): ZZ32 = 1` beside `ee(x: Any): ZZ32 = 2`, called with 5 held as `Any`. Its body never reads `n`. It printed 1 on the base, and does so under walk. So do a dotted method, a functional method, and a function with an operator parameter. I found no library component and no gated program that has it.
 
 ### The declaration that the static call chose (R-538)
 
 It still runs at the instance that the checker inferred, `wrapAny(3)` at `ZZ32`. The same passage gives it its bound. This is an open defect and no decision. It is not built here.
 
-### Two bounds without a least one
+### Two bounds without a least one (R-559)
 
-`T extends {A, B}` keeps the instance that it had, so that no program which runs today dies (above, "At which instance"). Where two values have no type of theirs in common below both bounds, the generic declaration is passed over, as before and as under walk: `g[\T extends {A, B}\](x: T, y: T)` at two objects `C` and `D` runs `g(x: Any, y: Any)`. By the text the generic one applies, at the intersection. It needs a class for that (R-559), which is no small repair.
+`both[\T extends {A, B}\](x: T, y: T)` beside `both(x: Any, y: Any)`, at two objects that are both an `A` and a `B` and have no other type in common: the generic declaration applies, at the intersection, and the run stops, 'Unable to read serialized data for Intersection'. **Before, it printed the answer of the less specific declaration,** and walk does so still (R-591). So this is a second kind of program that ran and dies now, but its answer was wrong. R-559 is the repair, and it is no small one.
+
+Two functions alone can place such bounds too, `on[\T extends Shape\](f: T -> ZZ32, g: T -> ZZ32)` at one on `Round` and one on `Red`. There the declaration is passed over, quietly, as on the base and under walk: the run does not know whether the two types exclude each other (`reader/RdArrowsAbove.fss`, a draft row).
+
+### A function at an arrow type of two values (R-851's rest)
+
+`pair[\T\](f: (T, T) -> ZZ32)` beside `pair(f: Any)`, at a function on `Any`, runs the second, quietly; walk runs the first. `Arm` could choose the first. But then the value dies at the cast, since no arrow class holds a function of one parameter as one of two (R-1708). So the two belong together: `XXXArrowOverAnyAtPairInDispatchCompiled`. A size in such a type, `sized[\nat n\](f: Sized[\n\] -> ZZ32)` at a function on `Any`, is passed over as well. There nothing gives `n`, which is item 35's question again.
 
 ### What waits for `takes`
 
-The last commit on `probe/together-2`, on both branches: the order of functions at the call's number of values (R-1510, R-1581), all values as one tuple at a varargs declaration (R-1723, R-1331's second half), and R-1048's pairs. `evalVarargs` splits a tuple in every case today. It is one method, and has to read the choice that the checker writes into the tree. R-1048's dispatch is right here, but the value dies at `(Any, Any)` in the class loader (R-1827), which is no file of this branch.
+The last commit on `probe/together-2`, on both branches: the order of functions at the call's number of values (R-1510, R-1581), all values as one tuple at a varargs declaration (R-1723, R-1331's second half), and R-1048's pairs. `evalVarargs` splits a tuple in every case where the static type is one. It is one method, and has to read the choice that the checker writes into the tree. `programs/OneValueAnotherTakes.fss` is a program for it: for `w: Any = ("a", "b")`, `two(w)` runs `two(x: Any, xs: ZZ32...)` where walk runs `two(a: String, b: String)`. The dispatch method of a declaration holds only those that are more specific than it at every number of values, and the second is so at two alone. R-1048's dispatch is right here, but the value dies at `(Any, Any)` in the class loader (R-1827), which is no file of this branch.
+
+`1044e0082d` changes `OverloadSet.ArmCalls`: `arm(…)` has one more argument, `ways`, and an arm is put into the list by `add(arms, …)`. An edit of `probe/together-2` in these lines will conflict.
 
 ### Rows that stay, whose code this branch edits
 
 - **R-1389's second half:** two generic methods of a trait that differ only in the trait's own parameter, 'ClassFormatError: Duplicate field name' (`XXXGenericMethodAtTraitParameter`). The name of a finder holds every static parameter at its bound (`FnNameInfo.normalizedSchema`). A repair renames the finders of all generic traits across both libraries, so it is a rung of its own. For functional methods the compiler stops before that, in `CodeGen.overloadedValue` (`programs/FunctionalGenericAlike.fss`). I had a repair of that and took it back: behind it stands the duplicate field, so no test can see it.
+- **R-1212 for methods:** two generic methods of one trait with one parameter name and other bounds, 'ZipException: duplicate entry' (`reader/RdMethodsOneParameterName.fss`), as before. By reading: their templates have the name of a finder, and each type that inherits them finds them by it. So it belongs to the same rung as R-1389's second half.
 - **R-1420, R-1574:** an overloaded name that no arrow type receives, above. **R-339:** a name writes `☃` for no parameter and for `()` alike.
 - **R-307's other half,** the inference of a `bool` static argument at a call, is the checker's.
 - **The positional rule** (P-45, F-75) could be narrowed to declarations that a call with written static arguments can reach. Item 60 of the review queue has that question. New for it: the dispatcher's own need of the rule is gone.
