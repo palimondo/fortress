@@ -21,6 +21,11 @@ trait Shape end
 object Circle extends Shape end
 object Square extends Shape end
 object Tag[\T\]() end
+trait Puts
+  put(xs: Any...): String = "Any..."
+  put[\T\](p: (T, String)): String = "(T, String)"
+end
+object Put extends Puts end
 
 pairs(a: ZZ32, xs: (ZZ32, String)...): String = "pairs " || |xs|
 pairs(xs: Any...): String = "Any..."
@@ -85,6 +90,11 @@ run(): () = do
     assert(taken(takes(z, fs, fs, fs)), "at Shape", "functions of any shape")
     assert(taken(takes(z, fs, fs, fc)), "at Circle", "one that takes circles alone, the last")
     assert(taken(takes(z, fs, fs, fc, fs)), "at Circle", "and before the last")
+    q: Any = s
+    assert(Put.put(q, q), "(T, String)", "a generic method that takes two values as a pair")
+    assert(Put.put(f, q), "(T, String)", "one of them a function")
+    assert(Put.put(p, q), "(T, String)", "one of them a pair")
+    assert(Put.put(p, z), "Any...", "and no String")
     println("PASS")
   end
 
