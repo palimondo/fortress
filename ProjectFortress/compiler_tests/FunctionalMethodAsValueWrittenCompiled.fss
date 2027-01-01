@@ -1,0 +1,37 @@
+(* A functional method of a generic type, named as a value with its own static arguments written, takes the type's from the arrow type that receives it: in the type itself, where the code around has a static parameter of the same name and of another, and at a type below (traits.tex, section "Method Declarations"; functions.tex, section "Functions"). *)
+component FunctionalMethodAsValueWrittenCompiled
+export Executable
+
+object Word end
+object Holder[\T\](x: T)
+  beside[\U\](self, u: U): U = u
+  kept[\U\](self, u: U): T = self.x
+  own(): String = do f: (Holder[\T\], String) -> String = beside[\String\]; f(self, "own") end
+  given(): String = app(beside[\String\], self)
+end
+trait Sized[\nat k\]
+  above[\nat n\](self): ZZ32 where { n > k } = n
+end
+object Two extends Sized[\2\] end
+
+app[\V\](f: (Holder[\V\], String) -> String, h: Holder[\V\]): String = f(h, "app")
+appKept[\V\](f: (Holder[\V\], ZZ32) -> V, h: Holder[\V\]): V = f(h, 1)
+appTwo(f: Two -> ZZ32): ZZ32 = f(Two)
+sameName[\T\](h: Holder[\T\]): String = app(beside[\String\], h)
+otherName[\S\](h: Holder[\S\]): String = app(beside[\String\], h)
+crossed[\U\](h: Holder[\U\]): U = appKept(kept[\ZZ32\], h)
+
+run(): () = do
+    h = Holder[\Word\](Word)
+    assert(h.own(), "own", "in the type, a variable")
+    println("REACHED")
+    assert(h.given(), "app", "in the type, an argument")
+    assert(sameName(h), "app", "in a function whose static parameter has the name of the type's")
+    assert(otherName(h), "app", "in a function whose static parameter has another name")
+    w = crossed(Holder[\String\]("kept"))
+    assert(w, "kept", "in a function whose static parameter has the name of the method's")
+    assert(appTwo(above[\3\]), 3, "a size above the one of the type below")
+    println("PASS")
+  end
+
+end
