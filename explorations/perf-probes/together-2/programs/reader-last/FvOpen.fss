@@ -1,0 +1,47 @@
+(* References whose arrow type leaves something open, or does not fit: each has to be refused. *)
+component FvOpen
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+object Holder[\T\](x: T)
+  ret(self): T = self.x
+  made[\U\](self): Holder[\U\] = fail("made")
+  told(self): String where { T extends Shows } = self.x.show()
+  eq(self, o: T): String = "eq"
+end
+trait Bounded[\T extends Shows\]
+  bound(self): String = "bound"
+end
+object Sz[\nat n\]
+  long(self): String where { n > 3 } = "long"
+  exact(self): String where { n = 3 } = "exact"
+end
+app2[\X, Y\](f: X -> Y): String = "app2"
+app3[\X, Y\](f: X -> Y, x: X): Y = f(x)
+appH[\U\](f: Holder[\U\] -> String): String = "appH"
+
+r1(): () = do f: Any -> Any = ret; () end
+r2(): () = do f: Holder[\Word\] -> Plain = ret; () end
+r3(): () = do f: Holder[\Word\] -> Any = made; () end
+r4(): () = do f: Holder[\Plain\] -> String = told; () end
+r5[\T\](): () = do f: Holder[\T\] -> String = told; () end
+r6(): String = app2(ret)
+r7[\T\](): String = app2(ret)
+r8[\T\](h: Holder[\T\]): T = app3(ret, h)
+r9(): String = appH(told)
+r10[\T\](): String = appH(told)
+r11[\nat n\](): () = do f: Sz[\n\] -> String = long; () end
+r12[\nat n\](): () = do f: Sz[\n\] -> String = exact; () end
+r13[\nat n\](): () where { n > 3 } = do f: Sz[\n\] -> String = long; () end
+r14(): () = do f: (Holder[\Word\], Plain) -> String = eq; () end
+r15[\H extends Holder[\Word\]\](h: H): Word = do f: H -> Word = ret; f(h) end
+
+run(): () = println("DONE")
+
+end

@@ -1,0 +1,53 @@
+(* Calls of a varargs declaration from a generic function, a generic type's method and a closure, whose one value is held at a type parameter or at Any and is a pair at the run. *)
+component DvGen
+export Executable
+
+object Word end
+count(xs: Any...): ZZ32 = |xs|
+after(x: Any, ys: Any...): ZZ32 = |ys|
+strs(x: Any, ys: String...): ZZ32 = |ys|
+strs2(x: Any): ZZ32 = typecase x of (Any, String) => strs(x) else => 7 end
+each[\T\](xs: T...): ZZ32 = |xs|
+over(xs: Any...): String = "any " || |xs|
+over(a: ZZ32, xs: String...): String = "zz " || |xs|
+over(p: (Word, Any)): String = "word"
+
+object C
+  m(xs: Any...): ZZ32 = |xs|
+  fm(self, xs: Any...): ZZ32 = |xs|
+  g[\U\](u: U, xs: Any...): ZZ32 = |xs|
+end
+object Hold[\T\](t: T)
+  getter two(): ZZ32 = strs(self.t)
+  toCount(): ZZ32 = count(self.t)
+  toEach(): ZZ32 = each[\T\](self.t)
+  toM(): ZZ32 = C.m(self.t)
+  toF(): ZZ32 = fm(C, self.t)
+  toOver(): String = over(self.t)
+end
+gen[\T\](t: T): String = "" || count(t) || after(t) || strs2(t) || C.m(t) || fm(C, t) || C.g(t) || " " || over(t)
+anyOf(t: Any): String = "" || count(t) || after(t) || strs2(t) || C.m(t) || fm(C, t) || C.g(t) || " " || over(t)
+given(f: Any -> ZZ32, t: Any): ZZ32 = f(t)
+given2(f: (Any, Any) -> ZZ32, t: Any): ZZ32 = f(t, t)
+
+run(): () = do
+    s: String = "s"
+    p = (1, s)
+    println("1 " || gen(p) || "; " || anyOf(p))
+    println("2 " || gen(Word) || "; " || anyOf(Word))
+    println("3 " || gen((Word, 2)) || "; " || anyOf((Word, 2)))
+    println("4 " || gen((1, s, s)) || "; " || anyOf((1, s, s)))
+    println("5 " || gen((1, (s, s))) || "; " || anyOf((1, (s, s))))
+    h = Hold[\(ZZ32, String)\]((1, s))
+    println("6 " || h.toCount() || h.toEach() || h.toM() || h.toF() || h.two || " " || h.toOver())
+    k = Hold[\Word\](Word)
+    println("7 " || k.toCount() || k.toEach() || k.toM() || k.toF() || k.two || " " || k.toOver())
+    c = fn (t: Any): ZZ32 => count(t)
+    println("8 " || c((1, s)) || " " || given(c, (1, s)) || " " || given(count, (1, s)) || " " || given2(count, (1, s)))
+    println("9 " || count(p asif Any) || count((p asif Any)) || count(p asif Any, 1) || after(1, p asif Any) || " " || over(p asif Any))
+    q: Any = p
+    println("10 " || count(if |s| = 1 then q else s end) || count(do q end) || count(q, q))
+    println("DONE")
+  end
+
+end

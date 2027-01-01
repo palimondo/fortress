@@ -1,0 +1,16 @@
+(* What FvVar asks, of functions: one with a varargs parameter as a value of an arrow type with fixed parameters. *)
+component FnVar
+export Executable
+
+plain(xs: ZZ32...): String = "plain " || |xs|
+many[\T\](xs: T...): String = "many " || |xs|
+
+run(): () = do
+    f1: (ZZ32, ZZ32) -> String = plain
+    println("1 " || f1(1, 2))
+    f3: (ZZ32, ZZ32) -> String = many
+    println("3 " || f3(1, 2))
+    println("DONE")
+  end
+
+end

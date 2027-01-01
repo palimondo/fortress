@@ -1,0 +1,50 @@
+(* The tuple that the run time makes of a call's values, whose class takes any element: taken apart, returned, kept in a field and a list, compared, matched by a typecase, given to a generic function and to a parameter of its own type. *)
+component DvTuple
+import List.{...}
+export Executable
+
+object Word end
+object Keep[\T\](t: T)
+  kind(): String = typecase self.t of
+      x: (ZZ32, String) => "(ZZ32, String)"
+      else => "else"
+    end
+end
+ident[\T\](t: T): T = t
+shown(p: (ZZ32, String)): String = do (a, b) = p; "" || a || b end
+held(p: Any): String = typecase p of
+      x: (ZZ32, String) => "zs " || shown(x)
+      x: (Any, Any) => "aa"
+      else => "else"
+    end
+trait T0
+  put(xs: Any...): String = "Any... " || |xs|
+  put[\T\](p: (T, String)): String = do
+      (a, b) = p
+      k = Keep[\(T, String)\](p)
+      l = <|p, p|>
+      q = ident(p)
+      r: Any = p
+      "pair " || b || " " || k.kind() || " " || |l| || " " || held(q) || " " || held(r) || " " || (r = q) || " " || held(l[0])
+    end
+  one(xs: Any...): String = "Any... " || |xs|
+  one(p: (ZZ32, String)): String = shown(p) || " " || held(p) || " " || Keep[\(ZZ32, String)\](p).kind()
+  two(xs: Any...): String = "Any... " || |xs|
+  two(p: ((ZZ32, String), ZZ32 -> ZZ32)): String = do (a, f) = p; shown(a) || " " || f(2) end
+end
+object O extends T0 end
+
+run(): () = do
+    i: Any = 1
+    s: Any = "s"
+    p: Any = (1, "s")
+    f: Any = fn (x: ZZ32): ZZ32 => x + 1
+    println("1 " || O.put(i, s))
+    println("2 " || O.put(p, s))
+    println("3 " || O.one(i, s))
+    println("4 " || O.two(p, f))
+    println("5 " || O.put(s, i) || " " || O.one(s, s) || " " || O.two(f, p))
+    println("DONE")
+  end
+
+end

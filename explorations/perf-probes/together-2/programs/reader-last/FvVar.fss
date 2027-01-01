@@ -1,0 +1,23 @@
+(* A functional method with a varargs parameter as a value: of a plain type, and of a generic one. *)
+component FvVar
+export Executable
+
+object P
+  spreadP(self, xs: ZZ32...): String = "P " || |xs|
+end
+object Holder[\T\](x: T)
+  spread(self, xs: T...): String = "H " || |xs|
+end
+many[\T\](xs: T...): String = "many " || |xs|
+
+run(): () = do
+    f1: (P, ZZ32, ZZ32) -> String = spreadP
+    println("1 " || f1(P, 1, 2))
+    f3: (ZZ32, ZZ32) -> String = many
+    println("3 " || f3(1, 2))
+    f2: (Holder[\ZZ32\], ZZ32, ZZ32) -> String = spread
+    println("2 " || f2(Holder[\ZZ32\](1), 1, 2))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,32 @@
+(* Overloads of which one has varargs, or a tuple, one more specific than the other only under its clause. *)
+component CpVar
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+object Bag[\V\](v: V)
+  many(xs: Shape...): String = "shapes"
+  many(a: V, b: V): String where { V extends Shape } = "own"
+  pair(p: (Shape, Shape)): String = "shapes"
+  pair(p: (V, V)): String where { V extends Shape } = "own"
+  one(a: Shape, b: Shape): String = "shapes"
+  one(a: V, b: Shape): String where { V extends Shape } = "own"
+  arrow(f: Ring -> Shape): String = "shape"
+  arrow(f: Ring -> V): String where { V extends Shape } = "own"
+end
+bag[\V\](b: Bag[\V\], s: Shape, t: Shape, f: Ring -> Shape): String = b.many(s, t) || " " || b.pair((s, t)) || " " || b.one(s, t) || " " || b.arrow(f)
+
+run(): () = do
+    b = Bag[\Ring\](Ring)
+    c = Bag[\Plain\](Plain)
+    ring = fn (x: Ring): Ring => x
+    sq = fn (x: Ring): Sq => Sq
+    println("holds " || bag(b, Ring, Ring, ring) || "; due own own own own")
+    println("other " || bag(b, Ring, Sq, sq) || "; due shapes shapes own shape")
+    println("fails " || bag(c, Ring, Ring, ring) || "; due shapes shapes shapes shape")
+  end
+
+end

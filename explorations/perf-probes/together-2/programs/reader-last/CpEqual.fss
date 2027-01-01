@@ -1,0 +1,23 @@
+(* The instance at which the two overloads have the same parameter types and the clause holds. *)
+component CpEqual
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+end
+base(b: Base, s: Shape): String = b.kind(s)
+bag[\V\](b: Bag[\V\], s: Shape): String = b.kind(s)
+
+run(): () = do
+    b = Bag[\Shape\](Ring)
+    println("equal " || b.kind(Ring) || " " || base(b, Ring) || " " || bag(b, Ring) || "; due own own own")
+  end
+
+end

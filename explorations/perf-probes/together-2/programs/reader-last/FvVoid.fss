@@ -1,0 +1,19 @@
+(* At T = (): a functional method as a value. *)
+component FvVoid
+export Executable
+
+object Holder[\T\](x: T)
+  both(self, a: T): String = "both"
+  ret(self): T = self.x
+end
+
+run(): () = do
+    f1: Holder[\()\] -> () = ret
+    f1(Holder[\()\](()))
+    println("1")
+    f2: (Holder[\()\], ()) -> String = both
+    println("2 " || f2(Holder[\()\](()), ()))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,30 @@
+(* Overloads under size conditions and boolean ones, beside a trait condition. *)
+component CpSize
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V, nat n\](v: V) extends Base
+  kind(a: V): String where { V extends Shape, n > 2 } = "own"
+end
+object Flag[\bool p\] extends Base
+  kind(a: Ring): String where { NOT p } = "ring"
+end
+base(b: Base, s: Shape): String = b.kind(s)
+bag[\V, nat n\](b: Bag[\V, n\], s: Shape): String = b.kind(s)
+flag[\bool p\](b: Flag[\p\], s: Shape): String = b.kind(s)
+
+run(): () = do
+    println("holds " || base(Bag[\Ring, 3\](Ring), Ring) || " " || bag(Bag[\Ring, 3\](Ring), Ring) || " " || Bag[\Ring, 3\](Ring).kind(Ring) || "; due own own own")
+    println("size  " || base(Bag[\Ring, 2\](Ring), Ring) || " " || bag(Bag[\Ring, 2\](Ring), Ring) || " " || Bag[\Ring, 2\](Ring).kind(Ring) || "; due base base base")
+    println("type  " || base(Bag[\Plain, 3\](Plain), Ring) || " " || bag(Bag[\Plain, 3\](Plain), Ring) || "; due base base")
+    println("flag  " || base(Flag[\false\], Ring) || " " || flag[\false\](Flag[\false\], Ring) || " " || base(Flag[\true\], Ring) || " " || flag[\true\](Flag[\true\], Ring) || "; due ring ring base base")
+  end
+
+end

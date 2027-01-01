@@ -1,0 +1,45 @@
+(* References within the bodies of types and functions whose static parameters have the names of the method's. *)
+component FvScope
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Line extends Shows
+  show(): String = "line"
+end
+
+object Holder[\T\](x: T)
+  ret(self): T = self.x
+  pick[\U\](self, u: U): (T, U) = (self.x, u)
+  inside(): T = do f: Holder[\T\] -> T = ret; f(self) end
+  other[\U\](h: Holder[\U\]): U = do f: Holder[\U\] -> U = ret; f(h) end
+  turned[\U\](h: Holder[\U\]): (U, T) = do f: (Holder[\U\], T) -> (U, T) = pick; f(h, self.x) end
+end
+apply[\A, B\](f: A -> B, a: A): B = f(a)
+given[\T, U\](f: (Holder[\T\], U) -> (T, U), h: Holder[\T\], u: U): (T, U) = f(h, u)
+crossed[\U, T\](h: Holder[\U\], t: T): (U, T) = given(pick, h, t)
+mk[\T extends Shows\](): Holder[\T\] -> T = ret
+branch[\T\](b: Boolean): Holder[\T\] -> T = if b then ret else fn (h: Holder[\T\]): T => h.x end
+both[\T\](p: (Holder[\T\] -> T, Holder[\T\] -> T), h: Holder[\T\]): T = do (f, g) = p; g(h) end
+
+run(): () = do
+    w = Holder[\Word\](Word)
+    l = Holder[\Line\](Line)
+    println("1 " || w.inside().show())
+    println("2 " || w.other(l).show())
+    (a, b) = w.turned(l)
+    println("3 " || a.show() || " " || b.show())
+    (c, d) = crossed(w, Line)
+    println("4 " || c.show() || " " || d.show())
+    println("5 " || mk[\Line\]()(l).show())
+    println("6 " || branch[\Word\](true)(w).show() || " " || branch[\Word\](false)(w).show())
+    println("7 " || both[\Word\]((ret, ret), w).show())
+    println("8 " || apply[\Holder[\Word\], Word\](ret, w).show())
+    println("DONE")
+  end
+
+end
