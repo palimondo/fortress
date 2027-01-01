@@ -64,3 +64,7 @@
 {"id": "34f6a313-5a9d", "file": "tmp/long-context/session", "how": "read"}
 {"id": "34f6a313-5a9d", "file": "tmp/long-context/started", "how": "read"}
 {"id": "34f6a313-5a9d", "file": "tmp/long-context/err.txt", "how": "read"}
+{"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/final.md", "version": "26feb5015fa7", "how": "read", "part": "1-1300 bytes"}
+{"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "47946c8c1e33", "how": "read", "part": "1-1300 bytes"}
+{"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/control.md", "version": "b9afc7ebb6d8", "how": "read", "part": "1-1300 bytes"}
+{"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/page.py", "version": "86e00b322d48", "how": "read", "part": "1-12, filtered"}
