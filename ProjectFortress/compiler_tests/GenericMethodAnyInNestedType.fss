@@ -1,0 +1,28 @@
+(* The type Any as an element of a pair, or as a static argument, within a generic method's parameter type: a value fits where the rest of its type does (overloading.tex, section "Applicability to Named Functional Calls"). *)
+component GenericMethodAnyInNestedType
+export Executable
+
+object Pair[\A, B\](a: A, b: B) end
+
+object O
+  nested[\T\](x: ((T, Any), ZZ32)): String = "((T, Any), ZZ32)"
+  nested(x: Any): String = "Any"
+  inPair[\T\](x: Pair[\T, Any\]): String = "Pair[T, Any]"
+  inPair(x: Any): String = "Any"
+end
+
+nestedAt(a: Any): String = O.nested(a)
+inPairAt(a: Any): String = O.inPair(a)
+
+run(): () = do
+  z: ZZ32 = 3
+  assert(nestedAt((("s", "t"), z)), "((T, Any), ZZ32)", "a pair of strings in a pair")
+  println("REACHED")
+  assert(nestedAt((("s", "t"), "u")), "Any", "a string beside it")
+  assert(nestedAt(("s", z)), "Any", "no pair in the pair")
+  assert(inPairAt(Pair[\ZZ32, Any\](z, "t")), "Pair[T, Any]", "a static argument Any")
+  assert(inPairAt(Pair[\ZZ32, String\](z, "t")), "Any", "a static argument String")
+  println("PASS")
+end
+
+end

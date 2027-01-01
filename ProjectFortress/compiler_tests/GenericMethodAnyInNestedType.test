@@ -1,0 +1,4 @@
+tests=GenericMethodAnyInNestedType
+link
+run
+run_out_contains=PASS
