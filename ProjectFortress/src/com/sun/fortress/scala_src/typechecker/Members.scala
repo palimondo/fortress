@@ -140,6 +140,9 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
         case _ => None }
       case _ => None }
 
+  /** The conditions, at tt, that d's where clause states on the static parameters of the type that declares it. */
+  def conditionsStatedBy(d: Declaration): JavaList[WhereConstraint] = toJavaList(constraints(conditionsOf(d)))
+
   /** The conditions under which tt extends the type named n, of the ways that lead there the one with the fewest. */
   def conditionsTo(n: Id): JavaList[WhereConstraint] =
     toJavaList(paths.get(keyOf(n)).toList.flatMap(ps => constraints(ps.minBy(p => (p.size, p.toList.sorted.toString)))))
