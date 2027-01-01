@@ -391,6 +391,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             new java.util.IdentityHashMap<TopSortItemImpl<TaggedFunctionName>, Integer>();
         for (int fi = 0; fi < pofuns.length; fi++) {
             TaggedFunctionName f = pofuns[fi].x;
+            boolean twoWays = Signature.of(f.tagF).get().takesTogether();
             int i = 1; // for self
             /* Count the number of functions in LSTSF that are more
              * specific than or equal to f, or come between f's two ways
@@ -405,7 +406,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                             System.err.println(g.toString() + " is <= " + f.toString());
                         i++;
                         pofuns[gi].edgeTo(pofuns[fi]);
-                    } else if (canRunFor(f, g) && !fLessSpecThanG(g, f))
+                    } else if (twoWays && canRunFor(f, g) && !fLessSpecThanG(g, f))
                         i++;
                 }
             }
