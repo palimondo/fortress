@@ -1,4 +1,4 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
@@ -117,6 +117,14 @@ if __name__ == '__main__':
         print('\nFields of their own, in how many episodes, with one for example:', '; '.join('%s (%d, %s)' % (k, len(v), v[0]) for k, v in sorted(own.items(), key=lambda x: -len(x[1]))) or 'none')
         print('\nKinds, in how many episodes:', '; '.join('%s (%d)' % (k, kinds.get(k, 0)) for k in ABOUT + SORT))
         sys.exit()
+    if sys.argv[1:] == ['--short']:
+        old = []
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
+            d = read(open(f, encoding='utf-8').read()); n = os.path.basename(f)[:-5]
+            if not d.get('outcome'): old.append(n)
+            print('\n\n'.join(['# ' + n, '%s. %s' % (d['when'], d['episode'])] + ['%s: %s' % (k, ' '.join(d[k].split())) for k in ('matter', 'outcome', 'open') if d.get(k)]), end='\n\n\n')
+        if old: print('Of the first form, without an outcome (%d): %s' % (len(old), ', '.join(old)), file=sys.stderr)
+        sys.exit(bool(old))
     if sys.argv[1:2] == ['--text']:
         for f in sys.argv[2:]:                 # a path, or the name alone
             if not os.path.exists(f): f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes', f + '.yaml')
