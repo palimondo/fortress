@@ -7,7 +7,7 @@ The code of a generic function or type is written once, and every instance share
 - **A condition of the assumed type's member.** `(self asif Bag[\T\]).size()`, where `Bag` declares `size` only where `T extends Shown`. The third rung of `probe/members` refused this (`70c4db8e7d`).
 - **An assumed type that names a static parameter.** `(P asif Picker).pick(a asif T)` with `pick(a: Any)` beside `pick(a: Word)`. The call ran the declaration that the checker chose, for every `T`, without a word: the base `d1bbbfa4ca` prints `any, any, any` for `any, shown, word`. No clause is needed for it. Nobody had this one in the record.
 
-Now the call tests at the run what the code leaves open, and both answer as walk does. `70c4db8e7d`'s refusal is gone.
+Now the call tests at the run what the code leaves open, and answers as walk does, but in the forms that are refused by name ("What stays"). `70c4db8e7d`'s refusal is gone.
 
 ## What was built
 
@@ -27,11 +27,11 @@ Now the call tests at the run what the code leaves open, and both answer as walk
 | R-818, a call at some assumptions but not all | ends for an assumed receiver and an assumed self (`AsIfPartialReceiverCompiled`, `AsIfPartialMethodCompiled`). It stays for an assumed argument where the receiver is none, and for a functional method in a function's dispatch: `XXXAsIfPartialDottedArgCompiled`, `XXXAsIfArgumentConditionalOverloadCompiled`, `XXXAsIfPartialWithFunctionalMethodCompiled`. The row's reproducer was `XXXAsIfPartialMethodCompiled`; it can be `XXXAsIfPartialDottedArgCompiled` |
 | the two draft rows of `record.md` on a clause that the scope leaves open, at a member and at a function | not to be opened; `AsIfConditionalMemberCompiled`, `AsIfConditionalOperatorCompiled`, `AsIfSizeConditionMemberCompiled`, `AsIfFunctionClauseCompiled` |
 
-An assumed argument at a receiver that is none is another question: the receiver's run-time type can have more declarations than its static type shows.
+An assumed argument at a receiver that is none is another question: the receiver's run-time type can have more declarations than its static type shows. R-1217 and R-1251 (the chosen declaration has static parameters itself), R-1218 (a function of another component) and R-1219 (`self` is not the first parameter) stay too: none of them is about what an instance decides.
 
 ## What stays, and is refused
 
-Each had run the checker's choice without a word, and each has a test that asserts the right answer.
+The three compiled ones ran the checker's choice without a word where the assumed type names a static parameter. Each has a test that asserts the right answer. The two of walk are finds beside the work.
 
 Draft rows, in the ledger's form:
 
@@ -62,3 +62,4 @@ Not run: a whole suite, the gate, a timing.
 - It starts at `fcc32bcaa5`. It changes `CodeGen` from `traitBody` to `partiallyAssumedCall`, `Members` at `beside`, `undecided` and `overloaded`, `OverloadSet` at the conditions, the descriptors and the dispatch among some members, and a few lines of `Arm` and `Signature`. `ClassPlan` is untouched.
 - `CodeGen.emitBodyGivenBy`, `refuseUndecided` and `Members.undecided` are gone.
 - `record.md` of `probe/members` has the two draft rows that now need not open.
+- `git merge-tree` with `probe/together-2` at `097a478fa5` shows no conflict. That merge was not built.
