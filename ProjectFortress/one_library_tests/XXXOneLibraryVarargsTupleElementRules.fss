@@ -1,0 +1,33 @@
+(* A call of several values can go to a varargs declaration as one tuple: the one argument of its varargs parameter, or its one plain parameter. The overloading rules hold there at each number of values, also where the tuple has more elements than a declaration of the name has parameters (advanced/overloading.tex, sections "Subtype Rule" and "Meet Rule"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryVarargsTupleElementRules
+export Executable
+
+(* Neither is the more specific at five values as one tuple. *)
+plain(x: (Any, String, Any, Any, Any), ys: ZZ32...): ZZ32 = |ys|
+plain(a: String, b: Any, cs: Any...): ZZ32 = |cs|
+
+(* The same, and the tuple is the one argument of a varargs parameter. *)
+element(ps: (Any, String, Any, Any, Any)...): ZZ32 = |ps|
+element(a: String, b: Any, cs: Any...): ZZ32 = |cs|
+
+(* Both take a call without arguments. *)
+empty(ps: (Any, String)...): ZZ32 = |ps|
+empty(ps: (Any, String, Any)...): ZZ32 = |ps|
+
+trait T
+  method(ps: (Any, String, Any)...): ZZ32 = |ps|
+  method(a: String, bs: Any...): ZZ32 = |bs|
+  (* Three pairs, each by itself. *)
+  pairs(ps: (Any, String)...): ZZ32 = |ps|
+  pairs(a: Any, b: Any, c: (String, Any), ds: ZZ32...): ZZ32 = |ds|
+  below(ps: (Any, Any)...): ZZ32 = |ps|
+end
+
+(* The inherited one takes no value and the own one takes one, so the own one does not stand for it. *)
+object O extends T
+  below(x: Any, ys: Any...): ZZ32 = |ys|
+end
+
+run(): () = ()
+
+end

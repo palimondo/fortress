@@ -8,10 +8,6 @@ beside(a: String, b: String): String = "String, String"
 beside(p: (String, Boolean), zs: String...): String = "(String, Boolean), String..."
 besideAtAny(a: Any): String = beside(a)
 
-(* One that takes the two as one pair is the more specific there too. *)
-besidePair(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)..."
-besidePair(p: (Any, String)): String = "(Any, String)"
-
 (* The second is less specific than the first at a ZZ32 as the second value, and more at two values as one tuple. *)
 between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 between(a: Any, b: Any): String = "Any, Any"
@@ -23,13 +19,6 @@ betweenTwo(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 betweenTwo(a: Any, b: String): String = "Any, String"
 betweenTwoAtAny(a: Any): String = betweenTwo(a)
 betweenWithin[\T\](a: T): String = between(a)
-
-(* No one of the first three is the more specific at two strings but the third, and it is there only as it takes them as one pair. *)
-met(x: (String, Any), ys: ZZ32...): String = "(String, Any), ZZ32... " || |ys|
-met(a: Any, b: String): String = "Any, String"
-met(p: (String, String), zs: Boolean...): String = "(String, String), Boolean... " || |zs|
-met(xs: Any...): String = "Any... " || |xs|
-metAtAny(a: Any): String = met(a)
 
 trait Holder
   generic(x: Any): String = "Any"
@@ -43,6 +32,12 @@ object H extends Holder
   generic[\T\](x: T, ys: ZZ32...): String = "T, ZZ32... " || |ys|
   plain(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 end
+
+(* Of two pairs held at Any one fits the varargs declaration one by one, and the other only the third. *)
+object Box[\T\](v: T) end
+boxAtAny(x: Any, ys: Box[\ZZ32\]...): String = "Any, Box[ZZ32]..."
+boxAtAny(a: String, b: Box[\ZZ32\]): String = "String, Box[ZZ32]"
+boxAtAny[\T extends Object\](a: String, b: Box[\T\]): String = "String, Box[T]"
 
 (* The second is tried with the call's values put together as one tuple, whatever they are. *)
 togetherAt(x: Any, ys: ZZ32...): String = "Any, " || |ys|
@@ -66,20 +61,16 @@ run(): () = do
     assert(besideAtAny(words), "(String, Boolean), String...", "a string and a boolean, which another varargs one takes as one pair")
     assert(besideAtAny(mixed), "Any, ZZ32...", "a string and a number")
     assert(besideAtAny(pair), "Any, ZZ32...", "a number and a string")
-    assert(besidePair(pair), "(Any, String)", "a pair that a declaration of one parameter takes")
-    assert(besidePair(two), "Any, (Object, Any, Boolean)...", "a pair that it does not take")
-    assert(metAtAny(strings), "(String, String), Boolean... 0", "a pair at the meet of two others")
-    assert(metAtAny(pair), "Any, String", "a pair that the second takes")
-    assert(metAtAny((t, 4)), "(String, Any), ZZ32... 1", "a pair and a number, which the first takes one by one")
-    assert(metAtAny((n, true)), "Any... 2", "two values that the last alone takes")
-    assert(metAtAny((s, o)), "(String, String), Boolean... 0", "two strings, one held as an Object")
-    assert(metAtAny(words), "(String, Any), ZZ32... 0", "a pair that the first takes as one")
     assert(h.held(strings), "String, String", "a method, two strings")
     assert(h.held(pair), "Any, ZZ32...", "a method, a number and a string")
     assert(togetherAt(nested), "((String, String), String), 0", "a pair and a string as one pair")
     assert(togetherAt(t, n), "Any, 1", "a pair and a number, one by one")
     assert(togetherAt(pair), "Any, 0", "a number and a string as one pair")
     assert(togetherAt(mixed), "Any, 1", "a string and a number, one by one")
+    number: Any = ("s", Box[\ZZ32\](3))
+    word: Any = ("s", Box[\String\]("t"))
+    assert(boxAtAny(number), "String, Box[ZZ32]", "a pair of a generic type, held at Any")
+    assert(boxAtAny(word), "String, Box[T]", "of another instance, which the varargs parameter does not take")
     assert(between(s, n), "Any, ZZ32... 1", "two that fit one by one")
     assert(between(s, o), "String, String", "two strings, one held as an Object")
     assert(between(s, q), "Any, ZZ32... 1", "a number held as an Object")

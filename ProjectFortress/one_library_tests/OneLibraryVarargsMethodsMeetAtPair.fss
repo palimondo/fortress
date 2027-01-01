@@ -1,0 +1,30 @@
+(* Two varargs methods that both take a pair as their plain parameter's value, with no value for their varargs parameter, and neither more specific: a third that takes the pair at the meet of the two makes the set valid, and runs there (advanced/overloading.tex, section "Meet Rule"). *)
+component OneLibraryVarargsMethodsMeetAtPair
+export Executable
+
+trait T
+  m(x: Any): String = "Any"
+  m(a: (Boolean, Any), bs: String...): String = "(Boolean, Any), String... " || |bs|
+end
+object O extends T
+  m(a: (Any, ZZ32), bs: Boolean...): String = "(Any, ZZ32), Boolean... " || |bs|
+  m(p: (Boolean, ZZ32)): String = "(Boolean, ZZ32)"
+  held(x: Any): String = m(x)
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    p: Any = (true, n)
+    assert(O.m((true, n)), "(Boolean, ZZ32)", "the pair that the third takes")
+    println("REACHED")
+    assert(O.m((true, n), "s"), "(Boolean, Any), String... 1", "a string after it")
+    assert(O.m((true, n), true), "(Any, ZZ32), Boolean... 1", "a boolean after it")
+    assert(O.held(p), "(Boolean, ZZ32)", "the pair held at Any")
+    assert(O.held((true, "s")), "(Boolean, Any), String... 0", "another, which the inherited one takes")
+    assert(O.held(("s", n)), "(Any, ZZ32), Boolean... 0", "and one that the own one takes")
+    assert(O.held((p, true)), "(Any, ZZ32), Boolean... 1", "a pair in a pair, whose second is a boolean")
+    assert(O.held(n), "Any", "one value")
+    println("PASS")
+  end
+
+end

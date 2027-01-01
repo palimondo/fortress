@@ -48,6 +48,17 @@ taken(x: Any): String = typecase x of
     else => "Any..."
   end
 
+(* All the values as one tuple at the one plain parameter of a varargs declaration: it takes a pair so, and one that takes the two as its own pair is the more specific. *)
+besidePair(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)..."
+besidePair(p: (Any, String)): String = "(Any, String)"
+
+(* No one of the first three is the more specific at two strings but the third, and it is there only as it takes them as one pair. *)
+met(x: (String, Any), ys: ZZ32...): String = "(String, Any), ZZ32... " || |ys|
+met(a: Any, b: String): String = "Any, String"
+met(p: (String, String), zs: Boolean...): String = "(String, String), Boolean... " || |zs|
+met(xs: Any...): String = "Any... " || |xs|
+metAtAny(a: Any): String = met(a)
+
 hWithin[\T extends Object\](a: ZZ32, x: T, y: T): String = h(a, x, y)
 boxesWithin[\T extends Object\](x: Object, y: T, z: T): String = boxes(x, y, z)
 
@@ -103,6 +114,15 @@ run(): () = do
     assert(beside(Put, p), "(Any, String)", "a functional method, a pair beside the receiver")
     assert(besideAt(Put, z, q), "Any... 2", "a generic functional method, two values beside the receiver")
     assert(besideAt(Put, p), "(T, String)", "a generic functional method, a pair beside the receiver")
+    two: Any = (3, 4)
+    assert(besidePair(p), "(Any, String)", "a pair that a declaration of one parameter takes")
+    assert(besidePair(two), "Any, (Object, Any, Boolean)...", "a pair that it does not take")
+    assert(metAtAny((s, s)), "(String, String), Boolean... 0", "a pair at the meet of two others")
+    assert(metAtAny((n, s)), "Any, String", "a pair that the second takes")
+    assert(metAtAny(((s, s), 4)), "(String, Any), ZZ32... 1", "a pair and a number, which the first takes one by one")
+    assert(metAtAny((n, true)), "Any... 2", "two values that the last alone takes")
+    assert(metAtAny((s, q)), "(String, String), Boolean... 0", "two strings, one held as an Object")
+    assert(metAtAny((s, true)), "(String, Any), ZZ32... 0", "a pair that the first takes as one")
     println("PASS")
   end
 
