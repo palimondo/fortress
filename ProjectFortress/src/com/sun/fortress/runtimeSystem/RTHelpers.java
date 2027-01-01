@@ -11,6 +11,7 @@ import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
@@ -458,15 +459,17 @@ public class RTHelpers {
         return true;
     }
 
-    /** The one value that values are together, a tuple of the types that they have now, () of none, or one value itself. */
+    /**
+     * The one value that values are together: a tuple, () of none, or one value itself.  The
+     * tuple's class has the element type Any at each place, which every value has.  Its type is
+     * that of its elements, whatever its class (InstantiatingClassloader.instantiateConcreteTuple).
+     */
     public static Object tuple(Object[] values) {
         if (values.length == 0) return FVoid.make();
         if (values.length == 1) return values[0];
-        List<CompiledName> types = new ArrayList<CompiledName>();
-        for (Object v : values) types.add(CompiledName.read(((fortress.AnyType.Any) v).getRTTI().className()));
-        String tuple = atArguments(CompiledName.read(InstantiatingClassloader.CONCRETE_TUPLE + CompiledName.TEMPLATE_ARGUMENTS), types);
+        String tuple = CompiledName.spell(InstantiatingClassloader.CONCRETE_TUPLE, Collections.nCopies(values.length, Naming.ANY_TYPE_CLASS));
         try {
-            return method(MainWrapper.icl.loadClass(Naming.sepToDot(tuple)), "make", values.length).invoke(null, values);
+            return method(MainWrapper.icl.loadClass(Naming.sepToDot(Naming.mangleFortressIdentifier(tuple))), "make", values.length).invoke(null, values);
         } catch (ReflectiveOperationException e) {
             throw new Error(e);
         }
