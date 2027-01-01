@@ -7866,7 +7866,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int p = vt.getElements().size();
         /* One argument is read by its type, as the checker reads it against a varargs domain
          * and walk passes it: one of type () gives no value, and a tuple its elements.  Where
-         * only the run tells whether its value is one of these, it is asked there. */
+         * only the run tells whether its value is one of these, it is asked there, but where
+         * the call assumes a type for the value: that one is the value's type at the run too
+         * (type-annotation.tex, section "Type Assumption"). */
         int elements = 0;
         if (args.size() == 1 && beside == x) {
             Expr arg = args.get(0);
@@ -7875,7 +7877,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 args = Collections.<Expr>emptyList();
             } else {
                 elements = tupleSize(exprType(arg));
-                if (elements == 0 && Signature.canHoldTuple(exprType(arg))) {
+                if (elements == 0 && !(arg instanceof AsIfExpr) && Signature.canHoldTuple(exprType(arg))) {
                     evalOneOrItsElements(x, args, p == 0 ? null : vt.getElements().get(0), elem);
                     return Taken.at(NamingCzar.varargsDomainAsArray(vt));
                 }

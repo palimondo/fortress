@@ -1227,7 +1227,8 @@ members.get(0) + "\n" +
             Type only = varargs == null && least == 1 ? asked.get(0) : null;
             /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
             if (varargs == null) {
-                int n = only instanceof TupleType ? ((TupleType) only).getElements().size() : least;
+                /* Beside self a tuple is one value of two. */
+                int n = only instanceof TupleType && selfIndex() == Naming.NO_SELF ? ((TupleType) only).getElements().size() : least;
                 /* One that answers a declaration which it overrides takes each call of it. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
