@@ -40,7 +40,8 @@ These commits, in this order:
 
 | commit | what |
 |---|---|
-| `b914c5fbdd`, `c99bc08940` | first rung: the place, and what it replaces. No verdict changes, so there is no test but `SignatureJUTest`, and equal class files are the proof |
+| `b914c5fbdd`, `c99bc08940` | first rung: the place, and what it replaces. No verdict was meant to change, so there is no test but `SignatureJUTest`, and equal class files are the proof |
+| `309488797e`, `15556a66e1` | with the first rung too: a functional method of a generic type as a value. The first rung changed one verdict after all, below |
 | `324d32d5b0`, `9d3b9db3bf`, `c923c49223`, `58b87ac592` | R-1764, in the code generator: the tests, the code, and the reader's test and repair for a functional method whose `self` is not first |
 | `4036475d43`, `1a31aa36a6`, `163bb929af`, `163cd6891b`, `31eeb13acf`, `296a38b730`, `37d1ebb46c` | second rung, the number of values; the reader's repair of the check of abstract methods; and R-1048's pairs refused again, with the reader's two tests for them |
 | `cd12507666`, `f48239fa72` | R-1825, `members`' two commits (`5e9fe1925a`, `c9aba6ece8`). Whoever lands second leaves them out |
@@ -48,6 +49,8 @@ These commits, in this order:
 | `5de02ff5d1`, `340a046679`, `410b9d57db`, `ff119b6baf`, `f606e50239` | R-1544, the Return Type Rule at a tuple instance; the reader's repair for walk, where a `where` clause bounds the method; and an expected failure for the one valid pair that the rule costs |
 
 In each pair the tests come alone, then the code with the deletion of what it replaces. A rung needs those above it, with two exceptions: R-1764's needs none of them, and R-1544's needs the first and the second alone. Both I read from the code: I built neither by itself. The fourth stands before the third since the third accepts calls that only the fourth lets run.
+
+**What the first rung lost.** `f: Holder[\Word\] -> String = told`, for a functional method `told(self): String where { T extends Shows }` of `object Holder[\T\]`, compiled on the base, and is refused on this branch, since `b914c5fbdd` as I read it. The base's `makeArrowFromFunctional` made a parameter that a clause bounds anew and forgot that it is the type's (`NF.makeStaticParam`). So the checker took it for the method's own, and found its argument from the arrow type. `Signature` keeps it the type's, and for those the checker did not look there. The reader of `members`' third rung found it. `15556a66e1` looks there for both, so it also ends the base's wider gap: a functional method of a generic type without a clause is refused there as a value, with a bound in the type's header or without, and walk runs it. A size condition is asked at the arguments found. Two tests, `FunctionalMethodAsValueCompiled` and `XXXFunctionalMethodAsValueRefused`. The patch applies to the first rung's own code too, `c99bc08940`; I built it on the whole branch alone. There, at `15556a66e1`: no class file of either library changes against `705681368d`'s, and green are 296 runs of `compiler_tests`, 60 of `one_library_tests` (values, functional methods, `where` clauses, conditions, maps) and the eight unit test classes that read the checker.
 
 **R-1048 across two rungs.** `37d1ebb46c` stands on R-1544's code. Where the second rung lands before R-1544's, its `OverloadingOracle.meetingInstances` is simply the base's, and `Declared.asOneTuple` comes with R-1544's.
 
@@ -80,6 +83,8 @@ The messages of the test commits have it for the second, the third and the fourt
 | `CoercionWhereVariableCondition` | 'Right-hand side has type O, but declared type is Word.' and more |
 | `one_library_tests/WhereVariableInParameterType` | 'Tag[\n\]->ZZ32 is not applicable to an argument of type Tag[\m\]' |
 | `SizeFixedThroughBound` | '… U extends X[\n\] … is not applicable to an argument of type Tag[\O\]' |
+| `FunctionalMethodAsValueCompiled` | 10 errors: 'Right-hand side has type Holder[\T\]->String, but declared type is Holder[\Word\]->String', or the call is not applicable |
+| `XXXFunctionalMethodAsValueRefused` | the same refusal for a valid line too, so 3 errors for 2 |
 | `one_library_tests/OneLibraryOpenedSizeAsOperand` | '[\n#15\](ZZ32, NatReflect.N[\n#15\])->ZZ32 is not applicable to an argument of type (ZZ32, NatReflect.NatParam)' |
 | `XXXExportMethodWhereClause` | "Saw wrong failure": the alias is not compared |
 | `tests/CoercionToOpenTypeTrait` | 'X is undefined.', on both paths |
