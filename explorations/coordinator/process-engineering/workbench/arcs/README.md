@@ -32,7 +32,15 @@ An episode ends with its days. The arcs are built on top of the episodes. An arc
 - **Then the systematic review of the whole flow, by both lists:** "Then Systematic review of this list of yours as well as what I mentioned already on my list."
 - **Episodes and arcs are the means, and for each piece there are four questions:** how and why it came about, what it is for, how well it works, and how to improve it. "It seems complex and complicated, but I think that episodes and arcs will help [us] holistically understand how and why these pieces came about, what is their purpose and how well they work and how to improve them."
 
-**Open:** how an arc is made, and who checks it. No arc is written yet.
+**Open:** how an arc is made, and who checks it. No arc is written yet, and nothing of what is proposed here has a go.
+
+**Proposed by the coordinator, put to the curator twice** (`6dd2ae09-7d60`, 00:43 UTC, and `010a90e3-f684`, 01:08 UTC, on 1 January 2027), **and not answered: how the FACTS arc is made.** It would start once the old episodes are written anew. The cost is some 2M tokens, an estimate, about half a percent of the week.
+
+1. **What it covers:** the whole way of a fact, and not the file alone: how a fact is found, written down, kept short, and brought to the worker who needs it. The file was cut again and again for the coordinator's boot, while the facts hardly reached the workers, so the two troubles belong together.
+2. **The writer** is a fresh Opus. It gets all the new episodes that touch FACTS and the earlier studies, among them `record-origins-evidence.md` for the beginnings that no episode tells (added at 01:16 UTC, "Where the pieces came from" below). Where these are silent, it goes back to the messages. It does not get the coordinator's own story of FACTS, or it would only find that one again.
+3. **Two fresh readers check it.** Each first reads the raw trail, how the file grew and shrank in git and the curator's messages about it, and only then the arc, and says what is missing or wrong. In the trial of the episodes, readers who had read the days first found what the other checks had missed (`../accounts/evidence/against-their-days/`).
+4. **The end gets the hardest check,** since the skills are rewritten from it. "This works" needs something that shows it. If nobody ever looked whether a repair held, the arc says so.
+5. **The writer mends it, and then the curator reads it.** If it is good, the arcs on the other texts of the record are made in the same way.
 
 **Proposed by the coordinator at 01:13 UTC on 1 January 2027** (`b6a6348d-ff98`), **and not answered: a reader who finds the subjects.** The curator hoped that the subjects "should come up as arcs unprompted if that workbench lens works well" (`f6f9f11b-7d50`). In the coordinator's plan somebody names the subject first, so nothing would come up that nobody had thought of. So before the arcs, a fresh reader goes through all the episodes in short form, without having seen any of the lists on this page, and names the subjects that keep coming back, each with its episodes. Its result is then held against the lists. What it finds and the lists lack, they missed. What the lists have and it does not find is either missing from the episodes (next section) or never gave any trouble.
 
