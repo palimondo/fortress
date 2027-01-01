@@ -1,0 +1,21 @@
+(* Two conditions of two unrelated traits on one inherited member: at an instance where both hold neither is the more specific, so the object that has both is refused, and one that declares the member itself is not. *)
+component TwTwo
+export Executable
+trait Red end
+trait Blue end
+object Two extends {Red, Blue} end
+trait Base[\T\]
+  size(): String = "base"
+end
+trait M1[\T\] extends Base[\T\]
+  size(): String where { T extends Red } = "one"
+end
+trait M2[\T\] extends Base[\T\]
+  size(): String where { T extends Blue } = "two"
+end
+object Both[\T\](v: T) extends {M1[\T\], M2[\T\]} end
+object Mended[\T\](v: T) extends {M1[\T\], M2[\T\]}
+  size(): String = "own"
+end
+run(): () = println(Both[\Two\](Two).size() || Mended[\Two\](Two).size())
+end

@@ -1,0 +1,4 @@
+component TpOne
+export TpOne
+within[\S\](s: S): String = "generic"
+end

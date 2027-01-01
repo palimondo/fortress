@@ -1,0 +1,82 @@
+(* A varargs declaration at its expansion to one parameter: constructors, operators, functional methods, inherited methods, local functions, closures, () and nested tuples, conversions and numerals. *)
+component TpVar
+export Executable
+
+kind(x: Any): String = typecase x of
+    s: String => s
+    n: ZZ32 => "" n
+    p: (String, String) => do
+        (a, b) = p
+        "(" || a || ", " || b || ")"
+      end
+    p: (String, ZZ32) => do
+        (a, b) = p
+        "(" || a || ", " || b || ")"
+      end
+    p: (String, (String, ZZ32)) => do
+        (a, bc) = p
+        (b, c) = bc
+        "(" || a || ", (" || b || ", " || c || "))"
+      end
+    p: (Any, Any, Any) => "three"
+    p: (Any, Any) => "two"
+    p: () => "()"
+    else => "other"
+  end
+
+made(xs: (String, ZZ32)...): ZZ32 = |xs|
+opr |||(xs: (String, ZZ32)...): String = "bars " || |xs|
+opr <|xs: (String, ZZ32)... |>: ZZ32 = |xs|
+
+trait Tr
+  m(x: Any, ys: ZZ32...): String = "Tr " || kind(x) || "|" || |ys|
+  fm(self, x: Any, ys: ZZ32...): String = "Tr " || kind(x) || "|" || |ys|
+  p(xs: (String, ZZ32)...): String = "Tr " || |xs|
+end
+object Below extends Tr
+  m(x: Any, ys: ZZ32...): String = "Below " || kind(x) || "|" || |ys|
+end
+object Beside extends Tr
+  m(x: (String, String)): String = "Beside " || kind(x)
+  p(a: String, b: ZZ32): String = "Beside"
+end
+
+after(x: Any, ys: ZZ32...): String = kind(x) || "|" || |ys|
+long(x: Any, ys: ZZ64...): String = kind(x) || "|" || |ys|
+pairs64(xs: (ZZ64, ZZ64)...): String = do
+    (a, b) = xs[0]
+    |xs| || ": " || a || " " || b
+  end
+tkeep[\T\](x: T, ys: ZZ32...): T = x
+flt(x: (RR64, String), ys: ZZ32...): RR64 = do
+    (a, b) = x
+    a
+  end
+
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  println(made(s, n) || " " || made((s, n), (s, 4)) || " " || made())
+  println((s ||| n) || " " || (s ||| 5))
+  println(<| s, n |> || " " || <| (s, n), (s, n) |>)
+  t: Tr = Below
+  println(t.m(s, "t") || "; " || t.m(s, n) || "; " || t.m((s, "t")) || "; " || t.m((s, "t"), n) || "; " || t.m(s, "t", s))
+  println(fm(t, (s, "t")) || "; " || fm(t, s, n) || "; " || fm(t, (s, "t"), n))
+  println(t.p(s, n) || "; " || t.p(s, 4) || "; " || t.p((s, n), (s, n)))
+  b: Tr = Beside
+  println(b.m(s, "t") || "; " || b.m(s, n) || "; " || b.p(s, n) || "; " || b.p((s, n), (s, 4)) || "; " || b.p((s, n)))
+  loc(x: Any, ys: ZZ32...): String = "local " || kind(x) || "|" || |ys| || "|" || n
+  println(loc(s, "t") || "; " || loc(s, n))
+  f = fn (a: String, c: String): String => after(a, c)
+  println(f(s, "u"))
+  println(after((s, "t")) || "; " || after(s, (s, 3)) || "; " || after(s, s, s))
+  println(after() || "; " || after(()))
+  println(long(s, n) || "; " || long(s, "t"))
+  println(pairs64(n, 4) || "; " || pairs64(1, 2) || "; " || pairs64(n, n) || "; " || pairs64((1, 2), (n, n)))
+  (c, d) = tkeep(s, "t")
+  println(c || d)
+  println(tkeep(s, n))
+  println(flt(2.5, s) || " " || flt(n, s))
+  println("PASS")
+end
+end

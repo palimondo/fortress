@@ -1,0 +1,31 @@
+(* The generic one beside declarations of other numbers of static parameters, whose elements are objects of a generic declaration, type parameters and object types. *)
+component TpHolds
+export Executable
+object Circle end
+object Held[\T\](t: T) end
+object Runs
+  var last: String = ""
+end
+did(s: String): () = Runs.last := s
+both[\U\](x: U): U = do did("generic"); x end
+both[\A, B\](a: Held[\A\], b: Held[\B\]): (Held[\A\], Held[\B\]) = do did("two held"); (a, b) end
+mixed[\U\](x: U): U = do did("generic"); x end
+mixed[\A extends Object, B extends Object\](a: A, b: Held[\B\], c: Circle): (A, Held[\B\], Circle) = do did("three"); (a, b, c) end
+pick[\S, T\](s: S, t: T): String = do
+    (a, b) = both(s, t); r = Runs.last
+    (c, d, e) = mixed(s, t, Circle)
+    r || ", " || Runs.last
+  end
+run(): () = do
+  println(pick(Held[\String\]("s"), Held[\ZZ32\](3)))
+  println(pick(Circle, Held[\ZZ32\](3)))
+  println(pick(Circle, "s"))
+  a: Any = Held[\String\]("s")
+  b: Any = Held[\Any\]("s")
+  println(pick(a, b))
+  println(pick[\Any, Any\](b, 3))
+  (c, d) = both(a, b)
+  println(Runs.last)
+  println("PASS")
+end
+end

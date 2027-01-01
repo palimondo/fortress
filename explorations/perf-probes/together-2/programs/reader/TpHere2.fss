@@ -1,0 +1,16 @@
+(* As TpHere, with a declaration of one parameter that is no tuple. *)
+component TpHere2
+import TpLib.{...}
+export Executable
+ident(x: Square): Square = do did("square here"); x end
+gen[\S\](s: S): String = do
+    a = ident(s); ran()
+  end
+run(): () = do
+  println(gen[\Square\](Square))
+  println(gen[\Any\](Square))
+  println(gen[\Any\]((Circle, Circle)))
+  println(gen[\Any\](Circle))
+  println("PASS")
+end
+end

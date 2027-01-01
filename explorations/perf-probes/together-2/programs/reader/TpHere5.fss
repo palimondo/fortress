@@ -1,0 +1,14 @@
+(* As TpHere3, called with a pair of numbers from a plain function. *)
+component TpHere5
+
+export Executable
+object Square end
+within[\S\](s: S): String = "generic"
+within(x: Square): String = "square here"
+run(): () = do
+  n: ZZ32 = 3
+  println(within(n))
+  println(within((n, n)))
+  println("PASS")
+end
+end

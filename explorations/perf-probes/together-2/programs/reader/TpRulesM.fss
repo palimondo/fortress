@@ -1,0 +1,102 @@
+(* The same among the methods of objects: each object that begins with Ok is valid, each that begins with No breaks a rule. *)
+component TpRulesM
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+
+object NoL
+  m(x: Index): String = "Index"
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+object OkL
+  m(x: Index): Any = "Index"
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+object NoL2
+  m(x: Index): String = "Index"
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+object NoM
+  m[\I extends Index\](x: I): String = "Index"
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+object NoN
+  m(x: Any, ys: ZZ32...): ZZ32 = |ys|
+  m(): String = "none"
+end
+object OkN
+  m(x: Any, ys: ZZ32...): Any = |ys|
+  m(): String = "none"
+end
+object NoO
+  m(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+  m(a: Any, b: String): ZZ32 = 0
+end
+object OkO
+  m(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+  m(a: Any, b: String): ZZ32 = 0
+  m(a: String, b: String): ZZ32 = 1
+end
+object OkO2
+  m(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+  m(a: Any, b: String): ZZ32 = 0
+  m(p: (String, String), zs: Boolean...): ZZ32 = 1
+end
+object NoP
+  m(xs: (String, ZZ32)...): ZZ32 = |xs|
+  m(a: String, b: ZZ32): ZZ32 = 0
+end
+object OkP
+  m(xs: (String, ZZ32)...): ZZ32 = |xs|
+  m(a: Any, b: Any): Any = 0
+end
+object NoQ
+  m(xs: (String, ZZ32)...): ZZ32 = |xs|
+  m(x: Any, ys: ZZ32...): String = "x"
+end
+object NoR
+  m(x: (Any, String), ys: Any...): ZZ32 = 0
+  m(x: (String, Any), ys: Any...): ZZ32 = 1
+end
+object NoT
+  m(x: Any, ys: ZZ32...): ZZ32 = 0
+  m(x: Any, ys: String...): ZZ32 = 1
+end
+object OkT
+  m(x: Any, ys: ZZ32...): ZZ32 = 0
+  m(x: Any, ys: String...): ZZ32 = 1
+  m(x: Any): ZZ32 = 2
+end
+trait Up
+  m(a: String, b: ZZ32): String = "Up"
+  k(xs: (String, ZZ32)...): String = "Up"
+  j(a: String, b: String): String = "Up"
+end
+(* One of the two is inherited. *)
+object OkUp1 extends Up
+  m(xs: (String, ZZ32)...): String = "low"
+end
+object OkUp2 extends Up
+  k(a: String, b: ZZ32): String = "low"
+end
+object NoUp3 extends Up
+  j(x: Any, ys: ZZ32...): ZZ32 = 3
+end
+object NoUp4 extends Up
+  j(x: Any, ys: ZZ32...): String = "low"
+end
+object NoS
+  m[\T\](x: T, ys: ZZ32...): T = x
+  m(a: String, b: String): (String, String) = (a, b)
+end
+object OkFm
+  f(self, x: Any): Any = x
+  f(self, xs: ZZ32...): ZZ32 = |xs|
+  g(self, x: Any, ys: ZZ32...): ZZ32 = |ys|
+  g(self, a: String, b: String): String = a
+end
+
+run(): () = println("RAN")
+end

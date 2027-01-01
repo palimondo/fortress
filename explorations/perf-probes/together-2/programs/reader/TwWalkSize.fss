@@ -1,0 +1,16 @@
+(* Under walk: a method whose size condition is false at the receiver's type, over an inherited one, plain and generic; and a generic functional method with a condition. *)
+component TwWalkSize
+export Executable
+trait Base[\nat n\]
+  plain(x: ZZ32): String = "base"
+  gen[\U\](x: U): String = "base"
+end
+object Sized[\nat n\] extends Base[\n\]
+  plain(x: ZZ32): String where { n > 2 } = "more"
+  gen[\U\](x: U): String where { n > 2 } = "more"
+end
+run(): () = do
+  println(Sized[\3\].plain(1) || " " || Sized[\2\].plain(1) || " " || Sized[\3\].gen(1))
+  println(Sized[\2\].gen(1))
+end
+end

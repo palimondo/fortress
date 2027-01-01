@@ -1,0 +1,26 @@
+(* The Return Type Rule at a tuple where the element types' bounds stand in a where clause, and a condition that keeps a declaration from a tuple. *)
+component TpWhere
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+own[\U\](x: U): U = x
+own[\A, B\](a: A, b: B): (A, B) where { A extends Object, B extends Object } = (a, b)
+which[\U\](x: U): String = "U"
+which[\A, B\](a: A, b: B): String where { A extends Shows, B extends Shows } = "Shows, Shows"
+which[\A\](a: A): String where { A extends Shows } = "Shows"
+many[\U\](x: U): String = "U"
+many[\A\](xs: A...): String where { A extends Shows } = "Shows... " || |xs|
+together[\T\](x: T, ys: ZZ32...): String where { T extends Shows } = "Shows, " || |ys|
+together(x: Any, ys: ZZ32...): String = "Any, " || |ys|
+gen[\S, T\](s: S, t: T): String = which(s, t) || "; " || which(s) || "; " || many(s, t) || "; " || many(s) || "; " || together(s, t) || "; " || together(s, 3) || "; " || together(s)
+run(): () = do
+  println(gen[\Word, Word\](Word, Word))
+  println(gen[\Any, Any\](Word, Word))
+  println(gen[\Any, Any\](Word, Plain))
+  println(gen[\Plain, Any\](Plain, Word))
+  println(gen[\Word, ZZ32\](Word, 3))
+  println(many())
+  println("PASS")
+end
+end

@@ -1,0 +1,49 @@
+(* The pairs of R-1048, and varargs declarations at one tuple, of another component, with an object of this one below its trait. *)
+component TpAcross
+import TpLib.{...}
+export Executable
+
+object Here extends Has[\String\] end
+object Three[\X\](t: X) extends Has[\X\]
+  fm(self, x: (Square, Square)): (Square, Square) = do did("squares"); x end
+  dot(x: Square, y: Square): (Square, Square) = do did("two squares"); (x, y) end
+end
+
+gen[\S, T\](s: S, t: T, h: Has[\S\]): String = do
+    (a, a1) = ident((s, t)); r1 = ran()
+    (b, b1) = twice(s, t); r2 = ran()
+    (c, c1) = own(s, t); r3 = ran()
+    (d, d1) = fm(h, (s, t)); r4 = ran()
+    (e, e1) = h.dot(s, t); r5 = ran()
+    r1 || " " || r2 || " " || r3 || " " || r4 || " " || r5
+  end
+lone[\S, T\](s: S, h: Has[\T\]): String = do
+    a = ident(s); r1 = ran()
+    b = twice(s); r2 = ran()
+    c = own(s); r3 = ran()
+    d = fm(h, s); r4 = ran()
+    e = h.dot(s); r5 = ran()
+    r1 || " " || r2 || " " || r3 || " " || r4 || " " || r5
+  end
+some[\A, B\](a: A, b: B): String = after(a, b) || ", " || beside(a, b)
+
+run(): () = do
+  println(gen[\Circle, Circle\](Circle, Circle, Three[\Circle\](Circle)))
+  println(gen[\Shape, Shape\](Circle, Circle, Three[\Shape\](Circle)))
+  println(gen[\Shape, Shape\](Square, Square, Three[\Shape\](Circle)))
+  println(gen[\Any, Any\](Circle, Square, Three[\Any\](Circle)))
+  println(gen[\String, Any\]("s", Square, Here))
+  println(lone[\Any, String\]((Circle, Circle), Here))
+  println(lone[\Any, String\]((Square, Square), Three[\String\]("s")))
+  println(lone[\(Shape, Shape), String\]((Square, Square), Three[\String\]("s")))
+  println(lone[\Any, String\](Circle, Here))
+  println(within[\Shape\](Circle) || ", " || within[\Any\](Circle) || ", " || within[\Any\](3))
+  n: ZZ32 = 3
+  println(after("a", "b") || ", " || after("a", n) || ", " || after("a") || ", " || after(("a", "b")))
+  println(pairs("a", n) || ", " || pairs("a", 5) || ", " || pairs(("a", n), ("b", n)) || ", " || pairs())
+  println(some[\Any, Any\]("a", "b") || "; " || some[\String, String\]("a", "b") || "; " || some[\String, String\]("a", "b"))
+  o: Object = "a"
+  println(beside(o, o) || ", " || beside(o, n))
+  println("PASS")
+end
+end

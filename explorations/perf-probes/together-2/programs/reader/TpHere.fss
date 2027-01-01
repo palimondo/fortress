@@ -1,0 +1,36 @@
+(* A more specific declaration here beside a generic one of another component, and beside its functional methods. *)
+component TpHere
+import TpLib.{...}
+export Executable
+
+object Mine extends Has[\String\]
+  fm(self, x: (Square, Square)): (Square, Square) = do did("fm here"); x end
+end
+ident(x: (Square, Square)): (Square, Square) = do did("squares here"); x end
+twice(x: Square, y: Square): (Square, Square) = do did("two squares here"); (x, y) end
+
+gen[\S, T, M extends Has[\String\]\](s: S, t: T, h: M): String = do
+    (a, a1) = ident((s, t)); r1 = ran()
+    (b, b1) = twice(s, t); r2 = ran()
+    (d, d1) = fm(h, (s, t)); r4 = ran()
+    r1 || ", " || r2 || ", " || r4
+  end
+one[\S\](s: S): String = do
+    a = ident(s); r1 = ran()
+    b = twice(s); r2 = ran()
+    d = fm(Mine, s); r4 = ran()
+    r1 || ", " || r2 || ", " || r4
+  end
+run(): () = do
+  println(gen[\Circle, Circle, Mine\](Circle, Circle, Mine))
+  println(gen[\Square, Square, Mine\](Square, Square, Mine))
+  println(gen[\Any, Any, Mine\](Square, Square, Mine))
+  println(gen[\Any, Any, Has[\String\]\](Circle, Circle, Mine))
+  println(gen[\Any, Any, Has[\String\]\](Circle, Square, Mine))
+  println(one[\Any\]((Square, Square)))
+  println(one[\Any\]((Circle, Circle)))
+  println(one[\Any\](Circle))
+  println(one[\(Square, Square)\]((Square, Square)))
+  println("PASS")
+end
+end

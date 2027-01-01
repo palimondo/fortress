@@ -1,0 +1,20 @@
+(* How many values a varargs declaration takes from one value that a generic caller holds at its type parameter, where that is Any and where it is the pair's type. *)
+component TpCount
+export Executable
+trait Holds[\E\]
+  all(xs: E...): ZZ32 = |xs|
+end
+object H[\E\] extends Holds[\E\] end
+count[\T\](xs: T...): ZZ32 = |xs|
+counted[\T\](xs: T...): ZZ32 = |xs|
+counted(a: ZZ32, b: ZZ32, c: ZZ32): ZZ32 = 33
+sizes[\E\](h: Holds[\E\], x: E): String = "" || h.all(x) || " " || count[\E\](x) || " " || counted(x)
+run(): () = do
+  println(sizes[\(ZZ32, ZZ32)\](H[\(ZZ32, ZZ32)\], (1, 2)))
+  println(sizes[\Any\](H[\Any\], (1, 2)))
+  p: Any = (1, 2)
+  println(count(p) || " " || count[\Any\](p) || " " || H[\Any\].all(p))
+  println(count((1, 2)) || " " || count[\(ZZ32, ZZ32)\]((1, 2)))
+  println("PASS")
+end
+end

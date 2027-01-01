@@ -1,0 +1,44 @@
+(* The pairs of R-1048 as values of an arrow type, and handed to a generic function. *)
+component TpValues
+export Executable
+
+object Circle end
+
+object Runs
+  var last: String = ""
+end
+did(s: String): () = Runs.last := s
+
+ident[\T\](x: T): T = do did("generic"); x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do did("pair"); x end
+
+twice[\T\](x: T): T = do did("generic"); x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do did("two"); (x, y) end
+
+app[\A, B\](f: A -> B, a: A): B = f(a)
+app2[\A, B, C\](f: (A, B) -> C, a: A, b: B): C = f(a, b)
+
+run(): () = do
+  h: (Circle, Circle) -> (Circle, Circle) = ident
+  x = h(Circle, Circle)
+  println(Runs.last)
+  k: (Any, Any) -> (Any, Any) = ident[\(Any, Any)\]
+  (a, b) = k(Circle, Circle)
+  println(Runs.last)
+  (c, d) = k(Circle, "s")
+  println(Runs.last)
+  m: (Any, Any) -> (Any, Any) = twice[\(Any, Any)\]
+  (e, f) = m(Circle, Circle)
+  println(Runs.last)
+  n: Any -> Any = twice[\Any\]
+  g = n(Circle)
+  println(Runs.last)
+  g2 = n((Circle, Circle))
+  println(Runs.last)
+  y = app[\(Any, Any), (Any, Any)\](fn (p: (Any, Any)): (Any, Any) => twice(p), (Circle, Circle))
+  println(Runs.last)
+  z = app2[\Any, Any, (Any, Any)\](fn (p: Any, q: Any): (Any, Any) => twice(p, q), Circle, Circle)
+  println(Runs.last)
+  println("PASS")
+end
+end

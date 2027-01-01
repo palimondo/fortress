@@ -1,0 +1,67 @@
+(* More pairs for the Return Type Rule at a tuple: each name that begins with ok is valid, each that begins with no breaks the rule. okNested is refused, though valid: the checker opens one level of a tuple. *)
+component TpRules2
+export Executable
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+trait Closed comprises { Red, Blue } end
+object Red extends Closed end
+object Blue extends Closed end
+object Box[\T\](t: T) end
+
+okBound[\U extends Object\](x: U): U = x
+okBound(a: Shape, b: Shape): ZZ32 = 3
+okIndex[\U extends Index\](x: U): U = x
+okIndex(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+noIndex[\U extends Index\](x: U): U = x
+noIndex(a: ZZ32, b: ZZ32): ZZ32 = a
+noHalfWritten[\U\](x: U): U = x
+noHalfWritten[\A extends Object\](a: A, b: ZZ32): (A, ZZ32) = (a, b)
+noHalf[\U\](x: U): U = x
+noHalf[\A extends Object\](a: A, b: ZZ32): (ZZ32, A) = (b, a)
+noOpen[\U\](x: U): U = x
+noOpen[\A\](a: A, b: ZZ32): (A, ZZ32) = (a, b)
+okOpen2[\U\](x: U): U = x
+okOpen2[\A, B\](a: A, b: B): (A, B) = (a, b)
+noNested[\U\](x: U): U = x
+noNested(a: Circle, b: (Circle, Shape)): (Circle, (Circle, Shape)) = (a, b)
+okNested[\U\](x: U): U = x
+okNested[\A extends Object, B extends Object\](a: A, b: (Circle, B)): (A, (Circle, B)) = (a, b)
+noClosed[\U\](x: U): U = x
+noClosed(a: Closed, b: Closed): (Closed, Closed) = (a, b)
+noBoxWritten[\U\](x: U): U = x
+noBoxWritten[\T\](a: Box[\T\], b: Circle): (Box[\T\], Circle) = (a, b)
+noBox[\U\](x: U): U = x
+noBox[\T\](a: Box[\T\], b: Circle): (Box[\ZZ32\], Circle) = (Box[\ZZ32\](3), b)
+okVoid[\U\](x: U): U = x
+okVoid(): () = ()
+noVoid[\U\](x: U): U = x
+noVoid(): ZZ32 = 3
+noArrow[\U\](x: U): U = x
+noArrow(f: Circle -> Circle, c: Circle): (Circle -> Circle, Circle) = (f, c)
+noTwice[\U\](x: U, y: U): U = x
+noTwice(p: (Circle, Circle), q: (Square, Square)): (Circle, Square) = (Circle, Square)
+okTwice[\U\](x: U, y: U): U = x
+okTwice(p: (Circle, Circle), q: (Square, Square)): (Circle, Circle) = p
+noOut[\U\](x: U): U -> U = fn (y: U): U => y
+noOut(a: Circle, b: Circle): (Circle, Circle) -> (Circle, Circle) = fn (c: Circle, d: Circle): (Circle, Circle) => (c, d)
+noThree[\U\](x: U): U = x
+noThree(a: Circle, b: Circle, c: Shape): (Circle, Circle, Shape) = (a, b, c)
+okThree[\U\](x: U): U = x
+okThree(a: Circle, b: Circle, c: Red): (Circle, Circle, Red) = (a, b, c)
+noSpreadOne[\U\](x: U): U = x
+noSpreadOne(a: Circle, bs: Circle...): (Circle, Circle) = (a, a)
+noSpread[\U\](x: U): U = x
+noSpread(a: Circle, bs: Circle...): Circle = a
+okMany[\T\](xs: T...): Any = xs
+okMany(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+noMany[\T\](xs: (T, T)...): T = second(xs[0])
+noMany(p: (ZZ32, ZZ32), q: (ZZ32, ZZ32)): (ZZ32, ZZ32) = p
+noManyOne[\T\](xs: (T, T)...): T = do
+    (a, b) = xs[0]
+    a
+  end
+noManyOne(p: (ZZ32, ZZ32), q: (ZZ32, ZZ32)): ZZ32 = 3
+second[\T\](a: T, b: T): T = b
+run(): () = println("RAN")
+end

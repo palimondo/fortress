@@ -1,0 +1,16 @@
+(* f[\T\](xs: T...): T takes two numbers one by one and returns one; the pair of its more specific neighbour is no ZZ32. The checker has to refuse the pair at two values (advanced/overloading.tex, "Return Type Rule"). *)
+component TpGenericReturns
+export Executable
+
+first[\T\](xs: T...): T = xs[0]
+first(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+
+within[\S\](a: S, b: S): S = first(a, b)
+
+run(): () = do
+  n: ZZ32 = 3
+  println("REACHED")
+  m: ZZ32 = within[\ZZ32\](n, n)
+  println(m + 1)
+end
+end
