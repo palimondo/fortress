@@ -34,6 +34,28 @@ An episode ends with its days. The arcs are built on top of the episodes. An arc
 
 **Open:** how an arc is made, and who checks it. No arc is written yet.
 
+**Proposed by the coordinator at 01:13 UTC on 1 January 2027** (`b6a6348d-ff98`), **and not answered: a reader who finds the subjects.** The curator hoped that the subjects "should come up as arcs unprompted if that workbench lens works well" (`f6f9f11b-7d50`). In the coordinator's plan somebody names the subject first, so nothing would come up that nobody had thought of. So before the arcs, a fresh reader goes through all the episodes in short form, without having seen any of the lists on this page, and names the subjects that keep coming back, each with its episodes. Its result is then held against the lists. What it finds and the lists lack, they missed. What the lists have and it does not find is either missing from the episodes (next section) or never gave any trouble.
+
+## Where the pieces came from, and which beginnings no episode tells
+
+The curator remembered: "All of them came about during some kaizen episodes, IIRC." (`f6f9f11b-7d50`) A clone held both lists against `record-origins-evidence.md`, the timeline of the rounds, git and the episodes, at 01:14 UTC on 1 January 2027. That holds for about half of the pieces. It searched the episodes by commit, date and words and did not read each one, and some of them were still in their old form, since the rewriting was running.
+
+- **Born in a round of improvement, and told by an episode:** the three skills (3 October) and the coordinator's own (12 October); the boot note and the held list (20 September: `09-19-own-reading`, and for their own files `10-10-boot-note-and-held-list`); the batch's script and record (17 and 18 September); the roles and prompts in files (22 and 23 December); the review after each batch; the profile of what he knows; the model check, the workbench, the inventory and the probe session.
+- **Born in the middle of other work, and told by an episode:** the gap ledger (8 September), into which the gaps that the microGPT runs had found were merged.
+- **Born in the middle of other work, and told by no episode:**
+  - FACTS and POSITIONS (15 September, 10:44 UTC), since he was tired of hearing again what he knew: "We need to get some preamble somewhere so that we do not rehash stuff that I know."
+  - INDEX (the same evening), after the coordinator had missed the note on boxing. He had not asked for an index.
+  - PLAN (17 September) and the map of the repository the night before, since he asked for an honest state of things with concrete steps.
+  - The review queue (2 October), since he wanted to work through lists that lay in several places.
+  - `CLAUDE.md`, the habit of reports, the first backup of the transcripts and the first pages (August).
+- **Small pieces whose beginning is hardly told anywhere:** the history files, which appeared one by one from 19 September to 25 December; `Closes:`, which no episode names, and `Remedy-test:`, which two name; the headers of our tools; the app's compaction summary, which one episode names.
+
+The later troubles of all but the small pieces are told, often several times.
+
+**Why these beginnings are missing:** the episodes were cut only from the phases on how we work, 82 of some 110. The phases of plain work are left out on purpose. 10 to 16 September, the APL side quest and the climb towards the compiled microGPT, are such phases, and FACTS, POSITIONS and INDEX were born there.
+
+**What follows for the writer of an arc:** the episodes alone would not tell why FACTS, POSITIONS, INDEX, PLAN and the review queue were made. So the writer gets `record-origins-evidence.md` beside them, which has these beginnings with his messages: sections 12 to 22, and for `CLAUDE.md`, the backup, the pages and the reports sections 2, 5, 6 and 9. It ends on 11 October. The reader who finds the subjects would meet the large pieces by their troubles, and would not find the small ones.
+
 ## What his list of the flow's texts lacks
 
 He asked "did I forget something?". A clone made this list on 1 January 2027 from the tree and the earlier studies, and did not query the index of `flow.py`. He heard it shortened, the first six points and most of the others by name, and took it up ("Good list", above): these texts join his own list for the systematic review. The notes on how each one leaks are the clone's. The most important come first.
