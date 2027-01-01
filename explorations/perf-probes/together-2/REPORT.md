@@ -18,14 +18,29 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 |---|---|---|
 | 1 | **`takes`,** its rungs in the order of its report. Needs nothing | nothing. What was found here and belongs there stands there in its rung: a functional method as a value, here `5781310914`, `7c03e6639c` and the last reader's `e02a2e1a0e`, `ed07711915`, `68a24dbc74`; an own method beside an inherited varargs one, here `f1cc3f3859`. It ends at `fc448065b9` |
 | 2 | **`members`, the first two rungs,** up to `75384132be` on `wip/members-two-rungs`, which is `12e7179e89` and the repair at an inherited varargs method. By itself it needs nothing. In `Members.replaces` the lines of `f1cc3f3859` stand once `takes` is there | the three conflicts of `07a473a50c`, `1c0bca72ef` with its test in `0c975024fd`, and `b7dea03c64` with `0e8db79d6e` for the object expressions |
-| 3 | **`dispatch`,** its rungs in the order of its report | the conflicts of `db67089802`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
-| 4 | **the last commit,** a varargs declaration at each of its expansions. It is written on the steps before it | `c569b53bfb`, `093f4a2720`; `016a481c43`, `db31aa5669`; `8493097898`; `ca9a7ca9a0`, `26b3192a7e`; `97585c4fac`, `d8745c59a7`; `1af3c7fa48`. All of these in one rung: each repairs one before it |
+| 3 | **`dispatch`,** its rungs in the order of its report. Its third rung holds the dispatch's half of the last commit now: a dispatch tries a varargs declaration in both ways, and the overloading rules hold for that | the conflicts of `db67089802` and of `56214606ec`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
+| 4 | **the static half of the last commit:** the checker chooses a varargs declaration at each of its expansions, at all values as one tuple too. Needs steps 1 and 3 | of `093f4a2720` what the next table says, with its tests `c569b53bfb`, `1af3c7fa48`; `335ef76a3c`, `9ebc5f54ef`; of `1a3fed9ef9` the calls without a value held at `Any`, `0119f72513`. In one rung, `9ebc5f54ef` above all |
 | 5 | **`members`' third rung,** a member's own `where` clause, with its reader's commits, up to `d442eb38e3`. Needs steps 2, 3 and 4 | the conflicts of `d83a00d355` and `fcc32bcaa5`; `9a3ad1e352`, `8b549f6073`, `8525138d31`; `137e9fd50d`, `da5ad14ad1`; an overload under a clause that ran where its clause fails, `f16c0bd3ff`, `7e3db34342`, `78191dc19b`; the type assumption, `7432011232`, `0f888abb36`; `6255c4652c`, `417dc979cb`; `5116803e72`, `43e619acff`, `10a70ec5ec`. In one rung too |
 | any | a call at a pair of an overloaded name, a fault older than the probes | `50f252b36f`, `308b5c1e3b` |
 
+**Where the commits on varargs declarations go.** Each of them stands on this branch under the first name. `dispatch` has taken over what its dispatch needs, under the second:
+
+| here | what | lands |
+|---|---|---|
+| `093f4a2720`, in `OverloadSet`, `OverloadingOracle`, `Signature` and `OverloadingChecker`; `db31aa5669`, `8493097898`, `26b3192a7e`; `d8745c59a7`; the readers' `11f6f529ea`, `9b317e9715`, `6d930ebed0`, `d67ae4d536`, `93cc09a6fc`; their tests `016a481c43`, `ca9a7ca9a0`, `97585c4fac`, `ac0c50b602`, `9564d57896`, `20f0f9e330` | the two ways in a dispatch, in the class plan and in the overloading rules | step 3, as `a8d79aa17b`, `0f0f52bb92` |
+| `519add2fe2`; `a96517552a`, `e957f7f3fb` | the `()` at methods; an own method of one parameter that holds a tuple | step 3, as `d686d6e70d`, `49153d5de2`, `ee763e2656` |
+| `03159e570f`, `9525c11ad9` | an operator's varargs method beside one of two parameters | step 3, as `04a6350857`, `bf7cec834e` |
+| `3ebf4cb17e`, `f1cc3f3859` | an own method without a varargs parameter does not stand for an inherited varargs one | each branch has it in the form of its code: step 1 `bfae482670`, `1a92433ff5`; step 2 `96beb8c27f`, `75384132be`; `dispatch` `5e0a65c4b6`, which falls away after step 1 |
+| `093f4a2720`, in `DeclarationChoice`, `STypesUtil.asOneArgument`, `CodeGen`, `TreeCheck`, `MethodInstantiater`, `RTHelpers` and `Misc`; `0119f72513`; `335ef76a3c`, `9ebc5f54ef` | the choice at a call, and the cast at a tuple type in the run time | step 4 |
+| `37d1ebb46c` of `takes` turned back, a part of `093f4a2720` in `OverloadingOracle.meetingInstances` and `Declared` | R-1048's pairs are accepted | step 4 |
+
+**`9ebc5f54ef` never lands after `093f4a2720`'s static half, but with it.** Without it a call that the checker reads as one tuple keeps the tuple where the values turn out to fit one by one, and a program that was refused before runs with the wrong number of values (`READER-ORDER.md`, 1).
+
+**Where steps 3 and 4 come in one batch, the texts of this branch stand as they are.** Where step 3 comes alone, its overloading check has to be written on `takes`' `Declared`, as it stands here, but with R-1048's pairs still refused. Nobody has built that middle state. On `dispatch` alone the same check stands on other signatures.
+
 **`members`' third rung is no rung before `dispatch`.** The checker then accepts programs that it refused before, and the code generator without the other steps runs some of them wrong, without a word, where `main` refuses them (`../members/READER-WHERE.md`, its verdict). It needs the arms of `dispatch`, which test a condition, and from here the class plan that keeps the inherited member (`8b549f6073`) and compares two members where the clauses of both hold (`da5ad14ad1`).
 
-**R-1048 lands only with `26b3192a7e`.** `37d1ebb46c` of `takes` refuses its pairs again, and the last commit turns that back. Without the reader's `26b3192a7e` the checker then lets two kinds of pairs through that break the Return Type Rule (`READER.md`, 1 and 2). So the two are never in two batches.
+**R-1048 ends with step 4, and not before.** `takes` refuses its pairs, since the dispatch of its time ran some of them wrong, and `dispatch` refuses them too. The check that has to be there with them, of the return types at each number of values (`26b3192a7e`; `READER.md`, 1 and 2), lands with step 3.
 
 **`3afdeff9a0` belongs to `dispatch`'s third rung,** since `RTHelpers.tuple` is wrong there alone: `put[\T\](p: (T, String))` beside `put(xs: Any...)` dies on that branch, by its report.
 
@@ -74,6 +89,7 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `6255c4652c`, `417dc979cb` | a type assumption beside a varargs declaration: tests, then code |
 | `73a4f065da` | the reader of the order of varargs declarations, `343765586b`: nine finds, each mended with a test (`READER-ORDER.md`). No conflict |
 | `716a7e2b8c` | the last reader, `b84c53152b`: three repairs and seven draft rows (`READER-LAST.md`). No conflict. It holds the three commits on values that `takes` has too |
+| `56214606ec` | `probe/dispatch` again, `0f0f52bb92`: it has the dispatch's half of the last commit now. Ten conflicts between two forms of one text, below |
 
 The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show.
 
@@ -148,6 +164,8 @@ The conflicts of `db67089802`:
 **The conflict of `097a478fa5`,** `OverloadSet.ArmCalls.arms`: `dispatch` adds an arm to the list through `add`, which puts the two declarations without an order between them side by side. The arm for the whole tuple goes through it too.
 
 **The conflict of `d301bf167c`,** the constructor of `OverloadSet.ArmCalls`: whether the method keeps a list of its values is asked of its turns, as here, and the first free local lies behind the descriptors of the assumed types, as on the asif branch. What Git does not see there is below, "A type assumption beside a varargs declaration".
+
+**The conflicts of `56214606ec`.** `dispatch` took over from here what its dispatch needs, so each conflict stands between two forms of one text, and the code of this branch did not change by the merge. `Signature`, `OverloadSet` and `ClassPlan` say the same on both sides, and here they have the parts of the other probes besides: the assumed arguments, the conditions of both, `Signature.readings` of a bare type. In `OverloadingChecker` the same check stands on `Declared`, `takes`' form of a signature. The two lines of `5e0a65c4b6` in `STypesUtil` are `f1cc3f3859` in `Members`. Of five test files both sides stand.
 
 ## The last commit
 
@@ -245,12 +263,14 @@ On `0c975024fd`; its code is that of `0e8db79d6e`.
 
 **On `7c03e6639c`:** 525 runs of `compiler_tests/`, 147 of `one_library_tests/`, all as expected.
 
-**On `417dc979cb`,** the last code:
+**On `417dc979cb`:**
 
 - Both libraries stand. Against `probe/dispatch` six classes of the one library differ, those that `members` explains, and none of the prelude.
 - 848 tests of `compiler_tests/`, those with a varargs parameter, an arrow, `asif`, an overloading, a dispatch, a `where` clause, a condition, a value, an override, a member or a method in their name: as expected. One failed, my own new one, since the prelude has no varargs. It is in `one_library_tests/` now and passes.
 - The whole of `one_library_tests/`, 998 tests: as expected.
 - Ten unit test classes: `StaticChoice`, `RunTimeAlone`, `Signature`, `DeclarationChoice`, `TreeCheck`, `Overloading`, `ArmInLine`, `Entry`, `KeptChoice`, `STypesUtil`.
+
+**After each later merge** the same list again, both libraries, the nearest tests of `compiler_tests/`, the whole of `one_library_tests/` and the ten classes, all as expected: on `73a4f065da` 847 and 1005 tests, on `56214606ec` 858 and 1009.
 
 ## What the record takes over
 
