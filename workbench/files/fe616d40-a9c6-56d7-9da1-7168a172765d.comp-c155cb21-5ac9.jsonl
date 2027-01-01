@@ -82,3 +82,5 @@
 {"id": "03e882b0-a6d6", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "c0fe0878-4cd6", "file": "tmp/nothing-needs-you/session", "how": "read"}
 {"id": "c0fe0878-4cd6", "file": "tmp/nothing-needs-you/err2.txt", "how": "read", "part": "last 3"}
+{"id": "60f919cb-a1ac", "file": "explorations/perf-probes/together-2/REPORT.md", "version": "09f572e74473", "at": "origin/probe/together-2", "how": "read", "part": "part"}
+{"id": "60f919cb-a1ac", "file": "explorations/perf-probes/together-2/programs/check/B5.fss", "version": "136e41bae6fc", "at": "origin/probe/together-2", "how": "read", "part": "part"}
