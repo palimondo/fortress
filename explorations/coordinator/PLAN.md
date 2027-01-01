@@ -42,8 +42,8 @@ From step 2 to his go that is some 9M, between two and three points.
 **What waits for an answer of his,** in the order in which the path meets it:
 
 - His go for step 2, put to him on 1 January, right after "Arc it is." (00:42 UTC).
-- Before step 4 lands, review-queue item 703: does a changed role file wait for his yes? The coordinator would take one rule: a sentence that ranks, forbids or drops a decision of his waits for his yes, and all others land, and he sees them on a list.
-- Before step 6, item 727. Its three constraints of 29 December are void, and four proposals stand in their place (`process-engineering/ledger-origins-2026-12-28/SUMMARY.md`, "What can be changed"). Until he answers, P-180 holds: a rung mends the open rows of its files, or says why one stays.
+- Before step 4 lands, he is told how item 703 stands: his own words answer it, and a changed role file lands like a change of `fortress-repo`, after a fresh reader and where he can see it (`process-engineering/next-steps-2026-12-31/two-asks.md`, 2).
+- Before step 6, item 727, in its new form: what may keep a rung from mending a known gap that it has in hand. The message is ready (the same file, 1). The study's other three proposals need no word of his: P-213 and his standing order on Fable's review settle two, and the third, a section that names its rule and where in the language that rule has to hold, goes into the plan as the coordinator's trial. Until he answers, P-180 holds: a rung mends the open rows of its files, or says why one stays.
 
 **Beside the path now,** since nothing on it waits for these, and the plan is better with them: the two lists of step 6.
 
