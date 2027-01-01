@@ -1,0 +1,33 @@
+(* Overloads under a clause, at assumed arguments, at values, and at both. *)
+component AmArg
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Both[\T\]
+  both(a: Any, b: Any): String = "any any"
+  both(a: Word, b: Any): String where { T extends Shown } = "word any"
+  both(a: Word, b: Word): String where { T extends Shown } = "word word"
+  told(self, a: Any): String = "any"
+  told(self, a: Word): String where { T extends Shown } = "word"
+end
+object Ob[\T\](x: T) extends Both[\T\] end
+words[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Word, Word asif Word)
+one[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Word, Plain asif Plain)
+none[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Shown, Word asif Word)
+values[\T\](b: Both[\T\], c: Any, d: Any): String = (b asif Both[\T\]).both(c, d)
+mixed[\T\](b: Both[\T\], c: Any, d: Any): String = (b asif Both[\T\]).both(c asif Any, d)
+telling[\T\](b: Both[\T\], c: Any): String = told(b asif Both[\T\], c)
+
+run(): () = do
+  p = Ob[\Plain\](Plain)
+  w = Ob[\Word\](Word)
+  println(words(p) || ", " || words(w))
+  println(one(p) || ", " || one(w))
+  println(none(p) || ", " || none(w))
+  println(values(p, Word, Word) || ", " || values(w, Word, Word) || ", " || values(w, Word, Plain) || ", " || values(w, Plain, Word))
+  println(mixed(p, Word, Word) || ", " || mixed(w, Word, Word))
+  println(telling(p, Word) || ", " || telling(w, Word) || ", " || telling(w, Plain))
+end
+end

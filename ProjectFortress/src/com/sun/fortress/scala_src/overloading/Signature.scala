@@ -12,6 +12,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.disjunctFromTuple
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -130,6 +131,9 @@ final class Signature private (val staticParams: List[StaticParam],
   def apart(taken: IdOrOp => Boolean): Signature =
     renamed(Signature.freshNames(staticParams.filterNot(_.isLifted), taken))
 
+  /** apart from the names in scope where types reads them. */
+  def apartFrom(types: TypeAnalyzer): Signature = apart(types.env.contains(_))
+
   private def renamed(fresh: List[(IdOrOp, IdOrOp)]): Signature =
     if (fresh.isEmpty) this
     else new Signature(Signature.renamed(staticParams, fresh),
@@ -139,7 +143,8 @@ final class Signature private (val staticParams: List[StaticParam],
                   condition.map(_.map(alphaRename(fresh, _))),
                   result.map(alphaRename(fresh, _).asInstanceOf[Type]))
 
-  private def replaced(replacer: StaticTypeReplacer): Signature = {
+  /** With the replacer's static arguments in it: its own static parameters stay, and are to be apart from the names in them. */
+  def replaced(replacer: StaticTypeReplacer): Signature = {
     val d = replacer.replaceIn(domain)
     new Signature(staticParams.map(p =>
                     if (p.getExtendsClause.isEmpty) p

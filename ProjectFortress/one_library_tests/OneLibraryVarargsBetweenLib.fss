@@ -1,0 +1,7 @@
+component OneLibraryVarargsBetweenLib
+export OneLibraryVarargsBetweenLib
+
+far(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+near(a: Any, b: Any): String = "Any, Any"
+
+end

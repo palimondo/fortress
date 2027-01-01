@@ -1,0 +1,22 @@
+(* A dotted call at an assumed receiver, of a method that the assumed trait also declares with static parameters: the call runs that declaration where it takes the assumed type or the value of the argument, and the other one elsewhere (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfGenericOverloadCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Picker
+  pick(a: Any): String = "any"
+  pick[\X extends Shown\](a: X): String = "shown"
+end
+object P extends Picker end
+picked[\T\](a: T): String = (P asif Picker).pick(a asif T)
+pickedValue(a: Any): String = (P asif Picker).pick(a)
+
+run(): () = do
+  assert(picked[\Plain\](Plain) || ", " || picked[\Shown\](Word) || ", " || picked[\Any\](Word), "any, shown, any", "an argument at a static parameter")
+  assert(pickedValue(Plain) || ", " || pickedValue(Word), "any, shown", "an argument that is no assumption")
+  println("PASS")
+end
+
+end

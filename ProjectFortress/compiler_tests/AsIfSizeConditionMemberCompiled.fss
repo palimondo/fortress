@@ -1,5 +1,5 @@
 (* A call at a type assumption, in code that does not decide the size condition of the member that the assumed type declares: it runs that member at a size where the condition holds, and otherwise what the type has without it, here a less specific overload (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
-component XXXAsIfSizeConditionMemberCompiled
+component AsIfSizeConditionMemberCompiled
 export Executable
 
 trait Shown end

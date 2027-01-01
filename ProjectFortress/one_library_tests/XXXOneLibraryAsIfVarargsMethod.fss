@@ -1,0 +1,19 @@
+(* A dotted call at an assumed receiver, whose argument is a pair held at Any: the assumed trait's declaration of two parameters is more specific than the one that takes the pair as one value (basic/expressions/type-annotation.tex, section "Type Assumption"; basic/overloading.tex, section "Overloading Resolution"). *)
+component XXXOneLibraryAsIfVarargsMethod
+export Executable
+
+trait Takes
+  takes(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
+  takes(a: Any, b: Any): String = "Any, Any"
+end
+object O extends Takes end
+taken(p: Any): String = (O asif Takes).takes(p)
+
+run(): () = do
+    assert(taken((3, "b")), "Any, Any", "a pair of a number and a string")
+    assert(taken((3, 4)), "Any, ZZ32...", "a pair of two numbers")
+    assert(taken(3), "Any, ZZ32...", "one value")
+    println("PASS")
+  end
+
+end

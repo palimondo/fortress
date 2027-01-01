@@ -1,0 +1,4 @@
+tests=AsIfFunctionClauseCompiled
+link
+run
+run_out_contains=PASS

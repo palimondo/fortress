@@ -19,6 +19,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Label;
@@ -441,9 +442,9 @@ members.get(0) + "\n" +
             int i = atOrBelow.get(item);
             if (computeSubsets) {
 
-                if (i > 1) {
-                    /* There's at least one function more specific than f. */
-                    if (i == lessSpecificThanSoFar.size()) {
+                if (i > 1 || Signature.of(f.tagF).get().takesTogether()) {
+                    /* There's at least one function more specific than f, or one can be where f takes all the values as one tuple. */
+                    if (i > 1 && i == lessSpecificThanSoFar.size()) {
                         /*
                          * If f is more specific than or equal to every member
                          * of LSTSF, then it is the principal member.
@@ -463,11 +464,12 @@ members.get(0) + "\n" +
                         subLSTSF.add(f);
                         for (TaggedFunctionName g : lessSpecificThanSoFar) {
                             if (!(f == g)) {
-                                if (fLessSpecThanG(f, g)) {
+                                if (canRunFor(f, g)) {
                                     subLSTSF.add(g);
                                 }
                             }
                         }
+                        if (subLSTSF.size() == 1) continue;
                         OverloadSet subset = makeSubset(subLSTSF, f, this);
                         subset.overloadSubsets = overloadSubsets;
                         subset.takeItsName();
@@ -548,6 +550,11 @@ members.get(0) + "\n" +
         boolean result =  oa.before(g.tagF, f.tagF);
 	//	System.err.println("Answer to: Is " + g + " more specific than " + f + "? " + result);
         return result;
+    }
+
+    /** Whether a call that f takes can run g in its place (OverloadingOracle.replaces). */
+    private boolean canRunFor(TaggedFunctionName f, TaggedFunctionName g) {
+        return fLessSpecThanG(f, g) || oa.beforeTogether(g.tagF, false, f.tagF);
     }
 
     @Override
@@ -773,10 +780,18 @@ members.get(0) + "\n" +
          * helpful optimization.
          */
         final boolean isObject;
+
+        /** Pushes the type's descriptor where the class that fullname names does not hold it, else null. */
+        private final Consumer<MethodVisitor> descriptor;
         
         public TypeStructure(String fullname, String stem, TypeStructure[] parameters,
                 int localIndex, int successorIndex, int variance,
                 boolean containsTypeVariables, boolean isObject) {
+            this(fullname, stem, parameters, localIndex, successorIndex, variance, containsTypeVariables, isObject, null);
+        }
+        public TypeStructure(String fullname, String stem, TypeStructure[] parameters,
+                int localIndex, int successorIndex, int variance,
+                boolean containsTypeVariables, boolean isObject, Consumer<MethodVisitor> descriptor) {
             super();
             this.fullname = fullname;
             this.rttiStem = stem;
@@ -786,6 +801,7 @@ members.get(0) + "\n" +
             this.variance = variance;
             this.containsTypeVariables = containsTypeVariables;
             this.isObject = isObject;
+            this.descriptor = descriptor;
         }
         void emitInstanceOf(MethodVisitor mv, Label if_fail, boolean value_cast)  {            
             
@@ -896,25 +912,29 @@ members.get(0) + "\n" +
                 // getstatic fullname.RTTI
                 // swap
                 // invokevirtual RTTI.runtimeSupertypeOf
-                // A payload object's RTTI is a static field of the object's class; descriptors name its payload class.
-                String rttiOwner = NamingCzar.payloadObjectClassOfPayload(fullname);
-                if (rttiOwner == null) rttiOwner = fullname;
                 if (variance == INVARIANT) {
                     // the two are equal where each lies below the other
                     mv.visitInsn(Opcodes.DUP);
                     mv.visitVarInsn(Opcodes.ASTORE, localIndex);
                 }
-                mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                emitDescriptor(mv);
                 if (variance != CONTRAVARIANT) mv.visitInsn(Opcodes.SWAP);
                 mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
                 if (variance == INVARIANT) {
                     mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
                     mv.visitVarInsn(Opcodes.ALOAD, localIndex);
-                    mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+                    emitDescriptor(mv);
                     mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
                 }
             }
             mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+        }
+
+        private void emitDescriptor(MethodVisitor mv) {
+            // A payload object's RTTI is a static field of the object's class; descriptors name its payload class.
+            String rttiOwner = NamingCzar.payloadObjectClassOfPayload(fullname);
+            if (descriptor != null) descriptor.accept(mv);
+            else mv.visitFieldInsn(Opcodes.GETSTATIC, rttiOwner == null ? fullname : rttiOwner, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }
     }
     
@@ -1133,12 +1153,11 @@ members.get(0) + "\n" +
         ArmCalls calls = new ArmCalls(mv);
         List<Arm> arms = new ArrayList<Arm>();
         List<TaggedFunctionName> declarations = new ArrayList<TaggedFunctionName>(), functionsToCall = new ArrayList<TaggedFunctionName>();
-        for (TaggedFunctionName f : specificDispatchOrder) {
-            TaggedFunctionName run = getFunctionToCall(f);
-            if (calls.callsPrincipal && f.equals(principalMember)) continue;
-            for (Arm arm : calls.arms(run, f, dispatched)) {
+        for (Turn turn : calls.turns) {
+            TaggedFunctionName run = getFunctionToCall(turn.f);
+            for (Arm arm : calls.arms(run, turn, dispatched)) {
                 arms.add(arm);
-                declarations.add(f);
+                declarations.add(turn.f);
                 functionsToCall.add(run);
             }
         }
@@ -1160,6 +1179,17 @@ members.get(0) + "\n" +
         if (calls.callsPrincipal) calls.emitPrincipal();
     }
 
+    /* A member as a dispatch method tries it: as it takes the values one by one, or all as one tuple. */
+    private static final class Turn {
+        final TaggedFunctionName f;
+        final boolean together;
+
+        Turn(TaggedFunctionName f, boolean together) {
+            this.f = f;
+            this.together = together;
+        }
+    }
+
     /*
      * Writes the arms of this set's dispatch method: where it has the values of a call, how each
      * arm tests them, and how it hands them to its declaration.
@@ -1172,6 +1202,8 @@ members.get(0) + "\n" +
         private final List<Type> taken;
         /* The place of the principal member's varargs array among the count parameters; -1 where it has none. */
         final int array;
+        /* What it tries, in the order in which it does. */
+        final List<Turn> turns;
         /* Whether the first value, where a call gives no other, can be a tuple or (): it hands over its elements, and () none. */
         private final boolean oneIsMore;
         /* Whether the method ends with the call of that member, which takes what the method took. */
@@ -1200,12 +1232,50 @@ members.get(0) + "\n" +
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
+            turns = turns();
             boolean lists = array >= 0;
-            for (TaggedFunctionName f : specificDispatchOrder) {
-                TaggedFunctionName run = getFunctionToCall(f);
-                lists |= !takesAsGiven(run, f) || takesTogether(run, f);
+            for (Turn turn : turns) lists |= turn.together || !takesAsGiven(getFunctionToCall(turn.f), turn.f);
+            free = lists ? counter + 1 : first + count + assumed.size();
+        }
+
+        /*
+         * What this method tries, one after the other: each member, and one that can take all the
+         * values as one tuple as well once more for that, after those that are more specific than
+         * it is there.  The principal member takes each call.  Where this method calls it in the
+         * end with the values as they are, all as one tuple too, it has a turn only before others.
+         * What would come after it is left out.
+         */
+        private List<Turn> turns() {
+            List<Turn> turns = new ArrayList<Turn>();
+            List<TaggedFunctionName> order = Arrays.asList(specificDispatchOrder), waiting = new ArrayList<TaggedFunctionName>();
+            for (int i = 0; i < order.size(); i++) {
+                TaggedFunctionName f = order.get(i);
+                List<TaggedFunctionName> later = order.subList(i + 1, order.size());
+                boolean principal = f.equals(principalMember);
+                if (principal && callsPrincipal) {
+                    if (!later.isEmpty() || !waiting.isEmpty()) turns.add(new Turn(f, false));
+                } else {
+                    turns.add(new Turn(f, false));
+                    if (principal && later.isEmpty()) break;
+                    if (takesTogether(getFunctionToCall(f), f) && !(callsPrincipal && oa.beforeTogether(principalMember.tagF, true, f.tagF))) waiting.add(f);
+                }
+                for (TaggedFunctionName g = ready(waiting, later); g != null; g = ready(waiting, later)) {
+                    waiting.remove(g);
+                    turns.add(new Turn(g, true));
+                }
             }
-            free = lists ? counter + 1 : first + count;
+            return turns;
+        }
+
+        /* The first of waiting, as it takes all the values as one tuple, that none of later and none of waiting precedes; null where there is none. */
+        private TaggedFunctionName ready(List<TaggedFunctionName> waiting, List<TaggedFunctionName> later) {
+            for (TaggedFunctionName g : waiting) {
+                boolean ready = true;
+                for (TaggedFunctionName f : later) ready = ready && !oa.beforeTogether(f.tagF, false, g.tagF);
+                for (TaggedFunctionName f : waiting) ready = ready && (f == g || !oa.beforeTogether(f.tagF, true, g.tagF));
+                if (ready) return g;
+            }
+            return null;
         }
 
         /* The place of self in what run takes, which is f or the closure that a call of f reaches; NO_SELF where it takes none. */
@@ -1214,16 +1284,15 @@ members.get(0) + "\n" +
         }
 
         /*
-         * The arms for the member f, one for each way in which this method can have the values
-         * that f takes; run is f, or the closure that they call for a generic method.
+         * The arms for the turn's member f, one for each way in which this method can have the
+         * values that f takes; run is f, or the closure that they call for a generic method.
          */
-        List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
+        List<Arm> arms(TaggedFunctionName run, Turn turn, Arm.Call dispatched) {
+            TaggedFunctionName f = turn.f;
             Signature signature = signature(run, f);
             List<Arm> arms = new ArrayList<Arm>();
-            boolean together = takesTogether(run, f);
-            if (array < 0 && takesAsGiven(run, f)) {
-                add(arms, run, f, signature, dispatched, null);
-                if (together) add(arms, run, f, signature, dispatched, Arm.Listed.together());
+            if (turn.together || array < 0 && takesAsGiven(run, f)) {
+                add(arms, run, f, signature, dispatched, turn.together ? Arm.Listed.together() : null);
                 return arms;
             }
             Type varargs = signature.varargsType().unwrap(null);
@@ -1248,7 +1317,6 @@ members.get(0) + "\n" +
             for (int more = 0; more < (generic ? 2 : 1); more++)
                 add(arms, run, f, signature, dispatched, new Arm.Listed(n + more, false));
             add(arms, run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true));
-            if (together) add(arms, run, f, signature, dispatched, Arm.Listed.together());
             return arms;
         }
 
@@ -1425,8 +1493,9 @@ members.get(0) + "\n" +
                 for (int j = 0; j < arm.tests.length; j++) {
                     // Load actual parameter
                     if (j != self) {
-                        mv.visitVarInsn(Opcodes.ALOAD, local(arm, j, closure));
-                        arm.tests[j].emitInstanceOf(mv, lookahead, true);
+                        int descriptor = assumed.indexOf(j);
+                        mv.visitVarInsn(Opcodes.ALOAD, descriptor < 0 ? local(arm, j, closure) : first + count + descriptor);
+                        arm.tests[j].emitInstanceOf(mv, lookahead, descriptor < 0);
                     }
                 }
 
@@ -1634,57 +1703,64 @@ members.get(0) + "\n" +
 
     /* Goes to otherwise where a condition of the arm's where clause does not hold at the static arguments found. */
     private void emitConditions(MethodVisitor mv, Arm arm, Label otherwise) {
-        for (Condition c : arm.conditions) {
-            if (c instanceof ExtendsCondition) {
-                emitDescriptor(mv, ((ExtendsCondition) c).bound(), arm);
-                emitDescriptor(mv, ((ExtendsCondition) c).tested(), arm);
-                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+        for (Condition c : arm.conditions) emitCondition(mv, c, arm, ifNone, operatorParameters(), otherwise);
+    }
+
+    /**
+     * Goes to otherwise where the condition c does not hold at the static arguments that the
+     * code has where it runs: those that arm found, where it is not null, and those of the code
+     * around, as emitDescriptor reads them.
+     */
+    public static void emitCondition(MethodVisitor mv, Condition c, Arm arm, APIName ifNone, Set<String> operatorsAround, Label otherwise) {
+        if (c instanceof ExtendsCondition) {
+            emitDescriptor(mv, ((ExtendsCondition) c).bound(), arm, ifNone, operatorsAround);
+            emitDescriptor(mv, ((ExtendsCondition) c).tested(), arm, ifNone, operatorsAround);
+            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+        } else {
+            WhereConstraint asked = ((SizeCondition) c).constraint();
+            if (asked instanceof IntConstraint) {
+                IntConstraint ic = (IntConstraint) asked;
+                emitSize(mv, ic.getLeft(), arm, ifNone, operatorsAround);
+                emitSize(mv, ic.getRight(), arm, ifNone, operatorsAround);
+                mv.visitLdcInsn(ic.getOp().getText());
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "sizesHold", "(" + SIZE_DESC + SIZE_DESC + NamingCzar.descString + ")Z");
             } else {
-                WhereConstraint asked = ((SizeCondition) c).constraint();
-                if (asked instanceof IntConstraint) {
-                    IntConstraint ic = (IntConstraint) asked;
-                    emitSize(mv, ic.getLeft(), arm);
-                    emitSize(mv, ic.getRight(), arm);
-                    mv.visitLdcInsn(ic.getOp().getText());
-                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "sizesHold", "(" + SIZE_DESC + SIZE_DESC + NamingCzar.descString + ")Z");
-                } else {
-                    emitTruth(mv, ((BoolConstraintExpr) asked).getConstraint(), arm);
-                }
+                emitTruth(mv, ((BoolConstraintExpr) asked).getConstraint(), arm, ifNone, operatorsAround);
             }
-            mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
         }
+        mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
     }
 
     private static final String SIZE_DESC = "Ljava/math/BigInteger;";
 
     /* Pushes the number that the size is, null where an operation of it is not computed. */
-    private void emitSize(MethodVisitor mv, IntExpr size, Arm arm) {
+    private static void emitSize(MethodVisitor mv, IntExpr size, Arm arm, APIName ifNone, Set<String> operatorsAround) {
         if (size instanceof IntBinaryOp) {
-            emitSize(mv, ((IntBinaryOp) size).getLeft(), arm);
-            emitSize(mv, ((IntBinaryOp) size).getRight(), arm);
+            emitSize(mv, ((IntBinaryOp) size).getLeft(), arm, ifNone, operatorsAround);
+            emitSize(mv, ((IntBinaryOp) size).getRight(), arm, ifNone, operatorsAround);
             mv.visitLdcInsn(((IntBinaryOp) size).getOp().getText());
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "size", "(" + SIZE_DESC + SIZE_DESC + NamingCzar.descString + ")" + SIZE_DESC);
         } else {
-            emitDescriptor(mv, NodeFactory.makeIntArg(NodeUtil.getSpan(size), size), arm);
+            emitDescriptor(mv, NodeFactory.makeIntArg(NodeUtil.getSpan(size), size), arm, ifNone, operatorsAround);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "size", "(" + Naming.RTTI_CONTAINER_DESC + ")" + SIZE_DESC);
         }
     }
 
     /* Pushes 1 where the boolean static expression holds, else 0. */
-    private void emitTruth(MethodVisitor mv, BoolExpr e, Arm arm) {
+    private static void emitTruth(MethodVisitor mv, BoolExpr e, Arm arm, APIName ifNone, Set<String> operatorsAround) {
         if (e instanceof BoolBase) {
             mv.visitInsn(((BoolBase) e).isBoolVal() ? Opcodes.ICONST_1 : Opcodes.ICONST_0);
         } else if (e instanceof BoolUnaryOp) {
-            emitTruth(mv, ((BoolUnaryOp) e).getBoolVal(), arm);
+            emitTruth(mv, ((BoolUnaryOp) e).getBoolVal(), arm, ifNone, operatorsAround);
             emitNot(mv);
         } else if (e instanceof BoolBinaryOp) {
             String op = ((BoolBinaryOp) e).getOp().getText();
-            emitTruth(mv, ((BoolBinaryOp) e).getLeft(), arm);
+            emitTruth(mv, ((BoolBinaryOp) e).getLeft(), arm, ifNone, operatorsAround);
             if (op.equals("->") || op.equals("=")) emitNot(mv); // -> is IMPLIES
-            emitTruth(mv, ((BoolBinaryOp) e).getRight(), arm);
+            emitTruth(mv, ((BoolBinaryOp) e).getRight(), arm, ifNone, operatorsAround);
             mv.visitInsn(op.equals("AND") ? Opcodes.IAND : op.equals("=") ? Opcodes.IXOR : Opcodes.IOR);
         } else {
-            emitDescriptor(mv, NodeFactory.makeBoolArg(NodeUtil.getSpan(e), e), arm);
+            emitDescriptor(mv, NodeFactory.makeBoolArg(NodeUtil.getSpan(e), e), arm, ifNone, operatorsAround);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "isTrue", "(" + Naming.RTTI_CONTAINER_DESC + ")Z");
         }
     }
@@ -1923,12 +1999,25 @@ members.get(0) + "\n" +
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(2)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(2));
         } else if (open) {
             throw new CompilerError("No descriptor of the type " + t);
-        } else if (t instanceof AnyType) {
-            mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(Naming.ANY_TYPE_CLASS), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+        } else if (t instanceof AnyType || t instanceof TupleType) { // that is (); the run time's own classes
+            mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.CAST_TARGET)),
+                              Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
         } else {
             mv.visitFieldInsn(Opcodes.GETSTATIC, NamingCzar.jvmTypeDesc(t, ifNone, Flatten.Role.CAST_TARGET), Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }
     }
+
+    /** The operators in the type t that are static parameters in scope. */
+    public static Set<String> operatorsAround(Type t, final TypeAnalyzer scope) {
+        final Set<String> operators = new HashSet<String>();
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forOpArg(OpArg a) {
+                if (scope.env().staticParam(a.getId()).isDefined()) operators.add(a.getId().getText());
+            }
+        });
+        return operators;
+    }
+
 
     private static void emitDescriptor(MethodVisitor mv, StaticArg sa, Arm arm, APIName ifNone, Set<String> operatorsAround) {
         if (sa instanceof TypeArg) {
@@ -2174,7 +2263,7 @@ members.get(0) + "\n" +
         MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC
                     + Opcodes.ACC_STATIC, // access,
                     entry.name,
-                    entry.signature(), // sp.getFortressifiedSignature(),
+                    dispatchSignature(entry),
                     null, // signature, // depends on generics, I think
                     getExceptions()); // exceptions);
         
@@ -2218,12 +2307,12 @@ members.get(0) + "\n" +
         return null;
     }
 
-    /** The members of this set at least as specific as f, f among them. */
+    /** The members of this set that a call which f takes can run, f among them. */
     public Set<TaggedFunctionName> membersAtOrBelow(TaggedFunctionName f) {
         Set<TaggedFunctionName> result = new HashSet<TaggedFunctionName>();
         result.add(f);
         for (TaggedFunctionName g : lessSpecificThanSoFar)
-            if (g != f && fLessSpecThanG(f, g)) result.add(g);
+            if (g != f && canRunFor(f, g)) result.add(g);
         return result;
     }
 
@@ -2251,28 +2340,41 @@ members.get(0) + "\n" +
      * each assumed position takes the assumed type, and whose parameter at each
      * other position the static type does not exclude, principal among them.
      * One argument can be the tuple of the parameters that a member below takes.
-     * Answers null where a member below principal has static parameters, whose
-     * instances this does not read.
+     * A member with static parameters, or whose parameter takes an assumed type at some
+     * instances alone of the static parameters around the call, goes to tested too: a
+     * descriptor of the assumed type tells where the call runs (generateDispatchAmong).
+     * Answers null where such a test is not made: for a varargs parameter, and for
+     * one that takes the arguments as one tuple, or a tuple's elements.
      */
-    public Set<TaggedFunctionName> membersUnderAssumptions(TaggedFunctionName principal,
-                                                            List<Type> assumed, List<Type> others) {
+    public Set<TaggedFunctionName> membersUnderAssumptions(TaggedFunctionName principal, List<Type> assumed, List<Type> others,
+                                                            Set<TaggedFunctionName> tested) {
         Set<TaggedFunctionName> result = new HashSet<TaggedFunctionName>();
+        boolean oneEach = true;
         for (TaggedFunctionName g : membersAtOrBelow(principal)) {
-            if (g != principal && staticParametersOf(g.tagF) != null) return null;
-            Signature signature = signature(g, g);
+            Signature signature = signature(g, g).apartFrom(ta);
+            boolean generic = !signature.staticParameters().isEmpty();
+            TypeAnalyzer inside = !generic ? ta : ta.extendJ(signature.staticParameters(), edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.WhereClause>none());
             List<Reading> readings = signature.readingsOf(assumed.size());
             boolean oneByOne = !readings.isEmpty() && !readings.get(0).whole();
-            boolean takes = oneByOne || assumed.size() == 1;
+            boolean takes = oneByOne || assumed.size() == 1, open = generic;
             for (int j = 0; takes && j < assumed.size(); j++) {
                 Type p = oneByOne ? readings.get(0).typeList().get(j) : signature.domain();
-                if (assumed.get(j) != null)
-                    takes = ta.lteq(assumed.get(j), p);
-                else if (others.get(j) != null)
-                    takes = !ta.definitelyExcludes(others.get(j), p);
+                Type a = assumed.get(j);
+                if (a == null)
+                    takes = others.get(j) == null || !inside.definitelyExcludes(others.get(j), p);
+                else if (generic)
+                    takes = !inside.definitelyExcludes(a, p);
+                else if (!ta.lteq(a, p)) {
+                    takes = namesStaticParameterAround(a, Collections.<String>emptySet()) && !ta.definitelyExcludes(a, p);
+                    open = true;
+                }
             }
-            if (takes || g == principal) result.add(g);
+            if (!takes && g != principal) continue;
+            result.add(g);
+            if (open && g != principal) tested.add(g);
+            oneEach &= oneByOne && !readings.get(0).elements() && signature.varargsType().isNone();
         }
-        return result;
+        return tested.isEmpty() || oneEach ? result : null;
     }
 
     /**
@@ -2281,13 +2383,26 @@ members.get(0) + "\n" +
      * methods do: by the run-time types of the arguments, the most specific
      * member first, principal last, each arm calling its member's own body.
      * members are members of this set, which split has split, at or below
-     * principal, and principal among them.
+     * principal, and principal among them.  Of an argument whose place assumed has, the method
+     * takes a descriptor too, after all arguments, and tests that type in the place of the value's.
+     * Answers the method's signature.
      */
-    public void generateDispatchAmong(Set<TaggedFunctionName> members, TaggedFunctionName principal,
-                                      String methodName, CodeGenClassWriter cv) {
+    public String generateDispatchAmong(Set<TaggedFunctionName> members, TaggedFunctionName principal,
+                                        String methodName, List<Integer> assumed, CodeGenClassWriter cv) {
         OverloadSet among = among(members, principal);
+        among.assumed = assumed;
         Entry entry = among.entry(null);
         among.writeDispatch(entry.named(entry.owner, methodName), cv);
+        return among.dispatchSignature(entry);
+    }
+
+    /* The places of the arguments whose type this set's dispatch method takes as a descriptor. */
+    private List<Integer> assumed = Collections.emptyList();
+
+    private String dispatchSignature(Entry entry) {
+        String signature = entry.signature();
+        int end = signature.lastIndexOf(')');
+        return signature.substring(0, end) + Naming.RTTI_CONTAINER_DESC.repeat(assumed.size()) + signature.substring(end);
     }
 
     /* The set of members, some of this set's, below principal, in the whole set's order, as split gives its subsets. */

@@ -1,0 +1,84 @@
+(* A call at a type assumption, in code that does not decide the where clause of the member that the assumed type declares: it runs that member at an instance where the clause holds, and the inherited one at an instance where it does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component AsIfConditionalMemberCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Heavy end
+object Stone extends Heavy end
+object Anvil extends { Shown, Heavy } end
+trait Sized[\T\]
+  getter tag(): String = "sized"
+  size(): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  getter tag(): String where { T extends Shown } = "bag"
+  size(): String where { T extends Shown } = "bag"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  getter tag(): String = "mine " || (self asif Bag[\T\]).tag
+  size(): String = "mine " || (self asif Bag[\T\]).size()
+end
+trait Mid[\T\] extends Sized[\T\]
+  size(): String = "mid"
+end
+trait Three[\T\] extends { Sized[\T\], Mid[\T\] where { T extends Heavy } }
+  size(): String where { T extends Shown } = "three"
+end
+object Of[\T\](x: T) extends Three[\T\]
+  size(): String = "of " || (self asif Three[\T\]).size()
+end
+trait Counted[\T\]
+  add(n: ZZ32): ()
+  step(): () = self.add(1)
+  last(): Any = 1
+end
+trait Twice[\T\] extends Counted[\T\]
+  step(): () where { T extends Shown } = self.add(2)
+  last(): String where { T extends Shown } = "twice"
+end
+object Count[\T\](x: T, var steps: ZZ32) extends Twice[\T\]
+  add(n: ZZ32): () = do steps := steps + n end
+end
+trait Both[\T\]
+  both(a: Any, b: Any): String = "any any"
+  both(a: Word, b: Any): String where { T extends Shown } = "word any"
+  both(a: Word, b: Word): String where { T extends Shown } = "word word"
+end
+object Ob[\T\](x: T) extends Both[\T\] end
+within[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).size()
+counted[\T\](c: Count[\T\]): ZZ32 = do
+  (c asif Twice[\T\]).step()
+  c.steps
+end
+last[\T\](c: Count[\T\]): String = typecase (c asif Twice[\T\]).last() of
+    String => "twice"
+    else => "steps"
+  end
+words[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Word, Word asif Word)
+one[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Word, Plain asif Plain)
+none[\T\](b: Both[\T\]): String = (b asif Both[\T\]).both(Word asif Shown, Word asif Word)
+
+run(): () = do
+  w = Mine[\Word\](Word)
+  p = Mine[\Plain\](Plain)
+  assert(w.size() || ", " || p.size(), "mine bag, mine sized", "a method")
+  assert(w.tag || ", " || p.tag, "mine bag, mine sized", "a getter")
+  assert(within(w) || ", " || within(p), "bag, sized", "in a function")
+  assert(Of[\Plain\](Plain).size() || ", " || Of[\Stone\](Stone).size(), "of sized, of mid", "a method of a supertrait under a clause")
+  assert(Of[\Word\](Word).size() || ", " || Of[\Anvil\](Anvil).size(), "of three, of three", "and the type's own before it")
+  cw = Count[\Word\](Word, 0)
+  cp = Count[\Plain\](Plain, 0)
+  assert(counted(cw), 2, "a method that answers (), where the clause holds")
+  assert(counted(cp), 1, "and where it does not")
+  assert(last(cw) || ", " || last(cp), "twice, steps", "two result types")
+  bw = Ob[\Word\](Word)
+  bp = Ob[\Plain\](Plain)
+  assert(words(bw) || ", " || words(bp), "word word, any any", "overloads under the clause")
+  assert(one(bw) || ", " || one(bp), "word any, any any", "one of them takes the assumed types")
+  assert(none(bw) || ", " || none(bp), "any any, any any", "none of them does")
+  println("PASS")
+end
+
+end

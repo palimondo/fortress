@@ -1,0 +1,40 @@
+(* A type assumption beside a declaration with a varargs parameter: the assumed type is the static and the dynamic type of the argument, so a pair that is assumed to be an Any is one value, and the other arguments choose by their values, a pair held at Any too (basic/expressions/type-annotation.tex, section "Type Assumption"). *)
+component OneLibraryVarargsAsIf
+export Executable
+
+alone(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+between(a: Any, b: Any): String = "Any, Any"
+each(xs: Any...): String = "Any... " || |xs|
+each(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+further(x: Any, ys: Any...): String = "Any, Any... " || |ys|
+further(a: String, b: Any): String = "String, Any"
+
+beside(a: Any, b: Any): String = "Any, Any"
+beside(a: String, b: Any): String = "String, Any"
+beside(a: Any, b: (Any, ZZ32)): String = "Any, (Any, ZZ32)"
+beside(a: String, b: (Any, ZZ32)): String = "String, (Any, ZZ32)"
+besideWithin[\T\](a: T, p: Any): String = beside(a asif T, p)
+
+run(): () = do
+    p: Any = (3, 4)
+    q: Any = (3, "b")
+    s: String = "s"
+    assert(alone(p asif Any), "Any, ZZ32... 0", "a pair assumed to be an Any")
+    println("REACHED")
+    assert(between(p asif Any), "Any, ZZ32... 0", "beside a declaration that takes a pair")
+    assert(between(q asif Any), "Any, ZZ32... 0", "another pair")
+    assert(between(s asif Any, p), "Any, Any", "beside it a pair held at Any")
+    assert(between(p asif Any, s), "Any, Any", "a pair assumed to be an Any beside another value")
+    assert(each(p asif Any), "Any... 1", "one value of the varargs parameter")
+    assert(further(s asif Any, q), "Any, Any... 1", "a String assumed to be an Any")
+    assert(further(s, q asif Any), "String, Any", "beside a String")
+    assert(beside(s asif Any, p), "Any, (Any, ZZ32)", "an assumed argument beside a pair held at Any")
+    assert(beside(s asif Any, q), "Any, Any", "beside another pair")
+    assert(beside(s, p asif Any), "String, Any", "the pair assumed to be an Any")
+    assert(besideWithin(s, p), "String, (Any, ZZ32)", "assumed to have the type of a static parameter")
+    assert(besideWithin[\Any\](s, p), "Any, (Any, ZZ32)", "at another instance")
+    println("PASS")
+  end
+
+end

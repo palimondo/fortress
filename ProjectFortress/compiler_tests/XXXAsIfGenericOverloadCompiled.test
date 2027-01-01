@@ -1,0 +1,3 @@
+tests=XXXAsIfGenericOverloadCompiled
+compile
+compile_exception_contains=yet, which can run a declaration that is abstract, has static parameters, or takes the arguments together

@@ -1,0 +1,31 @@
+(* An assumed type that names a static parameter: a method, a function, and the same call without the assumption. Prints "any, shown, word" twice, then "any, word, word". *)
+component AmOpen
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Picker
+  pick(a: Any): String = "any"
+  pick(a: Shown): String = "shown"
+  pick(a: Word): String = "word"
+end
+object P extends Picker
+  pick(a: Any): String = "P any"
+  pick(a: Shown): String = "P shown"
+  pick(a: Word): String = "P word"
+end
+told(a: Any): String = "any"
+told(a: Shown): String = "shown"
+told(a: Word): String = "word"
+method[\T\](a: T): String = (P asif Picker).pick(a asif T)
+function[\T\](a: T): String = told(a asif T)
+plain[\T\](a: T): String = told(a)
+
+run(): () = do
+  s: Shown = Word
+  println(method[\Plain\](Plain) || ", " || method[\Shown\](Word) || ", " || method[\Word\](Word))
+  println(function[\Plain\](Plain) || ", " || function[\Shown\](Word) || ", " || function[\Word\](Word))
+  println(plain[\Plain\](Plain) || ", " || plain[\Shown\](Word) || ", " || plain[\Word\](Word))
+end
+end

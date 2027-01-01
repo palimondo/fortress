@@ -1,0 +1,3 @@
+tests=XXXAsIfTypeVariableReceiverCompiled
+compile
+compile_exception_contains=Can't compile a call at a receiver that is assumed to have the type of a static parameter yet
