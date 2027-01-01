@@ -1101,6 +1101,7 @@
 "Process engineering workbench": [
 "Fable's reading design and its trial",
 "annotation layers over the conversation",
+"arcs that follow one matter through the talk, their form, runs and page",
 "automatic annotation of new talk",
 "automatic update of the workbench",
 "comparing the two arcs and their methods",
@@ -1542,6 +1543,7 @@
 "failures in the team's long-running test targets",
 "false Oracle copyright notices in new tests",
 "fit and history of the batch workflow script",
+"five measures proposed from the arcs, their content and cost",
 "gate logs and the size of the repository",
 "gate step that compiles and runs the microGPT programs",
 "gate turned red by a planned drop in the test count",
