@@ -1,0 +1,2 @@
+The check of the mended arc is finished: it holds, but it files the useful "you have here what you need of it" with the ranking sentence (so it would be deleted), and it overstates that naming a kind of entry on the manual's list keeps it in the briefings.
+It also leaves three holes unnamed (the reading list still missing from the batch record, single workers getting the chat message, the curator's view that worker and skeptic share one brief): `/home/user/fortress/tmp/arcs/worker-ground/again/page.md`
