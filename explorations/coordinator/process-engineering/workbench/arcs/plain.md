@@ -1,4 +1,4 @@
-<!-- The brief for writing a report anew so that the curator understands it at the first hearing: what he refuses in our style, shown on one passage, and how the same thing is said plainly. By his order of 1 January 2027, 08:45 UTC, on the reports on FACTS. -->
+<!-- The brief for writing a report anew so that the curator understands it at the first hearing: what he refuses in our style, shown on one passage, and how the same thing is said plainly. By his order of 1 January 2027, about 08:30 UTC, on the reports on FACTS. -->
 
 # Write the report anew, in plain words
 
