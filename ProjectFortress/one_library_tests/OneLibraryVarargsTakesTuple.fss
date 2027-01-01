@@ -28,9 +28,23 @@ beside(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
 beside(a: String, b: String): String = "String, String"
 beside(p: (String, Boolean), zs: String...): String = "(String, Boolean), String..."
 
+(* The second is less specific than the first at a ZZ32 as the second value, and more at two values as one tuple. *)
+between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+between(a: Any, b: Any): String = "Any, Any"
+between(a: String, b: String): String = "String, String"
+betweenAtAny(a: Any): String = between(a)
+(* As one tuple the first stands between the second's two ways, and the third is more specific than it. *)
+betweenTwo(xs: (Any, Any)...): String = "(Any, Any)... " || |xs|
+betweenTwo(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+betweenTwo(a: Any, b: String): String = "Any, String"
+betweenTwoAtAny(a: Any): String = betweenTwo(a)
+betweenWithin[\T\](a: T): String = between(a)
+
 trait Holder
   held(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
   held(a: String, b: String): String = "String, String"
+  between(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+  between(a: Any, b: Any): String = "Any, Any"
 end
 object H extends Holder
   besideSelf(self, xs: Any...): String = "Any... " || |xs|
@@ -117,6 +131,28 @@ run(): () = do
     assert(boxAtAny(number), "String, Box[ZZ32]", "a pair of a generic type, held at Any")
     assert(boxAtAny(word), "String, Box[T]", "of another instance, which the varargs parameter does not take")
     assert(besideSelf(H, two), "Any... 1", "beside self a pair is one value")
+    assert(between(s, true), "Any, Any", "two values that fit both only as one tuple")
+    assert(between(s, n), "Any, ZZ32... 1", "two that fit one by one")
+    assert(between(s, o), "String, String", "two strings, one held as an Object")
+    assert(between(s, q), "Any, ZZ32... 1", "a number held as an Object")
+    assert(between((n, s)), "Any, Any", "a pair written as one value")
+    assert(betweenAtAny((n, s)), "Any, Any", "a pair held at Any")
+    assert(betweenAtAny((s, n)), "Any, ZZ32... 1", "a pair held at Any whose second is a ZZ32")
+    assert(betweenAtAny(t), "String, String", "a pair of strings held at Any")
+    assert(betweenAtAny(n), "Any, ZZ32... 0", "one value held at Any")
+    assert(betweenWithin((n, s)), "Any, Any", "a pair in a generic function")
+    assert(betweenTwo(n, true), "(Any, Any)... 1", "the narrower of two that take both as one tuple")
+    assert(betweenTwo(n, n), "Any, ZZ32... 1", "beside them one that takes the two one by one")
+    assert(betweenTwo(n, s), "Any, String", "and the third")
+    assert(betweenTwoAtAny((n, true)), "(Any, Any)... 1", "a pair held at Any")
+    assert(betweenTwoAtAny(two), "Any, ZZ32... 1", "another, whose second is a ZZ32")
+    assert(betweenTwoAtAny((n, s)), "Any, String", "and one whose second is a String")
+    assert(h.between(n, s), "Any, Any", "a method, two values that fit both only as one tuple")
+    assert(h.between(n, n), "Any, ZZ32... 1", "a method, two that fit one by one")
+    pair: Any = (n, s)
+    assert(h.between(pair), "Any, Any", "a method, a pair held at Any")
+    assert(h.between(two), "Any, ZZ32... 1", "a method, a pair held at Any whose second is a ZZ32")
+    assert(h.between(q), "Any, ZZ32... 0", "a method, one value")
     println("PASS")
   end
 

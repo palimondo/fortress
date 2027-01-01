@@ -1,0 +1,30 @@
+(* A varargs declaration's expansions are ordered each by itself beside another declaration, also where the other stands in another component: (Any, ZZ32) is more specific than (Any, Any), and Any less (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component OneLibraryVarargsBetweenImported
+import OneLibraryVarargsBetweenLib.{...}
+export Executable
+
+far(a: Any, b: Any): String = "Any, Any"
+near(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+farAt(a: Any): String = far(a)
+nearAt(a: Any): String = near(a)
+
+run(): () = do
+    s: String = "s"
+    n: ZZ32 = 3
+    o: Object = n
+    assert(far(s, n), "Any, ZZ32... 1", "the imported one is the varargs one: two values that fit one by one")
+    println("REACHED")
+    assert(far(n, s), "Any, Any", "two that fit both only as one tuple")
+    assert(far(s, o), "Any, ZZ32... 1", "a number held as an Object")
+    assert(farAt((n, s)), "Any, Any", "a pair held at Any")
+    assert(farAt((s, n)), "Any, ZZ32... 1", "a pair held at Any whose second is a ZZ32")
+    assert(farAt(n), "Any, ZZ32... 0", "one value")
+    assert(near(n, s), "Any, Any", "the own one is: two that fit both only as one tuple")
+    assert(near(s, o), "Any, ZZ32... 1", "a number held as an Object")
+    assert(nearAt((n, s)), "Any, Any", "a pair held at Any")
+    assert(nearAt((s, n)), "Any, ZZ32... 1", "a pair held at Any whose second is a ZZ32")
+    assert(nearAt(n), "Any, ZZ32... 0", "one value")
+    println("PASS")
+  end
+
+end
