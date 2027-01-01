@@ -286,12 +286,15 @@ trait Functionals { self: STypeChecker with Common =>
    * where a size condition of its declaration is not met at them, as at a
    * call (unmetCondition). None also for a constructor, whose reference uses
    * its object's type (TypeWellFormedChecker), and for a functional method of
-   * a generic type, whose lifted static parameters its call fixes.
+   * a generic type whose lifted static parameters the arguments do not fix, as
+   * the written ones do not: its call fixes them.
    */
-  def unmetAtReference(o: Overloading, sargs: List[StaticArg]): Option[OverloadingError] =
+  def unmetAtReference(o: Overloading, sargs: List[StaticArg]): Option[OverloadingError] = {
+    val (lifted, own) = sargs.partition(_.isLifted)
     if (isConstructor(o)) None
-    else toOption(o.getSchema).filter(!getStaticParams(_).exists(_.isLifted)).flatMap(arrow =>
-      unmetCondition(arrow, arrow, Nil, sargs).map(UnmetConditionError(arrow, sargs, _)))
+    else toOption(o.getSchema).filter(getStaticParams(_).count(_.isLifted) == lifted.size).flatMap(arrow =>
+      unmetCondition(arrow, arrow, lifted, own).map(UnmetConditionError(arrow, sargs, _)))
+  }
 
   private def signalUnmetReference(fn: FunctionalRef, unmet: OverloadingError) =
     signal(fn, "Could not check reference to function %s\n    - %s".format(fn.getOriginalName, unmet))
@@ -989,13 +992,13 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A reference to a generic function where an arrow type is expected, as an
-   * argument at a parameter of arrow type or the value of a variable declared
-   * with one: the reference with the static arguments that make its type a
-   * subtype of the arrow type. None where the reference writes its static
-   * arguments, has several declarations or one without static parameters,
-   * where the expected type is no arrow type, and where no instance is a
-   * subtype of it. A static parameter that the arrow type does not fix, or a
+   * A reference to a generic function, or to a functional method of a generic
+   * type, where an arrow type is expected, as an argument at a parameter of
+   * arrow type or the value of a variable declared with one: the reference with
+   * the static arguments that make its type a subtype of the arrow type. None
+   * where the reference writes its static arguments, has several declarations
+   * or one without static parameters, where the expected type is no arrow type,
+   * and where no instance is a subtype of it. A static parameter that the arrow type does not fix, or a
    * size condition not met at the static arguments (unmetAtReference), is an
    * error, signalled on the reference as instantiated.
    */
@@ -1004,14 +1007,13 @@ trait Functionals { self: STypeChecker with Common =>
                                     expected: Option[Type]): Option[Expr] = {
     if (!fn.getStaticArgs.isEmpty) return None
     overloadings match {
-      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema))
-           if getStaticParams(ty).nonEmpty && getStaticParams(ty).forall(!_.isLifted) =>
+      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema)) if getStaticParams(ty).nonEmpty =>
         val arrow = expected.map(normalize) match {
           case Some(a: ArrowType) if !hasStaticParams(a) && !hasInferenceVars(a) => a
           case _ => return None
         }
         def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula = analyzer.subtype(inf, arrow)
-        val (inst, sargs) = inferStaticParamsHelper(ty, constraint, false, true, false).getOrElse(return None)
+        val (inst, sargs) = inferStaticParamsHelper(ty, constraint).getOrElse(return None)
         val open = getStaticParams(ty).zip(sargs).collect {
           case (sp, STypeArg(_, _, t)) if t.isInstanceOf[BottomType] || hasInferenceVars(t) => sp.getName
           case (sp, SIntArg(_, _, _: _InferenceVarInt)) => sp.getName
@@ -1301,7 +1303,7 @@ trait Functionals { self: STypeChecker with Common =>
    */
   private def retypable(c: Expr): Boolean = c match {
     case f: FunctionalRef =>
-      f.getStaticArgs.isEmpty && getType(f).exists(t => conjuncts(t).exists(hasStaticParams(_, true)))
+      f.getStaticArgs.isEmpty && getType(f).exists(t => conjuncts(t).exists(hasStaticParams(_)))
     case S_RewriteFnApp(_, f: FunctionalRef, _) => !f.getStaticArgs.isEmpty
     case SOpExpr(_, f, _) => !f.getStaticArgs.isEmpty
     case m: MethodInvocation => !m.getStaticArgs.isEmpty
