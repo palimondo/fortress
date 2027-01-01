@@ -1980,6 +1980,40 @@
       compactions. In the one left, on 15 December, the curator had said not to
       boot yet. So nothing shows that it was the check that helped.
     from: 2e673d1a-7b27.1
+10-24-review-before-the-next-phase:
+  2026-10-28:
+    what: >-
+      The date of the team's member count in the export check was corrected
+      once more, to 10 March 2009, since the correction of 26 October had named
+      a wrong commit.
+    commits: 27d56aee5c
+  2026-10-29:
+    what: >-
+      The curator decided that the library's other components are cleared as
+      the need arises, and `System` by the switch-over.
+
+      They confirmed P-58, the form of the native functions, after a search had
+      found that they had said yes to it on 10 October already.
+    from: 92014af1-6f9b.2
+    commits: 5feeedd9fa effb41db6c c49290093a
+  2026-10-30:
+    what: >-
+      Batch 22c had landed in the night, with zero errors over fourteen
+      components, and batch 23 after it. The curator asked for a wider view,
+      since things from the review were still undone, and the plan was
+      consolidated on that day.
+    from: 08ca6575-0395.1 a6a00f3d-7a5d.1
+    commits: 19cc0223f9
+  2026-11-02:
+    what: >-
+      Seven questions that the corrections had left, all on what counts as the
+      team's later word, were put to the curator as one.
+    from: 02c3ba0b-faf4.1 aa002ef8-bb12.1
+  2026-12-20:
+    what: >-
+      P-75, the number conversion, was withdrawn, as the first judgement had
+      advised on 24 October and a review before it.
+    from: 3ef7bb34-fe98.1
 10-26-corrections-of-positions:
   2026-10-31:
     what: >-

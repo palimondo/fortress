@@ -1,0 +1,167 @@
+episode: >-
+  Checker's zero and the basic decisions reviewed before phase 4, with batch 23
+  held: the count was true but too narrow, all nine decisions held, and batch
+  22c was planned to close the gaps
+when: 2026-10-24 to 2026-10-26
+matter: >-
+  The original team left two libraries: a full one, written for the
+  interpreter, which is called walk, and a small one for the compiler. At the
+  switch-over, phase 4 of the plan, compiled programs move onto the full one.
+  Phase 3 was to make the compiled checker accept it. On 24 October climb batch
+  22 brought the errors to zero, and the coordinator asked for the go for batch
+  23, the first of phase 4.
+
+  The curator held the batch. Had errors been left uncounted, or the library
+  been bent to reach the zero? And did decisions of their own go against what
+  the designers of Fortress had meant? Before the switch-over both would be
+  cheaper to correct.
+course: >-
+  The coordinator proposed a review between the phases. One Opus worker audited
+  the zero. Another laid out the evidence on the curator's decisions, and on
+  defaults that had landed without them. A Fable judge then ruled on both.
+
+  The audit got zero again, and then changed what the measurement takes for
+  granted. The count ran with `Any` as the implicit bound of a type parameter,
+  but `fortress compile` still set `Object`, and that gave 685 errors. The
+  export check, which compares an api with its component, skips operators
+  written with symbols. An earlier probe had switched them on and got 165
+  entries, which the coordinator took for a fault of the check. There was a
+  fault, but behind it stood nine real differences, among them `#` and `:`,
+  which build every range loop. Once compiled, such a call dies. And `List`
+  imports two components that nobody had checked.
+
+  The judge found one default that bent the designers' way: a batch had
+  loosened the team's export check for members written `abstract`, row 816. The
+  curator decided to restore it. Their own decisions on types stood, though
+  several for a wrong reason.
+
+  Next the coordinator recommended to call phase 3 done and to carry the gaps
+  into phase 4. The curator wanted to agree on the goal first: the switch-over
+  is there so that the full library need not be ported into the small one.
+  Asked for the reasons on record, the coordinator answered from three notes
+  read in part, and the curator refused to go on until they were read whole.
+  Then it came out that the team had left no plan to join the two libraries, so
+  the one library was the curator's own decision.
+
+  That made the curator doubt it. They took the bound for a possible linchpin,
+  and suspected that three things were being mixed: what the language says, how
+  the team built it on the Java virtual machine, and how it meets Java. So nine
+  basic decisions were examined. One worker traced the history of the bound and
+  what the curator had been told about it, one ran compiled programs under both
+  bounds, and one sorted the grounds of all nine by the three layers.
+
+  Meanwhile the curator asked whether good designs of the compiler's library
+  had been passed over. The audit had left that library out, so another worker
+  held every change made for the checker against it, and told the team's
+  designs there from its stubs. A second Fable judge ruled on everything.
+findings: >-
+  The zero was a true count, but not yet the one that the switch-over needs. Of
+  57 entries of library changes made for it, 22 gave something away: nine by
+  decisions of the curator, nine at no cost to a program, and four at a real
+  one.
+
+  All nine decisions hold: the goal, the team's later word, the one library,
+  the bound `Any`, the exclusion rule with the flat number types, the order of
+  the phases, unboxed numbers, the form of the native functions, and that walk
+  is to run the checker, a larger step than the record said. The layers were
+  mixed only in the written reasons.
+
+  The bound is no linchpin. The team had built in `Object` after a draft of the
+  specification, its last paper says `Any`, and the change costs one line and
+  ten corrected tests.
+
+  A design of the compiler's library counts for the one library if the team's
+  later word on the language backs it, or if the team's checker enforced it
+  where the text is unclear. A stub does not. Among the changes made so far,
+  only row 816 had gone against such a design. Designs that no change had
+  touched were not searched.
+
+  No part of the full library had yet been run compiled.
+method: >-
+  1. Say of a zero what it covers, under which setting, and what the check
+  skips, and measure again with each of these changed. Sort one by one what
+  looks like a fault of the tool.
+
+  2. Sort the changes made to reach it: the team's own device, the team's text
+  restored, a reading where its texts disagree, or something given away.
+
+  3. Ask of a decision what it rests on, in which layer, and what the curator
+  was told. A reason from one layer does not decide a question of another.
+
+  4. Ask what became of earlier advice. Of eight changes advised the day
+  before, four had not been made.
+
+  5. Keep evidence and verdict apart, and let whoever builds on a ruling check
+  it again. Both judges opened the sources and still misread one. And `git
+  blame` does not date the team's code: it stops at imported snapshots without
+  a history.
+outcome: >-
+  Batch 22c was to close phase 3 with four repairs: the abstract members, the
+  nine operators with the check that skips them, `List`'s two imports, and
+  `Any` for `fortress compile`. In the planner's trial the count was zero over
+  fourteen components, under the compile command's own setting. The curator had
+  settled this in the morning, and the coordinator still asked it all day.
+
+  The planner found the misreading. The specification clearly lets a component
+  leave out an abstract member. So the decision on row 816 rests on the team's
+  later check against a clear sentence, a case that the judge's rule does not
+  cover. The check dates from 2009, not from 2012.
+
+  The defects were filed, but rewriting the decisions' reasons failed the same
+  day (`10-26-corrections-of-positions`). How the check came to be loosened
+  stands in `10-25-check-weakened-by-a-misreading`.
+open: >-
+  On the evening of 26 October batch 22c waited for the curator's go, and batch
+  23 behind it. The curator had still to say whether the decision on row 816
+  stands against the specification, whether to confirm P-58, the form of the
+  native functions, and whether to withdraw P-75, a number conversion. Nor was
+  it settled when the library's other components, with some 600 errors, are to
+  be cleared.
+from:
+  matter: >-
+    267f0358-f718.1,2,5 77d1e86e-8429.3,4,6 05841e34-2cfd.3,4,5,9,10
+    331c3fac-d0d6.1,27
+  course: >-
+    331c3fac-d0d6.10,19,20,21,22 20c5ffe3-40d4.1 1b02c981-f9c6.1,2,3
+    f0721fca-ea7f.1,2 6c1ac77a-e4a7.1,2,3,4 b097363b-b0e9.2,3,4,5,6,7,8,9,14,15
+    270e6c94-515a.9 73971fda-20e3.5,7,8 6311a6f2-dd6e.1,2,3,4 2e82b51b-21f6.1
+    f9f91870-0462.1,2 28a26b81-1159.1,2 6e95d6f8-46db.1,2,3,4
+    0fd57af9-3350.2,3,4 044baf26-82ba.2,3,4,5,6 155d9da4-58eb.1
+    f50d27bb-a4b7.4,5,6 521039ec-c3be.5,6,7 5296be63-57bc.1
+  findings: >-
+    b097363b-b0e9.2 6c1ac77a-e4a7.1,8,9 424f1b6b-c7f3.4 b8c67073-fdae.3,5,6,7
+    0e65d1b8-6a00.2,3 223004e4-37c0.3,7 d5aaa1de-a2d0.3,4
+  method: >-
+    6c1ac77a-e4a7.1 331c3fac-d0d6.10 f0721fca-ea7f.2 0fd57af9-3350.3
+    0e65d1b8-6a00.5 1c9857b5-16ca.3 3ab76708-c76a.3
+  outcome: >-
+    f50d27bb-a4b7.2,3 b8c67073-fdae.9 9143ad20-909b.3,8 5336a9b7-ff27.3
+    6807324b-0b52.3,4,6,7,8 deba46af-0a5c.1 1c9857b5-16ca.2,3 3ab76708-c76a.1,3
+  open: 3ab76708-c76a.2 b097363b-b0e9.8,15,17 424f1b6b-c7f3.7 6807324b-0b52.10
+commits: >-
+  ef103a4170 the evidence on the decisions, 6c4a07d67b the audit of the zero,
+  2be634867d the first judgement, e21ab5389e its findings filed, ab2ee0c294 the
+  history of the bound, 4b3d91cb41 the probe of the bound, 6c6437dfc3 the
+  evidence on the nine decisions, 536dba2ff7 the sweep against the compiler's
+  library, b007f65ff6 the second judgement, 0d2206c5fe its findings filed,
+  313c23b59e the record of batch 22c, bc284834cc its review, 60aaeb6bb0 the
+  team's check dated to 2009
+workers: >-
+  a9cb82c502cd9758e the audit of the zero, aabd96c52e9973d91 the evidence on
+  the decisions, a124a8c22668987b7 the first Fable judge, a64bcd7cfda6767ec the
+  scout on the bound, aa0813733f0e4d148 the probe of the bound,
+  a2cad57b7f7f3e4a5 the evidence on the nine decisions, aa1fa5776de24f61d the
+  sweep, ae93a16833e474fbf the second Fable judge, a79b2aebd05ff2e22 the
+  planner of batch 22c, a3fb39ce50d3f8475 its Fable review
+docs: >-
+  reviews/phase3-exit/README.md, reviews/phase3-exit/zero-audit.md,
+  reviews/phase3-exit/decisions-evidence.md, reviews/phase3-exit/judgement.md,
+  reviews/foundations/bound-archaeology.md,
+  perf-probes/bound-any-compiled/REPORT.md,
+  reviews/foundations/tenets-evidence.md, reviews/foundations/prelude-lens.md,
+  reviews/foundations/judgement.md,
+  conversations/02-phase3-exit-foundations.md, coordinator/CLIMB-BATCH-22c.md
+phases: 60
+kind: >-
+  questions and decisions of the curator, Fortress itself, check that misses
+  the fault
