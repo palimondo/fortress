@@ -1,81 +1,142 @@
 episode: >-
-  How much of the subscription's week is used, the weekly limit: the
-  coordinator's estimates were off by up to half, until a script was fitted to
-  the usage screens that the curator had pasted (`workbench.py --week`)
+  The subscription's week, more than half unused a day before its reset: how
+  the rest went into useful work, and how pasted usage screens became an
+  estimate of the share used (`workbench.py --week`)
 when: 2026-12-24 to 2026-12-25
 matter: >-
-  The week's tokens lapse at its reset, and the curator wanted them spent on
-  valuable work, and also wanted to go to sleep without the batch running into
-  the limit. The coordinator cannot see how much of the week is used. Only the
-  curator can, on a screen of the app whose text they paste into the chat.
-wrong: >-
-  In the morning the coordinator counted its spend with a script made on the
-  spot, although the workbench had just been built for that. It named 17.8M
-  tokens. The workbench said 23.6M, since three workers had started 24 workers
-  of their own that the script did not see.
+  The subscription has a weekly limit, and what is left at the reset, on Friday
+  at 10:00 UTC, is lost. An offer had doubled the limit. On Thursday 24
+  December at 05:42 UTC the curator pasted the usage screen of the Claude app:
+  41 percent used. They wanted useful work for the rest. The coordinator cannot
+  see this screen. It sees the tokens that its sessions spend, but not what
+  share of the week they are.
+course: >-
+  The coordinator did not expect to use it all, since a climb batch kept the
+  machine's four processors busy. The curator turned this round: work that
+  reads and writes text needs few processors, so much of it can run side by
+  side, on Opus and at lower effort where the job allows. They refused to run
+  Fable, which costs three to four times as much, only to burn the rest. They
+  also had a second cloud session opened, with processors of its own.
 
-  In the evening it said that one percent of the week was 3.3M tokens. It had
-  that from two or three screens, and the count left out output and cached
-  reads. So it told the curator that the reading of the whole conversation
-  would take 5 to 10 percent, and half an hour later that it was 3 to 5. By
-  midnight its count also lacked what a second cloud session had spent, which
-  draws on the same week.
+  In the evening, at 64 percent, the curator asked why the largest piece, the
+  marking of the whole conversation by models, was capped at 20M tokens. There
+  was no good reason, and the coordinator kept only a stop far above the
+  expected cost, for a run that goes wrong.
+
+  Then the curator asked for the real spend. In the morning the coordinator had
+  told them that one percent of the week was 6M tokens. It had counted from the
+  Friday before, although the curator had used a free reset on 22 December and
+  the week had begun anew. A clone, a copy of the coordinating session, now
+  counted from that reset and found 3.3M. It expected 9 to 19 percent to lapse.
+  When the curator asked how the models were weighed, it came out that output
+  and cached reads were missing, two thirds of the spend at list prices. The
+  marking would cost about half of what had been said, and still more seemed
+  free. So more work was started.
+
+  At 74 percent nobody was watching the spend, as the curator found by asking.
+  At 81 percent, shortly before midnight, they asked how the coordinator would
+  know it while they slept, and whether it had learned from all their pasted
+  screens. It had used two or three, and the second session's spend was
+  missing. A clone was sent to write a script for it, with the screens typed in
+  by hand. The curator brought in the workbench, the project's tool for asking
+  its past talk, and wanted the pasted screens marked as data. So the estimate
+  became part of the workbench and learns from each new screen.
+
+  After 20 minutes it stood. It said 83 percent, and so did the next screen. It
+  turned the forecast round: at that pace the week would be used up six hours
+  too early.
+
+  Now the curator decided what comes first. The project's two skills are
+  rewritten as principles first, and tested only if the budget allows. The
+  studies of the marked conversation come before the next batch and the
+  record's update, the one on the curator's way of asking first. The
+  coordinator gave each piece a price in points of the week. It let the running
+  batch land, since 24 of its 29 steps were done, and ended the skills' test
+  after one round. It also paused the second session, and this the curator
+  corrected: the session was to finish what it had begun, as patches that are
+  cheap to apply. By 02:34 UTC the estimate was 96 percent, and the skills and
+  the first study were finished.
+the_last_hours: >-
+  After that little was spent until 09:20, when the batch had long landed. The
+  estimate crept to 99 percent, with a range from 97 to over 100, and no screen
+  had come since 00:21 to correct it. A check-in at 08:30 was to start the next
+  study if a point was left over, and it started nothing. At 09:20 the
+  coordinator started the study after all, and just then the curator's screen
+  said 97 percent. So three points had been free. More work followed at once,
+  and 14 minutes later the screen said 99.
+
+  The coordinator held one more piece back, since it would only have cut off
+  four running workers sooner. At the curator's order both sessions got a
+  check-in for the minute of the reset, but the limit had stopped nothing.
 method: >-
-  1. The curator's rule for unlike tokens: the list prices of the API give the
-  weight of each model against the others, since the platform does not say how
-  it counts.
+  1. A script reads the pasted screens, which always have the same form.
 
-  2. The curator pointed at the data: the pasted screens. 116 of them lay in
-  the conversation, and readers had marked them only as "tells something". A
-  screen always has the same form, so a script reads its time and its numbers,
-  and no model is needed. Each new screen becomes a data point by itself.
+  2. For each screen it adds up what all sessions had spent since the week
+  began, the second cloud session too. A week begins on Friday, or when the
+  curator uses a free reset.
 
-  3. For each screen a script adds up what all sessions had spent until then,
-  the second container's and the small reader sessions too. Then it fits two
-  numbers: what one percent is, and how much a cached read counts.
+  3. Tokens of different models are weighed by the list prices of the API, the
+  curator's rule of thumb, since the platform does not publish how it counts.
 
-  4. The fit is tested on the newest screens, which it has not seen.
+  4. What one percent costs and how much a cached read counts are unknown. The
+  script tries many values and keeps all that meet the screens. These give the
+  range.
 
-  5. It takes this week alone. Earlier weeks differ by a third and more in what
-  a percent costs, and the current one had a doubled limit.
+  5. It goes by the current week, since the cost of a percent has changed over
+  the months. While that week has fewer than six screens, it takes in the weeks
+  before.
+test: >-
+  Fitted without the three newest screens, the estimate gave 64.8, 74.8 and
+  81.9 where they showed 64, 74 and 81. Nine hours after the last screen it was
+  two points too high. So it drifts, and a fresh screen sets it right.
+outcome: >-
+  `workbench.py --week` stands in the coordinator skill. It says how much of
+  the week is used, how fast and by what, and when it runs out.
 
-  `workbench.py --week` prints the result. Its last two lines say how much is
-  used now, the pace of the last hour, and when the week runs out.
-worked: >-
-  In the test the fit was made without the three newest screens. It gave 64.8,
-  74.8 and 81.9 for them, and they showed 64, 74 and 81. Fitted to all eight
-  screens of the week, it met each of them within half a point. A cached read
-  counts for far less than its list price. "2x usage" really was twice. The
-  estimate stood at 83 when the next screen came with 83. The next morning it
-  said 99 where the screen said 97.
+  The last 58 percent, used in some 28 hours, paid for most of two runs of
+  climb batches, the marking of the whole conversation, both skills rewritten,
+  three studies, and ten patches of the second session.
 
-  With it the coordinator set an order for this one night: the batch lands
-  first, nothing new starts above 95 percent, and whatever can be resumed later
-  stops at 96. For that the skills' test ended after its first round, and the
-  second session finished what it had begun and started nothing new. In the
-  morning 97 percent were used, three more pieces of work were started for the
-  rest half an hour before the reset, and the limit had stopped nothing.
+  Costs are told to the curator as a share of the week and not in dollars,
+  since they pay by subscription. The skill for the cloud container says that
+  work which waits for the reset needs a check-in, because nothing else wakes a
+  session.
 open: >-
-  What the subscription spends elsewhere, and calls that no transcript holds,
-  are not in the count. On 24 December the coordinator still told the curator
-  the price of a piece of work in dollars. The curator, who does not pay by
-  them, asked why, and it promised a share of the week instead.
+  How close to the limit new work may start was not settled. That night nothing
+  but the batch was to start above an estimated 95 percent. But the studies
+  save each answer as it comes, so a stop at the limit would have lost nothing.
 from:
-  matter: 765582c2-6b0a.2 f873506d-2284.1
-  wrong: >-
-    61728c2b-2040.1,2 4b43198a-40a2.2,3,4 2a708db8-4067.1 6de2643b-90b4.2,4
-    247ea914-cd11.1,3
+  matter: 9cc7c2d7-03e3.2 765582c2-6b0a.1,2 f873506d-2284.1
+  course: >-
+    7e6248c5-d291.1 9a5c3296-982c.3 9cc2bc03-a8bb.6 9b67a38f-1e86.5,6,7
+    8881daa4-a7c4.1,2,7 be879be6-d0a6.1 57c1398d-fe13.1,2,5 2a708db8-4067.1,2
+    9d88786d-37eb.1 6de2643b-90b4.1,2,4,5 44153e4d-45b0.6 aeb8c2ac-2bcc.11,12
+    c6097cf5-5e0e.6 8422ddb3-df3d.1 247ea914-cd11.1,3 3fceb2c1-5539.1
+    af18c3b8-eb28.1 dde175db-f87b.5 351de2c7-b911.4,5 5e7a5c91-bb81.1
+    2e5fbd45-5598.1,3 5f13119f-1585.1,2 4c0282d9-c0be.1,2,3,10
+    fc0c1916-7fb0.1,2,8,9,11,14 069f4c32-1fa9.2 5d015f86-6d6e.1
+  the_last_hours: >-
+    642b4246-19bb d9720e3e-2a8c 6fc9e360-016b 1c1481dd-13c9.14,15
+    66f458f0-32e2.1 3542276a-25b6.8,9,10,11 9f8a8004-3d5a.1 841e6883-62be.1
+    71536bc6-c58d.3,4 fc620d28-d18c.1 d0e139e2-ced9.1,2 011da2da-1d02.1
   method: >-
-    7953af37-db2c.5 af18c3b8-eb28.1 97a07370-962e.2,3 789020c8-8938.1
-    247ea914-cd11.5,6
-  worked: >-
-    351de2c7-b911.4 247ea914-cd11.8 fc0c1916-7fb0.8,9,11 4c0282d9-c0be.1
-    3542276a-25b6.8 011da2da-1d02.1
-  open: 30c77626-cc1b.1 402d2ef7-795e.10
-commits: a9229bdd0b the lens of the screens and the estimate
+    97a07370-962e.2,3 789020c8-8938.1 7953af37-db2c.5 400c56c8-b75b.3,4
+    7e6248c5-d291.1
+  test: 351de2c7-b911.4 3542276a-25b6.8
+  outcome: >-
+    841e6883-62be.1 30c77626-cc1b.1,2 402d2ef7-795e.10 0bf2203c-eac7.5
+    fc620d28-d18c.1 f74e6609-ef74.1 0bf2203c-eac7.1 76e77245-45f2.1
+    edf7de36-85b6.1,2 8f1178ca-f5b8.1
+  open: 247ea914-cd11.8 f87cf639-2bb7.5 fc0c1916-7fb0.11
+commits: >-
+  a9229bdd0b the estimate and the lens of the screens, 0a60cdf5d1 both on main
+  with the new skills, e3ddbf0aab the check-in at the reset in the container
+  skill
 workers: >-
-  a8431685d550633de the fit, ae835fd5132737885 the count with the second
-  session
+  ae835fd5132737885 the first count of the week, a8431685d550633de the estimate
+  fitted to the screens
 docs: coordinator/process-engineering/workbench/DESIGN.md
 phases: 103, 104
-kind: container and platform, measuring, claim without a look
+kind: >-
+  container and platform, measuring, new way of working, waste of tokens or
+  time

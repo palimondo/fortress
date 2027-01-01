@@ -1,74 +1,144 @@
 episode: >-
-  Does a full context make the coordinator worse (the "dumb zone")? About one
-  turn in three held a mistake that somebody named, from 250K tokens up to the
-  compaction at 785K, with no rise
+  Full context, the "dumb zone": does it make the coordinator worse? A count of
+  its mistakes found no rise from 250K to 785K tokens, and the rule on clones
+  lost that reason
 when: 2026-12-25
 matter: >-
-  The curator held that the coordinator gets worse as its context fills, and
-  compacted for that reason. A newer version of Claude Code compacts near 400K
-  tokens by itself. The curator took that as a sign that they had been right,
-  and wanted the documentation read for the reason. It names the cost of long
-  sessions, and says only that the setting is tuned for the best cost and
-  performance. So the coordinator had its own mistakes counted.
+  For months the curator had blamed bad answers on a full context, called it
+  the "dumb zone", and compacted for that reason. On 19 December they asked for
+  a review on data. On 24 December the belief went into the coordinator skill
+  as the reason for clones, copies of the session that do its searching:
+  "because deep in a full one you follow instructions worse".
+
+  That same evening a study of the coordinator's mistakes found, from plain
+  counts, that a full context does not explain them, and the coordinator told
+  the curator so. Less than two hours later, after a compaction, it wrote that
+  most of its mistakes happen in a full context.
+
+  After midnight the next compaction was being prepared. The coordinator passed
+  on what the probe session, a second session in another container, had read:
+  newer versions of Claude Code compact near 400K tokens by themselves. The
+  boot alone takes some 230K. The curator wanted the documentation read for the
+  reason why the default had been lowered, and asked whether their belief was
+  vindicated.
+course: >-
+  The documentation names the cost of long sessions as the reason. Nowhere does
+  it say that the model gets worse above 400K. The coordinator answered that
+  this neither proves the belief nor contradicts it. It did not mention the
+  result of the evening before.
+
+  It saw that the question could be counted properly. The study had left 400
+  judged mistakes from 15 to 24 December with the IDs of their messages, and
+  the workbench, the searchable copy of the talk, gives the size of the context
+  at each. So it sent a worker at once. Whether to fix the limit at 1M in the
+  project's settings was to wait for the result.
+
+  Meanwhile the curator said that they would prefer a smaller context from the
+  boot on, by consolidating the record further. It went on the held list for
+  later.
+
+  After 15 minutes the worker had its answer: no rise. The coordinator passed
+  it on with its limits, and added that it saw no reason of quality to compact
+  near 400K. The curator did not answer that message.
+
+  In the same night both skills were being rewritten. The notes for the writer
+  set the sentence on clones against the count, so the reason was exchanged,
+  and the coordinator told the curator.
+
+  In the afternoon the curator came back to the limit, and had the history of
+  the large boot traced, which is an episode of its own.
 method: >-
-  1. A turn is all that the coordinator did from a message of the curator's to
-  the text that ended it. Only turns that answer the curator count, since
-  hardly anybody finds fault with the others. The turn of the boot stands
-  apart.
+  1. A fresh worker counted, and its brief took no side: "a clear no is as good
+  an answer as a clear yes, and so is 'our data can't tell'".
 
-  2. The mistakes were there already: 400 of 15 to 24 December that had been
-  judged, and as a second look 2,453 of the three months before, which a script
-  cut from marks that readers had set on the whole talk. The workbench gives
-  the size of the context at each message.
+  2. The unit is a turn, all that the coordinator did from a message of the
+  curator's to the text that ended it. Only turns that answer the curator
+  count, since hardly anybody finds fault with the others. The turn of the boot
+  is kept apart.
 
-  3. The mistake is placed where it was made and not where the curator noticed
-  it. For 33 cases the place had to be found by reading, and that reader did
-  not see how full the context was.
+  3. A mistake is placed where it was made, and not where somebody noticed it.
 
-  4. The share of turns with a mistake is then compared within the same day,
-  the same context, the same hour and the same subject, since late in a context
-  the hour, the length of the talk and the work differ too. The answers just
-  before a compaction were set beside those just after it.
+  4. A full context is also a late one, with other work. So turns are compared
+  within the same day, context, hour and subject, and those just before a
+  compaction with those just after it.
 
-  5. A fresh worker did this and not a copy of the coordinating session, and
-  its brief took no side: a clear no is as good an answer as a clear yes, and
-  so is "the data can't tell".
-worked: >-
-  From 300K to over 700K tokens the share lay between 28 and 39 of 100 turns,
-  without a direction. The older talk has 3,443 turns that answer the curator,
-  and a rise of more than 8 points between 350K and 750K does not fit them. The
-  nine days alone, 588 turns, are too few to exclude a middling rise, and so
-  are the turns of Opus 5.6 alone, the model of these days. After a compaction
-  the next answers were not better. The turn of the boot was the worst, with a
-  mistake in 44 to 49 of 100.
+  5. Older talk, from 13 September on, serves as a second look. Its cases come
+  from a script and are less reliable.
+result: >-
+  - From 300K to over 700K tokens, between 28 and 39 of 100 turns held a
+  mistake that somebody named, without a direction.
 
-  Rules that stood in the context and were not used became no more frequent
-  when it was fuller. A first look at the judged cases had seen that acting
-  without a clear yes gathers in full contexts. Over the older talk that did
-  not hold up.
+  - The 3,443 older turns make this fairly sure: a rise of more than 8 points
+  between 350K and 750K does not fit them. The nine judged days alone would
+  still allow a rise from 34 to 50, and Opus 5.6, the model of these days, has
+  too few turns to tell.
 
-  The coordinator told the curator that it saw no reason in this to compact
-  near 400K for the sake of quality.
+  - The turns after a compaction were not better than those before it.
+
+  - The worst turn is that of the boot, with a mistake in 44 to 49 of 100.
+
+  - Rules that stood in the context and were not used became no more frequent
+  as it filled. That acting without a clear yes gathers in full contexts, as
+  the study had seen, did not hold in the older talk.
+
+  - One sign points the curator's way. Of the turns since 15 December that they
+  met with a complaint or an approval, 67 of 100 got a complaint under 400K,
+  and 15 of 16 over 700K. The older talk does not show it, so it may be chance.
+outcome: >-
+  The rule on clones stayed, with another reason: a clone keeps room in the
+  context, which then lasts longer before a compaction takes what was worked
+  out in it.
+
+  The count gives no ground to expect fewer mistakes from a compaction. What a
+  full context costs is room.
+
+  The limit near 400K did not act on this session, which was compacted
+  automatically at 784K on 24 December and at 785K the next morning. The
+  coordinator had explained that by an old version of Claude Code, 2.1.263, the
+  one that the platform names for the container. But the session's own
+  transcript names 2.1.357 since 23 December, and the new default came with
+  2.1.334. The cause was not found. The changelog says that the default was
+  still being rolled out.
 open: >-
-  Counted is only what somebody named. If the curator reads less closely late
-  in a context, a rise can be hidden. Under 250K nothing can be said, since the
-  boot fills that much. So the count does not say whether a much smaller boot
-  would do better.
+  Whether a much smaller boot would do better. The sessions of these days start
+  at some 250K, so the count says nothing about less, and is no argument
+  against the curator's wish.
 
-  One sign pointed the curator's way. Of the turns since 15 December to which
-  they answered with a complaint or an approval, 67 of 100 got a complaint
-  under 400K, and 94 of 100 over 700K. The older talk does not show this, and
-  among several dozen comparisons one or two such come by chance.
+  Mistakes that nobody named are not counted, such as shallow thinking.
 
-  A test that puts the same questions to copies of one session at three sizes
-  was described and not planned.
+  A proper test was described and not planned: the same questions to copies of
+  one session at three sizes, with judges who don't know the size. About 95
+  questions for each size would show a rise of 20 points. Without a test, the
+  same scripts could show a rise of 10 points for Opus 5.6 after about 40 more
+  such days of talk.
+
+  The 1M was not fixed in the project's settings. The coordinator had also
+  advised the curator to send `/autocompact 1M` once, which saves the size for
+  the account, and got no answer to that.
 from:
-  matter: 5b2593c6-0111.1,2 b0bcfd81-4b4f.3,4 fae7e2f1-4c9a.3
+  matter: >-
+    2fc9b2cc-4752.5,7 46bce2ce-d641.3,5 8c4e3ebb-9420.1 71287615-325a.2
+    ded303f3-0d7f.11 fae7e2f1-4c9a.2,3 5b2593c6-0111.1,2
+  course: >-
+    b0bcfd81-4b4f.1,2,3,4,6,7,8,9 dde175db-f87b.1,2,3,4 351de2c7-b911.1
+    87343478-9e5f.1,2,3,4,5 f74e6609-ef74.6 97663946-e9f2.6,7,10
+    4b6ff496-db11.1
   method: b0bcfd81-4b4f.4,9
-  worked: 87343478-9e5f.1,2,3
-  open: 87343478-9e5f.4,6
-commits: 5502269118 the report
+  result: 87343478-9e5f.1,2,3,4
+  outcome: f74e6609-ef74.6 87343478-9e5f.5 4b6ff496-db11.5,6 fae7e2f1-4c9a.3
+  open: 87343478-9e5f.4,6 b0bcfd81-4b4f.6,7 dde175db-f87b.3,4 fae7e2f1-4c9a.4
+commits: >-
+  5502269118 the report with its scripts, 1cc0fdb637 the smaller boot on the
+  held list, 6541010438 the old reason in the skill, 91fccf8516 the skills
+  rewritten with the new one
 workers: a0942f23e1140db15 the count
-docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
-phases: 104
+docs:
+  "coordinator/process-engineering/full-context-2026-12-25/REPORT.md,
+  coordinator/process-engineering/skill-principles/evidence/\
+  mistakes-2026-12-24.md,
+  coordinator/process-engineering/skill-principles/evidence/purposes/\
+  coordinator/core-1.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  15-why-we-work-this-way.md"
+phases: 104, 106
 kind: boot and context, studies of the past work, claim without a look

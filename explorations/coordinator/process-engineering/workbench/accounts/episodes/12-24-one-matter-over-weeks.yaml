@@ -1,108 +1,151 @@
 episode: >-
-  One matter followed over months of conversation (the lens `across`): a reader
-  ties what was said again, replaced, not kept or finished; of 100 ties 62 are
-  right and 33 half right
+  One matter followed over months of the conversation: a pass that ties what
+  was said again, replaced or not kept (the lens `across`), and one patch, what
+  a component publishes, traced back to its first cause
 when: 2026-12-24 to 2026-12-25
 matter: >-
-  Models had read the whole conversation and marked each point in it. The marks
-  led from an answer to its question, but only within the talk between two
-  compactions. A wish from October and the same wish in December shared a topic
-  at best. So no script could say what holds today on a matter, how often the
-  curator had to repeat a thing, or what had been agreed and not kept.
-method: >-
-  1. Put the topics together that are one matter. What had been said on the
-  clones, copies of the coordinator that do its searching, lay in several
-  topics, and the three largest of these topics together held 46 of 100 of all
-  points on clones. One Opus session made 261 matters out of 1,494 topics.
+  On the evening of 24 December models were marking each point of the whole
+  conversation, the annotations. A mark led from an answer to its question, but
+  only between two compactions of the coordinator's context. The curator asked
+  whether a later step joins points over longer stretches. None did. The
+  coordinator proposed a pass that reads all points of one matter from August
+  on and says which repeats another, takes its place, or shows that something
+  agreed was not kept.
 
-  2. A script gathers the points of a matter in the order in which they were
-  said. It adds points of other topics that hold enough of the words that are
-  the matter's own.
+  The next morning the curator asked for a demonstration: what chain of causes
+  had led to a patch that a second cloud session, the probe session, had just
+  finished, "what a component publishes"?
+course: >-
+  The curator asked whether the topics did not join the points already: one
+  could fetch all under a topic and let a worker sort out the false hits. Of
+  six subjects this held for five. Only the clones, copies of the coordinator
+  that do its searching, were scattered, since they are mostly mentioned inside
+  other subjects. So the topic finds the talk on most matters, but not which
+  point repeats or breaks which.
 
-  3. A reader gets the list with one sentence for each point, and never the
-  talk. It answers with pairs of numbers: this one says that one again, takes
-  its place, shows that it was not kept, or finishes it. A script refuses a
-  pair within one stretch between two compactions, since those are known.
+  For that a worker built the pass. A reader gets one sentence for each point,
+  in order of time, and names the pairs. On nineteen known agreements that had
+  been broken in a later part of the talk, it tied 12 to the agreement and 3 to
+  another message of the case. The four misses had one cause: agreement and
+  breach lay in different matters, so no reader saw both. So a second step
+  holds every complaint that is still tied to nothing against all rules of the
+  curator's.
 
-  4. What is broken in another matter than the one in which it was agreed shows
-  nowhere. So a second step holds each complaint that is left against all rules
-  of the curator's.
+  The coordinator had planned to read all 261 matters. Fable, the largest
+  model, advised the 80 that hold 91 of 100 of the complaints, rules and
+  admissions, and a judge over every tie. That was done.
 
-  5. A judge that sees the words of both sides calls each tie right, half right
-  or wrong, and the verdict stays with the tie.
+  For the trace the curator wanted to hear first how the coordinator understood
+  the order. Then the coordinator wrote down the chain as it remembered it, and
+  sent a fresh worker who was not told of this version. The curator had hoped
+  for a clone. But a clone begins with the coordinator's memory, and would
+  probably look for what the coordinator already believes. That was not tried;
+  the remembered version did have three errors.
+chain: >-
+  What the worker found in eleven minutes, oldest first:
 
-  6. Fable, the largest model, looked at the plan before the large run. It cut
-  the run from 261 matters to the 80 that hold 91 of 100 of the curator's
-  complaints and rules and of the coordinator's admissions.
+  1. In August the curator asked for a small GPT in Fortress. In September
+  compiled programs proved far too slow, mostly because each number is wrapped
+  in an object, and the curator gave bare numbers priority.
 
-  The program is `annotate/across.py` in the coordinator skill's `scripts/`,
-  and its ties are kept as `across`, one of the lenses, the files of findings
-  beside the filtered conversation in the workbench. `marks.py --became ID`
-  beside it prints for one point all that is tied to it, before and after, with
-  dates.
-test: >-
-  For two matters somebody wrote down the answers from other sources before the
-  program ran. On the first, the clones, it found 28 of 34 repetitions and 8 of
-  10 breaks. On the second, the types of numerals, it found all 3 breaks and
-  only 5 of 12 repetitions. On nineteen broken agreements that it had never
-  seen it led to the agreement in 12, to another message of the same case in 3,
-  and missed 4, whose two sides lay in different matters.
+  2. On 14 December the curator wanted the compiler tidied first, and on 22
+  December its code searched for technical debt, which the coordinator had not
+  proposed. A worker found that components tell each other too little, so that
+  the compiler silently writes slower code. Its remedy, that each publishes a
+  small summary, was the seed of the patch.
 
-  Opus at low effort was the better reader. It cost no more than Sonnet at
-  medium, since Sonnet thought three times as long. It was twice as fast and
-  wrong about half as often. Whether a reader saw the sentences or the full
-  words made no difference that could be measured.
-worked: >-
-  The 80 matters took 26 minutes and gave some 4,500 ties. Of 100, 62 were
-  right, 33 half right, mostly wishes that are alike and not the same, and 5
-  wrong. The second step gave 2,400 more, of which only half were right.
+  3. An hour later the curator asked for a review of the disk caches. It
+  proposed the remedy again, now with the fields of value types.
 
-  What it showed at once, each checked at the messages: no rule was broken as
-  often as the one of 13 October that the coordinator marks its proposals as
-  its own, some 25 times. "Talk to me in tokens" of September had to be said
-  again 88 days later. In August the curator had said that workers commit their
-  own work, and within a month the coordinator had taken the commits away from
+  4. On 23 December the curator turned the repair of the caches to the team's
+  own design. It landed in the night with two gaps: components did not publish
+  their fields, and `run` did not check whether a program's parts fit together.
+
+  5. While the curator slept, a worker that listed the remaining clean-up made
+  one piece of the two gaps, the last of 18.
+
+  6. The curator opened the probe session for probes that had been named
+  already. The clone that wrote its brief added six pieces, this one among
   them.
+finding: >-
+  The goal and the questions that led to the patch were the curator's. That
+  components publish their fields, and that this was built before the bare
+  numbers and not with them, others had chosen. The worker found no message
+  that put it to the curator. The remedy had reached them once, as half a
+  sentence, and of the probe session's list they were told that it held six
+  more pieces, without the names. A count in place of names leaves nothing to
+  object to.
 
-  The curator then asked for the causes of one piece of work, a patch that a
-  second cloud session had just finished. The coordinator wrote down its own
-  version first and did not tell the worker of it. In eleven minutes the worker
-  went back over ten steps, from the brief for the patch to a message of 23
-  August. At each step it read the words, said whether the link was told or
-  inferred, and looked for who had chosen and what had been dropped. The
-  coordinator's version had begun four months too late, and had left out two of
-  the curator's questions that started the piece. It had also said that the
-  coordinator itself put the piece on that session's list, and a clone had done
-  that. The curator had never been asked whether it should be built now.
-why: >-
-  In the trace the marks led right where the curator and the coordinator had
-  spoken of the matter: one question gave four right steps back. They had
-  nothing on what a clone had chosen alone, or on what nobody had told the
-  curator. A message with several matters misled them. For these steps git, the
-  reports and the raw transcripts of the workers were needed.
-not_taken: >-
-  To let a script pick the earlier points by their words and a reader judge the
-  pairs. The curator called the same thing a fork, a copy and a clone, which
-  share no word. Where a thing had been replaced or not kept, the right earlier
-  point was among the ten nearest in only 30 of 100 cases. The remaining 181
-  matters were not read either: one can be read when somebody asks, in a minute
-  or two.
+  The coordinator had remembered the chain as beginning on 18 December. It had
+  forgotten the search for debt and the question about the caches, and believed
+  that it had listed the piece itself.
+method: >-
+  A trace of how something came about:
+
+  1. Say back what is asked. Here it was why the piece exists at all, and not
+  how the hours of building went.
+
+  2. Write down what one believes, and keep it from the worker.
+
+  3. The worker begins at the brief and goes backwards. At each step it reads
+  the original words, notes who chose and what was dropped, and says whether
+  somebody named the link or it is inferred.
+outcome: >-
+  The 80 matters gave about 4,500 ties. Of 100, 62 were right, 33 half right,
+  mostly wishes that are alike and not the same, and 5 wrong. Of the 2,400 from
+  the second step half were right. The run cost about one hundredth of the
+  week's limit. So a tie shows where to read, and proves nothing. Most harm
+  would come from a rule wrongly called replaced, since somebody would leave it
+  out of a brief.
+
+  The ties showed at once that the coordinator had given its own words as the
+  curator's on some 25 occasions since 13 October, when it was asked to mark
+  its proposals.
+
+  `marks.py --became ID` prints what is tied to a point, before and after. The
+  coordinator saw its use before it writes to the curator or briefs a worker.
+  In the trace the marks gave four right steps in one answer. They misled where
+  a message holds several matters, and had nothing on what a clone had chosen
+  or what the curator had not been told. There the worker needed git, the
+  reports and the raw transcripts.
+
+  At the end of 25 December the patch was being tested as part of climb batch
+  46.
 open: >-
-  The list of what was agreed and never came may not be shown unchecked: of 14
-  such lines 6 had come after all, since a landing is told under another
-  matter. A thing that is wrongly called replaced would do most harm, since
-  somebody would leave it out of a brief. The ties lay on one machine only,
-  until the curator says whether they stay.
+  The other 181 matters were not read; one takes a minute or two when somebody
+  asks.
+
+  The pass also lists what was agreed and never came. Of 14 such lines 6 had
+  come after all, since a landing is told under another matter. So the list has
+  to be checked in git before anybody is shown it.
+
+  The ties lay on one machine only. The coordinator had ordered them into the
+  public backup, and took that back when the worker asked whether the curator
+  had agreed. The morning brief named the question, and no answer came. The
+  full report of the trace lay in a scratch folder and not in the repository.
 from:
-  matter: c3d89051-1f2b.4,5 a2f1b151-11b5.5,6 2d3625ff-105f.1
-  method: 02f23963-042c.1 80902874-d4ec.1,2 48be7c73-80e4.2,4
-  worked: >-
-    0bf2203c-eac7.1,2,3,4,5 1b4d2c0d-c5ca.1,2,3 8d5ab915-135b.2
-    29a95479-72a5.1,3,4
-  why: 29a95479-72a5.5
-  not_taken: 80902874-d4ec.1
-commits: 35b17e849a the trial, 8d650422d6 the run over 80 matters
+  matter: c3d89051-1f2b.4,5 a2f1b151-11b5.5,6 1b4d2c0d-c5ca.1,2
+  course: >-
+    2d3625ff-105f.1,2,6 02f23963-042c.1,2 c49ecf83-9636.7,12 fc0c1916-7fb0.4
+    80902874-d4ec.1,2,3 1b4d2c0d-c5ca.3 48be7c73-80e4.1,2,4 59498b06-7f22.1,3
+    8d5ab915-135b.2 7ae47682-bbb5.1,2 6805a8ed-0c18.2
+  chain: >-
+    29a95479-72a5.1,2 feb7ae53-7759.1 3954dd02-ff34.1 23b705a9-8c39.8,9
+    8856d029-0b48.1,8,11 41d4a37b-983c.1 b1f7bcf9-c506.1 4d6bbd86-47b8.9
+    8881daa4-a7c4.7
+  finding: 29a95479-72a5.3,4
+  method: 48be7c73-80e4.1,2,3,4
+  outcome: 0bf2203c-eac7.1,2,3,7 29a95479-72a5.5
+  open: 80902874-d4ec.1 7a944587-ccee.9
+commits: >-
+  564e3b36f8 the answers written down before the trial, 0cf2add9aa the pass as
+  frozen, 35b17e849a the trial, 8d650422d6 the run over 80 matters, a8b24a539a
+  `--became` in the skill, 2362245a6e the list of technical debt, 7233c19750
+  the clean-up list, 2377a9d7ec the probe session's brief, 06747a501c the
+  report on the patch, 13c2345128 the patch in climb batch 46
 workers: a5548e28bf1641199 the pass over a matter, a27b70466da72a3e5 the trace
-docs: coordinator/process-engineering/workbench/reading-blocks/ACROSS.md
+docs: >-
+  coordinator/process-engineering/workbench/reading-blocks/ACROSS.md,
+  perf-probes/facts-fields/REPORT.md
 phases: 104
 kind: studies of the past work, new way of working

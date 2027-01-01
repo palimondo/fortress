@@ -1,0 +1,159 @@
+episode: >-
+  The coordinator's recurring mistakes, slipped agreements, and how the curator
+  asks (Understudy), studied over the whole talk: no reader foresaw the
+  curator's questions, and as a checklist they failed
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  The held list, where the coordinator keeps the curator's points for later,
+  had 31 entries on the coordinator's own failures that waited for an analysis.
+  On 24 December the curator ordered one, as a thorough study: why do the same
+  mistakes come back although there are rules against them, and what stops
+  them?
+
+  A second order came two minutes later. For questions about the language the
+  coordinator's skill has nine steps of asking. What the curator asks in work
+  on the process stood nowhere. It was to be drawn out of the whole
+  conversation, so that the coordinator does the weighing itself before a thing
+  reaches the curator. This study was named Understudy.
+course: >-
+  A pilot read five stretches of the talk. Mistakes could be found: the
+  cheapest reader named 45 of 48 known ones. For Understudy the coordinator had
+  proposed a test, and the curator had agreed: a worker gets a text of the
+  curator's questions and guesses the next message. With the text it met 4 of
+  20, without it 5. What the curator asks next depends on the subject.
+
+  Then the curator turned the plan round. One reading of the whole talk was to
+  mark every point, for all later studies. By these marks a script then cuts
+  out the fitting places, and the agent only thinks about them. The coordinator
+  agreed, and twice planned something else. So the curator wanted a third
+  study, on agreements that are right in the chat and fall apart when they are
+  built.
+
+  Asked for the goals, the coordinator saw that its test had missed the order.
+  The curator wanted the weighing done beforehand, and not to be guessed.
+  Fable, the largest model, found that the trial of remedies, the end of the
+  approved design, had dropped out without a decision. The plan then took in a
+  better test: a worker does the weighing at six past moments, and one counts
+  how many of the curator's questions were answered before.
+
+  A worker sorted the curator's questions into ten kinds, but the curator had
+  meant the pattern over a whole matter. In twelve matters, written out move by
+  move, nine moves recur. They stand in `WAY.md`, and they have no fixed order:
+  the next one depends on what the last answer lacked.
+
+  In a trial on ten days of talk the studies missed much that had been marked,
+  since the scripts had cut messages down to a line to fit one agent. After
+  that the scripts kept every message of the curator's and divided the cut
+  among many readers. Then the studies ran over the talk since August, for 123
+  dollars at list price.
+
+  The curator held that skills could steer the coordinator no further, and that
+  hooks had to follow, programs that step in at a set moment. So a fresh reader
+  got the coordinator's texts without the curator's reply. At 110 texts where
+  the curator had stepped in, it asked the same question at 10. Of 150 that the
+  curator had let pass, it questioned 138. With fitting pieces of the past
+  beside each text it was again 10 of 110. Even where a piece held the
+  curator's point, the reader mostly passed over it.
+findings: >-
+  How the curator asks: most often they could not judge a question as it was
+  put. What brought most to light lies outside the text: whose word is this,
+  and what had this job before? Asking the coordinator why it had erred brought
+  an admission. Asking which instruction had made it do so brought a line that
+  could be changed.
+
+  Mistakes: some 53 for each 100 messages of the curator's, about level since
+  August. That does not show that the rules did nothing. The most common were
+  unchecked things told as fact and texts that the curator could not follow.
+  Where an earlier instruction could be named, it stood in the same context in
+  54 of 100 cases. There it may not help to show it again, and it has to be
+  held against the draft or the act. For skipped rules it was only 29 of 100,
+  so bringing the rule in can help.
+
+  Agreements: of 590 that slipped, 246 were first lost in the coordinator's own
+  work or at a cut of its context, 200 before the work began, and 129 on the
+  way into a brief or a launch. At that last step 26 of 77 were lost that the
+  coordinator had proposed and the curator accepted, but only 17 of 123 in the
+  curator's own words, which may be chance. When the coordinator wrote the next
+  text out of the chat, the reason often dropped out and the example stayed.
+
+  The held list: of 62 things that looked forgotten, half done or wrongly
+  listed, 42 were done and 12 open. Mostly only the answer had not reached the
+  curator.
+first_use: >-
+  At noon on 25 December the curator asked for a better proposal on the
+  project's record, made by their own way of questioning. A worker put the
+  study's questions to the coordinator's first reply, sentence by sentence. The
+  new proposal was too weak for the curator. A second one, built on what the
+  curator had said since August, was better and still beside the point. When
+  the coordinator then listed all the questions that had been put, the curator
+  objected that nobody had asked which of them matter here.
+
+  The coordinator saw that its brief had made a way of thinking into a
+  checklist. The curator asks the one question that the situation calls for,
+  and its answer picks the next.
+outcome: >-
+  No program was built that stands in for the curator. Checks for hooks were
+  tried on old talk, with the finds of the studies as known cases. The best was
+  a reader at each cut of the context that lists what stands only in the talk.
+  A check of briefs before a launch found few of the known faults. None was
+  switched on in these days.
+
+  The entries on the coordinator's failures left the held list. The three
+  reports quote the curator, so they stayed in the coordinator's scratch
+  folder, under `studies/`, and on private pages. The programs are on the
+  branch `wip/study-scripts`, with `STUDY-CUTS.md`, which tells how to run them
+  and what is soft. `failures/README.md` was not brought up to date and still
+  has the whole run waiting for a go.
+open: >-
+  The weighing beforehand, which was the order, had not been tested, nor any
+  remedy on a replayed mistake. How often the coordinator does the same things
+  rightly was not counted, so there is no rate of failure.
+
+  Models did all the reading, and no person had checked it. That something was
+  a mistake is fairly firm, its kind is not. In the study of how the curator
+  asks 19 messages are missing, since a safety check stopped two readers.
+from:
+  matter: 223d9ff8-9c40.1,2 07c87ff2-7538.1,2 34a56dea-7037.1,2 f2236d16-8ce4.6
+  course: >-
+    3489dcb2-e868.3 16e74bff-e921.1,3 f2236d16-8ce4.7 062e0e01-c3ce.2,3,6,8
+    882b9a2e-7f1e.1,3 1e37b442-9959.4,5 3336bec6-2a8e.2,3 ef5c212a-3f73.8,11,12
+    d52eb977-398a.6 7591be80-0dca.2 3a5d3afd-d147.2,5 f7a12a5b-25fa.3,5,6
+    508a7769-b32b.3,4 186543b6-2c49.4,5 9d82e258-0302.1,3 409e5837-0563.1,4
+    03a723e2-a6df.2,4,6 71287615-325a.2,3,5,6 5f13119f-1585.1,2
+    4c0282d9-c0be.7,8 823503c3-5700.2 5d015f86-6d6e.5,7 82556351-38aa.1,8
+    745cea2f-7912.2,3,4,5
+  findings: >-
+    5d015f86-6d6e.3,4 82556351-38aa.2,3,4,6,7 71287615-325a.4 4346de23-0698.2
+    c5c0b8cd-e7ce.2,3
+  first_use: >-
+    7e81fced-b705.3,5 81d1ecac-b49f.10 7818b29a-b977.1 5fccf9f0-910b.1,2
+    61ec941f-cf54.2,3 ff82b013-8851.1,3,4 33936c89-05c3.2,3 c71ce45d-18ca.1
+    2164ff1e-9522.2,3
+  outcome: 82556351-38aa.8,9 c5c0b8cd-e7ce.11 5d015f86-6d6e.2
+  open: 82556351-38aa.10 5d015f86-6d6e.8
+commits: >-
+  22d3809d38 the plan of both studies, d12010adb7 the pilots, 03d3545f49 the
+  mended cuts, cfb302161c the three studies as programs, 99b40f6d73 the way of
+  asking after its run, 4549c7f066 the agreements and mistakes after theirs,
+  8b63a16d83 the trial with the past at hand, c1256f2acf the checks for hooks,
+  7a4a04440f the held list cleared
+workers: >-
+  a636d5ec7d9255714 the first worker on the failures, a5cff673ab7f4fcd2 the
+  design as workflows, a212ce7f5193902c2 the pilots, a48c172423d84aafe the
+  three studies over the whole talk, aa4bc24ae1a9817d9 the trial with the past
+  at hand, aae64cad5f8d6f7e4 the held list looked up, a12345d0ee45e13b5 the
+  checks for hooks, a7a1385ce0a5a43c0 and ac3d69339cb0acff8 the two that
+  questioned the proposal
+docs:
+  "coordinator/process-engineering/workbench/failures/README.md,
+  coordinator/process-engineering/workbench/failures/PILOT.md,
+  coordinator/process-engineering/workbench/understudy/README.md,
+  coordinator/process-engineering/workbench/understudy/PILOT.md,
+  coordinator/process-engineering/workbench/understudy/pilot/MODEL.md,
+  coordinator/process-engineering/workbench/evidence/index-2026-12-24/WAY.md,
+  coordinator/process-engineering/workbench/evidence/index-2026-12-24/\
+  fable-studies-review.md"
+phases: 103, 104, 105
+kind: >-
+  studies of the past work, talk with the curator, rule known and not followed,
+  comparison or trial

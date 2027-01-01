@@ -1,132 +1,168 @@
 episode: >-
-  Orders of the curator's that never reached the texts by which the work runs,
-  or dropped out at a rewrite: found by two independent readers, and a new lens
-  that holds a text against the orders
+  Orders of the curator's lost on the way into the texts that the work runs by,
+  the order of the boot among them: found in one night by holding the marked
+  orders against texts and scripts
 when: 2026-12-25 to 2026-12-26
 matter: >-
-  An evening of questions on why FACTS grows had shown the curator that several
-  steps of the process which they believed in force had not run for weeks. They
-  said that their steering was connected to nothing. The coordinator answered
-  that what gets built does follow them, and had missed the point: they had
-  meant how the work is done. The curator, exhausted, ordered that whatever is
-  broken be made again as they had wanted it, from the sources, with Fable, the
-  largest model, as a second pair of eyes. They also wanted to know what kind
-  of analysis would have caught such failures.
+  All day the curator had asked why FACTS, the file of established facts, keeps
+  growing. Their questions brought out that steps which they had ordered did
+  not run.
+
+  Late in the evening the coordinator remarked that at each boot it reads 70
+  facts whole, though by the curator's word 29 would do. The 29 were its own
+  sorting: the curator had meant every fact that a decision cites. They
+  described the boot as agreed: the cited facts whole, then the decisions in
+  POSITIONS, then the openings of the other facts. They asked whether it runs
+  so, and wanted it traced in the old talk if not. The coordinator said at once
+  that it did, without a look at the script.
+
+  Soon after, the curator called their steering a toy wheel, connected to
+  nothing. They meant how the work is done, and the coordinator answered about
+  what gets built.
+course: >-
+  The curator gave an order for the night. The coordinator was to find out from
+  the marked talk what they had really wanted and why, and to mend by itself
+  what no longer was so, with Fable, the largest model, as a second pair of
+  eyes. What changes who decides, or how the curator is spoken to, the
+  coordinator only drafted.
+
+  Two readers went to work, neither knowing the other's result. A clone, a copy
+  of the coordinating session, held the marked orders against the texts. Fable
+  read the talk and the texts, and was not told what the coordinator thought
+  was broken. Both put the same two losses first.
+
+  - The curator had ordered one process for all new facts, and there were two.
+  The clarity workflow, which follows each sentence of a fact to its source,
+  did not take the facts that a climb batch writes itself. These got a lighter
+  pass in the record landing, which brings the record up to date after a batch.
+
+  - No text gave whoever planned a batch the record to read.
+
+  Only the clone found the fault in the boot, because it looked at the script.
+  Since 5 December this had printed whole facts and openings mixed, and
+  POSITIONS was read last. Fable had passed the boot as sound: it took the
+  curator's description for a confirmation.
+
+  Another clone made the mends, and a second Fable worker held them against the
+  curator's words. It objected to the price of the first. Batch 46 had written
+  or reworded 94 facts, not some 20 as reckoned. So a script now picks them by
+  a fixed rule.
+
+  It also objected to the boot's new order, in which the decisions still came
+  last, after all the openings. The curator had once given the reason for the
+  order: the cited facts come first because otherwise a decision cannot be tied
+  to its meaning. The change was taken back.
+
+  In the morning the coordinator asked the curator which order they wanted, and
+  quoted that very reason in the question. They had already told it, they
+  answered. It admitted that they had said it three times, and within minutes
+  the boot was set.
+
+  One rule had escaped both readers: the ban on pushing while a batch is merged
+  and tested. They had looked for orders that the texts lack or break, and
+  nobody had asked of each rule in the texts who had made it. The coordinator
+  said that the ban went back to the curator's word. They did not believe it,
+  and a fresh worker who read all that had been said on pushing found that it
+  was the coordinator's own.
 method: >-
-  1. Two readers, neither knowing the other's result. Fable read the talk of
-  the day whole and 35 of the curator's messages, and wrote down what they had
-  wanted, why, and what is not so today. The coordinator did not tell it what
-  it held for broken. The second was a clone, a copy of the coordinating
-  session. It took the 617 points on nine matters that readers of the talk had
-  marked as standing orders since September, and read some 45 of the messages
-  in full. For each order it gave the words, the reason, what the texts and the
-  practice say today, since when they differ, and the smallest mend.
+  How the clone held the orders against the texts, in five minutes:
 
-  2. The coordinator compared both lists and decided in one file what is mended
-  that night, what is only drafted, and what stays. What changes who decides,
-  or how the curator is spoken to, was only drafted.
+  1. From the annotations, the marks that readers had set in the whole talk, it
+  read all 617 points that were marked as standing orders of the curator's on
+  nine matters, and some 45 of the messages in full.
 
-  3. Each remedy names in its commit a test that shows whether it worked (a
-  line `Remedy-test:`), and the review after the next batch looks at it. Until
-  then remedies had been announced and nobody had looked.
+  2. It read the instruction files and scripts of that day.
 
-  4. Fable read the changes against the curator's words before they went in.
-  Two of its objections changed a decision. One was the price: climb batch 46
-  had written or reworded 94 facts and not 20, so to send them all through the
-  full process would have cost far more than reckoned. A script now picks the
-  new facts and those with 40 changed words or more. At climb batch 46 these
-  would be 47 of the 94. The other was the order in which the coordinator reads
-  the record at its start. The curator had set it, so the change was put to
-  them and not made that night.
-worked: >-
-  Both lists put the same two losses first. The first: the curator had ordered
-  one process for all new facts, and there were two. The clarity workflow,
-  which holds each sentence against its source, was set to take only the facts
-  that come in beside the climb batches. The facts that a batch writes itself,
-  more than half of what FACTS grows by, never came there. They got a lighter
-  pass in the record landing, the workflow that brings the record up to date
-  after a batch. The second: whoever plans a batch had not read the record.
-  Both were mended that night. The clarity workflow now takes the batch's facts
-  too, and `batch-roles/planner.md` begins with loading the record. The first
-  run of the clarity workflow on a batch's own facts came before the script
-  that picks them. It took the 26 facts that climb batch 46 had written new or
-  whole, and 14 of these held a sentence that would have misled a reader.
+  3. For each of eleven gaps it noted the curator's words, their reason, what
+  stands today and since when, and the smallest mend.
 
-  Smaller orders were put back as well, such as that the skeptic reads the
-  change before the worker's report, and that tests of one kind go into one
-  file. One of the coordinator's own repairs of that evening was taken back: it
-  had told the workers to judge whether a fact is needed, and the curator had
-  said that workers just hand in what they find.
-
-  Some of the late changes went in without Fable's look, against the
-  coordinator's promise. A list of what was open in the night's talk showed it
-  the next morning, and Fable then found one fault in them.
-why: >-
-  By the clone's case study 52 of the curator's 80 messages of that session set
-  the coordinator right. An order gets lost in two places. In the talk, the
-  coordinator puts a question or a step of its own in the place of what was
-  asked. The costlier kind happens outside the talk: the order never comes into
-  the text that people work by, or is missing after a rewrite, since a rewrite
-  is compared with the text before it and not with what was ordered.
-
-  The workbench, a filtered copy of the conversation, has files of findings
-  beside it, the lenses. All of them looked at the talk, and at no instruction
-  file. They were tried on ten known breaks, places where such a file goes
-  against an order. The best lens held the curator's words on all ten. But that
-  the order had been broken could be seen for only one of the ten, and in one
-  lens alone.
+  4. It listed what must not be brought back, because a later word of the
+  curator's had changed it.
 test: >-
-  The missing lens holds a text against the orders. A script, `orders.py`,
-  takes the curator's orders on a matter out of the marks on the talk. Small
-  readers get them in pieces beside the text and name what somebody who works
-  by it would leave out or do otherwise. A larger reader (`judge.py`) then
-  holds each find against all instruction files of that day. Both scripts lie
-  in `question-walkthrough-2026-12-25/evidence/22-lens/`, below
-  `explorations/coordinator/process-engineering/`.
+  Another clone studied why such losses go unseen. The costly ones don't happen
+  in the talk. An order never reaches the text that somebody works by, or is
+  gone after a rewrite, because the new text is compared with the old one and
+  not with the orders. The lenses, files of findings about the talk, look only
+  at the talk.
 
-  On texts whose breaks were known the first readers named 5 of 8. The second
-  reader threw 3 of these out again: some other file said something near it,
-  and it counted that as enough, though the two files disagreeing had been the
-  fault. Of 26 finds that it let stand in the texts of that day 8 held. A text
-  took ten minutes and two to five dollars at list price.
+  So it built a lens that holds a text against the orders. With `orders.py`
+  small readers name what somebody who works by the text would leave out. With
+  `judge.py` a larger reader checks each find against all instruction files.
+  The small readers named 5 of 8 known breaks. The larger one threw out 3 of
+  these, because another file said something like it, though the workers
+  followed the wrong file. Of 26 finds that it let stand in the texts of that
+  day, 8 held.
+outcome: >-
+  - When somebody describes a procedure and asks whether it runs so, the script
+  has the answer, and not memory. What the curator described was itself the
+  order.
 
-  For the talk itself two kinds of readers were tried beside the coordinator's
-  answers, and they caught 3 and 5 of 23 answers with which the curator had
-  found fault. A question of the coordinator's own in place of the one that was
-  asked looks fitting, and only the curator knows that it is not theirs. The
-  one thing that was caught for certain was the coordinator asking for a yes
-  that it already had.
+  - A mend made with the curator's words at hand can still miss their reason. A
+  second reader saw it here.
+
+  - The clarity workflow now takes a batch's own facts too, before the record
+  landing. At the first use 14 of 26 held a sentence that would have misled a
+  reader. These are still two workflows in a row, and not the one that was
+  ordered.
+
+  - The planner has a role file, `batch-roles/planner.md`, that begins with
+  loading the record.
+
+  - The boot runs `positions-facts.sh --grounds`, then POSITIONS is read, then
+  `--openings`. The old call `--boot` fails and names these steps, so that
+  habit does not bring the old order back.
+
+  - A commit that mends the way of working says in a line `Remedy-test:` what
+  will show whether it worked, and the review after the next batch reads these
+  lines.
 open: >-
-  Whether the mended steps run was to show at the next batch. Nobody had
-  settled when the new lens runs, and on which texts. Orders of the curator's
-  that pull in two directions were left for them, such as whether a finished
-  patch is checked before the run.
+  - Whether the landing's own writer and checker of facts go, now that the
+  clarity workflow does their work.
+
+  - When the new lens runs, and on which texts.
+
+  - The ban on pushing still stood in the texts. The permission check had
+  refused the change, and the curator was asked for a yes.
 from:
   matter: >-
+    d1a71bac-90bc.14 34dde990-15d5.2 cd7109a6-022d.2,3,4,5 53bbd632-3ac8.1
     cabfc859-0949.2,3,4 73c020f1-ea49.1,4 93341bbe-4f38.1
-    0da5bc28-1b43.4,5,6,12
-  method: 8f3555db-8fa2.3,4,8,9,12 93341bbe-4f38.10 73c020f1-ea49.3
-  worked: >-
-    93341bbe-4f38.2,3,4,5,6,7,8,9 8ebca51b-09a6.1 75fbecb2-65c7.7,8
-    d9547b25-2349.3,4
-  why: 93341bbe-4f38.11,12
-  test: 93341bbe-4f38.13
+  course: >-
+    0da5bc28-1b43.3,4,5,6 8f3555db-8fa2.3,4,8,9,12 16ea08a2-6551.3
+    93341bbe-4f38.2,14,15,21,22,23 378b48f0-ef07.3 9c46904f-df00.2,3,4
+    8ebca51b-09a6.1,2,3,4,5 527adb05-e782.3,4
+  method: 8f3555db-8fa2.4 0da5bc28-1b43.5
+  test: 0da5bc28-1b43.9,11,14 8f3555db-8fa2.6,7 93341bbe-4f38.11,12,13
+  outcome: >-
+    8ebca51b-09a6.2,5 93341bbe-4f38.3,4,5,10 94781862-6aa5.9 75fbecb2-65c7.3
+  open: 527adb05-e782.8,9
 commits: >-
-  2c91720c6b one process for the facts, badc47b350 the planner's file,
-  0bbfb4d5ef each remedy names its test, 0718d9c3b0 the changes after Fable's
-  objections, be696d3e2b the night's reports, 688d00f327 the held list, where
-  the lens stands without a moment to run
+  3d82b9173c the night's mends merged, 2c91720c6b the clarity workflow for a
+  batch's own facts, badc47b350 the planner's file, 0bbfb4d5ef each remedy
+  names its test, ac3255ea00 the first mend of the boot's order, 0718d9c3b0
+  taken back after Fable's objection, ae7138bb2c and abc171fa94 the boot's
+  order as the curator gave it, be696d3e2b the reports filed, 8e137ce339 the
+  report on pushing
 workers: >-
   acbfd905a1febb7e7 the orders against the texts, a61e0bb230606bbe4 the case
-  study and the lens, a09c185146e69a8da the mends
+  study and the lens, a09c185146e69a8da the mends, a47692f64ac8a12d7 the
+  batch's own facts through the clarity workflow, a95d6c4056278c907 the boot's
+  order, a7cf6aed591f7152b what was said on pushing
 docs:
   "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   20-what-he-ordered.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   21-fables-reading.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
-  22-where-his-word-gets-lost.md"
-phases: 107
+  22-where-his-word-gets-lost.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  22-lens/orders.py,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  22-lens/judge.py,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  19-the-batchs-own-facts.md,
+  coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md"
+phases: 106, 107
 kind: >-
-  skills and rules of work, studies of the past work, the curator's word lost
-  or bent, rule lost in a rewrite
+  skills and rules of work, boot and context, the curator's word lost or bent,
+  claim without a look

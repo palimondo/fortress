@@ -1,106 +1,158 @@
 episode: >-
-  A second cloud session (the probe session, a second container) that only
-  builds probes beside the climb batches: ten finished patches in a day, landed
-  as climb batch 46 after later checks had found 54 more faults
+  Second cloud session (the probe session) that built ten finished patches
+  beside the climb batches: its brief, how the two sessions spoke, the trial
+  merge, and how the pieces became climb batch 46
 when: 2026-12-24 to 2026-12-26
 matter: >-
-  Half of the week's tokens were left, 20 hours before they lapsed. One
-  container runs at most four agents that build or run programs, and a climb
-  batch took them. A probe tries out a design and, at its best, leaves a
-  finished patch. Several pieces of the next batch waited for theirs. The
-  curator had an old cloud session from October and wanted it to do the probes
-  while the batches went on in the first.
+  On the morning of 24 December more than half of the week's tokens were left,
+  with a day to go until they lapsed. The machine's four processors were the
+  limit, so the coordinator proposed a second cloud session with a machine of
+  its own. The curator saw it as the one that prototypes while the first lands
+  the climb batches. Several changes of the compiler waited for a probe, which
+  tries a change out before a batch and at its best leaves a finished patch.
+course: >-
+  1. The worry. The curator asked first how the full transcripts would be
+  backed up. A branch for each container settled that. The curator saw the real
+  problem in two coordinators talking at the same time. So only one session was
+  to coordinate and write decisions and plan, and the other to work to a brief
+  and hand over branches and reports.
+
+  2. The start. At 13:33 UTC the curator ordered it. In five minutes a clone, a
+  copy of the coordinating session, wrote the brief and tried the backup
+  branch. The curator cleared an idle session from October and pasted one text,
+  and eight minutes later four workers were building.
+
+  3. What went on the list. The clone had added six pieces to the probes that
+  the curator meant. The coordinator did not name them, and the curator got the
+  list by asking the second session. In the night they asked whether one piece,
+  "dead code", was not against their word. It was: the order asked for a patch
+  that removes unused code of the original team, which the curator wanted to
+  judge. It became a report that deletes nothing. The curator read it, let
+  eight pieces go, and called this the right process.
+
+  4. How the sessions spoke. Planned was only a status file on the second
+  session's branch. Late in the evening the curator asked whether they had to
+  carry messages, and only then did the second session find a tool of the
+  platform that writes into the other's chat. The first had no such tool, and
+  woke the other by a scheduled task that fires once. Both ways stayed: the
+  file for the state, messages for what cannot wait. A message that the curator
+  has said yes is not their yes, so the first session looks up their own words
+  in the other's transcript.
+
+  5. The trial merge. By 23:00 five pieces were finished. With the curator's
+  yes the second session merged them on one branch. Three had been meant for
+  the second run of climb batch 45, and now the curator decided on five if the
+  merge holds. Read against the changes of the batch then running, it showed
+  two conflicts that git does not report. Its tests found faults in two pieces
+  that had been called ready.
+
+  6. The budget. At 01:12 the coordinator paused the second session to save the
+  week's last tokens, by its own reading of the curator's priorities, and said
+  so. The curator turned it round: finish what is in flight and the trial
+  merges, so that the next batch gets patches that are cheap to apply, and
+  start nothing new.
+
+  7. On the moved `main`. When the first run of batch 45 had landed, the pieces
+  were put on it one after another. One refused two good programs of the new
+  code and was mended. By 09:28 all ten stood there, one commit each.
+
+  8. A batch of their own. The review of batch 45 found two faults on `main`
+  that no test caught, and the ten pieces repaired both. In the night the
+  curator had put improvements of the working process first. Now they made the
+  ten the very next run, since they were written against the tree as it stood.
+  Until they landed, no other code went onto `main`. So they became climb batch
+  46, and the second run of batch 45 never took place.
+
+  9. Before the launch. The curator objected to another big test, believing
+  that the trial merge had run everything. It had run some 1,700 tests near the
+  changes and no whole suite. So they let it go on, with a reader for each of
+  the two riskiest pieces. That found 11 faults, 6 of them wrong answers
+  without an error that the pieces had brought. One had stood in a piece's own
+  report as a mere limit, since no program of the tree had the shape.
+
+  10. The landing. One piece, a check for the gate, went onto `main`
+  beforehand. The other nine were rungs, each built on the one before, and all
+  landed in the night to 26 December.
 method: >-
-  1. A clone, a copy of the coordinating session, wrote a brief on a branch
-  that is never merged, `probe/session` (`coordinator/PROBE-SESSION.md`). The
-  curator typed `/clear` in the old session, set the model and pasted one text:
-  who it is now, how to fetch the branch, which file to read. The text also
-  said to commit old edits to a branch first and to throw nothing away.
+  The brief of the second session (`PROBE-SESSION.md` on the branch
+  `probe/session`, which is never merged):
 
-  2. The brief begins with what the session is not: it does not coordinate,
-  launches no batch, never pushes `main` and writes no line of the record,
-  since two sessions that number entries would give one number twice. New
-  entries stand in its reports as drafts without numbers.
+  1. It does not coordinate, launches no batch, never pushes `main` and writes
+  no line of the record, since two sessions would give one number twice. New
+  entries stand in its reports as drafts.
 
-  3. Its transcripts go to a backup branch of their own. It may start work only
-  when one backup has reached GitHub and it has seen that it is on its own
+  2. No probe starts before one backup has reached GitHub, on the session's own
   branch.
 
-  4. A list of pieces with their order and what each needs first. Each piece
-  gets a branch, and that holds the whole patch with tests written first, or a
-  design with every decision taken, since an earlier count had shown that half
-  a patch saves nothing. It runs no whole suite. A decision that is the
-  curator's goes into the report with its options.
+  3. Each piece has a branch with the whole patch, tests first, or a design
+  with every decision taken, since half a patch had been shown to save nothing.
+  A decision for the curator goes into the report.
 
-  5. It keeps one status file with a line for each branch, and the first
-  session reads it at its check-ins. For what could not wait the second session
-  found a tool of the platform that puts a message into another session's chat.
-  The first session had no such tool and reached the second by a scheduled task
-  that fires once.
+  4. At most four workers that build, no whole suite, and nothing new after the
+  week's reset without the curator's word.
 
-  6. At the end it merged its finished branches one on another and tested the
-  result, a trial that did not go to `main`. So each piece could be taken over
-  as one commit.
-worked: >-
-  The first four probes were at work eleven minutes after the brief was ready.
-  By the next morning ten pieces stood finished on the code of climb batch 45.
-  Before anything was merged, the second session had compared the first five
-  patches with the changes of climb batch 45, by reading alone, without
-  building or running anything. That showed two places where the changes do not
-  fit together although git reports no conflict. At one of them the compiler
-  would have refused valid programs. The curator did not have to carry messages
-  between the two sessions. When the second session said that the curator had
-  agreed to something, the first looked up the curator's own words in its
-  transcript, since a message from another session is never a yes.
+  For the merge, each piece's report says how it goes onto the others. The
+  piece that is in most conflicts goes first.
+outcome: >-
+  Ten pieces were finished in under 20 hours beside a running batch. In the
+  thirteen hours of that batch the second session used 7.7 % of the week, and
+  the batch itself 5.9 %.
 
-  The ten pieces ran alone as climb batch 46, with everything else moved behind
-  them so that the patches kept fitting. Nine were its rungs. The tenth, a new
-  check for the gate, went in before the start. All landed, 60 known gaps were
-  closed and 49 new ones opened. Of the 54 minutes that a worker took on
-  average, putting the patch on and getting its tests green took 11 to 19.
-wrong: >-
-  Until the trial merge only the worker who had built a piece had checked it.
-  Then every round found more. The trial merge itself found 4 faults. After it,
-  one run of the whole gate and two extra readers before the launch found 11,
-  the batch's workers 14, and its skeptics, the agents who try to break each
-  rung, 29, at least one in every rung. Of these 54 faults 36 had come with the
-  pieces, and the others were older. They were mostly rare combinations that no
-  test held, and many turned up only with programs that a generator had made.
+  "Ready" had meant that a piece's maker had tested it. Nobody else had read
+  it. After the trial merge 54 more faults were found, 36 of them brought by
+  the pieces, mostly rare combinations that no test held.
 
-  An order that the coordinator had put on the list asked for a patch that
-  removes unused code of the original team. The curator had said the day before
-  that it is for the curator to judge such code, piece by piece. They noticed
-  the order by the name of the piece, before it had started. It was changed to
-  ask for a report and to delete nothing.
-why: >-
-  The brief asked each worker to read its own diff as a skeptic would. Nobody
-  else looked, and no text asked for a second reader.
+  The workers of batch 46 had their patches on and the tests green after 11 to
+  19 minutes. Then they searched for faults, and took 54 minutes on average.
+  The coordinator gave that search to the skeptics alone, and doubted this when
+  a count showed 14 faults found by the workers.
+
+  With the deadline gone, the curator would rather let the session lie dormant,
+  and the coordinator agreed for the time after the landing. Its use is a
+  second machine beside a batch. Against it speak a second coordinator and a
+  talk split in two. The second session's half lies only on the branch
+  `transcripts-probes`.
 open: >-
-  Whether a piece should be checked by somebody else before it leaves the
-  second session. The curator had said on one day that a finished patch can be
-  checked first, and also that the search for faults happens in the batch's
-  run. The session was to lie dormant once its pieces had landed. One thing
-  speaks for using it again: four more building agents could work on its
-  machine beside a batch. Against it: it needs a second coordinator, and a part
-  of the curator's talk then lies in another transcript.
+  Why the pieces left the second session with so many faults. The coordinator
+  raised it on the evening of 25 December, and it was not answered.
 from:
-  matter: 8881daa4-a7c4.1,2,6,7
-  method: >-
-    a1c8b205-fe49.1,2,3,6,7,9 fa4e8bc3-e2f2.3 12d9825a-89b4.1 3e5ccf6e-773d.1
-    41d37d55-2bc7.1,2,4 23f27930-3c4c.2 ea856ea7-2610.3
-  worked: >-
-    46c3e9e8-f2f9.1 cbf022ab-d233.1 edf7de36-85b6.1,2 23f27930-3c4c.1
-    41d37d55-2bc7.3 fc962b65-7e95.1,2 94781862-6aa5.1 0fc9149c-ee37.1
-  wrong: d8316158-c962.1,2 716bb096-aef1.2 8836ad8d-822f.1,2,4,5
-  why: d8316158-c962.8
-  open: ac596712-618f.9,10 bbbc61cc-481a.12
-commits: a390230655 climb batch 46
+  matter: >-
+    9cc7c2d7-03e3.2,4 9a5c3296-982c.3,5 9cc2bc03-a8bb.6,9 9b67a38f-1e86.1,3
+    8881daa4-a7c4.1,2,7
+  course: >-
+    9b67a38f-1e86.1,2,3,4 8b229302-9cd3.1,2 b8d85af2-0ce2.1,2,5,6
+    91714d1e-8ba3.3,4,5,6,9 8881daa4-a7c4.1,2,4,5,6,7,8,10
+    fa4e8bc3-e2f2.1,2,3,4,5 a1c8b205-fe49.1,2,3,6,7 46c3e9e8-f2f9.1
+    716bb096-aef1.1,2 8836ad8d-822f.1,2,3,4,5 29a95479-72a5.3 f093b1e4-f485.1,2
+    23f27930-3c4c.1,2,3,4 4d169927-92ff.1,2 41d37d55-2bc7.1,2,3,4
+    52076dc4-3f6f.1,2,5 7830be44-c4b9.1 cbf022ab-d233.1 fc0c1916-7fb0.9,10
+    4c0282d9-c0be.1,2,3,10 ea856ea7-2610.1,2,3 edf7de36-85b6.1,2,3
+    c434fd61-d1ef.2,3,4,5,6 fc962b65-7e95.1,2 25b0a42b-3c5d.1,2,4,10
+    11376f5b-c1ef.1,2 5286ff73-9ccf.1 2dd11b54-e880.1 57a874b8-5378.1,2,3,4,5,6
+    bdfed9c5-eae2.1 6febf1b4-4daf.1,2,3 09e56eb9-b3ec.3,4 53343182-a989.1
+    f26c97da-6637.1 94781862-6aa5.1
+  method: a1c8b205-fe49.1,6,7,9,10 3e5ccf6e-773d.1
+  outcome: >-
+    edf7de36-85b6.1,2 94781862-6aa5.1 d8316158-c962.1,2,3,6 4e2a4a5d-c089.1
+    0fc9149c-ee37.3,6 bbbc61cc-481a.10,11,12 ac596712-618f.9,10,11
+    492872ff-037c.2
+  open: d8316158-c962.8
+commits: >-
+  5f39dddb48 the brief, dbfff2dfbe the ten pieces on batch 45's code,
+  3dfcc10e3e the check that went ahead, 1279c8f97f the plan of batch 46,
+  a390230655 its landing
 workers: >-
-  afe8af9a6cd9ac790 the brief and the setup, a21815e773503926b the count of the
-  rounds
+  afe8af9a6cd9ac790 the brief and the setup, a1cc610c1396e73d1 planned the
+  batch, a8ace0586427174aa the gate before the launch, a09194ecc8f50d56e and
+  a1d0aa845b6298036 the two readers, a21815e773503926b the count of the faults.
+  In the second session's own transcript, on the branch transcripts-probes:
+  1ba9c9fe-1417 and b276da61-ca53 the list, f90c1e25-b4eb the yes to the trial
+  merge, bb8155ee-52ba the faults in two pieces
 docs: >-
-  reviews/batch-46-review.md, coordinator/CLIMB-BATCH-46.md,
   reviews/cleanup-batch-candidates-2026-12-24.md,
+  perf-probes/together/REPORT.md, perf-probes/dead-code/REPORT.md,
+  reviews/batch-45-review.md, coordinator/CLIMB-BATCH-46.md,
+  compile-ladder/plan-46/before-the-launch.md, reviews/batch-46-review.md,
   reviews/prebuilt-rungs-2026-12-23/REPORT.md
-phases: 103, 104
-kind: climb batch, workers and briefs, new way of working
+phases: 103, 104, 105, 106, 107
+kind: workers and briefs, climb batch, new way of working

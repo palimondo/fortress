@@ -1,0 +1,50 @@
+# The two skills written anew as principles, 24 to 26 December
+
+## The days, before the account was opened
+
+**What brought it up.** The curator had asked since November for principles in place of "spaghetti instructions" (`7117da46-d15f`, 24 November). On the morning of 24 December they named a rewriting of the skills, with a limited comparison study, as a use for the week's spare budget (`9b67a38f-1e86`). At 19:08 they asked for a workflow that rewrites the skills to principles and then tests them, and first for proof that the coordinator had understood the goal (`e16cfa15-048f`). The coordinator answered: a skill should make a trained model decide a case that nobody foresaw the way the curator would. The skills already held that very rule and had still grown by 45 % in seven weeks, because each complaint of a test reader became one more clause (`b87c8dd4-7feb`). "This is exactly. Please run that." (`94f5b940-27e9`, 22:54).
+
+**The pilot.** One part was taken, `delegating.md`, on sending workers. 24 moments were cut from the talk as test cases, 8 of them held back, at least half of them moments that no rule of the old text names. The writer saw only the purposes, the facts and the curator's messages, and not the old text. The sorting showed that of 245 pieces of the old part 28 were principles, 101 single cases and 92 facts, and that 79 rested on the coordinator's own word (`a8df5166-0206`). The curator read the draft: it "reads well to me. The test cases seem odd to me" (`2c34af32-fda4`).
+
+**The order turned round.** At 00:53 on the 25th, with 85 % of the week used, the curator preferred both skills rewritten in that style to having everything tested: "I'd risk it and judge it in practice" (`5e7a5c91-bb81`). At 01:05 they allowed the texts to go in without their reading them first (`5c26b273-57d3`).
+
+**The test's one round** (`acaf5f91-f828`, `evidence/round-1.md`). On the moments that no rule names, the new part met 57 of 64 statements, the old one 51, and no skill 52. On the named ones it was 61, 61 and 56. The gain came from three cases. Both texts push the coordinator to send somebody where the right act was to stop or to send nobody. One case was wrong in itself, since its "hung" run was alive. The held-back cases never ran.
+
+**The rewriting and the landing.** It ran from 01:03 to 02:23. Readers took out purposes and facts, one writer worked on each skill, and checkers set old against new. They brought back about 45 lost facts and mended eight sentences that would have led to a wrong act. The coordinator skill went from 139K to 128K characters, and `fortress-repo` grew from 244K to 267K (`f74e6609-ef74`). Both landed at 05:08, after batch 45's run 1 (`0a60cdf5d1`, `1c1481dd-13c9`).
+
+**What was lost, and the relapse.** The page of old against new, made only after the landing, showed eight rules that had gone without a decision (`d31a0a21-af37`, 10:20). At 11:34 the coordinator opened the part that says to meet a fault with a clearer purpose or a cut, and within a minute told the writer to put the lost rules back "mostly as a clause or a sentence" (`e3ddbf0aab`, `928babf178`). The curator saw it in passing and called it spaghetti again (`f9ab9616-7180`, 14:53). A fresh writer, and not a clone, sharpened the principles or struck the clauses, and Fable only compared (`8064954e-afc7`). The curator first asked for a revert, which was done. Then they read the new words, liked them and took the revert back (`d26918b6-5100`, `5f2009f3-785a`). The sharpened words stand since `78f22cf704`, 15:11.
+
+**How it was to be judged.** The curator asked how one would know whether it works (`bbbc61cc-481a`). Six questions on conduct were fixed before batch 46 (`MEASURES.md`, `ac596712-618f`). The review of 26 December answered: nothing is worse, and nothing shows that it is better (`fba15230e0`, section 10).
+
+**What came out later.** The rewriting took in the two skills and not the batch's role files, so the sentence on "the facts that a rung earns" lived on in `batch-roles/rung.md` (`1a199084-11f6`, `d4d21dd5-0ef6`). The rewriting had also put in things that the curator never said: a ban on health, home and family in the record, and "untested code" as the reason for not pushing (`90600607-f53d`, `527adb05-e782`). The first was struck on the 26th. The change of the push rules waited for the curator's yes at the end of these days.
+
+**What the curator concluded** already at 01:30 on the 25th: "I believe we reached peak of how skills can steer you. We'll need hook to intervene" (`4c0282d9-c0be`).
+
+## The account held against these days
+
+The account is right in all that I checked, and that is nearly all of its numbers, times and causes. I found one inexact sentence, the third item of the next list.
+
+**What it lacks, the weightiest first**
+
+1. **The method is told without what its own result says against it.** "method" lists the steps as the way to do it. Only "outcome" tells, two sections later, that three sentences which nobody had decided, or which were false, came through those steps and did harm. The reader who copies the steps copies the gap. The sources show where it lies. The checkers were asked for "statements in the new text that nobody decided or that are false" (`rewrite-workflow.js`, the function `check`), which step 3 of the account leaves out. But they judged by the same lists of purposes from which two of the three sentences came, so they could not see those two. The third was noticed, kept, and listed "for his eye" (`evidence/mended-coordinator.md`, `evidence/landing-coordinator.md`), and the message about the landing did not pass it on. So two things follow for the next rewriting: hold the lists of purposes against the curator's own words, and not only against the old text, and tell the curator every new sentence at the landing. The coordinator named the general cause on the evening of 25 December: a rewritten text is "compared with the old text and not with what you ordered" (`8f3555db-8fa2`). The account does not have it.
+2. **The rewriting stopped at the two skills.** The curator asked that evening whether it had not touched the sentence on the fact that a rung "earns". It had not, since the sentence stands in `batch-roles/rung.md`, a role file of the batches. So a batch worker read two instructions that differ, one of which leaves the answer "none" open (`1a199084-11f6`, `d4d21dd5-0ef6`). Somebody who rewrites a skill next should list the other texts that say the same things. This belongs in "outcome" or "open".
+3. **Fable's review of the plan.** The account says that it "changed two things". Fable asked for five changes, and the coordinator said that they are in (`f87cf639-2bb7`). The two that are told are the weightiest, so "changed two things that matter most" would be true.
+4. **The cost.** The rewriting took about 3.4 percent of the week and the first half of the pilot about 2 (`f74e6609-ef74`, `a8df5166-0206`). The account gives only the 80 minutes, though the budget is what turned the order round. Who plans the like needs the number.
+5. **Two things that the curator said on the afternoon of the 25th** (`d26918b6-5100`): they hoped to learn from the skills how to work in the repository themselves, and to see for themselves what is real in a model that improves its own instructions. The coordinator answered that it works where something outside it does the measuring (`03282c9d-1516`). Who was there would miss this, since it explains why the curator cared about the wording.
+6. **The commit of the landing,** `0a60cdf5d1`, is not among the commits. `91fccf8516`, which stands there as "both skills", is the commit on the branch, three hours earlier.
+
+**What it has that is not of this matter:** nothing of weight. The alarm over the push and the planner's sentence belong to other talks too, but here they show what the rewriting brought in, and they are kept short.
+
+**What it has better than my page**
+
+- It says why five of the eight rules were lost: `delegating.md` was the finished trial part, so the run left it out, and nobody held its final form against the old text. The report of the page's worker says the same (`a885c1af94b79f454`). I had missed this, and it is the most useful cause in the whole episode.
+- It traces each of the three harmful sentences to the list or the instruction that it came from. I had two of them, without their way in.
+- It shows that the cold read of the restored rules made things worse: 17 flags, nearly all upheld, each one more clause. The task to the writer confirms it.
+- It gives the repair that worked as a procedure, with the old and the new kind of sentence side by side.
+- It tells how the test was built and where its bar was set, and it keeps the open question on the fourth principle for writing skills, which I had left out.
+
+**Would somebody who was there find the days again?** Yes. The order of the night, the yes without a reading, the relapse at noon and the revert that was taken back are all there, with their reasons. They would miss the curator's own hope for the skills, and the discovery about the role file.
+
+**What would somebody with the like work do differently because of it?** They would give the writer purposes and not the old text, hold every part against the old one in its final form, the trial part too, show old against new before the landing, and bring a lost rule back by sharpening a principle and not by a clause. They would also test on moments that no rule names. They would not learn from "method" to look for sentences that nobody decided. They would have to draw that from "outcome" by themselves.
+
+**Grade: 4.** What falls short comes from the way it is built. "method" and "test" stand apart from "course" and "outcome", so the recipe is told as it was planned, and what the days found wrong with it stands elsewhere, with no link between the two. One sentence at the end of "method" on what these steps let through, and one on the role file, would bring it close to 5.

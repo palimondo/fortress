@@ -1,0 +1,214 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-24-annotations",
+   "topic": "the annotation of the whole conversation by models: what is marked and in which words, which models do it, how so many readers are run side by side and at what price, and in what form the marks are kept",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    103,
+    104
+   ],
+   "files": [
+    "12-24-annotations",
+    "12-24-sessions-without-tools"
+   ],
+   "why": "The price of a reader and the number that can run at once were worked out for this one reading: you asked in the same messages for reusable marks and for many readers in parallel, the dry run with 24 agents answered the report on the annotation's pilot, and your question why you saw no workers was about the annotation itself."
+  },
+  {
+   "name": "12-24-gate-after-a-repair",
+   "topic": "the gate of a climb batch, the run of all tests on the merged code, when it is red: what happens then, who decides it and what runs again, in the second run of climb batch 44 and in climb batch 45",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    103,
+    104
+   ],
+   "files": [
+    "12-24-gate-after-a-repair"
+   ]
+  },
+  {
+   "name": "12-24-inventory",
+   "topic": "the check of the talk for open questions, orders, promises and troubles that stand in no file: the checks by hand of 24 December, and what was made of them from 26 December on",
+   "from": "2026-12-24",
+   "to": "2026-12-28",
+   "phases": [
+    103,
+    104,
+    107
+   ],
+   "files": [
+    "12-24-inventory"
+   ]
+  },
+  {
+   "name": "12-24-one-matter-over-weeks",
+   "topic": "how points on one matter are tied together over weeks and months of the annotated conversation, and the tracing of one piece of work, what a component publishes, back to its beginning",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    104
+   ],
+   "files": [
+    "12-24-one-matter-over-weeks"
+   ],
+   "why": "It grew out of a question of yours in the talk on the annotations, how points are linked across compactions, but it became a program with its own trial, its own run and the trace that you asked for the next morning, and together with the annotations it would not fit into five minutes."
+  },
+  {
+   "name": "12-24-probe-session",
+   "topic": "the second cloud session, which built probes beside the climb batches: how it was set up, how the two sessions spoke with each other, and what became of its pieces in climb batch 46",
+   "from": "2026-12-24",
+   "to": "2026-12-26",
+   "phases": [
+    103,
+    104,
+    106,
+    107
+   ],
+   "files": [
+    "12-24-probe-session"
+   ]
+  },
+  {
+   "name": "12-24-skills-as-principles",
+   "topic": "the rewriting of the two skills, `coordinator` and `fortress-repo`, in the form of principles: the plan, the test on moments from the talk, the landing and the changes to the new texts afterwards",
+   "from": "2026-12-24",
+   "to": "2026-12-26",
+   "phases": [
+    104,
+    105,
+    107
+   ],
+   "files": [
+    "12-24-skills-as-principles"
+   ]
+  },
+  {
+   "name": "12-24-two-studies-of-the-talk",
+   "topic": "two studies over the whole conversation, ordered within two minutes of each other: one of the coordinator's failures and of agreements that slipped, the other, called Understudy, of how the curator questions and weighs things",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    103,
+    104
+   ],
+   "files": [
+    "12-24-recurring-mistakes",
+    "12-24-foreseeing-the-curator"
+   ],
+   "why": "You ordered both on the morning of 24 December, one message after the other; they were designed together, tried in one pilot, reviewed together by Fable and then planned anew together on the annotations, and their results came back within one night and morning."
+  },
+  {
+   "name": "12-24-weekly-usage",
+   "topic": "how much of the subscription's week is used: the coordinator's counts, the usage screens that the curator pasted, and the planning of the last night before the reset",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    103,
+    104
+   ],
+   "files": [
+    "12-24-weekly-usage"
+   ]
+  },
+  {
+   "name": "12-24-workbench",
+   "topic": "the workbench, a common base for studies of the conversation between the curator and the coordinator: its requirements, its form, its building and the checks of it",
+   "from": "2026-12-24",
+   "to": "2026-12-24",
+   "phases": [
+    103,
+    104
+   ],
+   "files": [
+    "12-24-workbench"
+   ],
+   "why": "It came out of the preparation of the two studies, but from your question about the scripts that existed already it was a talk of its own, which filled most of the day until the afternoon."
+  },
+  {
+   "name": "12-24-worker-effort",
+   "topic": "the reasoning effort at which the workers, the clones and the coordinator itself run, and what the documentation and the system card of Opus 5.6 and Sonnet 5.6 say about it",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    103,
+    104,
+    105
+   ],
+   "files": [
+    "12-24-worker-effort"
+   ],
+   "why": "It began with your message on models and efforts for the two studies, but it went on to the setting of every worker and of the session itself, which has nothing to do with what the studies looked for."
+  },
+  {
+   "name": "12-25-full-context",
+   "topic": "whether the coordinator works worse when its context is full, and the count of its mistakes that was made on that question",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "phases": [
+    104
+   ],
+   "files": [
+    "12-25-full-context"
+   ]
+  },
+  {
+   "name": "12-25-orders-lost-from-the-texts",
+   "topic": "the curator's orders on how the work is done, held against the texts and scripts by which it is done, in the night to 26 December; among them the order in which the coordinator reads the record at its start",
+   "from": "2026-12-25",
+   "to": "2026-12-26",
+   "phases": [
+    106,
+    107
+   ],
+   "files": [
+    "12-25-orders-lost-from-the-texts",
+    "12-26-boot-order"
+   ],
+   "why": "You asked about the order of the boot six minutes before you wrote that your steering is connected to nothing; the search for lost orders that followed found that the coordinator's answer on the boot had been wrong, and your reply the next morning took up both."
+  },
+  {
+   "name": "12-25-privacy-caveat",
+   "topic": "the filing of the reports on the way of working in the public repository, Claude Code's automatic permission check, and what the coordinator's tasks and texts said about private matters",
+   "from": "2026-12-25",
+   "to": "2026-12-26",
+   "phases": [
+    106,
+    107
+   ],
+   "files": [
+    "12-26-privacy-caveat"
+   ],
+   "why": "It runs through the same night as the search for your lost orders, and four of the reports came from there, but it began before it, with another report, and is about what may be filed and not about your orders."
+  },
+  {
+   "name": "12-25-push-ban",
+   "topic": "the rules on committing and pushing while a climb batch is merged and tested: where they come from, and what the texts say about it",
+   "from": "2026-12-25",
+   "to": "2026-12-28",
+   "phases": [
+    106,
+    107
+   ],
+   "files": [
+    "12-26-push-ban"
+   ],
+   "why": "Your message of the morning of 26 December took it up together with the lost orders, but it had begun the evening before with a clone's push, got a study of its own back to August and came to its end only on 28 December."
+  }
+ ],
+ "beside": [
+  "12-24-project-memory-designs ran on the same morning as 12-24-workbench, and your ideas of a memory and a map of topics stand in the same messages as those on the workbench.",
+  "12-25-safety-stop-of-readers tells of readers whose answers were cut off while they worked on the study of how you ask questions, one of the two in 12-24-two-studies-of-the-talk.",
+  "12-23-lost-points-inventory tells of an earlier check of the same kind as those with which 12-24-inventory begins, one day before.",
+  "12-23-batch-workflow-rebuilt made the workflow and the rule on repeated tests that 12-24-gate-after-a-repair changes a day later.",
+  "12-23-finished-patches settled how a rung with a finished patch is worked on, before 12-24-probe-session began to build such patches in number.",
+  "12-25-finished-patches-searched tells of the run of the pieces from 12-24-probe-session in climb batch 46, and gives the same count of the faults that later checks found in them.",
+  "12-29-dropped-rules-by-principle tells what was still missing from the skills after the rewriting in 12-24-skills-as-principles.",
+  "12-31-findings-found-again counts how the workbench and the marks of 12-24-workbench and 12-24-annotations were used.",
+  "12-25-why-the-boot-is-large relies on the count in 12-25-full-context, and its report was the first whose filing was refused in 12-26-privacy-caveat (here 12-25-privacy-caveat).",
+  "12-25-why-the-boot-is-large also ends with the messages of 25 December on the 70 facts that the boot reads whole, with which 12-26-boot-order (here in 12-25-orders-lost-from-the-texts) begins.",
+  "12-25-question-walkthrough is the talk of the same evening out of which 12-25-orders-lost-from-the-texts came: your message on the steering answers the last question of it."
+ ]
+}

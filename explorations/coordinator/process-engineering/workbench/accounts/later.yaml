@@ -46,7 +46,8 @@
     what: >-
       A count found no more mistakes at 785K tokens of context than at 250K,
       and can say nothing about less than 250K, so whether the limit of 200K
-      was right stays open. The episode 12-25-full-context has the count.
+      was right stays open. The episode
+      evidence/before-the-rewrite/12-25-full-context has the count.
     docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
 08-23-commit-messages:
   2026-09-23:
@@ -1831,7 +1832,8 @@
     what: >-
       The landing's skill task still says 'Change it by the fewest words that
       make it true'. Both skills were rewritten as principles on 24 and 25
-      December, which the episode 12-24-skills-as-principles has.
+      December, which the episode
+      evidence/before-the-rewrite/12-24-skills-as-principles has.
     docs: coordinator/tools/record-landing/skill-task.md
 12-10-contradicted-entry-passed:
   2026-12-12:
@@ -1877,7 +1879,7 @@
   2026-12-24:
     what: >-
       Whether xhigh pays for the workers at all was looked into. The episode
-      12-24-worker-effort has this.
+      evidence/before-the-rewrite/12-24-worker-effort has this.
   2026-12-25:
     what: >-
       The rewritten coordinator's skill has the effort chosen for the job and
@@ -2114,7 +2116,8 @@
     what: >-
       A count over the marked conversation found no rise of noticed mistakes
       between about 250K and 785K tokens of context, which was the reason given
-      for the copies. The episode 12-25-full-context has this.
+      for the copies. The episode
+      evidence/before-the-rewrite/12-25-full-context has this.
 
       The coordinator chose a fresh worker and not a clone, since a clone would
       share its mistaken memory. The hook's text leaves out the fresh worker,
@@ -2165,7 +2168,8 @@
     what: >-
       By the report on pushing the ban during a landing was the coordinator's
       own, and on 28 December the curator's rule went back into the skills, the
-      batch's instructions and the script. The episode 12-26-push-ban has this.
+      batch's instructions and the script. The episode
+      evidence/before-the-rewrite/12-26-push-ban has this.
     from: 211302d8-fcef.1,2,5
     docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
 12-23-batch-workflow-rebuilt:
@@ -2173,7 +2177,8 @@
     what: >-
       After climb batch 45 the rule on what runs again after a repair was
       mended once more, since a repair of code with one test had run the whole
-      gate. The episode 12-24-gate-after-a-repair has this.
+      gate. The episode evidence/before-the-rewrite/12-24-gate-after-a-repair
+      has this.
     commits: 90d118d8c4
 12-23-finished-patches:
   2026-12-25:
@@ -2234,7 +2239,8 @@
   2026-12-26:
     what: >-
       The check became a hook, by which a fresh Sonnet reader lists at each
-      compaction what no file holds. The episode 12-24-inventory has this.
+      compaction what no file holds. The episode
+      evidence/before-the-rewrite/12-24-inventory has this.
     commits: 1704ef805f
 12-23-wall-of-text-spiral:
   2026-12-25:
@@ -2257,11 +2263,15 @@
       11:27 UTC.
     commits: e1260eda92
     docs: reviews/clone-hook-2026-12-25/evidence/trial.py
-12-24-foreseeing-the-curator:
+12-24-two-studies-of-the-talk:
   2026-12-31:
     what: >-
       The lens `way` had lain in a scratch folder for six days without anybody
       knowing, and became permanent on that day, on the backup branch.
+
+      The lenses `mistakes` and `agreements` had lain in a scratch folder for
+      six days without anybody knowing, and became permanent on that day, on
+      the backup branch.
     commits: 44551c8048
 12-24-inventory:
   2026-12-31:
@@ -2284,13 +2294,6 @@
       Layers of phases and episodes over the past talk are being built on the
       workbench.
     docs: coordinator/process-engineering/workbench/accounts/README.md
-12-24-recurring-mistakes:
-  2026-12-31:
-    what: >-
-      The lenses `mistakes` and `agreements` had lain in a scratch folder for
-      six days without anybody knowing, and became permanent on that day, on
-      the backup branch.
-    commits: 44551c8048
 12-24-skills-as-principles:
   2026-12-28:
     what: >-

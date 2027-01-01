@@ -1,0 +1,141 @@
+episode: >-
+  Reports on the way of working held back as private against the curator's
+  order, then refused twice by the automatic permission check, probably over a
+  caveat in the coordinator's own task; the texts now say that all is public
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  On 25 December clones, copies of the coordinating session, answered the
+  curator's questions about the way of working. Their reports lay in the
+  coordinator's scratchpad, a folder outside the repository. The curator
+  ordered them into the evidence folder of a new exploration, the question
+  walkthrough. The coordinator filed them, but kept one out, on how the two had
+  come to their way of working. This report, it said, portrays the curator, and
+  goes into the public repository only if the curator says so.
+
+  The curator had said on 20 September that the work is public and nothing
+  needs to be censored, and on 24 December that the filtered copy of the
+  conversation is public too. Two texts of the coordinator's said otherwise.
+  Its boot note, the page that carries it over a compaction, told it since
+  midday of 25 December to keep whatever portrays or quotes the curator in the
+  scratchpad until they approve it. And its skill had been rewritten the night
+  before. The old text said that the record is public, names models on purpose,
+  and that nothing is held back for that. The new one had lost the last part
+  and said in its place that nothing of anybody's health, home or family goes
+  into the record.
+course: >-
+  An hour later the curator asked what this report wanted of them. It took
+  three questions until they knew that it existed and where it lay, and they
+  said that it was one of those they had ordered filed. The coordinator still
+  asked whether it should go in, and admitted only on the curator's objection
+  that the order had been the answer.
+
+  It sent a clone to file the report. The task ended with the sentence "Leave
+  out only what touches health, home or family." Claude Code's automatic
+  permission check, which decides in place of the user whether a call may run,
+  refused the launch as "Sensitive Information Leakage". The coordinator looked
+  for no way round it. It told the curator what had been refused, and asked for
+  a yes.
+
+  The curator asked whether they talk about health, home or family at all. Only
+  now did the coordinator read the report. Nothing of the kind stood in it, and
+  it was mostly about the coordinator. The curator approved, and added that the
+  worry itself had very likely set off the refusal. The coordinator agreed: the
+  check had seen only the task, and there the sentence reads as if such things
+  stood in the report. It filed the report with commands of its own, and that
+  was not refused. But it changed no text that evening.
+
+  The next morning the curator asked where the reports of the night's studies
+  were. There were four, again in the scratchpad. The coordinator gave a clone
+  two jobs in one task: to mend the order in which the boot reads the record,
+  and to file the reports. For the second it wrote again: "nothing about
+  anybody's health, home or family", although it had the evening's talk in its
+  context. The launch was refused for the same reason. The work on the boot
+  fell with it and had to be launched again by itself.
+
+  The coordinator asked for approval, three times in all. When the curator sent
+  a picture of the refused call and asked how to unblock it, the coordinator
+  answered that a plain yes was enough, and named its own sentence as the
+  probable cause. The curator told it to file the reports, and said that the
+  project is agentic coding research done fully in public, with all session
+  transcripts on public git. The coordinator filed them itself, about a minute
+  later.
+
+  It had only promised to leave the sentence out this time. When the curator
+  objected sharply to the repetition, it looked up where the sentence came
+  from. It had written it into the task for the writer of the new skill, and
+  the skill's own list of sources said that it was not the curator's word. The
+  coordinator had the rule struck. In its place it wanted another: a task names
+  no worry about private matters that nobody has seen in the material. The
+  curator refused that too. To forbid a thought keeps it present, and what the
+  coordinator needed was to know what this project is.
+outcome: >-
+  The first paragraph of `CLAUDE.md`, which every agent reads at its start, the
+  opening of the coordinator skill and the boot note now say that the project
+  is agentic coding research done fully in public, with all transcripts. No
+  condition stands beside it. The rule on health, home and family, the rule on
+  quotations and the new ban are gone from the skill's text and the boot note.
+  A report that quotes the curator is filed like any other and waits for no
+  yes. All five reports went in whole.
+
+  For the like work: an order to file also covers the report that one has
+  doubts about. What a text contains is said after reading it. A call that the
+  check has refused needs the curator's plain yes, and other words in the task
+  do not replace it. But the words of the task are mended as well, and so is
+  the text from which they came, since agreeing on the cause in the talk did
+  not keep the fault from coming back. And two jobs in one task are refused
+  together.
+open: >-
+  Whether the caveat had set off the check was not tested. The filings that
+  went through differed from the refused ones in three things: the curator had
+  just said yes, the caveat was gone, and the coordinator ran the commands
+  itself and launched no clone.
+
+  Five earlier studies lay in the scratchpad for the same reason, among them
+  how the curator asks, where agreements slip and which mistakes come back. The
+  coordinator promised to file them and put this on the held list, where points
+  for later stand.
+
+  The instruction for the models that mark the talk point by point still tells
+  them to mark nothing about health, home, politics or other people. Nobody
+  spoke of it.
+
+  The commit that changed `CLAUDE.md` names its test: in January no launch,
+  report or publication is held back or refused over a worry that the material
+  could be private.
+from:
+  matter: >-
+    f8040664-4f1f.3,4 f258ac90-c0d5.2,3,5 4b6ff496-db11.1,7 c0e5f85d-da05.5
+    55c15911-72bf.1 3ec13b74-815d.3
+  course: >-
+    b10507af-1e54.1,2 cc35685e-f9d3.1 38123258-e9a9.1 ddfcc5b1-3d32.1,2
+    a7036d6f-1132.1,2 a5d2500f-ce6d.1,2,4 ae81a40a-8738.1 c780566a-44f0.1,2,3,4
+    6e52e871-1a8e.1,2 9eb689ad-577c.1,2 b4e1ae66-7b33.1 9c46904f-df00.8
+    8ebca51b-09a6.9,15,16 75fbecb2-65c7.12 9a1cd4fe-c4a0.1
+    17d30b93-7c57.1,2,3,4,5,6 ed8dbfc5-8430.1,2 55eb7ce0-4e99.1
+    90600607-f53d.1,2,4,5 2ed7cac2-5ac0.1,2 d74b2bd9-e011.1
+  outcome: >-
+    d74b2bd9-e011.1,2,3,4 3ec13b74-815d.1,2,3 9eb689ad-577c.1
+    90600607-f53d.1,2,3
+  open: 6e52e871-1a8e.2 17d30b93-7c57.4 3ec13b74-815d.4
+commits: >-
+  8cf5e00818 the boot note's rule on what portrays or quotes the curator,
+  eececc2eef the task of the rewrite with the sentence, 91fccf8516 the sentence
+  as a rule of the skill, in place of the old one, cd0090d29c the notes that
+  nobody had asked, 8d1410ba2a the walkthrough without the one report,
+  5ac6e5be71 that report, be696d3e2b the four others and the boot note's rule
+  taken out, 90f3a66372 the skill's rule struck, 4634d42f45 `CLAUDE.md` and the
+  skill say that all is public, c6c28be402 the same in the boot note,
+  9706d1ac42 all of it on main
+workers: >-
+  a3f65d19f5e32aebb the report on the way of working, aa0961ea7a66f9817 the
+  filing of the walkthrough, a95d6c4056278c907 the order of the boot, launched
+  again by itself, a1d5f99e985868c46 the change of the skill and of `CLAUDE.md`
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+  WALKTHROUGH.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  15-why-we-work-this-way.md"
+phases: 106, 107
+kind: >-
+  workers and briefs, skills and rules of work, the curator's word lost or
+  bent, brief that misleads

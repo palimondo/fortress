@@ -1,0 +1,55 @@
+# Two studies of the talk, 24 and 25 December 2026
+
+## What the days were (written before the account was opened)
+
+**What brought it up.** On the morning of 24 December the curator was angry about hollow explanations. At 08:39 UTC they pointed at the held items on the coordinator's failures: "We should perform that analysis. Thorough, systematic, design a study of this", explained first and launched after (`223d9ff8`). The coordinator proposed to collect the cases and the good counter-cases, sort them, find causes, replay, and keep only remedies that changed a replay (`07c87ff2`). At 08:41 came the second order: go through the transcript and extract how the curator questions and weighs in process work and post-mortems, as "a model that you could unburden me from these and perform the same tasks before I have to do it myself" (`34a56dea`). The coordinator named it Understudy (`f2236d16`). The curator wanted the 31 held entries cleared (`2c016b6a`), and both studies as parallel workflows, with many jobs on Sonnet (`16e74bff`, `c8c7139d`).
+
+**How the base came before the studies.** The curator objected that scripts for a clean conversation existed already (`3340b106`), then widened this into a workbench of reusable layers, for which both workflows had to wait (`0d8252c0`, `557e683b`). The price went from 18M tokens (`c4baa15c`) to 40M when one reader was measured, mostly the start-up of agents with tools. Readers without tools start at a twentieth of that (`d71e5c47`).
+
+**The pilot,** on five contexts, 13:58 to 14:41 (`062e0e01`, commit `d12010adb7`). Sonnet at medium found 45 of 48 known mistakes, as many as dearer readers. The failures study worked: 89 mistakes, most often a wrong or unchecked fact (20) and a text that the curator can't follow (18). Understudy failed its own test: with its text of eleven questions a worker foresaw 4 of 20 moments, without it 5.
+
+**The drift and its correction.** The curator wanted the reading to leave general building blocks, with the studies built on top (`882b9a2e`). After a compaction the coordinator said that the pilot had tested the wrong thing: guessing the curator's reply, where they had asked that the weighing be done first (`f7a12a5b`). Fable found that the plan had dropped the remedies and had changed the second goal without a word (`508a7769`). The curator saw another drift, that corrections and decisions should rest on the marks (`1e37b442`), and named the pattern: "perfectly aligned answers in the chat", and when built "it falls completely apart" (`ef5c212a`). This became a study of its own, the agreements (`9b01ecdf`). So the one study of failures ended as two. The curator also said that the studies should get their contexts cut by scripts from the marks (`7591be80`), and that their way is a pattern over an episode and not ten kinds of question (`409e5837`). A first search gave nine moves without a fixed order (`745cea2f`).
+
+**The runs.** A trial on 15 to 24 December showed that the annotations carry the studies, and that what was missed was lost by the scripts' cuts (`71287615`). At 01:15 on the 25th the curator ordered: "My way of working … is highest priority case study. Your mistakes last" (`5f13119f`).
+
+- **Way of working,** done 02:34 (`5d015f86`): 4,269 moves. The questions that turned a matter most: what is the cause, what exactly prevents it, did it achieve what it was for. Asking why the coordinator lapsed brings an admission, asking which instruction caused it brings a line to change. Fresh readers who saw only the coordinator's text asked the curator's question in 10 of 110 cases, and objected to 138 of 150 texts that the curator had let pass.
+- **Agreements and mistakes,** done 10:27 (`82556351`): 590 agreements slipped, 246 in the coordinator's own work, 200 before the work, 129 on the way into a brief. A yes to the coordinator's proposal slipped about twice as often as the curator's own words. About 2,600 mistakes, 53 for every 100 messages of the curator's, level since August. Where a missed instruction could be named, it stood in the context about half the time. Giving the reader pieces of the record as well didn't help: again 10 of 110.
+
+**What came of it.** The mistake entries left the held list (commit `7a4a04440f`). Of 62 things that seemed forgotten or wrongly listed, 42 were done and 12 open; mostly "the work got done and the answer never reached you" (`c5c0b8cd`). The conclusion for hooks: no program stands in for the curator, but a check at a certain moment, such as a launch, may work (`82556351`). The curator read the page on their way of asking (`51c28ef4`). Its first use, on the consolidation of the record, turned up three instructions that swell the facts, a removal rule already agreed on 4 December, and that the gain would be 3 %; the coordinator used it only once told to (`7e81fced`, `7818b29a`). The reports stayed on private pages. The programs and their caveats (`STUDY-CUTS.md`) lie only on the branch `wip/study-scripts`, while the READMEs on `main` still say that the whole runs wait for the curator's go.
+
+**Soft spots.** Models did all the reading. Six of the twelve situations are less certain, "forgotten" was a weak judgement, and two readers were stopped by a safety check.
+
+## The account held against the days
+
+I checked the account's numbers against the talk, the pilots, the reports of the workers and the three study reports in the scratch folder. Every figure that I looked up is right.
+
+**What it lacks, the weightiest first**
+
+1. **The best hook check came into use the next morning, and the account ends before that.** It says of the checks for hooks "None was switched on in these days". On 26 December at 08:39 UTC the first of them, the reader at each cut of the context, became the inventory, a hook in the coordinator skill (commit `97a28668dc`, `d9547b25`). `inventory.py` names `cut_check.py` on `wip/hook-design` as its origin. A reader with the like work would take the check for an idea that was left lying, and might build it a second time. One sentence in `outcome` would do.
+2. **The guessing test wasn't the coordinator's alone.** The account says that the coordinator "added a test of its own", and later that this test "had missed the order". But the coordinator had put the test to the curator in the same message as the task (`3489dcb2`), and the curator answered "Yes, that is the task" (`16e74bff`). So a yes had covered it. This is a case of what the agreements study then counted, that a proposal of the coordinator's with a yes on it goes wrong more often. The account has both halves and doesn't join them, and as it stands it reads as if nobody had been asked.
+3. **It names no price and no way of running such studies.** An agent with tools costs 65K tokens before its first word, a session without tools a twentieth of that, which brought the estimate down from 40M (`d71e5c47`). The three full studies cost 123 dollars at list price, and the guard and the single command for each stand in `STUDY-CUTS.md`. Whoever plans another study over the talk asks this first.
+4. **It doesn't say that the files on `main` are out of date.** `failures/README.md`, `understudy/README.md` and their lines in INDEX still say that the whole run waits for the curator's go. The account lists the first of them under `docs` without a warning. `STUDY-CUTS.md`, which says what is firm and what is soft, is not named at all, only its branch.
+5. **The gap in the material is missing.** A safety check stopped two readers, and 19 of the curator's messages are not in the study of how they ask. The curator ordered a retry on another model, and the coordinator refused (`51c28ef4` to `e2e04dd2`). It changes no finding. The talk about it is a matter of its own, so half a sentence is enough here. Six of the twelve situations being less certain belongs beside it.
+
+**What it has that is not of these days' matter.** Nothing that should go. `first_use` runs into the talk on the record, but it is the only trial of the study in real work, and it stops where the next episode begins.
+
+**What it has wrong.** I found no wrong fact. Two sentences mislead: the one on the test (point 2), and the one on the hooks (point 1), which is true for its dates only.
+
+**What it has better than my page**
+
+- **The first use, whole.** I had stopped at the coordinator's own praise of it at 12:54. The account goes on to the curator's "This is very weak" (`5fccf9f0`), the second try through the annotations, and the coordinator's admission that its brief had turned a way of thinking into a checklist (`2164ff1e`). That is the most useful lesson of the episode, and my page gives the opposite impression.
+- **The remedies and the real test that were never run,** and that no good cases were counted, so that there is no rate of failure. I had not seen that the approved design had asked for these.
+- **The second trial with the past at hand:** at 38 texts a piece held the curator's point and the reader passed over it. I had only the bare 10 of 110.
+- **The difference between mistakes with the instruction in hand (54 of 100) and skipped rules (29 of 100),** with what follows from it for a remedy.
+- **The caution on 26 of 77 against 17 of 123,** where I had repeated "twice as often" without it.
+- **The trial of the hook checks with its numbers,** which I had missed.
+
+## The three things
+
+**Would somebody who was there find the days again?** Yes. The two orders, the failed pilot, the turn to building blocks, the agreement that fell apart while it was being discussed, the order of the night and the noon of 25 December are all there, in the right order and with the right causes. They would miss the mood, which was sharp on both mornings, and the quarrel over the safety check.
+
+**What would somebody with the like work do differently because of it?** They would not build a program that guesses the curator or objects to outgoing texts. They would not hand the curator's questions to a worker as a list, and would ask the one that the situation calls for. They would hold an instruction against the draft in place of showing it once more. They would begin with what is still untested, the weighing done beforehand and the replay. But they would not learn that one check is already in use, nor what such a study costs, nor that the READMEs on `main` are stale.
+
+**Grade: 4.** It is true, it tells causes and not only results, and its findings can be used. The five gaps can be mended with some five sentences.
+
+**What in its build brought the gaps about.** The account closes at the end of its dates, and no field asks what became of a result afterwards, so the hook that went live a day later fell out. `docs` is a list of paths without a word on their state, so a stale file looks like a good one. No field asks for the cost or the way of running, though this was a study. And since the course is told from the coordinator's later insight that the test had missed the order, the curator's yes to that test dropped out.
