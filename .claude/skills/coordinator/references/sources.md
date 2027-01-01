@@ -1099,3 +1099,7 @@ The curator, `5d99a077-0a69`, as the coordinator's task quotes it: "if you want 
 - `references/workbench.md`, "The lenses": `batches`, and why it lies in the repository.
 - `references/analysis.md`, "Finding out what happened": the third kind of question, and three calls. Their forms were read in `batches.py` by the skill writer, and not run.
 - `references/batch.md`, "The code and the known gaps": the lens is asked before the planning. "The landing": the batch goes into the lens at the end of step 5, and has no number of its own, since other texts cite the steps by number: the skill writer.
+
+## Word between sessions, 2027-01-01
+
+- `SKILL.md`, "One session decides", and `references/delegating.md`, "Ways to start a worker": both point to `cloud-container`, `references/sessions.md`. `SendMessage`, which `SKILL.md` named, is refused between containers: the coordinator, seen in the transcript, 1 January 2027. Without a question to the curator: his "You should have.", the same morning. His words on the missing section: `cloud-container`, `references/sources.md`, under the same heading.
