@@ -1,0 +1,16 @@
+(* An object's own method of one parameter of type Any, beside an inherited varargs one. The varargs one stands for a method of each number of parameters, so the own one has the parameters of the first of them alone. At two values neither is more specific than the other: the varargs one is by its parameters, and the own one by its receiver (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"; basic/traits.tex, section "Method Declarations"). With the modifier override the own one stands for all of them. *)
+component XXXVarargsMethodBesideOwnAnyRefused
+export Executable
+
+trait R
+  inherited(x: Any, ys: Any...): String = "R"
+  overridden(x: Any, ys: Any...): String = "R"
+end
+object S extends R
+  inherited(x: Any): String = "S"
+  override overridden(x: Any): String = "S"
+end
+
+run(): () = println("refused")
+
+end
