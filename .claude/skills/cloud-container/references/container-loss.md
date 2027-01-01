@@ -33,13 +33,13 @@ Sessions created from `blinded-fable` back up to `transcripts-blinded`. `transcr
 
 ## Reading another session's transcript
 
-In a new container, first fetch the two backup branches, with the first command below. For what the curator, a coordinating session or its workers said and did, run `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. It joins the live transcripts and both branches, and needs no worktree of the backup. It names who wrote each message. `--help` prints every form of the command, also the one for the raw records and what a tool printed. If the script does not give what you need, read the raw files as follows.
+In a new container, first fetch the backup branches, with the first command below. For what the curator, a coordinating session or its workers said and did, run `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. It joins the live transcripts, `transcripts` and `transcripts-blinded`, and needs no worktree of the backup. It names who wrote each message. `--help` prints every form of the command, also the one for the raw records and what a tool printed. It does not read `transcripts-probes`, the probe session's branch. For that one, or if the script does not give what you need, read the raw files as follows.
 
-Any session reads another's from the backup branches, with no switch or clone. `<b>` is `transcripts` or `transcripts-blinded`:
+Any session reads another's from the backup branches, with no switch or clone. `<b>` is `transcripts`, `transcripts-blinded` or `transcripts-probes`:
 
-    git fetch origin transcripts transcripts-blinded
+    git fetch origin transcripts transcripts-blinded transcripts-probes
     git show origin/<b>:projects/-home-user-fortress/<session>.jsonl | head
-    git grep -l 'some string' origin/transcripts origin/transcripts-blinded -- 'projects/*'
+    git grep -l 'some string' origin/transcripts origin/transcripts-blinded origin/transcripts-probes -- 'projects/*'
 
 - A transcript up to 64 MiB is `<session>.jsonl`. A larger one is stored as `<session>.jsonl.parts/NNN.jsonl`, cut at line ends. Join it with `cat <session>.jsonl.parts/*.jsonl`.
 - A record of role `user` is not always the curator's words. It can be a hook's message, a tool result, a task notification, a summary or a worker's report. A record that the harness wraps, such as a hook's message, a task notification or a relayed report, carries a marker where its content starts: `<system-reminder>`, `<task-notification>` or a hook's tag. The curator's own words carry none. Read each hit of your search only among the records that remain.
