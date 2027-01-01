@@ -1,8 +1,7 @@
 arc: >-
   orders and rules when their texts are written anew: each large rewriting lost
   some; another reader with the full old text finds most of them early, and
-  only the curator's own orders show what the old text had lost already, but no
-  batch has run since that became the method
+  only the curator's own orders show what the old text had lost already
 when: 2026-08-22 to 2026-12-31
 made:
   until: 2026-12-31T16:00
@@ -13,9 +12,8 @@ began:
     The coordinator is the session that talks with the curator, and workers do
     the work. In August the rules for this stood mostly in the conversation.
     When the coordinator's context is full, a summary takes its place. On 22
-    August the curator saw that agreed rules were not followed. The coordinator
-    looked at its own summary and said that they had survived. A worker who
-    searched the conversation found four that were gone.
+    August the curator saw that agreed rules were not followed. A worker who
+    searched the conversation found four that the summaries had dropped.
 
     So the rules were written into a file, the protocol. From then on whoever
     wrote that file anew decided which rules went on.
@@ -38,14 +36,14 @@ steps:
     form: rule in a text
     came: >-
       Three hours later a worker on another matter found that the oldest rule
-      was gone: a worker's brief points to earlier research. An audit, rule by
-      rule, found nine more.
+      was gone. An audit, rule by rule, found nine more.
     held: came back
     after: >-
-      The coordinator proposed a clause that demands a check line by line. The
-      curator refused it as too narrow, and refused its withdrawal too: a rule
-      of middle width was wanted. The next wording was never answered, and the
-      protocol did not get it.
+      The coordinator proposed a rule that such a text is checked line by line
+      against the old one. The curator found it too narrow. When the
+      coordinator dropped it, the curator objected again, and wanted a more
+      general rule. The next wording was never answered, and the protocol did
+      not get it.
     episodes: 09-27-keeping-the-record
     from: >-
       3051cf56-2d6c.2,3,4,5 6f04d211-13e1.2 3fcdddec-8bc3.2,3,4 2b00fdfb-0b5d.3
@@ -61,16 +59,17 @@ steps:
     start: from what was known
     done: >-
       In one night of October sixteen writers rewrote the workers' skill. Later
-      each change of a skill got a cold read, and what was flagged was mended.
+      each change of a skill got a cold read.
     form: rule in a text
     came: >-
       In the morning the curator found a sentence that allowed what had been
       refused in September. Only three of sixteen files had been held against
-      the old text. In November each flag brought one more clause. By a
-      report's count the three skills grew by 45 percent in seven weeks.
+      the old text. In November each remark of a cold reader brought one more
+      clause. By a report's count the three skills grew by 45 percent in seven
+      weeks.
     held: came back
     after: >-
-      On 2 December the skill got the sentence that a flag is met by a
+      On 2 December the skill got the sentence that such a remark is met by a
       principle. On the 25th the coordinator opened that part, and a minute
       later ordered clauses.
     episodes: >-
@@ -80,29 +79,29 @@ steps:
     docs: reviews/process-map-2026-12-19.md
   redesign-reviewed-in-the-curators-place:
     when: 2026-10-08 to 2026-12-25
-    what: two orders lost in one redesign, unnoticed for ten weeks and more
+    what: two orders lost in one night, unnoticed for ten weeks and more
     trouble: >-
       In a climb batch several workers make changes side by side, a skeptic
       attacks each, and one full test run, the gate, checks all. Its script was
       redesigned overnight to save tokens.
     before: >-
-      The curator had refused shorter reading lists for the workers in
-      September. The old script forbade them whole test suites.
+      In September the curator had refused shorter reading lists for the
+      workers. The old script forbade them whole test suites.
     start: found out once more
     done: >-
       Only facts about tools were to leave the lists, but the new instruction
-      named no facts at all. The prohibition of whole suites fell out too.
-      Fable reviewed in the curator's place and let both pass.
+      named no facts at all. And the workers' skill now ordered the suites that
+      the script forbade. Fable, who reviewed in the curator's place, let the
+      first pass, and ruled that the skill holds.
     form: rule in a text
     came: >-
-      A worker's list held 8.5 facts before and 1.8 after. By a count of
-      December 160 workers and skeptics had run 3 whole suites before, and 521
-      ran 505 afterwards.
+      A worker's list held 8.5 facts on average before, and 1.8 after. By a
+      count of December 160 workers and skeptics had run 3 whole suites before,
+      and 521 ran 505 afterwards.
     held: came back
     after: >-
-      The curator had got a link that did not name the losses, and brought them
-      out by two questions. The workers had obeyed their texts, so their
-      conduct showed no fault.
+      Nobody told the curator, whose questions brought both out. The workers
+      had obeyed their texts, so their conduct showed no fault.
     episodes: >-
       12-22-whole-suites-in-rungs, 12-25-question-walkthrough,
       10-07-refusal-chain
@@ -123,13 +122,13 @@ steps:
     start: from what was known
     done: >-
       A fresh writer never saw the old skill. Another worker held the draft
-      against all old texts. An entry left its old home only when a search had
-      found its rule in the new one.
+      against all old texts. And each of 65 entries left its old home only when
+      it had been found in the new skill.
     form: one-time work
     came: >-
       All 40 rules of the writer's list were there. Against the full texts
-      seven clauses were gone, and ten had changed their meaning. Nearly all
-      was mended before use.
+      seven clauses were gone, and ten had changed their meaning. Three entries
+      had to wait until something was added.
     held: in part
     after: >-
       Two rules dropped on purpose were missed later. And the method went on
@@ -138,20 +137,21 @@ steps:
       10-10-which-rules-to-write, 10-12-coordinator-skill-written,
       11-06-branch-deletion-fact
     commits: 7b434aae52 the method as it was written down
-  word-for-one-occasion-widened:
+  words-passed-on-as-notes:
     when: 2026-10-13 to 2026-12-28
-    what: words of the curator's about one case became rules
+    what: rules made from short notes of what the curator had said
     trouble: >-
-      The curator had allowed other checks than Fable's for one evening. The
-      coordinator's note left out "tonight", and the new skill made a general
-      rule of it.
+      The coordinator keeps the curator's remarks as lines on a list. In
+      October the curator allowed other checks than Fable's for one evening.
+      The note left out "tonight", and the new skill made a general rule of it.
     before: >-
       The same skill said that the coordinator's own proposals stay marked as
       its own.
     start: found out once more
     done: >-
-      Each time the curator did not recognise the rule, and a worker fetched
-      the words from the talk.
+      Of 22 rules drafted from such notes in November nine came back. Each time
+      the curator did not recognise a rule, a worker fetched the exact words
+      from the talk, and what had set them off.
     form: one-time work
     came: >-
       A word about one run kept the workers' skill from its update after three
@@ -163,58 +163,36 @@ steps:
       Comparing two texts cannot show this once the older one holds the wider
       words.
     episodes: >-
-      10-14-second-plan-review, 11-29-skill-update-cut-off,
-      12-18-prompts-of-the-batch-script, 12-25-push-ban
+      10-14-second-plan-review, 10-30-skill-rule-drafts,
+      11-29-skill-update-cut-off, 12-18-prompts-of-the-batch-script,
+      12-25-push-ban
   comparison-as-a-fixed-step:
     when: 2026-10-21 to 2026-12-24
-    what: one part of the workers' skill, always compared with its old text
+    what: >-
+      one part of the workers' skill, rewritten twice by a workflow that
+      compares
     trouble: >-
       The part had grown by an entry for each change, and nobody in a batch
       read it whole.
     before: An adviser from outside had traced the growth to the instructions.
     start: from what was known
     done: >-
-      A workflow rewrote it twice, and mends it after each landing. One worker
-      in it goes through a table of the old entries and asks of each whether
-      every condition is kept.
+      One worker in the workflow went through a table of the old entries, and
+      asked of each whether every condition was kept. After each landing of a
+      batch it checks only the sentences that changed.
     form: step that runs by itself
     came: >-
       In the two rewritings it found 22 and 18 faults, mostly lost conditions,
-      although in October all 20 test questions had been answered right. Of its
-      29 reports in the folders of landed batches 25 list faults.
+      although in October all 20 test questions had been answered right. Of 29
+      reports after landings 25 list faults. Many are of another kind: a new
+      sentence says more than its source.
     held: in part
     after: >-
-      They were mended before the text was used. In December readers who stood
-      in for workers of one area still found rules that had moved out of their
-      sight.
+      The losses were mended before the text was used. In December readers who
+      stood in for workers of one area still found rules that had moved to a
+      part which these workers never open.
     episodes: 10-21-revival-part-rebuilt, 11-30-orientation-outgrows-budget
     commits: 6d4e58a3b3 the first of these reports, 3cae0b7aca the last
-  rules-drafted-from-notes:
-    when: 2026-10-30 to 2026-12-18
-    what: the way of the curator's remarks into the skills, over one-line notes
-    trouble: >-
-      The coordinator keeps the remarks as lines on a list. The worker who
-      edits the skills was told that these were the curator's words.
-    before: >-
-      The short names of October had failed in the same way. Nobody spoke of
-      it.
-    start: found out once more
-    done: >-
-      Nine of 22 drafts came back. A worker then fetched for each the exact
-      words, and what had set them off.
-    form: habit
-    came: >-
-      Four of the nine were accepted at the next reading, and the rest needed a
-      further round.
-    held: came back
-    after: >-
-      By 16 December twelve of some 25 new rules had reached a skill, since no
-      step took them there. That month wordings made from notes were refused
-      twice. Each time a fresh worker got the exact words, and its wording was
-      accepted.
-    episodes: >-
-      10-30-skill-rule-drafts, 12-08-skill-register, 12-16-test-first-by-rote,
-      12-16-held-list-corrections
   order-copied-from-plan-to-plan:
     when: 2026-11-24 to 2026-12-30
     what: an order that lived only in the plans of the batches
@@ -236,7 +214,7 @@ steps:
     held: came back
     after: >-
       Nobody noticed for five days, since reviews compared the work only with
-      the plan. The order stands in the skill since 28 December.
+      the plan.
     episodes: 12-28-ledger-study, 12-28-what-a-gap-is
     from: f54e276b-81d9.1,4,5
   same-rule-in-skill-and-prompts:
@@ -250,16 +228,17 @@ steps:
     start: found out once more
     done: >-
       The curator ruled that prompts do not repeat the skill. On 22 December
-      the rule on suites was corrected in the skill first, with the sentence
-      that it holds over the brief.
+      the rule on whole suites was corrected in the skill first, with the
+      sentence that it holds over the brief.
     form: rule in a text
     came: >-
       Six skeptics started with the mended skill and a prompt that still asked
-      for suites. None ran one. That evening the prompts were mended too.
+      for suites. None ran one. But the correction had left out work outside a
+      batch, and there two suites were ordered the same night.
     held: in part
     after: >-
-      The copies were reworded and not cut. On 30 December 30 of 70 standing
-      paragraphs still repeated the skill.
+      On 30 December 30 of 70 standing paragraphs of the prompts still repeated
+      the skill.
     episodes: >-
       12-18-prompts-of-the-batch-script, 12-22-whole-suites-in-rungs,
       12-30-prompts-of-the-batch
@@ -296,51 +275,56 @@ steps:
       the draft against it.
     start: from what was known
     done: >-
-      Readers listed what each rule protects. The writers got the lists and
-      never the old rules. Checkers held the draft against the old text and
-      brought back some 45 facts.
+      The writers got lists of what each rule protects, and never the old
+      rules. Checkers held the draft against the old text and brought back some
+      45 facts. The curator let both skills land unread.
     form: rule in a text
     came: >-
-      A page made after the landing showed eight rules lost that nobody had
-      decided to drop. Six had stood in the trial part, which was never
-      compared in its final form. Two had passed the checkers, who had been
-      told that a case which a principle covers is not lost.
+      A page made afterwards showed eight rules lost that nobody had decided to
+      drop. Six had stood in the trial part, which was never compared in its
+      final form. Two had passed the checkers, who had been told that a case
+      which a principle covers is not lost.
     held: in part
     after: >-
-      Three new sentences did harm within two days. And the coordinator's skill
-      went from 139,000 characters to 128,000, and had 145,000 a week later.
-    episodes: 12-24-skills-as-principles, 12-25-privacy-caveat
-    from: d31a0a21-af37.2
+      The coordinator's skill went from 139,000 characters to 128,000, and had
+      145,000 a week later. By then 333 changes of the skills waited for a
+      reading by the curator.
+    episodes: 12-24-skills-as-principles
+    from: 5c26b273-57d3.1 d31a0a21-af37.2 9c3fad30-9822.2
     commits: 91fccf8516 the landing, d431442f39 the state a week later
   lost-rules-put-back:
     when: 2026-12-25 to 2026-12-31
     what: the lost rules back as clauses, and then as sharper principles
     trouble: >-
-      The coordinator ordered them back mostly as clauses, and the curator
-      objected.
+      The coordinator ordered the eight rules back mostly as clauses, and the
+      curator objected.
     before: >-
       The skill already said that a fault is met by a clearer purpose or a cut.
     start: found out once more
     done: >-
-      A fresh writer looked for the principle that should have covered each
-      one. It sharpened that, or struck the addition.
+      A fresh writer sharpened the principle that should have covered each
+      rule, or struck the addition. On 29 December the curator ordered a search
+      for all that had been dropped. A worker set the curator's latest words
+      beside the texts, and the writer listed each struck sentence with what
+      covers it now.
     form: rule in a text
     came: >-
-      The curator kept the new sentences. But four of the eight then stood
-      nowhere, and the curator had heard only that "the rest" was struck.
-    held: in part
+      Four of the eight rules had stood nowhere since the 25th, and the curator
+      had heard only that "the rest" was struck. They came back on the 31st. In
+      seven more places the texts had departed from the curator. By the list
+      three cuts came back.
+    held: nobody looked
     after: >-
-      The order to read the part on the record came back on the 28th. Until
-      then 45 percent of agents opened that part unasked, in place of 61. The
-      four came back on the 31st.
+      No batch has run by these texts, and the curator has not reviewed them.
     episodes: 12-24-skills-as-principles, 12-29-skills-and-the-curators-words
-    from: 47c64684-033d.1,2,3 8a0d8f99-2430.2,3
+    from: 8a0d8f99-2430.2,3 2c9c421a-c3f5.2,3
+    commits: 2db9fdf896 the three cuts
   texts-held-against-the-orders:
     when: 2026-12-25 to 2026-12-28
     what: texts and scripts compared with what the curator had ordered
     trouble: >-
-      The curator described how the coordinator's start runs, and the script
-      did otherwise.
+      The curator described what the coordinator reads when a session starts.
+      The script did otherwise.
     before: >-
       On 2 October settled words of the curator's had come back as open
       questions. Nobody spoke of that now.
@@ -351,64 +335,37 @@ steps:
       tool was built that gives the work to smaller readers.
     form: one-time work, script
     came: >-
-      Both put the same two lost orders first. Fable passed the start as sound,
-      and the copy found the fault in the script. Neither found the ban on
-      pushing, because nobody had asked of each rule who made it. The tool
-      named 5 of 8 known breaks, and its second reader threw out 3 of these.
+      Both put the same two lost orders first. Only the copy of the coordinator
+      opened the script and found its fault. Neither found the ban on pushing,
+      because nobody had asked of each rule who made it. The tool named 5 of 8
+      known losses, and its second reader threw out 3 of these.
     held: held
-    after: The next start ran in the curator's order.
+    after: The next session started in the curator's order.
     episodes: >-
       12-25-orders-lost-from-the-texts, 12-25-push-ban,
       09-29-batch-practice-replaced
     from: 0090f771-3097.2,4 93341bbe-4f38.2,13
-  settled-from-the-curators-words:
-    when: 2026-12-29 to 2026-12-31
-    what: skills and role files settled from the curator's words
-    trouble: >-
-      The curator ordered a search for what the rewriting had dropped, and its
-      return as motivation and process.
-    before: >-
-      A study of 26 December had named the cause, that new texts are not
-      compared with the orders.
-    start: from what was known
-    done: >-
-      A worker set the curator's latest words beside the texts, kind by kind.
-      Each missing order was taken as a case of a principle that stood there.
-      The writer listed each struck sentence with what covers it now.
-    form: rule in a text
-    came: >-
-      In seven places the texts had departed from the curator. By the list
-      three cuts came back. Three fresh readers would have done what was
-      ordered in nearly all moments put to them.
-    held: nobody looked
-    after: >-
-      No batch has run by these texts, and the curator has not reviewed them.
-    episodes: 12-29-skills-and-the-curators-words
-    from: 2c9c421a-c3f5.1,2,3,7
-    commits: 2db9fdf896 the three cuts
 known:
   another-reader-with-the-full-old-text:
     state: works
     what: >-
       Somebody other than the writer holds the final form of each file against
-      its full old text, and asks for lost conditions. This finds most losses,
-      and not all. Each find is weighed by what goes wrong without it. Only one
-      workflow does this today. For all other texts the instruction asks for it
-      only where the curator had approved the old part, and then which one is
-      better. In September the curator refused it as a narrow clause, and on 29
-      December ordered such a search.
+      its full old text, and lists every lost condition. Somebody else decides
+      what a principle covers and what comes back. This finds most losses, and
+      not all. Only one workflow does it today. For all other texts no
+      instruction asks for it. One asks only, for a part that the curator had
+      approved, which of the two texts is better.
     shown: >-
-      It found faults in drafts of October and December that had passed a list
-      or a test, and after 25 of 29 landings. Two rules slipped through on 25
-      December.
+      In four rewritings of October and December it found losses that a list or
+      a test had let through. On 25 December two rules got past it. The curator
+      ordered such a search on the 29th.
     form: step that runs by itself
     today: >-
       explorations/coordinator/tools/orientation/preserve.md "Is each
       condition, exception and path difference kept"
     steps: >-
       coordinator-skill-from-the-full-texts, comparison-as-a-fixed-step,
-      role-texts-moved-then-cut, both-skills-as-principles,
-      settled-from-the-curators-words
+      role-texts-moved-then-cut, both-skills-as-principles
   list-that-is-ticked-off:
     state: does not work
     what: >-
@@ -425,13 +382,25 @@ known:
     steps: >-
       coordinator-skill-from-the-full-texts, role-texts-moved-then-cut,
       both-skills-as-principles
+  old-home-cleared-last:
+    state: works
+    what: >-
+      A rule leaves its old home only when a search has found it in the new
+      one.
+    shown: >-
+      On 13 October three of 65 entries were still incomplete in the new skill,
+      and waited.
+    form: rule in a text
+    today: >-
+      .claude/skills/coordinator/references/record.md "It leaves the entry only
+      when a skill has it."
+    steps: coordinator-skill-from-the-full-texts
   cold-read-as-a-guard:
     state: does not work
     what: >-
       A reader of the new text alone does not see what is gone, and asked for
-      gaps it makes the text grow. It serves clearness, if it stands in the
-      place of the text's real reader. One who read a rule of the coordinator's
-      as a worker brought a fix that missed its point.
+      gaps it makes the text grow. It serves clearness, if it reads in the role
+      of those for whom the text is written.
     shown: >-
       In October no cold reader named a changed rule, and a quarter of one
       part's growth came from such repairs.
@@ -445,25 +414,26 @@ known:
     state: works
     what: >-
       A strong reader who holds texts and scripts against the curator's own
-      messages finds orders that older texts had lost or bent. It has to open
-      the script itself, and to ask of each rule who made it. The tool with
-      smaller readers is no substitute so far: of its 26 finds in the texts of
-      that day 8 held.
+      messages finds orders that older texts had lost or bent. It opens the
+      script itself, and asks of each rule who made it, above all where two
+      texts conflict. The tool with smaller readers is no substitute so far: of
+      its 26 finds in the texts of that day 8 held.
     shown: >-
-      It found two lost orders and the wrong start, and later seven departures
-      on who decides what.
+      Strong readers found two lost orders and the fault in the script, and
+      later seven departures on who decides what.
     form: one-time work
     today: >-
       .claude/skills/coordinator/references/skill-rewrite.md "So a worker
       gathers what must survive from what he ordered on the subject"
-    steps: texts-held-against-the-orders, settled-from-the-curators-words
+    steps: >-
+      texts-held-against-the-orders, lost-rules-put-back,
+      redesign-reviewed-in-the-curators-place
   rewriting-from-the-orders:
     state: nobody looked
     what: >-
       Since 31 December the orders are gathered before a text is rewritten, and
-      the draft is checked by what its reader would do. This question took the
-      place of the comparison with the old text, and was never tried without
-      it.
+      a worker asks whether the draft's reader would do what was ordered. This
+      question replaced the check against a list.
     shown: >-
       No whole skill has been written so, and no batch has run by the settled
       texts.
@@ -472,30 +442,29 @@ known:
       .claude/skills/coordinator/references/skill-rewrite.md "a worker asks of
       the draft whether its reader would do what he ordered, and not whether
       each line is still there"
-    steps: settled-from-the-curators-words
+    steps: lost-rules-put-back
   notes-in-place-of-the-words:
     state: does not work
     what: >-
       A rule written from a note or a summary widens what the curator said, or
-      misses it. The writer now gets the exact words. Whether that alone helps
-      is not shown, since a fresh worker came with them. A hook that reminds of
-      the words fired 116 times without visible effect.
+      misses it. So the writer now gets the exact words. Whether that alone
+      helps is not shown.
     shown: >-
-      Nine of 22 drafts came back, and words for one occasion became rules.
+      Nine of 22 drafts came back. Twice in December a fresh worker got the
+      exact words, and its wording was accepted.
     form: habit
     today: >-
       nowhere, replaced in
       .claude/skills/coordinator/references/skill-rewrite.md by "So the
       writer's task holds his exact words"
-    episodes: 11-16-boot-and-skill-parts
-    steps: rules-drafted-from-notes, word-for-one-occasion-widened
+    episodes: 12-08-skill-register, 12-16-test-first-by-rote
+    steps: words-passed-on-as-notes
   lost-rule-back-as-a-clause:
     state: does not work
     what: >-
-      For a rule of conduct the curator refuses the chain of cases and
-      exemptions, last on 31 December, and wants the principle sharpened that
-      should have covered the case. A lost condition of a fact comes back as it
-      was.
+      A rule of conduct does not come back as a chain of cases and exemptions.
+      The curator refuses that, and wants the principle sharpened that should
+      have covered the case. A lost condition of a fact comes back as it was.
     shown: >-
       The curator had the clauses of 25 December struck. Whether they did harm
       nobody measured.
@@ -509,17 +478,18 @@ known:
   principles-for-what-nobody-foresaw:
     state: nobody looked
     what: >-
-      The curator wants rules with their purpose, which should lead a model
-      also where no rule names the moment. Whether they do so in the work, long
+      A rule with its purpose should lead a model also where no rule names the
+      moment. Whether it does so for the coordinator, in the work and long
       after the reading, nobody has looked.
     shown: >-
-      One blind test of one part, just after the reading, gave a sign: the new
-      text met 57 of 64 statements, the old one 51, and no skill 52. The gain
-      came from three moments.
+      In one blind test, just after the reading, the new text met 57 of 64
+      statements, the old one 51, and no skill 52. For the workers a review of
+      the next batch saw nothing worse and nothing better.
     form: rule in a text
     today: >-
       .claude/skills/coordinator/references/skill-rewrite.md "Such a rule also
       reaches a case that nobody thought of."
+    episodes: 12-24-skills-as-principles
     from: acaf5f91-f828.2
     steps: both-skills-as-principles
   one-home-and-the-skill-first:
@@ -528,10 +498,11 @@ known:
       A rule stands in the skill alone, and the skill says by name that it
       holds over the brief. Then a correction reaches every agent that starts
       later, also in a running batch. A copy in a prompt or a plan keeps the
-      old rule alive, or is lost with the next plan.
+      old rule alive, or is lost with the next plan. Whoever corrects a rule
+      asks where else the same work is done.
     shown: >-
-      The harm of copies is shown twice, and the rank of the skill by six
-      skeptics.
+      Six skeptics had a prompt that asked for whole suites and a skill that
+      forbade them, and all six followed the skill.
     form: rule in a text
     today: >-
       .claude/skills/fortress-repo/SKILL.md "No brief stands above this skill."
@@ -539,18 +510,17 @@ known:
   found-losses-settled-by-name:
     state: works
     what: >-
-      Each found loss is brought back or dropped by its name, and the curator
-      hears in the chat of each that stays out. The page that shows each change
-      does not do this: on 31 December 333 changes waited there, and the
-      curator wrote that too large a volume is usually just accepted.
+      Each found loss is settled by its name, and first from the curator's own
+      words. Only what these leave open goes to the curator. When the
+      coordinator put the four rules in the chat, the curator had no strength
+      to weigh them, and answered that they be settled from those words.
     shown: >-
-      On 13 October each of 65 entries was looked up in the new skill, and for
-      three something was missing and was added. On 31 December four rules came
-      back so. On 25 December it was left out, and these four had vanished.
+      On 25 December four rules vanished unseen. On the 31st they were settled
+      in this way, and all four came back. It was done only this once.
     form: habit
     today: nowhere, no instruction asks for it
-    from: 9c3fad30-9822.2,6 ffec0ad4-8e19.5
-    steps: coordinator-skill-from-the-full-texts, lost-rules-put-back
+    from: 8a0d8f99-2430.3 f8997372-e1c2.2 2492abf6-17f6.1,2
+    steps: lost-rules-put-back
   compare-orders-before-a-launch:
     state: nobody has tried
     what: >-
@@ -559,11 +529,10 @@ known:
       30 December.
     shown: >-
       On past runs a script found all four such changes only when it knew their
-      very words, and else one.
+      very words, and otherwise one.
     episodes: 12-30-prompts-of-the-batch
 silent: >-
   Whether losses get rarer is not shown. What counted as lost in December was
   one worker's judgement. Somebody would have to look up, in the review of the
-  next batch, how many agents open the part on the record unasked, and how many
-  known gaps stay unnamed. Whether a changed prompt needs the curator's yes is
-  still open.
+  next batch, how many known gaps stay unnamed. Whether a changed prompt needs
+  the curator's yes is still open.

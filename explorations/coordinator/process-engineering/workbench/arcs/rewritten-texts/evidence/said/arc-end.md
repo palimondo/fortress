@@ -1,0 +1,5 @@
+The arc is mended and cut, and `arc.py --check` calls it sound. It has some 2,520 words by my count without the titles; the 2,877 seem to include them. Nothing is committed.
+**Changed in what it says:** the comparison with the old text now rests on four rewritings, and the landings count as another kind of check. The question of 31 December replaced the check against a list. Fable ruled for the skill on the suites. Batch 46's review saw no gain for the workers. Lost rules are settled from the curator's own words first.
+**Added:** an old home is cleared last, which today's `record.md` already asks. The gap in the correction of 22 December is back. The curator let both skills land unread.
+**Cut:** the steps on widened words and on drafts from notes are now one, and so are the two on putting lost rules back.
+**Not followed:** "principles" stays at "nobody looked", now only for the coordinator. "Settled by name" keeps "works", and says that it was done once. That no remedy may count on the curator's reading stands only as the 333 unread changes, because as a rule it would be my own conclusion.
