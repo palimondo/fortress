@@ -2120,15 +2120,17 @@ object STypesUtil {
       p.parameters.isEmpty && o.parameters.size == 1 &&
       (o.isInstanceOf[FieldSetterMethod] || (answersVoid(o) && !answersVoid(p)))
     // A varargs declaration stands for one of each number of parameters, so m(x: Any) has the
-    // parameter types of m(xs: Any...) at one value alone, though it takes all that the other takes.
-    def takesMany(d: D) = Signature.of(d._1).exists(_.varargs.isDefined)
+    // parameter types of m(xs: Any...) at one value alone, though it takes all that the other takes,
+    // and m(x: Any, ys: Any...) has those of m(ps: (Any, Any)...) at two values alone. So for a
+    // varargs p, o has a varargs parameter too, after as many others.
+    def before(d: D): Option[Int] = Signature.of(d._1).filter(_.varargs.isDefined).map(_.plain.size)
     // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
           selfAt(o._1) != selfAt(p._1) || !takesAsMany(o._1, p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
-          if ((takesMany(o) || !takesMany(p)) && a.equivalentED(pd, od)) Some(true)
+          if (before(p).forall(n => before(o) == Some(n)) && a.equivalentED(pd, od)) Some(true)
           else if (o._1.mods.isOverride && a.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }

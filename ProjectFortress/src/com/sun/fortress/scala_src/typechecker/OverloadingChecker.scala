@@ -256,9 +256,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * then reads the two at one parameter type (overloading.tex, "Meet Rule"). A parameter of
      * type (), the tuple of no elements, leaves the receiver alone, as a method of no
      * parameters has it. */
-    private def tupleParamSpread(dom: Type, f: JavaFunctional): Type = dom match {
-      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil)
-           if f.parameters.size == 1 && elems.size != 1 =>
+    private def tupleParamSpread(dom: Type, f: JavaFunctional): Type =
+      if (f.parameters.size == 1) spread(dom) else dom
+
+    private def spread(dom: Type): Type = dom match {
+      case STupleType(info, receiver :: STupleType(_, elems, None, Nil) :: Nil, None, Nil) if elems.size != 1 =>
         if (elems.isEmpty) receiver else STupleType(info, receiver :: elems, None, Nil)
       case _ => dom
     }
@@ -1000,16 +1002,23 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // varargs at its own number, a varargs one at each, so the pair is read at
                            // each such number as the expansions have it, beside a varargs declaration
                            // as beside a plain one (overloading.tex, "Applicability for Functionals
-                           // with Varargs and Keyword Parameters"). Each number past one more than
-                           // the most elements that a signature of the set has is read as that one is,
-                           // so the numbers up to it stand for every number.
-                           val past = signatures.map(s => arityOf(s._1)).max + 1
+                           // with Varargs and Keyword Parameters").
+                           // past is one more than the most elements that a signature of the set or the
+                           // one tuple of a varargs declaration (ofOneTuple) has, and the numbers up to
+                           // it stand for every number. No declaration without varargs and no one tuple
+                           // has as many elements, so a declaration takes that many arguments one by one
+                           // or by one type that holds tuples of any size, as Any. One by one, both the
+                           // last argument at past and the one before it go to the varargs parameter, so
+                           // a larger number only repeats the last place of each declaration. Where the
+                           // varargs types of two are tuples, the one tuple of either meets the other at
+                           // its own number of elements, which is below past.
+                           val past = (signatures ++ signatures.flatMap(ofOneTuple(_, isMethod))).map(s => arityOf(s._1)).max + 1
                            for ((v, i) <- signatures.zipWithIndex; p <- signatures.drop(i + 1);
                                 dv = varargsArity(v, isMethod); dp = varargsArity(p, isMethod); if dv > 0 || dp > 0;
                                 n <- (if (dv > 0 && dp > 0) (math.max(dv, dp) - 1 to past).filter(n => n != dv || n != dp)
                                       else if (dv > 0) List(arityOf(p._1)).filter(n => n >= dv - 1 && n != dv)
                                       else List(arityOf(v._1)).filter(n => n >= dp - 1 && n != dp));
-                                va <- readAt(v, dv, n); pa <- readAt(p, dp, n)) {
+                                va <- readAt(v, dv, n, isMethod); pa <- readAt(p, dp, n, isMethod)) {
                              // the one declared lower is the more specific by its receiver, as above
                              lazy val lower = lowerByReceiver(va._1, pa._1, oracle)
                              if (oracle.equiv(va._1, pa._1) && (va._2 == pa._2 || (va._2.isDefined && pa._2.isDefined)) && !lower)
@@ -1035,7 +1044,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
                                 (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
                                 if p._2.isEmpty && takesOneTuple(p, isMethod))
-                             (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
+                             (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _, isMethod)).exists(va => {
                                val before = errors
                                val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
                                if (!validOverloading(f1, s1, thirds, isMethod, oracle))
@@ -1049,18 +1058,21 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // A varargs declaration's expansion to one parameter takes a call's
                            // arguments as one tuple too (ofOneTuple), so it is read beside each other
                            // declaration at each number of arguments but one, which is read above.
-                           // Where the varargs one has the other's parameters at that number, its
-                           // receiver makes it the more specific there, and no call is left to the two.
-                           for (v <- signatures; w <- ofOneTuple(v, isMethod); p <- signatures; if !(p eq v)) {
+                           // A signature that is that expansion is read above beside one without
+                           // varargs too. Where the varargs one has the other's parameters at that
+                           // number, its receiver makes it the more specific there, and no call is left
+                           // to the two.
+                           for (v <- signatures; w <- ofOneTuple(v, isMethod); p <- signatures;
+                                if !(p eq v) && (!(w eq v) || varargsArity(p, isMethod) > 0)) {
                              val single = if (isMethod) 2 else 1
                              val dv = varargsArity(v, isMethod)
                              val dp = varargsArity(p, isMethod)
-                             val others = if (dp > 0) (dp - 1 to past).toList.flatMap(readAt(p, dp, _)) else List(p)
+                             val others = if (dp > 0) (dp - 1 to past).toList.flatMap(readAt(p, dp, _, isMethod)) else List(p)
                              def inPlaceOf(va: ArrowType, pa: ArrowType) = isMethod &&
                                (oracle.lteq(va, pa) || lowerByReceiver(va, pa, oracle)) &&
                                oracle.lteq(withoutSelf(pa, 0), withoutSelf(va, 0))
                              others.filter(pa => { val n = arityOf(pa._1)
-                                                   n != single && !(n >= dv - 1 && readAt(v, dv, n).exists(va => inPlaceOf(va._1, pa._1))) }).exists(pa => {
+                                                   n != single && !(n >= dv - 1 && readAt(v, dv, n, isMethod).exists(va => inPlaceOf(va._1, pa._1))) }).exists(pa => {
                                val before = errors
                                if (oracle.equiv(w._1, pa._1))
                                  duplicateError(name, w._1, w._2, pa._1, pa._2, isMethod)
@@ -1089,20 +1101,20 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * or a varargs one at its signature's d elements, as its signature; a varargs one at another
      * number, as its expansion there, its arrows for the exclusion test and with its declaring
      * receiver (declaredArrows) expanded beside it. */
-    private def readAt(s: (ArrowType,Option[Int],Option[JavaFunctional]), d: Int, n: Int)
+    private def readAt(s: (ArrowType,Option[Int],Option[JavaFunctional]), d: Int, n: Int, isMethod: Boolean)
                       : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
       if (d == 0 || n == d) Some(s)
-      else expandedAt(s._1, d, n).map { a =>
+      else expandedAt(s._1, d, n, isMethod && s._2.isEmpty).map { a =>
         val e = exclusionArrows.get(s._1)
-        if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(a, _))
+        if (e != null) expandedAt(e, d, n, isMethod && s._2.isEmpty).foreach(exclusionArrows.put(a, _))
         val r = declaredArrows.get(s._1)
-        if (r != null) expandedAt(r._1, d, n).foreach(x => declaredArrows.put(a, (x, r._2, r._3)))
+        if (r != null) expandedAt(r._1, d, n, isMethod && s._2.isEmpty).foreach(x => declaredArrows.put(a, (x, r._2, r._3)))
         (a, s._2, s._3)
       }
 
     /* A varargs declaration at its expansion to one parameter, which takes the arguments of a
-     * call as one tuple where that parameter's type holds it; none for a functional method, which
-     * takes self beside the parameter, and none where the signature is that expansion. */
+     * call as one tuple where that parameter's type holds it, the signature itself where it is
+     * that expansion; none for a functional method, which takes self beside the parameter. */
     private def ofOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional]), isMethod: Boolean)
                           : Option[(ArrowType,Option[Int],Option[JavaFunctional])] = {
       val d = varargsArity(s, isMethod)
@@ -1114,7 +1126,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             case _ => List(receiver, t) }, None, Nil))
         case _ => None
       }).map(t => NF.makeArrowType(NU.getSpan(a), t, a.getRange, a.getInfo.getStaticParams))
+      val isThat = (s._1.getDomain, isMethod) match {
+        case (t, false) => d == 1 && Signature.canHoldTuple(t)
+        // a parameter of a tuple type, whose elements stand in its place (tupleParamSpread)
+        case (STupleType(_, es, None, Nil), true) => d == 2 && es.size > 2
+        case _ => false
+      }
       if (d == 0 || s._2.isDefined) None
+      else if (isThat) Some(s)
       else one(s._1).map(a => {
         val e = exclusionArrows.get(s._1)
         if (e != null) one(e).foreach(exclusionArrows.put(a, _))
@@ -1132,7 +1151,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                               : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
       signatures ++ signatures.flatMap(s => {
         val k = varargsArity(s, isMethod)
-        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None }) ++
+        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n, isMethod && s._2.isEmpty).map((_, s._2, s._3)) else None }) ++
       signatures.flatMap(ofOneTuple(_, isMethod)).filter(s => arityOf(s._1) == n)
 
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
@@ -1169,18 +1188,21 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       }
 
     /* A varargs declaration's signature of d elements read at n arguments: its plain parameter
-     * types, then its varargs type n - d + 1 times. None where the signature has not d elements,
-     * as where a dotted method's one tuple parameter is spread (tupleParamSpread). */
-    private def expandedAt(a: ArrowType, d: Int, n: Int): Option[ArrowType] = {
+     * types, then its varargs type n - d + 1 times. Where a dotted method's one parameter has a
+     * tuple type, the signature has its elements (tupleParamSpread), and they are that type; where
+     * n leaves a dotted method one parameter of a tuple type, its elements stand there likewise. */
+    private def expandedAt(a: ArrowType, d: Int, n: Int, dotted: Boolean): Option[ArrowType] = {
       val es = a.getDomain match {
         case STupleType(_, es, None, Nil) if es.size == d => es
         case t if d == 1 => List(t)
+        case STupleType(_, receiver :: es, None, Nil) if d == 2 && dotted => List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(es)))
         case _ => Nil
       }
       if (es.isEmpty) None
-      else Some(NF.makeArrowType(NU.getSpan(a),
-                                 NF.makeTupleTypeOrType(NU.getSpan(a.getDomain), toJavaList(es.init ++ List.fill(n - d + 1)(es.last))),
-                                 a.getRange, a.getInfo.getStaticParams))
+      else {
+        val dom = NF.makeTupleTypeOrType(NU.getSpan(a.getDomain), toJavaList(es.init ++ List.fill(n - d + 1)(es.last)))
+        Some(NF.makeArrowType(NU.getSpan(a), if (dotted) spread(dom) else dom, a.getRange, a.getInfo.getStaticParams))
+      }
     }
 
     /* A functional which takes a single parameter of a parametric type
