@@ -1,0 +1,22 @@
+(* The choice among the overloads of a functional method reads the assumed type of an argument also where self is assumed to have its object's type (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfObjectSelfCompiled
+export Executable
+
+object Word end
+trait Named
+  tag(self, a: Any): String = "any"
+  tag(self, a: Word): String = "word"
+end
+object Leaf extends Named end
+object Own
+  tag(self, a: Any): String = "own any"
+  tag(self, a: Word): String = "own word"
+end
+
+run(): () = do
+    assert(tag(Leaf asif Leaf, Word asif Word) || ", " || tag(Leaf asif Leaf, Word asif Any), "word, any", "inherited from a trait")
+    assert(tag(Own asif Own, Word asif Word) || ", " || tag(Own asif Own, Word asif Any), "own word, own any", "declared by the object")
+    println("PASS")
+  end
+
+end
