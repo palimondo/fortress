@@ -1,0 +1,12 @@
+The arc is in `arc.yaml`: 15 steps, 11 points, about 2,700 words; `--check` calls it sound.
+**Lenses:** the episodes gave the course, and their later findings (`later.yaml`) where trouble came back. The marks (`--became`) gave what was promised and refused. `--file-at` showed October's stronger check going on file in a weaker form. Reports, commits and messages gave the numbers.
+**Followed down:** the protocol, whole suites, October's check, the order copied from plan to plan and the rules put back. This corrected one "held" to "came back" and narrowed one claim.
+**No lens could tell:** whether September's restored clauses were followed until October, or whether the texts of 31 December work, since no batch has run.
+**Left out knowingly (`--unused`, 24):**
+- FACTS, POSITIONS, PLAN or ledger, which belong to `facts`: 10-13 (record store), 10-22, 10-26, 11-03, 11-06, 11-24, 12-01, 12-04, 12-07, 12-11, 12-25 (landing cost).
+- Talk, commits, briefs, boot or testing of skills: 08-21, 08-23, 09-19, 10-04, 10-09, 10-10, 10-11, 10-14, 10-16, 10-28 (both), 10-29, 12-05. From their first lines, I did not open 08-21 and 10-29, nor 10-14 (old skill copy).
+- The page of skill changes (11-03, 12-04) was a step; I cut it for length. 333 changes waited there unread on 31 December.
+**Least trusted:** "principles … works" (one small test, the gain from three moments); "eight rules lost" (one worker's judgement); "held" for the workflow with the comparison built in (nobody looked for losses afterwards).
+
+Its calls, counted by make.py: Read 31, Edit 29, workbench.py 26, workbench.py --file-at 20, episode.py --text 13, marks.py --in 11, marks.py --topic 9, arc.py --check 9, arc.py 8, arc.py --unused 5, Grep 5, workbench.py --trail 4, Write 4, episode.py --on 3, git show 3, arc.py --help 2, episode.py --help 2, episode.py --list 2, episode.py --kind 2, episode.py --sources 2, episode.py 2, marks.py --topics 2, workbench.py --origin 2, workbench.py --report 2, workbench.py --grep 2, episode.py --later 1, workbench.py --help 1, marks.py --help 1, map.py --help 1, map.py --rounds 1, map.py --find 1, git log 1, git grep 1, marks.py --became 1, git ls 1, workbench.py --touched 1.
+Reports named in a command: explorations/coordinator/README.md, explorations/coordinator/orientation-2026-12-06/judgement.md, explorations/coordinator/skill-cold-read-brief.md, explorations/coordinator/skill-writer-brief.md, explorations/protocol.md.
