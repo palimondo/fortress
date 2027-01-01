@@ -1,6 +1,6 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 1,250 words in the fields of text it asks for a cut, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form. --on WORDS [PATH] gives the episodes of a subject, in the order of the days: those whose text holds the words, a pattern such as '\bFACTS\b', each with the fields in which they stand and how often, those that name a commit by which the file PATH changed, and the later finds (later.yaml) that hold the words.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 1,250 words in the fields of text it asks for a cut, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --sources NAME... prints only these: the points of the talk, field by field, the commits, workers, reports and phases. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form. --on WORDS [PATH] gives the episodes of a subject, in the order of the days: those whose text holds the words, a pattern such as '\bFACTS\b', each with the fields in which they stand and how often, those that name a commit by which the file PATH changed, and the later finds (later.yaml) that hold the words.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, signal, subprocess, sys
 import yaml
 WIDTH = 79                                 # the curator reads the files on a phone
 ROOT = '/home/user/fortress'; STORE = '/home/user/fortress-transcripts-blinded/workbench/'
@@ -114,6 +114,7 @@ def on(words, path=None):                  # the episodes of a subject
         if x['fields'] or x['commits'] or x['later']: found.append(x)
     return found
 if __name__ == '__main__':
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)                # | head is no fault
     if sys.argv[1:2] == ['--kind'] and len(sys.argv) == 3:
         for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
             d = read(open(f, encoding='utf-8').read())
@@ -147,6 +148,11 @@ if __name__ == '__main__':
             print('\n\n'.join(['# ' + n, '%s. %s' % (d['when'], d['episode'])] + ['%s: %s' % (k, ' '.join(d[k].split())) for k in ('matter', 'outcome', 'open') if d.get(k)]), end='\n\n\n')
         if old: print('Of the first form, without an outcome (%d): %s' % (len(old), ', '.join(old)), file=sys.stderr)
         sys.exit(bool(old))
+    if sys.argv[1:2] == ['--sources']:
+        for n in sys.argv[2:]:
+            d = read(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes', n + '.yaml'), encoding='utf-8').read())
+            print('\n'.join(['# ' + n] + ['from %s: %s' % x for x in (d.get('from') or {}).items()] + ['%s: %s' % (k, d[k]) for k in ('commits', 'workers', 'docs', 'phases') if d.get(k)]), end='\n\n')
+        sys.exit()
     if sys.argv[1:2] == ['--text']:
         for f in sys.argv[2:]:                 # a path, or the name alone
             if not os.path.exists(f): f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes', f + '.yaml')

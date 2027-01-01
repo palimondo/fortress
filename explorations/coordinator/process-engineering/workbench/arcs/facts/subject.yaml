@@ -1,0 +1,19 @@
+# The subject of the first arc. The words and the file find it on the workbench
+# (episode.py --on, workbench.py --trail, arc.py --stale), and `text` is what
+# every worker on it gets (../make.py). It says what belongs to the subject, and
+# nothing of what the coordinator or the curator believes to have happened to it.
+title: FACTS
+words: \bfacts?\b
+file: explorations/coordinator/FACTS.md
+until: 2026-12-31T16:00
+text: >-
+  **The subject: FACTS.** What the project has established about the language
+  Fortress and about the tree that holds it, and the file in which these facts
+  stand, `explorations/coordinator/FACTS.md`, each with a number such as F-87.
+
+  The whole way of a fact belongs to it, and the file is one station: how
+  something comes to be known, how it is written down, how it is kept, and how
+  it reaches the one who needs it, the coordinator or a worker. The other texts
+  of the record, such as the curator's decisions in POSITIONS, the list of
+  known gaps (the gap ledger) and the index of the reports, belong to it only
+  where the way of a fact leads through them.

@@ -23,6 +23,10 @@ Beside `conversation/`, in `/home/user/fortress-transcripts-blinded/workbench/`.
 
 Kept in the repository, in `../batches/`, and not beside `conversation/`: `batches` (script and readers), what was changed in Fortress, by batch, rung, part, file and method, why, and what came back to it later. `../batches/README.md`.
 
+Kept in the repository too, built on the lenses above, each with a command of its own:
+- `episodes` (readers), in `../accounts/`: one matter of a few days, with the messages on which it rests. `episode.py --on 'WORDS' PATH` gives those of a subject. `../accounts/README.md`.
+- `arcs` (readers), in `../arcs/`: one subject through all the months, with what was tried, whether it held, and what one knows now. Its first arc is being made. `arc.py`, and `../arcs/README.md`.
+
 Worked out at each call: `events` (script), below.
 
 On trial, on this machine alone:

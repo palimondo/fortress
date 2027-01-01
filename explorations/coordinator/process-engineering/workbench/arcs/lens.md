@@ -1,0 +1,13 @@
+<!-- The step in which the arc's writer learns of the control sample (`make.py`): mends the arc, says what the workbench lacked, and writes the report of this way. The curator, on 1 January 2027: "This is about building and improving the flexible context management toolbox to answers these questions." -->
+
+# Mend the arc, and say what the workbench lacked
+
+While you wrote your arc, somebody else answered the same questions from the project's reports, as anybody here would who looks a question up today. Two readers went through the raw trail of the subject and then held both against it, and a third checked claim by claim what both say one knows. All four texts are in your folder now, and your task names them.
+
+**1. Mend the arc,** in `arc.yaml`. It is the thing that stays: it will be asked for months, together with the arcs on other subjects, and the other texts will not. So everything in it goes on resting on the workbench. What the others found and your arc lacks enters it if it is so, if somebody would act differently because of it, and if you can lead it down to an episode, to messages or to commits. Look there yourself: a report's word is the hint and not the ground. Where a check found a point of `known` only said, shown for less, or wrong, the point gets the state that it has earned. Where you and a reader disagree, the sources decide. Bring it back to some 2,500 words, and run `arc.py --check arc.yaml` until it is sound.
+
+**2. What the workbench lacked,** in `lens.md`, a page. For everything that the others found and you had missed: could the workbench have told it? Then name the lens and the command by which you found it now, and why you had passed it over, so that the brief can send the next writer there. Or it could not: then say what is missing, an episode that nobody wrote, a field, a command, a kind of talk that no lens reaches, and what the smallest thing would be that closes the gap. Then the reverse, in a few lines: what the arc has that no report holds, or that one would not have found through INDEX.
+
+**3. The report of this way,** in `report.md`: what the workbench shows on how the project handles this subject, and where its process leaks. The questions are the same as the other worker's, and the form is as his: text in Markdown, some 1,200 words, plain and literal sentences that one understands on hearing them once. Each sentence that says what happened names the step or point of the arc on which it rests, in square brackets. It is written for the curator, and it says what one should do about it only as far as the arc's `known` carries it.
+
+Your last message has six lines at most: what you changed in what the arc says, and where you did not follow a reader, and why.

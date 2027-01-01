@@ -1,13 +1,33 @@
-<!-- The arcs, the lens on top of the episodes: one file for each subject that kept coming back, told through all the months, as the latest input for the last rewrite of the skills before the next climb batch. Talked through with the curator on the evening of 31 December 2026. The first arc, on FACTS, has the curator's go of 1 January 2027 and is made by `make.py`. -->
+<!-- The arcs, a lens of the workbench on top of the episodes: one file of fields for each subject that kept coming back, followed through all the months, and the commands that ask it. What an arc is, how one is asked, how one is made, and the curator's words on it since the evening of 31 December 2026. The first arc is on FACTS, by the curator's go of 1 January 2027; the reports that are made beside it are of this one time. -->
 
 # The arcs
 
 **arc**
-: One subject of our work that kept coming back, followed through all the months across the episodes, in one file. In a television series, a story arc runs across many episodes, and each episode adds a piece to it.
+: One subject of our work that kept coming back, followed through all the months across the episodes. In a television series, a story arc runs across many episodes, and each episode adds a piece to it. The curator chose the name on 1 January 2027 at 00:42 UTC, "Arc it is." (`b6a281a2-174d`), from four that the coordinator had put to him: arc, case history, thread and lesson.
 
-An episode ends with its days. The arcs are built on top of the episodes. An arc is no episode: episodes are what it is made from. The curator chose the name on 1 January 2027 at 00:42 UTC, "Arc it is." (`b6a281a2-174d`), from four that the coordinator had put to him: arc, case history, thread and lesson.
+**An arc is a lens and no report.** The curator, at 01:39 UTC on 1 January 2027 (`fbb31153-8646`), on a plan that would have made one: "keep in mind this is supposed to be a workbench lens: it works from transcript > conversation > lenses (annotations, episodes, other lenses we have built already). It is building on this substrate and leaving behind useful reusable building blocks for others. This is not [an] exercise in report writing. It is about building and improving the flexible context management toolbox to [answer] these questions. We already have been [making] reports and they ended up as dead bits on GitHub (digital equivalent of Paperpile doorstops)." So an arc is data, as an episode is, and a command asks it.
 
-**What an arc tells:** what was tried, how long it held, why the trouble came back, and what was different the time that it held. At its end stands what we know now: what works, what does not, and what nobody has tried. Each sentence names the episodes on which it rests, so that one can go down from a lesson to the episode, and from there to the messages.
+**What an arc holds,** in `SUBJECT/arc.yaml`: how the subject came about; the steps, each with what brought it up, what was known by then, what was done and in which form, what came of it, whether it held, and why; and what we know now: what works, what does not, where nobody looked, what nobody has tried. Every step and every point leads down to its episodes, messages or commits. `write.md` has the fields. Beside it, `SUBJECT/subject.yaml` has the words and the file by which the subject is found.
+
+## How one is asked
+
+`arc.py`, with `A=explorations/coordinator/process-engineering/workbench/arcs/arc.py`:
+
+    python3 $A                       the arcs that there are, and whether something newer has outdated them
+    python3 $A facts                 one whole, to be heard; "facts end": only what we know now; "facts steps": only what was tried
+    python3 $A facts NAME            a step or a point, and what it rests on, down to the messages in a sentence each
+    python3 $A --steps               across all arcs: what was tried, by its form (a rule in a text, a script, a step that runs by itself, a habit, a home of its own,
+                                     one-time work), and how it went. --steps 'rule in a text' 'came back' leaves only those
+    python3 $A --points 'nobody looked'      across all arcs: one state of what we know; without a state, all four
+    python3 $A --of 10-10-boot-note-and-held-list     the arcs, steps and points that an episode, a message, a commit or a report belongs to
+    python3 $A --stale               new and changed episodes, the curator's messages on the subject, and the commits on its file since an arc was made
+    python3 $A --check FILE          writes an arc in its form, and says what is wrong
+
+Two blocks that an arc needs serve every study, and stand where others look for them:
+- **The episodes of a subject:** `accounts/episode.py --on 'WORDS' PATH`, by words, by the commits that changed a file, and by what was found later. `--sources NAME` prints what an episode rests on.
+- **The raw trail of a file:** `workbench.py --trail PATH [FROM [TO]] [--grep 'WORDS']`, how it grew and shrank in git, day by day, and between that the curator's messages that name it.
+
+**A new arc** begins with a folder and its `subject.yaml`, and `make.py go SUBJECT` makes it. When new episodes speak of a subject, `--stale` names them, and the arc gets its new steps from them, by `write.md`. No command does that yet.
 
 **The principle that it is held to:** each lesson is paid for once, and every stretch of work starts from what the last one learned. So at each step the arc asks whether the next one started from what was known, or paid for it again.
 
@@ -32,31 +52,32 @@ An episode ends with its days. The arcs are built on top of the episodes. An arc
 - **Then the systematic review of the whole flow, by both lists:** "Then Systematic review of this list of yours as well as what I mentioned already on my list."
 - **Episodes and arcs are the means, and for each piece there are four questions:** how and why it came about, what it is for, how well it works, and how to improve it. "It seems complex and complicated, but I think that episodes and arcs will help [us] holistically understand how and why these pieces came about, what is their purpose and how well they work and how to improve them."
 
-## How the arc on FACTS is made, by the curator's order
+## How the arc on FACTS is made, and the control sample beside it
 
 The coordinator had proposed one writer with the episodes and the earlier studies together, and two readers (`6dd2ae09-7d60`). The curator, at 01:29 UTC on 1 January 2027 (`c86b0554-8fc5`): "I'd prefer we work first on the workbench from episodes to arc only. Simultaneously and independently from reports on index. Then combine them to see how these methods compare/complement/replace each other. And do synthesis from both for the next step on the critical [path]." And on the question whether it shall start: "Yes. You have a go for these while tokens last and after the reset as well (schedule a notification in case we run out of quota)."
 
-So two arcs are written first, and the trial also tries the two ways against each other. **`make.py go`,** in the background, goes through the steps, and after a stop or the week's limit the same command goes on where it stood. `make.py status` says how far it is. Each step is a headless Opus session, and what it is told stands in files here:
+At 01:46 UTC (`2e8a25a0-6b2c`), when the coordinator called the side of the reports a second arc: "This isn't second arc. This is a control sample using the existing record artifacts: index and reports. The two ways are then feeding our process improvement. You can in the end write reports from both paths and synthesize a final report for process improvement of how we handle facts and where do we plug our process holes. But it leaves behind new workbench lens, live tool."
 
-1. **Two writers at the same time,** who don't know of each other. Both get `write.md` word for word, which says what an arc is and what it has to answer, `facts/subject.md`, which says what belongs to the subject, and `alone.md`. None of these says what the coordinator or the curator believes to have happened to FACTS.
-   - One has all the episodes with their list and `later.yaml` (`facts/sources-episodes.md`).
-   - The other has INDEX and the reports that it names, with the evidence beside each study (`facts/sources-reports.md`). The record itself, such as FACTS, PLAN and the held list, is not among them, and neither is anything of the workbench.
-   - Each works in a folder of its own, with no tool that leaves it. A small model tried it (`make.py trial`): to read, search or write outside of the folder is refused, and no instruction of the project reaches it.
-2. **Two readers,** by `hold.md`. Each first reads the raw trail, how the file grew and shrank in git and the curator's messages on it, and writes down what it shows. Only then do they open both arcs, each in another order: what one has that the other lacks, where they contradict each other and who is right, and whether one could stand in for the other.
-3. **The hardest check goes to the end,** "What we know now", by a worker of its own and `ends.md`, claim by claim: is it shown, or only said? It also looks for what is in force today and stands in neither end.
-4. **One arc of both,** by `join.md`, from a fresh writer to whom every source is open. Three texts come out of it: the arc, how the two ways compare, and what follows for the skills, the role files and the planner's brief, which are next on the way to the batch.
-5. **The first reader holds these three against the trail** (`again.md`), and the writer mends them and cuts them to some 2,500 words for the arc (`mend.md`).
-6. **The curator reads it.** If it is good, the arcs on the other texts of the record are made in the way that has shown itself to be the better one.
+**`make.py go`,** in the background, goes through the steps, and after a stop or the week's limit the same command goes on where it stood. `make.py status` says how far it is. Each step is a headless session, and what it is told stands in files here:
 
-**Where it lands:** `facts/arc.md`, `facts/ways.md` and `facts/next.md` are for the curator. `facts/evidence/` has the two arcs, the readers' pages, the check of the ends, and what each worker said at its end. Each step is committed and pushed when it is done.
+1. **The arc's writer** (`write.md`) works on the workbench: the episodes as the way in, and from there every lens, the conversation, the raw trail and the commits. No report: the commands that it may run are named to it one by one, and everything else outside its folder is refused. `make.py` counts which it used, and names a report that it opened all the same by way of git.
+2. **The control sample** (`control.md`), at the same time: somebody who gets the same questions, and INDEX with the reports that it names and the evidence beside each study, in a folder that no tool leaves. That is the way that the record offers today. The record itself, such as FACTS, PLAN and the held list, is not among them, and neither is anything of the workbench. The answer is a report.
+   - Neither of the two is told of the other, or what the coordinator or the curator believes to have happened to FACTS. A small model tried both folders (`make.py trial`).
+3. **Two readers** (`hold.md`). Each first goes through the raw trail and writes down what it shows. Only then do they open both, each in another order: what one has that the other lacks, who is right where they differ, and for each thing that the arc lacks, whether the workbench could have told it.
+4. **A check, claim by claim, of what both say one knows** (`ends.md`): is it shown, or only said? It also looks for what is in force today and stands in neither.
+5. **The lens learns from the control sample** (`lens.md`). The arc's writer mends the arc, and takes in only what it can lead down to the talk or to git. It says what the workbench lacked and what is worth building, and writes the report of this way.
+6. **The final report** (`final.md`), from a fresh writer: how we handle facts, where it leaks, what plugs each hole and in which form, and how the two ways compare. It feeds the skills, the role files and the planner's brief, which are next on the way to the batch.
+7. **The first reader holds the mended arc and the final report against the trail** (`again.md`), and the two writers mend and cut them (`mend.md`).
 
-**The cost,** an estimate: some 2.5M tokens, 0.6 to 0.7 percent of the curator's week, and some two hours. `test_make.py` tries the runner without a model.
+**Where it lands:** `facts/arc.yaml` stays and is asked. `facts/reports/` has the three reports, `final.md` for the curator, `workbench.md` and `control.md` from the two ways. `facts/evidence/` has the readers' pages, the check, what the workbench lacked, the arc as first written, and what each worker said at its end. Reports and evidence are of this one time: what they find goes into the skills, the arc and the workbench. Each step is committed and pushed when it is done.
+
+**The cost,** an estimate: some 3M tokens, 0.8 percent of the curator's week, and some two and a half hours. `test_make.py` tries the runner without a model, and `test_arc.py` the commands.
 
 ## The reader who finds the subjects
 
 **A step before the arcs, to which the curator agreed: a reader who finds the subjects.** Proposed by the coordinator at 01:13 UTC on 1 January 2027 (`b6a6348d-ff98`); the curator at 01:15, on "That would test the lens and our lists at the same time": "Agreed." (`c9e4f9b7-0ad3`). The curator hoped that the subjects "should come up as arcs unprompted if that workbench lens works well" (`f6f9f11b-7d50`). In the coordinator's plan somebody names the subject first, so nothing would come up that nobody had thought of. So before the arcs, a fresh reader goes through all the episodes in short form, without having seen any of the lists on this page, and names the subjects that keep coming back, each with its episodes. Its result is then held against the lists. What it finds and the lists lack, they missed. What the lists have and it does not find is either missing from the episodes (next section) or never gave any trouble.
 
-It is ready and waits for the last old episodes to be written anew. `subjects.sh`, in the background, starts one headless Opus session at the highest effort but one. It gets `subjects.md`, its brief, and below it all the episodes in short form, the first line, the matter, the outcome and what stood open (`../accounts/episode.py --short`), and no tools, no skills and nothing else of the repository. The short form leaves out the kinds of the episodes, since they are a sorting of ours. The script refuses to start as long as an episode is of the first form; `--size` says which are. The text has some 440,000 characters, so the reader should write some 130,000 tokens. Its answer lands in `evidence/subjects/answer.md`, and the script prints which episodes it does not name. Then somebody holds it against the lists on this page.
+It ran on 1 January 2027 at 01:34 UTC, when the last old episodes were in place, and named 54 subjects (`evidence/subjects/answer.md`; held against our lists in `against-our-lists.md` beside it). `subjects.sh`, in the background, starts one headless Opus session at the highest effort but one. It gets `subjects.md`, its brief, and below it all the episodes in short form, the first line, the matter, the outcome and what stood open (`../accounts/episode.py --short`), and no tools, no skills and nothing else of the repository. The short form leaves out the kinds of the episodes, since they are a sorting of ours. The script refuses to start as long as an episode is of the first form; `--size` says which are. The text has some 440,000 characters, so the reader should write some 130,000 tokens. Its answer lands in `evidence/subjects/answer.md`, and the script prints which episodes it does not name. Then somebody holds it against the lists on this page.
 
 ## Where the pieces came from, and which beginnings no episode tells
 
@@ -76,7 +97,7 @@ The later troubles of all but the small pieces are told, often several times.
 
 **Why these beginnings are missing:** the episodes were cut only from the phases on how we work, 82 of some 110. The phases of plain work are left out on purpose. 10 to 16 September, the APL side quest and the climb towards the compiled microGPT, are such phases, and FACTS, POSITIONS and INDEX were born there.
 
-**What follows for the writer of an arc:** the episodes alone would not tell why FACTS, POSITIONS, INDEX, PLAN and the review queue were made. `record-origins-evidence.md` has these beginnings with his messages: sections 12 to 22, and for `CLAUDE.md`, the backup, the pages and the reports sections 2, 5, 6 and 9. It ends on 11 October. On FACTS, the writer who has the reports finds it through INDEX, and the one who has the episodes is not told that something is missing, so the trial shows whether that one notices. The reader who finds the subjects would meet the large pieces by their troubles, and would not find the small ones.
+**What follows for the writer of an arc:** the episodes alone would not tell why FACTS, POSITIONS, INDEX, PLAN and the review queue were made, but the talk of those days does, and `write.md` says so and sends the writer below the episodes. `record-origins-evidence.md` has these beginnings with his messages: sections 12 to 22, and for `CLAUDE.md`, the backup, the pages and the reports sections 2, 5, 6 and 9. It ends on 11 October. On FACTS, the control sample finds it through INDEX, and the arc's writer has to find the beginning in the talk, so the trial shows whether the workbench leads there. The reader who finds the subjects would meet the large pieces by their troubles, and would not find the small ones.
 
 ## What his list of the flow's texts lacks
 

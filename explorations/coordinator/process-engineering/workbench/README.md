@@ -36,3 +36,4 @@ Each study has a folder here, with its plan, its prompts, the script that counts
 - `DESIGN.md`: the design as built; the fields that the filter keeps, the lenses, the outputs, the steps and their state, and the practices of a study.
 - `STUDIES.md`: what the earlier studies found, by what one asks, and what each needed.
 - `phases/PHASES.md`: every lens that there is and what it answers, and the levels above the messages: `phases/map.py` leads from a phase of the project to its episodes, their messages and what was built.
+- `accounts/`: the episodes, one file for each matter of a few days, and `episode.py`, which finds and prints them. `arcs/`: the arcs, one subject through all the months on top of them, and `arc.py`, which asks them.
