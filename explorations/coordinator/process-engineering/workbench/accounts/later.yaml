@@ -1,7 +1,7 @@
 # What the makers of the episodes found about later days, by episode and day,
 # with its IDs. No episode holds it: an account ends with its days (write.md).
-# It is material for the level above the episodes, which is not built
-# (README.md, "The level above"). Written and checked by episode.py like the
+# It is material for the arcs, the level above the episodes, which is not
+# built (README.md, "The level above"). Written and checked by episode.py like the
 # episodes.
 08-21-rules-lost-to-compactions:
   2026-09-27:
