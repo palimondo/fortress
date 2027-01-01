@@ -1,0 +1,3 @@
+tests=XXXFunctionalMethodAsValueInScope
+typecheck
+typecheck_err_WImatches=(?=.*InScope\\.fss:12:)(?=.*InScope\\.fss:23:)(?=.*InScope\\.fss:26:)(?=.*InScope\\.fss:27:)(?=.*has 4 errors).*
