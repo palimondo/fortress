@@ -18,8 +18,8 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 |---|---|---|
 | 1 | **`takes`,** its rungs in the order of its report. Needs nothing | nothing. What was found here and belongs there stands there in its rung: a functional method as a value, here `5781310914`, `7c03e6639c` and the last reader's `e02a2e1a0e`, `ed07711915`, `68a24dbc74`; an own method beside an inherited varargs one, here `f1cc3f3859`. It ends at `fc448065b9` |
 | 2 | **`members`, the first two rungs,** up to `75384132be` on `wip/members-two-rungs`, which is `12e7179e89` and the repair at an inherited varargs method. By itself it needs nothing. In `Members.replaces` the lines of `f1cc3f3859` stand once `takes` is there | the three conflicts of `07a473a50c`, `1c0bca72ef` with its test in `0c975024fd`, and `b7dea03c64` with `0e8db79d6e` for the object expressions |
-| 3 | **`dispatch`,** its rungs in the order of its report. Its third rung holds the dispatch's half of the last commit now: a dispatch tries a varargs declaration in both ways, and the overloading rules hold for that | the conflicts of `db67089802` and of `56214606ec`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
-| 4 | **the static half of the last commit:** the checker chooses a varargs declaration at each of its expansions, at all values as one tuple too. Needs steps 1 and 3 | of `093f4a2720` what the next table says, with its tests `c569b53bfb`, `1af3c7fa48`; `335ef76a3c`, `9ebc5f54ef`; of `1a3fed9ef9` the calls without a value held at `Any`, `0119f72513`. In one rung, `9ebc5f54ef` above all |
+| 3 | **`dispatch`,** its rungs in the order of its report. Its third rung holds the dispatch's half of the last commit now: a dispatch tries a varargs declaration in both ways, and the overloading rules hold for that. **In one batch with step 4** | the conflicts of `db67089802` and of `56214606ec`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
+| 4 | **the static half of the last commit:** the checker chooses a varargs declaration at each of its expansions, at all values as one tuple too. Needs steps 1 and 3, and lands with step 3 | of `093f4a2720` what the next table says, with its tests `c569b53bfb`, `1af3c7fa48`; `335ef76a3c`, `9ebc5f54ef`; of `1a3fed9ef9` the calls without a value held at `Any`, `0119f72513`. In one rung, `9ebc5f54ef` above all |
 | 5 | **`members`' third rung,** a member's own `where` clause, with its reader's commits, up to `d442eb38e3`. Needs steps 2, 3 and 4 | the conflicts of `d83a00d355` and `fcc32bcaa5`; `9a3ad1e352`, `8b549f6073`, `8525138d31`; `137e9fd50d`, `da5ad14ad1`; an overload under a clause that ran where its clause fails, `f16c0bd3ff`, `7e3db34342`, `78191dc19b`; the type assumption, `7432011232`, `0f888abb36`; `6255c4652c`, `417dc979cb`; `5116803e72`, `43e619acff`, `10a70ec5ec`. In one rung too |
 | any | a call at a pair of an overloaded name, a fault older than the probes | `50f252b36f`, `308b5c1e3b` |
 
@@ -32,13 +32,18 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `03159e570f`, `9525c11ad9` | an operator's varargs method beside one of two parameters | step 3, as `04a6350857`, `bf7cec834e` |
 | `f4c598055c`, in `OverloadingChecker` and `Members` | the overloading rules at a tuple of more values than a declaration has parameters | step 3, as `5f2e50f1e8`, `cb3bc68f8c`. Its line in `STypesUtil` goes into `Members` |
 | none | the descriptor of an `Any` within a parameter type; an own functional method beside an inherited one that takes a pair | step 3, as `b11eba22c5`, `fb11173340`; of `26164a0db9`, `7859bf8b46` the test alone, since step 1 refuses the set already |
+| `d211b25fe4`, `a6996e94e9`, `58b88bbbfd` | the check at one pair for a method that takes pairs beside one of type `Any`; the return type of an own varargs method in an inherited one's place | step 3, in this branch's text. The first is a fault of `probe/dispatch` too, and is not mended there. The second arises only where `Members` is there |
 | `3ebf4cb17e`, `f1cc3f3859` | an own method without a varargs parameter does not stand for an inherited varargs one | each branch has it in the form of its code: step 1 `bfae482670`, `1a92433ff5`; step 2 `96beb8c27f`, `75384132be`; `dispatch` `5e0a65c4b6`, which falls away after step 1 |
 | `093f4a2720`, in `DeclarationChoice`, `STypesUtil.asOneArgument`, `CodeGen`, `TreeCheck`, `MethodInstantiater`, `RTHelpers` and `Misc`; `0119f72513`; `335ef76a3c`, `9ebc5f54ef` | the choice at a call, and the cast at a tuple type in the run time | step 4 |
 | `37d1ebb46c` of `takes` turned back, a part of `093f4a2720` in `OverloadingOracle.meetingInstances` and `Declared` | R-1048's pairs are accepted | step 4 |
 
 **`9ebc5f54ef` never lands after `093f4a2720`'s static half, but with it.** Without it a call that the checker reads as one tuple keeps the tuple where the values turn out to fit one by one, and a program that was refused before runs with the wrong number of values (`READER-ORDER.md`, 1).
 
-**Where steps 3 and 4 come in one batch, the texts of this branch stand as they are.** Where step 3 comes alone, its overloading check has to be written on `takes`' `Declared`, as it stands here, but with R-1048's pairs still refused. Nobody has built that middle state. On `dispatch` alone the same check stands on other signatures.
+**Steps 3 and 4 go in one batch, with the texts of this branch. `probe/dispatch` does not land by itself.** Its overloading check has the fault that `a6996e94e9` mends here: an own `m(x: Any)` beside an inherited `m(ps: (Any, String)...)` is accepted, and one pair on one object then runs two bodies, without a word. The repair does not merge there, and nobody has written it there. Its check stands on other signatures than `takes`' `Declared`, too, so step 3 alone would be a state that nobody has built.
+
+**One thing is worse than on `main`, known, and not mended, by the coordinator's decision:** a dotted `m[\T\](x: Object, ys: T...)` beside `m(a: Any, b: String, c: ZZ32)` (`programs/check/B5.fss`). On `main` it dies with a `VerifyError`, and here one of the two runs, without a word, though neither is the more specific. The check should refuse the set. The cause is older than the probes, `Formula.reduceOnce`, and the same set without varargs runs so on `main` too. `record.md` has the draft row.
+
+**On `takes` and on `members` alone, so after the steps 1 and 2, `programs/check/A1.fss` stops the compiler:** a `ClassCastException` in `ClassPlan.joined` (run on `fc448065b9` and on `probe/members`, `7e0a37b0a2`). An own `m(x: Any, ys: ZZ32...): Shape` stands there in the place of an inherited `m(x: Any): Circle`. `main` refuses it with a message on the return type. There the checker of both branches accepts it. `58b88bbbfd` ends that, in the batch of the steps 3 and 4. It was not written on the two branches, by the coordinator's decision: the program does not compile on `main` either, and only the message is worse. The valid set beside it, with one return type, stops `main` with the same exception, and runs here.
 
 **`members`' third rung is no rung before `dispatch`.** The checker then accepts programs that it refused before, and the code generator without the other steps runs some of them wrong, without a word, where `main` refuses them (`../members/READER-WHERE.md`, its verdict). It needs the arms of `dispatch`, which test a condition, and from here the class plan that keeps the inherited member (`8b549f6073`) and compares two members where the clauses of both hold (`da5ad14ad1`).
 
@@ -93,6 +98,8 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `716a7e2b8c` | the last reader, `b84c53152b`: three repairs and seven draft rows (`READER-LAST.md`). No conflict. It holds the three commits on values that `takes` has too |
 | `56214606ec` | `probe/dispatch` again, `0f0f52bb92`: it has the dispatch's half of the last commit now. Ten conflicts between two forms of one text, below |
 | `f4c598055c`, `05394ce04f` | `probe/dispatch` again, `fb11173340` and `7859bf8b46`: the overloading rules where a tuple holds more values than a declaration has parameters. Five conflicts, below. The first of the two changes code |
+| `335694d77f` | `probe/dispatch` again, `8a55c25418`: its texts |
+| `dfaef3614f` | the reader of the overloading check, `f7e281407f`: two repairs (`READER-CHECK.md`). No conflict. **The last commit of code** |
 
 The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show.
 
@@ -247,6 +254,47 @@ Every class that `build.xml`'s misc track holds, once, on `db31aa5669`: 94 class
 | `RunTimeAloneJUTest` | `dispatch`, `dc77d19c1b` | `43058de2ff` |
 
 Not among them: the classes that run the suites, and `TopLevelEnvGenJUTest` and `tools/AstJUTest`, which `build.xml` leaves out of every track.
+
+## The run of everything
+
+**On `dfaef3614f`, the last commit of code,** once, on 1 January 2027, with nothing else on the machine. No code changed after it. For each suite I compared what ran with the names and keys of its files, so none dropped out.
+
+| what | files | tests | failed |
+|---|---|---|---|
+| `compiler_tests/` | 1404 `.test`, 618 of them `XXX` | 2247 | 0 |
+| `one_library_tests/` | 425 `.test`, 35 of them `XXX` | 1014 | 0 |
+| the unit test classes of `build.xml`'s misc track | 94 | 691 | 0 |
+| walk's `tests/`, `ant testSystem` | 1216 programs, 199 of them `XXX`, and one script | 1217 | 0 |
+| the three quick checks of microGPT under walk | 3 | 21 checks | 0 |
+| the same, compiled against the one library | 3 | 21 checks | 0 |
+| `library_tests/` | 19 `.test` | 69 | 0 |
+| `other_compiler_tests/` | 13 `.test` | 105 | 0 |
+| `parser_tests/` | 43 `.test`, 41 of them `XXX` | 43 | 0 |
+| `SpecDataJUTest`, `ant testSpecData` | | 130 | 0 |
+| `SyntaxAbstractionJUTestAll` | | 17 | 0 |
+
+**Two unit test classes are red, here and on `d1bbbfa4ca`.** `build.xml` leaves both out of every track:
+
+| class | here | on `d1bbbfa4ca` |
+|---|---|---|
+| `TopLevelEnvGenJUTest` | 10 of 10, `FileNotFoundException` | 10 of 10 |
+| `tools/AstJUTest`, which writes each program as text and parses it again | 1418 of 1426 | 1396 of 1404 |
+
+In `AstJUTest` the same files fail on both, and beside them the programs of `tests/` that the branch adds or renames.
+
+**The class files of both libraries against `d1bbbfa4ca`.** Each one that differs is byte for byte the one of `probe/dispatch` or of `probe/members`, whose reports give the reasons ("The class files" in each). I compared with the builds in their trees:
+
+| | prelude | one library |
+|---|---|---|
+| entries of the jars, and classes among them | 606, 492 | 3566, 2374 |
+| as on `d1bbbfa4ca` | 576 | 3240 |
+| as `dispatch` has it | 12 changed, 18 new | 294 changed, 26 new, 4 gone |
+| as `members` has it | 0 | 3 changed: `FortressLibrary$QQ$DefaultTraitMethods`, `List$AnyList$DefaultTraitMethods`, and the closure of `List` at the lines 126, 21 to 46 |
+| changed by both | 0 | 3: the closures of `RangeInternals` at the lines 1401, 1587 and 1609 |
+
+So `takes`, the static half of the last commit and the last reader's repairs change no class of either library.
+
+**Not run:** the demos, the nightly tests, `BlasJxTest`, the interpreter's suite on the compiled path, and nothing for time.
 
 ## What was run on the way
 

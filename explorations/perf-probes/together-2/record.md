@@ -24,6 +24,8 @@ R-1634 ends with `takes` (step 1), R-1507 and R-1310 with the third rung of `dis
 - **R-1308** ends with the third rung of `dispatch` for a declaration that takes the values one by one. For one that lies between the two ways of a varargs declaration it needs `93cc09a6fc` (`one_library_tests/OneLibraryVarargsBetweenImported`).
 - **R-818:** one assumed argument beside one that is not, where only a whole tuple of a varargs declaration takes the two, is refused as the row says (`AsifTuple2.fss`).
 
+- **R-1203,** a note: the checker does not hold the functions of a block against the overloading rules, and accepts two that tie (`check/Lp.fss`; `basic/functions.tex`, "Local Function Declarations"). The code generator refuses each block with two functions of one name, so this shows when the row ends.
+
 ## Drafts of the three branches that are not to be opened
 
 | draft of | why |
@@ -37,6 +39,8 @@ R-1634 ends with `takes` (step 1), R-1507 and R-1310 with the third rung of `dis
 | `members`, `XXXWhereBoundMemberOrderCompiled` | passes since `da5ad14ad1` |
 | `members`, the two on a clause that the scope leaves open | end with the type assumption (`../members/ASIF.md`) |
 | `dispatch`, `XXXFunctionalMethodTypeConditionCompiled` | passes, promoted in `f0392f159f` |
+| `dispatch`, a type parameter at two places | the reader's draft below takes its place, with the cause |
+| `dispatch`, `InheritedGenericAtTwoTypeVariables.fss` and `ImportedGenericAtTwoValues.fss` | both run here. The second program of the first, an own generic varargs method beside the inherited one, belongs to the draft on `order/Go.fss` below |
 
 `ASIF.md` drafts three rows for what stays refused at an assumption. Its second, a call at an assumed receiver that a declaration can take with its arguments together, has one more test: `one_library_tests/XXXOneLibraryAsIfVarargsMethod`.
 
@@ -57,6 +61,13 @@ From the last reader (`READER-LAST.md`). The first three are wrong values withou
 - compiled, a reference handed to a function that is overloaded at `Any` and at an arrow type runs the one at `Any`: `p(kindOf)`. Walk runs the one at the arrow type | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `reader-last/FvOver.fss`, line 1, `reader-last/FnOver.fss` | siblings: none found.
 - the compiled checker refuses references to generic functions inside a tuple argument: `one((ident, 3))` for `one(p: (ZZ32 -> ZZ32, ZZ32))`. Walk runs it | implementation gap (checker) | the same | `reader-last/FvPair.fss` | siblings: none found.
 
+From the reader of the overloading check (`READER-CHECK.md`). Each is so on `main` too, but for one program of the first, `check/B5.fss`, which dies there with a `VerifyError`:
+
+- the checker accepts two declarations that share calls and have no order, where a type parameter stands at two places, or at the values of `T...`, and the other declaration has types there that exclude each other: `p[\T\](x: Object, y: T, z: T)` beside `p(a: Any, b: String, c: ZZ32)`, both applicable to `("s", "t", 3)`, the first at `T = Any`. Compiled, one of the two runs without a word; walk refuses most of these sets at load. `Formula.reduceOnce` keeps the meet of the types that a variable does not exclude, and the meet of two that exclude each other is Bottom, which nothing meets | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule", "Declarations with Static Parameters" | `check/TypeParameterTwoPlacesThree.fss`, `check/B1.fss`, `check/B3.fss`, `check/B5.fss`; to be accepted after a repair too: `check/TypeParameterAtTwoPlacesMeet.fss` | siblings: none found. This takes the place of `dispatch`'s draft, whose program is `TypeParameterAtTwoPlaces.fss`.
+- the checker refuses a valid set in which a varargs declaration's expansion one by one ties with another declaration and its whole tuple decides the calls: an own `m(x: (Any, (Any, String)), ys: Any...)` beside an inherited `m(x: Any, y: (Any, String))` | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | `check/Ti.fss` | siblings: none found.
+- the checker refuses a function beside two functional methods of which one is the meet: `f(x: Object, y: String)` beside `f(self, y: Object)` and `f(self, y: String)`. Walk runs it | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | `check/B2.fss` | siblings: R-545, R-1446. `OverloadingChecker.meetRule` looks for a third declaration only where both have `self` at the same place.
+- the checker refuses `override` on an own varargs method in the place of a generic inherited one of one parameter, and on `p(x: Any, ys: Any...)` in the place of `p(x: Any)`, 'has the modifier override and does not override any inherited declaration' | implementation gap (checker) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | `check/Ov.fss` | siblings: R-1725, `dispatch`'s draft on `OverrideOfSameHeader.fss`.
+
 Found in putting the branches together:
 
 - on both paths a map display whose one entry has a pair as its key and a pair as its value is read as two entries: `{ a \|-> b }` for `a` and `b` of the type `(String, ZZ32)`, at `opr {\|->[\K, V\] xs: (K, V)... }` | implementation gap (checker, walk) | `basic/expressions/aggregate.tex`, "Map Expressions" | `MapTwoPairs.fss` | siblings: R-1331, R-1723.
@@ -70,6 +81,7 @@ Found in putting the branches together:
 - **F-640:** the limit R-1827 goes (`MethodInstantiater.visitTypeInsn`).
 - **F-641:** the limit R-1723 stands for walk. The compiled checker reads a varargs declaration's expansion to one parameter as taking a tuple.
 - **New:** "**A call that gives a varargs declaration all its values as one tuple says so in the tree.** Its argument is a tuple expression with one element, the tuple (`STypesUtil.asOneArgument`). `DeclarationChoice` chooses it. The code generator hands over the elements of a tuple expression. It asks at the run whether the values fit one by one, where their types leave that open (`CodeGen.evalVarargs`), since that expansion is the more specific one."
+- **F-572:** what `dispatch`'s `record.md` says of it holds, with the names of this branch: `Declared.at`, `Declared.ofOneTuple`, `declarationsAt`. Tests to add beside its own: `one_library_tests/XXXOneLibraryVarargsPairBesideOwnAny`, `XXXOneLibraryVarargsOwnReturnType`.
 - **New:** "**A dispatch method asks a varargs declaration twice,** once for the values one by one and once for all of them as one tuple, each at its own place in the order (`OverloadSet.ArmCalls`, `OverloadingOracle.beforeTogether`). Whether one declaration can stand for another is a different question and asks both ways (`OverloadingOracle.replaces`)."
 - **New:** "**A varargs declaration stands for one of each number of parameters, also where a type replaces an inherited method.** An own `m(x: Any)` takes all that an inherited `m(x: Any, ys: Any...)` takes, but has the parameters of its first expansion alone. So without `override` the two are refused by the overloading rules, on both paths."
 
