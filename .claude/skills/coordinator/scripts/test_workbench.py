@@ -283,6 +283,16 @@ def main():
         check('   with the curator\'s message that names it between the commits of its day, and the small ones counted', [re.sub(r'^  \d\d:\d\d ([0-9a-f]{10} )?', '', x) for x in told.split('\n')[3:] if x],
               ['2021-01-01', '+907, 0 anew: begun (as Good.md)', '  = 907 characters, 1 entries', '2021-01-02', '§ curator %s Good morning.' % uid(1)[:13], '+1, 901 anew: all of it anew (as Good.md)',
                '  = 914 characters, 2 entries; smaller commits, not shown: 1', '2021-01-03', '  = 914 characters, 2 entries; smaller commits, not shown: 1', '2021-01-04', '-902, 0 anew: cut', '  = 12 characters, 2 entries'])
+        for day, holds in (('2021-01-05T09:00:00', '- F-1 **one** x.java:5\n- F-2 two\n- F-3 three\n'), ('2021-01-05T10:00:00', '- F-1 **one** x.java:55\n- F-2 two\n- F-3 three\n'),
+                           ('2021-01-06T09:00:00', '# Head\n- F-1 **one** x.java:55, more\n- F-3 thre\n- F-4 y.java:7\n  and y.java:8\n')):
+            with open(trail.ROOT + '/Morning.md', 'w') as f:
+                f.write(holds)
+            for x in (['add', '-A'], ['-c', 'user.name=x', '-c', 'user.email=x', 'commit', '-q', '-m', 'numbers']):
+                subprocess.run(['git', '-C', trail.ROOT, *x], capture_output=True, env=dict(os.environ, GIT_COMMITTER_DATE=day + 'Z', GIT_AUTHOR_DATE=day + 'Z'))
+        check('   the entries of a day by their numbers, held against the day before, also where the span begins with it', trail.trail(w, 'Morning.md', '2021-01-06', '2021-01-06', base=base).split('\n')[-2],
+              '  = 78 characters, 3 entries; 1 new +30; 1 longer +6; 1 shorter -1; 1 gone -10; smaller commits, not shown: 1')
+        check('   and the lines that hold a pattern, day by day', trail.counted(w, 'Morning.md', r'java:\d', '2021-01-04', '2021-01-06').split('\n')[2:],
+              ['2021-01-04      0 of 2, 12 characters', '2021-01-05      1 of 3, 46 characters', '2021-01-06      3 of 3, 78 characters', ''])
         trail.ROOT = kept
 
         # ---- a lens: put, joined, stale, removed

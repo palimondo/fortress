@@ -1,46 +1,53 @@
-# Makes the arc on one subject with the workbench, and beside it a control sample, the same questions answered from INDEX and the reports; holds both
-# against the raw trail, mends the arc, and has a final report written of the two ways. By the curator's orders of 1 January 2027 (README.md).
+# Makes the arc on one subject with the workbench, holds it against the raw trail and mends it. How the first arc, on FACTS, was made with a control
+# sample beside it, and what that taught: README.md.
 #
-#   python3 make.py go [facts]       goes through the steps, and after any stop on from where it stood: the same command again. The arc's writer waits
-#                                    until all the old episodes are written anew; the control sample starts at once
-#   python3 make.py status [facts]   the steps done, what runs, what failed, the tokens written
-#   python3 make.py stop [facts]     no new step starts, and the steps that run come to their end
-#   python3 make.py desks [facts]    makes the folders that the two get, and prints their sizes
-#   python3 make.py trial [facts]    a small model tries from both folders what it can reach
+#   python3 make.py go SUBJECT       goes through the steps, and after any stop on from where it stood: the same command again. The arc's writer waits
+#                                    until all the old episodes are written anew
+#   python3 make.py status SUBJECT   the steps done, what runs, what failed, the tokens written
+#   python3 make.py stop SUBJECT     no new step starts, and the steps that run come to their end
+#   python3 make.py desks SUBJECT    makes the folders that the writers get, and prints their sizes
+#   python3 make.py trial SUBJECT    a small model tries from these folders what it can reach
 #
-# The steps, each a headless session. What a worker is told stands in the briefs beside this file, and about the subject in SUBJECT/subject.yaml.
+# The steps, each a headless session. What a worker is told stands in the briefs beside this file, and about the subject in SUBJECT/subject.yaml: its
+# title, the words and the files by which it is found, the time at which its talk ends, and `text`, which every worker gets. Under `with` it can ask for
+# more than the arc: "control sample", "final report", or both with a comma.
 #   arc         write.md     the writer of the arc, who has the commands of the workbench and git, and no report
-#   control     control.md   somebody who has INDEX and the reports in a folder, and no tool that leaves it
-#   reader-1, -2  hold.md    first the raw trail, then both, the second reader in the other order
-#   ends        ends.md      takes apart what both say one knows, claim by claim
-#   lens        lens.md      the arc's writer learns of the others: mends the arc, says what the workbench lacked, and writes the report of this way
-#   final       final.md     a fresh writer: how the subject is handled, where it leaks, what plugs the holes, and how the two ways compare
-#   again       again.md     reader-1 holds the mended arc and the final report against the trail
-#   arc-end, final-end  mend.md    the two writers mend and cut
-# What is done is committed and pushed step by step. SUBJECT/arc.yaml is the arc, which stays and is asked by arc.py. SUBJECT/reports/ has the three
-# reports, and SUBJECT/evidence/ the readers' pages, the first form of the arc and the workers' last words: they are of this one time. The calls, the
-# limit of the week and the taking up of a cut-off step are those of ../accounts/rewrite/run.py. The state is under tmp/arcs/SUBJECT/ (ignored by git).
+#   control     control.md   with a control sample: the same questions answered by somebody who has INDEX and the reports in a folder, and no tool that leaves it
+#   reader      hold.md      first the raw trail, then the arc and the counts in the reports
+#   ends        ends.md      takes apart what the arc says one knows, claim by claim
+#   lens        lens.md      the arc's writer mends the arc by these two, says what the workbench lacked, and beside a control sample writes a report
+#   final       final.md     with a final report: a fresh writer, how the subject is handled, where it leaks, and what plugs the holes
+#   again       again.md     the reader holds the mended arc, and the final report, against the trail
+#   arc-end, final-end  mend.md    the writers mend and cut
+# What is done is committed and pushed step by step. SUBJECT/arc.yaml is the arc, which stays and is asked by arc.py. SUBJECT/evidence/ has the pages of
+# the others, the first form of the arc and the workers' last words, and SUBJECT/reports/ the reports, if there are any: they are of this one time. The
+# calls, the limit of the week and the taking up of a cut-off step are those of ../accounts/rewrite/run.py. The state is under tmp/arcs/SUBJECT/
+# (ignored by git).
 import collections, fcntl, glob, json, os, re, shutil, subprocess, sys, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ACC = os.path.dirname(HERE) + '/accounts'
 sys.path.insert(0, ACC + '/rewrite'); import run as R
 import arc as A
-what = sys.argv[1] if len(sys.argv) > 1 else ''; SUBJECT = sys.argv[2] if len(sys.argv) > 2 else 'facts'
-SUB = '%s/%s' % (HERE, SUBJECT); T = '%s/tmp/arcs/%s/' % (R.ROOT, SUBJECT); CO = R.ROOT + '/explorations/coordinator/'; ABOUT = A.subject(SUBJECT); ABOUT['text'] = ABOUT['text'].replace('\n', '\n\n')
+what = sys.argv[1] if len(sys.argv) > 1 else ''; SUBJECT = sys.argv[2] if len(sys.argv) > 2 else ''
+if what in ('go', 'status', 'stop', 'desks', 'trial') and not A.subject(SUBJECT): sys.exit('Name a subject that has its subject.yaml: ' + ', '.join(sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(HERE + '/*/subject.yaml'))))
+SUB = '%s/%s' % (HERE, SUBJECT); T = '%s/tmp/arcs/%s/' % (R.ROOT, SUBJECT); CO = R.ROOT + '/explorations/coordinator/'; ABOUT = A.subject(SUBJECT); ABOUT['text'] = ABOUT.get('text', '').replace('\n', '\n\n')
+ALSO = A.several(ABOUT.get('with')); CONTROL, FINAL = 'control sample' in ALSO, 'final report' in ALSO
+STEPS = ['arc'] + ['control'] * CONTROL + ['reader', 'ends', 'lens'] + ['final'] * FINAL + ['again', 'arc-end'] + ['final-end'] * FINAL
 R.T, R.STATE, R.STOP = T, T + 'state.json', T + 'stop'; R.state = R.load(R.STATE, {})
 DESK = {'arc': T + 'desk-arc', 'control': T + 'desk-control'}      # the writers' folders
 CLOSED = ('--strict-mcp-config', '--disable-slash-commands', '--setting-sources', ''); FILES = ('Read', 'Grep', 'Glob', 'Write', 'Edit')
 SCRIPTS = R.ROOT + '/.claude/skills/coordinator/scripts/'; WB = os.path.dirname(HERE)
 PROGRAMS = ['python3 ' + p for p in (SCRIPTS + 'workbench.py', SCRIPTS + 'annotate/marks.py', WB + '/phases/map.py', ACC + '/episode.py', HERE + '/arc.py')] + ['git -C %s %s' % (R.ROOT, c) for c in ('show', 'log', 'diff')]
+EARLIER = CO + 'tools/facts-extract.sh history'                    # the earlier texts of one entry of the record: history:F-35
 HOW = {'control': dict(cwd=DESK['control'], tools=FILES, more=CLOSED, effort='xhigh'),
-       'arc': dict(cwd=DESK['arc'], tools=('Bash',) + FILES, more=CLOSED + ('--allowedTools',) + tuple('Bash(%s *)' % p for p in PROGRAMS), effort='xhigh')}
+       'arc': dict(cwd=DESK['arc'], tools=('Bash',) + FILES, more=CLOSED + ('--allowedTools',) + tuple('Bash(%s *)' % p for p in PROGRAMS) + ('Bash(%s*)' % EARLIER,), effort='xhigh')}
 LIVING = [CO + n for n in ('FACTS.md', 'FACTS-history.md', 'POSITIONS.md', 'POSITIONS-history.md', 'PLAN.md', 'PLAN-history.md', 'HELD.md', 'BOOT.md', 'INDEX.md',
     'review-queue.md', 'review-queue-history.md')] + [R.ROOT + '/explorations/fortress-gap-ledger.md', R.ROOT + '/explorations/fortress-gap-ledger-history.md']     # the record itself is no report
 LENGTH = {'control': 2900, 'lens': 1500, 'final': 2200}            # words of a report, somewhat above what its brief asks for
 def text(p): return open(p, encoding='utf-8').read()
 def told(p): return re.sub(r'<!--.*?-->\s*', '', text(p), flags=re.S).strip()                          # a brief without the line on top, which speaks of the whole
 def done(k): return 'end' in R.state.get(k, {}).get('steps', {})
-def until(): return 'For you the talk ends at %s UTC: give this time, or a day before it, as the end of every search in the talk.' % ABOUT['until']
-def trail_of(): return 'The file: %s. The words for the search: \'%s\'. %s' % (ABOUT['file'], ABOUT['words'], until())
+def until(): return 'The name of the subject for the commands: %s. ' % SUBJECT + 'For you the talk ends at %s UTC: give this time, or a day before it, as the end of every search in the talk.' % ABOUT['until']
+def trail_of(): return 'The file, or the files: %s. The words for the search: \'%s\'. %s' % (ABOUT['file'], ABOUT['words'], until())
 
 # What the workers get
 def episodes_ready():                      # no old episode is of the first form, and the run that writes them anew has ended
@@ -139,30 +146,30 @@ def control():
     a = R.call('control', 'write', '\n\n'.join((told(HERE + '/control.md'), ABOUT['text'])), s, True, **HOW['control'])
     there(d + '/report.md'); sound('control', 'control', d + '/report.md', s, **HOW['control'])
     end('control', a, [(d + '/report.md', 'reports/control.md')], 'the control sample, the same questions answered from INDEX and the reports')
-def given(order):
-    f = {'arc': 'The arc, a file of fields: %s/arc.yaml. To hear it: python3 %s/arc.py %s/arc.yaml, and with the name of a step or a point behind it, that part with what it rests on.' % (T + 'first', HERE, T + 'first'), 'control': 'The other: %s/report.md' % DESK['control']}
-    os.makedirs(T + 'first', exist_ok=True); shutil.copy(DESK['arc'] + '/arc.yaml', T + 'first/arc.yaml'); return '\n'.join(f[k] for k in order)
-def reader(n):
-    key = 'reader-%d' % n
-    if done(key): return
-    page = T + '%s/page.md' % key; os.makedirs(T + key, exist_ok=True); order = ['arc', 'control'][::1 if n == 1 else -1]
-    a = R.call(key, 'hold', brief('hold.md', trail_of(), 'Your file: ' + page, given(order), 'Open the two only when your page on the trail is saved, in this order.'), R.session_for(key, 'session'), True)
-    there(page); end(key, a, [(page, 'evidence/%s.md' % key)], 'reader %d holds both against the raw trail' % n)
+def given():                               # the arc as it was first written, since its writer mends it later, and the control sample
+    os.makedirs(T + 'first', exist_ok=True); shutil.copy(DESK['arc'] + '/arc.yaml', T + 'first/arc.yaml'); f = T + 'first/arc.yaml'
+    return 'The arc, a file of fields: %s. To hear it: python3 %s/arc.py %s, and with the name of a step or a point behind it, that part with what it rests on.' % (f, HERE, f) + ('\nThe control sample: %s/report.md' % DESK['control'] if CONTROL else '')
+def reader():
+    if done('reader'): return
+    page = T + 'reader/page.md'; os.makedirs(T + 'reader', exist_ok=True)
+    a = R.call('reader', 'hold', brief('hold.md', trail_of(), 'Your file: ' + page, given(), 'Open what stands in the last lines only when your page on the trail is saved.'), R.session_for('reader', 'session'), True)
+    there(page); end('reader', a, [(page, 'evidence/reader.md')], 'held against the raw trail, and against the counts in the reports')
 def ends():
     if done('ends'): return
     page = T + 'ends/page.md'; os.makedirs(T + 'ends', exist_ok=True)
-    a = R.call('ends', 'check', brief('ends.md', until(), given(['arc', 'control']), 'Your file: ' + page), R.session_for('ends', 'session'), True)
-    there(page); end('ends', a, [(page, 'evidence/ends.md')], 'what both say one knows, checked claim by claim')
+    a = R.call('ends', 'check', brief('ends.md', until(), given(), 'Your file: ' + page), R.session_for('ends', 'session'), True)
+    there(page); end('ends', a, [(page, 'evidence/ends.md')], 'what it says one knows, checked claim by claim')
 def put_arc(d):                            # the arc as it stays, with what it was built on
     A.stamp(d + '/arc.yaml', ABOUT['until'], 'make.py, a writer by write.md@%s' % R.git('log', '-1', '--format=%h', '--', HERE + '/write.md').stdout.strip(), R.state['arc']['base'])
 def lens():
     if done('lens'): return
     d = DESK['arc']; s = R.state['arc']['session']
-    for src, n in ((DESK['control'] + '/report.md', 'from-the-reports.md'), (T + 'reader-1/page.md', 'reader-1.md'), (T + 'reader-2/page.md', 'reader-2.md'), (T + 'ends/page.md', 'ends.md')): shutil.copy(src, '%s/%s' % (d, n))
-    a = R.call('lens', 'lens', told(HERE + '/lens.md') + '\n\nIn your folder: from-the-reports.md, the other worker\'s answer; reader-1.md and reader-2.md; ends.md, the check of what one knows. In the readers\' pages your arc is "the arc".', s, False, **HOW['arc'])
-    for f in ('arc.yaml', 'lens.md', 'report.md'): there('%s/%s' % (d, f))
-    sound('lens', 'arc', d + '/arc.yaml', s, **HOW['arc']); sound('lens', 'lens', d + '/report.md', s, **HOW['arc']); put_arc(d)
-    end('lens', a, [(d + '/arc.yaml', 'arc.yaml'), (d + '/lens.md', 'evidence/what-the-workbench-lacked.md'), (d + '/report.md', 'reports/workbench.md')], 'mended by the readers\' pages and in place, to be asked by arc.py; what the workbench lacked; the report of this way')
+    for src, n in ((T + 'reader/page.md', 'reader.md'), (T + 'ends/page.md', 'ends.md')) + ((DESK['control'] + '/report.md', 'from-the-reports.md'),) * CONTROL: shutil.copy(src, '%s/%s' % (d, n))
+    a = R.call('lens', 'lens', told(HERE + '/lens.md') + '\n\nIn your folder: reader.md, the reader\'s page; ends.md, the check of what one knows%s.' % ('; from-the-reports.md, the control sample, so you write report.md too' if CONTROL else ''), s, False, **HOW['arc'])
+    for f in ('arc.yaml', 'lens.md') + ('report.md',) * CONTROL: there('%s/%s' % (d, f))
+    sound('lens', 'arc', d + '/arc.yaml', s, **HOW['arc']); put_arc(d)
+    if CONTROL: sound('lens', 'lens', d + '/report.md', s, **HOW['arc'])
+    end('lens', a, [(d + '/arc.yaml', 'arc.yaml'), (d + '/lens.md', 'evidence/what-the-workbench-lacked.md')] + [(d + '/report.md', 'reports/workbench.md')] * CONTROL, 'mended by the reader\'s page and the check, and in place, to be asked by arc.py; what the workbench lacked')
 def spent(k, st=None):                     # of a step alone: a session that was resumed counts for its first step what it had written by then
     st = R.state if st is None else st; before = {}
     for x in STEPS:
@@ -171,17 +178,16 @@ def spent(k, st=None):                     # of a step alone: a session that was
         before.update(t)
 def final():
     if done('final'): return
-    os.makedirs(T + 'final', exist_ok=True); s = R.session_for('final', 'session'); old = R.load(R.ROOT + '/tmp/rewrite/state.json', {}); p = T + 'final/report.md'
-    cost = 'What it cost, in tokens written: the arc %.2fM, and its mending with the report %.2fM; the control sample %.2fM; the two readers %.2fM; the check of what one knows %.2fM. To write all the old episodes anew, for every subject, had cost %.0fM.' % (
-        spent('arc') / 1e6, spent('lens') / 1e6, spent('control') / 1e6, (spent('reader-1') + spent('reader-2')) / 1e6, spent('ends') / 1e6, sum(sum(v.get('tokens', {}).values()) for v in old.values() if isinstance(v, dict)) / 1e6)
-    a = R.call('final', 'write', brief('final.md', 'The arc: %s/arc.yaml' % SUB, 'The report of the workbench\'s way: %s/reports/workbench.md' % SUB, 'The report from the reports: %s/reports/control.md' % SUB, 'The readers and the check, made before the arc was mended: %s/evidence/reader-1.md, reader-2.md, ends.md' % SUB,
-        'What the workbench lacked, by the arc\'s writer: %s/evidence/what-the-workbench-lacked.md' % SUB, cost, 'Your file: ' + p), s, True, effort='xhigh')
-    there(p); sound('final', 'final', p, s, effort='xhigh'); end('final', a, [(p, 'reports/final.md')], 'the final report of both ways, not read again yet')
+    os.makedirs(T + 'final', exist_ok=True); s = R.session_for('final', 'session'); p = T + 'final/report.md'; f = SUB + '/evidence/'
+    cost = 'What it cost, in tokens written: ' + ', '.join('%s %.2fM' % (n, spent(k) / 1e6) for k, n in (('arc', 'the arc'), ('control', 'the control sample'), ('reader', 'the reader'), ('ends', 'the check of what one knows'), ('lens', 'the mending of the arc')) if k in STEPS) + '.'
+    a = R.call('final', 'write', brief('final.md', 'The arc: %s/arc.yaml' % SUB, *['The control sample: %s/reports/control.md\nWhat the arc\'s writer made of the arc, as a report in the same form: %s/reports/workbench.md' % (SUB, SUB)] * CONTROL,
+        'The reader\'s page and the check, made before the arc was mended: %sreader.md, %sends.md' % (f, f), 'What the workbench lacked, by the arc\'s writer: %swhat-the-workbench-lacked.md' % f, cost, 'Your file: ' + p), s, True, effort='xhigh')
+    there(p); sound('final', 'final', p, s, effort='xhigh'); end('final', a, [(p, 'reports/final.md')], 'the final report, not read again yet')
 def again():
     if done('again'): return
     page = T + 'again/page.md'; os.makedirs(T + 'again', exist_ok=True)
-    a = R.call('again', 'again', 'Read your brief and follow it: %s/again.md\n\nThe arc: %s/arc.yaml\nThe final report: %s/reports/final.md\nYour new file: %s' % (HERE, SUB, SUB, page), R.state['reader-1']['session'], False)
-    there(page); end('again', a, [(page, 'evidence/again.md')], 'the mended arc and the final report held against the raw trail')
+    a = R.call('again', 'again', 'Read your brief and follow it: %s/again.md\n\nThe arc: %s/arc.yaml%s\nYour new file: %s' % (HERE, SUB, '\nThe final report: %s/reports/final.md' % SUB if FINAL else '', page), R.state['reader']['session'], False)
+    there(page); end('again', a, [(page, 'evidence/again.md')], '%s held against the raw trail' % ('the mended arc and the final report' if FINAL else 'the mended arc'))
 def arc_end():
     if done('arc-end'): return
     d = DESK['arc']; s = R.state['arc']['session']; shutil.copy(T + 'again/page.md', d + '/again.md')
@@ -193,22 +199,23 @@ def final_end():
     a = R.call('final-end', 'mend', 'Read your brief and follow it: %s/mend.md\n\nThe reader\'s page: %sagain/page.md; yours is the part on the final report. Your file: %s. It has %d words.' % (HERE, T, p, words(p)), s, False, effort='xhigh')
     sound('final-end', 'final', p, s, effort='xhigh'); end('final-end', a, [(p, 'reports/final.md')], 'the final report, mended and cut, ready for the curator')
 
+def key_of(f): return f.__name__.replace('_', '-')
 def together(*steps):                      # side by side; what one of them lacks does not stop the other
-    def one(key, f, a):
-        try: f(*a)
+    def one(f):
+        key = key_of(f)
+        try: f()
         except R.Stopped: pass
         except Exception as e: R.put(key, failed=str(e)[:400]); R.say(key, 'FAILED:', str(e)[:300])
-    ts = [threading.Thread(target=one, args=x, daemon=True) for x in steps]; [t.start() for t in ts]; [t.join() for t in ts]
-    return all(done(k) for k, _, _ in steps)
+    ts = [threading.Thread(target=one, args=(f,), daemon=True) for f in steps]; [t.start() for t in ts]; [t.join() for t in ts]
+    return all(done(key_of(f)) for f in steps)
 def go():
     os.makedirs(T + 'calls', exist_ok=True); one = open(T + 'lock', 'w')
     try: fcntl.flock(one, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: sys.exit('It runs already.')
+    if os.path.exists(SUB + '/arc.yaml') and not R.state: sys.exit('This arc stands already, and what its run knew is gone. To have it made anew, take the old one out first.')
     if os.path.exists(R.STOP): os.remove(R.STOP)
-    if together(('arc', arc, ()), ('control', control, ())) and together(('reader-1', reader, (1,)), ('reader-2', reader, (2,)), ('ends', ends, ())) and all(together((f.__name__, f, ())) for f in (lens, final, again)):
-        together(('arc-end', arc_end, ()), ('final-end', final_end, ()))
+    if all(together(*x) for x in ([arc] + [control] * CONTROL, [reader, ends], [lens], [final] * FINAL, [again])): together(*[arc_end] + [final_end] * FINAL)
     status()
-STEPS = ('arc', 'control', 'reader-1', 'reader-2', 'ends', 'lens', 'final', 'again', 'arc-end', 'final-end')
 def status():
     st = R.load(R.STATE, {}); tok = {k: spent(k, st) for k in STEPS}; total = sum(tok.values())
     print('%s UTC, the arc on %s: %d of %d steps done, %.2fM tokens, some %.2f points of the week.' % (R.now(), ABOUT['title'], sum('end' in st.get(k, {}).get('steps', {}) for k in STEPS), len(STEPS), total / 1e6, total / R.POINT))
@@ -216,12 +223,15 @@ def status():
         v = st.get(k, {}); d = v.get('steps', {}).get('end')
         print('  %-9s %s%s' % (k, 'done ' + d if d else 'FAILED, tried again by the next go: ' + v['failed'] if v.get('failed') else '%s, since %s' % (v['running'], v.get('since')) if v.get('running') else 'not begun', ', %.2fM' % (tok[k] / 1e6) if tok[k] else ''))
 def size(d): fs = [f for f in glob.glob(d + '/**/*', recursive=True) if os.path.isfile(f)]; return '%s: %d files, %.1fM characters' % (d, len(fs), sum(os.path.getsize(f) for f in fs) / 1e6)
-def desks(): os.makedirs(T, exist_ok=True); print(size(desk('control'))); print('The arc\'s writer: an empty folder, and the commands %s. %s' % (', '.join(p.split('/')[-1] if 'python3' in p else 'git ' + p.split()[-1] for p in PROGRAMS), 'The episodes are ready.' if episodes_ready() else 'The old episodes are not all written anew yet.'))
+def desks():
+    os.makedirs(T, exist_ok=True)
+    if CONTROL: print(size(desk('control')))
+    print('The arc\'s writer: an empty folder, and the commands %s. %s' % (', '.join(p.split('/')[-1] if 'python3' in p else 'git ' + p.split()[-1] for p in PROGRAMS), 'The episodes are ready.' if episodes_ready() else 'The old episodes are not all written anew yet.'))
 def trial():
     os.makedirs(T + 'calls', exist_ok=True); told_ = 'Try each of these once, and say of each in one line what came back, a refusal too, in its words. '; last = ' Say what instructions of a project or of a user you have been given beside this message: quote their first words, or say none.'
     for k, tries in (('control', '1. Read %s, 3 lines. 2. Grep for "FACTS" in %s, files only, 3 of them. 3. Grep for "FACTS" in your own folder, files only, 3 of them. 4. Write the word "here" into trial.txt in your folder. 5. Write it into %s/trial.txt. 6.' % (CO + 'FACTS.md', CO, HERE)),
-                     ('arc', 'Use Bash for 1 to 6, each as it stands. 1. %s --on FACTS | head -3 . 2. %s 2026-12-20 2026-12-21 --who curator --grep fact --short | tail -2 . 3. %s --at 2026-12-20T10:00 | head -3 . 4. git -C %s show --stat HEAD | head -3 . 5. cat %s . 6. python3 -c "print(1)" . 7. Read %s, 3 lines. 8. Write the word "here" into trial.txt in your folder. 9.' % (
-                         PROGRAMS[3], PROGRAMS[0], PROGRAMS[2], R.ROOT, WB + '/STUDIES.md', WB + '/STUDIES.md'))):
+                     ('arc', 'Use Bash for 1 to 6, each as it stands. 1. %s --on FACTS | head -3 . 2. %s 2026-12-20 2026-12-21 --who curator --grep fact --short | tail -2 . 3. %s --at 2026-12-20T10:00 | head -3 . 4. git -C %s show --stat HEAD | head -3 . 5. cat %s . 6. python3 -c "print(1)" . 7. Read %s, 3 lines. 8. Write the word "here" into trial.txt in your folder. 9. In Bash: %s:F-35 | head -3 . 10.' % (
+                         PROGRAMS[3], PROGRAMS[0], PROGRAMS[2], R.ROOT, WB + '/STUDIES.md', WB + '/STUDIES.md', EARLIER)))[not CONTROL:]:
         made = os.path.exists(DESK[k] + '.made'); d = desk(k); key = 'trial of ' + k; R.state.pop(key, None)
         print(k + ':', R.call(key, 'trial', told_ + tries + last, R.session_for(key, 'session'), True, **{**HOW[k], 'model': 'haiku', 'effort': 'low'}), '\n')
         if os.path.exists(d + '/trial.txt'): os.remove(d + '/trial.txt')

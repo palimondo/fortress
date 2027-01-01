@@ -7,8 +7,11 @@
 #   arc.py --steps [WORD...]          across all arcs: what was tried, by its form and whether it held. Each WORD leaves only the steps that have it:
 #                                     a form, how it went, or how the step started, in quotes: --steps 'rule in a text' 'came back'
 #   arc.py --points [STATE]           across all arcs: what we know, or only one state of it, such as 'nobody looked', which also gives the steps after which nobody looked
-#   arc.py --of WHAT...               the arcs, steps and points that an episode, a message (ID, with its point or without), a commit or a report belongs to
-#   arc.py --stale [facts]            what has come since an arc was made: new and changed episodes, his messages on the subject, the file's commits
+#   arc.py --of WHAT...               the arcs, steps and points that an episode, a message (ID, with its point or without), a commit or a report belongs to.
+#                                     With the path of a skill, a role's file, a tool or a hook: the remedies that stand there today, and what came of them
+#   arc.py --stale [facts]            what has come since an arc was made: new and changed episodes, his messages on the subject, the file's commits,
+#                                     and the remedies that no longer stand where the arc says
+#   arc.py --unused facts [FILE]      the episodes whose first line or matter speaks of the subject, and which the arc, or a FILE of this form, does not name
 #   arc.py --check [FILE...]          writes each file anew in the one form, every line under 80 characters, and says what is wrong; exits 1 on any. Without FILE: all arcs
 #   arc.py --stamp FILE UNTIL BY      says in the file what it was built on: the talk up to UNTIL, the episodes as main has them now, and by whom
 import glob, os, re, signal, subprocess, sys
@@ -20,7 +23,7 @@ HELD = ['held', 'came back', 'in part', 'nobody looked']
 STARTS = ['from what was known', 'found out once more', 'nothing was known', 'not told']
 STATES = ['works', 'does not work', 'nobody looked', 'nobody has tried']
 BELOW = ('episodes', 'from', 'commits', 'docs')          # the fields that lead down
-STEP = ('when', 'what', 'trouble', 'before', 'start', 'done', 'form', 'came', 'held', 'after'); POINT = ('state', 'what', 'shown', 'form', 'steps')
+STEP = ('when', 'what', 'trouble', 'before', 'start', 'done', 'form', 'came', 'held', 'after'); POINT = ('state', 'what', 'shown', 'form', 'today', 'steps')
 NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$'); EPISODE = re.compile(r'\b\d\d-\d\d-[a-z0-9]+(?:-[a-z0-9]+)*'); DAYS = re.compile(r'^\d{4}-\d\d-\d\d(?: to \d{4}-\d\d-\d\d)?$')
 LENGTH = 2900                                            # words that are heard; write.md asks for some 2,500
 
@@ -33,7 +36,17 @@ def every(): return {os.path.basename(os.path.dirname(p)): E.read(open(p, encodi
 def subject(name): p = '%s/%s/subject.yaml' % (HERE, name); return E.read(open(p, encoding='utf-8').read()) if os.path.exists(p) else {}
 def several(v): return [x.strip() for x in str(v or '').split(',') if x.strip()]
 def parts(d): return [('began', d.get('began') or {})] + list((d.get('steps') or {}).items()) + list((d.get('known') or {}).items())
-def spoken(d): return [d.get('arc', '')] + [str(v) for n, x in parts(d) for k, v in x.items() if k not in BELOW + ('form', 'held', 'start', 'state', 'steps', 'when')] + [d.get('silent', '')]
+def spoken(d): return [d.get('arc', '')] + [str(v) for n, x in parts(d) for k, v in x.items() if k not in BELOW + ('form', 'today', 'held', 'start', 'state', 'steps', 'when')] + [d.get('silent', '')]
+PLACE = re.compile(r'((?:\.?[\w-]+/)+[\w.-]*\w)(?:\s+"([^"]+)")?')                 # where a remedy stands today: PATH "its words there"
+def places(x): return PLACE.findall(one(x.get('today', '')))
+def gone(d):                                             # the remedies that don't stand, or stand no longer, where the arc says
+    out = []
+    for n, x in d['known'].items():
+        for p, w in places(x):
+            f = '%s/%s' % (ROOT, p)
+            if not os.path.exists(f): out.append('%s: no such file: %s' % (n, p))
+            elif w and (os.path.isdir(f) or one(w) not in one(open(f, encoding='utf-8').read())): out.append('%s: these words do not stand in %s: "%s"' % (n, p, w))
+    return out
 def words(d): return sum(len(x.split()) for x in spoken(d))
 def one(s): return ' '.join(str(s).split())
 
@@ -58,6 +71,8 @@ def faults(d):
         if point:
             bad += [at + 'no such step: ' + s for s in several(x.get('steps')) if s not in d['steps']]
             if x.get('state') in STATES[:2] and not x.get('shown'): bad.append(at + 'what shows it is missing (shown)')
+            if x.get('form') and not x.get('today'): bad.append(at + 'it is a remedy (form), so it says where that stands today: PATH "its words there", or "nowhere"')
+            if x.get('today') and not places(x) and not x['today'].startswith('nowhere'): bad.append(at + 'today has the path of a file from the top of the repository, with the words that stand there in quotes, or begins with "nowhere"')
         if not any(x.get(k) for k in BELOW) and not (point and x.get('steps')): bad.append(at + 'leads down to nothing: episodes, from, commits or docs')
         elif not any(x.get(k) for k in BELOW[:3]) and not (point and x.get('steps')): bad.append(at + 'rests on reports alone. Name the episode, the messages or the commits on which they rest')
         bad += [at + 'no such episode: ' + e for e in re.split(r'[,\s]+', x.get('episodes', '')) if e and not os.path.exists('%s/episodes/%s.yaml' % (ACC, e))]
@@ -101,7 +116,7 @@ def below(x, d):                                         # what a part rests on,
     found, _ = told(x.get('from', ''))
     for i in x.get('from', '').split():
         m, _, ps = i.partition('.'); out += ['Message %s: %s' % (m + ('.' + p if p else ''), one(found.get(m, {}).get(p) or 'workbench.py %s prints it' % m)) for p in (ps.split(',') if ps else [''])]
-    return '\n'.join(out + ['%s: %s' % (a, one(x[k])) for a, k in (('Commits', 'commits'), ('Reports', 'docs')) if x.get(k)])
+    return '\n'.join(out + ['%s: %s' % (a, one(x[k])) for a, k in (('Commits', 'commits'), ('Reports', 'docs'), ('Today', 'today')) if x.get(k)])
 def line_of(e): p = '%s/episodes/%s.yaml' % (ACC, e); return one(E.read(open(p, encoding='utf-8').read())['episode']) if os.path.exists(p) else 'gone'
 def told(ids):                                           # the sentence that a reader wrote on each point (the lens glosses)
     import json
@@ -125,7 +140,7 @@ def points(asked):
     if asked and asked not in STATES: sys.exit('no such state: %s. There are: %s' % (asked, ', '.join(STATES)))
     out = []
     for s in [asked] if asked else STATES:
-        l = ['  %s %s: %s' % (a, n, one(x['what'])) for a, d in every().items() for n, x in d['known'].items() if x.get('state') == s]
+        l = ['  %s %s: %s%s' % (a, n, one(x['what']), ' (Today: %s)' % (', '.join(p for p, _ in places(x)) or one(x['today'])) if x.get('today') else '') for a, d in every().items() for n, x in d['known'].items() if x.get('state') == s]
         if s == 'nobody looked': l += ['  %s %s, a step: %s' % (a, n, one(x['what'])) for a, d in every().items() for n, x in d['steps'].items() if x.get('held') == s and not any(n in several(y.get('steps')) and y.get('state') == s for y in d['known'].values())]
         if l: out += ['%s: %d' % (s, len(l))] + l
     return out or ['none']
@@ -141,7 +156,7 @@ def belongs(what):                                       # directly, or through 
     for a, d in every().items():
         for n, x in parts(d):
             named = EPISODE.findall(x.get('episodes', ''))
-            direct = what in named or m and hits(x.get('from', '')) or not m and re.fullmatch(r'[0-9a-f]{8,40}', what) and re.search(r'\b' + what[:8], x.get('commits', '')) or what.split('explorations/')[-1] in several(x.get('docs'))
+            direct = what in named or m and hits(x.get('from', '')) or not m and re.fullmatch(r'[0-9a-f]{8,40}', what) and re.search(r'\b' + what[:8], x.get('commits', '')) or what.split('explorations/')[-1] in several(x.get('docs')) or what in [p for p, _ in places(x)]
             if direct or through & set(named): out.append('%s %s: %s%s' % (a, n, one(x['what']), '' if direct else ' (through the episode %s)' % ', '.join(sorted(through & set(named)))))
     return out or ['no arc rests on it' + (', but the episode %s does' % ', '.join(sorted(through)) if through else '')]
 def newer(name, d):                                      # what has come since the arc was made
@@ -161,9 +176,16 @@ def newer(name, d):                                      # what has come since t
     if s.get('file') and m.get('until'):
         import calendar, time
         at = calendar.timegm(time.strptime(m['until'][:16], '%Y-%m-%dT%H:%M')) if 'T' in m['until'] else calendar.timegm(time.strptime(m['until'], '%Y-%m-%d')) + 86399
-        r = [x for x in trail.commits(s['file'], at)]
-        if r: out.append('%d commits on %s: from %d to %d characters' % (len(r), s['file'], r[0]['size'] - r[0]['change'], r[-1]['size']))
+        for f in several(s['file']):
+            r = trail.commits(f, at)
+            if r: out.append('%d commits on %s: from %d to %d characters' % (len(r), f, r[0]['size'] - r[0]['change'], r[-1]['size']))
+    if gone(d): out.append('remedies that no longer stand where it says: ' + '; '.join(gone(d)))
     return out
+def unused(name, d):                                     # an arc that leaves a near episode out does it knowingly
+    s = subject(name); mine = {e for _, x in parts(d) for e in EPISODE.findall(x.get('episodes', ''))}
+    if not s.get('words'): sys.exit('no words for the search: %s/%s/subject.yaml' % (HERE, name))
+    l = [x for x in E.on(s['words'], s.get('file')) if {'episode', 'matter'} & set(x['fields']) and x['name'] not in mine and x['when'][:10] <= s.get('until', '9')[:10]]
+    return ['Episodes that speak of it in their first line or matter, and that it does not name: %d' % len(l)] + ['%s  %s' % (x['name'], one(x['line'])) for x in l]
 def stamp(p, until, by, base=None):
     d = E.read(open(p, encoding='utf-8').read()); base = base or subprocess.run(['git', '-C', ROOT, 'rev-parse', 'main'], capture_output=True, text=True).stdout.strip()
     new = {}
@@ -187,6 +209,7 @@ def main(a):
         for x in a[1:]: print('\n'.join(([x + ':'] if len(a) > 2 else []) + belongs(x)))
     elif a[0] == '--stale':
         for n in a[1:] or sorted(every()): print('%s: %s' % (n, '\n  '.join(newer(n, load(n)) or ['nothing newer'])))
+    elif a[0] == '--unused' and len(a) in (2, 3): print('\n'.join(unused(a[1], load(a[-1]))))
     elif a[0] == '--stamp' and len(a) == 4: stamp(path_of(a[1]), a[2], a[3])
     elif a[0].startswith('-') or len(a) > 2: print(''.join(l[2:] if l != '#\n' else '\n' for l in open(__file__, encoding='utf-8') if l.startswith('#')), end='')
     elif len(a) == 1 or a[1] in ('end', 'steps'): print(hear(load(a[0]), (a + [''])[1]))

@@ -31,8 +31,9 @@ elif 'Answer these questions from the reports' in p:
     if '--allowedTools' in a or 'Bash' in a: fail('the control sample with a way out')
     put('report.md', report(sorted('explorations/' + os.path.relpath(os.path.join(r, f), 'explorations') for r, _, fs in os.walk('explorations') for f in fs)[:2], 4000))
 elif 'say what the workbench lacked' in p:
-    if sorted(x for x in os.listdir('.') if x.endswith('.md')) != ['ends.md', 'from-the-reports.md', 'reader-1.md', 'reader-2.md']: fail('the folder holds ' + str(os.listdir('.')))
-    put('arc.yaml', arc(state='nobody has tried')); put('lens.md', 'It lacked. ' * 300); put('report.md', 'So it was [a-step, a-gone-step]. ' * 200)
+    if sorted(x for x in os.listdir('.') if x.endswith('.md')) != ['ends.md'] + ['from-the-reports.md'] * ('so you write report.md too' in p) + ['reader.md']: fail('the folder holds ' + str(os.listdir('.')))
+    put('arc.yaml', arc(state='nobody has tried')); put('lens.md', 'It lacked. ' * 300)
+    if 'so you write report.md too' in p: put('report.md', 'So it was [a-step, a-gone-step]. ' * 200)
 elif '# Mend and cut' in p: put('arc.yaml', arc(state='nobody has tried').replace('A step\n', 'The last form\n'))
 else: put(re.search(r'[Yy]our (?:new )?file: (\S+?)\.?(?:\s|$)', p).group(1), ('The last form. ' if '/mend.md' in p else 'What it was. ') * 200)
 print(json.dumps({'is_error': False, 'result': 'done.'}))
@@ -49,8 +50,8 @@ put(co + '/INDEX.md', '# Index\n\n' + ''.join('- `explorations/coordinator/%s`: 
 put(co + '/FACTS.md', '- F-1 a\n'); put(tmp + '/.gitignore', 'tmp/\nstand-in*\n__pycache__/\n'); put(tmp + '/stand-in', STAND_IN); os.chmod(tmp + '/stand-in', 0o755)
 for c in (['init', '-q', '-b', 'main'], ['config', 'user.email', 'test@example.org'], ['config', 'user.name', 'test'], ['add', '-A'], ['commit', '-q', '-m', 'start']): sh('git', '-C', tmp, *c)
 env = {**os.environ, 'CLAUDE_BIN': tmp + '/stand-in', 'STAND': tmp + '/stand-in', 'EPISODE': os.path.basename(eps[0])[:-5], 'REWRITE_PUSH': '0', 'REWRITE_WAIT': '0.1', 'ARC_WAIT': '0.5'}; run = [sys.executable, wb + '/arcs/make.py']
-def go(seconds):
-    p = subprocess.Popen(run + ['go'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+def go(seconds, subject='facts'):
+    p = subprocess.Popen(run + ['go', subject], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
     try: return p.communicate(timeout=seconds)[0]
     except subprocess.TimeoutExpired: p.send_signal(signal.SIGKILL); return p.communicate()[0] + '\n(killed)'
 facts = wb + '/arcs/facts/'; out = go(7); print(out)
@@ -58,9 +59,9 @@ if not os.path.exists(facts + 'reports/control.md') or os.path.exists(facts + 'e
 open(late, 'w').write(whole); base = sh('git', '-C', tmp, 'rev-parse', 'main').stdout.strip(); out = go(60); print(out)
 if 'The limit of the week' not in out or os.path.exists(facts + 'arc.yaml'): faults.append('the limit did not end the run')
 out = go(60); print(out)
-for f in ('arc.yaml', 'reports/control.md', 'reports/workbench.md', 'reports/final.md') + tuple('evidence/' + x for x in ('arc-as-first-written.yaml', 'reader-1.md', 'reader-2.md', 'ends.md', 'what-the-workbench-lacked.md', 'again.md')):
+for f in ('arc.yaml', 'reports/control.md', 'reports/workbench.md', 'reports/final.md') + tuple('evidence/' + x for x in ('arc-as-first-written.yaml', 'reader.md', 'ends.md', 'what-the-workbench-lacked.md', 'again.md')):
     if not os.path.exists(facts + f): faults.append('missing: ' + f)
-if '10 of 10 steps done' not in out: faults.append('not all steps are done')
+if '9 of 9 steps done' not in out: faults.append('not all steps are done')
 def read(p): return open(p).read() if os.path.exists(p) else ''
 if 'The last form' not in read(facts + 'arc.yaml') or 'The last form' not in read(facts + 'reports/final.md'): faults.append('the last mending is not in place')
 if 'base: ' + base not in read(facts + 'arc.yaml') or 'until: 2026-12-31T16:00' not in read(facts + 'arc.yaml'): faults.append('the arc does not say what it was built on: ' + read(facts + 'arc.yaml')[:400])
@@ -70,12 +71,15 @@ desk = tmp + '/tmp/arcs/facts/desk-control'; have = sorted(os.path.relpath(f, de
 if have != ['INDEX.md', 'explorations/coordinator/one.md', 'explorations/coordinator/study/REPORT.md', 'explorations/coordinator/study/evidence/e.md', 'report.md']: faults.append('the folder of the reports holds %s' % have)
 if any(w in read(desk + '/INDEX.md') for w in ('HELD', 'workbench', 'FACTS.md')): faults.append('INDEX leads to the record or the workbench')
 talks = [json.loads(l) for f in glob.glob(os.path.expanduser('~/.claude/projects/') + re.sub(r'[^A-Za-z0-9]', '-', tmp) + '*/*.jsonl') for l in open(f)]
-orders = {l['prompt'].index('\nThe arc, a file') < l['prompt'].index('\nThe other: ') for l in talks if '/hold.md' in l.get('prompt', '')}
-if orders != {True, False}: faults.append('the readers have the two in one order')
+if any('\nThe control sample: ' not in l['prompt'] for l in talks if re.search('/(hold|ends).md', l.get('prompt', ''))): faults.append('the reader or the check does not get the control sample')
 left = sh('git', '-C', tmp, 'status', '--short', '--', wb + '/arcs').stdout
 if left: faults.append('left uncommitted: ' + left)
 calls = sum('message' in l for l in talks)
-if '10 of 10 steps done, %.2fM' % (calls * 90010 / 1e6) not in out: faults.append('the tokens are counted twice, or not all: %d calls' % calls)
+if '9 of 9 steps done, %.2fM' % (calls * 90010 / 1e6) not in out: faults.append('the tokens are counted twice, or not all: %d calls' % calls)
+alone = wb + '/arcs/alone/'; put(alone + 'subject.yaml', read(facts + 'subject.yaml').replace('\nwith: control sample, final report', '').replace('title: FACTS', 'title: alone')); out = go(60, 'alone'); print(out)
+if '6 of 6 steps done' not in out or not os.path.exists(alone + 'arc.yaml') or os.path.exists(alone + 'reports') or 'The last form' not in read(alone + 'arc.yaml'): faults.append('a subject that asks for the arc alone')
+shutil.rmtree(tmp + '/tmp/arcs/alone'); before = read(alone + 'arc.yaml'); out = go(60, 'alone')
+if 'stands already' not in out or read(alone + 'arc.yaml') != before: faults.append('an arc that stands is made anew: ' + out)
 print('\n'.join(faults) or 'All right.')
 for d in glob.glob(os.path.expanduser('~/.claude/projects/') + re.sub(r'[^A-Za-z0-9]', '-', tmp) + '*'): shutil.rmtree(d)
 if faults: print(tmp); sys.exit(1)

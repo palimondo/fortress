@@ -361,6 +361,7 @@ known:
       The growth for each rung shows it, though the redesign of 8 October
       changed other things too.
     form: rule in a text
+    today: nowhere, since the curator refused it
     steps: a-few-hundred-bytes-each
   a-cut-because-the-skill-says-it:
     state: does not work
@@ -392,6 +393,9 @@ known:
       It found such sentences in 11 of 16 facts and in 14 of 26, by one
       reader's judgement each time.
     form: home of its own
+    today: >-
+      .claude/skills/coordinator/references/batch.md "Run the clarity workflow
+      on the batch's own facts."
     steps: entries-that-read-alone, asked-whether-anybody-needs-it
     episodes: 12-25-record-landing-cost
     from: 1320538f-71e4.1,4
@@ -404,6 +408,11 @@ known:
     shown: >-
       On 4 December 15 such claims were run, and three did not hold as written.
     form: rule in a text
+    today: >-
+      .claude/skills/fortress-repo/references/records.md "is only for a gap
+      that a run shows"; .claude/skills/coordinator/references/record.md "So it
+      names the kind of evidence"; the worker that is not told the claim stands
+      in no instruction
     episodes: >-
       12-04-what-goes-into-the-record, 12-08-stale-rows-and-walls,
       08-30-sigma-and-vectors-on-the-page
@@ -417,6 +426,9 @@ known:
       The rule is of 11 December, since a corrected sentence had come back. No
       later count was found.
     form: rule in a text
+    today: >-
+      .claude/skills/coordinator/SKILL.md "A premise that he corrects is
+      corrected wherever work still reads it."
     episodes: 12-11-corrected-claim-comes-back
     commits: df2927ec45 the rule
   a-test-by-decisions:
@@ -429,6 +441,9 @@ known:
       Twice it found cut words whose loss led readers wrong. In November three
       lost claims passed it unseen.
     form: habit
+    today: >-
+      .claude/skills/coordinator/references/consolidation.md "The test is
+      whether fresh workers decide as well by the new text as by the old."
     steps: >-
       the-great-cut-of-october, first-sentences-as-an-index,
       a-cut-without-a-yes
@@ -440,6 +455,9 @@ known:
       be searched for its number.
     shown: The citations have held through every rewriting.
     form: home of its own
+    today: >-
+      explorations/coordinator/tools/record.py "refused while a pointer to it
+      remains"
     steps: numbers-and-one-writer
   a-step-and-not-a-rule:
     state: works
@@ -450,6 +468,9 @@ known:
       One part of the skills was read in 12 of 28 cases before the start named
       it, and in 22 of 25 after.
     form: step that runs by itself
+    today: >-
+      .claude/skills/coordinator/SKILL.md "It comes at the start of a session
+      and after each compaction"; .claude/hooks/after-compaction.sh
     steps: searching-in-place-of-reading
   a-fact-given-by-number:
     state: works
@@ -461,6 +482,11 @@ known:
       were named later in the work. Part of that is natural, since a planner
       gives what fits.
     form: step that runs by itself
+    today: >-
+      explorations/coordinator/batch-roles/planner.md "**Each rung's
+      briefing.**"; explorations/coordinator/batch-roles/rung.md "First read
+      what the planner gathered for this rung.";
+      explorations/coordinator/tools/facts-extract.sh
     steps: facts-by-name-in-the-briefing
     from: 579ce972-fb2c.1,4
   an-end-tied-to-the-gap:
@@ -471,6 +497,11 @@ known:
       read it.
     shown: All 139 warnings that named a closed gap were gone.
     form: step that runs by itself
+    today: >-
+      explorations/coordinator/tools/orientation/admission.md "A passage that
+      rests on a closed row";
+      explorations/coordinator/tools/record-landing/sort.md "Check the skill in
+      the same way."
     from: e79f2594-ade2.1,2
   a-rewriting-held-against-the-orders:
     state: works
@@ -483,6 +514,9 @@ known:
       On 25 December two readers, apart from each other, put the same two
       losses first. A program for this let six of eight known losses pass.
     form: habit
+    today: >-
+      .claude/skills/coordinator/references/skill-rewrite.md "Nothing that the
+      curator ordered, and nothing that worked, gets lost unseen."
     episodes: 12-25-orders-lost-from-the-texts
     from: 8debdaa8-109a.1,3
     commits: e020159857 and f898915bce two rewritings with what they dropped
@@ -502,6 +536,10 @@ known:
     shown: >-
       An earlier question of need, in the landing, took out sentences, but only
       four whole facts in three weeks.
+    form: step that runs by itself
+    today: >-
+      explorations/coordinator/batch-roles/record.md "The pass over FACTS";
+      explorations/coordinator/batch-roles/rung.md
     steps: asked-whether-anybody-needs-it
     from: f2748de8-a532.4
   a-tool-that-refuses-line-numbers:

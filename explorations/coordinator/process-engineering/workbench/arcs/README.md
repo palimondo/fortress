@@ -1,4 +1,4 @@
-<!-- The arcs, a lens of the workbench on top of the episodes: one file of fields for each subject that kept coming back, followed through all the months, and the commands that ask it. What an arc is, how one is asked, how one is made, and the curator's words on it since the evening of 31 December 2026. The first arc is on FACTS, by the curator's go of 1 January 2027; the reports that are made beside it are of this one time. -->
+<!-- The arcs, a lens of the workbench on top of the episodes: one file of fields for each subject that kept coming back, followed through all the months, and the commands that ask it. What an arc is, how one is asked, how one is made, and the curator's words on it since the evening of 31 December 2026. The first arc is on FACTS, by the curator's go of 1 January 2027, and what that trial taught stands here too. -->
 
 # The arcs
 
@@ -7,7 +7,7 @@
 
 **An arc is a lens and no report.** The curator, at 01:39 UTC on 1 January 2027 (`fbb31153-8646`), on a plan that would have made one: "keep in mind this is supposed to be a workbench lens: it works from transcript > conversation > lenses (annotations, episodes, other lenses we have built already). It is building on this substrate and leaving behind useful reusable building blocks for others. This is not [an] exercise in report writing. It is about building and improving the flexible context management toolbox to [answer] these questions. We already have been [making] reports and they ended up as dead bits on GitHub (digital equivalent of Paperpile doorstops)." So an arc is data, as an episode is, and a command asks it.
 
-**What an arc holds,** in `SUBJECT/arc.yaml`: how the subject came about; the steps, each with what brought it up, what was known by then, what was done and in which form, what came of it, whether it held, and why; and what we know now: what works, what does not, where nobody looked, what nobody has tried. Every step and every point leads down to its episodes, messages or commits. `write.md` has the fields. Beside it, `SUBJECT/subject.yaml` has the words and the file by which the subject is found.
+**What an arc holds,** in `SUBJECT/arc.yaml`: how the subject came about; the steps, each with what brought it up, what was known by then, what was done and in which form, what came of it, whether it held, and why; and what we know now: what works, what does not, where nobody looked, what nobody has tried. Every step and every point leads down to its episodes, messages or commits, and a remedy also to the place where it stands today. `write.md` has the fields. Beside it, `SUBJECT/subject.yaml` has the words and the file by which the subject is found.
 
 ## How one is asked
 
@@ -20,14 +20,17 @@
                                      one-time work), and how it went. --steps 'rule in a text' 'came back' leaves only those
     python3 $A --points 'nobody looked'      across all arcs: one state of what we know; without a state, all four
     python3 $A --of 10-10-boot-note-and-held-list     the arcs, steps and points that an episode, a message, a commit or a report belongs to
-    python3 $A --stale               new and changed episodes, the curator's messages on the subject, and the commits on its file since an arc was made
+    python3 $A --of .claude/skills/coordinator/references/record.md     before a skill, a role's file or a tool is changed: the remedies that stand there, and what came of them
+    python3 $A --stale               new and changed episodes, the curator's messages on the subject, and the commits on its file since an arc was made, and the
+                                     remedies that no longer stand where the arc says
+    python3 $A --unused facts        the episodes that speak of the subject and that the arc does not name
     python3 $A --check FILE          writes an arc in its form, and says what is wrong
 
 Two blocks that an arc needs serve every study, and stand where others look for them:
-- **The episodes of a subject:** `accounts/episode.py --on 'WORDS' PATH`, by words, by the commits that changed a file, and by what was found later. `--sources NAME` prints what an episode rests on.
-- **The raw trail of a file:** `workbench.py --trail PATH [FROM [TO]] [--grep 'WORDS']`, how it grew and shrank in git, day by day, and between that the curator's messages that name it.
+- **The episodes of a subject:** `accounts/episode.py --on 'WORDS' PATH`, by words, by the commits that changed a file, and by what was found later. `--kind 'rule lost in a rewrite'` gives those of one kind of trouble. `--sources NAME` prints what an episode rests on.
+- **The raw trail of a file:** `workbench.py --trail PATH [FROM [TO]] [--grep 'WORDS']`, how it grew and shrank in git, day by day, how much of that came with new entries and how much in old ones, and between that the curator's messages that name it. `--count 'PATTERN'` gives for each day how many lines held something.
 
-**A new arc** begins with a folder and its `subject.yaml`, and `make.py go SUBJECT` makes it. When new episodes speak of a subject, `--stale` names them, and the arc gets its new steps from them, by `write.md`. No command does that yet.
+**An arc grows old.** When new episodes speak of a subject, `--stale` names them, and the arc gets its new steps from them, by `write.md`. No command does that yet.
 
 **The principle that it is held to:** each lesson is paid for once, and every stretch of work starts from what the last one learned. So at each step the arc asks whether the next one started from what was known, or paid for it again.
 
@@ -52,26 +55,48 @@ Two blocks that an arc needs serve every study, and stand where others look for 
 - **Then the systematic review of the whole flow, by both lists:** "Then Systematic review of this list of yours as well as what I mentioned already on my list."
 - **Episodes and arcs are the means, and for each piece there are four questions:** how and why it came about, what it is for, how well it works, and how to improve it. "It seems complex and complicated, but I think that episodes and arcs will help [us] holistically understand how and why these pieces came about, what is their purpose and how well they work and how to improve them."
 
-## How the arc on FACTS is made, and the control sample beside it
+## The first arc, on FACTS, and the control sample beside it
 
 The coordinator had proposed one writer with the episodes and the earlier studies together, and two readers (`6dd2ae09-7d60`). The curator, at 01:29 UTC on 1 January 2027 (`c86b0554-8fc5`): "I'd prefer we work first on the workbench from episodes to arc only. Simultaneously and independently from reports on index. Then combine them to see how these methods compare/complement/replace each other. And do synthesis from both for the next step on the critical [path]." And on the question whether it shall start: "Yes. You have a go for these while tokens last and after the reset as well (schedule a notification in case we run out of quota)."
 
 At 01:46 UTC (`2e8a25a0-6b2c`), when the coordinator called the side of the reports a second arc: "This isn't second arc. This is a control sample using the existing record artifacts: index and reports. The two ways are then feeding our process improvement. You can in the end write reports from both paths and synthesize a final report for process improvement of how we handle facts and where do we plug our process holes. But it leaves behind new workbench lens, live tool."
 
-**`make.py go`,** in the background, goes through the steps, and after a stop or the week's limit the same command goes on where it stood. `make.py status` says how far it is. Each step is a headless session, and what it is told stands in files here:
+**It ran on 1 January 2027 from 01:57 to 02:40 UTC,** and wrote 2.7M tokens, some 0.8 percent of the curator's week. The runner and the briefs as they were then: `git show a892e6d740:explorations/coordinator/process-engineering/workbench/arcs/make.py`.
 
-1. **The arc's writer** (`write.md`) works on the workbench: the episodes as the way in, and from there every lens, the conversation, the raw trail and the commits. No report: the commands that it may run are named to it one by one, and everything else outside its folder is refused. `make.py` counts which it used, and names a report that it opened all the same by way of git.
-2. **The control sample** (`control.md`), at the same time: somebody who gets the same questions, and INDEX with the reports that it names and the evidence beside each study, in a folder that no tool leaves. That is the way that the record offers today. The record itself, such as FACTS, PLAN and the held list, is not among them, and neither is anything of the workbench. The answer is a report.
-   - Neither of the two is told of the other, or what the coordinator or the curator believes to have happened to FACTS. A small model tried both folders (`make.py trial`).
-3. **Two readers** (`hold.md`). Each first goes through the raw trail and writes down what it shows. Only then do they open both, each in another order: what one has that the other lacks, who is right where they differ, and for each thing that the arc lacks, whether the workbench could have told it.
-4. **A check, claim by claim, of what both say one knows** (`ends.md`): is it shown, or only said? It also looks for what is in force today and stands in neither.
-5. **The lens learns from the control sample** (`lens.md`). The arc's writer mends the arc, and takes in only what it can lead down to the talk or to git. It says what the workbench lacked and what is worth building, and writes the report of this way.
-6. **The final report** (`final.md`), from a fresh writer: how we handle facts, where it leaks, what plugs each hole and in which form, and how the two ways compare. It feeds the skills, the role files and the planner's brief, which are next on the way to the batch.
-7. **The first reader holds the mended arc and the final report against the trail** (`again.md`), and the two writers mend and cut them (`mend.md`).
+- **Two answered the same questions at the same time,** and neither was told of the other, or of what the coordinator or the curator believes to have happened to FACTS. The arc's writer had the workbench and no report. The control sample had INDEX and the reports in a folder that no tool leaves, which is the way that the record offers today, and nothing of the record itself or of the workbench.
+- **Two readers** went through the raw trail first and then held both against it, and a third worker took apart, claim by claim, what both say one knows.
+- **The arc's writer mended the arc** and took in only what leads down to the talk or to git. A fresh writer made the final report, the first reader held both against the trail once more, and the writers mended and cut them.
 
-**Where it lands:** `facts/arc.yaml` stays and is asked. `facts/reports/` has the three reports, `final.md` for the curator, `workbench.md` and `control.md` from the two ways. `facts/evidence/` has the readers' pages, the check, what the workbench lacked, the arc as first written, and what each worker said at its end. Reports and evidence are of this one time: what they find goes into the skills, the arc and the workbench. Each step is committed and pushed when it is done.
+**What came of it:** `facts/arc.yaml` stays and is asked. `facts/reports/final.md` is for the curator: how we handle facts, where it leaks, and what plugs each hole. It feeds the skills, the role files and the planner's brief, which are next on the way to the batch. `control.md` and `workbench.md` beside it are the reports of the two ways, and `facts/evidence/` has the readers' pages, the check, and what the workbench lacked. These are of this one time.
 
-**The cost,** an estimate: some 3M tokens, 0.8 percent of the curator's week, and some two and a half hours. `test_make.py` tries the runner without a model, and `test_arc.py` the commands.
+**What the trial taught, and what was changed for the next arc:**
+
+- **The two ways complete each other, and the second need not run each time.** The talk shows why a remedy came, how it was lost and what the curator wants. The reports have the careful counts. So the next arc takes the counts from the reports, by way of its reader, and the full control sample runs only if the subject asks for it (`with: control sample`). The same holds for the final report (`with: final report`).
+- **One reader does,** since both found the same four main gaps. The reader looks again at the end, where faults of the mended texts were found.
+- **The check claim by claim stays.** Four claims would have misled somebody.
+- **The writer's faults stand in the brief now** (`write.md`): episodes that were listed and not opened, a remedy that worked and that the curator had refused since, "nobody has tried" without a look at today's instruction, a number from a later retelling, and refusals that fell away while the text was shortened.
+
+**What the workbench lacked, and what became of it** (`facts/evidence/what-the-workbench-lacked.md`, section 2):
+
+- **Built:** `arc.py --unused`, the episodes that an arc leaves out. `workbench.py --trail FILE FROM TO --count 'PATTERN'`, how often something stood in a file, day by day. In `--trail`, how much of a day's growth came with new entries and how much in old ones, for every file whose entries have numbers. The field `today`, where a remedy stands now, by which `--of PATH` and `--stale` work. And the earlier texts of one entry are open to the arc's writer (`facts-extract.sh history:F-35`).
+- **Left out: a search of `episode.py --on` through the kinds of the episodes,** since `episode.py --kind 'rule lost in a rewrite'` does that already. The writer did not know it, so the brief names it now.
+- **Left out: a lens `counts`,** a line for each count that a report holds. It would take a reading of some hundreds of reports, for a need that came up once. The next reader finds the counts of one subject through INDEX. If that fails on the next arc, it is worth another look.
+
+## How an arc is made
+
+**A new subject** is a folder with a `subject.yaml`, as `facts/` has one: the title, the words and the file, or several files with commas, by which it is found, the time at which its talk ends, and a text for all its workers. That text says what belongs to the subject, and nothing of what we believe to have happened to it.
+
+**`make.py go SUBJECT`,** in the background, goes through the steps, and after a stop or the week's limit the same command goes on where it stood. `make.py status SUBJECT` says how far it is. Each step is a headless session, and what it is told stands in files here:
+
+1. **The arc's writer** (`write.md`) works on the workbench: the episodes as the way in, and from there every lens, the conversation, the raw trail and the commits. No report: the commands that it may run are named to it one by one, and everything else outside its folder is refused. `make.py` counts which it used, and names a report that it opened all the same by way of git. A small model tries what it can reach (`make.py trial SUBJECT`).
+2. **The reader** (`hold.md`) first goes through the raw trail and writes down what it shows. Only then does the reader open the arc, and then the reports for their counts: what the arc lacks, where it is wrong, and for each gap whether the workbench could have told it.
+3. **A check, claim by claim, of what the arc says one knows** (`ends.md`), at the same time: is it shown, or only said? It also looks for what is in force today and does not stand in the arc.
+4. **The arc's writer mends the arc** (`lens.md`), and says what the workbench lacked and what is worth building.
+5. **The reader holds the mended arc against the trail** (`again.md`), and the writer mends and cuts it (`mend.md`).
+
+With a control sample (`control.md`) and a final report (`final.md`), these run beside steps 1 and 4, and the other steps look at them too.
+
+**Where it lands:** `SUBJECT/arc.yaml` stays. `SUBJECT/evidence/` and `SUBJECT/reports/` are of the one time. Each step is committed and pushed when it is done. **The cost:** some 1.4M tokens by the steps of the trial that remain, an estimate. `test_make.py` tries the runner without a model, and `test_arc.py` the commands.
 
 ## The reader who finds the subjects
 

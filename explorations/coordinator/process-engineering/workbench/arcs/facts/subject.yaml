@@ -2,10 +2,12 @@
 # (episode.py --on, workbench.py --trail, arc.py --stale), and `text` is what
 # every worker on it gets (../make.py). It says what belongs to the subject, and
 # nothing of what the coordinator or the curator believes to have happened to it.
+# `file` can name several, with commas. `with` asks for more than the arc.
 title: FACTS
 words: \bfacts?\b
 file: explorations/coordinator/FACTS.md
 until: 2026-12-31T16:00
+with: control sample, final report
 text: >-
   **The subject: FACTS.** What the project has established about the language
   Fortress and about the tree that holds it, and the file in which these facts

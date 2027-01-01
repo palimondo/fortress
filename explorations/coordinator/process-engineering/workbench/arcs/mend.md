@@ -1,4 +1,4 @@
-<!-- The last step of the arc and of the final report (`make.py`): each writer mends what the last look found, and brings the text to the length that can be heard. -->
+<!-- The last step of the arc, and of the final report if there is one (`make.py`): each writer mends what the last look found, and brings the text to the length that can be heard. -->
 
 # Mend and cut
 
