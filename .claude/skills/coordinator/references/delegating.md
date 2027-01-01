@@ -90,7 +90,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 - `--tools` names the tools that it has. `--allowedTools` only spares it the permission question: three sessions that had only this one started 24 workers of their own.
 - For reading and answering alone, start it bare: `--tools '' --strict-mcp-config --disable-slash-commands --setting-sources ''`, a short `--system-prompt`, and an empty folder as its working directory. It then costs about 2,000 tokens before its text. A worker with all tools costs about 70,000 before its first step, so give it enough work to be worth that.
 
-**A session that runs already,** in another container too, gets word from you, and the curator is not asked first (`cloud-container`, `references/sessions.md`).
+**A session that runs already,** in another container too, can take a message: `cloud-container`, `references/sessions.md`.
 
 ### What a worker has
 
