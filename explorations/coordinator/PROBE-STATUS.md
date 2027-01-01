@@ -41,6 +41,13 @@ Open, for the curator, through the coordinating session:
 
 Decided by the curator, 31 December, in this session: R-773, which members a conditional `extends` scopes. To "The author says it at the method. All other methods are always there": "That's what team sketched and also makes most sense to me. Decision taken. No need to ask me again". That is way (d) in the report of `members`: a member is always there and is checked without the condition, unless its own `where` clause states it. The coordinating session has his words for P-151. Built by the worker of `members`, `eb9cee43d0`, and with its reader.
 
+**How this work ends,** the curator's words in this session, 1 January 2027, about 07:28 UTC: "The reader that runs now is the last one. After it, only mend what a branch makes worse than main. Functions that take any number of values are no longer mended piece by piece: write down the seven places and the open faults for a consolidation with its own probe. Then run every test once, name the commits, and end." So:
+
+1. The reader (`wip/read-together-2-check`) mends only what a branch makes worse than `d1bbbfa4ca`, and writes the rest down.
+2. The note for the consolidation, `explorations/perf-probes/varargs/NOTES.md` on `probe/session`: the places that each know how a varargs declaration takes its values, and the open faults.
+3. Every test once on the final commit of `probe/together-2`.
+4. The commits named here and to the coordinating session, and the end.
+
 Draft rows, the program run first:
 
 - `dispatch`: a generic function runs at a type that does not satisfy its own bound, on both paths, without an error (`trial/FBound.fss`). Walk's half stays open after the probe.
