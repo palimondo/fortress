@@ -1,0 +1,4 @@
+tests=FunctionalMethodAsValueCompiled
+link
+run
+run_out_contains=PASS

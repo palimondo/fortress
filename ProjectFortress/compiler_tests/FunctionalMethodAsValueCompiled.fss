@@ -1,0 +1,64 @@
+(* A functional method of a generic type is a function that an arrow type can receive as a value, which fixes the type's static arguments: with a where clause of its own, with a bound on the type's parameter and without either, and with static parameters of its own (traits.tex, section "Method Declarations"; functions.tex, section "Functions"; trait-parameters.tex, section "Where Clauses"). *)
+component FunctionalMethodAsValueCompiled
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+  free(self): String = "free"
+  beside[\U\](self, u: U): U = u
+end
+trait Bounded[\T extends Shows\]
+  getter x(): T
+  bound(self): String = "bound " || self.x.show()
+end
+(* The body of another type whose parameter has the same name. *)
+object Other[\T extends Shows\](h: Holder[\T\])
+  own(): String = app(told, self.h)
+  another(): String = app(told, Holder[\Word\](Word))
+  held(): String = do
+      f: Holder[\T\] -> String = told
+      f(self.h)
+    end
+end
+object B extends Bounded[\Word\]
+  getter x(): Word = Word
+end
+
+app[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+inGeneric[\U extends Shows\](h: Holder[\U\]): String = app(told, h)
+freeIn[\U\](h: Holder[\U\]): String = do
+    f: Holder[\U\] -> String = free
+    f(h)
+  end
+appBound[\U extends Shows\](f: Bounded[\U\] -> String, h: Bounded[\U\]): String = f(h)
+pass(f: (Holder[\Plain\], String) -> String): String = f(Holder[\Plain\](Plain), "own")
+
+run(): () = do
+    h = Holder[\Word\](Word)
+    f: Holder[\Word\] -> String = told
+    assert(f(h), "word", "with a where clause, a variable")
+    println("REACHED")
+    assert(app(told, h), "word", "an argument")
+    assert(inGeneric(h), "word", "within a generic function whose bound gives the clause")
+    g: Holder[\Plain\] -> String = free
+    assert(g(Holder[\Plain\](Plain)), "free", "without a clause")
+    assert(app(free, h), "free", "an argument")
+    assert(freeIn(Holder[\Plain\](Plain)), "free", "within a generic function")
+    b: Bounded[\Word\] -> String = bound
+    assert(b(B), "bound word", "of a trait with a bound")
+    assert(appBound(bound, B), "bound word", "an argument")
+    assert(pass(beside), "own", "with a static parameter of its own")
+    o = Other[\Word\](h)
+    assert(o.own() || " " || o.another() || " " || o.held(), "word word word", "within a type whose parameter has the same name")
+    println("PASS")
+  end
+
+end

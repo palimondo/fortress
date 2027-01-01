@@ -1,0 +1,21 @@
+(* A functional method of a generic type is no value at an arrow type at whose instance its where clause does not hold (trait-parameters.tex, section "Where Clauses"). *)
+component XXXFunctionalMethodAsValueRefused
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T, nat n\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+  long(self): String where { n > 3 } = "long"
+end
+
+run(): () = do
+    f: Holder[\Plain, 4\] -> String = told
+    g: Holder[\Plain, 3\] -> String = long
+    h: Holder[\Plain, 4\] -> String = long
+    println(h(Holder[\Plain, 4\](Plain)))
+  end
+
+end
