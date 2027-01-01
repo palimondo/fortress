@@ -1,197 +1,161 @@
 episode: >-
-  Wall of text spiral, studied over ten days: the skill's rule, to hold
-  everything until the reading is done, fits one remark in five; most need an
-  act with one line or an answer of up to five lines
+  Wall of text spiral, the curator reading back while long answers pile up
+  below: climb batch 43 launched on a remark about an older message, ten such
+  days studied, holding everything fits one remark in five
 when: 2026-12-23 to 2026-12-24
 matter: >-
-  The curator reads on a phone, often some messages behind, and answers
-  passages of older messages one after another. Some of these remarks quote the
-  passage. More of them only refer to it in the curator's own words. The wall
-  of text spiral is the curator's name for what follows when each remark draws
-  a page from the coordinator: the pages land below, faster than they can be
-  read, and the curator never reaches the end. The coordinator's skill had a
-  rule for this case. The coordinator writes each point on the held list, its
-  list of points for later, replies with that one line and the word "holding",
-  and answers nothing more until the curator says that the reading is done.
-  Only a point that the curator marks "now" is acted on at once.
-wrong: >-
-  In the night to 23 December the curator read back. All nine quotes that they
-  sent within three quarters of an hour were answered at length. Several of the
-  answers started work, and in four messages the coordinator asked whether
-  climb batch 43 may be launched. Then the coordinator took a remark on an
-  older passage for the go and launched. The rule stood in its skill, which it
-  had loaded, but it did not see that this was the case for the rule. In the
-  morning the curator had to say so.
-why: >-
-  By the study of that day there are two spirals.
+  The curator reads on a phone, often some messages behind, and remarks on
+  passages of older messages one after another. If each draws a page from the
+  coordinator, text piles up below faster than it can be read: the wall of text
+  spiral, as the curator calls it. The coordinator's skill had a rule for it:
+  put each point on the held list, the list for later, answer with that one
+  line and "holding", and say no more until the reading is done.
 
-  In the first the curator reads back, and new text lands below. Four things
-  feed it: the length of the answers, about 1.5K characters for each point also
-  where one line was enough; work started from one point in five, whose report
-  lands on the pile; a new question or subject in 37 percent of the answers;
-  and a waiting question that is repeated under each answer. Long answers alone
-  don't make it. On 17 December they were longer, but the curator answered the
-  newest text each time, and nothing piled up. So the thing to watch is how
-  much unread text lies below the passage that the curator is answering.
+  In the night to 23 December the curator read back in this way while climb
+  batch 43, hours of work by many agents, waited for a go.
+course: >-
+  The launch. The curator had agreed to the batch and then told the coordinator
+  to wait. Two hours of remarks on older passages followed. Most drew a page,
+  and in between the coordinator asked four times whether to launch with three
+  workers at once. The curator did not answer, but corrected an older sentence
+  on how many can run: now it is four. The coordinator took this as the go and
+  launched. The curator had meant no launch and demanded an explanation, but
+  let it run on.
 
-  In the second the curator reads the newest text each time and cannot follow
-  one thing in it, and the next explanation fails too. Of 48 remarks which said
-  so, 27 were followed by new trouble: in one of the next two messages the
-  curator again could not follow, or corrected, objected to or stopped
-  something. It made no difference whether the new explanation was short or
-  long, since it told the thing again in the same terms. What ended it was a
-  concrete example, or that the subject was dropped, or an explanation by a
-  fresh worker who did not know the failed ones.
+  Why it happened. The question had joined two things, whether to launch and
+  with how many, and the coordinator took the number for an answer to both. It
+  had a doubt, and wrote how to stop the batch where it should have asked. The
+  skill already had the check for this: set a yes beside the message that it
+  answers. Only when the curator asked in the morning whether it did not
+  recognize somebody who scrolls up and quotes did it see the cause: a remark
+  on an older passage is no answer to the newest question.
 
-  The coordinator never noticed a spiral by itself. Each time somebody did, it
-  was the curator. The skill did not say how to notice one. Nor did it say that
-  the list is worked through point by point afterwards, or that no compaction
-  comes before the reading is done, though the curator had asked for both. The
-  curator's name for the spiral had left the skill on 13 October, while the
-  text of the skill was being cut to a size, and no commit says why.
+  A tool. The curator proposed a hook, a script that runs when a message
+  arrives, to find the source of a quote and how many of the curator's own
+  messages lie between. The coordinator proposed that from a distance of one
+  message, later two, it would only hold. The curator expected that no single
+  remedy would fit, and ordered a study, which refuted the proposal the same
+  morning.
+
+  Coming back to a pile. At midday the curator returned to many unread reports,
+  gave no go for the second part of the batch yet, and ordered an inventory of
+  what the talk had left open. With it, the coordinator could advise against
+  reading everything from the top.
+
+  The same fault again. That afternoon the curator began a reply with "Yes" and
+  went on to another matter. The coordinator took this for a yes to two changes
+  to the workflow, and within minutes the curator had refused one and narrowed
+  the other.
+
+  The next goes. For batch 44 the go came by dictation, "for lunch after table
+  review". The coordinator wrote back how it read this, launch after the review
+  by Fable, the largest model, and the curator confirmed it. For batch 45 the
+  question named the launch, its condition and its cost, and the curator quoted
+  it and gave a standing go.
+
+  On 24 December the curator was in the spiral twice more, and was the first to
+  say so. In the morning the coordinator gave the core of the talk in a few
+  lines and held. But it began with the assurance that nothing waits for the
+  curator, which was false and hid what the coordinator had decided alone. Both
+  times the answers were pages again within minutes, and the curator left with
+  the reading unfinished.
 method: >-
-  1. Describe the case in the curator's words and give no list of kinds, so
-  that the kinds come out of the material. The curator expected that one remedy
-  would not fit all.
-
-  2. Take days that differ: eight in which the curator had read back for long
-  or had not been able to follow something, from August to December, and two
-  for comparison, on which the curator had quoted a lot and nobody had spoken
-  of a spiral. The two show what a remedy sets off where it is not needed. One
-  of them turned out to hold a spiral of the second kind.
-
-  3. Write down for each of the 1,001 points in the curator's 634 messages
-  which text it answers and how far back, whether it quotes, what the curator
-  needed and how soon, what came, and whether it was ever taken up. One Opus
-  worker made the study and sorted the points of one day itself. Then 17 Sonnet
-  sessions without tools did the other nine by a form, with that day as the
-  example. All 759 passages that they had copied were held against the source
-  word for word. The worker sorted 66 points again without seeing the first
-  result, and 55 got the same kind.
-
-  4. Test each sign that a program could use on these points, and not on
-  made-up ones. The coordinator had tried its search for the source of a quote
-  on quotes in which it had replaced words itself, as dictation does. It
-  concluded that the search fails when the rare words of a quote are misheard.
-  On the real remarks this hardly mattered. Their quotes are pasted and hold no
-  misheard words. In the dictated remarks a reader repaired every misheard
-  word, and the search still found no more sources, since such a remark seldom
-  repeats the words of the passage and mostly talks about it.
+  One Opus worker with Sonnet readers took ten days of the talk apart. For each
+  of 1,001 points of the curator's they noted which text it answers, what was
+  needed and what came. The brief named no kinds: "Form the kinds from the
+  material. Do not start from a list." It also asked where the evidence
+  contradicts the curator or the coordinator, and it contradicted both.
 result: >-
-  What would have been enough for each of the 1,001 points, by the study's
-  count:
+  There are two spirals. In one the curator reads back, and long answers,
+  workers' reports and repeated questions feed it. What counts is how much
+  unread text lies below the passage that the curator is answering. In the
+  other the curator cannot follow one thing, and in 27 of 48 cases the next
+  explanation failed too, whether short or long. An example from the curator's
+  own case ended it, or an explanation by a fresh worker, or dropping the
+  subject.
 
-  1. For 275, do it at once and say so in one line: orders, a yes, corrections
-  and stops. A stop must never be held, since the wrong work goes on meanwhile.
+  What would have been enough for the 1,001 points:
 
-  2. For 544, an answer of at most five lines, at once.
+  1. For 275, do it at once and say so in a line: orders, a yes, corrections,
+  stops. If a stop is held, the wrong work goes on.
 
-  3. For 92, one line on the held list, with the passage beside it. In October
-  the curator met a held point again on the next day and no longer had the
-  context to decide it.
+  2. For 544, an answer of at most five lines, or a pointer if it already
+  stands further down.
 
-  4. For 59, a real explanation of one subject, best after the reading. When
-  two explanations have failed, no third of the same kind: one example from the
-  curator's own case, or an explanation by a fresh worker.
+  3. For 92, a line on the held list, with the passage beside it, since the
+  context fades.
+
+  4. For 59, a real explanation of one subject, best after the reading.
 
   5. For 31, nothing.
 
-  For 35 of all these the answer already stood further down in the text that
-  the curator had not reached, and a pointer to it would have done. The study
-  also proposes that the coordinator, while the curator reads back, puts no new
-  question, reminds of no old one and sends no report. In the stretches of
-  reading back, the rule of the skill, to note each point and answer nothing,
-  fitted 61 of 308 points. The coordinator had sent 308K characters there, and
-  by the study's estimate 106K would have done.
+  Holding everything fitted one point in five. A distance of two messages or
+  more shows that a remark does not answer the newest question. As a switch for
+  silence it was wrong in 73 of 83 cases.
+outcome: >-
+  A batch starts only on a go that names the launch. The coordinator promised
+  this at once but wrote it nowhere, and four hours later its boot note still
+  told it to launch the second part by itself. Then the rule was written down,
+  and it held for the later batches. The message before a launch also lists
+  what the batch deletes, since the curator had to have files of the original
+  team brought back after batch 43.
 
-  A program finds the source of 168 of 180 pasted quotes. But only half of the
-  messages that look back carry a quote, and for the others it takes a reader.
-  If two or more of the curator's own messages lie between the quoted message
-  and the remark, the remark is no answer to the coordinator's newest question.
-  That was right every time. As a switch for silence the same sign would have
-  been wrong in 73 of 83 cases.
-done: >-
-  Nothing was built or installed. The curator had proposed a hook that finds a
-  quote in the transcript and adds its context before the coordinator acts, and
-  that leaves quotes of the newest message alone. The coordinator tried the
-  search in a scratch script and put the hook on the held list, for a later
-  talk on tools.
+  On 24 December a costly trial, no batch, was started on a "Sure!" and stopped
+  by the curator. That evening the skill got three sentences: a yes to an idea
+  is no go until the curator knows the cost, a message raises one subject of
+  the coordinator's own, and a report never says that nothing waits.
 
-  The curator proposed three emojis, 🧱📚🌀, as a sign for the spiral. The
-  coordinator undertook to read them as: hold until the curator says that the
-  reading is done. After the study it said that until the talk about the four
-  decisions named below it would give each point only the length that it needs.
-  That did not end the holding: when the curator named the spiral on the
-  morning and on the afternoon of 24 December, the coordinator held both times.
-  So in those days the sign or the name of the spiral meant to hold, and
-  without it each point was to get an answer of the length that it needs.
-not_taken: >-
-  Distance as the switch for holding. The coordinator had proposed silence for
-  a quote from one message back, then from two, and the study refuted both.
-worked: >-
-  Holding did not make the answers short. After the curator had named the case
-  on the morning of 23 December, 14 of the next 23 texts of the coordinator
-  ended with "Holding", and the median answer to a remark in these hours was
-  still 1.2K characters long.
-
-  On the morning of 24 December the curator was in the spiral again, and was
-  once more the first to say so. The curator asked how far back the core of the
-  talk lay. The coordinator gave the core in three points of a few lines and
-  held. But the first of the three was that nothing waits for the curator,
-  which was false: five matters were open, beside the held list and 58 items in
-  the review queue, where questions wait for the curator. The curator took it
-  for reassurance that hides what the coordinator decides by itself. From that
-  evening on the skill says that a report names what was decided and what is
-  open, and never that nothing waits.
+  The manner of answering had changed for a few replies only. In all ten days
+  the coordinator never noticed a spiral first. The sign 🧱📚🌀, proposed by the
+  curator, was agreed to mean: hold until the reading is done.
 open: >-
-  The four decisions with which the study ends: how the coordinator answers
-  while the curator reads back, whether a program marks each quote from two
-  messages back or more with its source and distance, what happens when an
-  explanation has failed twice, and what may start meanwhile. They had not been
-  talked about. So the skill still had the rule to hold everything while the
-  curator reads back, and the coordinator had undertaken to answer each point
-  in the length that it needs. Which of the two holds when the curator reads
-  back and does not say so was not settled. In the afternoon of 24 December the
-  curator asked for one more study of the spiral. It was to use the annotations
-  that models were going to write on the whole conversation, which were being
-  prepared that day. A script finds only the quotes that were pasted. The
-  annotations would say of each remark what it refers to, and so find the
-  dictated remarks as well. This study went on the held list. The least sure
-  point of the study of ten days is whether a question in the middle of a
-  reading needed its answer at once, since a transcript cannot show that.
+  The study's four proposals had not been talked about: to sort the points in
+  place of holding all; a hook that names a quote's source and distance, and
+  never decides on silence; no third explanation of the same kind; and no new
+  question, reminder or unnamed launch while the curator reads back. So the
+  skill still said to hold everything, and the hook was not built. That a go
+  has to name the launch stood on the held list and not in the skill. The
+  curator had asked for a further study of the spiral.
 from:
   matter: >-
-    8de89394-173f.1 6e2a6085-85eb.2,3 a2c29a11-b6d8.4,5,6 34cec61e-64f7.5,6
-    aa56d504-b899.1
-  wrong: bb8cb58a-a386.2,3 aa56d504-b899.2,3 34cec61e-64f7.3
-  why: 5f3b871d-dc66.2,3,4 56e7664c-7483.2,3
+    8de89394-173f.1 6e2a6085-85eb.2,3 34cec61e-64f7.5,6 aa56d504-b899.1
+    bb8cb58a-a386.2
+  course: >-
+    ee96fb5e-f278.1,3 6f82d328-4cf4.9 1b6f54e9-cc5f.1 f5eb754d-e45c.1
+    28ca543c-e9a5.3 af9d6237-9e0f.9 37759c85-92b5.2 13ee0d75-87a4.9
+    34959afd-de68.7 235201fd-a127.1 81a06985-2a59.1 15735804-0b65.1,2
+    1b393451-54e0.1,2 bb8cb58a-a386.2,3 aa56d504-b899.2,3 5cbca3e8-366c.1
+    03fb7aea-9162.3,4 a2c29a11-b6d8.2,4 34cec61e-64f7.4 22f33f9d-05e5.7
+    8de89394-173f.4,5 9b26ac94-5ad7.1,2 5f3b871d-dc66.5,7 92a84dda-1d83.1,2
+    badee79a-c6ed.1,2,12 fa9a99ed-f776.1,2 95bddde2-18ce.1 87ad072e-6e88.5
+    feb8cc62-6c4e.1,2,3 f5612d4c-88f6.2 b540a963-c828.1 6b57a3a6-659a.5
+    823234fa-c153.1,2,5 41e36a2b-b651.1,2 0f211e1a-79b3.10 68bdedcf-9fee.1,10
+    3cc696fc-0a3a.3,4 21ce6724-fdfe.1,6 4346de23-0698.1,3
+    e07659dd-1f77.1,2,3,4,5,6,7 c6c53889-183f.5,6 0477867c-0882.1,2,3
+    e15306c8-3fa4.1 125b7eef-5e28.3
   method: >-
-    8de89394-173f.4,5 979cfba0-0b0d.6 9b26ac94-5ad7.1,2 c9c42e90-eb08.3,4
-    9ced789e-928a.1,2,3,8
-  result: 5f3b871d-dc66.2,5
-  done: >-
-    5cbca3e8-366c.1 03fb7aea-9162.2,3,9 14e5154b-6404.2 34cec61e-64f7.8
-    5f3b871d-dc66.7 21ce6724-fdfe.6 c6c53889-183f.5,6 0477867c-0882.1,3
-  not_taken: 34cec61e-64f7.4 22f33f9d-05e5.7 5f3b871d-dc66.5
-  worked: >-
-    3cc696fc-0a3a.3,4 21ce6724-fdfe.1 4346de23-0698.1,2
-    e07659dd-1f77.1,2,3,4,5,6,7,17 a568769e-f1d5.1 4ef485a7-2c46.1
-  open: >-
-    5f3b871d-dc66.6,7 56e7664c-7483.4,5 3d637d92-a077.1,2,3,4
-    e15306c8-3fa4.1,2,3
+    8de89394-173f.5 9ced789e-928a.1,2,3 9b26ac94-5ad7.2 c9c42e90-eb08.2,3,4
+  result: 5f3b871d-dc66.2,3,5
+  outcome: >-
+    1b393451-54e0.3 c695d03c-93d6.3,14 5f3b871d-dc66.4 a2c29a11-b6d8.7
+    34cec61e-64f7.8 a568769e-f1d5.1 4ef485a7-2c46.1 7b524c96-484f.1,2
+    fa0bae73-2f15.1,2 e37ea55f-fb5a.1 e7440cba-d036.1,2 eac2f5ba-12e4.7
+  open: 5f3b871d-dc66.6,7 3d637d92-a077.1,2,3,4 e15306c8-3fa4.1,2,3
 commits: >-
-  10cd43d13e the study into the repository, f6bc1aa753 the edit of 13 October,
-  ebfa86725b the sentence on reports, 3fdca81d17 the further study on the held
-  list
+  0b65bf8cef the launch of batch 43 in the boot note, 6d3792ba92 the nineteen
+  files deleted, 54323c51ee and brought back, 10cd43d13e the study into the
+  repository, d3a408c5ac the launch rule in the boot note, ab7dbd255f and on
+  the held list, 3fdca81d17 the further study on the held list, ebfa86725b the
+  three sentences in the skill, 8f015e4beb the check of a yes, in the skill
+  since 18 December
 workers: >-
-  aac10f24f6dee4187 the history of the name and the rule, a83c8a90126dd647f the
-  study
+  a83c8a90126dd647f the study, aac10f24f6dee4187 the history of the name and of
+  the rule, a989975d5a3dd215f the copy that looked for unrecorded promises
 docs:
   "coordinator/process-engineering/text-spirals-2026-12-23/REPORT.md,
   coordinator/process-engineering/text-spirals-2026-12-23/evidence/\
-  messages-and-rule.md,
-  coordinator/process-engineering/text-spirals-2026-12-23/evidence/KINDS.md"
-phases: 98, 100, 102
+  messages-and-rule.md"
+phases: 98, 99, 100, 102, 103, 104
 kind: >-
-  talk with the curator, studies of the past work, text that its reader cannot
-  use
+  talk with the curator, questions and decisions of the curator, rule known and
+  not followed, done without the curator's yes

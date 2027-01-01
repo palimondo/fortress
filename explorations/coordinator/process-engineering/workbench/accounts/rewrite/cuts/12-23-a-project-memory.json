@@ -1,0 +1,99 @@
+{
+ "pieces": {
+  "12-23-launch-without-go": {
+   "a": "the launch of climb batch 43 in the night to 23 December, what the curator and the coordinator said about it, and how the go for the next runs was asked for and given until that evening",
+   "b": "the start and the stop of the large trial of memory designs on the morning of 24 December, its cost, and the two sentences for the skill that the curator approved that night"
+  }
+ },
+ "groups": [
+  {
+   "name": "12-23-gate-last-step",
+   "topic": "the last step of the gate, the full check of a climb batch, which compiles and runs some 500 test programs: how long it takes, what was measured and tried on it, and how it was changed with climb batch 44",
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "phases": [
+    98,
+    99,
+    100
+   ],
+   "files": [
+    "12-23-gate-last-step"
+   ]
+  },
+  {
+   "name": "12-23-index-scattered-reports",
+   "topic": "INDEX, the list of the project's notes, and the reports of studies that lie in many files: the clean-up of 23 December, and the study of how this comes about and of what keeps the coordinator to a rule",
+   "from": "2026-12-23",
+   "to": "2026-12-23",
+   "phases": [
+    98,
+    100
+   ],
+   "files": [
+    "12-23-index-scattered-reports",
+    "12-23-guards-against-repeated-faults"
+   ],
+   "why": "You asked whether the workers, the briefs or the coordinator had scattered the reports, and whether the coordinator had known the rule; one worker answered both in one closing report, and its comparison of rules, reminders and hooks is the part on which the changes to INDEX's check and to the skills rest."
+  },
+  {
+   "name": "12-23-lost-points-inventory",
+   "topic": "the inventory of 23 December of what the curator and the coordinator had opened, decided and promised in the chat since 19 December: how it was made, what it showed, and what was done with it that day",
+   "from": "2026-12-23",
+   "to": "2026-12-23",
+   "phases": [
+    98,
+    99,
+    100
+   ],
+   "files": [
+    "12-23-lost-points-inventory"
+   ]
+  },
+  {
+   "name": "12-23-wall-of-text-spiral",
+   "topic": "how the coordinator answers while the curator reads back in the chat and remarks on older passages, which the curator calls the wall of text spiral: the night and morning of 23 December with the launch of climb batch 43 in it, the study of ten such days, and how the two dealt with it and with the go for a batch until the evening of 24 December",
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "phases": [
+    98,
+    99,
+    100,
+    102,
+    103,
+    104
+   ],
+   "files": [
+    "12-23-wall-of-text-spiral",
+    "12-23-launch-without-go/a"
+   ],
+   "why": "When you asked on the morning of 23 December why the coordinator had not noticed that you were reading back, it answered that this also explained the launch in the night, since it had taken your remark on an older passage for the go; the hook for quotes and the study came out of the same hours."
+  },
+  {
+   "name": "12-24-project-memory-designs",
+   "topic": "a short memory of the project and a map of its outstanding work: the curator's wish of the morning of 24 December, the look at earlier efforts, the trials with fresh Opus sessions and how they were launched, and what the two made of the designs",
+   "from": "2026-12-24",
+   "to": "2026-12-24",
+   "phases": [
+    101,
+    102,
+    103
+   ],
+   "files": [
+    "12-24-project-memory-designs",
+    "12-23-launch-without-go/b"
+   ],
+   "why": "The second launch without your go was the first, large trial of these same designs, and when you had stopped it the small trial took its place within minutes; with the launch of climb batch 43 the day before it shares only the kind of mistake."
+  }
+ ],
+ "beside": [
+  "12-24-inventory goes on from 12-23-lost-points-inventory: it begins one day later with checks of the same kind, and the one of the morning of 24 December found that the task of 12-24-project-memory-designs had dropped from the coordinator's list.",
+  "12-19-self-check-readers holds the comparison of readers that the curator recalled on the morning of 23 December, out of which the first check in 12-23-lost-points-inventory came.",
+  "12-22-the-end-of-a-batch holds the study whose seven new lines in INDEX set off 12-23-index-scattered-reports, and its answer on the gate's longest step is where 12-23-gate-last-step begins.",
+  "12-23-batch-workflow-rebuilt was talked through on the same afternoon as 12-23-gate-last-step, and it was the curator's condition for the next launch in the same message that ordered 12-23-lost-points-inventory.",
+  "12-23-finished-patches tells of the rehearsal of climb batch 44, in which the patches of 12-23-gate-last-step were tried together with the others.",
+  "12-22-waits-past-the-cache holds the script that refuses a second wait, which 12-23-guards-against-repeated-faults (here in 12-23-index-scattered-reports) cites as a case where a tool held and a sentence did not.",
+  "12-24-two-studies-of-the-talk takes up on 24 December the question of 12-23-guards-against-repeated-faults (here in 12-23-index-scattered-reports), why the coordinator's faults come back, without naming that report.",
+  "12-24-workbench ran on the same morning as 12-24-project-memory-designs; the curator's ideas of a memory stand in the talk on the workbench, and the workbench's script found the true cost of the stopped trial.",
+  "12-24-annotations is the work on which the further study of the spiral, ordered on the afternoon of 24 December in 12-23-wall-of-text-spiral, was to be built."
+ ]
+}

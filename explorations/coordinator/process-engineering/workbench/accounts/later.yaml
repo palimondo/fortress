@@ -296,7 +296,8 @@
   2026-12-23:
     what: >-
       A study of what feeds a wall of text was made, so the spiral had come
-      back. The episode 12-23-wall-of-text-spiral has this.
+      back. The episode evidence/before-the-rewrite/12-23-wall-of-text-spiral
+      has this.
     docs: coordinator/process-engineering/text-spirals-2026-12-23
 09-19-defects-without-a-test:
   2026-09-20:
@@ -358,7 +359,8 @@
       The step at the boot had fed the opposite fault. It named every note
       without a line, and the coordinator had caused 226 of 242 lines for
       reports that only feed another report. Since that day the check names
-      such studies first. The episode 12-23-index-scattered-reports has this.
+      such studies first. The episode
+      evidence/before-the-rewrite/12-23-index-scattered-reports has this.
     docs: >-
       coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md
   2026-12-31:
@@ -1355,8 +1357,8 @@
   2026-12-23:
     what: >-
       With 501 programs the step had taken 48 minutes; compiled in one JVM for
-      each library it takes about 15. The episode 12-23-gate-last-step has
-      this.
+      each library it takes about 15. The episode
+      evidence/before-the-rewrite/12-23-gate-last-step has this.
     docs: coordinator/tools/suite-compiled/README.md
   2026-12-25:
     what: >-
@@ -2200,22 +2202,19 @@
       the ground. The commits name a test for the next batch in which a rung
       takes a test away.
     commits: f195625d36 0bb2a38eca
-12-23-guards-against-repeated-faults:
+12-23-index-scattered-reports:
   2026-12-31:
     what: >-
       The gap in the check of the serving model was still there:
       `.claude/hooks/model-check.sh` accepts every Opus and was last changed on
       25 October.
-    commits: 05a4fdb115
-12-23-index-scattered-reports:
-  2026-12-31:
-    what: >-
+
       INDEX had 810 lines, after 738 on the evening of 23 December, so it grew
       again by about nine a day. `check-index.sh` named six studies with three
       new notes or more. No trace was found that the test set for 30 December
       was made.
-    commits: cdaa3ae300 c38a2e2608
-12-23-launch-without-go:
+    commits: 05a4fdb115, cdaa3ae300 c38a2e2608
+12-23-wall-of-text-spiral:
   2026-12-25:
     what: >-
       The rewritten skill has a paragraph of its own, that a launch waits until
@@ -2226,17 +2225,7 @@
 
       The coordinator's skill, written anew, says under "When he reads back"
       that a held point is no yes and settles nothing.
-    commits: 91fccf8516
-12-23-lost-points-inventory:
-  2026-12-26:
-    what: >-
-      The check became a hook, by which a fresh Sonnet reader lists at each
-      compaction what no file holds. The episode
-      evidence/before-the-rewrite/12-24-inventory has this.
-    commits: 1704ef805f
-12-23-wall-of-text-spiral:
-  2026-12-25:
-    what: >-
+
       The skill, written anew, has the name of the spiral, the curator's sign
       for it, and that what the curator sets right or stops takes effect at
       once and is not held.
@@ -2247,6 +2236,13 @@
       too many pieces of work ran at once. The four decisions of the study
       still stood open on the held list, and no hook for quotes had been built.
     from: acbf201b-35de.1,2,3 3d637d92-a077.1,2,4 e15306c8-3fa4.1,2,3
+12-23-lost-points-inventory:
+  2026-12-26:
+    what: >-
+      The check became a hook, by which a fresh Sonnet reader lists at each
+      compaction what no file holds. The episode
+      evidence/before-the-rewrite/12-24-inventory has this.
+    commits: 1704ef805f
 12-24-clone-hook:
   2026-12-31:
     what: >-

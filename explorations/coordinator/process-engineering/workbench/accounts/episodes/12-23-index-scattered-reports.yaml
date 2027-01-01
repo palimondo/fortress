@@ -1,184 +1,153 @@
 episode: >-
-  INDEX and scattered reports: 242 of its 928 lines stood for reports that only
-  feed another report, since the check at each boot asked for a line for every
-  note; `check-index.sh` now asks for one for each study
+  INDEX, the list of the notes, filled with reports that only feed another: 928
+  lines cut to 735, the coordinator's briefs and the boot's check found as the
+  cause, and which guards hold it to a rule
 when: 2026-12-23
 matter: >-
   INDEX (`explorations/coordinator/INDEX.md`) has one line for each note of the
-  project. It is searched by words before a fact is called absent or a study is
-  begun. A study with several workers has several reports. By a rule of 22
-  October only the report that joins them gets a line. The reports that only
-  feed it, called inputs here, go into a folder named `evidence`, whose files
-  need no line. The curator wanted each line to be a real answer, so that
-  nobody works out again what is known already. A shorter INDEX alone was not
-  the aim.
-wrong: >-
-  In the night to 23 December a study of the batch workflow had put seven lines
-  into INDEX, one for each of its workers. The curator saw it, wanted one line
-  for that study, and asked whether INDEX held more of the kind and how it had
-  come about. Of the 928 lines 542 stood in 17 groups. The lines of a group
-  serve one question, and both the reports that answer it and their inputs are
-  counted in it. Lines that stood for an input came to 242 in all. Another 16
-  such lines, from two days of September on which lines for older notes were
-  added in bulk, are left out of this number and of those below.
+  project, and is searched before a study begins or a fact is called absent. If
+  several reports feed one, only the one that joins them gets a line, by a rule
+  of October in the coordinator's skill. The others go into a folder named
+  `evidence`, whose files need none.
 
-  Besides, a search of INDEX printed only the first ten lines that matched, the
-  oldest first. For "numeral" the note with the answer that held was the 48th
-  of 50 matches, so no search ever showed it.
-why: >-
-  The curator ordered a study of INDEX, and its closing report traced each of
-  the 242 lines to the one who had caused it. It was not the workers. They did
-  what their brief said. The study read the briefs of all 497 workers whose
-  note had a line, whether the note was an input or an answer. Of 285 notes for
-  which the brief asked for a line, the worker wrote it for 277. Of 177 notes
-  for which the brief kept the worker away from INDEX, the worker stayed away
-  for 170. One brief in three was of this second kind, mostly by the words
-  "Commit only that file", since the line in INDEX is another file. For 36 of
-  the 177 notes the workers' skill asked for the line all the same, and each of
-  these workers followed the brief. The coordinator had caused 226 of the 242
-  lines. 98 stood for files that it had written itself. For 59 its brief had
-  ordered the line. 69 were added after the worker had ended, by the
-  coordinator or by somebody whom it sent.
+  On the morning of 23 December the curator saw that INDEX had seven lines for
+  one study with seven workers. The curator wanted one, and a search for more
+  of the kind.
+course: >-
+  The curator first had the coordinator say the goal back: each line is a real
+  answer, so that nobody works out again what is known, and a shorter INDEX
+  alone is not the aim. Then the curator asked also for the cause. Had workers
+  not followed their instructions, or had the coordinator's briefs overridden
+  the skills, and did the coordinator know the rule? Had INDEX grown in a jump,
+  and from what?
 
-  The coordinator knew the rule. From 16 November on it read the rule at nearly
-  every boot, the reading that a session does after each compaction. From that
-  day on it caused 63 of the 226 lines, and 59 of these 63 came after it had
-  read the rule in the same context. That the number 59 stands here twice is
-  chance. But the rule stood only in the part of its skill about the record.
-  The part about briefs did not have it, nor did the workers' skill. And the
-  list of steps for the boot said the opposite: run
-  `explorations/coordinator/check-index.sh`, which prints the notes without a
-  line, and add a line for each. That step has a command, a moment and a list
-  to work off. The rule had none of the three, and did not say who moves the
-  files. On 17 December the coordinator read the rule and 47 seconds later
-  added eleven lines against it, because the check had listed them.
+  One worker read all 928 lines and grouped those that serve one question. It
+  found that the search of INDEX printed only ten matches, the oldest first.
+  For "numeral" the answer that held was the 48th of 50, so no search had ever
+  shown it. A change of one line brought it to the 3rd place. All the proposed
+  moves together would have brought it to the 33rd.
 
-  No model was the cause: the same fault came under five different models. Nor
-  was there a sudden rise. INDEX had grown by some nine lines on each working
-  day, because the work did, and four studies in five had one line.
+  The coordinator judged the groups, and two workers reworded 118 lines and
+  moved some 190 files within half an hour.
+
+  Others looked for the cause. No report said so far which faults of the
+  coordinator had come back, and which guard against them had held. The
+  coordinator gave this question to the closing report too.
+
+  In the evening the curator ordered a copy of the coordinator to close out the
+  other reports of the last days whose results lay scattered. It wrote on the
+  first page of 19 reports what had been decided since and what was open, and
+  corrected three that were wrong in part.
+cause: >-
+  INDEX had grown evenly, by some nine lines on a working day, because the work
+  did. There was no lasting jump, and no model could be shown as the cause.
+
+  242 lines stood for a report that only feeds another. 226 go back to the
+  coordinator, which had written the file itself, ordered the line in a brief,
+  or added it later. The workers did what their brief said. Many briefs said
+  "Commit only that file", and the line is in another file. In 36 cases the
+  workers' own skill asked for the line, and every worker followed the brief.
+  So a skill does not repair a mistake in a brief.
+
+  The coordinator knew the rule. Since the middle of November it caused 63 such
+  lines, 59 of them after it had read the rule in the same context. But the
+  rule did not stand in the part of its skill on briefs. It named no command,
+  no moment and nobody who moves the files. A step of the boot, the reading
+  after a compaction, had all of this: run `check-index.sh`, and add a line for
+  each note that it prints. The list to work off won against the rule to
+  remember.
 method: >-
-  1. Separate the analysis from the change, by the curator's order. One Opus
-  worker read all lines and moved nothing, the coordinator judged each group,
-  and another worker carried out what was approved.
+  1. Group by question and not by folder. Open the report that is the answer
+  today, and see whether it stands without the others.
 
-  2. Group by question, and not by folder. For each group the worker had to
-  open the report that is the answer today and check that it gives the answer
-  without the others. It had to say what each other file is: an input, a report
-  that a later one replaced, or an answer of its own that keeps its line. It
-  had to count which living texts cite the files that would move, and to say
-  how sure it was. The brief asked for the groups in the order of what a
-  searcher gains, "not by how many lines go", and for the single lines that
-  send a searcher to a wrong answer.
+  2. Repair the search first, then the lines, and move files last. Nine lines
+  sent a searcher to a wrong answer, and 58 were so long that they matched
+  almost any search. A new line says what the note answers, what it found and
+  what overtook it, and is written from the note itself.
 
-  3. Repair the search first. `facts-extract.sh 'index:WORDS'` in
-  `explorations/coordinator/tools/` now prints the newest ten matches, newest
-  first, by a change of one line. This brought the answer for "numeral" from
-  the 48th place to the 3rd. All the moves together would have brought it to
-  the 33rd.
+  3. Move the inputs with `git mv` and delete nothing. Correct the path only in
+  texts that describe the present.
 
-  4. Then repair the lines, before any file is moved: 9 that sent a searcher to
-  a wrong answer, 42 that broke off in the middle of a sentence, 58 on reviews
-  written after a batch had landed, lines so long that they matched almost any
-  search. The new text of a line says what question the note answers and what
-  it found, in the words that a search would use. It is written from the opened
-  file and not from the old line.
+  4. Leave alone what does not repay it, such as 46 reviews of batch plans that
+  some 126 texts name.
 
-  5. Then move the inputs with `git mv` into `evidence` folders and strike
-  their lines. Nothing was deleted. Where a text describes the present, such as
-  the record, a tool or a page, its pointer to a moved file was corrected. A
-  finished report keeps the old path, since git finds the file by its name.
+  5. Then run the scripts that use the paths. One looked into a folder from
+  which its files had gone, found nothing, and gave no error. This was seen
+  only eight hours later.
+guards: >-
+  The closing report judged the guards against fourteen faults of the
+  coordinator by what happened afterwards.
 
-  6. Where no report gave the answer of a group, write it. How FACTS and
-  POSITIONS had been cut or rewritten, five times since October, stood in 32
-  lines and in no report. One was written that can be read without the 32.
+  A tool, a hook or a script that does the step or refuses it held in five
+  cases of five. But it sees only what it names: the hook that checks which
+  model serves lets every Opus pass, and was silent when an older one served.
+  And it serves a wrong aim as firmly as a right one, as the check on INDEX
+  did.
 
-  7. For the cause, do not count the lines of each day, since more work brings
-  more reports. The measure was the lines for each study. Two Sonnet workers
-  only collected, for each scattered study, what the brief had said, what the
-  skill had said on that day and which model had written the brief.
+  A hook that only reminds helped little. One asks the coordinator, at each
+  write to the record, to read the curator's own words again. It fired 116
+  times, and a reading was seen after 6.
 
-  8. This study kept the rule itself, by a sentence in the common part of its
-  briefs: everything goes into the study's `evidence` folder "and gets no INDEX
-  line: one report closes the study later".
+  A numbered step of the boot gets a text read, but not followed. A sentence
+  that forbids exact words, in the text that is open at that moment, about
+  halved them.
 
-  9. In the evening the curator had those reports of the last days closed out
-  whose results still lay scattered. A copy of the coordinator, which starts
-  with all of its context, went through 19 files. It wrote on the first page of
-  each what had been found, what had been decided after the report and by whom,
-  and what was open. Three of them turned out to be wrong in part, and it
-  corrected them. One, for example, still advised a step that the curator had
-  refused.
-done: >-
-  The check was changed, since the coordinator works off what it prints. It
-  names first each study with three new notes or more. By a study it means a
-  folder, and it leaves out five folders that hold notes on many subjects, such
-  as `explorations/reviews/`. A note is new if it has no line, or if its line
-  came in during the last seven days. Above them it says: "One line for the
-  result. The notes that only feed it go into the folder's evidence/ by git mv,
-  and get no line; a note that answers a question of its own keeps its line."
-  Tried on four past states of the tree, it named the studies that had been
-  scattered then. The list only asks. It does not make the check fail, for two
-  reasons: the reports of a study can answer different questions, and the
-  workflow that updates the record after a batch undoes its work when the check
-  fails.
+  A general sentence in a skill had no effect that could be counted. While this
+  study ran, the coordinator launched climb batch 43 without the curator's go,
+  with the rule in front of it.
 
-  The skills were changed at the places that are open when the fault is made.
-  The coordinator's part on briefs says that a report on which another one
-  draws goes into the `evidence` folder beside that other report and gets no
-  line, and that no brief tells a worker to commit only its report. The review
-  of a batch plan goes into such a folder from the start. The worker that
-  writes the joining report moves the others. The workers' skill got the same
-  exception. The step of the boot now says to do what the check prints for the
-  notes of one study.
-not_taken: >-
-  More words on the rule, since it had been read before 59 of the 63 breaches.
-  A hook that reminds at each launch: a hook of November, which tells the
-  coordinator at each write to the record to read the curator's own words
-  again, had fired 116 times in six days, and after only 6 of these was the
-  coordinator seen to read them again. A limit on the number of lines, since
-  most studies have one line. The 46 reviews of batch plans, which are written
-  before a launch and are none of the 58 above, stayed in INDEX, because some
-  126 texts name them and the gain was the smallest.
-worked: >-
-  INDEX went from 928 to 735 lines within that morning and stood at 738 in the
-  evening, with no text lost. The check then named no scattered study. The
-  scripts that had been moved still ran, but three others named old paths and
-  were repaired.
+  To take out the text that teaches the fault worked each time that it was
+  tried, at least for some days.
+outcome: >-
+  INDEX had 735 lines after the clean-up and 738 in the evening, and no text
+  was lost.
+
+  `check-index.sh` now names first each folder with three new notes or more,
+  and says that one line for the result will do. It only asks, since the notes
+  of a folder can answer different questions.
+
+  The rule now stands where the fault is made. By the part on briefs, a report
+  on which another will draw is written into `evidence` from the start, without
+  a line, and no brief tells a worker to commit only its report. The workers'
+  skill has the rule too. The step of the boot was changed as well, though the
+  report had wanted the curator's yes for that and the talk shows none.
 open: >-
-  Whether the cause is gone. The report set a test for 30 December: the check
-  names no study, or only studies whose reports answer different questions, and
-  the week brings fewer than five lines for inputs, after 14, 21, 6 and 20 in
-  the last four full weeks. The changed check alone does not reach all. By the
-  report's count it would have named 70 of the 128 lines for inputs that had
-  come in since 22 October. The others were mostly single files. Some groups
-  were left for later, such as the notes on the batch workflow until the new
-  workflow had landed.
+  Some groups were put off, among them the notes on the batch workflow, the gap
+  ledger and the skills. The study's `groups.md` and `judgement.md` hold them
+  ready.
 
-  The curator had asked whether the workers, the briefs or the coordinator had
-  caused the scattering. The coordinator only told the curator that the closing
-  report answers this, with counts. It did not say in the talk of that day what
-  the answer was, namely that it had been the coordinator.
+  Whether the cause is gone was to be counted on 30 December with `growth.py`.
+  The new check alone would have reached 70 of the 128 such lines since
+  October. The faults that only sentences stood against got no stronger guard.
+
+  The curator was told that a report answers the question of cause, and not the
+  answer: the coordinator's briefs and its check. In the evening the curator
+  had to ask whether the reports had been joined.
 from:
-  matter: c8373f02-533a.2 9a0bd5ba-80ce.1 f565c7a1-a692.1,2
-  wrong: c8373f02-533a.1,3,4 9a0bd5ba-80ce.2 f9e4150b-24d8.2
-  why: f565c7a1-a692.3,4,6 a9b8a980-a84b.3,4,5 13ee0d75-87a4.2
-  method: >-
-    c8373f02-533a.5 9a0bd5ba-80ce.7,8,9,10 f9e4150b-24d8.3,4,5,6
-    7dd4b392-7836.1,2 13ee0d75-87a4.4,7,10 15e7bd2a-6509.1 eda7431b-7868.1,2
-  done: 9a1acef0-727b.3
-  not_taken: f9e4150b-24d8.7 9a0bd5ba-80ce.9
-  worked: 9a1acef0-727b.1,2
-  open: f565c7a1-a692.4,6 b7acb9b7-f68c.3 2362562c-f411.1,2 9a1acef0-727b.2,3
+  matter: c8373f02-533a.1,2,3,4,5 9a0bd5ba-80ce.2
+  course: >-
+    c8373f02-533a.6,7 9a0bd5ba-80ce.1,7,8,9,10 f565c7a1-a692.1,3,4,6,9
+    7dd4b392-7836.1,2 a9b8a980-a84b.1,3,4,5,7,8,9,10 13ee0d75-87a4.1,4,5,6
+    34959afd-de68.1 f9e4150b-24d8.2,3,4,5,6,8 15e7bd2a-6509.1 eda7431b-7868.1,2
+  cause: a9b8a980-a84b.3,4,5 13ee0d75-87a4.2
+  method: f9e4150b-24d8.4,7 9a0bd5ba-80ce.8,9,10 13ee0d75-87a4.4,10
+  guards: 092bce6f-da9f.7 15735804-0b65.1 1b393451-54e0.1,2
+  outcome: 9a1acef0-727b.1,2,3
+  open: b7acb9b7-f68c.3 2362562c-f411.2,3 9a1acef0-727b.1,2
 commits: >-
   cb054317f1 the search, 4d2f647468 the lines, 21ef0c2e4d to d022f51df4 the
-  moves, c64200977a e02a5ec911 the missing report, d2bb4e010b the check,
-  71d04f3496 d3a0174acf 52431265f6 the skills, 9858cd1788 the step of the boot,
-  04955b9111 old paths, 8ccfea807f to d5361145f8 the evening
+  moves, c64200977a e02a5ec911 the missing report and its moves, 10cd43d13e the
+  closing report into the repository, d2bb4e010b the check, 71d04f3496
+  d3a0174acf 52431265f6 the skills, 9858cd1788 the step of the boot, 04955b9111
+  old paths, 8ccfea807f to d5361145f8 the reports closed out in the evening,
+  138f75568d 1582f7ee9c those whose workers ended later
 workers: >-
-  a781a131008cf64d5 the groups, a76558c014a068d3e the moves, a41bef52a41278b20
-  the missing report, ac5bea95150fb97ee the growth, a0612527be3a39641
-  a011bccead3a943e9 the collectors of the briefs, a3fa9a0629c85aeff the closing
-  report, a41c240e9a162a1a1 the check, a5fe0e62be63cbc3d the evening
+  a781a131008cf64d5 the groups, a76558c014a068d3e the lines and the moves,
+  a41bef52a41278b20 the missing report, ac5bea95150fb97ee the growth,
+  a0612527be3a39641 a011bccead3a943e9 the collectors of the briefs,
+  a3fa9a0629c85aeff the closing report with the guards, a41c240e9a162a1a1 the
+  check and the old paths, a5fe0e62be63cbc3d the 19 reports, a85a9273dcee34146
+  a24e811ff3a1c5b9f the reports left over
 docs:
   "coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
   coordinator/process-engineering/index-consolidation-2026-12-23/evidence/\
@@ -188,6 +157,9 @@ docs:
   coordinator/process-engineering/index-consolidation-2026-12-23/evidence/\
   judgement.md,
   coordinator/process-engineering/index-consolidation-2026-12-23/evidence/\
-  growth.md"
+  growth.md,
+  coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md"
 phases: 100
-kind: the record, store that only fills, rule known and not followed
+kind: >-
+  the record, studies of the past work, rule known and not followed, store that
+  only fills
