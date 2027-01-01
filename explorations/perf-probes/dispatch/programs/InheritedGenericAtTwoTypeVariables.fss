@@ -1,0 +1,14 @@
+(* An inherited generic method of one parameter beside an own varargs one, called in a generic function with two values of type parameters. *)
+component InheritedGenericAtTwoTypeVariables
+export Executable
+object Box[\T\](v: T) end
+trait H0
+  m[\T\](x: T): String = "T"
+end
+trait H1 extends H0
+  m(x: Any, ys: (Object, Box[\String\])...): String = "Any, ... " || |ys|
+end
+object Ob extends H1 end
+within[\X, Y\](h: H1, a: X, b: Y): String = h.m(a, b)
+run(): () = println(within(Ob, 3, Box[\String\]("s")))
+end

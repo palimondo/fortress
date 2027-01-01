@@ -1,0 +1,9 @@
+(* A declaration whose type parameter stands at two places, beside one that has types there which exclude each other.  At T = Any both take ("s", "t", 3), and neither is the more specific, so the set is to be refused (Specification/advanced/overloading.tex, "Meet Rule").  The checker accepts it, and compiled it prints "plain"; walk refuses it at load. *)
+component TypeParameterAtTwoPlaces
+export Executable
+p[\T\](x: Object, y: T, z: T): String = "generic"
+p(a: Any, b: String, c: ZZ32): String = "plain"
+p(a: Any): String = "Any"
+held(a: Any): String = p(a)
+run(): () = println(held(("s", "t", 3)))
+end

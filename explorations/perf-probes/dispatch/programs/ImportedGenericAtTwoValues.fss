@@ -1,0 +1,12 @@
+(* Two values at Any, which an imported generic declaration of one parameter takes as one tuple, beside an own declaration of two parameters.  Walk prints "Any, String" and "Object, ZZ32"; the compile stops, "Can't find the declarations of the overloaded name at its type". *)
+component ImportedGenericAtTwoValues
+import ImportedGenericLib.{g}
+export Executable
+g(x: Object, y: ZZ32): String = "Object, ZZ32"
+run(): () = do
+  a: Any = 3
+  b: Any = "s"
+  println(g(a, b))
+  println(g(a, a))
+end
+end
