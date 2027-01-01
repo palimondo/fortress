@@ -202,13 +202,16 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
 
     /* Whether o, which a type declares, keeps that type from inheriting p: Some(true) where
      * their parameter types without self are the same, Some(false) where o has the modifier
-     * override and p's lie below o's. A declaration whose parameter types cannot be read
+     * override and p's lie below o's. A varargs declaration stands for one of each number of
+     * parameters, so m(x: Any) has the same as m(x: Any, ys: Any...) at one value alone, though
+     * it takes all that the other takes. A declaration whose parameter types cannot be read
      * replaces nothing, and nothing replaces it. */
     private def replaces(o: Declaration, p: Declaration): Option[Boolean] =
       if (!sameKind(o._1, p._1) || !takesAsMany(o, p)) None
       else (parameters(o), parameters(p)) match {
         case (Some(od), Some(pd)) =>
-          if (schemas.equivalentED(pd, od)) Some(true)
+          def takesMany(d: Declaration) = signature(d).exists(_.varargs.isDefined)
+          if ((takesMany(o) || !takesMany(p)) && schemas.equivalentED(pd, od)) Some(true)
           else if (o._1.mods.isOverride && schemas.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }
