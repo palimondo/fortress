@@ -1320,10 +1320,10 @@ members.get(0) + "\n" +
             return arms;
         }
 
-        /* Whether run, a varargs declaration, can take all the values as one tuple too, beside taking them one by one. */
+        /* Whether f, a varargs declaration that run is of, can take all the values beside a method's receiver as one tuple too, beside taking them one by one. */
         private boolean takesTogether(TaggedFunctionName run, TaggedFunctionName f) {
             boolean takesOneAsGiven = array < 0 && count == 1 && takesAsGiven(run, f);
-            return receiver(run != f) == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(run, f).takesTogether();
+            return selfIndex() == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(f, f).takesTogether();
         }
 
         /* Adds the arms for one way of having the values, those after the first where they can apply to a call. */
