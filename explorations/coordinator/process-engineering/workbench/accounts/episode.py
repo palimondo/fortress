@@ -1,4 +1,4 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 1,250 words in the fields of text it asks for a cut, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 1,250 words in the fields of text it asks for a cut, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader. --short prints all in short form, in the order of the days, for a reader who looks across them (../arcs/subjects.md): name, days, first line, matter, outcome and what stood open. It leaves out the kinds, since they are a sorting of ours already, and exits 1 and names the episodes that have no outcome yet, which are of the first form. --on WORDS [PATH] gives the episodes of a subject, in the order of the days: those whose text holds the words, a pattern such as '\bFACTS\b', each with the fields in which they stand and how often, those that name a commit by which the file PATH changed, and the later finds (later.yaml) that hold the words.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
@@ -103,6 +103,16 @@ def check(f):
     bad += ['from names a field that is not there: ' + k for k in src if k not in d] + ids_bad(src)
     text = ' '.join(str(d.get(k) or '') for k in d if k not in ('from', 'commits', 'docs', 'phases'))
     return bad + speaks(text) + sources_bad(d) + workers_bad(d.get('workers') or '')
+def on(words, path=None):                  # the episodes of a subject
+    here = os.path.dirname(os.path.abspath(__file__)); hits = lambda v: len(re.findall(words, v, re.I)); found = []
+    log = {h[:8] for h in subprocess.run(['git', '-C', ROOT, 'log', '--format=%H', 'main', '--', path], capture_output=True, text=True).stdout.split()} if path else set()
+    later = read(open(os.path.join(here, 'later.yaml'), encoding='utf-8').read())
+    for f in sorted(glob.glob(os.path.join(here, 'episodes/*.yaml'))):
+        d = read(open(f, encoding='utf-8').read()); n = os.path.basename(f)[:-5]
+        x = dict(name=n, when=d['when'], line=d['episode'], fields={k: hits(v) for k, v in d.items() if isinstance(v, str) and k not in ('when', 'commits', 'workers', 'docs', 'phases', 'kind') and hits(v)},
+                 commits=len({c[:8] for c in re.findall(r'\b[0-9a-f]{8,12}\b', d.get('commits', ''))} & log), later=[day for day, e in later.get(n, {}).items() if hits(e.get('what', ''))])
+        if x['fields'] or x['commits'] or x['later']: found.append(x)
+    return found
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--kind'] and len(sys.argv) == 3:
         for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
@@ -119,6 +129,15 @@ if __name__ == '__main__':
             for k in d['kind'].split(','): kinds[k.strip()] = kinds.get(k.strip(), 0) + 1
         print('\nFields of their own, in how many episodes, with one for example:', '; '.join('%s (%d, %s)' % (k, len(v), v[0]) for k, v in sorted(own.items(), key=lambda x: -len(x[1]))) or 'none')
         print('\nKinds, in how many episodes:', '; '.join('%s (%d)' % (k, kinds.get(k, 0)) for k in ABOUT + SORT))
+        sys.exit()
+    if sys.argv[1:2] == ['--on'] and len(sys.argv) in (3, 4):
+        found = on(*sys.argv[2:]); near = [x for x in found if {'episode', 'matter'} & set(x['fields'])]
+        for title, l in (('In the first line or the matter', near), ('Further down, in a commit, or only in what was found later', [x for x in found if x not in near])):
+            print('%s (%d):\n' % (title, len(l)))
+            for x in l:
+                where = ['%s %d' % (k, n) for k, n in x['fields'].items()] + ['commits on the file %d' % x['commits']] * bool(x['commits']) + ['found later: ' + ', '.join(x['later'])] * bool(x['later'])
+                print('%s  %s  (%s)' % (x['name'], ' '.join(x['line'].split()), '; '.join(where)))
+            print()
         sys.exit()
     if sys.argv[1:] == ['--short']:
         old = []
