@@ -17,7 +17,7 @@
   - **Open:** whether the content under it is sound. The final report on FACTS is the test, since it was written from the same arc.
   - **Nothing is rebuilt before he has talked it through.**
 - **08:15 UTC (`30769b94-8a8e`) At the final report on FACTS,** on the page with the three reports (https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke), he quotes the third sentence of its opening, "Nobody has shown yet that facts make the work better, so the next batch has to count what its facts do.", and asks: "Are you deliberately trying to piss me off?"
-  - **What follows at once:** the count of what the next batch's facts do is out. It comes in by no plan, no brief and no review.
+  - **What the coordinator took from it at once:** the count of what the next batch's facts do is out. It comes in by no plan, no brief and no review.
   - **The coordinator's diagnosis, its own and not confirmed by him:** `write.md`, the brief for an arc's writer, lets count as "works" only "a measurement made afterwards, or a later time when the trouble should have come and did not", and says of "nobody looked" that "it is no lesser finding". So the writers turn a missing count into a doubt about what he has seen for months. It stands in all three arcs: `whether-facts-make-better-work` (facts), `the-planners-reading` (worker-ground), `principles-for-what-nobody-foresaw` (rewritten-texts). It is the same fault as with the count of 25 December on a full context.
   - **A clone's addition to it:** the briefs `control.md` and `ends.md` have the same rule, so the control sample, which never saw `write.md`, holds the same doubt ("never measured, though it is the curator's main reason for it").
   - The report stays as it is while he reads it.
