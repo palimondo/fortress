@@ -1,0 +1,5 @@
+# The class of the instance has one method for the two, and it runs the overload whose where clause fails there; the expected failure turns red when it runs the other.
+tests=XXXWhereBoundOverloadSameAtInstanceCompiled
+run
+run_out_contains=REACHED
+run_err_contains=own =/= any; where it fails
