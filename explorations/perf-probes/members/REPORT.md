@@ -1,4 +1,4 @@
-<!-- Report of the probe members, 31 December 2026: its methods rung, and in parts of their own its second rung, the object expressions, and its third, a member that states its condition itself. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial of the way not taken for R-773; decision-record.md, the reasoning behind the specification's change; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe members, 31 December 2026: its methods rung, and in parts of their own its second rung, the object expressions, and its third, a member that states its condition itself. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial of the way not taken for R-773; decision-record.md, the reasoning behind the specification's change; READER.md, READER-OBJECTS.md and READER-WHERE.md, what the reader of each rung found; programs/reader-where/together-2/class-plan-condition.patch, which the third rung needs on probe/together-2. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # Members: which methods a type has
 
@@ -312,6 +312,8 @@ On `1b706049d2`, three other workers beside (load 8 to 12):
 
 # The third rung: a member states its condition itself
 
+**It lands only together with `dispatch` and `probe/together-2`, with `class-plan-condition.patch` on it.** The checker now lets programs through that the base refused. It reads each member where its clause holds, as the curator decided. But the code generator of this branch holds one body for all instances, so it answers some of these programs wrongly and says nothing. `dispatch` tests a clause at the run, `together-2` has both declarations in the class plan, and the patch orders two overloads under their clauses. `READER-WHERE.md` has the programs, by weight. Without the third rung the branch ends at `12e7179e89`, and the two rungs up to there wait for neither.
+
 ## What it brings
 
 **The curator's decision on R-773, on both paths.** Every member of a type is there at each instance, and its body is checked without the conditions of the `extends` entries. A member whose own `where` clause states a condition on its type's static parameter is there, and is checked, exactly where that holds:
@@ -324,7 +326,7 @@ end
 ```
 
 - **One place says which condition a member has:** `Members.stated`, read from `Signature`, beside the conditions of the entries. So the checks, the calls, the scope of a body and the class plan have it from the table that they read already.
-- **A size condition is read there too,** since the specification says the same of both. Before, a call alone read it. So `size(): ZZ32 where { b > 0 }` counted as the body of an abstract `size` also at `b` 0, and a call at 0 was refused where an inherited `size` is there.
+- **A size condition is read there too,** a boolean one among them, since the specification says the same of all. Before, a call alone read it. So `size(): ZZ32 where { b > 0 }` counted as the body of an abstract `size` also at `b` 0, and a call at 0 was refused where an inherited `size` is there.
 - **What nobody asks any more is gone:** `KindEnv.withExtendsConditions`, which laid the entries' conditions over all members, its copies in `OverloadingChecker` and `TypeWellFormedChecker`, the 45 lines of `unmetWhere` in `Functionals`, and walk's `FGenericFunction.checkWhere`. All of them were the revival's.
 - **A member with a clause is the body of an abstract method** exactly where its clause holds. The same clause as the entry's or a wider one is accepted, and a narrower one is refused, 'has no concrete implementation'.
 - **The message names the condition** for a method, a getter, a setter, an inherited member, and a call by the name alone: 'Method Holder[\String\].shown is not applicable: its where clause requires String to extend Shows.'
@@ -342,8 +344,31 @@ end
 | `b5882e3178` | the specification, with `decision-record.md` |
 | `edfaaf8145` | tests: a member's size condition, and a call by the name alone |
 | `1d117669b6` | the checker's code, with the deletions |
+| `731388b1dd` to `b26778490d` | the reader's: five repairs, each after its tests, four expected failures, and one more passage of the specification ("Its reader", below) |
+| `programs/reader-where/together-2/class-plan-condition.patch` | over `8525138d31` of `probe/together-2`: 13 lines in `ClassPlan`, 3 in `Members`. `XXXWhereBoundMemberOrderCompiled` is then a plain test |
 
-It stands on the two rungs before it. `08aa324956`, `64d77113ec` and `283295c063` merge their commits into the branch. In the first, only a comment in `compiler_tests/ObjectExpressions.fss` met, and in the other two nothing.
+It stands on the two rungs before it. `08aa324956`, `64d77113ec` and `283295c063` merge their commits into the branch. In the first, only a comment in `compiler_tests/ObjectExpressions.fss` met, and in the other two nothing. The rung ends at `d442eb38e3`.
+
+On `probe/together-2` it meets in three small places, `Signature.withAsked`, the imports of `CoercionOracle`, and `OverloadingChecker.boundedStaticParameters`. `READER-WHERE.md`, "The order of overloads", says what stands there.
+
+## Its reader
+
+`READER-WHERE.md` is the account. Its verdict is the sentence at the top of this part. What its commits change:
+
+| repair | what |
+|---|---|
+| `04e9d2c4af` | Under walk, a member with static parameters of its own under a size condition that fails stopped the program where its object was made. The condition is decided where the overload is chosen now. |
+| `7e65d1e7c1` | A boolean condition is decided, on both paths. R-1538 ends. |
+| `1e78b5a8c8` | The checker compares a member with its overloads where its clause holds. The Return Type Rule refused a functional method for what it takes from a dotted one, and a generic member with a clause beside a more specific one made each call ambiguous. |
+| `c7b9d5da92` | Under walk, a type assumption passes over a member whose clause fails at the assumed type. |
+| `70c4db8e7d`, `d2f64ac30f` | Compiled, a type assumption that the scope leaves open is refused. Since my code it ran the inherited member at every instance and said nothing. |
+
+Four programs stay wrong, each with an expected failure:
+
+- **The less specific of two overloads runs,** where one is more specific only under its clause (`XXXWhereBoundMemberOrderCompiled`). Quiet, and the base refuses the program. It ends on `together-2` with the patch.
+- **Two overloads become one signature at an instance where a clause fails,** and its class doesn't load, 'Duplicate method name' (`XXXWhereBoundOverloadDuplicateCompiled`). Loud, and so on `together-2`. The base refuses the program.
+- **A function of which every argument is at a type assumption** passes over a declaration whose clause the scope leaves open (`XXXAsIfFunctionClauseCompiled`). Quiet, and so on `d1bbbfa4ca`.
+- **Under walk, two overloads of which one is more specific only under its clause** are refused at load, 'fails the Meet Rule' (`tests/XXXWhereBoundMemberOrderWalk`). Loud, and so on `d1bbbfa4ca`.
 
 ## Why this way
 
@@ -391,11 +416,12 @@ Each program asks what it asked. The clause stands before the `=`; nothing else 
 | `tests/WhereBoundMemberWalk` | 'its own =/= any' at the first instance that breaks a clause |
 | `tests/WhereBoundDottedCallWalk`, `tests/WhereBoundOwnParamMethodCallWalk`, expected failures until now | the refused call runs |
 | `tests/GenericMethodTraitWhereWalk`, one too | `ClassCastException` |
+| the reader's tests | `READER-WHERE.md`, "By weight" and "The commits" |
 | `XXXWhereBoundFunctionCall`, `CondExtendDottedMemberCall`, `CondExtendCoercionCompiled`, `WhereBoundMemberScope` | pass before too: they hold what the change must keep |
 
 ## What was run
 
-On the checker's and walk's final code:
+On my code, before the reader's commits:
 
 - **Both libraries** compile. Compared with the build of `d1bbbfa4ca`: of the prelude's 588 class files none differs, and of the one library's 3544 the five from before and one more, the closure in `List`'s `=`. I compared them again at the end, with `12e7179e89` merged.
 - **Every expected failure** of `compiler_tests/` and `one_library_tests/`, with the link tests that they need: 711 and 45 runs, as expected.
@@ -406,22 +432,28 @@ On the checker's and walk's final code:
 - **After that, only the caches changed** (the merge of `12e7179e89`). On the merged branch I ran the unit test classes, the comparison of the class files and this part's programs, and not the suites' tests again.
 - **Not run:** the other compiled tests and the rest of walk's suites, the count stage, the checker's time.
 
+On the reader's last code, by the reader (`READER-WHERE.md`, "What was run"): both libraries compile; 55 compiled tests on `asif` and clauses and 9 of the one library; walk's tests on clauses, size conditions and `asif`; five unit test classes; the specification. All as expected. Merged into a copy of `together-2` at `8525138d31`, with the patch, all of 165 nearest runs are as expected. At `d442eb38e3` I ran `SizeRepl` and `SizeReplOwn` under walk again, which print what "What stays" says.
+
 ## The rows
 
 - **R-773 ends,** `XXXCondExtendRefuseChecker`.
 - **R-1716 ends.** Its program is rightly refused: the coercion uses the condition and does not state it. It stands in `XXXCondExtendRefuseChecker` now. With the clause the coercion runs, on both paths (`CondExtendCoercionCompiled`, was `XXXCondExtendCoercionCompiled`). That such a coercion is refused where its clause fails is `takes`' third rung: on this branch `CoercionStatesConditionRefused` of `probe/takes` still compiles, and dies when it runs.
 - **R-777, R-1313, R-870 end,** walk's.
+- **R-1538 ends,** on both paths: a boolean condition is decided.
 - **The draft row** on `WhereClauseMemberImplementsAbstract` is not to be opened.
 - **R-774 stays,** below.
 
 ## For `probe/together-2`
 
-- **`programs/OverD.fss` as a test,** once this rung and `0b50f0b812` of `dispatch` stand together: a member with a clause among overloads that a call chooses at run time. The line that it needs, in `STypesUtil.analyzerInside`, is in this rung: it was the last reader of `KindEnv.withExtendsConditions`, and without it the code generator would read a member under conditions that the checker no longer gives it. So nothing but the test is left to add there.
-- **`XXXWhereBoundOverrideCompiled` can be mended there.** Compiled, a member whose clause fails runs in place of the method that it overrides: the class of the object holds its own method for every instance. So `Bag[\Plain\](Plain).size()` gives `bag` and not `sized`, without a word. It is so on `d1bbbfa4ca` too, and walk was wrong as well until this rung. `dispatch`'s arms test a clause, so what is missing is that the class plan offers both declarations: `Members.Named.running` would have to keep a declaration that another replaces, where that other one has a condition which it does not have. Read, not tried. `programs/SizeRepl.fss` is the same with a size condition: compiled it prints `own` four times, and walk prints `base` for the last two, on `d1bbbfa4ca` too.
+- **`programs/OverD.fss` as a test,** once this rung and `0b50f0b812` of `dispatch` stand together: a member with a clause among overloads that a call chooses at run time. The line that it needs, in `STypesUtil.analyzerInside`, is in this rung: it was the last reader of `KindEnv.withExtendsConditions`, and without it the code generator would read a member under conditions that the checker no longer gives it. So nothing but the test was left to add there. It stands there as `WhereBoundOverloadsCompiled`.
+- **`XXXWhereBoundOverrideCompiled` is mended there,** `8b549f6073`: the class plan offers both declarations, and the dispatch method tests the clause. On this branch a member whose clause fails still runs in place of the method that it overrides, as on `d1bbbfa4ca`. So `Bag[\Plain\](Plain).size()` gives `bag` and not `sized`, and `programs/SizeRepl.fss` prints `own` four times, where walk prints `base` for the last two.
+- **The patch for the order of two overloads,** above. `8b549f6073` leaves that fault open.
+- **A test at the run for a type assumption,** in place of the refusal of `70c4db8e7d`. The base answered `(self asif Bag[\T\]).size()` rightly where the condition holds, so the refusal takes a valid program away. That is the work of `probe/together-2-asif`.
 - **`cfun[\String\]` and `ofun[\String\]`** in `TypeClauseBoundMemberCall` get their static argument back.
 
 ## What stays
 
+- **Two members of one signature under clauses that exclude each other** are refused, as on the base. Neither the curator's decision nor the specification settles it. `record.md`, "A decision not taken", has the sources and the ways.
 - **R-774:** walk, and the compiled run time in a type test, take a conditional `extends` entry as holding at every instance. That is the entry's condition and not a member's, and it is not small: walk builds a type's supertypes before it knows whether the condition's types are finished, and its rules at load rest on them. So under walk `object Silent extends Mid[\Plain\] end` is still asked for the abstract methods of an entry that `Plain` does not meet. After the switch-over the checker decides these.
 - **Under walk, among generic functional methods of one name** the choice does not read their clauses: `tests/XXXGenericFunctionalMethodWhereAtCallWalk` stops now with the condition that fails, where it stopped in the body before.
 - **A condition on the method's own size** has the same two rows as before, R-1587 compiled and R-1393 under walk. `kind(Ax, Vec[\3\]())` in `programs/SizeReplOwn.fss`, where the clause asks for more than 5, runs the member compiled and stops under walk, on `d1bbbfa4ca` as here.

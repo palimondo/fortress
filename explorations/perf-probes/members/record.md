@@ -148,7 +148,9 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 
 # The rung of a member's own condition: what the record takes over
 
-"Before" is `a52f6e2279`, the two rungs above without their last three repairs. The code is `1dbb6f3c03`, walk's, and `1d117669b6`, the checker's.
+"Before" is `a52f6e2279`, the two rungs above without their last three repairs. The code is `1dbb6f3c03`, walk's, and `1d117669b6`, the checker's, with the reader's five repairs, `04e9d2c4af` to `d2f64ac30f`.
+
+The rung lands only together with `dispatch` and `probe/together-2`, with `programs/reader-where/together-2/class-plan-condition.patch` (`REPORT.md`, "The third rung"). So a draft row that these end is marked: it is not opened. "The base" is `d1bbbfa4ca`.
 
 ## Rows that end
 
@@ -159,6 +161,7 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 | R-777 | Walk refuses the call, 'Method showIt is not applicable: its where clause requires String to extend Shows.' Beside the member an overload, or the method that it overrides, runs. | `tests/WhereBoundDottedCallWalk`, was `XXX…`; `tests/WhereBoundMemberWalk` |
 | R-870 | The symbolic instance of a generic method leaves out a constraint on the trait's parameter, which the instance decides. | `tests/GenericMethodTraitWhereWalk`, was `XXX…` |
 | R-1313 | A dotted generic method's own trait constraint is read, as a generic function's is. | `tests/WhereBoundOwnParamMethodCallWalk`, was `XXX…` |
+| R-1538 | A boolean constraint is decided as a size condition is, on both paths: `f[\true\]()` for `f[\bool p\]() where { NOT p }` is refused, and a member or a type with such a condition is there where it holds. | `tests/BooleanConditionFunctionRefusedWalk`, `tests/BooleanConditionMethodRefusedWalk`, `tests/WhereBoundMemberWalk`; `XXXBooleanConditionRefusedCompiled`, `WhereBoundFunctionCompiled`, `WhereBoundMemberScope` |
 
 ## Rows that change
 
@@ -168,11 +171,60 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 
 ## New rows, drafts
 
-- compiled, a member whose own `where` clause does not hold at an instance runs there in place of the method that it overrides: `Bag[\Plain\](Plain).size()` gives `bag`, not `sized`, for `size(): String where { T extends Shows } = "bag"` in `object Bag[\T\](x: T) extends Sized[\T\]`; the same with a size condition | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereBoundOverrideCompiled.fss` | the class of the object holds its own method for every instance. `0b50f0b812` of `probe/dispatch` tests a clause in a dispatch method; what is missing is that the class plan offers both declarations (`Members.Named.running`). Walk is right
+To be opened:
+
+- under walk, two overloads of a type of which one is more specific than the other, or excludes it, only where its own `where` clause holds are refused at load, 'fails the Meet Rule': `how(self, a: Shape)` beside `how(self, a: T) where { T extends Shape }`, and in a generic object the dotted ones too | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereBoundMemberOrderWalk.fss` | the symbolic instance leaves out a constraint on the trait's parameter (`SingleFcn.createSymbolicInstantiation`). The checker accepts them. On the base too
+- compiled, two overloads whose parameter types are the same at an instance where the `where` clause of one fails give that instance's class two methods of one name and descriptor, 'ClassFormatError: Duplicate method name': `told(a: Plain)` beside `told(a: T) where { T extends Shows }` at `T = Plain`, where `Shows` excludes `Plain` | NEGATIVE-VERIFIED | implementation gap (runtime) | the same | `ProjectFortress/compiler_tests/XXXWhereBoundOverloadDuplicateCompiled.fss` | the class loader writes a template's methods before the condition is decided. Walk refuses the program at load. The checker of the base refuses it too
+- compiled, a call of an overloaded function with every argument at a type assumption passes over a declaration whose `where` clause the scope leaves open, and says nothing: `f(b asif Bag[\T\])` for `f(b: Any)` beside `f[\T\](b: Bag[\T\]) where { T extends Shows }` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/compiler_tests/XXXAsIfFunctionClauseCompiled.fss` | siblings: R-1251, R-1216. On the base too. `probe/together-2-asif` can end it before it opens
+- compiled, a call at a type assumption is refused where the clause of a member of the assumed type names a static parameter that the scope leaves open: `(self asif Bag[\T\]).size()` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/compiler_tests/XXXAsIfConditionalMemberCompiled.fss`, `XXXAsIfConditionalOperatorCompiled.fss`, `XXXAsIfSizeConditionMemberCompiled.fss` | siblings: R-818, R-1217. Walk is right. `probe/together-2-asif` can end it before it opens
+
+Not to be opened, since `probe/together-2` ends them:
+
+- compiled, a member whose own `where` clause does not hold at an instance runs there in place of the method that it overrides: `Bag[\Plain\](Plain).size()` gives `bag`, not `sized`, for `size(): String where { T extends Shows } = "bag"` in `object Bag[\T\](x: T) extends Sized[\T\]`; the same with a size condition. On the base too. Ended by `8b549f6073` (`WhereBoundOverrideCompiled`, `XXX…` on this branch)
+- compiled, of two overloads of which one is more specific only where its clause holds the less specific one runs, and says nothing, where the caller knows the argument at the wider type: `kind(a: V) where { V extends Shape }` in `Bag[\V\]` over an inherited `kind(a: Shape)`. Ended by `class-plan-condition.patch` (`WhereBoundMemberOrderCompiled`, `XXX…` on this branch)
+
+Found and mended:
+
 - an object was asked for the abstract methods of a trait that it extends at a type which breaks the condition of the trait's own `extends` entry: `object Untold extends Told[\String\]` for `trait Told[\E\] extends { Sized where { E extends A } }` | FIXED, `1d117669b6` | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereBoundImplementsAbstract.fss`
 - a member with a size condition counted as the body of an inherited abstract method at every size, and an inherited method was not found where the size condition of the one that overrides it fails | FIXED, `1d117669b6` | implementation gap (checker) | the same | `ProjectFortress/compiler_tests/XXXWhereClauseMemberImplementsAbstract.fss`, `WhereBoundImplementsAbstract.fss`
 - under walk, a member whose own clause does not hold at an instance took the place of the inherited method there: a call was refused, or ran the member | FIXED, `1dbb6f3c03` | implementation gap (walk) | the same | `ProjectFortress/tests/WhereBoundMemberWalk.fss`
 - under walk, a program refused inside an instantiation left `FTypeGeneric.instantiationDepth` raised, so later programs in the same JVM did not finish their functional methods | FIXED, `1dbb6f3c03` | test infrastructure | | none: `tests/XXXObjectExpressionImportedTraitWalk.fss` passed after such a program and fails alone
+
+- under walk, a member with static parameters of its own, under a size condition that fails at an instance, stopped the program where the object was made, although the inherited method is there | FIXED, `04e9d2c4af` | implementation gap (walk) | the same | `ProjectFortress/tests/WhereBoundMemberWalk.fss`, `kind`
+- the Return Type Rule read a functional method without its own clause and refused what it takes from a dotted one; and each call that a generic member with a clause and a more specific one both take was ambiguous, the second on the base too | FIXED, `1e78b5a8c8` | implementation gap (checker) | the same, and `advanced/overloading.tex` | `ProjectFortress/compiler_tests/WhereBoundMemberOverloads.fss`
+- under walk, a call at a type assumption was refused where the clause of the assumed type's member fails, although the inherited method is there | FIXED, `c7b9d5da92` | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/tests/AsIfConditionalMemberWalk.fss`
+
+## A decision not taken: two members of one signature under clauses that exclude each other
+
+**The question.** May a type declare two members of one signature, if no instance has both?
+
+```
+object Bits[\nat b\]()
+  size(): String where { b > 0 } = "some"
+  size(): String where { b = 0 } = "none"
+end
+```
+
+**Now** the checker refuses it, 'There are multiple declarations of size with the same parameter type', for size conditions and for trait constraints alike (`programs/reader-where/Complement.fss`, `ComplementT.fss`). So it is on the base, and no program runs wrongly. Walk runs both programs and gives each instance its own member. On the base it refused the second.
+
+**The curator's decision on R-773 doesn't settle it.** It says where a member with a clause is there, and nothing of a second one beside it.
+
+**The sources:**
+
+| source | date | what it says |
+|---|---|---|
+| `Specification-1.0-frozen/appendices/internal-document.tex`, "`where` Clauses on Methods" | the team's, in git since 6 December 2011 | `IntegerValue` declares `opr /(self, other: IntegerValue[\neg,mag\])` twice: one `where { mag =/= 0 }` that answers a `RationalValue`, and one without a clause that answers an `ExtendedRationalValue`. `ExtendedIntegerValue` does the same. So the team sketched two declarations of one signature, told apart by a clause. But theirs don't exclude each other: where the clause holds, both are there, and the one with the clause is meant. And the clause is on the method's own static parameter. |
+| `Specification/advanced/overloading.tex`, "Declarations with Static Parameters", the No Duplicates Rule | the revival's text of 2026, after the type group's papers of 2011 and 2019 | Two declarations "are not each applicable to every call to which the other is applicable". Read by the calls, the two `size` pass: neither takes a call of the other. The checker compares parameter types alone, and by these they are duplicates. |
+| `Specification/basic/trait-parameters.tex`, "Where Clauses" | the revival's text of 31 December 2026 | A member whose clause is false doesn't exist at that instance. So no instance has both. It says nothing of the declarations in one type. |
+| the papers under `Papers/` | 2010 to 2019 | no source text there has a `where` clause on a declaration |
+
+**The ways:**
+
+1. **Refuse, as now.** It keeps the current behaviour and costs nothing. The author writes one member with an `if` or a `typecase`, or an inherited method with one override under a clause. Walk would have to refuse the two as well, which it will when it runs the checker (P-12).
+2. **Accept two whose clauses cannot both hold.** The checker has to show that two conditions exclude each other: for sizes by the evaluator's comparisons, for trait constraints by the exclusion of the bounds. The code generator has one method of a name and descriptor in a template class, so it has to give the two other names and choose at the run. The row on 'Duplicate method name' needs the same.
+3. **Accept the team's pair too,** where the one with the clause is taken as the more specific. That changes what "more specific" means: today it is read from the parameter types alone.
+
+Nothing in the library or in a gated program asks for 2 or 3.
 
 ## Decisions whose text changes
 
@@ -181,9 +233,9 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 ## Facts whose text changes
 
 - **F-255:** "The `extends` entry itself and every member are checked with the constraints holding" becomes "The `extends` entry itself is checked with the constraints holding. A member is checked without them, unless its own `where` clause states them (F-256)." The limit R-773 goes. "Inside a type the code generator reads the constraints as holding too" becomes "Inside a type the code generator reads the type's own `where` clause alone, as the checker does; the class that all instances share holds what the type has where every condition that can hold does (`Members.inside`)."
-- **F-256:** new at its start: "A declaration whose `where` clause states a trait constraint or a size condition on its type's static parameter is there only where that holds: a call finds none elsewhere, and it neither implements nor overrides there (`Members.stated`)." Its sentence "Walk runs a dotted call that breaks a method's condition (R-777)" goes. The limit stays for a condition that names a static parameter or a variable of the method itself.
+- **F-256:** new at its start: "A declaration whose `where` clause states a trait constraint or a size condition, a boolean one among them, on its type's static parameter is there only where that holds: a call finds none elsewhere, and it neither implements nor overrides there (`Members.stated`)." Its sentence "Walk runs a dotted call that breaks a method's condition (R-777)" goes. The limit stays for a condition that names a static parameter or a variable of the method itself.
 - **F-446:** `checkWhere` is `EvalType.firstUnmetBound` now, which a dotted generic method's instance and a member's closure (`FunctionClosure.unmetCondition`) read too. The limits R-1313 and R-777 go.
-- **F-547:** a member's size condition is read in `Members` too, not at the call alone.
+- **F-547:** a member's size condition is read in `Members` too, not at the call alone. New beside the sizes: `SizeConditions` reads `bool` static parameters, so a boolean constraint is a size condition and is decided by the same evaluator.
 - **F-392:** in its list of the bounds that the checker read the calling member with, "the conditions of its conditional `extends` entries" goes.
 
 ## Sentences of the skills that change

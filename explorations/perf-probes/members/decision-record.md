@@ -47,7 +47,7 @@ Every member was checked with the entry's condition holding, and every member wa
 ## Why (d)
 
 - It is the team's form. `Specification-1.0-frozen/appendices/internal-document.tex:418-480`, "`where` Clauses on Methods", writes conditions on a trait's own parameters at the member, in three traits: `opr SQRT(self): RationalValueTimesSqrt[\magnitude\] where { NOT negative }` in `IntegerValue[\bool negative, nat magnitude\]`, and `coercion[\nat b\](x: BinaryLinearSequence[\b,n\]) where {T extends BinaryWord[\b\]}` in `LinearSequence[\T extends Object, nat n\]`.
-- The specification read a member's size condition so already.
+- The specification read a member's size condition so already. The text counts a boolean constraint among the size conditions now, since the team's example `where { NOT negative }` is one.
 - What a type has at an instance can be read off its declaration, member by member.
 
 The price is that a member which needs the entry's condition repeats it. In the gated programs that was 23 members and one field, and in the two libraries none.
