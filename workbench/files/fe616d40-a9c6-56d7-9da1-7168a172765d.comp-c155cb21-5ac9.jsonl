@@ -70,3 +70,4 @@
 {"id": "7e09dd05-afc9", "file": "explorations/coordinator/process-engineering/workbench/arcs/page.py", "version": "86e00b322d48", "how": "read", "part": "1-12, filtered"}
 {"id": "9f982e4e-bafa", "file": "explorations/coordinator/POSITIONS.md", "version": "442b50132aa2", "how": "read", "part": "P-40", "entries": ["P-40"]}
 {"id": "9f982e4e-bafa", "file": "explorations/coordinator/review-queue.md", "version": "287326350ce3", "how": "searched", "part": "36-36 342-342", "words": "^35\\.\\|^- 35\\|\\*\\*35"}
+{"id": "85d59b1d-db4c", "file": "explorations/coordinator/process-engineering/long-context-2027-01-01/WALKTHROUGH.md", "version": "79f2c578b564", "how": "read"}
