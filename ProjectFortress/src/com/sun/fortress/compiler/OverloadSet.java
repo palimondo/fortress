@@ -393,7 +393,8 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             TaggedFunctionName f = pofuns[fi].x;
             int i = 1; // for self
             /* Count the number of functions in LSTSF that are more
-             * specific than or equal to f.
+             * specific than or equal to f, or come between f's two ways
+             * of taking the values.
              * Also record any more-specific-than relationship encountered.
              */
             for (int gi = 0; gi < pofuns.length; gi++) {
@@ -404,7 +405,8 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                             System.err.println(g.toString() + " is <= " + f.toString());
                         i++;
                         pofuns[gi].edgeTo(pofuns[fi]);
-                    }
+                    } else if (canRunFor(f, g) && !fLessSpecThanG(g, f))
+                        i++;
                 }
             }
             atOrBelow.put(pofuns[fi], i);

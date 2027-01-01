@@ -76,9 +76,11 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
    * is the more specific at some number of values that both take, or, where neither is at any, the
    * two take the same values at one and f takes fewer numbers of values, as a declaration beside
    * the expansion of one with a varargs parameter (overloading.tex, sections "Applicability for
-   * Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). Only where
-   * the two have no order so at any number of values, one that takes them as one tuple can be the
-   * more specific (beforeTogether).
+   * Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). Where the two
+   * have no order so at any number of values, f is before g too if it is the more specific there
+   * as it takes them as one tuple: its turn for that one comes after its first. The other way
+   * round is no order of the two, since g's turn for one tuple is after f's first wherever g
+   * stands (beforeTogether), and among three it could close a circle.
    */
   def before(f: Functional, g: Functional): Boolean = {
     val fa = makeArrowFromFunctional(f, true).get
@@ -90,15 +92,12 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     val (f, g) = (Signature.of(fa), Signature.of(ga))
     if (f.varargs.isEmpty && g.varargs.isEmpty) lteq(fa, ga)
     else {
-      def answersAt(ways: (ArrowType, Signature, Int) => List[(Reading, ArrowType)]) = numbers(f, g).flatMap { n =>
-        val pairs = for (x <- ways(fa, f, n).iterator; y <- ways(ga, g, n).iterator) yield (lteq(x._2, y._2), lteq(y._2, x._2))
+      val answers = numbers(f, g).flatMap { n =>
+        val pairs = for (x <- at(fa, f, n, false).iterator; y <- at(ga, g, n, false).iterator) yield (lteq(x, y), lteq(y, x))
         pairs.find(a => a._1 || a._2)
       }
-      val answers = answersAt((a, s, n) => at(a, s, n).filter(takenAs(s, false))) match {
-        case Nil => answersAt(at(_, _, _))
-        case some => some
-      }
-      if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
+      if (answers.isEmpty) f.takesTogether && moreSpecific(fa, f, true, ga, g, false)
+      else if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
       else answers.contains((true, true)) &&
         (f.varargs.isEmpty || g.varargs.isDefined && f.plain.size > g.plain.size)
     }
@@ -108,14 +107,16 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   private def numbers(f: Signature, g: Signature): List[Int] =
     (0 to List(f, g).flatMap(s => s.plain.size :: Signature.expansionToOne(s.domain).map(Signature.valuesOf(_)).toList).max + 1).toList
 
-  /* Whether the declaration takes the values so at its turn in a dispatch: one with a varargs parameter has a turn of its own for all as one tuple. */
-  private def takenAs(s: Signature, together: Boolean)(way: (Reading, ArrowType)): Boolean =
-    s.varargs.isEmpty || way._1.whole == together
+  /* The declaration's arrows for n values at its turn in a dispatch: one with a varargs parameter has a turn of its own for all of them as one tuple. */
+  private def at(a: ArrowType, s: Signature, n: Int, together: Boolean): List[ArrowType] =
+    s.readings(n).filter(r => s.varargs.isEmpty || r.whole == together).
+      map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
+                             a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
 
-  /* How the declaration takes n values, each way with its arrow there. */
-  private def at(a: ArrowType, s: Signature, n: Int): List[(Reading, ArrowType)] =
-    s.readings(n).map(r => (r, makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
-                                             a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo)))
+  /* Whether f is the more specific at some number of values, each at one of its turns. */
+  private def moreSpecific(fa: ArrowType, f: Signature, fTogether: Boolean, ga: ArrowType, g: Signature, gTogether: Boolean): Boolean =
+    numbers(f, g).exists(n => at(ga, g, n, gTogether).exists(y =>
+      at(fa, f, n, fTogether).exists(x => lteq(x, y) && !lteq(y, x))))
 
   /**
    * Whether a dispatch tries f before g as g takes all the values as one tuple
@@ -129,9 +130,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 
   private def beforeTogether(fa: ArrowType, together: Boolean, ga: ArrowType): Boolean = {
     val (f, g) = (Signature.of(fa), Signature.of(ga))
-    g.takesTogether && numbers(f, g).exists(n =>
-      at(ga, g, n).filter(takenAs(g, true)).exists(y =>
-        at(fa, f, n).filter(takenAs(f, together)).exists(x => lteq(x._2, y._2) && !lteq(y._2, x._2))))
+    g.takesTogether && moreSpecific(fa, f, together, ga, g, true)
   }
 
   /** Whether a call that g takes can run f in its place: f comes before g in some way in which g takes values. */
