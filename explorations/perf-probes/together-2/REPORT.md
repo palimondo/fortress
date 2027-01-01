@@ -30,6 +30,8 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `093f4a2720`, in `OverloadSet`, `OverloadingOracle`, `Signature` and `OverloadingChecker`; `db31aa5669`, `8493097898`, `26b3192a7e`; `d8745c59a7`; the readers' `11f6f529ea`, `9b317e9715`, `6d930ebed0`, `d67ae4d536`, `93cc09a6fc`; their tests `016a481c43`, `ca9a7ca9a0`, `97585c4fac`, `ac0c50b602`, `9564d57896`, `20f0f9e330` | the two ways in a dispatch, in the class plan and in the overloading rules | step 3, as `a8d79aa17b`, `0f0f52bb92` |
 | `519add2fe2`; `a96517552a`, `e957f7f3fb` | the `()` at methods; an own method of one parameter that holds a tuple | step 3, as `d686d6e70d`, `49153d5de2`, `ee763e2656` |
 | `03159e570f`, `9525c11ad9` | an operator's varargs method beside one of two parameters | step 3, as `04a6350857`, `bf7cec834e` |
+| `f4c598055c`, in `OverloadingChecker` and `Members` | the overloading rules at a tuple of more values than a declaration has parameters | step 3, as `5f2e50f1e8`, `cb3bc68f8c`. Its line in `STypesUtil` goes into `Members` |
+| none | the descriptor of an `Any` within a parameter type; an own functional method beside an inherited one that takes a pair | step 3, as `b11eba22c5`, `fb11173340`; of `26164a0db9`, `7859bf8b46` the test alone, since step 1 refuses the set already |
 | `3ebf4cb17e`, `f1cc3f3859` | an own method without a varargs parameter does not stand for an inherited varargs one | each branch has it in the form of its code: step 1 `bfae482670`, `1a92433ff5`; step 2 `96beb8c27f`, `75384132be`; `dispatch` `5e0a65c4b6`, which falls away after step 1 |
 | `093f4a2720`, in `DeclarationChoice`, `STypesUtil.asOneArgument`, `CodeGen`, `TreeCheck`, `MethodInstantiater`, `RTHelpers` and `Misc`; `0119f72513`; `335ef76a3c`, `9ebc5f54ef` | the choice at a call, and the cast at a tuple type in the run time | step 4 |
 | `37d1ebb46c` of `takes` turned back, a part of `093f4a2720` in `OverloadingOracle.meetingInstances` and `Declared` | R-1048's pairs are accepted | step 4 |
@@ -90,6 +92,7 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `73a4f065da` | the reader of the order of varargs declarations, `343765586b`: nine finds, each mended with a test (`READER-ORDER.md`). No conflict |
 | `716a7e2b8c` | the last reader, `b84c53152b`: three repairs and seven draft rows (`READER-LAST.md`). No conflict. It holds the three commits on values that `takes` has too |
 | `56214606ec` | `probe/dispatch` again, `0f0f52bb92`: it has the dispatch's half of the last commit now. Ten conflicts between two forms of one text, below |
+| `f4c598055c`, `05394ce04f` | `probe/dispatch` again, `fb11173340` and `7859bf8b46`: the overloading rules where a tuple holds more values than a declaration has parameters. Five conflicts, below. The first of the two changes code |
 
 The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show.
 
@@ -166,6 +169,13 @@ The conflicts of `db67089802`:
 **The conflict of `d301bf167c`,** the constructor of `OverloadSet.ArmCalls`: whether the method keeps a list of its values is asked of its turns, as here, and the first free local lies behind the descriptors of the assumed types, as on the asif branch. What Git does not see there is below, "A type assumption beside a varargs declaration".
 
 **The conflicts of `56214606ec`.** `dispatch` took over from here what its dispatch needs, so each conflict stands between two forms of one text, and the code of this branch did not change by the merge. `Signature`, `OverloadSet` and `ClassPlan` say the same on both sides, and here they have the parts of the other probes besides: the assumed arguments, the conditions of both, `Signature.readings` of a bare type. In `OverloadingChecker` the same check stands on `Declared`, `takes`' form of a signature. The two lines of `5e0a65c4b6` in `STypesUtil` are `f1cc3f3859` in `Members`. Of five test files both sides stand.
+
+**The conflicts of `f4c598055c` and `05394ce04f`.** `dispatch`'s worker had held random sets of declarations against the specification and found kinds of sets that the overloading check let through though no declaration was the most specific, and one valid kind that it refused. This branch had the same faults.
+
+- `OverloadingChecker`: the repair of `cb3bc68f8c` is written on `Declared`. Each varargs declaration keeps its parameters as they are written, a dotted one of a tuple type too, and each of its expansions has that tuple's elements where the signature has them (`Declared.spread`).
+- The line on `m(x: Any, ys: Any...)` beside an inherited `m(ps: (Any, Any)...)` stands in `Members.replaces`.
+- Nothing of `fb11173340` is needed here. The test of an `Any` within a parameter type reads the descriptor rightly since the type assumption (`0f888abb36`).
+- Nothing of `7859bf8b46` is needed either. `takes` compares two methods with the varargs parameter as it is written, and not at one value of it, so an own `m(self, x: Any, ys: String...)` does not stand for an inherited `m(self, p: (Any, String))`.
 
 ## The last commit
 
@@ -270,7 +280,9 @@ On `0c975024fd`; its code is that of `0e8db79d6e`.
 - The whole of `one_library_tests/`, 998 tests: as expected.
 - Ten unit test classes: `StaticChoice`, `RunTimeAlone`, `Signature`, `DeclarationChoice`, `TreeCheck`, `Overloading`, `ArmInLine`, `Entry`, `KeptChoice`, `STypesUtil`.
 
-**After each later merge** the same list again, both libraries, the nearest tests of `compiler_tests/`, the whole of `one_library_tests/` and the ten classes, all as expected: on `73a4f065da` 847 and 1005 tests, on `56214606ec` 858 and 1009.
+**After each later merge** the same list again, both libraries, the nearest tests of `compiler_tests/`, the whole of `one_library_tests/` and the ten classes, all as expected: on `73a4f065da` 847 and 1005 tests, on `56214606ec` 858 and 1009, on `f4c598055c` 860 and 1012.
+
+**Random sets of varargs declarations with tuples,** on the code of `05394ce04f`, with `tuple_sets.py` of `dispatch`'s worker, which works out from the specification which declaration each call has to run. 240 sets, seeds 1 to 6: the checker accepts the 121 valid ones and refuses the 119 others. Of the valid ones 51 have a declaration of a trait or a function that takes one `Any`. I ran these with their values held at `Any`: 768 calls, each as worked out.
 
 ## What the record takes over
 
