@@ -84,3 +84,5 @@
 {"id": "c0fe0878-4cd6", "file": "tmp/nothing-needs-you/err2.txt", "how": "read", "part": "last 3"}
 {"id": "60f919cb-a1ac", "file": "explorations/perf-probes/together-2/REPORT.md", "version": "09f572e74473", "at": "origin/probe/together-2", "how": "read", "part": "part"}
 {"id": "60f919cb-a1ac", "file": "explorations/perf-probes/together-2/programs/check/B5.fss", "version": "136e41bae6fc", "at": "origin/probe/together-2", "how": "read", "part": "part"}
+{"id": "1d731a20-e173", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/b47gna3un.output", "how": "read"}
+{"id": "1d731a20-e173", "file": "explorations/coordinator/process-engineering/nothing-needs-you-2027-01-01/LIST.md", "version": "bc6259f0c1b9", "how": "read", "part": "1-2500 bytes"}
