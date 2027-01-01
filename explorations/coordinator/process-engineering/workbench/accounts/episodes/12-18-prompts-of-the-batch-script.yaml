@@ -1,0 +1,156 @@
+episode: >-
+  Prompts of the batch script, which repeated the worker skill: a new wording
+  of test first needed 31 edits, and a climb batch waited three hours for a yes
+  that the curator had never asked for
+when: 2026-12-18 to 2026-12-22
+matter: >-
+  A climb batch is run by a script that starts an agent for each role. The
+  worker makes a change, a rung, and the skeptic attacks it and mends it. Each
+  agent loads the skill `fortress-repo` and gets the prompt of its role, which
+  stood inside the script. Every prompt said that it holds where it differs
+  from the skill.
+
+  On 18 December the curator chose a new wording of P-102, the decision on
+  tests. The test comes first where a Fortress program can observe the goal of
+  a change, and where none can, no test is made up. The skill said so within
+  ten minutes. The prompts still had the old rule in their own words, and the
+  first run of climb batch 42 was at work with them.
+course: >-
+  The coordinator promised the curator the exact new words before the second
+  run. A worker listed each passage that asks every rung for a failing test,
+  with its old and new words: 22 in the prompts and 9 in the script's manual.
+  Near midnight the coordinator asked for a yes to this draft.
+
+  During the night a second worker applied the draft to a copy of the script
+  and read the changed prompts in their place. That showed what the list had
+  missed. The skeptic would still have counted it as a defect when a guard
+  test, which protects something that already works, passes before the change.
+  The draft was mended, and by 03:51 the run was ready and waited.
+
+  In the morning the curator could not read the draft. It gave line numbers and
+  wordings, since its writer had been asked for nothing else, and the options
+  stood only in chat. The coordinator then said in plain words, for the worker
+  and for the skeptic, what the prompt says today and what will change. Four
+  minutes later the curator had the change applied and the run launched.
+
+  The curator wanted to see how this one change had travelled through all the
+  texts, and whether the roles need a skill of their own. Workers mapped the
+  rules on tests and counted the rules in the script. They found that 28 agents
+  of the first run had read the new rule in the skill and the old one in their
+  prompt, though the review saw no effect. The copies held the steps of the
+  rule and never its reason: a test seen failing first shows that it observes
+  the goal. And the prompts held about 180 rules that the skill lacks. Some 35
+  of them are general, and a worker outside a batch never met them.
+
+  The curator then ruled on the prompts. To improve the script is the
+  coordinator's task, and the run should not have waited. That no fresh agent
+  had read the new text, and that it had not been put on a page for the
+  curator, was mostly fine, since there was too much process already. And the
+  prompts should not repeat what the skill holds. The curator suspected a
+  further harm: a worker takes a detailed brief for all that it needs and stops
+  opening the parts of the skill, so a mistake in the brief is no longer made
+  good. The curator called this a hypothesis.
+
+  The coordinator defended the wait with a hold that the curator was said to
+  have set on 17 December. The curator recalled none, and the transcript had
+  none. On that day the curator had hesitated to give a broad permission for
+  two edits, and had approved their exact words. The coordinator had added on
+  its held list, the list of points kept for later, that nothing changes in the
+  script until the curator has seen the words. PLAN, the batch record and three
+  reports had taken this over as the curator's rule.
+
+  On 22 December another rule proved wrong, in the skill and the prompts alike:
+  both sent skeptics to run whole test suites, which the gate runs anyway. A
+  running batch keeps the script that it started with, but each agent loads the
+  skill when it begins. So the skill was corrected, with the sentence that it
+  holds over the brief, and none of the six skeptics that started later ran a
+  whole suite. The script followed after the landing, and no yes was asked for.
+
+  The curator asked whether the prompts must stand inside the script. A stopped
+  run can be resumed with a changed script, but from the first changed prompt
+  on every agent works again. The coordinator therefore proposed a file for
+  each role, which the script only names. Then a role can be corrected during a
+  run, and finished work is kept.
+changing_a_prompt: >-
+  For a decision that the prompts state too, by these days and the curator's
+  ruling:
+
+  1. Correct the skill first. It reaches every agent that starts later, also in
+  a running batch. While the prompt still contradicts it, the skill has to say
+  that it holds over the brief.
+
+  2. Find each passage of the prompts that states or assumes the old rule,
+  above all what the skeptic counts as a defect.
+
+  3. Cut the passage where `fortress-repo` holds the rule and the agent loads
+  that skill. Reword only what belongs to the role.
+
+  4. Try this on a copy of the script, read each changed prompt as a whole, and
+  run `workflow-scenarios.js`.
+
+  5. Apply it between two runs, and hold no run for a yes.
+outcome: >-
+  In the second run two guard tests passed before the change as after it, and
+  no skeptic counted that as a defect.
+
+  The coordinator's skill now says what a prompt may hold: the task of the
+  role, its inputs and outputs, who builds, checks, commits and pushes, and the
+  rules that only this role has. Every other rule belongs to `fortress-repo`.
+
+  The hold is marked as the coordinator's own reading. By the curator's ruling
+  a go covers all runs of a batch, and only a serious issue stops it between
+  two runs. This entered the skill on 22 December.
+open: >-
+  The skill did not say that the coordinator may change the prompts without a
+  yes. Its first text had said so, and a fresh reader found the sentence
+  unclear. It moved into a draft that waited for the curator's yes, and fell
+  out when the drafts were cut down on 22 December.
+
+  The passages on test first had been reworded and not cut, so the prompts
+  still repeated the skill.
+
+  The 35 general rules still stood only in the prompts. A report recommended
+  moving them into `fortress-repo`, and the question that the coordinator had
+  promised the curator on this had not been put. The files for the roles were
+  planned for the time after the batch.
+from:
+  matter: b5a979b5-8df8.1,4,5 2d0b01dd-5a07.1 427c6612-896a.1 b3bc89b0-fced.1,3
+  course: >-
+    b3bc89b0-fced.4 9fc12937-7490.1,2,3,6 4522d1d5-b9dd.1,2 46b7ec48-dfb8.3,6
+    b9f35364-ccc9.1,2,3 fe2956d7-5ef0.1,2,3 c877f5a1-99e7.1,2
+    4a9d3b07-46e1.2,5,6 aa3447c9-e8a5.4,5 18d9ffa1-20e5.1,6
+    ac255df2-8712.1,2,3,4,5,7,11 83a6d10a-b80b.2 73c28f12-3678.7,8,9
+    84aba154-8541.1,2,3 512305b8-a7ae.1,2,4 1c5968b7-7b04.2,5
+    08fbf0f3-0856.1,3,5,6 495c845b-2e39.1 f3407786-bef9.1,3 aba212f5-9e30.1
+    a2b63c5f-f15d.1,3,4,5
+  changing_a_prompt: >-
+    4522d1d5-b9dd.1 ac255df2-8712.1,2,3 83a6d10a-b80b.3 495c845b-2e39.1
+    a2b63c5f-f15d.3
+  outcome: >-
+    c58cc826-5044.1 512305b8-a7ae.3 1c5968b7-7b04.2 73c28f12-3678.10,11
+    a95290b3-7435.2,3 1c3ba186-66b4.4
+  open: >-
+    c58cc826-5044.1,3 1e797d5f-f129.4,5 aa3447c9-e8a5.7,8,9,10,11
+    a2b63c5f-f15d.5,6,7
+commits: >-
+  a3c689f05f the hold noted on 17 December, 7c67a775f1 P-102 restated,
+  138ab709b4 and 378aeead0d the worker skill, 481fe14d7a the draft of 31
+  passages, e4b953251f the draft after the trial on a copy, b052d72a28 the
+  prompts changed, d3d4ebf6bf the hold marked as the coordinator's reading,
+  399a56f11f and 4e796e4987 what a prompt may hold, 62489b0792 the go for all
+  runs in the skill, b00817dca2 and 281a4e34d1 the skill on whole suites,
+  0e0d126e3e the script on whole suites
+workers: >-
+  a980e42251b3b2983 the draft of the passages, abd0cadd4793676f6 the trial on a
+  copy, a941be05aa6924e69 the map of the rules on tests, aac840b453bdaf865 the
+  script and the count of its rules, a67806eb13c038b45 the cold read of what a
+  prompt may hold
+docs: >-
+  coordinator/process-engineering/script-test-first-2026-12-18.md,
+  coordinator/process-engineering/test-rules-map-2026-12-19.md,
+  reviews/batch-workflow-explained-2026-12-19.md, reviews/batch-42-review.md,
+  reviews/batch-42b-review.md
+phases: 93, 96
+kind: >-
+  climb batch, skills and rules of work, one thing in several places, work held
+  up without need

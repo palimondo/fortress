@@ -1759,7 +1759,7 @@
   2026-12-16:
     what: >-
       Settled questions went to the curator again. The episode
-      12-16-questions-the-sources-settle has this.
+      evidence/before-the-rewrite/12-16-questions-the-sources-settle has this.
   2026-12-25:
     what: >-
       The coordinator's skill now says to put a decision that has landed as
@@ -1944,7 +1944,7 @@
       programs were rewritten, where the plan had counted some 65 in eleven.
     commits: 6fbe7d22d1
     docs: reviews/batch-42b-review.md
-12-16-questions-the-sources-settle:
+12-16-which-questions-reach-the-curator:
   2026-12-23:
     what: >-
       The numeral rule of item 712 and the removal of the 82 mixed `=` landed
@@ -1956,7 +1956,12 @@
       The held-list line of 17 December, that an ask goes to the curator only
       after the team's rules and papers are worked through, left the held list
       only when the list was cleared. Not checked a second time.
-    commits: 7a4a04440f
+
+      The standing brief of the cold read was written anew. It now asks what
+      the reader would do because of a passage that they would not have done,
+      says that the passage may go if the answer is nothing, and lets a remark
+      propose no further case.
+    commits: 7a4a04440f, b53df74da4
   2026-12-31:
     what: >-
       The workers' skill had still sent every conflict between sources to the
@@ -1974,7 +1979,7 @@
       Ten of the fourteen confirmed findings on colliding JVM names were
       repaired by climb batch 42, and four were open.
     docs: reviews/jvm-name-collisions-2026-12-17/RANKED.md
-12-17-one-question-asked-eight-times:
+12-17-low-bits-and-class-loading:
   2026-12-20:
     what: >-
       The curator approved as a goal, and not as an ultimatum, that a
@@ -2026,15 +2031,7 @@
       still open as review-queue item 705, with the default that a guard is
       added only where a brief asks for one.
     docs: coordinator/review-queue.md
-12-18-prompts-repeat-the-skill:
-  2026-12-22:
-    what: >-
-      The worker skill had to say outright that its rule on whole test suites
-      holds over a brief that still asks for one, since the running script
-      could not be changed; the same day the coordinator proposed a file for
-      each role.
-    from: a2b63c5f-f15d.4,5
-    commits: 281a4e34d1 d63af182e9
+12-18-prompts-of-the-batch-script:
   2026-12-23:
     what: >-
       The instructions of the batch roles moved out of the script into a file
@@ -2094,14 +2091,6 @@
       recommendation waits with the held points, and had never written it
       there.
     from: c695d03c-93d6.1,11,12
-12-19-unreadable-drafts:
-  2026-12-25:
-    what: >-
-      The standing brief of the cold read was written anew. It now asks what
-      the reader would do because of a passage that they would not have done,
-      says that the passage may go if the answer is nothing, and lets a remark
-      propose no further case.
-    commits: b53df74da4
 12-22-whole-suites-in-rungs:
   2026-12-24:
     what: >-

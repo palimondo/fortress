@@ -1,0 +1,150 @@
+episode: >-
+  Numerals beside a typed value, as the 7 in `n = 7`: agents had put another
+  rule on record than the curator's; how the two agreed on the words, one
+  generic `=` for the library's 82, and what its landing broke
+when: 2026-12-22 to 2026-12-23
+matter: >-
+  A page explained why the type checker compares 109 declarations of `=` for
+  one `n = 7`. The curator stopped at the example: if `n` is a `ZZ64`, why does
+  the 7 become a `ZZ32`? Beside a value of a known type a numeral, a number
+  written in digits, takes that type, in every operation, since nothing then
+  needs a conversion. The default type is for a declaration without one. The
+  curator asked for the whole history.
+
+  The coordinator explained the result as a tie that the default decides. The
+  curator doubted it, and the code showed no tie: the checker counted "7 is a
+  `ZZ32`" as no conversion and "7 is a `ZZ64`" as one.
+course: >-
+  The history. A worker took it from the transcripts, not from the record. In
+  November a probe had counted the step into the default type as no conversion,
+  without being asked. The curator then stated the rule. A review listed it and
+  advised against it, and the coordinator offered three other ways without
+  saying so. Then the review's rule went into three entries of POSITIONS, the
+  record of the curator's decisions. It stayed hidden, because a small whole
+  number has the same value at every type. But for an `RR32` holding 0.1, `f =
+  0.1` was `false`.
+
+  Two asks. The coordinator asked for a yes to the rule, since by the record it
+  changes four decisions. The first held everything and got no answer. The
+  second left the history out, and the curator asked how it had come to this.
+  Only then did the coordinator take the rule as decided. It could have known:
+  one of the three entries said itself that its rule is in the review's words.
+  The fourth entry was the curator's, and it changes only with a second
+  question, whether the library's `=` between two number types go.
+
+  The sign-off. A worker corrected the three entries, and the coordinator sent
+  the old and the new sentences in pieces. The curator would not sign without
+  seeing the whole rule and what it changes. The next message gave both
+  (`method`), and the curator accepted it.
+
+  The 82 `=`. The curator also asked why the rule should mean that the
+  library's 82 `=` between two different number types leave. It does not. The
+  coordinator had tied the two together. The fault of the 82 was that they
+  cover only pairs where one type converts into the other, so a `ZZ32` 1 and an
+  `NN32` 1 were unequal. The curator chose one generic `=`, whose two sides
+  have one type, on the condition that compiled programs and the interpreter
+  give the same answer. One exception was accepted: a number in a variable
+  typed `Any` is not converted when compiled.
+
+  Before any probe, the curator wanted to know why the 82 had been added. A
+  scout found a real problem: when the common `=` of all numbers was removed in
+  November, the library's `=` for any two values took over. It always fits, so
+  nothing converts, and it said `false` without an error. The 82 were the patch
+  for that. So the probe first checked that this does not come back (`test`).
+
+  Both changes held in the probe, but the signed words reached too far: in
+  `10^n` the 10 took the exponent's type, and a small type overflowed. The
+  review and both asks had the condition that prevents this: the function must
+  take both at one type. The plain wording had lost it. The curator, shown the
+  case, chose the condition at once.
+
+  The coordinator wanted to leave both out of that night's climb batch. The
+  curator found them well defined, and they landed in the morning.
+method: >-
+  The message that got the yes, after three that did not:
+
+  1. The whole rule in plain words: beside a value a numeral takes the value's
+  type, at a declared type that type, with neither the machine default.
+
+  2. What changes, by cases with the answer before and after, and what stays.
+
+  3. Each place where the text goes beyond the curator's words, with a letter,
+  to be answered by letter.
+
+  4. What is not part of the yes, and last the exact text as a link.
+
+  One step was missing: to hold the plain wording against every case and
+  condition of the longer text before it is sent.
+test: >-
+  A lost conversion gives `false` and no error. The probe put a marker into the
+  checker and the interpreter, which wrote down each comparison with the types
+  of both sides and the declaration chosen. It was first seen to fire on a
+  program made for it, and then ran over the library, the tests, the demos and
+  microGPT.
+
+  This sees only what existing programs do, and none was found that compares a
+  value of a type parameter with a numeral. There too the compiler does not
+  know the number's type, as in the accepted exception, and nobody had followed
+  the exception that far.
+outcome: >-
+  The rule stands in the decision P-173, with the condition of the same type,
+  and the generic `=` in P-165. Both are built, and no line of microGPT
+  changed.
+
+  One program now gave two answers on the two paths, against the curator's
+  condition. Euclid's algorithm, written once for all integer types, asks `if b
+  = 0`. Compiled, this was now `false` for a zero `ZZ32` or `ZZ64`, and the
+  program divided by zero. The skeptic, the agent that attacks a change before
+  it lands, had found this with a program of its own. It let the change pass,
+  since the cause lay in the two decisions and in an older defect, and no
+  program in the tree was found to do this.
+open: >-
+  What `=` answers where no type holds both sides, as for a `ZZ64` 3 and an
+  `RR64` 3.0. It said `false` without a word, where `+` and `<` are refused.
+  Asked on the evening of 23 December, the curator had no time for it and
+  believed it settled. The coordinator called `=` finished, without saying that
+  the fault with Euclid hung on this. A study advised an error, a Fable review
+  the comparison of the exact values, which also mends Euclid. The coordinator
+  took the latter for the next batch. At 23:00 the curator opened the question
+  again, and the day ended without an answer.
+from:
+  matter: >-
+    4b56254a-d3ca.2,3 e1de52c4-813f.3,4,5,6,7,8,9 159b8786-3d73.2,3,4
+    2a7e1a3b-eed4.1,2,3,7 71c9028e-98e6.1,2
+  course: >-
+    71c9028e-98e6.3 a2b63c5f-f15d.8 8fd4f8f0-8e83.2,5 159b8786-3d73.7
+    45b7cbed-cefa.1,5,6,8,9 01e5eee0-cd0b.5,6,7,8 7595e95e-eeb3.4,5,6,8,9,10
+    6b18bbdc-afa0.1,2,3,4,5,9 646a5916-118b.1,2,3,4 9448ae20-d84b.1,2,3
+    2f2f1f8e-f3ac.1,2,9 6274f20f-3ea8.1,2,3,4 ddd41223-0ea5.1,2,3,4,5,6
+    062f0345-fdfe.1,2,7,9,11,12 cd272d8d-d916.2,4,5,7 f1b3d478-24d7.1,2,3
+    49291120-1721.2,4,5,8 519b8cd7-35cc.1,2,4,5,6 353b14ce-da87.5,6
+    0a953e1b-a29a.6 6f82d328-4cf4.2 88738b8f-4b9a.1,2,4 a394ea16-afe0.1,2,3,4
+    cc542371-96d2.1
+  method: 2f2f1f8e-f3ac.3,4,6,7,8 6274f20f-3ea8.1,2
+  test: 49291120-1721.2,8 519b8cd7-35cc.2 cd272d8d-d916.4
+  outcome: cc542371-96d2.1,3 e57eca92-034e.1 5890d475-b25c.1
+  open: >-
+    c72a8a32-5f93.5,7,8,9,10 f6d50bf6-cf87.1,3 71d9c36b-f550.1,2
+    28808103-e606.2,3 3f594e02-ef2a.1 5890d475-b25c.1,2 2412d076-9b29.1,2
+    8e463bed-fff7.9 6b6f83c7-cb5e.1,3 4df5d322-7f99.4,7,8,9,10,11
+commits: >-
+  7d770c1743 the history, 93323e73e0 the three entries corrected, 7560ba9968
+  the signed wording, 6c2c2ff105 the generic `=` decided, 24bdfead8e the
+  probe's five patches, 7cdc500d92 the condition of the same type, 82a6177fb4
+  both changes built, c6a052e766 climb batch 43's run 1 landed, e227b4621b the
+  study of `=` where no type holds both, 0b6d2c7962 the Fable review of it
+workers: >-
+  a74be2e53a9fdb528 the history, af333956bbac65821 the copy that traced whose
+  words they were, abc678989eda956da the entries, afd1b48e5457a93d6 the scout
+  on the 82, ae0c47e3673870dd5 the probe, a802ccdea86f308e9 the rung,
+  ad7a523359fdfc349 its skeptic, ac409b5571046e3c7 the study of `=`,
+  a66b2aa1ccdb4fce0 its Fable review
+docs: >-
+  reviews/numerals-beside-typed-values-2026-12-22.md,
+  perf-probes/generic-equals/REPORT.md,
+  compile-ladder/rung-numeral-beside-value-generic-equals/SKEPTIC.md,
+  reviews/equality-across-types-2026-12-23.md
+phases: 96, 98, 99
+kind: >-
+  Fortress itself, questions and decisions of the curator, the curator's word
+  lost or bent, failure without a sign

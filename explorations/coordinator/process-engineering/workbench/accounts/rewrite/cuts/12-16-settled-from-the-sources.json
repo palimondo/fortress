@@ -1,0 +1,100 @@
+{
+ "pieces": {
+  "12-16-questions-the-sources-settle": {
+   "a": "questions of the language from reviews and the review queue, from 17 to 20 December, who settles them, and the passage on this in the coordinator's skill of 22 December",
+   "b": "the case of the rule on numerals, item 712, on 22 December: whose words the decisions on record held (the last paragraph of `worked`)"
+  },
+  "12-19-unreadable-drafts": {
+   "a": "the draft of 31 passages for the batch script on 19 December, the rule on linked files that came of it, and the end of its two wordings on 22 December",
+   "b": "the page of 13 skill drafts on 22 December, pruned to two that were approved, one on the go for a batch and one on the questions that are the curator's",
+   "c": "the messages by which the curator and the coordinator came to agree on the rule on numerals on 22 December, and the two short lines of the landing report of that evening"
+  }
+ },
+ "groups": [
+  {
+   "name": "12-16-which-questions-reach-the-curator",
+   "topic": "the open questions of the Fortress language and of the project that reviews, probes and batches bring up: which of them come to the curator, who settles the others and how, and what the review queue and the coordinator's skill say about it",
+   "from": "2026-12-16",
+   "to": "2026-12-22",
+   "phases": [
+    93,
+    96
+   ],
+   "files": [
+    "12-16-questions-the-sources-settle/a",
+    "12-22-defaults-landing-unseen",
+    "12-19-unreadable-drafts/b"
+   ],
+   "why": "On 20 December you said that research settles such questions and not you, and on 22 December that the weighty ones must still be pressed on you; the coordinator put these two into one principle within minutes, and you approved it that day as one passage of the skill."
+  },
+  {
+   "name": "12-17-low-bits-and-class-loading",
+   "topic": "two questions on the way to climb batch 42, how a program takes the low bits of an integer into the new 8- and 16-bit types (`narrow` and `widen`), and whether the compiler loads classes to find a common supertype, and what the curator had said on both before",
+   "from": "2026-12-17",
+   "to": "2026-12-18",
+   "phases": [
+    93,
+    94
+   ],
+   "files": [
+    "12-17-one-question-asked-eight-times"
+   ],
+   "why": "The file stays whole though it tells of two questions, since they alternated in one night: over the loading of classes you told the coordinator to have a scout replay both sides' words from the transcripts, and an hour later the question on the low bits was worked through in the same way."
+  },
+  {
+   "name": "12-18-prompts-of-the-batch-script",
+   "topic": "the prompts that the batch script gives to its roles, from the new wording of P-102, test first, on: how the change of the prompts was written, put to the curator and applied, how the prompts stand to the worker skill, and who decides on a change of them",
+   "from": "2026-12-18",
+   "to": "2026-12-22",
+   "phases": [
+    92,
+    93,
+    96
+   ],
+   "files": [
+    "12-18-prompts-repeat-the-skill",
+    "12-19-unreadable-drafts/a",
+    "12-19-unreadable-drafts/b"
+   ],
+   "why": "Both files tell of the same draft of 31 passages: you could not read it, and when you could not choose between two wordings of a rule about such drafts either, you asked in the same message how changes of the prompts are made at all; on 22 December both wordings were struck, and the go for a whole batch became a rule."
+  },
+  {
+   "name": "12-22-numerals-beside-typed-values",
+   "topic": "the type of a numeral that stands beside a typed value, as the 7 in `n = 7` (item 712 of the review queue), from the curator's question on the checker page on: the rule, the decisions on record about it, the library's `=` between number types, and how the two came to agree on the words",
+   "from": "2026-12-22",
+   "to": "2026-12-23",
+   "phases": [
+    96,
+    98,
+    99
+   ],
+   "files": [
+    "12-16-questions-the-sources-settle/b",
+    "12-19-unreadable-drafts/c"
+   ],
+   "why": "Two files each used a part of this talk as an example for something else, and neither told it through: it went from your question at noon on 22 December over four messages on the wording to the probe, whose last question you answered that night in one message with your questions on the landing report."
+  },
+  {
+   "name": "12-22-p208-remark-made-a-law",
+   "topic": "the special cases for the library's number types in the checker and the rest of the compiler, whether a program's own type such as `ZZ128` has the same means, and the entry P-208 in POSITIONS",
+   "from": "2026-12-22",
+   "to": "2026-12-22",
+   "phases": [
+    96
+   ],
+   "files": [
+    "12-22-p208-remark-made-a-law"
+   ],
+   "why": "It began ten minutes after the talk on numerals, on the same page about the checker, but then went its own way for four hours, with its own review and its own end, and the two together would not fit into one short account."
+  }
+ ],
+ "beside": [
+  "12-18-p102-test-first-reworded tells how the new wording of P-102 came about, which 12-18-prompts-of-the-batch-script then carries into the prompts; 12-16-test-first-by-rote tells of the days before, with the words of 17 December for the same prompts.",
+  "12-22-role-texts-cut, 12-30-prompts-changed-unseen and 12-30-prompt-above-the-skill come back to the prompts of 12-18-prompts-of-the-batch-script, some days to two weeks later.",
+  "12-18-week-review is the review that opened the queue item from which the coordinator asked about `narrow` and `widen` again at noon on 18 December, in 12-17-low-bits-and-class-loading.",
+  "12-08-landed-defaults tells of an earlier talk on what in the review queue needs the curator, and 12-31-who-decides-what gathers the same question from the curator's words after 12-16-which-questions-reach-the-curator.",
+  "12-19-coordinator-copies-itself shares the morning of 22 December with 12-16-which-questions-reach-the-curator: the copy that ranked the review queue was one of the first after the curator's reminder, and the curator asked about it at once.",
+  "12-08-numerals-row-by-row tells of the audit of numerals two weeks before 12-22-numerals-beside-typed-values, and 11-08-static-numerals of decisions on numerals in November.",
+  "12-22-the-end-of-a-batch and 12-22-numerals-beside-typed-values were both set off by the curator's message of 18:51 on 22 December, which asked about the gather and about item 712."
+ ]
+}

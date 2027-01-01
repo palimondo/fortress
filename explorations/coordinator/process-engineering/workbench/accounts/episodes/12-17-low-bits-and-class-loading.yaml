@@ -1,0 +1,175 @@
+episode: >-
+  Low bits into the 8- and 16-bit integers (`narrow`, `widen`, binary words)
+  and class loading for frames: two asks that went round on misread words of
+  the curator's, until scouts fetched the talk
+when: 2026-12-17 to 2026-12-18
+matter: >-
+  Before climb batch 42 started, the curator wanted the open questions that
+  could change it settled. Two of them belong here.
+
+  The specification's 8- and 16-bit integers, such as `ZZ8` and `NN8`, were to
+  be built now. Open was how a program takes the low bits of a wider integer
+  into one of them, such as 44, the low 8 bits of 300. The checked getter
+  `x.asNN8` raises an error there. From 64 to 32 bits, `narrow` keeps the low
+  bits without an error, and `widen` goes back up.
+
+  The other question was about the compiler. For the stack-map frames of a
+  class file, its notes on the types of values, it needs the common supertype
+  of two classes, and it loaded both to find it. A probe had built a table that
+  answers without loading.
+course: >-
+  The first ask on low bits recommended a mask and then the checked getter, `(x
+  BITAND 255).asNN8`. The curator had the history of `narrow` searched. Two
+  minutes later the coordinator reported that the curator's choice of 6
+  November, option 6 in an ask on integer conversions, had settled the question
+  in favour of the mask. The review behind that ask shows a mask once, as an
+  untested way for the unbounded integer `ZZ`, and the coordinator had taken
+  this illustration for the curator's choice. The curator did not recognise it,
+  and the claim was withdrawn.
+
+  On class loading the coordinator had asked whether it may go on, with no
+  recommendation, and had got no answer. The curator believed that they had
+  given one. The coordinator found none and closed the question by inference:
+  load now, use the table later. It also made a standing rule out of a single
+  remark of the curator's. The curator rejected both, since the table is needed
+  in any case and loading holds classes in memory twice. They wanted a replay
+  of what both had said, from the transcript.
+
+  The replay showed that the remark had been about another question. It also
+  brought back the probe's figures: at compile time, loading had found no
+  usable answer to 455 of 510 questions, and the table had missed only 27 of
+  474. So the table replaces loading, and it went into batch 42, in one rung
+  with the repair of the frames.
+
+  On low bits the coordinator now recommended a new getter for each small type.
+  The curator held the answer back, doubting that it knew what option 6 had
+  answered. A scout then fetched the ask of 6 November: it held neither the
+  small types nor a mask. Another found that the team's specification names
+  neither `narrow` nor `widen`. Its chapter on binary words, which are plain
+  strings of bits, has `lowHalf`, which halves a word.
+
+  Late in the night the curator refused the mask and gave the question to Fable
+  5, to judge from the curator's recorded positions and above all from the
+  team's text. They would take its answer, or leave the conversions of the
+  small types until batch 42 had landed. Fable kept the two names at 32 and 64
+  bits. The curator disputed this: they go through the whole family of
+  integers, or they are nowhere. The coordinator was for the whole family.
+
+  Given the old talk in full and this objection, Fable said nowhere. `widen`
+  repeats an automatic conversion, and `narrow` is work on bits, which the team
+  gave to the words. The coordinator gave up its view when it saw that the pair
+  in the compiler's library was not the team's. The revival had added it in
+  September.
+
+  The curator did not choose, and had the link between numbers and words
+  designed. By the curator's thought the word is the ground, and a number is a
+  word with arithmetic added. In that design `narrow(y)` becomes
+  `y.lowHalf.asZZ32`. The words first need a check of conditions on sizes, and
+  a rung for it went into batch 42. The small types went in too, without the
+  two names until the question is answered.
+
+  Around noon on 18 December, after a cleared context, the coordinator put the
+  question again at length. It asked from an item in the review queue that did
+  not say that the curator had put it off. The curator had their own position
+  searched instead. The scout found a direction and no choice, and the
+  coordinator offered to record "nowhere" as the curator's decision unless they
+  objected. The curator wanted it clear who had said what. That the two names
+  exist only for want of words turned out to be the coordinator's reading and
+  Fable's. The curator then remembered having also said when to decide. The
+  transcript bore this out, and the ask was withdrawn.
+method: >-
+  Fetching the exchange decided neither question. It showed what was still to
+  be decided.
+
+  1. A Sonnet scout gets the question, the time and the paths in a few lines. A
+  brief that explained how to search brought back 15K tokens where 4K would
+  have done.
+
+  2. It brings the old ask with its options, and says whether the present
+  subject came up in it. A yes covers what the ask had shown, and not what the
+  review behind it adds.
+
+  3. It looks for when the curator wanted to decide, and for which question an
+  answer was given to. Silence is no answer, and the curator's memory can err
+  too.
+
+  4. The words come from the transcripts. Older ones lie in the backup, in the
+  folders `*.jsonl.parts/` under
+  `/home/user/fortress-transcripts-blinded/projects/-home-user-fortress/`. One
+  scout missed them and fell back on the record.
+
+  5. Each line carries its author. Before a name in the library counts as the
+  team's, its history shows who added it.
+
+  6. "Found nowhere" is checked. A scout missed the small types in the
+  specification, whose source writes `{$\mathbb{Z}$8}` for `ZZ8`.
+outcome: >-
+  The compiler loads no classes for its frames (P-200). The table landed on 18
+  December in batch 42's first run, and so did the rung for sizes.
+
+  A probe built the words under the 32- and 64-bit integers, and
+  `y.lowHalf.asZZ32` equalled `narrow(y)` at every value tested.
+
+  The coordinator's skill now says that a scout takes the curator's words from
+  the transcripts, and that a deferred ask is put again only when the curator
+  calls for it.
+open: >-
+  Whether `narrow` and `widen` go from every type or through the whole family:
+  item 677 of the review queue, put off until batch 42 has landed. "Nowhere" is
+  a recommendation and not the curator's decision, and it would amend that of 6
+  November (P-161).
+from:
+  matter: >-
+    a4090ce4-3aa6.4,5 a248ee50-5587.2 047af89f-6ced.3 173fe3ea-0c5c.7,9
+    baaa723d-0532.3
+  course: >-
+    047af89f-6ced.3,6 27c59411-afc2.2 293e6163-7231.1 c9419d43-3565.1,2
+    2078876b-5519.1,2,3 173fe3ea-0c5c.2,8,9,10 9ed91449-2884.2,3
+    badf7585-9e8a.2,3,4,5 08807f09-05a2.1,2,3,5 41ab8830-9b9c.1 4863042b-fa72.1
+    baaa723d-0532.1,2,3,4,5 a6d8a0b8-1ac4.1 927a1ea4-6e72.4,5 41aafcd3-4842.2,3
+    12398d74-6bfe.1,2,3,6 74576ded-0f6f.2,6,8 fc5993e5-faf2.11,14,15,18
+    8be11850-c1c9.1,4,7 f89f2a93-e059.2,3 677a8864-b579.4,5 59f599cb-344c.1
+    7e741d34-eff3.1 b3cbbf7c-742a.1,3 184f9645-56e4.1 2e2b4ae4-bab1.1,2,5
+    6f6d7326-d3eb.1,2 fda1e00a-025e.5 cbf632b1-08f0.3 c66273dc-639d.1
+    14d83ca6-2729.1,2,3 490c9f0f-eead.1,3 7511eaa7-f0f8.1 7eb19e4b-b4c7.2,6
+    c4ecef4d-68a6.2,3 c7d5c24d-7b71.1,2 7931f486-afff.1,2,4 e0019086-9c21.1
+    c6834e1c-fb14.2 c0705510-e410.1,3 fb879413-d2df.5,6,7 db4e8f24-e60a.1,4
+    5ffed86a-d74e.1,3 b27a07a5-d1dd.1,2,3 1245b0d5-1527.1,5 56b35622-0de4.3,4
+    efa81e41-234f.1,3 087c545c-18aa.1,5
+  method: >-
+    84f5fcff-27dd.1,2 303c527a-373a.6 0514d8fc-f241.1 12398d74-6bfe.1,3
+    baaa723d-0532.1 9d8af904-7598.1 d95536a5-05db.1,2 74576ded-0f6f.1
+    b27a07a5-d1dd.1,3 5ffed86a-d74e.3 efa81e41-234f.1 2e2b4ae4-bab1.5
+  outcome: >-
+    baaa723d-0532.4 087c545c-18aa.5 efa81e41-234f.2,4 02d7e1c0-d56a.1,2
+    d95536a5-05db.2
+  open: b27a07a5-d1dd.3,4 efa81e41-234f.4 c0705510-e410.3,4
+commits: >-
+  38f9dddd26 the question wrongly settled in PLAN, c3d673105f reopened there,
+  88fbd30eb9 and 177e5569bf the rule that was none, noted and taken out,
+  ca3fd31b48 the decision that no classes are loaded, 559f7177d7 the table
+  moved into rung F, ac1974640d rung F landed, 5ef54866ad the rung for sizes
+  landed, 06e459fa52 the design with the words as the ground, 4c5ae0ab38 the
+  deferral in the queue item, ee2e802658 and 4d309329e0 the skill
+workers: >-
+  aecb3f4cabceab915 the replay on class loading, with the long brief,
+  ac5b0a3b8c243fe64 the ask of 6 November, a0f46b7dbcafeb69b the scout on Crink
+  that fell back on the record, ac83d8c9caa5713d2 the scout that missed the
+  small types, a10087440e90c90bb the old exchanges word for word,
+  a0c0e0c57aa9fba57 the design of the words, a92b259b8936ee093 the probe of the
+  sizes, a92ed5ac38d1d7cf2 the curator's word on the small types,
+  a25f7a4c3e80724d0 who said what, a4a9f7a727edb8614 the probe of the words
+docs:
+  "reviews/integer-conversions-2026-11-06.md,
+  reviews/small-integer-conversions-2026-12-18.md,
+  reviews/small-integer-conversions-2026-12-18/evidence/package.md,
+  reviews/small-integer-conversions-2026-12-18/evidence/\
+  fable5-second-answer.md, reviews/binary-word-link-design-2026-12-18.md,
+  reviews/size-conditions-design-2026-12-18.md,
+  compile-ladder/plan-43/probes/size-conditions/REPORT.md,
+  compile-ladder/plan-43/probes/binary-word-link/REPORT.md,
+  perf-probes/frames-probe/REPORT.md"
+phases: 93, 94
+kind: >-
+  questions and decisions of the curator, Fortress itself, the curator's word
+  lost or bent, claim without a look
