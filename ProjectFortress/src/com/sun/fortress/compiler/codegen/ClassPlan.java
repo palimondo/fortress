@@ -272,9 +272,11 @@ public final class ClassPlan {
             return n == ANY || its == ANY || (n < its ? varargs != null : n == its || o.varargs != null);
         }
 
-        /** The least number of values that it takes, or ANY where its one parameter can hold the tuple of them all. */
+        /** The least number of values that it takes, or ANY where its one parameter, or that of its expansion to one, can hold the tuple of them all. */
         private int least() {
-            return domain instanceof TupleType ? ((TupleType) domain).getElements().size() : Signature.canHoldTuple(domain) ? ANY : 1;
+            if (!(domain instanceof TupleType)) return Signature.canHoldTuple(domain) ? ANY : 1;
+            scala.Option<Type> one = Signature.expansionToOne(domain);
+            return one.isDefined() && Signature.canHoldTuple(one.get()) ? ANY : ((TupleType) domain).getElements().size();
         }
         private static final int ANY = -1;
 

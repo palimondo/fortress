@@ -97,10 +97,8 @@ final class Signature private (val staticParams: List[StaticParam],
       case _ => Nil
     }
     val one = domain match {
-      case _ if n == 1 || !keywords.isEmpty => None
-      case STupleType(_, Nil, Some(v), _) => Some(v)
-      case STupleType(_, List(t), Some(_), _) => Some(t)
-      case _: TupleType => None
+      case _ if n == 1 => None
+      case _: TupleType => Signature.expansionToOne(domain)
       case t => Some(t)
     }
     oneByOne ++ one.filter(Signature.canHoldTuple(_, n)).map(new Reading(n, _, true, false, n))
@@ -262,6 +260,13 @@ final class UnreadCondition(val node: Node) extends Condition {
 }
 
 object Signature {
+
+  /** The one type that a varargs declaration takes at its expansion to one parameter; none where it has none. */
+  def expansionToOne(domain: Type): Option[Type] = domain match {
+    case STupleType(_, Nil, Some(v), Nil) => Some(v)
+    case STupleType(_, List(t), Some(_), Nil) => Some(t)
+    case _ => None
+  }
 
   /** What the declaration takes; none where a parameter has no type, of which the checker tells. */
   def of(f: Functional): Option[Signature] = f match {
