@@ -74,3 +74,5 @@
 {"id": "1ca31f8b-b743", "file": "explorations/perf-probes/varargs/NOTES.md", "version": "46a6974ed459", "at": "origin/probe/session", "how": "read", "part": "part"}
 {"id": "5442c8af-f5e6", "file": "explorations/coordinator/process-engineering/workbench/arcs/write.md", "version": "53dc72f724e6", "how": "read"}
 {"id": "5442c8af-f5e6", "file": "explorations/coordinator/process-engineering/workbench/arcs/README.md", "version": "9f9f24676512", "how": "read", "part": "1-9000 bytes"}
+{"id": "0276a847-6126", "file": "tmp/nothing-needs-you/session", "how": "read"}
+{"id": "0276a847-6126", "file": "tmp/nothing-needs-you/err.txt", "how": "read", "part": "last 3"}
