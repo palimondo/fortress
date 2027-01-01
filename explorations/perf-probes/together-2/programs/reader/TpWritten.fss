@@ -1,0 +1,47 @@
+(* A varargs declaration at its expansion to one parameter where the call writes its static arguments, names it as a value, or is a method's of a generic trait; and four threads. *)
+component TpWritten
+export Executable
+keep[\T\](x: T, ys: ZZ32...): T = x
+keyed[\K, V\](xs: (K, V)...): (K, V) = xs[0]
+after(x: Any, ys: ZZ32...): String = (typecase x of
+    p: (String, String) => "pair"
+    s: String => s
+    else => "other"
+  end) || |ys|
+beside(x: Any, ys: ZZ32...): String = "Any, " || |ys|
+beside(a: String, b: String): String = "String, String"
+trait Holds[\E\]
+  first(x: E, ys: ZZ32...): E = x
+  all(xs: E...): ZZ32 = |xs|
+  own[\T\](x: T, ys: E...): T = x
+end
+object H[\E\] extends Holds[\E\] end
+ap[\R\](f: (String, String) -> R, a: String, b: String): R = f(a, b)
+sizes[\E\](h: Holds[\E\], x: E): String = do
+    y = h.first(x); z = h.first(x, 3)
+    "" || h.all(x) || h.all(x, x)
+  end
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  (a, b) = keep[\(String, String)\](s, "t")
+  println(a || b)
+  (c, d) = keyed[\String, ZZ32\](s, n)
+  println(c || d)
+  (c2, d2) = keyed[\String, ZZ64\](s, n)
+  println(c2 || d2)
+  println(keep[\Any\](s, n))
+  println(ap[\String\](fn (x: String, y: String): String => after(x, y), s, "t"))
+  println(ap[\String\](fn (x: String, y: String): String => beside(x, y), s, "t"))
+  h = H[\(String, ZZ32)\]
+  (e, f) = h.first(s, n)
+  println(e || f || " " || h.all(s, n) || h.all((s, n), (s, n)))
+  println(sizes[\(String, ZZ32)\](h, (s, n)) || " " || sizes[\String\](H[\String\], s) || " " || sizes[\Any\](H[\Any\], (s, n)))
+  (i, j) = H[\ZZ32\].own(s, "t")
+  println(i || j || H[\ZZ32\].own(s, n))
+  for k <- 0#20 do
+    if after(s, "t") =/= "pair0" OR beside(s, "t") =/= "String, String" then println("FAIL " || k) end
+  end
+  println("PASS")
+end
+end

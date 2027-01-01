@@ -3971,9 +3971,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (OverloadSet.TaggedFunctionName f : named.members) {
             if (!STypesUtil.staticArgsMatchStaticParams(Lists.toList(sargs), Lists.toList(f.getF().staticParameters()), typeAnalyzer)) continue;
             Entry e = entryAt(f, sargs);
-            if (!sigs.contains(e.signature())) continue;
+            /* One whose one parameter is a tuple at sargs takes it as one value, where its arrow type has the elements. */
+            String spread = Flatten.spreadParameter(e.signature());
+            if (!sigs.contains(e.signature()) && !sigs.contains(spread)) continue;
             members.computeIfAbsent(e.parameters.size(), n -> new ArrayList<OverloadSet.TaggedFunctionName>()).add(f);
-            if (e.signature().equals(takenSig)) takers.add(f);
+            if (e.signature().equals(takenSig) || spread.equals(takenSig)) takers.add(f);
         }
         if (!takers.isEmpty()) {
             memberValue(x, named.set, takers, sargs).pushClosure(mv);

@@ -1,0 +1,74 @@
+(* The pairs of R-1048 as functional methods, dotted methods and inherited ones, each called from a generic function, at Any and at a wider pair type. *)
+component TpKinds
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+
+object Runs
+  var last: String = ""
+end
+did(s: String): () = Runs.last := s
+
+trait First[\S\]
+  fm[\U\](self, x: U): U = do did("generic"); x end
+  fm(self, x: (Circle, Circle)): (Circle, Circle) = do did("pair"); x end
+  sm[\U\](x: U, self): U = do did("generic"); x end
+  sm(x: (Circle, Circle), self): (Circle, Circle) = do did("pair"); x end
+  dot[\U\](x: U): U = do did("generic"); x end
+  dot(x: Circle, y: Circle): (Circle, Circle) = do did("two"); (x, y) end
+  low[\U\](x: U): U = do did("generic"); x end
+end
+object Drawn[\S\](s: S) extends First[\S\]
+  low(x: Circle, y: Circle): (Circle, Circle) = do did("two"); (x, y) end
+end
+
+inGen[\S, A\](d: First[\S\], a: A): String = do
+    x = fm(d, a); r1 = Runs.last
+    y = sm(a, d); r2 = Runs.last
+    z = d.dot(a); r3 = Runs.last
+    r1 || " " || r2 || " " || r3
+  end
+inGen2[\S, A, B\](d: First[\S\], a: A, b: B): String = do
+    (x, x1) = fm(d, (a, b)); r1 = Runs.last
+    (y, y1) = sm((a, b), d); r2 = Runs.last
+    (z, z1) = d.dot(a, b); r3 = Runs.last
+    r1 || " " || r2 || " " || r3
+  end
+byObject[\S, A, B\](d: Drawn[\S\], a: A, b: B): String = do
+    (z, z1) = d.low(a, b); Runs.last
+  end
+wide(d: First[\ZZ32\], p: (Shape, Shape)): String = do
+    q: (Shape, Shape) = fm(d, p); r1 = Runs.last
+    q2: (Shape, Shape) = sm(p, d); r2 = Runs.last
+    q3: (Shape, Shape) = d.dot(p); r3 = Runs.last
+    r1 || " " || r2 || " " || r3
+  end
+atAny(d: First[\ZZ32\], a: Any): String = do
+    x: Any = fm(d, a); r1 = Runs.last
+    y: Any = sm(a, d); r2 = Runs.last
+    z: Any = d.dot(a); r3 = Runs.last
+    r1 || " " || r2 || " " || r3
+  end
+
+run(): () = do
+  d = Drawn[\ZZ32\](3)
+  println(inGen[\ZZ32, Circle\](d, Circle))
+  println(inGen[\ZZ32, (Circle, Circle)\](d, (Circle, Circle)))
+  println(inGen[\ZZ32, (Shape, Shape)\](d, (Circle, Circle)))
+  println(inGen[\ZZ32, (Shape, Shape)\](d, (Circle, Square)))
+  println(inGen2[\ZZ32, Circle, Circle\](d, Circle, Circle))
+  println(inGen2[\ZZ32, Shape, Shape\](d, Circle, Circle))
+  println(inGen2[\ZZ32, Shape, Shape\](d, Circle, Square))
+  println(byObject[\ZZ32, Circle, Circle\](d, Circle, Circle))
+  println(byObject[\ZZ32, Any, Any\](d, Circle, Circle))
+  println(byObject[\ZZ32, Any, Any\](d, Circle, 3))
+  println(wide(d, (Circle, Circle)))
+  println(wide(d, (Square, Circle)))
+  println(atAny(d, (Circle, Circle)))
+  println(atAny(d, (Circle, 3)))
+  println(atAny(d, Circle))
+  println("PASS")
+end
+end

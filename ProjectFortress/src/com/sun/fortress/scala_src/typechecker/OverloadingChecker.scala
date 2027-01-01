@@ -817,6 +817,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	signatures = sig :: signatures
                            }
                            var index = 1
+                           // the pairs of signatures that the Return Type Rule refuses
+                           var refusedByReturnType = List[(Declared, Declared)]()
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
                                        val (f1, s1, thirds) =
@@ -848,6 +850,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                } 
                                            }
                                        }*/
+                                       val before = errors
                                        if (! a1 ) {
                                 	      invalidOverloadingError(containingKindAndName, name, first.arrow, second.arrow)
                                        } else if (lowerByReceiver(first, second, oracle)) {
@@ -857,6 +860,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	      returnTypeCheck(name, f1, s1, oracle)
                                 	      returnTypeCheck(name, s1, f1, oracle)
                                        } 
+                                       if (a1 && !(errors eq before)) refusedByReturnType = (first, second) :: refusedByReturnType
                                }
                                  )
                                  index += 1
@@ -886,8 +890,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                              else if (!validOverloading(va, pa, signatures, isMethod, oracle))
                                invalidOverloadingError(containingKindAndName, name, va.arrow, pa.arrow)
                              // where the signatures are ordered, as a varargs type Any holds a tuple,
-                             // the loop above checked their return types
-                             else if (!oracle.lteq(p.arrow, v.arrow) && !oracle.lteq(v.arrow, p.arrow)) {
+                             // the loop above reported the pair
+                             else if (!refusedByReturnType.contains((v, p)) ||
+                                      !oracle.lteq(p.arrow, v.arrow) && !oracle.lteq(v.arrow, p.arrow)) {
                                val (fa, ga) = if (lower) (va.returned, pa.returned) else (va, pa)
                                returnTypeCheck(name, fa, ga, oracle)
                                returnTypeCheck(name, ga, fa, oracle)
@@ -936,10 +941,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* The declarations of a set as the Meet Rule offers them for a pair of n arguments: each
-     * signature, and each varargs declaration's expansion at n, where its signature has another
-     * number of parameters. */
-    private def declarationsAt(signatures: List[Declared], n: Int): List[Declared] =
-      signatures ++ signatures.filter(_.least.exists(l => n >= l && n != l + 1)).flatMap(_.at(n))
+     * signature, and each varargs declaration's expansions at n, one by one, where its signature
+     * has another number of parameters, and to one parameter that is a tuple of n (ofOneTuple). */
+    private def declarationsAt(signatures: List[Declared], n: Int, isMethod: Boolean): List[Declared] =
+      signatures ++ signatures.filter(_.least.exists(l => n >= l && n != l + 1)).flatMap(_.at(n)) ++
+      signatures.flatMap(_.ofOneTuple(isMethod)).filter(_.size == n)
 
     private def duplicateError(name: IdOrOpOrAnonymousName, first: Declared, second: Declared, isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
@@ -1010,20 +1016,23 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def atOne(s: Declared) = grouped(s).getOrElse(s).copy(least = None, each = None)
       def thirdsFor(other: Declared) =
         if (grouped(other).isEmpty) signatures
-        else declarationsAt(signatures, other.size).map(atOne)
+        else declarationsAt(signatures, other.size, isMethod).map(atOne)
       if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures)
       else if (takesOneTuple(first, isMethod)) (first, atOne(second), thirdsFor(second))
       else if (takesOneTuple(second, isMethod)) (atOne(first), second, thirdsFor(first))
       else (first, second, signatures)
     }
 
-    /* A declaration whose one parameter's type, a type parameter or Any, may be or holds the
-     * tuple that a call passes; a dotted method has its receiver first in its domain. */
-    private def takesOneTuple(s: Declared, isMethod: Boolean): Boolean = (s.arrow.getDomain, isMethod) match {
-      case (_: VarType, false) | (_: AnyType, false) => true
-      case (STupleType(_, List(_, _: VarType), None, Nil), true) => true
-      case (STupleType(_, List(_, _: AnyType), None, Nil), true) => true
-      case _ => false
+    /* A declaration whose one parameter's type may be or holds the tuple that a call passes, as
+     * a type parameter, Any or the library's Index does, and which is no tuple type, whose
+     * elements are parameters; a dotted method has its receiver first in its domain. */
+    private def takesOneTuple(s: Declared, isMethod: Boolean): Boolean = {
+      def holds(t: Type) = !t.isInstanceOf[TupleType] && Signature.canHoldTuple(t)
+      (s.arrow.getDomain, isMethod) match {
+        case (t, false) => holds(t)
+        case (STupleType(_, List(_, t), None, Nil), true) => holds(t)
+        case _ => false
+      }
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,
@@ -1115,7 +1124,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val b1 = fsp == gsp
       // a varargs declaration offers its expansion at the pair's number of arguments
       val b2 = (fsp == gsp) &&
-      declarationsAt(signatures, first.size).exists(third => {
+      declarationsAt(signatures, first.size, isMethod).exists(third => {
               val (ha, hsp) = (third.arrow, third.self)
               val a1 = (hsp == fsp) 
               val a2 = a1 && oa.lteq(ha, fa) 
@@ -1154,7 +1163,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val (ga, gsp) = (second.arrow, second.self)
       if (fsp != gsp || (isMethod && fsp.isEmpty)) false
       else {
-        val hs = declarationsAt(signatures, first.size).collect {
+        val hs = declarationsAt(signatures, first.size, isMethod).collect {
           case Declared(ha, hsp, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
                                oa.lteq(ha, fa) && oa.lteq(ha, ga) => ha }
         if (isMethod) {

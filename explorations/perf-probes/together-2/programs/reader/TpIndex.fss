@@ -1,0 +1,40 @@
+(* The library's Index holds a tuple of indices, so a declaration that takes an Index takes two numbers, as one tuple. *)
+component TpIndex
+export Executable
+f(x: Index): Any = "Index"
+f(a: ZZ32, b: ZZ32): ZZ32 = a
+v(x: Index): Any = "Index"
+v(xs: ZZ32...): ZZ32 = |xs|
+w(x: Index, ys: String...): String = "Index, " || |ys|
+trait T
+  m(x: Index): Any = "Index"
+  k(x: Index, ys: String...): String = "Index, " || |ys|
+end
+object M extends T
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+object N extends T
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+gen[\I extends Index\](i: I): String = "" f(i) || " " || v(i) || " " || w(i) || " " || M.m(i) || " " || N.m(i) || " " || M.k(i)
+any(i: Any): String = typecase i of
+    j: Index => gen[\Index\](j)
+    else => "no Index"
+  end
+run(): () = do
+  n: ZZ32 = 3
+  println("" f(n) || " " || f(n, n) || " " || f(n, n, n))
+  println("" v(n) || " " || v(n, n))
+  println(w(n) || " " || w(n, "s"))
+  println(w(n, n))
+  t: T = M
+  println("" t.m(n) || " " || t.m(n, n))
+  u: T = N
+  println("" u.m(n) || " " || u.m(n, n) || " " || t.k(n, n))
+  println(gen[\ZZ32\](n))
+  println(gen[\(ZZ32, ZZ32)\]((n, n)))
+  println(gen[\Index\]((n, n)))
+  println(any((n, n)) || "; " || any(n) || "; " || any("s"))
+  println("PASS")
+end
+end

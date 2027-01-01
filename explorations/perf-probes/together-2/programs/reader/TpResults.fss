@@ -1,0 +1,80 @@
+(* The result of the more specific declaration at an instance of the generic one that is a wider tuple: inside a tuple, a function and in three places, nested pairs too. *)
+component TpResults
+export Executable
+
+trait Shape
+  name(): String
+end
+object Circle extends Shape
+  name(): String = "circle"
+end
+object Square extends Shape
+  name(): String = "square"
+end
+
+object Runs
+  var last: String = ""
+end
+did(s: String): () = Runs.last := s
+
+inTuple[\U\](x: U): (U, ZZ32) = do did("generic"); (x, 1) end
+inTuple(a: Circle, b: Circle): ((Circle, Circle), ZZ32) = do did("two"); ((a, b), 2) end
+
+(* Walk refuses this pair. *)
+inArrow[\U\](x: U): () -> U = do did("generic"); fn () => x end
+inArrow(p: (Circle, Circle)): () -> (Circle, Circle) = do did("pair"); fn () => p end
+
+triple[\U\](x: U): U = do did("generic"); x end
+triple(a: Circle, b: Square, c: Circle): (Circle, Square, Circle) = do did("three"); (a, b, c) end
+
+nested[\U\](x: U): U = do did("generic"); x end
+nested(a: Circle, b: (Circle, Circle)): (Circle, (Circle, Circle)) = do did("nested"); (a, b) end
+
+beside[\U\](x: U, y: ZZ32): U = do did("generic"); x end
+beside(p: (Circle, Circle), y: ZZ32): (Circle, Circle) = do did("pair"); p end
+
+own[\U\](x: U): U = do did("generic"); x end
+own[\A extends Shape, B extends Shape\](a: A, b: B): (A, B) = do did("own"); (a, b) end
+
+shown(p: (Shape, Shape)): String = do (a, b) = p; a.name() || " " || b.name() end
+
+atPair[\S\](s: S, t: S): String = do
+    (ab, n) = inTuple(s, t); r1 = Runs.last
+    f = inArrow(s, t); r2 = Runs.last
+    (c, d) = f()
+    (e, g) = beside((s, t), 3); r3 = Runs.last
+    (h, i) = own(s, t); r4 = Runs.last
+    r1 || " " || r2 || " " || r3 || " " || r4
+  end
+
+run(): () = do
+  s: Shape = Circle
+  q: Shape = Square
+  (p, n) = inTuple(s, s)
+  println(Runs.last || " " || n || " " || shown(p))
+  (p2, n2) = inTuple(s, q)
+  println(Runs.last || " " || n2 || " " || shown(p2))
+  f: () -> (Shape, Shape) = inArrow((s, s))
+  println(Runs.last || " " || shown(f()))
+  f2: () -> (Shape, Shape) = inArrow((s, q))
+  println(Runs.last || " " || shown(f2()))
+  (a, b, c) = triple(s, q, s)
+  println(Runs.last || " " || a.name() || b.name() || c.name())
+  (d, e) = nested(s, (s, s))
+  println(Runs.last || " " || d.name() || " " || shown(e))
+  t: (Shape, (Shape, Shape)) = (s, (s, q))
+  (d2, e2) = nested(t)
+  println(Runs.last || " " || d2.name() || " " || shown(e2))
+  g = beside((s, s), 3)
+  println(Runs.last || " " || shown(g))
+  h = own(s, q)
+  println(Runs.last || " " || shown(h))
+  println(atPair[\Shape\](s, s))
+  println(atPair[\Shape\](s, q))
+  println(atPair[\Circle\](Circle, Circle))
+  println(atPair[\Any\](Circle, Circle))
+  println(atPair[\Any\](Circle, 3))
+  println(atPair[\ZZ32\](4, 3))
+  println("PASS")
+end
+end

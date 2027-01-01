@@ -1,0 +1,21 @@
+(* Values that a dispatch puts together as one tuple, where one of them is a tuple. *)
+component TpNested
+export Executable
+f(x: Any): String = "Any"
+f(xs: ZZ32...): String = "ZZ32..."
+g(p: ((String, String), Any)): String = "pair"
+g(a: Any, b: Any, c: Any): String = "three"
+t(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+t(p: (String, String), zs: Boolean...): String = "(String, String), Boolean " || |zs|
+h(x: Any): Any = x
+h(xs: ZZ32...): ZZ32 = |xs|
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  p: (String, String) = (s, "t")
+  println(f(p, n))
+  r = h(p, n)
+  println(t(p, n))
+  println("PASS")
+end
+end

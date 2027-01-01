@@ -1,0 +1,14 @@
+(* A method that takes an Index beside one of two numbers whose result is no String: refused, or else the call held at Index gets a number for a String. *)
+component TpIndexRun
+export Executable
+object M
+  m(x: Index): String = "Index"
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+heldAt(i: Index): String = M.m(i)
+run(): () = do
+  n: ZZ32 = 3
+  println("REACHED")
+  println(heldAt((n, n)))
+end
+end

@@ -1,0 +1,10 @@
+(* The value of a varargs function at an arrow from a pair. *)
+component TpValue
+export Executable
+after(x: Any, ys: ZZ32...): String = "Any, " || |ys|
+run(): () = do
+  h: (String, String) -> String = after
+  println(h("s", "t"))
+  println("PASS")
+end
+end

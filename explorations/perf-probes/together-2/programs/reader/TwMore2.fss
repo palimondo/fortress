@@ -1,0 +1,44 @@
+(* A condition's member as a functional method beside a top-level function and beside a varargs one, on an object expression that names its function's own parameters, a setter, and a trait's own generic method at a tuple. *)
+component TwMore2
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base[\T\]
+  how(self, x: Any): String = "base"
+  put(self, xs: T...): String = "base" || |xs|
+  keep[\U\](x: U): U = x
+  pairs(p: (T, T)): String = "base pair"
+  zero(): String = "base zero"
+end
+trait Mid[\T\] extends Base[\T\]
+  how(self, x: Any): String where { T extends Shows } = "mid"
+  put(self, xs: T...): String where { T extends Shows } = "mid" || |xs|
+  keep(x: Word, y: Word): (Word, Word) where { T extends Shows } = do println("  kept"); (x, y) end
+  pairs(p: (T, T)): String where { T extends Shows } = "mid pair"
+  zero(xs: T...): String where { T extends Shows } = "mid zero" || |xs|
+end
+object L[\T\](v: T) extends Mid[\T\] end
+how(x: ZZ32, y: Any): String = "top " || x
+put(x: ZZ32, ys: ZZ32...): String = "top " || |ys|
+made[\S, U\](s: S, u: U): Base[\S\] = object extends Base[\S\]
+    how(self, x: Any): String where { U extends Shows } = "expr"
+    put(self, xs: S...): String where { S extends Shows, U extends Shows } = "expr" || |xs|
+    zero(): String where { S extends Shows } = "expr zero"
+  end
+all[\T\](b: Base[\T\], x: T): String = do
+    (c, d) = b.keep(x, x)
+    how(b, 1) || " " || put(b, x, x) || " " || put(b) || " " || b.pairs(x, x) || " " || b.pairs((x, x)) || " " || b.zero()
+  end
+run(): () = do
+  println(how(2, 1) || " " || put(3, 1, 2))
+  println(all[\Word\](L[\Word\](Word), Word))
+  println(all[\Plain\](L[\Plain\](Plain), Plain))
+  println(all[\Any\](L[\Any\](Plain), Word))
+  println(all[\Word\](made[\Word, Word\](Word, Word), Word))
+  println(all[\Word\](made[\Word, Plain\](Word, Plain), Word))
+  println(all[\Plain\](made[\Plain, Word\](Plain, Word), Plain))
+  println(all[\(Word, Word)\](L[\(Word, Word)\]((Word, Word)), (Word, Word)))
+  println("PASS")
+end
+end

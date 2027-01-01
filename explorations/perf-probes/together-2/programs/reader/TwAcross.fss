@@ -1,0 +1,57 @@
+(* Members with a condition of their own in a trait of another component: at an object there, at one here, and at one that names the instance; each kind of member. *)
+component TwAcross
+import TwLib.{...}
+export Executable
+
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+object Leaf[\T\](x: T) extends Mid[\T\] end
+object OfWord extends Mid[\Word\] end
+object OfPlain extends Mid[\Plain\] end
+object Own[\T, U\](x: T, u: U) extends Mid[\T\]
+  size(): String where { U extends Shows } = "own"
+  how(self, y: Object): String where { U extends Shows } = "own"
+  many(xs: T...): String where { U extends Shows } = "own" || |xs|
+end
+trait Low[\T\] extends Mid[\T\]
+  size(): String = "low"
+end
+object Lowest[\T\](x: T) extends Low[\T\]
+  size(): String where { T extends Shows } = "lowest"
+end
+
+text(x: Object): String = typecase x of
+    s: String => s
+    else => "?"
+  end
+all[\T\](b: Base[\T\], x: T): String =
+  b.size() || " " || b.tag || " " || how(b, "o") || " " || second("o", b) || " " || b.many(x, x) || " " || |b| || " " || text(b.narrow())
+mid[\T extends Shows\](b: Mid[\T\], x: T): String =
+  b.size() || " " || b.tag || " " || how(b, "o") || " " || second("o", b) || " " || b.many(x, x) || " " || |b| || " " || b.narrow()
+
+run(): () = do
+  println(all[\Word\](Leaf[\Word\](Word), Word))
+  println(all[\Plain\](Leaf[\Plain\](Plain), Plain))
+  println(all[\Word\](LibLeaf[\Word\](Word), Word))
+  println(all[\Plain\](LibLeaf[\Plain\](Plain), Plain))
+  println(libAll[\Word\](Leaf[\Word\](Word), Word))
+  println(libAll[\Plain\](Leaf[\Plain\](Plain), Plain))
+  println(libAll[\Word\](OfWord, Word))
+  println(libAll[\Plain\](OfPlain, Plain))
+  println(mid[\Word\](OfWord, Word))
+  println(mid[\Word\](LibLeaf[\Word\](Word), Word))
+  println(all[\Word\](Own[\Word, Word\](Word, Word), Word))
+  println(all[\Word\](Own[\Word, Plain\](Word, Plain), Word))
+  println(all[\Plain\](Own[\Plain, Word\](Plain, Word), Plain))
+  println(all[\Plain\](Own[\Plain, Plain\](Plain, Plain), Plain))
+  println(Lowest[\Word\](Word).size() || " " || Lowest[\Plain\](Plain).size())
+  a: Base[\Word\] = Lowest[\Word\](Word)
+  b: Base[\Plain\] = Lowest[\Plain\](Plain)
+  println(a.size() || " " || b.size())
+  println(OfPlain.size() || " " || OfPlain.tag || " " || how(OfPlain, 1) || " " || |OfPlain|)
+  println("PASS")
+end
+end

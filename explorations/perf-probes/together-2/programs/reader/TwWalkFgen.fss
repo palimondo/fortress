@@ -1,0 +1,18 @@
+(* Under walk: a generic functional method of a trait whose type condition is false at an object's instance of the trait, over an inherited one. *)
+component TwWalkFgen
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base[\T\]
+  fgen[\U\](self, u: U): String = "base"
+end
+trait Mid[\T\] extends Base[\T\]
+  fgen[\U\](self, u: U): String where { T extends Shows } = "mid"
+end
+object Leaf[\T\] extends Mid[\T\] end
+run(): () = do
+  println(fgen(Leaf[\Word\], 1))
+  println(fgen(Leaf[\Plain\], 1))
+end
+end

@@ -1,0 +1,15 @@
+(* A member with a condition over an abstract one: the object does not define the member at the other instances. *)
+component TwAbstract
+export Executable
+trait Shows end
+object Plain end
+trait Base[\T\]
+  abstract size(): String
+end
+trait Mid[\T\] extends Base[\T\]
+  size(): String where { T extends Shows } = "mid"
+end
+object Leaf[\T\](v: T) extends Mid[\T\] end
+sizeAt[\T\](b: Base[\T\]): String = b.size()
+run(): () = println(sizeAt[\Plain\](Leaf[\Plain\](Plain)))
+end

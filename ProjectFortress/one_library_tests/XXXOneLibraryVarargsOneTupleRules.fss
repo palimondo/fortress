@@ -24,14 +24,36 @@ end
 generic[\U\](x: U): U = x
 generic(xs: ZZ32...): ZZ32 = |xs|
 
-(* These three are valid: the more specific one returns a subtype, a third one takes the meet, and no pair is a ZZ32. *)
+(* The generic one returns the pair where it takes it as one value, and a ZZ32 where it takes the two one by one. *)
+several[\T\](xs: T...): T = xs[0]
+several(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+
+(* An Index holds a pair of indices, so a method that takes one takes the two values as well. *)
+object P
+  index(x: Index): String = "Index"
+  index(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+
+(* These are valid: the more specific one returns a subtype, a third one takes the meet, at two values or as one pair, and no pair is a ZZ32. *)
 ordered(x: Any, ys: ZZ32...): Any = x
 ordered(a: String, b: String): String = a
 met(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
 met(a: Any, b: String): ZZ32 = 0
 met(a: String, b: String): ZZ32 = 1
+metByVarargs(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+metByVarargs(a: Any, b: String): ZZ32 = 0
+metByVarargs(p: (String, String), zs: Boolean...): ZZ32 = 1
 apart(x: ZZ32, ys: ZZ32...): ZZ32 = |ys|
 apart(a: String, b: String): String = a
+object Q
+  metByVarargs(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+  metByVarargs(a: Any, b: String): ZZ32 = 0
+  metByVarargs(p: (String, String), zs: Boolean...): ZZ32 = 1
+  index(x: Index): Any = "Index"
+  index(xs: ZZ32...): ZZ32 = |xs|
+  pair(x: Index): Any = "Index"
+  pair(a: ZZ32, b: ZZ32): ZZ32 = a
+end
 
 run(): () = println("RAN")
 

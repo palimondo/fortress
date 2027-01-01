@@ -1,0 +1,31 @@
+(* A varargs declaration that takes a pair as one value stands at the meet of two others, one of them varargs too: what runs there, and beside it. *)
+component TpMet
+export Executable
+met(x: (String, Any), ys: ZZ32...): String = "(String, Any), ZZ32..."
+met(a: Any, b: String): String = "Any, String"
+met(p: (String, String), zs: Boolean...): String = "(String, String), Boolean..."
+plain(a: String, b: Any): String = "String, Any"
+plain(a: Any, b: String): String = "Any, String"
+plain(p: (String, String), zs: Boolean...): String = "(String, String), Boolean..."
+trait T
+  met(x: (String, Any), ys: ZZ32...): String = "(String, Any), ZZ32..."
+  met(a: Any, b: String): String = "Any, String"
+  met(p: (String, String), zs: Boolean...): String = "(String, String), Boolean..."
+end
+object O extends T end
+heldAt(t: T, a: Any, b: String): String = met(a, b) || "; " || plain(a, b) || "; " || t.met(a, b)
+heldAt2(t: T, a: String, b: Any): String = met(a, b) || "; " || plain(a, b) || "; " || t.met(a, b)
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  println(met(s, "t") || "; " || plain(s, "t") || "; " || O.met(s, "t"))
+  println(met(s, n) || "; " || plain(s, n) || "; " || O.met(s, n))
+  println(met(n, s) || "; " || plain(n, s) || "; " || O.met(n, s))
+  println(heldAt(O, s, "t"))
+  println(heldAt(O, n, "t"))
+  println(heldAt2(O, s, "t"))
+  println(heldAt2(O, s, n))
+  println(met((s, "t"), n) || "; " || met((s, "t"), true) || "; " || plain((s, "t"), true) || "; " || O.met((s, "t"), true))
+  println("PASS")
+end
+end

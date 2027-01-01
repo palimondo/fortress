@@ -47,6 +47,13 @@ boxAtAny(x: Any, ys: Box[\ZZ32\]...): String = "Any, Box[ZZ32]..."
 boxAtAny(a: String, b: Box[\ZZ32\]): String = "String, Box[ZZ32]"
 boxAtAny[\T extends Object\](a: String, b: Box[\T\]): String = "String, Box[T]"
 
+(* The second is tried with the call's values put together as one tuple, whatever they are. *)
+together(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+together(p: (String, String), zs: Boolean...): String = "(String, String), " || |zs|
+togetherAt(x: Any, ys: ZZ32...): String = "Any, " || |ys|
+togetherAt(p: ((String, String), String), zs: Boolean...): String = "((String, String), String), " || |zs|
+togetherAt(p: (() -> String, String), zs: Boolean...): String = "(() -> String, String), " || |zs|
+
 afterWithin[\T, U\](a: T, b: U): String = after(a, b)
 besideWithin[\T extends Object, U extends Object\](a: T, b: U): String = beside(a, b)
 
@@ -88,6 +95,16 @@ run(): () = do
     h: Holder = H
     assert(h.held(o, o), "String, String", "a method, two strings held as Objects")
     assert(h.held(q, o), "Any, ZZ32...", "a method, a number and a string")
+    assert(together(t, n), "(String, Any), 1", "a pair and a number, one by one")
+    assert(together(t, true), "(String, String), 1", "a pair and a boolean")
+    assert(together(s, "t"), "(String, String), 0", "two strings as one pair")
+    assert(together(s, n), "(String, Any), 0", "a string and a number as one pair")
+    assert(togetherAt(t, s), "((String, String), String), 0", "a pair and a string as one pair")
+    assert(togetherAt(t, n), "Any, 1", "a pair and a number, one by one")
+    g: () -> String = fn () => s
+    assert(togetherAt(g, s), "(() -> String, String), 0", "a function and a string as one pair")
+    assert(togetherAt(n, s), "Any, 0", "a number and a string as one pair")
+    assert(togetherAt(s, n), "Any, 1", "a string and a number, one by one")
     two: Any = (3, 4)
     mixed: Any = ("s", 4)
     assert(atAny(two), "ZZ32, ZZ32", "a pair held at Any")

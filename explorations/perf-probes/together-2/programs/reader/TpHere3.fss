@@ -1,0 +1,17 @@
+(* A pair overload here beside a generic function of another component whose result says nothing of its parameter, called from a generic function at a pair. *)
+component TpHere3
+import TpOne.{within}
+export Executable
+object Square end
+within(x: (Square, Square)): String = "squares here"
+gen[\S, T\](s: S, t: T): String = within((s, t))
+gen1[\S\](s: S): String = within(s)
+run(): () = do
+  println(within((Square, Square)))
+  println(gen1[\(Square, Square)\]((Square, Square)))
+  println(gen1[\Any\]((Square, Square)))
+  println(gen[\Square, Square\](Square, Square))
+  println(gen[\Any, Any\](Square, Square))
+  println("PASS")
+end
+end

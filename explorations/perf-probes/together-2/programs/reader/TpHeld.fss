@@ -1,0 +1,40 @@
+(* One value whose type at the call can hold a tuple, held at Any, at a type parameter and at Index, at calls that name a varargs declaration and at overloaded ones, whose values hold tuples and functions. *)
+component TpHeld
+import List.{...}
+export Executable
+
+object Circle end
+count(xs: Any...): String = "" || |xs|
+first(x: Any, ys: ZZ32...): String = "first " || |ys|
+pairs(xs: (ZZ32, ZZ32)...): String = "pairs " || |xs|
+gen[\T\](xs: T...): String = "gen " || |xs|
+over(x: (Any, Any), ys: ZZ32...): String = "one pair " || |ys|
+over(a: Circle, b: ZZ32): String = "Circle, ZZ32"
+trait Shape
+  dotted(xs: Any...): String = "dotted " || |xs|
+  dotted(a: ZZ32, b: ZZ32): String = "dotted two"
+  func(self, xs: Any...): String = "func " || |xs|
+end
+object Sq extends Shape end
+
+atT[\T\](x: T): String = count(x) || ", " || first(x) || ", " || gen(x) || ", " || Sq.dotted(x) || ", " || func(Sq, x)
+all(x: Any): String = count(x) || ", " || first(x) || ", " || gen(x) || ", " || Sq.dotted(x) || ", " || func(Sq, x)
+
+run(): () = do
+  vs: List[\Any\] = <|[\Any\] 1, (1, 2), ((1, 2), 3), (1, (2, 3)), ("a", 2, 3), ("a", fn (x: ZZ32): ZZ32 => x)|>
+  for v <- seq(vs) do
+    println(all(v))
+    println("  " || atT[\Any\](v))
+  end
+  println(atT(1, 2))
+  println(atT(((1, 2), 3)))
+  a: Any = (Circle, 3)
+  b: Any = ((1, 2), 3)
+  c: Any = ((1, 2), (3, 4))
+  d: (Any, Any) = (Circle, 3)
+  println(over(d))
+  println(over((1, 2), 3) || ", " || over((1, 2)))
+  println(pairs((1, 2), (3, 4)) || ", " || pairs((1, 2)))
+  println("PASS")
+end
+end

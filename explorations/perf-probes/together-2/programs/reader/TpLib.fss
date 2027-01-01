@@ -1,0 +1,37 @@
+component TpLib
+export TpLib
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Runs
+  var last: String = ""
+end
+did(s: String): () = Runs.last := s
+ran(): String = Runs.last
+ident[\T\](x: T): T = do did("generic"); x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do did("pair"); x end
+twice[\T\](x: T): T = do did("generic"); x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do did("two"); (x, y) end
+own[\U\](x: U): U = do did("generic"); x end
+own[\A extends Shape, B extends Shape\](a: A, b: B): (A, B) = do did("own"); (a, b) end
+trait Has[\S\]
+  fm[\U\](self, x: U): U = do did("generic"); x end
+  fm(self, x: (Circle, Circle)): (Circle, Circle) = do did("pair"); x end
+  dot[\U\](x: U): U = do did("generic"); x end
+  dot(x: Circle, y: Circle): (Circle, Circle) = do did("two"); (x, y) end
+end
+kind(x: Any): String = typecase x of
+    s: String => s
+    p: (String, String) => "two Strings"
+    else => "other"
+  end
+after(x: Any, ys: ZZ32...): String = kind(x) || " and " || |ys|
+pairs(xs: (String, ZZ32)...): ZZ32 = |xs|
+beside(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
+beside(a: String, b: String): String = "String, String"
+within[\S\](s: S): String = do
+    a = ident((s, s)); r1 = Runs.last
+    b = twice(s, s); r2 = Runs.last
+    r1 || " " || r2
+  end
+end

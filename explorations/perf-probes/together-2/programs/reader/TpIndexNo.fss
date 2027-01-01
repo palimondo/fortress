@@ -1,0 +1,21 @@
+(* The library's Index holds a tuple of indices. Each pair below breaks the Return Type Rule at two values: String is no ZZ32. *)
+component TpIndexNo
+export Executable
+f(x: Index): String = "Index"
+f(a: ZZ32, b: ZZ32): ZZ32 = a
+g[\I extends Index\](x: I): String = "Index"
+g(a: ZZ32, b: ZZ32): ZZ32 = a
+object M
+  m(x: Index): String = "Index"
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+object N
+  m(x: Index): String = "Index"
+  m(xs: ZZ32...): ZZ32 = |xs|
+end
+object P
+  m[\I extends Index\](x: I): String = "Index"
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+run(): () = println("RAN")
+end

@@ -1,0 +1,18 @@
+(* As TpGenericReturns, both declarations varargs ones, a bounded one, and with a result that holds the type parameter. *)
+component TpGenericReturns2
+export Executable
+object Box[\T\](t: T) end
+a[\T\](xs: T...): T = xs[0]
+a(x: ZZ32, ys: ZZ32...): (ZZ32, ZZ32) = (x, x)
+c[\T\](xs: T...): Box[\T\] = Box[\T\](xs[0])
+c(x: ZZ32, y: ZZ32): Box[\(ZZ32, ZZ32)\] = Box[\(ZZ32, ZZ32)\]((x, y))
+d[\T\](x: T, ys: T...): T = x
+d(x: ZZ32, y: ZZ32): (ZZ32, ZZ32) = (x, y)
+e(xs: Any...): String = "Any"
+e(x: ZZ32, y: ZZ32): ZZ32 = x
+object O
+  m[\T\](xs: T...): T = xs[0]
+  m(x: ZZ32, y: ZZ32): (ZZ32, ZZ32) = (x, y)
+end
+run(): () = println("RAN")
+end

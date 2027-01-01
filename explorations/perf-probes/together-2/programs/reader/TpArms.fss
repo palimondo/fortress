@@ -1,0 +1,37 @@
+(* A call of two values, a pair and a number, of a varargs declaration whose one parameter takes a pair, beside declarations of two values. *)
+component TpArms
+export Executable
+two(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+two(a: String, b: String): String = "String, String"
+three(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+three(p: (String, String), zs: Boolean...): String = "(String, String), Boolean " || |zs|
+four(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+four(a: Any, b: String): String = "Any, String"
+four(a: String, b: String): String = "String, String"
+trait T
+  two(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+  two(a: String, b: String): String = "String, String"
+  three(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+  three(p: (String, String), zs: Boolean...): String = "(String, String), Boolean " || |zs|
+  four(x: (String, Any), ys: ZZ32...): String = "(String, Any), " || |ys|
+  four(a: Any, b: String): String = "Any, String"
+  four(a: String, b: String): String = "String, String"
+end
+object O extends T end
+run(): () = do
+  s: String = "s"
+  n: ZZ32 = 3
+  p: (String, String) = (s, "t")
+  q: (String, Any) = (s, 5)
+  t: T = O
+  println(two(p, n) || "; " || two(q, n) || "; " || t.two(p, n) || "; " || t.two(q, n))
+  println(two(p) || "; " || two(q) || "; " || t.two(p) || "; " || t.two(q))
+  println(two(p, n, n) || "; " || two(q, n, n) || "; " || t.two(p, n, n))
+  println(three(p, n) || "; " || three(q, n) || "; " || t.three(p, n) || "; " || t.three(q, n))
+  println(three(p, true) || "; " || t.three(p, true))
+  println(three(p) || "; " || three(q) || "; " || t.three(p) || "; " || t.three(q))
+  println(three(s, "t") || "; " || three(s, 5) || "; " || t.three(s, "t") || "; " || t.three(s, 5))
+  println(four(p, n) || "; " || four(q, n) || "; " || t.four(p, n) || "; " || t.four(q, n))
+  println("PASS")
+end
+end

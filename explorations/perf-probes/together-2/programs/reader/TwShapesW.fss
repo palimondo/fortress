@@ -1,0 +1,75 @@
+(* A member whose condition can fail beside varargs members, generic ones, one of a wider parameter, abstract ones, a size, an object expression, and calls from inside the type. *)
+component TwShapesW
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+trait Base[\T\]
+  size(): String = "base"
+  many(xs: T...): String = "base" || |xs|
+  pair(x: T, y: T): String = "base pair"
+  some(x: T, ys: ZZ32...): String = "base some" || |ys|
+  gen[\U\](u: U): String = "base gen"
+  gmany[\U\](us: U...): String = "base gmany" || |us|
+  wide(x: ZZ32): String = "base wide"
+  opr +(self, o: Base[\T\]): String = "base +"
+  opr [i: ZZ32]: String = "base[]"
+  inner(): String = "in " || size() || " " || self.many() || " " || self.pair(self.val(), self.val()) || " " || (self asif Base[\T\]).size()
+  abstract val(): T
+end
+trait Mid[\T\] extends Base[\T\]
+  size(): String where { T extends Shows } = "mid " || (self asif Base[\T\]).size()
+  many(xs: T...): String where { T extends Shows } = "mid" || |xs|
+  pair(xs: T...): String where { T extends Shows } = "mid pair..." || |xs|
+  some(x: T, y: ZZ32): String where { T extends Shows } = "mid some of one"
+  gen[\U\](u: U): String where { T extends Shows } = "mid gen"
+  gmany[\U\](us: U...): String where { T extends Shows } = "mid gmany" || |us|
+  override wide(x: Any): String where { T extends Shows } = "mid wide"
+  opr +(self, o: Base[\T\]): String where { T extends Shows } = "mid +"
+  opr [i: ZZ32]: String where { T extends Shows } = "mid[]"
+end
+object Leaf[\T\](x: T) extends Mid[\T\]
+  val(): T = x
+end
+object Sized[\T, nat n\](x: T) extends Base[\T\]
+  val(): T = x
+  size(): String where { n > 2 } = "big"
+  many(xs: T...): String where { n > 2 } = "big" || |xs|
+  gen[\U\](u: U): String where { n > 2 } = "big gen"
+end
+expr[\T\](x: T): Base[\T\] = object extends Mid[\T\]
+    val(): T = x
+  end
+expr2[\T\](x: T): Base[\T\] = object extends Base[\T\]
+    val(): T = x
+    size(): String where { T extends Shows } = "expr"
+    pair(a: T, b: T): String where { T extends Shows } = "expr pair"
+  end
+
+all[\T\](b: Base[\T\], x: T): String = do
+  p = b + b
+  q = b[1]
+  one = b.size() || ", " || b.many(x, x) || ", " || b.many() || ", " || b.pair(x, x) || ", " || b.some(x, 1) || ", " || b.some(x)
+  two = b.gen(x) || ", " || b.gmany(x, x) || ", " || b.wide(3) || ", " || p || ", " || q || ", " || b.inner()
+  one || ", " || two
+end
+
+run(): () = do
+  println(all[\Word\](Leaf[\Word\](Word), Word))
+  println(all[\Plain\](Leaf[\Plain\](Plain), Plain))
+  println(all[\Word\](Sized[\Word, 3\](Word), Word))
+  println(all[\Word\](Sized[\Word, 2\](Word), Word))
+  println(all[\Word\](expr[\Word\](Word), Word))
+  println(all[\Plain\](expr[\Plain\](Plain), Plain))
+  println(all[\Word\](expr2[\Word\](Word), Word))
+  println(all[\Plain\](expr2[\Plain\](Plain), Plain))
+  println(all[\ZZ32\](Leaf[\ZZ32\](3), 3))
+  println("PASS")
+end
+end

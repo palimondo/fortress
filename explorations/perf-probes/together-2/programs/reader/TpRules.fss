@@ -1,0 +1,81 @@
+(* Pairs for the overloading rules at each number of values: each name that begins with ok is valid, each that begins with no breaks a rule. *)
+component TpRules
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Box[\T\](t: T) end
+
+(* Return Type Rule: a generic of one parameter beside a pair. *)
+okA[\U\](x: U): U = x
+okA(a: Circle, b: Circle): (Circle, Circle) = (a, b)
+noA[\U\](x: U): U = x
+noA(a: Shape, b: Shape): (Shape, Shape) = (a, b)
+noB[\U\](x: U): U = x
+noB(a: Circle, b: Circle): (Shape, Shape) = (a, b)
+noC[\U\](x: U): Box[\U\] = Box[\U\](x)
+noC(a: Circle, b: Circle): Box[\(Circle, Circle)\] = Box[\(Circle, Circle)\]((a, b))
+okD[\U\](x: U): (U, U) = (x, x)
+okD[\A extends Object, B extends Object\](a: A, b: B): ((A, B), (A, B)) = ((a, b), (a, b))
+noD[\U\](x: U): (U, U) = (x, x)
+noD[\A extends Object, B extends Object\](a: A, b: B): ((A, B), (B, A)) = ((a, b), (b, a))
+noE[\U\](x: U): U -> () = fn (y: U) => ()
+noE[\A extends Object, B extends Object\](a: A, b: B): (A, B) -> () = fn (y: A, z: B) => ()
+okF[\U\](x: U, n: ZZ32): U = x
+okF(p: (Circle, Circle), n: ZZ32): (Circle, Circle) = p
+okG[\U, V\](x: U, n: V): (U, V) = (x, n)
+okG[\A extends Object, B extends Object, V\](p: (A, B), n: V): ((A, B), V) = (p, n)
+noG[\U, V\](x: U, n: V): (U, V) = (x, n)
+noG[\A extends Object, B extends Object, V\](p: (A, B), n: V): (Any, V) = (p, n)
+noH[\U\](x: U): U = x
+noH[\A extends Object\](a: A, b: A): (A, A) = (a, b)
+okI[\U\](x: U): Any = x
+okI(a: Shape, b: Shape): Shape = a
+okM[\U\](x: U, y: U): U = x
+okM(p: (Circle, Circle), q: (Square, Square)): (Square, Square) = q
+okJ[\U\](x: U, y: U): U = x
+okJ(p: (Circle, Circle), q: (Circle, Circle)): (Circle, Circle) = q
+
+(* Varargs beside them. *)
+noK[\U\](x: U): U = x
+noK(xs: ZZ32...): ZZ32 = |xs|
+okK[\U\](x: U): Any = x
+okK(xs: ZZ32...): ZZ32 = |xs|
+noL(x: Index): String = "Index"
+noL(xs: ZZ32...): ZZ32 = |xs|
+okL(x: Index): Any = "Index"
+okL(xs: ZZ32...): ZZ32 = |xs|
+noM[\I extends Index\](x: I): String = "Index"
+noM(xs: ZZ32...): ZZ32 = |xs|
+noN(x: Any, ys: ZZ32...): ZZ32 = |ys|
+noN(): String = "none"
+okN(x: Any, ys: ZZ32...): Any = |ys|
+okN(): String = "none"
+noO(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+noO(a: Any, b: String): ZZ32 = 0
+okO(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+okO(a: Any, b: String): ZZ32 = 0
+okO(p: (String, String), zs: Boolean...): ZZ32 = 1
+noP(xs: (String, ZZ32)...): ZZ32 = |xs|
+noP(a: String, b: ZZ32): ZZ32 = 0
+okP(xs: (String, ZZ32)...): ZZ32 = |xs|
+okP(a: Any, b: Any): Any = 0
+noQ(xs: (String, ZZ32)...): ZZ32 = |xs|
+noQ(x: Any, ys: ZZ32...): String = "x"
+okQ(xs: (String, ZZ32)...): ZZ32 = |xs|
+okQ(x: (String, Any), ys: Boolean...): Any = "x"
+noR(x: (Any, String), ys: Any...): ZZ32 = 0
+noR(x: (String, Any), ys: Any...): ZZ32 = 1
+noS[\T\](xs: T...): T = xs[0]
+noS(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+noU[\T\](x: T, ys: ZZ32...): T = x
+noU(a: String, b: String): (String, String) = (a, b)
+noV(x: Any, ys: ZZ32...): ZZ32 = 0
+noV(x: Any, ys: String...): ZZ32 = 1
+noV(x: Any): ZZ32 = 2
+noT(x: Any, ys: ZZ32...): ZZ32 = 0
+noT(x: Any, ys: String...): ZZ32 = 1
+
+run(): () = println("RAN")
+end

@@ -1,0 +1,72 @@
+(* Members with conditions: two on one inherited member, one below another conditional one, a condition on a size and a recursive bound, abstract ones above, a setter, a functional method beside a top-level function, a call from a component's own generic function and through a value. *)
+component TwMore
+export Executable
+
+trait Shows
+  abstract show(): String
+end
+trait Low extends Shows end
+object Word extends Low
+  show(): String = "word"
+end
+object Sign extends Shows
+  show(): String = "sign"
+end
+object Plain end
+object Num extends Equality[\Num\]
+  opr =(self, other: Num): Boolean = true
+end
+
+trait Base[\T\]
+  size(): String = "base"
+  how(self, x: Any): String = "base"
+  eq(): String = "base"
+  give(x: T): Any = "base"
+end
+trait Mid[\T\] extends Base[\T\]
+  size(): String where { T extends Shows } = "mid"
+  how(self, x: Any): String where { T extends Shows } = "mid"
+  eq(): String where { T extends Equality[\T\] } = "eq"
+  give(x: T): T where { T extends Shows } = x
+end
+(* A condition below a condition: the stronger one, then the weaker, then none. *)
+trait Deep[\T\] extends Mid[\T\]
+  size(): String where { T extends Low } = "deep"
+  how(self, x: Any): String where { T extends Low } = "deep"
+end
+object L[\T\](v: T) extends Deep[\T\] end
+object Le[\T\](v: T) extends Deep[\T\]
+  size(): String where { T extends Low } = "leaf " || (self asif Deep[\T\]).size()
+end
+object Fl[\T, nat n\] extends Base[\T\]
+  size(): String where { n > 2 } = "more"
+  how(self, x: Any): String where { n >= 2 } = "two or more"
+end
+
+how(x: ZZ32, y: String): String = "top"
+
+all[\T\](b: Base[\T\]): String = b.size() || " " || how(b, 1) || " " || how(b, "s") || " " || b.eq()
+through[\T\](b: Base[\T\]): String = do
+    f: () -> String = fn () => b.size()
+    g: Any -> String = fn (x: Any): String => how(b, x)
+    f() || " " || g(1)
+  end
+gave[\T\](b: Base[\T\], x: T): String = typecase b.give(x) of
+    s: String => s
+    s: Shows => s.show()
+    else => "?"
+  end
+
+run(): () = do
+  println(all[\Word\](L[\Word\](Word)) || "; " || through[\Word\](L[\Word\](Word)))
+  println(all[\Sign\](L[\Sign\](Sign)) || "; " || through[\Sign\](L[\Sign\](Sign)))
+  println(all[\Plain\](L[\Plain\](Plain)) || "; " || through[\Plain\](L[\Plain\](Plain)))
+  println(all[\Num\](L[\Num\](Num)))
+  println(all[\Any\](L[\Any\](Num)))
+  println(all[\ZZ32\](L[\ZZ32\](3)))
+  println(Le[\Word\](Word).size() || "; " || Le[\Sign\](Sign).size() || "; " || Le[\Plain\](Plain).size())
+  println(all[\Word\](Fl[\Word, 2\]) || "; " || all[\Word\](Fl[\Word, 3\]) || "; " || all[\Word\](Fl[\Word, 1\]))
+  println(gave[\Word\](L[\Word\](Word), Word) || " " || gave[\Plain\](L[\Plain\](Plain), Plain) || " " || gave[\Shows\](L[\Shows\](Word), Sign))
+  println("PASS")
+end
+end

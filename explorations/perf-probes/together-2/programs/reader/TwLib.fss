@@ -1,0 +1,31 @@
+component TwLib
+export TwLib
+trait Shows
+  abstract show(): String
+end
+trait Base[\T\]
+  getter tag(): String = "base"
+  size(): String = "base"
+  how(self, x: Object): String = "base"
+  second(x: Object, self): String = "base"
+  many(xs: T...): String = "base" || |xs|
+  opr |self| : String = "base"
+  narrow(): Object = "base"
+end
+trait Mid[\T\] extends Base[\T\]
+  getter tag(): String where { T extends Shows } = "mid"
+  size(): String where { T extends Shows } = "mid"
+  how(self, x: Object): String where { T extends Shows } = "mid"
+  second(x: Object, self): String where { T extends Shows } = "mid"
+  many(xs: T...): String where { T extends Shows } = "mid" || |xs|
+  opr |self| : String where { T extends Shows } = "mid"
+  narrow(): String where { T extends Shows } = "mid"
+end
+object LibLeaf[\T\](x: T) extends Mid[\T\] end
+text(x: Object): String = typecase x of
+    s: String => s
+    else => "?"
+  end
+libAll[\T\](b: Base[\T\], x: T): String =
+  b.size() || " " || b.tag || " " || how(b, "o") || " " || second("o", b) || " " || b.many(x, x) || " " || |b| || " " || text(b.narrow())
+end
