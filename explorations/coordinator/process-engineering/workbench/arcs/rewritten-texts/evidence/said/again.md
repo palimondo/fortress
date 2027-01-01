@@ -1,0 +1,2 @@
+The mended arc is better and mostly right, but its top remedy leans on "25 of 29 landings", which mostly checked new sentences against their sources, not old text against new. It also wrongly says the principles were never looked at in the work, and that a comparison with the full old text was replaced, though no general one ever stood in the method.
+Page: `/home/user/fortress/tmp/arcs/rewritten-texts/again/page.md`
