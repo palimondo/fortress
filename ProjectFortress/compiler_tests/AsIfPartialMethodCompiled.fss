@@ -1,5 +1,5 @@
 (* A call of a functional method with a type assumption at self and not at its other argument runs the body that the assumed trait gives, chosen by the other argument's run-time type (type-annotation.tex, section "Type Assumption"). *)
-component XXXAsIfPartialMethodCompiled
+component AsIfPartialMethodCompiled
 export Executable
 
 trait Named
@@ -12,9 +12,22 @@ object Leaf extends Named
     tag(self, y: Leaf): String = "Leaf tags Leaf"
 end
 
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Teller[\T\]
+    told(self, a: Any): String = "any"
+    told(self, a: Word): String where { T extends Shown } = "word"
+end
+object Te[\T\](x: T) extends Teller[\T\] end
+telling[\T\](t: Teller[\T\], a: Any): String = told(t asif Teller[\T\], a)
+
 run(): () = do
     n: Named = Leaf
     assert(tag(Leaf asif Named, n), "Named tags Leaf", "the body that Named gives, at the other argument's run-time type")
+    w = Te[\Word\](Word)
+    assert(telling(w, Word) || ", " || telling(w, Plain), "word, any", "an overload under a clause that holds")
+    assert(telling(Te[\Plain\](Plain), Word), "any", "and under one that does not")
     println("PASS")
   end
 
