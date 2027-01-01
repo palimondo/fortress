@@ -125,6 +125,15 @@ public final class ClassPlan {
             return kind == Kind.DISPATCH && asked.apartFrom(answer.top);
         }
 
+        /**
+         * Whether the declaration asked leaves its own slot to another, which answers there: at
+         * some instances it does not stand there (leavesAtSome), and the dispatch, which tests
+         * its where clause, calls its code.
+         */
+        boolean leaves() {
+            return answer.below.contains(asked);
+        }
+
         String key() {
             return name + desc;
         }
@@ -466,8 +475,10 @@ public final class ClassPlan {
             if (group == null) byName.put(m.overloadName, group = new ArrayList<Member>());
             group.add(m);
         }
-        for (scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object> h : CodeGen.overriddenByPlace(has))
-            if (!overriddenBy.containsKey(h._2()._1())) overriddenBy.put(h._2()._1(), h._1()._1());
+        /* One that stands there at every instance before one that leaves it at some. */
+        for (boolean sometimes : new boolean[] { false, true })
+            for (scala.Tuple3<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, Object> h : CodeGen.overriddenByPlace(has))
+                if (has.leaves(h._1(), h._2()) == sometimes && !overriddenBy.containsKey(h._2()._1())) overriddenBy.put(h._2()._1(), h._1()._1());
     }
 
     /* The relations between two declarations of one name. */
@@ -617,7 +628,12 @@ public final class ClassPlan {
      * and goes on to p, which has a body.
      */
     boolean replacesAtSome(Member o, Member p) {
-        return o != p && p.hasBody && has.leaves(o.declaration, p.declaration) && declaredBelow(o, p) &&
+        return p.hasBody && leavesAtSome(o, p);
+    }
+
+    /** replacesAtSome, and also where p has no body, so that another declaration has to take its arguments there. */
+    private boolean leavesAtSome(Member o, Member p) {
+        return o != p && has.leaves(o.declaration, p.declaration) && declaredBelow(o, p) &&
             (overriddenBy.get(p.functional) == o.functional || replaces(o, p, at(p)));
     }
 
@@ -660,11 +676,18 @@ public final class ClassPlan {
             View v = at(m);
             Member top = providedFor(m, v);
             List<Member> group = byName.get(top.overloadName);
-            /* One that stands there at some instances alone leaves the slot to another at the others. */
+            /* One that stands there at some instances alone leaves the slot to another at the others:
+             * to the one that it replaces, whose slot it is too, or the one that the type provides
+             * in that one's place. */
+            Member asks = m;
             for (Member o : group)
-                if (providedFor(o, v) == o && replacesAtSome(top, o) && (m == top ? o.slot().equals(m.slot()) : v.takesAll(o, m))) top = o;
+                if (leavesAtSome(top, o) && (m == top ? o.slot().equals(m.slot()) : v.takesAll(o, m))) {
+                    top = providedFor(o, v);
+                    asks = o;
+                }
             for (Member o : group)
-                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
+                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o) &&
+                    !has.leaves(o.declaration, asks.declaration)) top = o;
             List<Member> below = new ArrayList<Member>();
             for (Member o : group)
                 if (o != top && providedFor(o, v) == o && m.meets(o) && moreSpecific(o, top, v)) below.add(o);
@@ -902,7 +925,7 @@ public final class ClassPlan {
             put(out, e);
         }
         /* A dispatch reaches a generic declaration by the table of its closures, and any other by this name. */
-        if ((m == top || replacesAtSome(m, top)) && m.hasBody && !m.generic() && !m.besideItsReplacer()) {
+        if (provided(m) && m.hasBody && !m.generic() && !m.besideItsReplacer()) {
             String own = NamingCzar.ownName(m.methodName(), true);
             Entry o = m.own && !isTrait
                 ? new Entry(own, m.desc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m)

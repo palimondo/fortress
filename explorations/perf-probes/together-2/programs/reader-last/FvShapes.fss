@@ -1,0 +1,82 @@
+(* Functional methods of generic types as values, each at its place of the self parameter, its static parameters' kinds and its parameters' forms: which instance runs. *)
+component FvShapes
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Line extends Shows
+  show(): String = "line"
+end
+object Plain end
+
+object Holder[\T\](x: T)
+  second(a: T, self): String = "second"
+  both(self, a: T): T = self.x
+  swap[\U\](u: U, self, t: T): (T, U) = (t, u)
+  below[\U extends T\](self, u: U): T = u
+  lone(self, p: (T, T)): String = "pair"
+  ret(self): T = self.x
+  fn'(self, f: T -> String): String = f(self.x)
+  spread(self, xs: T...): String = "spread " || |xs|
+  kindOf(self): String = typecase self.x of
+      Word => "Word"
+      Line => "Line"
+      Plain => "Plain"
+      else => "other"
+    end
+end
+object Two[\A, B\](a: A, b: B)
+  flip(self): (B, A) = (self.b, self.a)
+  firstOf(self, other: Two[\B, A\]): A = self.a
+end
+object Sz[\nat n, nat m\]
+  sizes(self): String = "" || n || "," || m
+  turned(self): Sz[\m, n\] = Sz[\m, n\]
+  small(self): String where { n < m } = "small " || n
+  own[\nat k\](self, o: Sz[\k, k\]): String = "own " || n || m || k
+end
+
+w = Holder[\Word\](Word)
+l = Holder[\Line\](Line)
+
+run(): () = do
+    f1: (Word, Holder[\Word\]) -> String = second
+    println("1 " || f1(Word, w))
+    f2: (Holder[\Shows\], Shows) -> Shows = both
+    println("2 " || f2(Holder[\Shows\](Line), Word).show())
+    f3: (String, Holder[\Word\], Word) -> (Word, String) = swap
+    (a, b) = f3("u", w, Word)
+    println("3 " || a.show() || " " || b)
+    f4: (Holder[\Shows\], Word) -> Shows = below
+    println("4 " || f4(Holder[\Shows\](Line), Word).show())
+    f5: (Holder[\Word\], (Word, Word)) -> String = lone
+    println("5 " || f5(w, (Word, Word)))
+    f6: Holder[\Word\] -> Shows = ret
+    println("6 " || f6(w).show())
+    f7: (Holder[\Word\], Word -> String) -> String = fn'
+    println("7 " || f7(w, fn (x: Word): String => "f " || x.show()))
+    f8: Holder[\Line\] -> String = kindOf
+    f9: Holder[\Word\] -> String = kindOf
+    println("8 " || f8(l) || " " || f9(w))
+    g1: Two[\Word, String\] -> (String, Word) = flip
+    (c, d) = g1(Two[\Word, String\](Word, "s"))
+    println("9 " || c || " " || d.show())
+    g2: (Two[\Word, Line\], Two[\Line, Word\]) -> Word = firstOf
+    println("10 " || g2(Two[\Word, Line\](Word, Line), Two[\Line, Word\](Line, Word)).show())
+    h1: Sz[\2, 3\] -> String = sizes
+    println("11 " || h1(Sz[\2, 3\]))
+    h2: Sz[\2, 3\] -> Sz[\3, 2\] = turned
+    h3: Sz[\3, 2\] -> String = sizes
+    println("12 " || h3(h2(Sz[\2, 3\])))
+    h4: Sz[\2, 3\] -> String = small
+    println("13 " || h4(Sz[\2, 3\]))
+    h5: (Sz[\2, 3\], Sz[\7, 7\]) -> String = own
+    println("14 " || h5(Sz[\2, 3\], Sz[\7, 7\]))
+    println("DONE")
+  end
+
+end

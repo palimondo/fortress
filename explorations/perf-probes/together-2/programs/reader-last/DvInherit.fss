@@ -1,0 +1,47 @@
+(* Varargs methods inherited, overridden and beside overloads in a lower type, generic and not, with one value that is a pair at the run. *)
+component DvInherit
+export Executable
+
+trait Up
+  m(xs: Any...): String = "up " || |xs|
+  v(x: Any): String = "v-any"
+  fm(self, xs: Any...): String = "fup " || |xs|
+  pr(p: (Any, Any)): String = "pr-pair"
+end
+trait Mid extends Up
+  m(p: (ZZ32, String)): String = "mid pair"
+  fm(self, p: (ZZ32, String)): String = "fmid pair"
+  pr(xs: Any...): String = "pr-var " || |xs|
+end
+object Low extends Mid
+  m(a: ZZ32, b: ZZ32): String = "low two"
+end
+object Low2 extends Mid
+  m(a: ZZ32): String = "low one"
+  fm(self, xs: Any...): String = "flow " || |xs|
+end
+trait G[\T\]
+  g(xs: T...): String = "g " || |xs|
+  g(a: T, b: String): String = "g two"
+end
+object Goo[\T\] extends G[\T\] end
+
+up(u: Up, x: Any): String = u.m(x) || ", " || fm(u, x) || ", " || u.pr(x)
+up2(u: Up, x: Any, y: Any): String = u.m(x, y) || ", " || fm(u, x, y) || ", " || u.pr(x, y)
+gg[\T\](o: G[\T\], x: T): String = o.g(x)
+gg2[\T\](o: G[\T\], x: T, y: T): String = o.g(x, y)
+
+run(): () = do
+    s: String = "s"
+    println("1 " || up(Low, (1, s)) || "; " || up(Low2, (1, s)))
+    println("2 " || up(Low, 1) || "; " || up(Low2, 1))
+    println("3 " || up2(Low, 1, s) || "; " || up2(Low2, 1, s))
+    println("4 " || up2(Low, 1, 2) || "; " || up2(Low2, 1, 2))
+    println("5 " || up(Low, (1, 2, 3)) || "; " || up(Low2, (1, 2, 3)))
+    println("6 " || gg(Goo[\Any\], (1, s)) || "; " || gg(Goo[\Any\], 1))
+    println("7 " || gg2(Goo[\Any\], 1, s) || "; " || gg2(Goo[\Any\], 1, 2))
+    println("8 " || gg2(Goo[\String\], s, s))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,41 @@
+(* The instance at which an overload under a clause that fails there takes the same parameter types as the one that is due. *)
+component CpSame
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+
+object Bag[\W\](w: W)
+  kind(a: Any): String = "any"
+  kind(a: W): String where { W extends Shape } = "W"
+end
+trait Up
+  how(a: Any): String = "any"
+end
+object Sub[\W\](w: W) extends Up
+  how(a: W): String where { W extends Shape } = "W"
+end
+object Fun[\W\](w: W)
+  fkind(self, a: Any): String = "any"
+  fkind(self, a: W): String where { W extends Shape } = "W"
+end
+object Size[\nat n\]
+  kind(a: Any): String = "any"
+  kind(a: String): String where { n > 2 } = "size"
+end
+bag[\W\](b: Bag[\W\], s: Any): String = b.kind(s)
+up(u: Up, s: Any): String = u.how(s)
+sub[\W\](u: Sub[\W\], s: Any): String = u.how(s)
+fun[\W\](b: Fun[\W\], s: Any): String = fkind(b, s)
+
+run(): () = do
+    b = Bag[\Any\](Plain)
+    println("1 " || b.kind(Ring) || " " || bag(b, Ring) || " " || bag(b, Plain) || "; due any any any")
+    s = Sub[\Any\](Plain)
+    println("2 " || s.how(Ring) || " " || sub(s, Ring) || " " || up(s, Plain) || "; due any any any")
+    f = Fun[\Any\](Plain)
+    println("3 " || fkind(f, Ring) || " " || fun(f, Ring) || " " || fun(f, Plain) || "; due any any any")
+  end
+
+end

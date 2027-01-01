@@ -1,0 +1,32 @@
+(* Two overloads of which one comes by a conditional extends entry, and lies below the other only under the entry's condition. *)
+component CpEntry
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  kind(a: Shape): String = "base"
+end
+trait Sh[\T extends Shape\]
+  kind(a: T): String = "sh"
+end
+object Bag[\V\](v: V) extends { Base, Sh[\V\] where { V extends Shape } } end
+
+base(b: Base, s: Shape): String = b.kind(s)
+bag[\V\](b: Bag[\V\], s: Shape): String = b.kind(s)
+sh[\V extends Shape\](b: Sh[\V\], s: V): String = b.kind(s)
+
+run(): () = do
+    r: Shape = Ring
+    q: Shape = Sq
+    b = Bag[\Ring\](Ring)
+    println("holds " || base(b, r) || " " || bag(b, r) || " " || b.kind(r) || " " || sh(b, Ring) || "; due sh sh sh sh")
+    println("other " || base(b, q) || " " || bag(b, q) || " " || b.kind(q) || "; due base base base")
+    c = Bag[\Plain\](Plain)
+    println("fails " || base(c, r) || " " || bag(c, r) || " " || c.kind(r) || "; due base base base")
+  end
+
+end

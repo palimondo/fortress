@@ -1,0 +1,23 @@
+component CpLib
+export CpLib
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+trait Base
+  kind(a: Shape): String = "base"
+  how(self, a: Shape): String = "fbase"
+end
+trait Mid[\V\] extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+  how(self, a: V): String where { V extends Shape } = "fown"
+end
+object Holder[\T\](x: T)
+  ret(self): T = self.x
+  told(self): String where { T extends Shape } = "told"
+  pick[\U\](self, u: U): (T, U) = (self.x, u)
+end
+baseKind(b: Base, s: Shape): String = b.kind(s)
+midHow[\V\](b: Mid[\V\], s: Shape): String = how(b, s)
+appR[\U\](f: Holder[\U\] -> U, h: Holder[\U\]): U = f(h)
+end

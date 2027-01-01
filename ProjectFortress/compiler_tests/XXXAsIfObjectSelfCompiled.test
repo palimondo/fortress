@@ -1,0 +1,3 @@
+tests=XXXAsIfObjectSelfCompiled
+compile
+compile_exception_contains=Can't compile a type assumption at an argument of an overloaded functional method whose self is assumed to have an object's type yet

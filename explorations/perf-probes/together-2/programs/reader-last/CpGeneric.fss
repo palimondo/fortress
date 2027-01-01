@@ -1,0 +1,35 @@
+(* Overloads with static parameters of their own, of which one is the more specific only where its clause on the type's parameter holds. *)
+component CpGeneric
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  gen[\U\](a: Shape, u: U): String = "base"
+  fgen[\U\](self, a: Shape, u: U): String = "fbase"
+end
+object Bag[\V\](v: V) extends Base
+  gen[\U\](a: V, u: U): String where { V extends Shape } = "own"
+  fgen[\U\](self, a: V, u: U): String where { V extends Shape } = "fown"
+end
+trait Mid[\V\] extends Base
+  gen[\U\](a: V, u: U): String where { V extends Shape } = "own"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+bag[\V\](b: Bag[\V\], s: Shape): String = b.gen(s, 1) || " " || fgen(b, s, "s")
+base(b: Base, s: Shape): String = b.gen(s, "x") || " " || fgen(b, s, 1)
+
+run(): () = do
+    b = Bag[\Ring\](Ring)
+    c = Bag[\Plain\](Plain)
+    println("holds " || bag(b, Ring) || " " || base(b, Ring) || "; due own fown own fown")
+    println("other " || bag(b, Sq) || " " || base(b, Sq) || "; due base fbase base fbase")
+    println("fails " || bag(c, Ring) || " " || base(c, Ring) || "; due base fbase base fbase")
+    l = Leaf[\Ring\](Ring)
+    println("leaf " || base(l, Ring) || " " || base(l, Sq) || " " || base(Leaf[\Plain\](Plain), Ring) || "; due own fbase base fbase base fbase")
+  end
+
+end

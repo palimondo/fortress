@@ -1,0 +1,29 @@
+(* Assumed types at declarations of an imported component, and an assumed type that is of a comprised trait, in a method of a trait with a static parameter. *)
+component AsAcross
+export Executable
+
+trait Tree comprises { Leaf, Node } end
+object Leaf extends Tree end
+object Node(l: Tree, r: Tree) extends Tree end
+kind(t: Tree): String = "tree"
+kind(t: Leaf): String = "leaf"
+kind(t: Node): String = "node"
+trait Walker[\T extends Tree\]
+  start(): T
+  asTree(): String = kind(self.start() asif T)
+  opr =(self, o: Walker[\T\]): Boolean = true
+end
+object Go[\T extends Tree\](t: T) extends Walker[\T\]
+  start(): T = t
+end
+abs(x: ZZ32): String = show(x asif ZZ32) || (x asif ZZ32).asString
+show[\T\](x: T): String = "" || x
+
+run(): () = do
+    println("1 " || Go[\Tree\](Leaf).asTree() || ", " || Go[\Leaf\](Leaf).asTree() || ", " || Go[\Node\](Node(Leaf, Leaf)).asTree())
+    println("2 " || abs(3))
+    println("3 " || ((Go[\Leaf\](Leaf) asif Walker[\Leaf\]) = Go[\Leaf\](Leaf)))
+    println("DONE")
+  end
+
+end

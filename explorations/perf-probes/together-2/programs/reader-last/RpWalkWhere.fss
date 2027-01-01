@@ -1,0 +1,52 @@
+(* Methods of a type with a where clause that fails, called at a type assumption, as a getter, a functional method, an operator, a generic method with its static arguments written, and through an inherited body. *)
+component RpWalkWhere
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+
+trait Base
+  getter tag(): String = "base"
+  how(self): String = "base"
+  opr ODOT(self, b: Base): String = "base"
+  gen[\U\](u: U): String = "base"
+  dot(): String = "base"
+  more(xs: Any...): String = "base " || |xs|
+end
+object Bag[\V\](v: V) extends Base
+  getter tag(): String where { V extends Shape } = "own"
+  how(self): String where { V extends Shape } = "own"
+  opr ODOT(self, b: Base): String where { V extends Shape } = "own"
+  gen[\U\](u: U): String where { V extends Shape } = "own"
+  dot(): String where { V extends Shape } = "own"
+  more(xs: Any...): String where { V extends Shape } = "own " || |xs|
+end
+object Sub[\V\](v: V) extends Mid[\V\]
+  up(): String = (self asif Mid[\V\]).dot()
+end
+trait Mid[\V\] extends Base
+  dot(): String where { V extends Shape } = "mid"
+  how(self): String where { V extends Shape } = "mid"
+  gen[\U\](u: U): String where { V extends Shape } = "mid"
+end
+object Low[\V\](v: V) extends Mid[\V\]
+  dot(): String = "low"
+  how(self): String = "low"
+  gen[\U\](u: U): String = "low"
+end
+all[\V\](b: Bag[\V\]): String = b.tag || " " || how(b) || " " || (b ODOT b) || " " || b.gen[\ZZ32\](1) || " " || b.gen("s") || " " || b.dot() || " " || b.more(1, 2)
+base(b: Base): String = b.tag || " " || how(b) || " " || (b ODOT b) || " " || b.gen[\ZZ32\](1) || " " || b.gen("s") || " " || b.dot() || " " || b.more((1, 2))
+
+run(): () = do
+    println("1 " || all(Bag[\Ring\](Ring)) || "; " || base(Bag[\Ring\](Ring)))
+    println("2 " || all(Bag[\Plain\](Plain)) || "; " || base(Bag[\Plain\](Plain)))
+    r = Low[\Ring\](Ring)
+    p = Low[\Plain\](Plain)
+    println("3 " || (r asif Mid[\Ring\]).dot() || " " || how(r asif Mid[\Ring\]) || " " || (r asif Mid[\Ring\]).gen(1) || " " || (r asif Mid[\Ring\]).gen[\String\]("s"))
+    println("4 " || (p asif Mid[\Plain\]).dot() || " " || how(p asif Mid[\Plain\]) || " " || (p asif Mid[\Plain\]).gen(1) || " " || (p asif Mid[\Plain\]).gen[\String\]("s"))
+    println("5 " || (r asif Base).dot() || " " || how(r asif Base) || " " || (r asif Base).gen(1))
+    println("DONE")
+  end
+
+end

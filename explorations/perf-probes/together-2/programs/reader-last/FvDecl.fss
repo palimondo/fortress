@@ -1,0 +1,49 @@
+(* A functional method of a generic type as a value, where more types have it: inherited, abstract with a body below, given a second body by a subtype, and named beside a function. *)
+component FvDecl
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+trait Top[\T\]
+  abs(self): String
+  def(self): String = "Top"
+end
+trait Mid[\T\] extends Top[\T\]
+  mid(self, x: T): String = "Mid"
+end
+object Leaf[\T\](t: T) extends Mid[\T\]
+  abs(self): String = "Leaf"
+end
+object LeafW extends Mid[\Word\]
+  abs(self): String = "LeafW"
+end
+object Over[\T\](t: T) extends Top[\T\]
+  abs(self): String = "Over"
+  def(self): String = "def of Over"
+end
+trait One[\T\]
+  same(self): String = "One"
+end
+trait Other[\T\]
+  same(self, x: T): String = "Other"
+end
+object OneO[\T\](t: T) extends One[\T\] end
+object OtherO[\T\](t: T) extends Other[\T\] end
+
+run(): () = do
+    m1: (Mid[\Word\], Word) -> String = mid
+    println("1 " || m1(Leaf[\Word\](Word), Word) || " " || m1(LeafW, Word))
+    m2: (LeafW, Word) -> String = mid
+    println("2 " || m2(LeafW, Word))
+    m3: (Leaf[\Plain\], Plain) -> String = mid
+    println("3 " || m3(Leaf[\Plain\](Plain), Plain))
+    println("DONE")
+  end
+
+end

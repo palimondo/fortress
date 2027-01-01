@@ -1,0 +1,46 @@
+(* Arrow parameters over a generic type in methods: overloads in a generic trait, inherited by objects, with static parameters of their own, called from generic code and in a parallel loop. *)
+component DvArrowM
+export Executable
+
+trait Holder[\T extends Object\] extends Object end
+object Box[\T extends Object\](item: T) extends Holder[\T\] end
+trait Shape extends Object end
+object Circle extends Shape end
+
+trait Runs[\S extends Object\]
+  app(f: Any, x: Any): String = "any"
+  app[\T extends Object\](f: Box[\T\] -> String, x: T): String = f(Box[\T\](x))
+  own(f: Any): String = "any"
+  own(f: Box[\S\] -> String): String = "own"
+  fapp(self, f: Any): String = "fany"
+  fapp[\T extends Object\](self, f: (Box[\T\], Holder[\T\]) -> String): String = "fbox"
+end
+object R[\S extends Object\] extends Runs[\S\] end
+object R2[\S extends Object\] extends Runs[\S\]
+  own(f: Holder[\S\] -> String): String = "low"
+end
+
+go[\S extends Object\](r: Runs[\S\], f: Any, x: Any): String = r.app(f, x) || " " || r.own(f) || " " || fapp(r, f)
+
+run(): () = do
+    any: Any = fn (x: Any): String => "f-any"
+    box: Any = fn (x: Box[\Circle\]): String => "f-box"
+    hold: Any = fn (x: Holder[\Circle\]): String => "f-hold"
+    shape: Any = fn (x: Holder[\Shape\]): String => "f-shape"
+    both: Any = fn (x: Box[\Circle\], y: Holder[\Circle\]): String => "f-both"
+    wide: Any = fn (x: Holder[\Circle\], y: Object): String => "f-wide"
+    println("1 " || go(R[\Circle\], any, Circle) || "; " || go(R2[\Circle\], any, Circle))
+    println("2 " || go(R[\Circle\], box, Circle) || "; " || go(R2[\Circle\], box, Circle))
+    println("3 " || go(R[\Circle\], hold, Circle) || "; " || go(R2[\Circle\], hold, Circle))
+    println("4 " || go(R[\Circle\], shape, Circle) || "; " || go(R2[\Shape\], shape, Circle))
+    println("5 " || go(R[\Circle\], both, Circle) || "; " || go(R2[\Circle\], both, Circle))
+    println("6 " || go(R[\Circle\], wide, Circle) || "; " || go(R2[\Circle\], wide, Circle))
+    n: ZZ32 := 0
+    for i <- 0#100 do
+      if go(R[\Circle\], hold, Circle) = "f-hold own fany" then atomic n += 1 end
+    end
+    println("7 " || n)
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,74 @@
+(* As WhereBoundMemberTopOneLibrary, where the overload under the where clause has the parameter types of the inherited member, for generic, varargs, tuple and functional methods, and where two overrides or two conditions meet (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex). *)
+component WhereBoundMemberLeavesSlotOneLibrary
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+object Sq end
+
+trait Base
+  gen[\U\](a: Sq, u: U): String
+  many(a: Sq, xs: Sq...): String
+  pair(a: (Sq, Sq)): String
+  two(self, a: Sq, b: Sq): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Sq, u: U): String where { V extends Shape } = "cond"
+  override many(a: Any, xs: Any...): String = "any"
+  many(a: Sq, xs: Sq...): String where { V extends Shape } = "cond"
+  override pair(a: (Any, Any)): String = "any"
+  pair(a: (Sq, Sq)): String where { V extends Shape } = "cond"
+  override two(self, a: Any, b: Any): String = "any"
+  two(self, a: Sq, b: Sq): String where { V extends Shape } = "cond"
+end
+trait Mid[\V\] extends Base
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Sq, u: U): String where { V extends Shape } = "cond"
+  override many(a: Any, xs: Any...): String = "any"
+  many(a: Sq, xs: Sq...): String where { V extends Shape } = "cond"
+  override pair(a: (Any, Any)): String = "any"
+  pair(a: (Sq, Sq)): String where { V extends Shape } = "cond"
+  override two(self, a: Any, b: Any): String = "any"
+  two(self, a: Sq, b: Sq): String where { V extends Shape } = "cond"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+made[\V\](v: V): Base = object extends Mid[\V\] end
+ask(b: Base, s: Sq): String = b.gen(s, 1) || " " || b.many(s, s) || " " || b.pair(s, s) || " " || two(b, s, s)
+mid[\V\](b: Mid[\V\], s: Sq): String = b.gen(s, 1) || " " || b.many(s, s) || " " || b.pair(s, s) || " " || two(b, s, s)
+
+
+trait Low
+  one(a: Ring): String = "base"
+  other(a: Ring): String
+end
+trait First[\V\] extends Low
+  override one(a: Shape): String where { V extends Shape } = "cond"
+  override one(a: Any): String = "any"
+  override other(a: Shape): String where { V extends Shape } = "cond"
+  override other(a: Any): String = "any"
+end
+object Then[\V, W\](v: V, w: W) extends First[\V\]
+  one(a: Ring): String where { W extends Shape } = "then"
+  other(a: Ring): String where { W extends Shape } = "then"
+end
+low(l: Low): String = l.one(Ring) || " " || l.other(Ring)
+
+run(): () = do
+    assert(ask(Bag[\Ring\](Ring), Sq), "cond cond cond cond", "where the clause holds")
+    println("REACHED")
+    assert(ask(Bag[\Plain\](Plain), Sq), "any any any any", "where it fails")
+    assert(ask(Leaf[\Plain\](Plain), Sq), "any any any any", "inherited")
+    assert(ask(made(Plain), Sq), "any any any any", "inherited by an object expression")
+    assert(mid(Leaf[\Plain\](Plain), Sq), "any any any any", "called at the trait")
+    assert(ask(Leaf[\Ring\](Ring), Sq) || " " || ask(made(Ring), Sq) || " " || mid(Leaf[\Ring\](Ring), Sq),
+           "cond cond cond cond cond cond cond cond cond cond cond cond", "inherited, where the clause holds")
+    assert(low(Then[\Plain, Plain\](Plain, Plain)), "any any", "two conditions, neither holds")
+    assert(low(Then[\Plain, Ring\](Plain, Ring)), "then then", "the lower holds")
+    assert(low(Then[\Ring, Plain\](Ring, Plain)), "cond cond", "the upper holds")
+    assert(low(Then[\Ring, Ring\](Ring, Ring)), "then then", "both hold")
+    println("PASS")
+  end
+
+end

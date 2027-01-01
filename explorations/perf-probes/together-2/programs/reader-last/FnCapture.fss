@@ -1,0 +1,21 @@
+(* What FvCapture asks, of generic functions with a clause, a bound and a bound on another parameter; the names S and T tell nothing. *)
+component FnCapture
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+told[\T\](x: T): String where { T extends Shows } = x.show()
+bound[\T extends Shows\](x: T): String = x.show()
+a[\T\](x: T): String = do f: T -> String = told; f(x) end
+b[\T\](x: T): String = do f: T -> String = bound; f(x) end
+c[\S\](x: S): String = do f: S -> String = told; f(x) end
+d[\S\](x: S): String = do f: S -> String = bound; f(x) end
+
+run(): () = do
+    println("REACHED")
+    println(a[\Plain\](Plain))
+  end
+
+end

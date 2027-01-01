@@ -1,0 +1,28 @@
+(* A functional method of a generic type, named as a value with its own static arguments written, is none where its where clause does not hold or nothing states it (trait-parameters.tex, section "Where Clauses"). *)
+component XXXFunctionalMethodAsValueWrittenRefused
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  beside[\U\](self, u: U): String where { T extends Shows } = self.x.show()
+  own(): String = do f: (Holder[\T\], String) -> String = beside[\String\]; f(self, "own") end
+end
+trait Sized[\nat k\]
+  above[\nat n\](self): ZZ32 where { n > k } = n
+end
+object Two extends Sized[\2\] end
+
+sameName[\T\](h: Holder[\T\]): String = do f: (Holder[\T\], String) -> String = beside[\String\]; f(h, "same") end
+
+run(): () = do
+    println(Holder[\Plain\](Plain).own())
+    println(sameName(Holder[\Plain\](Plain)))
+    f: (Holder[\Plain\], String) -> String = beside[\String\]
+    g: Two -> ZZ32 = above[\2\]
+    println(g(Two))
+  end
+
+end

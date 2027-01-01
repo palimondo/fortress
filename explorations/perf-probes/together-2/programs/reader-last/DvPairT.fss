@@ -1,0 +1,23 @@
+(* A varargs parameter whose element type is a tuple, and one value of it, beside an overload: the value is one element where the elements do not fit. *)
+component DvPairT
+export Executable
+
+object Goo[\T\]
+  g(xs: T...): String = "g " || |xs|
+  g(a: T, b: String): String = "g two"
+  only(xs: T...): String = "only " || |xs|
+end
+f(xs: (ZZ32, String)...): String = "f " || |xs|
+f(a: ZZ32, b: ZZ32): String = "f two"
+gg[\T\](o: Goo[\T\], x: T): String = o.only(x) || ", " || o.g(x)
+
+run(): () = do
+    println("1 " || f((1, "s")) || " " || f((1, "s"), (2, "t")) || " " || f((1, 2)))
+    o = Goo[\(ZZ32, String)\]
+    println("2 " || o.only((1, "s")))
+    println("3 " || o.g((1, "s")))
+    println("4 " || gg(o, (1, "s")))
+    println("DONE")
+  end
+
+end

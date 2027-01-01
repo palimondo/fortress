@@ -1,0 +1,20 @@
+(* A functional method with a static parameter of its own, named as a value with its own static argument written, inside the type and in a function whose static parameter has the name of the type's. *)
+component FvWrittenS
+export Executable
+
+object Word end
+object Holder[\T\](x: T)
+  beside[\U\](self, u: U): U = u
+  w1(): String = do f: (Holder[\T\], String) -> String = beside[\String\]; f(self, "w1") end
+  w2(): String = app(beside[\String\], self)
+  w3(): String = app(beside, self)
+end
+app[\V\](f: (Holder[\V\], String) -> String, h: Holder[\V\]): String = f(h, "app")
+same[\S\](h: Holder[\S\]): String = app(beside[\String\], h)
+
+run(): () = do
+    h = Holder[\Word\](Word)
+    println(h.w1() || " " || h.w2() || " " || h.w3() || " " || same(h))
+  end
+
+end

@@ -1,0 +1,23 @@
+(* An assumed argument at a receiver that is no assumption, where the receiver's object has an overload that its static type does not show; then where a call names one declaration of the object. *)
+component AsArgBelow
+export Executable
+
+object Word end
+trait Named
+  pick(a: Any): String = "any"
+end
+object Leaf extends Named
+  pick(a: Word): String = "word"
+end
+object One
+  pick(a: Any): String = "one"
+end
+ask(n: Named): String = n.pick(Word asif Any)
+
+run(): () = do
+    println("1 " || ask(Leaf))
+    println("2 " || One.pick(Word asif Any))
+    println("DONE")
+  end
+
+end

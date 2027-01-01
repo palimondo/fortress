@@ -1,0 +1,65 @@
+(* A functional method of a generic type named as a value inside the type itself, at each place where a value can stand: does the place hand on the arrow type that is due? *)
+component FvPlaces
+export Executable
+
+object Word end
+object Holder[\T\](x: T)
+  free(self): String = "free"
+  p1(): String = do f: Holder[\T\] -> String := free; f(self) end
+  p2(): String = do var f: Holder[\T\] -> String = free; f := free; f(self) end
+  p3(): String = do f: Holder[\T\] -> String = if 1 = 1 then free else free end; f(self) end
+  p4(): String = do f: Holder[\T\] -> String = do free end; f(self) end
+  p5(): String = do f: Holder[\T\] -> String = label l exit l with free end l; f(self) end
+  p6(): String = do f: Holder[\T\] -> String = free typed Holder[\T\] -> String; f(self) end
+  p7(): String = do
+      v = self.x
+      f: Holder[\T\] -> String = typecase v of
+          Word => free
+          else => free
+        end
+      f(self)
+    end
+  p8(): String = do (f: Holder[\T\] -> String, n: ZZ32) = (free, 1); f(self) end
+  p9(): String = give()(self)
+  give(): Holder[\T\] -> String = free
+  p10(): String = app(free, self)
+  p11(): String = appP((free, self))
+  p12(): String = apps(free, self)
+  p13(): String = appOv(free, self)
+  p14(): String = appS[\T\](free, self)
+  p15(): String = do f: () -> (Holder[\T\] -> String) = fn () => free; f()(self) end
+  p16(): String = do f: Holder[\T\] -> Any = free
+      r = f(self)
+      typecase r of
+        String => "free"
+        else => "else"
+      end
+    end
+  p17(): String = do f: Holder[\T\] -> String = try free catch e Exception => free end
+      f(self)
+    end
+  p18(): String = (Keep[\T\](free).f)(self)
+  p19(): String = case 1 of
+      1 => app(free, self)
+      else => "else"
+    end
+  p20(): String = do g(h: Holder[\T\]): String = app(free, h); g(self) end
+end
+object Keep[\S\](f: Holder[\S\] -> String) end
+app[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+appP[\U\](p: (Holder[\U\] -> String, Holder[\U\])): String = do (f, h) = p; f(h) end
+apps[\U\](f: Holder[\U\] -> String, hs: Holder[\U\]...): String = f(hs[0])
+appOv[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+appOv(f: ZZ32, h: ZZ32): String = "numbers"
+appS[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+
+run(): () = do
+    h = Holder[\Word\](Word)
+    println(h.p1() || " " || h.p2() || " " || h.p3() || " " || h.p4() || " " || h.p5())
+    println(h.p6() || " " || h.p7() || " " || h.p8() || " " || h.p9() || " " || h.p10())
+    println(h.p11() || " " || h.p12() || " " || h.p13() || " " || h.p14() || " " || h.p15())
+    println(h.p16() || " " || h.p17() || " " || h.p18() || " " || h.p19() || " " || h.p20())
+    println("DONE")
+  end
+
+end

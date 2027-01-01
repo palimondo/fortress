@@ -1,0 +1,24 @@
+(* A type of another component whose overload has a clause, an object of this one below it; and a functional method of another component as a value. *)
+component CpUse
+import CpLib.{...}
+export Executable
+
+object Leaf[\V\](v: V) extends Mid[\V\] end
+object LeafRing extends Mid[\Ring\] end
+mine[\V\](b: Mid[\V\], s: Shape): String = b.kind(s) || " " || how(b, s)
+
+run(): () = do
+    println("holds " || baseKind(Leaf[\Ring\](Ring), Ring) || " " || mine(Leaf[\Ring\](Ring), Ring) || " " || baseKind(LeafRing, Ring) || " " || midHow(LeafRing, Ring) || "; due own own fown own fown")
+    println("other " || baseKind(Leaf[\Ring\](Ring), Sq) || " " || mine(Leaf[\Ring\](Ring), Sq) || " " || baseKind(LeafRing, Sq) || " " || midHow(LeafRing, Sq) || "; due base base fbase base fbase")
+    println("fails " || baseKind(Leaf[\Plain\](Plain), Ring) || " " || mine(Leaf[\Plain\](Plain), Ring) || "; due base base fbase")
+    f: Holder[\Ring\] -> String = told
+    println("value " || f(Holder[\Ring\](Ring)))
+    g: (Holder[\Ring\], ZZ32) -> (Ring, ZZ32) = pick
+    (a, b) = g(Holder[\Ring\](Ring), 7)
+    println("value " || b)
+    c: ZZ32 = appR(ret, Holder[\ZZ32\](8))
+    println("value " || c)
+    println("DONE")
+  end
+
+end

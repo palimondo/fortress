@@ -1,0 +1,60 @@
+(* Members of an assumed type under two conditions that are independent, one of them inherited, from a function, a local function, a function expression, an object expression and a method with static parameters of its own. *)
+component AsConds
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Base
+  size(): String = "base"
+  pick(a: Any): String = "base any"
+  give(a: Any): Any = "given any"
+  num(a: Any): Any = 1.5
+end
+trait Mid[\A\] extends Base
+  size(): String where { A extends Shown } = "mid"
+  pick(a: Shown): String where { A extends Shown } = "mid shown"
+  give(a: Shown): String where { A extends Shown } = "given shown"
+  num(a: Shown): ZZ32 where { A extends Shown } = 3
+end
+trait Bag[\A, B\] extends Mid[\A\]
+  size(): String where { B extends Shown } = "bag"
+  pick(a: Word): String where { B extends Shown } = "bag word"
+end
+object Own[\A, B\]() extends Bag[\A, B\]
+  size(): String = "own"
+  override pick(a: Any): String = "own"
+  override give(a: Any): String = "own"
+  override num(a: Any): ZZ32 = 7
+end
+plain[\A, B\](o: Bag[\A, B\], a: Any): String =
+  (o asif Bag[\A, B\]).size() || ", " || (o asif Bag[\A, B\]).pick(a) || ", " || (o asif Bag[\A, B\]).give(a) || ", " || (o asif Bag[\A, B\]).num(a)
+words[\A, B\](o: Bag[\A, B\], a: Word): String =
+  (o asif Bag[\A, B\]).size() || ", " || (o asif Bag[\A, B\]).pick(a) || ", " || (o asif Bag[\A, B\]).give(a) || ", " || (o asif Bag[\A, B\]).num(a)
+inside[\A, B\](o: Bag[\A, B\], a: Any): String = do
+    local(x: Any): String = (o asif Bag[\A, B\]).pick(x)
+    f = fn (x: Any): String => (o asif Bag[\A, B\]).pick(x)
+    ob = object extends Base
+        pick(x: Any): String = (o asif Bag[\A, B\]).pick(x)
+      end
+    local(a) || ", " || f(a) || ", " || ob.pick(a)
+  end
+object Keeper[\A\]()
+  ask[\B\](o: Bag[\A, B\], a: Any): String = (o asif Bag[\A, B\]).size() || ", " || (o asif Bag[\A, B\]).pick(a)
+end
+each[\A, B\](o: Bag[\A, B\]): () = do
+    println(plain[\A, B\](o, Word) || "; " || plain[\A, B\](o, 1))
+    println("  " || words[\A, B\](o, Word))
+    println("  " || inside[\A, B\](o, Word) || "; " || inside[\A, B\](o, Plain))
+    println("  " || Keeper[\A\]().ask[\B\](o, Word))
+  end
+
+run(): () = do
+    each[\Word, Word\](Own[\Word, Word\]())
+    each[\Word, Plain\](Own[\Word, Plain\]())
+    each[\Plain, Word\](Own[\Plain, Word\]())
+    each[\Plain, Plain\](Own[\Plain, Plain\]())
+    println("DONE")
+  end
+
+end

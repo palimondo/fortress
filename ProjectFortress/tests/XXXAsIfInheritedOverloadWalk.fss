@@ -1,0 +1,20 @@
+(* A call at an assumed receiver chooses among all overloads that the assumed trait provides, those it inherits beside those it declares (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfInheritedOverloadWalk
+export Executable
+
+object Word end
+trait Base
+  m(a: Any): String = "any"
+end
+trait Mid extends Base
+  m(a: Word): String = "word"
+end
+object Leaf extends Mid end
+
+run(): () = do
+  assert(Leaf.m(Word) || ", " || Leaf.m(1), "word, any", "no assumption")
+  assert((Leaf asif Mid).m(Word), "word", "the overload that Mid declares")
+  assert((Leaf asif Mid).m(1), "any", "the overload that Mid inherits")
+end
+
+end

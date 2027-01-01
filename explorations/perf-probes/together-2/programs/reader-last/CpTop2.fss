@@ -1,0 +1,60 @@
+(* CpTop's shape with an abstract inherited member, with functional and generic methods, with the override in a trait, with varargs, and where the member that asks has the same clause. *)
+component CpTop2
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  abs(a: Sq): String
+  fn2(self, a: Sq): String = "base"
+  gen[\U\](a: Sq, u: U): String = "base"
+  vary(a: Sq, b: Sq): String = "base"
+  two(a: Sq, b: Any): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  override abs(a: Any): String = "any"
+  abs(a: Shape): String where { V extends Shape } = "cond"
+  override fn2(self, a: Any): String = "any"
+  fn2(self, a: Shape): String where { V extends Shape } = "cond"
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Shape, u: U): String where { V extends Shape } = "cond"
+  override vary(a: Any, xs: Any...): String = "any"
+  vary(a: Shape, xs: Shape...): String where { V extends Shape } = "cond"
+  override two(a: Any, b: Any): String = "any"
+  two(a: Shape, b: Any): String where { V extends Shape } = "cond"
+end
+trait Mid[\V\] extends Base
+  override abs(a: Any): String = "any"
+  abs(a: Shape): String where { V extends Shape } = "cond"
+  override fn2(self, a: Any): String = "any"
+  fn2(self, a: Shape): String where { V extends Shape } = "cond"
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Shape, u: U): String where { V extends Shape } = "cond"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+object LeafPlain extends Mid[\Plain\] end
+base(b: Base, s: Sq): String = b.abs(s) || " " || fn2(b, s) || " " || b.gen(s, 1) || " " || b.vary(s, s) || " " || b.two(s, 1)
+mid(b: Base, s: Sq): String = b.abs(s) || " " || fn2(b, s) || " " || b.gen(s, 1)
+
+(* the member that asks states the clause too *)
+trait Under[\V\]
+  ask(a: Sq): String where { V extends Shape } = "under"
+end
+object Both[\V\](v: V) extends Under[\V\]
+  override ask(a: Any): String = "any"
+  ask(a: Shape): String where { V extends Shape } = "cond"
+end
+under[\V extends Shape\](u: Under[\V\], s: Sq): String = u.ask(s)
+
+run(): () = do
+    println("fails " || base(Bag[\Plain\](Plain), Sq) || "; due any any any any any")
+    println("holds " || base(Bag[\Ring\](Ring), Sq) || "; due cond cond cond cond cond")
+    println("fails " || mid(Leaf[\Plain\](Plain), Sq) || " " || mid(LeafPlain, Sq) || "; due any any any any any any")
+    println("holds " || mid(Leaf[\Ring\](Ring), Sq) || "; due cond cond cond")
+    println("under " || under[\Ring\](Both[\Ring\](Ring), Sq) || "; due cond")
+  end
+
+end

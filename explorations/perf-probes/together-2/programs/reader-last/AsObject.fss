@@ -1,0 +1,26 @@
+(* A functional method at a self that is assumed to have its object's type, with an assumed argument beside it: the argument's type is the assumed one for the choice among the overloads. *)
+component AsObject
+export Executable
+
+object Word end
+trait Named
+  tag(self, a: Any): String = "any"
+  tag(self, a: Word): String = "word"
+  opr OPLUS(self, a: Any): String = "any"
+  opr OPLUS(self, a: Word): String = "word"
+end
+object Leaf extends Named end
+object Own
+  tag(self, a: Any): String = "own any"
+  tag(self, a: Word): String = "own word"
+end
+
+run(): () = do
+    println("1 " || tag(Leaf asif Named, Word asif Any))
+    println("2 " || tag(Leaf asif Leaf, Word asif Any))
+    println("3 " || tag(Own asif Own, Word asif Any))
+    println("4 " || ((Leaf asif Leaf) OPLUS (Word asif Any)))
+    println("DONE")
+  end
+
+end

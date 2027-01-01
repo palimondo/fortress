@@ -1,0 +1,17 @@
+(* What FvVoid asks, of generic functions: at T = (), as a value. *)
+component FnVoid
+export Executable
+
+ident[\T\](x: T): T = x
+second[\T\](s: String, x: T): String = s
+
+run(): () = do
+    f1: () -> () = ident
+    f1()
+    println("1")
+    f2: (String, ()) -> String = second
+    println("2 " || f2("s", ()))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,21 @@
+(* The receiver's object can have an overload that its static type does not show; the choice among them reads the assumed type of an argument (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfArgumentBelowReceiverCompiled
+export Executable
+
+object Word end
+trait Named
+  pick(a: Any): String = "any"
+end
+object Leaf extends Named
+  pick(a: Word): String = "word"
+end
+ask(n: Named): String = n.pick(Word asif Any)
+
+run(): () = do
+    assert(Leaf.pick(Word), "word", "no assumption")
+    println("REACHED")
+    assert(ask(Leaf), "any", "an assumed argument")
+    println("PASS")
+  end
+
+end

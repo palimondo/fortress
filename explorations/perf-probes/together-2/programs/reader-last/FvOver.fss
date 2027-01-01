@@ -1,0 +1,42 @@
+(* A functional method of a generic type handed to an overloaded function, and one whose name a function of another component's library has. *)
+component FvOver
+export Executable
+
+object Word end
+object Plain end
+object Holder[\T\](x: T)
+  kindOf(self): String = typecase self.x of
+      Word => "Word"
+      Plain => "Plain"
+      else => "other"
+    end
+  two(self, a: T): String = "two"
+end
+p(f: Holder[\Word\] -> String): String = "arrow " || f(Holder[\Word\](Word))
+p(x: Any): String = "any"
+q(f: Holder[\Word\] -> String, n: ZZ32): String = "zz " || f(Holder[\Word\](Word))
+q(f: Holder[\Plain\] -> String, n: String): String = "str " || f(Holder[\Plain\](Plain))
+g[\T\](f: Holder[\T\] -> String, x: T): String = "gen " || f(Holder[\T\](x))
+g(f: ZZ32, x: Any): String = "zz"
+object Takes
+  m(f: Holder[\Plain\] -> String): String = f(Holder[\Plain\](Plain))
+  m(f: ZZ32): String = "zz"
+  opr +(self, f: Holder[\Word\] -> String): String = f(Holder[\Word\](Word))
+end
+h(f: Holder[\Word\] -> String ...): String = "var " || |f|
+
+run(): () = do
+    println("1 " || p(kindOf))
+    println("2 " || q(kindOf, 1))
+    println("3 " || q(kindOf, "s"))
+    println("4 " || g(kindOf, Plain))
+    println("5 " || Takes.m(kindOf))
+    println("6 " || (Takes + kindOf))
+    v: Holder[\Word\] -> String := kindOf
+    println("7 " || v(Holder[\Word\](Word)))
+    v := kindOf
+    println("8 " || v(Holder[\Word\](Word)))
+    println("DONE")
+  end
+
+end

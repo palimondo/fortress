@@ -1,0 +1,28 @@
+(* A functional method of a generic type given at Any, and to a name without a type, in code whose static parameter has the name of the type's, or another. *)
+component FvAnyIn
+export Executable
+
+object Word end
+object Holder[\T\](x: T)
+  kindOf(self): String = "kind"
+  mine(): String = any(kindOf)
+  mine2(): String = do f = kindOf; any(f) end
+end
+any(x: Any): String = typecase x of
+    f: (Holder[\Word\] -> String) => "arrow " || f(Holder[\Word\](Word))
+    else => "else"
+  end
+same[\T\](x: T): String = any(kindOf)
+other[\S\](x: S): String = any(kindOf)
+bound[\T\](x: T): String = do f = kindOf; any(f) end
+boundS[\S\](x: S): String = do f = kindOf; any(f) end
+
+run(): () = do
+    println("1 " || same[\Word\](Word) || " " || same[\ZZ32\](1))
+    println("2 " || other[\Word\](Word) || " " || other[\ZZ32\](1))
+    println("3 " || bound[\Word\](Word) || " " || boundS[\Word\](Word))
+    println("4 " || Holder[\Word\](Word).mine() || " " || Holder[\Word\](Word).mine2())
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,21 @@
+(* How many arms a dispatch method gets where a generic declaration asks for functions on the library's arrays and lists: each parameter type of an arrow is tried at each type above it. *)
+component DvArms
+import List.{...}
+export Executable
+
+one[\T\](f: Array1[\T, 0, 3\] -> ZZ32): String = "one"
+one(x: Any): String = "any"
+two[\T, U\](f: Array1[\T, 0, 3\] -> ZZ32, g: Array1[\U, 0, 3\] -> ZZ32): String = "two"
+two(x: Any, y: Any): String = "any"
+three[\T, U, V\](f: List[\T\] -> ZZ32, g: List[\U\] -> ZZ32, h: List[\V\] -> ZZ32): String = "three"
+three(x: Any, y: Any, z: Any): String = "any"
+
+run(): () = do
+    a: Any = fn (x: Array1[\ZZ32, 0, 3\]): ZZ32 => 1
+    l: Any = fn (x: List[\ZZ32\]): ZZ32 => 1
+    println(one(a) || " " || one(l))
+    println(two(a, a) || " " || two(a, l))
+    println(three(l, l, l) || " " || three(l, l, a))
+  end
+
+end

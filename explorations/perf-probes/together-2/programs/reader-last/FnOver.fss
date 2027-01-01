@@ -1,0 +1,26 @@
+(* What FvOver's first line asks, of generic functions: handed to a function whose overloads take an arrow type and Any, and what the one at Any gets. *)
+component FnOver
+export Executable
+
+object Word end
+object Holder[\T\](x: T)
+  kindOf(self): String = "kind"
+end
+ident[\T\](x: T): T = x
+p(f: ZZ32 -> ZZ32): String = "arrow " || f(1)
+p(x: Any): String = "any"
+q(x: Any): String = typecase x of
+    f: (ZZ32 -> ZZ32) => "arrow " || f(1)
+    f: (Holder[\Word\] -> String) => "arrow " || f(Holder[\Word\](Word))
+    else => "else"
+  end
+
+run(): () = do
+    println("1 " || p(ident))
+    println("REACHED")
+    println("2 " || q(ident))
+    println("3 " || q(kindOf))
+    println("DONE")
+  end
+
+end

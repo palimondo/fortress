@@ -1,0 +1,36 @@
+(* The same with several declarations of the name: does the checker take the reference, and if so which runs. *)
+component FvDeclR
+export Executable
+
+object Word end
+trait Top[\T\]
+  abs(self): String
+  def(self): String = "Top"
+end
+object Leaf[\T\](t: T) extends Top[\T\]
+  abs(self): String = "Leaf"
+end
+object Over[\T\](t: T) extends Top[\T\]
+  abs(self): String = "Over"
+  def(self): String = "def of Over"
+end
+trait One[\T\]
+  same(self): String = "One"
+end
+trait Other[\T\]
+  same(self, x: T): String = "Other"
+end
+object OneO[\T\](t: T) extends One[\T\] end
+object OtherO[\T\](t: T) extends Other[\T\] end
+
+run(): () = do
+    a1: Top[\Word\] -> String = abs
+    a2: Leaf[\Word\] -> String = abs
+    d1: Top[\Word\] -> String = def
+    d2: Over[\Word\] -> String = def
+    s1: One[\Word\] -> String = same
+    s2: (Other[\Word\], Word) -> String = same
+    println("DONE")
+  end
+
+end

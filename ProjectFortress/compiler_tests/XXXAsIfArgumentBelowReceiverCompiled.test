@@ -1,0 +1,5 @@
+# The receiver dispatches on the argument's value; the expected failure turns red when it reads the assumed type.
+tests=XXXAsIfArgumentBelowReceiverCompiled
+run
+run_out_contains=REACHED
+run_err_contains=word =/= any; an assumed argument

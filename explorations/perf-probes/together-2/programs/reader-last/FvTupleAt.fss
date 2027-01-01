@@ -1,0 +1,34 @@
+(* A functional method of a generic type as a value, at a type parameter that is a tuple, an arrow, () or Any: the closure has the instance's own parameters. *)
+component FvTupleAt
+export Executable
+
+object Holder[\T\](x: T)
+  both(self, a: T): T = a
+  ret(self): T = self.x
+  two(self, a: T, b: T): (T, T) = (b, a)
+end
+
+given[\U\](f: (Holder[\U\], U) -> U, h: Holder[\U\], u: U): U = f(h, u)
+give[\U\](h: Holder[\U\], u: U): U = given(both, h, u)
+show2(p: (ZZ32, String)): String = do (a, b) = p; "" || a || b end
+
+run(): () = do
+    f1: (Holder[\(ZZ32, String)\], (ZZ32, String)) -> (ZZ32, String) = both
+    println("1 " || show2(f1(Holder[\(ZZ32, String)\]((1, "a")), (2, "b"))))
+    f2: Holder[\(ZZ32, String)\] -> (ZZ32, String) = ret
+    println("2 " || show2(f2(Holder[\(ZZ32, String)\]((1, "a")))))
+    println("3 " || show2(give[\(ZZ32, String)\](Holder[\(ZZ32, String)\]((1, "a")), (3, "c"))))
+    f4: (Holder[\ZZ32 -> String\], ZZ32 -> String) -> (ZZ32 -> String) = both
+    i = fn (x: ZZ32): String => "i" || x
+    j = fn (x: ZZ32): String => "j" || x
+    g = f4(Holder[\ZZ32 -> String\](i), j)
+    println("4 " || g(4))
+    f5: (Holder[\Any\], Any) -> Any = both
+    println("5 " || f5(Holder[\Any\](1), (5, "e")))
+    f6: (Holder[\(ZZ32, String)\], (ZZ32, String), (ZZ32, String)) -> ((ZZ32, String), (ZZ32, String)) = two
+    (p, q) = f6(Holder[\(ZZ32, String)\]((1, "a")), (6, "f"), (7, "g"))
+    println("6 " || show2(p) || show2(q))
+    println("DONE")
+  end
+
+end

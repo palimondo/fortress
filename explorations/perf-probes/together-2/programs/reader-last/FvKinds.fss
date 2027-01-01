@@ -1,0 +1,36 @@
+(* References to functional methods inside generic code whose static parameters are a size, a boolean and an operator, and at types that have an operator parameter. *)
+component FvKinds
+export Executable
+
+object Sz[\nat n, nat m\]
+  sizes(self): String = "" || n || "," || m
+  turned(self): Sz[\m, n\] = Sz[\m, n\]
+end
+trait Red[\T, opr ODOT\]
+  red(self, a: T, b: T): T = b
+  named(self): String = "red"
+end
+object Rplus extends Red[\ZZ32, +\] end
+object Rminus extends Red[\ZZ32, -\] end
+object Rgen[\T, opr ODOT\](t: T) extends Red[\T, ODOT\] end
+
+in1[\nat k\](s: Sz[\k, 3\]): String = do f: Sz[\k, 3\] -> String = sizes; f(s) end
+in2[\nat k, nat n\](s: Sz[\k, n\]): String = do f: Sz[\k, n\] -> Sz[\n, k\] = turned; g: Sz[\n, k\] -> String = sizes; g(f(s)) end
+in3[\nat n, nat m\](s: Sz[\m, n\]): String = do f: Sz[\m, n\] -> Sz[\n, m\] = turned; sizes(f(s)) end
+
+run(): () = do
+    println("1 " || in1[\2\](Sz[\2, 3\]))
+    println("2 " || in2[\4, 5\](Sz[\4, 5\]))
+    println("3 " || in3[\6, 7\](Sz[\7, 6\]))
+    f: (Rplus, ZZ32, ZZ32) -> ZZ32 = red
+    println("4 " || f(Rplus, 5, 3))
+    g: (Red[\ZZ32, -\], ZZ32, ZZ32) -> ZZ32 = red
+    println("5 " || g(Rminus, 5, 3))
+    h: (Rgen[\ZZ32, -\], ZZ32, ZZ32) -> ZZ32 = red
+    println("6 " || h(Rgen[\ZZ32, -\](1), 9, 3))
+    i: Red[\ZZ32, +\] -> String = named
+    println("7 " || i(Rplus))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,20 @@
+(* An overload whose where clause fails at the instance where its parameter types become those of another is not there, and the other one runs (trait-parameters.tex, section "Where Clauses"). *)
+component XXXWhereBoundOverloadSameAtInstanceCompiled
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+object Bag[\W\](w: W)
+  kind(a: Any): String = "any"
+  kind(a: W): String where { W extends Shape } = "own"
+end
+
+run(): () = do
+    assert(Bag[\Ring\](Ring).kind(Ring) || " " || Bag[\Ring\](Ring).kind(Plain), "own any", "where the clause holds")
+    println("REACHED")
+    assert(Bag[\Any\](Plain).kind(Ring), "any", "where it fails")
+    println("PASS")
+  end
+
+end

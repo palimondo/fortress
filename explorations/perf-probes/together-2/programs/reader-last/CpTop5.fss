@@ -1,0 +1,46 @@
+(* Two overrides of one inherited member, the first in the text under a where clause: where the clause fails, the other runs; in an object, a trait, and for an inherited body of a middle trait. *)
+component CpTop5
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+object Plain end
+
+trait Base
+  kind(a: Sq): String = "base"
+  abs(a: Sq): String
+  all(a: Sq): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  override kind(a: Shape): String where { V extends Shape } = "cond"
+  override kind(a: Any): String = "any"
+  override abs(a: Shape): String where { V extends Shape } = "cond"
+  override abs(a: Any): String = "any"
+  override all(a: Any): String where { V extends Shape } = "cond"
+end
+trait Mid[\V\] extends Base
+  override kind(a: Shape): String where { V extends Shape } = "cond"
+  override kind(a: Any): String = "any"
+  override abs(a: Shape): String where { V extends Shape } = "cond"
+  override abs(a: Any): String = "any"
+  override all(a: Any): String where { V extends Shape } = "cond"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+(* a second conditional step below the first *)
+object Deep[\V, W\](v: V, w: W) extends Mid[\V\]
+  kind(a: Sq): String where { W extends Shape } = "deep"
+  abs(a: Sq): String where { W extends Shape } = "deep"
+end
+ask(b: Base, s: Sq): String = b.kind(s) || " " || b.abs(s) || " " || b.all(s)
+
+run(): () = do
+    println("fails " || ask(Bag[\Plain\](Plain), Sq) || " " || ask(Leaf[\Plain\](Plain), Sq) || "; due any any base any any base")
+    println("holds " || ask(Bag[\Ring\](Ring), Sq) || " " || ask(Leaf[\Ring\](Ring), Sq) || "; due cond cond cond cond cond cond")
+    println("deep 00 " || ask(Deep[\Plain, Plain\](Plain, Plain), Sq) || "; due any any base")
+    println("deep 01 " || ask(Deep[\Plain, Ring\](Plain, Ring), Sq) || "; due deep deep base")
+    println("deep 10 " || ask(Deep[\Ring, Plain\](Ring, Plain), Sq) || "; due cond cond cond")
+    println("deep 11 " || ask(Deep[\Ring, Ring\](Ring, Ring), Sq) || "; due deep deep cond")
+  end
+
+end

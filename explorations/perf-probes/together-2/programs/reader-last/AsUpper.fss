@@ -1,0 +1,23 @@
+(* A call at an assumed receiver of an overload that the assumed trait inherits, beside one that it declares. *)
+component AsUpper
+export Executable
+
+object Word end
+trait Base
+  m(a: Any): String = "any"
+  f(self, a: Any): String = "any"
+end
+trait Mid extends Base
+  m(a: Word): String = "word"
+  f(self, a: Word): String = "word"
+end
+object Leaf extends Mid end
+
+run(): () = do
+    println("1 " || (Leaf asif Mid).m(Word) || " " || f(Leaf asif Mid, Word))
+    println("2 " || f(Leaf asif Mid, 1))
+    println("3 " || (Leaf asif Mid).m(1))
+    println("DONE")
+  end
+
+end

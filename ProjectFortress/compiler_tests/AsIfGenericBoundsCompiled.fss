@@ -1,0 +1,28 @@
+(* A call at a type assumption chooses between two generic declarations of which the bounds alone differ, by the assumed type and by the value of another argument (type-annotation.tex, section "Type Assumption"). *)
+component AsIfGenericBoundsCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Box[\T\](v: T) end
+who(a: Any): String = "any"
+who[\T\](a: Box[\T\]): String = "box"
+who[\T extends Shown\](a: Box[\T\]): String = "box shown"
+whoAt[\T\](x: T): String = who(x asif T)
+two(a: Any, b: Any): String = "any"
+two[\T\](a: Any, b: Box[\T\]): String = "box"
+two[\T extends Shown\](a: Any, b: Box[\T\]): String = "box shown"
+two(a: Word, b: Any): String = "word"
+two[\T\](a: Word, b: Box[\T\]): String = "word box"
+two[\T extends Shown\](a: Word, b: Box[\T\]): String = "word box shown"
+partly(b: Any): String = two(Word asif Shown, b)
+
+run(): () = do
+    assert(whoAt[\Box[\Word\]\](Box[\Word\](Word)), "box shown", "the assumed type meets the bound")
+    assert(whoAt[\Box[\ZZ32\]\](Box[\ZZ32\](1)), "box", "the assumed type does not meet it")
+    assert(whoAt[\Any\](Box[\Word\](Word)), "any", "no box is assumed")
+    assert(partly(Box[\Word\](Word)) || ", " || partly(Box[\ZZ32\](1)) || ", " || partly(1), "box shown, box, any", "by the other argument")
+    println("PASS")
+  end
+
+end

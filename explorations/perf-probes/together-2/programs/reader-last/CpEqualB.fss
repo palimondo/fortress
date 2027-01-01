@@ -1,0 +1,21 @@
+(* The same with a bound in the type's header in place of the clause. *)
+component CpEqualB
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V extends Shape\](v: V) extends Base
+  kind(a: V): String = "own"
+end
+base(b: Base, s: Shape): String = b.kind(s)
+
+run(): () = do
+    b = Bag[\Shape\](Ring)
+    println("equal " || b.kind(Ring) || " " || base(b, Ring) || "; due own own")
+  end
+
+end

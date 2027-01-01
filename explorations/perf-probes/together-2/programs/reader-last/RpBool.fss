@@ -1,0 +1,32 @@
+(* Boolean conditions of a where clause: on overloads, functions, types, with sizes of the same letter, in generic code that leaves them open. *)
+component RpBool
+export Executable
+
+object Flag[\bool p, bool q, nat n\]
+  m(x: Any): String = "any"
+  m(x: ZZ32): String where { p AND NOT q } = "p and not q"
+  m(x: String): String where { p OR q, n > 1 } = "p or q, n"
+  f(self, x: Any): String = "any"
+  f(self, x: ZZ32): String where { p = q } = "p = q"
+  f(self, x: String): String where { NOT (p = q) } = "not p = q"
+end
+all[\bool p, bool q, nat n\](b: Flag[\p, q, n\]): String =
+  b.m(1) || ", " || b.m("s") || ", " || f(b, 1) || ", " || f(b, "s")
+fun[\bool a, bool b, nat c\](x: Flag[\a, b, c\]): String where { a = true } = "a"
+fun(x: Any): String = "any"
+typ[\bool b\](): String = typecase Flag[\b, false, 2\] of
+    y: Flag[\true, false, 2\] => "tt"
+    else => "else"
+  end
+
+run(): () = do
+    println("1 " || all(Flag[\true, false, 2\]))
+    println("2 " || all(Flag[\false, false, 2\]))
+    println("3 " || all(Flag[\true, true, 1\]))
+    println("4 " || all(Flag[\false, true, 2\]))
+    println("5 " || fun(Flag[\true, true, 1\]) || " " || fun(Flag[\false, true, 1\]))
+    println("6 " || typ[\true\]() || " " || typ[\false\]())
+    println("DONE")
+  end
+
+end

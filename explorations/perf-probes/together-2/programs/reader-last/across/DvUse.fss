@@ -1,0 +1,41 @@
+(* Varargs declarations, tuples and arrow parameters of another component: overloaded further here, inherited by objects of this one, and called with values held at Any. *)
+component DvUse
+import List.{...}
+import DvLib.{...}
+export Executable
+
+trait Shape extends Object end
+object Circle extends Shape end
+object Here extends Mid
+  m(a: ZZ32): String = "here one"
+  f(self, p: (ZZ32, String)): String = "fhere pair"
+end
+object There extends Base
+  m(a: Any, b: Any): String = "there two"
+end
+over(p: (Any, Any, Any)): String = "three"
+over(c: Circle): String = "circle"
+arrow[\T extends Object\](f: Full[\T\] -> String, x: T): String = "full"
+any(x: Any): String = "" || count(x) || " " || over(x)
+any2(x: Any, y: Any): String = "" || count(x, y) || " " || over(x, y)
+gen[\S\](x: S): String = "" || count(x) || " " || over(x)
+
+run(): () = do
+    s: String = "s"
+    i: ZZ32 = 1
+    println("1 " || held(Here, (i, s)) || "; " || held(There, (i, s)) || "; " || held(Here, i) || "; " || held(There, (i, i, i)))
+    println("2 " || any((i, s)) || "; " || any(Circle) || "; " || any((i, i, i)) || "; " || any(((s, s), i)))
+    println("3 " || gen((i, s)) || "; " || gen(Circle) || "; " || gen((i, i, i)) || "; " || gen(((s, s), i)))
+    println("4 " || any2(i, s) || "; " || any2((s, s), i) || "; " || any2((s, i), i))
+    full: Any = fn (x: Full[\Circle\]): String => "f"
+    crate: Any = fn (x: Crate[\Circle\]): String => "c"
+    shape: Any = fn (x: Crate[\Shape\]): String => "h"
+    obj: Any = fn (x: Object): String => "o"
+    for a <- seq(<|full, crate, shape, obj|>) do
+      b = arrow(a, Circle) || " " || arrow(a, 1)
+      println("5 " || b)
+    end
+    println("DONE")
+  end
+
+end

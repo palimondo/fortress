@@ -1,0 +1,14 @@
+(* A functional method of a type with a boolean static parameter as a value: the checker does not infer one. *)
+component FvBool
+export Executable
+
+object Flags[\bool p\]
+  told(self): String = "told"
+end
+
+run(): () = do
+    f: Flags[\true\] -> String = told
+    println(f(Flags[\true\]))
+  end
+
+end

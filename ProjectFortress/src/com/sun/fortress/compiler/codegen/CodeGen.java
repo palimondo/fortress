@@ -1110,6 +1110,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /* The names and descriptors of the dispatch methods that the class or interface being written has by its plan. */
     private final Set<String> dispatchSlots = new HashSet<String>();
 
+    /* The slots there, by their names at their instances (Entry.nameAtInstance), that their declaration leaves to another (ClassPlan.Entry.leaves). */
+    private final Set<String> leftSlots = new HashSet<String>();
+
     /** Whether the class or interface being written has a dispatch method of that name and descriptor by its plan. */
     public boolean dispatchesAt(String name, String desc) {
         return dispatchSlots.contains(name + desc);
@@ -1148,7 +1151,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Map<IdOrOpOrAnonymousName, Set<Functional>> out = new HashMap<IdOrOpOrAnonymousName, Set<Functional>>();
         Map<String, IdOrOpOrAnonymousName> names = new HashMap<String, IdOrOpOrAnonymousName>();
         dispatchSlots.clear();
+        leftSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
+            if (e.leaves()) leftSlots.add(e.asked.generic() ? e.name : e.key());
             if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
             dispatchSlots.add(e.key());
             if (e.apart()) continue;
@@ -2762,7 +2767,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         Entry finder = Entry.of(d, Entry.Place.METHOD, null);
         boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(finder.nameAtInstance());
-        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name), overloaded);  //closure table uses the unmangled method name
+        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name),  //closure table uses the unmangled method name
+                                               overloaded && !typeLevelOverloadedNamesAndSigs.isLeft(finder.nameAtInstance()));
         /* A dispatch of the object asks the table itself; a trait's finder answers for the types below it. */
         if (overloaded && !savedInATrait) closureTable(table_name, selfType);
         else generateGenericMethodClosureFinder(NamingCzar.ownName(finder.name, overloaded), table_name,
@@ -7076,14 +7082,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return sig.substring(0, sig.indexOf(')') + 1);
     }
 
+    private boolean isObjectType(Type t) {
+        return t instanceof TraitType && !(typeAnalyzer.typeCons(((TraitType) t).getName()).ast() instanceof TraitDecl);
+    }
+
     /* The trait that an assumption names, or null where it names no trait.  Refused where it names a static parameter, whose trait the instance alone tells. */
     private TraitType assumedTrait(AsIfExpr x) {
         Type t = x.getAnnType();
         if (t instanceof VarType) throw sayWhat(x, "Can't compile a call at a receiver that is assumed to have the type of a static parameter yet");
-        if (!(t instanceof TraitType)) return null;
-        TraitType tt = (TraitType) t;
-        if (!(typeAnalyzer.typeCons(tt.getName()).ast() instanceof TraitDecl)) return null;
-        return tt;
+        return t instanceof TraitType && !isObjectType(t) ? (TraitType) t : null;
     }
 
     /* The methods of the name that a call of t's method, with self at the position selfIndex, can run (Members.running). */
@@ -7369,7 +7376,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (selfIndex != 0)
                 throw sayWhat(x, "Can't compile a type assumption at a functional method whose self is not its first parameter yet");
             TraitType t = assumedTrait((AsIfExpr) args.get(0));
-            if (t == null) return false;
+            if (t == null) {
+                /* An object's method: the call dispatches on the values, and that of an argument assumed at an object's type has this type. */
+                Type self = ((AsIfExpr) args.get(0)).getAnnType();
+                for (Expr a : args)
+                    if (a instanceof AsIfExpr && !isObjectType(((AsIfExpr) a).getAnnType()) &&
+                        isObjectType(self) && methodIsOverloaded((TraitType) self, x.getOriginalName(), selfIndex))
+                        throw sayWhat(x, "Can't compile a type assumption at an argument of an overloaded functional method whose self is assumed to have an object's type yet");
+                return false;
+            }
             String sig = NamingCzar.jvmSignatureFor(arrow.getDomain(), arrow.getRange(), thisApi());
             List<AssumedMethods> answers = methodsGivenBy(x, t, x.getOriginalName(), selfIndex, args.subList(1, args.size()),
                                                           sigParams(Naming.removeNthSigParameter(sig, selfIndex)));
@@ -7478,6 +7493,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> e : topLevelOverloads.entrySet()) {
             if (!e.getKey().stringName().equals(mname)) continue;
             OverloadSet os = OverloadSet.localFactory.make(thisApi(), e.getKey(), typeAnalyzer, e.getValue());
+            os.declareTemplates();
             os.split(true);
             return os;
         }
@@ -9308,6 +9324,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         /* The scope's names, which each of its overload sets takes as it splits. */
         NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();
+
+        if (cg != null) cg.leftSlots.forEach(overloaded_names_and_sigs::leave);
 
         for (Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> entry : overloads.entrySet()) {
                 Set<Functional> fs = entry.getValue();

@@ -1,0 +1,30 @@
+(* What the class of a trait holds of a method that the trait declares, inherits, overloads or overrides, for the question whether a receiver assumed at a static parameter can find its body at the instance. *)
+component AsVarRecv
+export Executable
+
+object Word end
+trait Named
+  greet(): String = "Named"
+  pick(a: Any): String = "Named any"
+  tag(self): String = "Named tag"
+end
+trait Mid extends Named end
+trait Own extends Named
+  greet(): String = "Own"
+  pick(a: Word): String = "Own word"
+  tag(self): String = "Own tag"
+end
+trait Par[\T\] extends Own
+  pick(a: ZZ32): String = "Par zz"
+end
+object Leaf extends Par[\ZZ32\]
+  greet(): String = "Leaf"
+  override pick(a: Any): String = "Leaf any"
+  tag(self): String = "Leaf tag"
+end
+
+run(): () = do
+    println(Leaf.greet())
+  end
+
+end

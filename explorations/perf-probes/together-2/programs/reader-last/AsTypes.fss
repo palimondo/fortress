@@ -1,0 +1,42 @@
+(* A function at an argument that is assumed to have the type of a static parameter, at many types of the parameter, among plain and generic declarations; the value has always a more specific type than the one assumed, where there is one. *)
+component AsTypes
+export Executable
+
+trait Shown excludes { Number, String } end
+object Word extends Shown end
+object Box[\T\](v: T) end
+object Pair[\A, B\](a: A, b: B) end
+who(a: Any): String = "any"
+who(a: Object): String = "object"
+who(a: Shown): String = "shown"
+who(a: Word): String = "word"
+who(a: Number): String = "number"
+who(a: ZZ32): String = "zz"
+who(a: ()): String = "void"
+who(a: ZZ32 -> Any): String = "arrow"
+who[\T\](a: Box[\T\]): String = "box"
+who[\T extends Shown\](a: Box[\T\]): String = "box shown"
+who(a: Box[\Shown\]): String = "box of Shown"
+who[\B\](a: Pair[\Any, B\]): String = "pair Any"
+asAt[\T\](x: T): String = who(x asif T)
+inBox[\T\](x: Box[\T\]): String = who(x asif Box[\T\])
+two(a: Any, b: Any): String = "any any"
+two[\T\](a: T, b: Box[\T\]): String = "T box"
+two[\T extends Shown\](a: T, b: Box[\T\]): String = "shown box"
+half[\T\](x: T, b: Any): String = two(x asif T, b)
+other[\T\](x: Any, b: T): String = two(x, b asif T)
+
+run(): () = do
+    println("1 " || asAt[\Any\](Word) || ", " || asAt[\Object\](Word) || ", " || asAt[\Shown\](Word) || ", " || asAt[\Word\](Word))
+    println("2 " || asAt[\Any\](1) || ", " || asAt[\Number\](z()) || ", " || asAt[\ZZ32\](1) || ", " || asAt[\String\]("s"))
+    println("3 " || asAt[\()\](()) || ", " || asAt[\ZZ32 -> Any\](fn (x: ZZ32): Any => x) || ", " || asAt[\ZZ32 -> ZZ32\](fn (x: ZZ32): ZZ32 => x) || ", " || asAt[\Shown -> ZZ32\](fn (x: Shown): ZZ32 => 1))
+    println("4 " || asAt[\Box[\Word\]\](Box[\Word\](Word)) || ", " || asAt[\Box[\ZZ32\]\](Box[\ZZ32\](1)) || ", " || asAt[\Box[\Shown\]\](Box[\Shown\](Word)) || ", " || asAt[\Any\](Box[\Shown\](Word)))
+    println("5 " || inBox[\Word\](Box[\Word\](Word)) || ", " || inBox[\ZZ32\](Box[\ZZ32\](1)) || ", " || inBox[\Shown\](Box[\Shown\](Word)))
+    println("6 " || asAt[\Pair[\Any, ZZ32\]\](Pair[\Any, ZZ32\](1, 1)) || ", " || asAt[\Pair[\Word, ZZ32\]\](Pair[\Word, ZZ32\](Word, 1)))
+    println("7 " || half[\Any\](Word, Box[\Word\](Word)) || ", " || half[\Shown\](Word, Box[\Word\](Word)) || ", " || half[\Shown\](Word, Box[\Shown\](Word)) || ", " || half[\Word\](Word, Box[\Word\](Word)))
+    println("8 " || other[\Any\](Word, Box[\Word\](Word)) || ", " || other[\Box[\Word\]\](Word, Box[\Word\](Word)) || ", " || other[\Box[\Shown\]\](Word, Box[\Shown\](Word)) || ", " || other[\Box[\ZZ32\]\](1, Box[\ZZ32\](1)))
+    println("DONE")
+  end
+
+z(): Number = 1
+end

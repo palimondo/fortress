@@ -1,0 +1,27 @@
+(* Two overloads each under a clause of its own, one more specific than the other only under both, or only under the less specific one's. *)
+component CpBoth
+export Executable
+
+trait Shape end
+trait Round extends Shape end
+object Ring extends Round end
+object Sq extends Shape end
+object Plain end
+
+object Bag[\V, W\](v: V, w: W)
+  kind(a: Any): String = "any"
+  kind(a: V): String where { V extends W } = "V"
+  kind(a: W): String where { W extends Shape } = "W"
+end
+bag[\V, W\](b: Bag[\V, W\], s: Any): String = b.kind(s)
+
+run(): () = do
+    println("1 " || bag(Bag[\Ring, Round\](Ring, Ring), Ring) || " due V")
+    println("2 " || bag(Bag[\Ring, Shape\](Ring, Ring), Sq) || " due W")
+    println("3 " || bag(Bag[\Plain, Shape\](Plain, Ring), Ring) || " due W")
+    println("4 " || bag(Bag[\Plain, Shape\](Plain, Ring), Plain) || " due any")
+    println("5 " || bag(Bag[\Plain, Any\](Plain, Ring), Plain) || " due V")
+    println("6 " || bag(Bag[\Plain, Any\](Plain, Ring), Ring) || " due any")
+  end
+
+end

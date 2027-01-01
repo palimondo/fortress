@@ -1,0 +1,19 @@
+(* One generic declaration beside a plain one, with a type assumption. *)
+component AsGenC
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Box[\T\](v: T) end
+who(a: Any): String = "any"
+who[\T\](a: Box[\T\]): String = "box"
+at1[\T\](x: T): String = who(x asif T)
+
+run(): () = do
+    println("1 " || at1[\Box[\ZZ32\]\](Box[\ZZ32\](1)))
+    println("2 " || at1[\Any\](Box[\Word\](Word)))
+
+    println("DONE")
+  end
+
+end

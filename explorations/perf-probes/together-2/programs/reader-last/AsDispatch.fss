@@ -1,0 +1,57 @@
+(* Dispatch on types that have Any, (), tuples and arrows among their static arguments beside an open one, nested, in objects and in traits, in functions, methods, typecase, varargs and with several open parameters. *)
+component AsDispatch
+export Executable
+
+trait Shown end
+object Word extends Shown end
+trait Cell[\A, B\] end
+object Pair[\A, B\](a: A, b: B) extends Cell[\A, B\] end
+object Box[\T\](v: T) end
+one[\B\](p: Cell[\Any, B\]): String = "cell Any"
+one[\B\](p: Cell[\(), B\]): String = "cell void"
+one[\B\](p: Cell[\(Any, B), B\]): String = "cell (Any, B)"
+one[\B\](p: Cell[\Any -> ZZ32, B\]): String = "cell Any->ZZ32"
+one[\B\](p: Cell[\ZZ32 -> (), B\]): String = "cell ZZ32->()"
+one[\B\](p: Cell[\Box[\Any\], B\]): String = "cell box Any"
+one[\B\](p: Cell[\Box[\(Any, Any)\], B\]): String = "cell box (Any, Any)"
+one(p: Any): String = "any"
+same[\B\](p: Cell[\(B, B), B\]): String = "same"
+same(p: Any): String = "any"
+many[\B\](p: Cell[\Any, B\]...): String = "many " || |p|
+many(p: Any): String = "any"
+object M
+  m[\B\](p: Pair[\Any, B\]): String = "m Any"
+  m[\B\](p: Pair[\(), B\]): String = "m void"
+  m(p: Any): String = "m any"
+  f[\B\](self, p: Pair[\Any, B\]): String = "f Any"
+  f[\B\](self, p: Pair[\(Any, Any), B\]): String = "f tuple"
+  f(self, p: Any): String = "f any"
+end
+gen[\A, B\](p: Cell[\A, B\]): String = one(p) || ", " || same(p) || ", " || M.m(p) || ", " || f(M, p) || ", " || what(p)
+what(x: Any): String = typecase x of
+    p: Cell[\Any, ZZ32\] => "t Any"
+    p: Cell[\(), ZZ32\] => "t void"
+    p: Cell[\(ZZ32, ZZ32), ZZ32\] => "t pair"
+    p: Cell[\Any -> ZZ32, ZZ32\] => "t arrow"
+    else => "t else"
+  end
+
+run(): () = do
+    z: ZZ32 = 1
+    println("1 " || gen(Pair[\Any, ZZ32\](Word, z)))
+    println("2 " || gen(Pair[\Word, ZZ32\](Word, z)))
+    println("3 " || gen(Pair[\(), ZZ32\]((), z)))
+    println("4 " || gen(Pair[\(Any, ZZ32), ZZ32\]((z, z), z)))
+    println("5 " || gen(Pair[\(ZZ32, ZZ32), ZZ32\]((z, z), z)))
+    println("6 " || gen(Pair[\(ZZ32, Word), Any\]((z, Word), z)))
+    println("7 " || gen(Pair[\Any -> ZZ32, ZZ32\](fn (x: Any): ZZ32 => 1, z)))
+    println("8 " || gen(Pair[\ZZ32 -> (), ZZ32\](fn (x: ZZ32): () => (), z)))
+    println("9 " || gen(Pair[\Box[\Any\], ZZ32\](Box[\Any\](z), z)))
+    println("10 " || gen(Pair[\Box[\(Any, Any)\], ZZ32\](Box[\(Any, Any)\]((z, z)), z)))
+    println("11 " || gen(Pair[\Box[\(ZZ32, Any)\], ZZ32\](Box[\(ZZ32, Any)\]((z, z)), z)))
+    println("12 " || gen(Pair[\(Any, Any), ZZ32\]((z, z), z)))
+    println("13 " || many(Pair[\Any, ZZ32\](z, z), Pair[\Any, ZZ32\](z, z)) || ", " || many(Pair[\Any, ZZ32\](z, z)) || ", " || many(Pair[\Word, ZZ32\](Word, z)))
+    println("DONE")
+  end
+
+end
