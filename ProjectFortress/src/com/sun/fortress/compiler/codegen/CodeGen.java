@@ -1141,10 +1141,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /**
      * The declarations among which the dispatch methods of the current trait or object choose, by
-     * name, from the choices of its plan.
+     * name, from the choices of its plan.  An operator's declaration with a varargs parameter and
+     * its infix one are multifix and infix, and choose together, as the plan has them.
      */
     private Map<IdOrOpOrAnonymousName, Set<Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
         Map<IdOrOpOrAnonymousName, Set<Functional>> out = new HashMap<IdOrOpOrAnonymousName, Set<Functional>>();
+        Map<String, IdOrOpOrAnonymousName> names = new HashMap<String, IdOrOpOrAnonymousName>();
         dispatchSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
             if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
@@ -1152,7 +1154,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (e.apart()) continue;
             for (ClassPlan.Member m : e.among()) {
                 Functional f = atInstance(m);
-                IdOrOpOrAnonymousName name = m.instance.replaceIn(m.functional.name());
+                IdOrOpOrAnonymousName written = m.instance.replaceIn(m.functional.name());
+                IdOrOpOrAnonymousName name = names.computeIfAbsent(NodeUtil.nameString(written), n -> written);
                 Set<Functional> named = out.get(name);
                 if (named == null) out.put(name, named = new HashSet<Functional>());
                 named.add(f);
