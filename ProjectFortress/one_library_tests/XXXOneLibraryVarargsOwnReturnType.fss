@@ -1,0 +1,23 @@
+(* An own method with a varargs parameter after one of type Any takes the place of an inherited method of one parameter of type Any, so what it returns must be of the other's return type (advanced/overloading.tex, section "Subtype Rule"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryVarargsOwnReturnType
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+
+trait T
+  after(x: Any): Circle = Circle
+  alone(x: Any): Circle = Circle
+  narrower(x: Any): Shape = Square
+end
+
+object O extends T
+  after(x: Any, ys: ZZ32...): Shape = Square
+  alone(xs: Any...): Shape = Square
+  narrower(x: Any, ys: ZZ32...): Circle = Circle
+end
+
+run(): () = ()
+
+end

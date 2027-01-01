@@ -1,0 +1,21 @@
+(* A dotted method that takes pairs, one for each argument, takes a call of one pair, and so does an own method of one parameter of type Any. The own one has the lower receiver and the inherited one the lower parameter type, so neither is more specific at one pair (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). At every other number of pairs an own method takes the call. *)
+component XXXOneLibraryVarargsPairBesideOwnAny
+export Executable
+
+trait T
+  plain(ps: (Any, String)...): ZZ32 = |ps|
+  generic(ps: (Any, String)...): ZZ32 = |ps|
+end
+
+object O extends T
+  plain(): ZZ32 = 0
+  plain(x: Any): ZZ32 = 1
+  plain(p: (Any, String), q: (Any, String), rs: (Any, String)...): ZZ32 = |rs|
+  generic(): ZZ32 = 0
+  generic[\X\](x: X): ZZ32 = 1
+  generic(p: (Any, String), q: (Any, String), rs: (Any, String)...): ZZ32 = |rs|
+end
+
+run(): () = ()
+
+end
