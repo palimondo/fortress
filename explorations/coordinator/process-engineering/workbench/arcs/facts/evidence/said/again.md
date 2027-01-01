@@ -1,0 +1,2 @@
+Two things come first: both texts leave out the curator's order of 24 November that the landing and the clarity workflow become one process, and the report's first remedy rests on a program that let through only 2 of 8 known losses and on a check that stops no launch today.
+The other passages that the report names say what it claims, and the counts I took again are right; everything else is in `/home/user/fortress/tmp/arcs/facts/again/page.md`.
