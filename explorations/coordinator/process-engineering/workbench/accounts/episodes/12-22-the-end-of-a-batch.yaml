@@ -1,0 +1,156 @@
+episode: >-
+  The end of a climb batch, from the merge to the landing, took 168 minutes:
+  why its stages stood in a row, timed and studied back to August before
+  anything was changed, and what may run side by side
+when: 2026-12-22 to 2026-12-23
+matter: >-
+  When the last change of a climb batch is done, the end of the batch begins.
+  The gather merges the changes and writes the record: known defects, facts, a
+  report. The gate is the one full test run on the merged code. The landing
+  checks microGPT and pushes. In climb batch 42d this took 168 minutes. The
+  curator had believed that the gather only merges, and asked why it takes 54
+  minutes. Later that night the question was whether the independent parts of
+  the whole end could run side by side.
+course: >-
+  A copy of the coordinator timed the gather from the agent's transcript, by
+  what the agent was busy with or waited for, and held each job against its
+  brief. The merges had taken seconds. Of 53 minutes, 22 went into the record,
+  13 into waiting for 52 demo programs that ran one at a time, and 11 into a
+  build and tests that the gate repeats right after. Nearly all of it stood in
+  the brief. Within the hour the repeated tests were gone and the demos ran two
+  at a time.
+
+  The curator then proposed to write the record beside the gate, which never
+  reads it. The coordinator passed on a worry that this might turn up a fix of
+  the code, so that tests would have to run again. The curator held that it
+  never happens. The last four runs bore that out, and the design lost its rule
+  for repeating tests.
+
+  Meanwhile a worker was already building five other changes for that night's
+  batch, from an analysis of three minutes. The curator asked first for the
+  history of the workflow since August, so that a working system is not broken
+  out of ignorance. The one change that had landed was taken back, and batch 43
+  ran in the old order.
+
+  The study began with the same haste. Six workers were digging before the
+  curator's questions brought out that a study of 3 October had covered much of
+  the ground, and that the skills' files `sources.md` give the origin of each
+  rule.
+
+  The curator also set the bounds. The cost of the slow serial parts is to be
+  spread, but not at the price of integrity, and the one full gate stays. To
+  choose the tests by what a batch changed, which the coordinator had passed on
+  as an unmet wish, was long settled. Tokens count too: an agent that waits
+  longer than five minutes in one go pays for its whole context again.
+
+  The largest of the five changes was to run three programs at a time in the
+  gate's last step, step 7, which compiles and runs some 500 test programs. It
+  was expected to save 20 to 25 minutes. Measured, the step took 52 minutes
+  with one program at a time and 36 with three, since one program alone keeps
+  2.7 of the four processors busy. The time went into starting Java anew for
+  each program. After a question of the curator's, one Java for all compiles
+  was tried: about 15 minutes, with the same verdicts.
+method: >-
+  The study was to bring constraints and no redesign. For each one a worker
+  gave the event or decision that had put it there, whether that reason still
+  held, and how one would see that it was broken. The work was cut by subject,
+  and one writer made one report of all. The writer checked at its source each
+  claim on which something rests and that only one worker made. Five claims
+  fell.
+found: >-
+  Why the stages stood in a row: the coordinator had written the script so in
+  September. One place only has a written reason. The two large test suites,
+  `testFast` and `testSystem`, empty the same folder.
+
+  Why the end grew: nobody priced a check again after its first day. Step 7
+  began in November with 8 minutes, in two queues side by side. On 19 December
+  a commit moved 107 programs into one queue, which undid the split, and nobody
+  noticed.
+
+  What must hold in any order: nobody changes the code from the gate's start to
+  the push. In the main copy of the repository one agent at a time commits. A
+  folder with compiled results has one user at a time. All programs together
+  have 13.35 GB of memory. Each long step can be cut and has to go on from
+  where it was.
+
+  Three dangers were hidden. An agent that a stop has cut takes every
+  unfinished change in the main copy for its own. Two programs that read the
+  same faulty test file at once can delete each other's error message, so
+  `testSystem` and step 7 may not overlap. And the list of programs of step 7
+  must not change while the step runs.
+
+  Two holes could let a wrong result pass as green. After a repair of the
+  compiler, step 7 used the library that the old compiler had made, unless an
+  agent cleared it away. And if the step stopped among the batch's own new
+  programs, nothing turned red.
+
+  How much there was to win: the order alone had cost 67 to 112 minutes in each
+  of the last five runs, about a tenth of the working time. Three quarters went
+  to the changes themselves.
+outcome: >-
+  On the evening of 23 December the rebuilt workflow was on `main`. The record,
+  the review of the merged change, the count of the type checker's errors and
+  the compiled check of microGPT now stand beside the gate's other steps. A
+  program of the batch that never ran is red.
+
+  In batch 43 a planned drop of one in the number of tests had turned the gate
+  red. The judge had shown that nothing was wrong, but had no ruling for it,
+  and a second gate of 56 minutes followed. Now the judge may clear such a
+  line, and a repair of test files repeats only these and the tests that import
+  them.
+
+  The curator refused two safeguards. One was to clear the compiler's memory
+  between programs in the one Java: if one compile changes the next, that is a
+  bug to be repaired. The other was to empty the folder of the old library at
+  every gate: incremental builds have to be right by design. So the gate works
+  with the incremental build, and a build from nothing beside it serves only as
+  a comparison.
+open: >-
+  No whole gate had yet run in the new order. The estimate was 105 minutes for
+  the end of a batch in place of 168. In a rehearsal for batch 44 step 7 took
+  16 minutes with one Java, but this was not yet on `main`. The study had not
+  looked at what a worker's minutes go to.
+from:
+  matter: 7595e95e-eeb3.3,7 8ab0b1c3-9b55.1 277a6b65-1afa.1
+  course: >-
+    6b18bbdc-afa0.10,12,13 93eba078-5ed9.2 f6a647ee-d846.2 277a6b65-1afa.3,4,6
+    85e178cf-9b58.1 0accc5e4-dfc2.1,2,3,4 f1dcfd43-a1c0.2,3,4 c787ed5c-5b78.1,2
+    03a3d6dd-9d20.2,3,4,14 be945a75-c0e8.1 a85e7fe0-e6a0.1,2,4
+    58d7b920-483e.1,2 2342bbc1-ca30.1 d0576c9e-6866.1,2,3 8687bc2f-0712.1,2
+    9e048745-a9d7.1,2 c8c13516-1d28.1,2,3,4 fb4dcde9-99e2.1,3
+    0ec2bc7b-1190.1,2,3,6 5fec3b43-705d.1 f1dcef13-f479.2,3
+  method: 03a3d6dd-9d20.5,6,7,8,9,10,11,12 c16a509e-b84e.5 de81c7a4-1f88.3,4
+  found: 092bce6f-da9f.2 92618e77-c3a8.6,9 34959afd-de68.2,3,4 28ca543c-e9a5.4
+  outcome: >-
+    3ef51275-4631.2,3 8cad7ffe-593d.2,3,4,7 95bddde2-18ce.2 b8a3c443-e839.11
+    fbee70bd-2f80.8,9 a07ed4a6-bab7.3,7,8 6c56cab5-65fe.4 7f14e1c9-ca40.1,4
+    7219ffe8-1381.2,3 e4e3cfb4-2c22.1
+  open: 3ef51275-4631.2 8e463bed-fff7.3
+commits: >-
+  d63af182e9 no test of a change again in the gather, 52caefb6c8 the demos two
+  at a time, 80d2a9b806 the quick change that landed (`testFast` starts its
+  longest part first), 2268fffcaa taken back, 2ba739112a the study's report,
+  737254cad0 the record beside the gate, 0324c437ac the judge may clear a line,
+  be47d4cddf what runs again after a repair, 0e03d53a9b the build from nothing
+  compared, 4d3242c945 the rebuilt workflow on main, aff641eef5 the rehearsal
+workers: >-
+  a4a92e2b7b94ecc20 the copy that timed the gather, afdf2a37a3da85b7d its
+  remedies, a12f09b3f71b3d741 the copy that looked at the whole end,
+  a2832d286f35990a5 the quick changes and what they rest on, a44386bfc8cf4e9a4
+  the curator's words, a3c7168ff77933c94 the gate, a6f8aca5b9d5d2a57 the stages
+  around it, a21d9a11d611e0d55 the failures, a85510088f4b19510 the times,
+  a9b714a3423dad4e9 builds and caches, afcc55de468e71d1d the one report
+docs:
+  "reviews/workflow-redesign-2026-12-23/REPORT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/00-start/brief-common.md,
+  reviews/workflow-redesign-2026-12-23/evidence/00-start/\
+  tail-of-climb-batch-42d.md,
+  reviews/workflow-redesign-2026-12-23/evidence/06-first-changes-held.md,
+  reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md,
+  reviews/batch-43-review.md,
+  reviews/workflow-redesign-2026-12-23/evidence/09-queues/RESULT.md,
+  coordinator/evidence/climb-batch-44-rehearsal.md"
+phases: 98
+kind: >-
+  climb batch, studies of the past work, practice that nobody decided, waste of
+  tokens or time

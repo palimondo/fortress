@@ -1,0 +1,132 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-22-role-texts-cut",
+   "topic": "the instructions that each role of the batch workflow gets, the gate's judge among them: where they stand, what they say, and what the curator and the coordinator settled about them",
+   "from": "2026-12-22",
+   "to": "2026-12-24",
+   "phases": [
+    97,
+    98,
+    99,
+    100
+   ],
+   "files": [
+    "12-23-role-texts-cut",
+    "12-23-gate-judge-no-fault"
+   ],
+   "why": "In one message of 23 December you allowed the judge to use common sense, called its rules lawyerly and asked again for all instructions in files; the coordinator then had all of them cut in that spirit, and the judge's new text and the rules that had dropped out came to you on one page."
+  },
+  {
+   "name": "12-22-the-end-of-a-batch",
+   "topic": "what happens in a climb batch after its last change is done, from the merge to the landing: how long the stages take, why they stand in their order, and the study of the workflow's history",
+   "from": "2026-12-22",
+   "to": "2026-12-23",
+   "phases": [
+    98
+   ],
+   "files": [
+    "12-22-gather-54-minutes",
+    "12-23-batch-workflow-study"
+   ],
+   "why": "You asked on the evening of 22 December why the gather takes 54 minutes, and in the night you took up that answer, that it ran the same tests as the gate, to ask whether the parts at the end could run side by side; out of this came the study."
+  },
+  {
+   "name": "12-22-waits-past-the-cache",
+   "topic": "how the agents of a climb batch wait for long test runs, and what these waits cost in tokens",
+   "from": "2026-12-22",
+   "to": "2026-12-24",
+   "phases": [
+    97,
+    98,
+    99,
+    100
+   ],
+   "files": [
+    "12-22-waits-past-the-cache"
+   ],
+   "why": "It came up in the same answer of 22 December as the whole suites, but then went its own way for two days, over a count of all batch runs to a script for waiting, and the two together would not fit into one short account."
+  },
+  {
+   "name": "12-22-whole-suites-in-rungs",
+   "topic": "which tests the workers, skeptics and probes run by themselves in and beside a climb batch, and how they share the four processors with it",
+   "from": "2026-12-22",
+   "to": "2026-12-23",
+   "phases": [
+    97,
+    98,
+    100
+   ],
+   "files": [
+    "12-22-whole-suites-in-rungs",
+    "12-23-nice-between-workers"
+   ],
+   "why": "In the night to 23 December you asked why the removal of one article took so long, and the coordinator's answer named both a whole suite run by a worker and an overloaded machine; the look at that load, minutes later, showed that `nice` does nothing between two workers."
+  },
+  {
+   "name": "12-23-batch-workflow-rebuilt",
+   "topic": "the new form of the batch workflow, decided point by point on the afternoon of 23 December, its building and trials, and the first run with it",
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "phases": [
+    98,
+    99,
+    100
+   ],
+   "files": [
+    "12-23-batch-workflow-rebuilt"
+   ],
+   "why": "It builds on the study of the night before, but it is a talk of its own, held twelve hours later about what to change and how to try it, and each of the two fills an account."
+  },
+  {
+   "name": "12-23-finished-patches",
+   "topic": "rungs of a climb batch that come with a finished patch from a probe: how long they take, what is left for the worker and the skeptic to do, and what is tried before the launch",
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "phases": [
+    98,
+    99
+   ],
+   "files": [
+    "12-23-finished-patches"
+   ],
+   "why": "It ran between the messages on the new workflow, but it is about how the next batch's changes are prepared and not about the stages of the workflow, and it began with a question of yours about earlier runs that got a measurement of its own."
+  },
+  {
+   "name": "12-25-record-landing-cost",
+   "topic": "the record landing, the workflow that updates the project's record after a climb batch: its purpose, its time and tokens by phase, and what each phase is good for",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "phases": [
+    105
+   ],
+   "files": [
+    "12-25-record-landing-cost"
+   ]
+  },
+  {
+   "name": "12-25-safety-stop-of-readers",
+   "topic": "the readers of the project's own talk whose answers an automatic safety check ended, and what the curator and the coordinator did about it",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "phases": [
+    105
+   ],
+   "files": [
+    "12-25-safety-stop-of-readers"
+   ]
+  }
+ ],
+ "beside": [
+  "12-24-gate-after-a-repair goes on from the judge in 12-22-role-texts-cut and from the rule on repeated tests in 12-23-batch-workflow-rebuilt: on 24 December the second run of climb batch 44 stopped at the one repair that the script allowed.",
+  "12-23-gate-last-step was talked through on the same day as 12-23-batch-workflow-rebuilt, and its patches were in the rehearsal of 12-23-finished-patches; it also takes one of its findings, on how that step came about, from the study in 12-22-the-end-of-a-batch.",
+  "12-23-index-scattered-reports began with the seven index lines that the study in 12-22-the-end-of-a-batch had brought.",
+  "12-23-launch-without-go tells of the launch of climb batch 43 in the same night as the study in 12-22-the-end-of-a-batch; the remark that was taken for a go was about a passage on the workflow.",
+  "12-19-coordinator-copies-itself shares the afternoon of 22 December with 12-22-whole-suites-in-rungs and 12-22-waits-past-the-cache.",
+  "12-25-finished-patches-searched measures climb batch 46 against what 12-23-finished-patches settled on the worker's task.",
+  "12-30-prompt-above-the-skill comes back a week later to the texts of 12-22-role-texts-cut, and asks how the prompts of a batch stand to the workers' skill.",
+  "12-25-question-walkthrough grew out of 12-25-record-landing-cost: the report's figure on the growth of FACTS led you within minutes to ask whether a consolidation was due, and the same message that refused the cuts made that the new focus.",
+  "12-01-landing-workflow-corrected tells of an earlier review of the same workflow that 12-25-record-landing-cost examines."
+ ]
+}

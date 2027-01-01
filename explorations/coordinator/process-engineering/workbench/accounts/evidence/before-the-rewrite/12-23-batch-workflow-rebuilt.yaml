@@ -1,0 +1,121 @@
+episode: >-
+  Batch workflow rebuilt in one day: the record written beside the gate, small
+  jobs beside the test suites, a repair that repeats only what it can change;
+  each layer of trials found new faults
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  The workflow that lands a climb batch is one script that sends agents out:
+  workers and skeptics for each change, then the merge, the writing of the
+  record (facts, known defects, plans), the gate as the one full test run, the
+  review, and the landing, which pushes everything to `main`. A study had just
+  named its constraints. The curator wanted it improved before the next launch.
+wrong: >-
+  After the last change was done a batch still took 168 minutes, 105 of them
+  the gate. The record was written before the gate although no test reads it.
+  After a repair of one test file a whole suite and the longest step of the
+  gate ran again, 55 minutes. The instructions of all agents stood inside the
+  script, which had 289K characters, and could not be corrected while it ran.
+  The last step of the gate runs a batch's own new programs at its end. If that
+  step stopped before it had run them all, the rest were noted as missing, and
+  the gate was green all the same.
+method: >-
+  1. Decide in talk, point by point. The coordinator told for each what happens
+  today and how it came about, the ways with gain and loss, and its own choice.
+  Three of its proposals fell because the curator asked what they were for. To
+  declare up front which tests a batch takes away: the reason stands in the
+  reports anyway. A log of load and memory: its one question, whether four
+  workers fit, was answered. To empty the folder with the compiled library at
+  every gate: that hides a cache which cannot be trusted. In its place stands
+  the decision that an incremental build has to be right by design. The gate
+  runs on it, and beside the gate the library is built once from nothing and
+  compared byte for byte. 2. One worker did all the rebuilding, on one branch,
+  with a commit for each step and a check for each commit. First the agents'
+  texts moved into files word for word, and a script showed that all 1,011
+  messages that the workflow can send had stayed the same. Only then did
+  anything change. 3. The gate starts as soon as the code is merged. Beside it
+  one agent writes the record, and when that is done another reviews the merged
+  change. This keeps the study's conditions: one of them commits at a time, and
+  each leaves a sign of its own, a file or the title of a commit, by which it
+  knows its own unfinished work after a stop. The few pieces of the record that
+  stand inside the code, such as the number of a ledger row in a test, are
+  written before the gate starts, by the agent that merges. Jobs that need
+  nothing of the suites run beside them, one after another, at the lowest share
+  of the processors: the count of the type checker's errors, the library from
+  nothing, microGPT compiled, the 52 demo programs. A script decides by the
+  changed files what runs again after a repair, and where it is not sure,
+  everything does. And a program of the batch that never ran now turns the gate
+  red. 4. Try it in layers, cheapest first. A script,
+  `explorations/coordinator/tools/workflow-scenarios.js`, plays the workflow
+  through with invented agents that return prepared answers. Then came five
+  small trials with real agents, which only the main session can start, since a
+  worker has no tool to start a workflow. Three agents read their real message
+  and said what they would do. Last, all finished patches of the next batch and
+  all new tools ran on one real tree, the rehearsal. 5. What only a gate can
+  prove, a new order of the groups of `testFast` in the build file, stayed off
+  `main`. The rehearsal took it up among the patches of the next batch but did
+  not run `testFast`, so the gate of that batch was the first to try it.
+worked: >-
+  Each layer found what the one before could not. In the first real trial a
+  resumed run repeated every finished agent, since the script put a new number
+  into its first message, and an agent comes back from the run's journal only
+  if its message is the same. The scenarios had missed it, because the script
+  that plays them through brought finished agents back by another rule than the
+  real tool. Both scripts were mended. The trial also showed that an agent that
+  the stop of a run has cut goes on in its old conversation when the run is
+  resumed, and does not see that a file was corrected meanwhile. In the runs up
+  to 22 December a new agent had begun in its place. So the file for all roles
+  now tells a cut agent to read its files again, and in the next trial one did.
+  The three readers found a fault that would have hit the gate's agent and the
+  record's writer, who work in the same copy of the repository. The script by
+  which agents wait allows one wait in a message, and it refused each wait that
+  began within two seconds of the end of another one in the same copy. So one
+  of the two could have been refused because of the other's wait. In the
+  rehearsal three tools took the machine's old Java, and one of them compiled
+  nothing and reported success. The first real run, in the night to 24
+  December, landed. Its merge took 20 minutes, the gate 64 with the demos, the
+  landing 6. No agent's context was lost to a wait. The library from nothing
+  equalled the incremental one in all 4,061 class files. The run still took
+  five and a half hours where three were planned. A demo ran into its limit of
+  600 seconds, and it took 61 minutes to show that nothing was wrong with it:
+  ten for running it once more, nine for a look by the gate's agent, 42 for a
+  judge who compared the new code with the old. And the count of the type
+  checker's errors needed 756 of its 900 seconds. Both had moved to the lowest
+  share of the processors under limits set for a free machine, though the
+  record of climb batch 43, the one before, had said that the demo needs more
+  than 600 seconds on a busy machine. The review drew the lesson: a step that
+  is moved to a lower share needs its limits looked at in the same change. Both
+  limits then went to 1,800 seconds, since they are there only to stop a
+  program that hangs.
+open: >-
+  The jobs beside the suites, one after another, now took longer than the
+  suites, 63 minutes against 46, and set the length of the gate. In the
+  afternoon of 24 December the demos were set to run up to four at a time. The
+  other jobs still ran one after another. The places that still empty a caches
+  folder were to go one by one. Where the workers' part goes, three hours of
+  that first run, had not been studied.
+from:
+  matter: feb8cc62-6c4e.1
+  wrong: 277a6b65-1afa.1 3ef51275-4631.3 a2b63c5f-f15d.1 b8a3c443-e839.10
+  method: >-
+    95bddde2-18ce.1 f2228c72-4b6c.17 b8a3c443-e839.16,17 6c56cab5-65fe.4
+    7f14e1c9-ca40.1,4 7219ffe8-1381.2,3 0accc5e4-dfc2.3,4 8cad7ffe-593d.2
+    ef7d678b-1d7f.3,4,5 de49d567-948d.1 e4e3cfb4-2c22.2
+  worked: >-
+    74518302-4f69.2,3 988458d6-513f.1 48094df5-d134.3,4,5 8e463bed-fff7.3
+    2db0ebc9-a767.1,3
+commits: >-
+  b85d964e26 the texts moved word for word, 737254cad0 the record beside the
+  gate, be47d4cddf what runs again after a repair, 7306e0af47 the jobs beside
+  the suites, 0e03d53a9b the build from nothing compared, a66fc09e30 a resume
+  changes no message, 4d3242c945 on main, 3a29988923 the count's limit raised,
+  4f72c3fb33 the demos up to four at a time
+workers: >-
+  ac7a3651bcab55185 the rebuilding, ad8699f4730389a6c a4442802eaee46b48
+  ac7e8b04aff4dba66 the three readers, a68fc94d21907bf9f the rehearsal,
+  a23ef9d9939cb0cb0 the review of the first run
+docs: >-
+  reviews/workflow-redesign-2026-12-23/REPORT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md,
+  coordinator/evidence/climb-batch-44-rehearsal.md, reviews/batch-44-review.md
+phases: 98
+kind: climb batch, new way of working, waste of tokens or time

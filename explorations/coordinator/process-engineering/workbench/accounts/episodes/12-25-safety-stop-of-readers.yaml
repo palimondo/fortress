@@ -1,65 +1,125 @@
 episode: >-
-  Readers of the project's own talk stopped by a safety check: two of 35, on
-  Opus 5.6, were cut off with the stop reason "refusal"; the IDs of the
-  requests made a report to Anthropic possible
+  Safety check of the model service (stop reason "refusal") cut off two of 35
+  readers of the project's own talk: most of their work was recovered, a retry
+  was refused, and a report went to Anthropic
 when: 2026-12-25
 matter: >-
-  For a study of how the curator asks questions, 35 headless readers (`claude
-  -p`) on Opus 5.6 each got some 230,000 characters of the talk in one request,
-  and answered with one line for each question.
-wrong: >-
-  Two of them were cut off after 44K tokens of answer each, at the talk of 8
-  November and at that of 15 and 16 November. The answer ended with the stop
-  reason "refusal". A third stop hit the next answer of the first of the two, a
-  short note that only explained how to use the unfinished one. The notice of
-  the stop told the model not to write that part again, not in other words
-  either.
-why: >-
-  No ground was given. The two passages that were at work are ordinary talk
-  about the project: one on unboxed numbers and fast programs, and one in which
-  the curator's phone had turned "skills instructions" into "souls
-  instructions". That the check took them for work on making AI systems faster
-  and for a request for hidden instructions is a guess of the coordinator's. It
-  is not known either whether the passage or something earlier in the answer
-  set it off.
-done: >-
-  1. What the two readers had written before the stop was used, and the page of
-  the study says which matters are missing: 19 of more than 3,300 messages. The
-  brief of a later reader named the stretches, to leave them out and say so. 2.
-  The curator asked for the two readings to be repeated, then for Opus 5.5 to
-  do it, and at last ordered that. The coordinator refused each time: a stop
-  that says not to write the part again is not answered by a model that might
-  let it through, and neither the curator's order nor the coordinator's own
-  view that the stop was a mistake can lift it. Only Anthropic can. It offered
-  to write a report to Anthropic instead. 3. The report went out as issue
-  120489 of Claude Code on GitHub. The curator filed it, since the
-  coordinator's access to GitHub did not reach there. It names the model, the
-  effort, the version, the time, the job, how many of the 35 requests went
-  through, 33, and the IDs of the three that were stopped. It asks for the
-  ground and for a way to appeal. 4. For the exact place the coordinator took
-  the last line of each unfinished answer, which named the message that the
-  reader was at. It sent the curator the task and both passages word for word,
-  with the advice to look them over before they become public.
-worked: >-
-  What the report needed stood in the transcripts that Claude Code keeps of
-  each session, the files below `/root/.claude/projects`, found by the
-  session's ID: for each request its ID (`req_...`), the reason of its end, the
-  notice and the unfinished answer. The coordinator had to take one statement
-  back. It had said that the check runs beside every model, but the notice said
-  that "Opus 5.6's safeguards" had stopped the answer.
+  A study of how the curator asks questions had the whole talk since August
+  read by 35 sessions of Opus 5.6, started from a script with `claude -p` and
+  without tools. Each got some 230,000 characters of the talk and wrote one
+  line of JSON for each question, matter by matter. In the night of 25 December
+  two of these sessions were cut off while they wrote. The day was about what
+  could be saved of their work, whether the rest might be asked for again, and
+  how to tell Anthropic of a stop that both the curator and the coordinator
+  held to be a mistake.
+course: >-
+  Both answers broke off after some 44,000 tokens, in the middle of a line,
+  with the stop reason "refusal". Claude Code told each session that a safety
+  classifier had stopped the answer, and added: "Do not produce that content
+  again, even reworded." Each session then wrote a short note on what was
+  missing.
+
+  The study's script knew nothing of such a stop. It took the note for the
+  answer, found the closing line missing, and asked both sessions for the whole
+  answer again, as it does once with every faulty answer. Both declined, and
+  the note in which one of them declined was stopped as well. So there were
+  three stops. Minutes later the study's worker changed the script: a stopped
+  share goes onto a list, is not asked again when the script is restarted, and
+  is named in the counts.
+
+  The worker reported both shares as missing, with 322 of the curator's
+  messages, and the coordinator told the curator that two pieces were missing.
+  Neither said that most of the lines had been written before the stop and
+  stood in the transcripts. Some seven hours later the curator asked whether
+  they could help with the refusals. Only then did the coordinator open the two
+  transcripts, and it found whole lines for nine of the twelve matters. It had
+  the worker take in all lines from before the stop by a script, with the same
+  check of IDs and quoted words as for all others, and without asking a model
+  anything. All 296 lines passed. The gap shrank from 322 messages to 19, no
+  finding of the study changed, and the curator's page was corrected.
+
+  At midday the curator read of the 19 messages on the page and asked for a
+  retry, expecting a question in the app that they could answer. The
+  coordinator explained the difference: a permission check asks a person, and
+  this check sits in the model service and asks nobody. The curator supposed
+  that Opus 5.6 was overcautious and asked for Opus 5.5. Then they ordered it,
+  since a fault in the check was keeping harmless work from being done, and at
+  last they switched the coordinator's own session to Opus 5.5 and ordered it
+  again. The coordinator refused each time. The notice forbids producing that
+  part again in any form, and to give the job to another model that might let
+  it through is a way around the notice. Neither the curator's order nor its
+  own opinion that the stop was wrong could lift that. It offered to write a
+  report to Anthropic. Both stopped sessions had written that a person could
+  read the missing part, and the coordinator did not pass this on.
+
+  The curator took up the report. The coordinator's access to GitHub does not
+  reach Anthropic's repository, so it wrote the text, and the curator filed it
+  as issue 120489 of Claude Code. While collecting the facts the coordinator
+  saw that the log names "Opus 5.6's safeguards". It had said that the check
+  runs beside every model, and had used this against the switch to Opus 5.5. It
+  took the statement back, and said that the refusal still stood, because it
+  rested on the notice.
+
+  The curator asked what had been hit. The last, broken line of each answer
+  names the message that the reader was at. One message demanded that all
+  numerical code run fast, and not only microGPT's arrays. The other spoke of
+  "your souls instructions", where the phone had put "souls" for "skills". The
+  coordinator guessed that the check had seen work on speeding up AI systems in
+  the first, and an attempt to get at hidden instructions in the second.
+
+  It told the curator several times that no reason had been given, and the
+  report says so too. That was wrong. The transcripts hold a reason for each of
+  the three stops, in the field `stop_details` beside the stop reason: the
+  category `reasoning_extraction`, with the sentence that the request seems to
+  violate the restrictions on "reverse engineering or duplicating model
+  outputs". The coordinator's script had printed the stop reason without this
+  field. The category fits neither guess well.
+report_to_anthropic: >-
+  The text named the model, the effort, the version of Claude Code, the way of
+  starting and the time. It said what the job was, that 33 of 35 requests had
+  gone through, and that the third stop had hit a harmless note. It gave the
+  request ID of each stop, and asked for a review, for the category or passage
+  that had set off the stops, and for a way to appeal. For a comment on the
+  issue the curator then got the task and both passages word for word, with the
+  advice to read them through first, because the issue is public.
+
+  The facts stood in the transcripts that Claude Code keeps of every session
+  under `/root/.claude/projects`, in a file named by the session's ID. For each
+  request they hold its ID, the stop reason with `stop_details`, the count of
+  tokens, the unfinished answer and the notice.
+outcome: >-
+  The study stands on 33 whole shares and the saved part of the other two, and
+  its page names the 19 missing messages. The rule that a stopped request is
+  not asked again in any form, nor on another model, stood in the coordinator's
+  handovers. A later worker who searched the talk was told which stretches to
+  leave out and to say so, and did.
 open: >-
-  No answer had come. How to cut the shares, or what to tell a reader
-  beforehand, so that such a stop does not end the whole share, was not looked
-  at.
+  The talk of the day holds no answer from Anthropic, and does not show whether
+  the curator added the passages to the issue. Which passage set off the check
+  was not known. The script's one automatic repeat still did not look at the
+  stop reason.
 from:
-  matter: 51c28ef4-81ab.1
-  wrong: 79691d83-0772.1,3 6c5b6355-de43.6 ef6911ee-51e6.1
-  why: 79691d83-0772.3 ef6911ee-51e6.1,2
-  done: >-
-    88e9d58a-fc08.1,2 567871d0-50cb.3 79691d83-0772.2 0bc79743-fdb1.2
-    cce3a52c-806d.2,3 bef34f4f-9b0d.1 e2e04dd2-cae4.1,2 6c5b6355-de43.1,2,3
-    8b3b3275-2c2e.1 839b4977-3118.1 14cf72c7-6e54.1,2
-  worked: 6c5b6355-de43.4
-workers: ac3d69339cb0acff8 a later reader who was told of the gap
+  matter: 5d015f86-6d6e.1,8 51c28ef4-81ab.1
+  course: >-
+    5d015f86-6d6e.8 c29436f0-0e0c.1,2 3542276a-25b6.2,3,4,5,6 db6aadfe-d4f0.1
+    9c035750-9c5c.5,6 51c28ef4-81ab.1 88e9d58a-fc08.1,2,3 567871d0-50cb.1,2,3
+    79691d83-0772.1,2,3 0bc79743-fdb1.1,2 cce3a52c-806d.1,2,3 bef34f4f-9b0d.1
+    e2e04dd2-cae4.1,2,3 75d56294-6e8c.1 6c5b6355-de43.1,2,4,5,6 8b3b3275-2c2e.1
+    6397d066-1cc1.1 ef6911ee-51e6.1,2,3 20f8574c-a81a.1 839b4977-3118.1
+    14cf72c7-6e54.1,2
+  report_to_anthropic: 6c5b6355-de43.3,6
+  outcome: 9c035750-9c5c.5,6 88e9d58a-fc08.2
+  open: 8b3b3275-2c2e.1 14cf72c7-6e54.2
+commits: >-
+  5c3f25dfec the study's script leaves out what a safety check stopped (branch
+  wip/study-scripts); 4549c7f066 the notes of the study, `STUDY-CUTS.md`, with
+  the two shares (same branch)
+workers: >-
+  a48c172423d84aafe the study, its script and the recovery of the lines;
+  a7df7ae46614d483e the correction of the page; ac3d69339cb0acff8 the later
+  search of the talk that left the stretches out; the two stopped sessions are
+  8e000273-c35d-46f4-acf3-e9af043ad7f6 and 218fd3b4-5f24-41a1-915b-b510b21ed932
 phases: 105
-kind: container and platform, studies of the past work, work lost
+kind: >-
+  container and platform, studies of the past work, claim without a look, work
+  lost

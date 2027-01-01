@@ -1,0 +1,95 @@
+episode: >-
+  Finished patches in a batch: rungs with a tested patch for the whole change
+  took a third of the worker's time, a patch for a part saved nothing, and most
+  of the rest went into proving again what the probe had proved
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  A probe is a trial beside the batches that works a change out. For the next
+  climb batch the curator wanted each piece finished and tested there, so that
+  the run only applies it and nobody improvises. But the curator had the
+  impression that earlier runs with such patches had not been short, and asked
+  whether that was so and where the time went.
+method: >-
+  A worker measured all 91 changes, the rungs, since batch 38 from the
+  transcripts of their agents. It sorted them by what the brief had carried, a
+  patch for the whole change, for a part or none, and each minute of the
+  workers by its work: reading, building, own tests, whole suites, reports.
+  That the finished patches do not simply sit with the small changes, it
+  checked inside one batch, where four large changes with a finished patch had
+  taken 11 to 28 minutes, and the two large ones without one 31 and 89.
+why: >-
+  The impression was half right. With a finished patch for the whole change, 12
+  cases, the worker took 27 minutes at the median, without any patch 77. With a
+  patch for a part, 7 cases, it took 121. To apply a patch took about a minute,
+  and none had to be mended for it. What took the time was ordered by the
+  briefs. In batch 41 the code was done after 35 to 53 minutes, and then each
+  worker ran whole suites for another 66 to 109, in which no code changed. In
+  batch 43 one patch was in after a minute, and its worker took 67, 22 of them
+  to compile the library on the old code, only to see one test fail there. In
+  batch 42, where the briefs said that the probe had run this code and it is
+  not to be run again, two large patches took 11 and 15 minutes. The skeptics,
+  who attack each change after its worker, found seven faults in 3 of the 12
+  finished patches. So a tested patch is cleaner than a fresh change and not
+  clean. Worker and skeptic together took 52 minutes at the median with a
+  finished patch and 119 without any. And the rungs are a part of the run only.
+  In batch 43 they were 112 of 296 minutes, which is the most that shorter ones
+  could save.
+done: >-
+  1. The attack on a patch stays in the run. The coordinator had proposed, with
+  the report, to have it before the launch. The curator refused that: the
+  worker sees the test fail, applies the patch and sees it pass, and the
+  skeptic attacks and mends. 2. A rung with a finished patch got a short text
+  of its own, `explorations/coordinator/batch-roles/rung-patch.md`. The one
+  thing that the worker does again is to see the patch's test fail on the old
+  code and pass on the new. If that needs the library compiled on the old code,
+  the worker quotes the probe's failing run instead. Of the rest it runs
+  nothing that the probe ran, only what the rung's section in the batch's
+  record lists as "Checks left". The section also names the patches and the
+  probe's report, and the script refuses one that lacks any of this, before any
+  agent starts. 3. Where pieces can meet, all patches are put on one tree
+  before the launch and tested there together. This is the rehearsal. The
+  coordinator had said that they change different files. The curator did not
+  trust that, and it proved a weak answer: it says that patches can be merged,
+  not that they get along. The rehearsal for batch 44 named the three places
+  where they could meet and wrote a test for each.
+worked: >-
+  The rehearsal found one fault where two pieces met, a counter that one of
+  them resets while the other's compile is under way. No test of either piece
+  had shown it. The first run of batch 44, three such patches, landed whole.
+  Its workers still took 24 to 82 minutes, since these patches change what the
+  compiler remembers, and workers and skeptics found thirteen faults in them.
+  The next run, on 24 December, showed the other side of the short text. One
+  patch changed how a method is called on a value whose type is a type
+  variable, such as `x` in `f[\T\](x: T)`, and took the compiler's old way for
+  such calls out. The new way goes by the bound of the variable. That broke two
+  kinds of valid program that give the variable its bound in a `where` clause:
+  in one the compiler did not know the bound and stopped, and in the other no
+  class has the bound's name, so the compiled program died. The probe had
+  concluded from reading the code that no program needs the old way, and its
+  report said that it had run no whole suite. "Checks left" listed three checks
+  and "nothing else". So the worker chose the tests to run by the case that the
+  patch was made for, and the skeptic did too, and neither looked for the
+  programs that use the changed construct. The review of that batch counted 32
+  test programs with a `where` clause, and to find them and run them takes
+  about two minutes. The two broken ones are among them. The gate found them,
+  and that cost three and a half hours.
+open: >-
+  Whether a patch that changes what the compiler does at a construct has to
+  name the search for the programs that hold it, run or still to run. The
+  review of that run proposed it.
+from:
+  matter: 037815e4-fb1a.1,2 92a84dda-1d83.2,3,4
+  method: badee79a-c6ed.3 e75a6dcd-3ab8.2
+  done: >-
+    e75a6dcd-3ab8.6,8 fb5b4c77-42bb.1,2,3 892e6ddd-6449.2,3,4,6,7,8
+    de49d567-948d.1
+  why: e75a6dcd-3ab8.1,3,4,5
+  worked: 8e463bed-fff7.3
+commits: 3f32f196ab the study, f2b202c4ad the short text for a finished patch
+workers: a3def57cee70a1305 the measurement, a68fc94d21907bf9f the rehearsal
+docs: >-
+  reviews/prebuilt-rungs-2026-12-23/REPORT.md,
+  coordinator/evidence/climb-batch-44-rehearsal.md, reviews/batch-44-review.md,
+  reviews/batch-44b-review.md
+phases: 98
+kind: climb batch, waste of tokens or time

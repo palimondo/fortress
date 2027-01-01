@@ -845,8 +845,9 @@
   2026-12-22:
     what: >-
       On 22 and 23 December the batch workflow was studied and redesigned
-      again. The episodes 12-23-batch-workflow-study and
-      12-23-batch-workflow-rebuilt have this.
+      again. The episodes
+      evidence/before-the-rewrite/12-23-batch-workflow-study and
+      evidence/before-the-rewrite/12-23-batch-workflow-rebuilt have this.
     commits: 05c254085d
     docs: reviews/workflow-redesign-2026-12-23/REPORT.md
   2026-12-25:
@@ -1202,7 +1203,7 @@
   2026-12-25:
     what: >-
       The record landing was studied for what it costs. The episode
-      12-25-record-landing-cost has this.
+      evidence/before-the-rewrite/12-25-record-landing-cost has this.
     docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
 11-02-light-and-full-boots:
   2026-11-16:
@@ -2180,13 +2181,20 @@
       the skeptic. The episode
       evidence/before-the-rewrite/12-25-finished-patches-searched has this.
     commits: 4cf165b7bc e7db51e6c0
-12-23-gate-judge-no-fault:
+12-22-role-texts-cut:
   2026-12-25:
     what: >-
       The declaring of losses that the curator had refused on 23 December came
       back into the batch script as the field expectedCounts.
+
+      The line that every wait shows was used for the first time that is known,
+      at 22:22 UTC in climb batch 46: the coordinator wrote into
+      `tmp/to-the-agents.txt` that a commit in the main tree was its own and
+      had been pushed by mistake. The review of batch 46 said on 26 December
+      that the file can go.
     from: 95bddde2-18ce.1
-    commits: f98d2a3329
+    commits: f98d2a3329, 2109f3d16f
+    docs: reviews/batch-46-review.md
   2026-12-26:
     what: >-
       The field was taken out again, with the curator's words of 23 December as
@@ -2226,16 +2234,6 @@
       The check became a hook, by which a fresh Sonnet reader lists at each
       compaction what no file holds. The episode 12-24-inventory has this.
     commits: 1704ef805f
-12-23-role-texts-cut:
-  2026-12-25:
-    what: >-
-      The line that every wait shows was used for the first time that is known,
-      at 22:22 UTC in climb batch 46: the coordinator wrote into
-      `tmp/to-the-agents.txt` that a commit in the main tree was its own and
-      had been pushed by mistake. The review of batch 46 said on 26 December
-      that the file can go.
-    commits: 2109f3d16f
-    docs: reviews/batch-46-review.md
 12-23-wall-of-text-spiral:
   2026-12-25:
     what: >-

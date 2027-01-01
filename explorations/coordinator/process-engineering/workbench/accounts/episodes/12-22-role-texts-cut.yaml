@@ -1,0 +1,149 @@
+episode: >-
+  Role texts of the batch workflow, the gate's judge among them: moved into
+  files and cut to a third; the judge may now clear a red line, and some twenty
+  conditions lost in the cut were weighed one by one
+when: 2026-12-22 to 2026-12-24
+matter: >-
+  A climb batch is run by a script that starts an agent for each role, such as
+  a worker, a skeptic who attacks the change, and a judge who rules when the
+  gate, the full test run, is red. The instructions of all roles stood inside
+  the script. A run keeps the script of its launch, and after a stop a finished
+  agent is spared only if its message is the same to the letter.
+
+  On 22 December the skeptics of climb batch 42 ran whole test suites, because
+  their text told them to. The curator's rule against it had dropped out at a
+  redesign in October, unnoticed. The coordinator could not change the script
+  during the run, and the curator asked whether the texts had to be inside it.
+course: >-
+  1. For that run the correction went into the workers' skill, which each agent
+  loads at its start, with the sentence that it holds over the script's text.
+  None of the six skeptics that started later ran a whole suite. For the time
+  after, the coordinator proposed files: the script names only the role's file,
+  so a correction reaches every agent that starts later, and the messages stay
+  the same. On 23 December the curator had this built into the new workflow.
+
+  2. That morning the gate of climb batch 43 was red on one line: one test
+  fewer than before. A worker had moved an assertion into another test and
+  deleted its file, as planned. The judge found this out, and still ordered a
+  repair, a test that was owed for another defect. That brought the count back
+  up. The gate ran again for 55 minutes.
+
+  3. The coordinator proposed that the plan declares which tests go away. The
+  curator asked why the judge had not weighed the reason for the lower count.
+  Only then did the coordinator read the ruling and the script. The script let
+  this judge repair, drop a change or stop the batch, but not land.
+
+  4. The curator refused the declared losses, since the reason stands in the
+  reports, where a judge can read it. The judge was to use common sense, and
+  all roles' texts were to go into files. The coordinator had them cut in the
+  same step, since they had grown by a rule or an anecdote at a time.
+
+  5. One worker first moved the texts word for word, and a script showed that
+  all 1,011 messages of the workflow's test cases had stayed the same. Only
+  then did it write each text anew. They went from 175K characters to 56K.
+
+  6. The worker kept a list of 790 old sentences, each with its new place or
+  the reason why it goes. A second worker checked the curator's rules in it at
+  the places named, and found six conditions gone. The list could not show
+  this: the sentence had its place, and only its condition was missing. A
+  comparison by conditions and exceptions brought the number to some twenty.
+  The coordinator had them all put back.
+
+  7. The curator asked why they had been cut, and whether putting them back
+  undoes the shortening. By the worker's transcript nobody had decided it: they
+  had fallen out while long sentences were shortened. Then each one was
+  weighed, and less than half stayed.
+
+  8. Trials with real agents found what no comparison of texts had shown. The
+  script changed its first message at each resume, so every finished agent
+  worked again. And three agents who only read their instructions, and said
+  what they would do and what they could not follow, found some ten
+  contradictions and gaps.
+
+  9. The coordinator sent the curator a page, and the curator did not know what
+  to look at there. Then it put into the chat the core of the judge's text, and
+  four rules that the texts would no longer repeat, each with what does its
+  work now. The curator said yes to the four, and the workflow landed that
+  evening.
+cutting: >-
+  The brief asked that a text says what the role is for, what is at stake and
+  what the agent decides by its own judgement, "and only then the few rules
+  without which something breaks". An anecdote goes, unless its rule cannot be
+  understood without it.
+
+  Each lost sentence was asked: which concrete wrong outcome does it stop, and
+  does the skill or another file that the same agent reads stop it already? One
+  that stayed says that a slowdown which correctness needs is no fault. Without
+  it a correct change is trimmed for speed.
+judge_text: >-
+  The judge's file begins with what the gate is for: that no batch breaks a
+  program that ran, a refusal that held or a test that guarded something. A red
+  line is a sign of that and no proof. If the judge can show that nothing is
+  wrong, it clears the line, and the batch can land with nothing run again. A
+  failure that it cannot explain is a fault. It never orders a change whose
+  only use is to turn the gate green.
+outcome: >-
+  Each role has its file in `explorations/coordinator/batch-roles/`. By the
+  coordinator's estimate the shorter text saves an agent only some 3K tokens of
+  the 100K to 200K that it writes before the first step of its work.
+
+  In the first run of climb batch 44 the judge cleared a demo that had met its
+  time limit, since the old code was equally slow.
+
+  In the second run, on 24 December, the judge had to stop the batch over a
+  fault whose repair it had written down. The new text still allowed one repair
+  only, and that had gone to another fault, since the judge before had been
+  asked about one of two red programs. At the curator's word the file and the
+  script were changed within minutes: every red line gets a ruling, and repairs
+  go on until the gate is green, for eight rounds at most. The run went on
+  where it had stopped.
+
+  That afternoon the curator asked again for common sense about what runs after
+  a repair. The coordinator had built the decision of the day before for
+  changed test files only. Now the judge says for each of the gate's ten steps
+  whether the repair can reach it, and a step without a reason runs again.
+
+  Twice in two days, then, a judge had seen the case rightly, and what it was
+  allowed to rule had made the ruling wrong.
+open: >-
+  No real gate had yet used the choice of steps. And an agent at work does not
+  see a correction of its file. The file for all roles now tells an agent that
+  goes on after a stop to read its files again, and in a trial one did.
+from:
+  matter: 08fbf0f3-0856.1,3,6 f3407786-bef9.1,2,3 a2b63c5f-f15d.1,3
+  course: >-
+    93e533ba-a9bc.1 495c845b-2e39.1 a2b63c5f-f15d.4,5 3c4ae1d0-5620.2
+    f8b0b74b-4179.3,4 2e499346-f445.2,3 3ef51275-4631.3,5 fa9a99ed-f776.4,5,7
+    8cad7ffe-593d.3,4,5 95bddde2-18ce.1,2,3,4 6dc509eb-63af.2,3,5,6
+    15ebc2ba-8405.2,3 48094df5-d134.2,3,4,5,6 a798d2ff-eeb8.1,2
+    5318309c-c2c3.1,2,4 74518302-4f69.2,3 969a5bc1-4ed4.1 bdb5b420-33af.1,3,4
+    d0b2b2bd-1a13.1
+  cutting: 6dc509eb-63af.3,5,6 5318309c-c2c3.4
+  judge_text: 8cad7ffe-593d.7 95bddde2-18ce.2 bdb5b420-33af.3
+  outcome: >-
+    5318309c-c2c3.3 39b04916-73e0.2 2db0ebc9-a767.1,3 c1975aba-12b1.2
+    ab69670a-8ff0.1,2,3 a60813bc-abea.1,4,6 240dab92-966a.2,4,5 5603c546-d1d8.4
+    8f9fb423-d47b.6,7 d93d95ec-efb0.1
+  open: d93d95ec-efb0.2 988458d6-513f.1 48094df5-d134.3
+commits: >-
+  b85d964e26 word for word into files, e26f6a9bd4 the cut, 0324c437ac the judge
+  may clear a line, b9a9881afb the conditions back, bdae203f2c half of them out
+  again, a66fc09e30 the resume and the cut agent, 4d3242c945 on main,
+  6febefdcb8 the ruling to stop, 2117e98153 more than one repair, e9d133a8ee
+  the ruling to repair, c6e01eada0 the steps that run again
+workers: >-
+  ac7a3651bcab55185 the moving and the cut, a70d658334c79be06 the page that
+  found the loss, acd1a7cbe46e54f1a the copy that read why, ad8699f4730389a6c
+  a4442802eaee46b48 ac7e8b04aff4dba66 the three who only read,
+  a5571aad063da9aa2 the judge of climb batch 43
+docs: >-
+  reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md,
+  reviews/workflow-redesign-2026-12-23/REPORT.md,
+  compile-ladder/climb-batch-43/JUDGE-gate.md,
+  compile-ladder/climb-batch-44/JUDGE-gate.md,
+  compile-ladder/climb-batch-44b/JUDGE-gate.md,
+  coordinator/batch-roles/judge-tree.md
+phases: 97, 98, 99, 100, 103, 104
+kind: >-
+  climb batch, workers and briefs, rule lost in a rewrite, rule followed by its
+  letter
