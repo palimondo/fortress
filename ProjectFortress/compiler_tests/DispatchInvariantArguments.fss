@@ -13,6 +13,20 @@ inner[\B\](p: Box[\(Shape, B)\]): String = "shape"
 inner(p: Any): String = "any"
 function[\B\](p: Box[\Shape -> B\]): String = "shape"
 function(p: Any): String = "any"
+anys[\B\](p: Pair[\Any, B\]): String = "Any"
+anys(p: Any): String = "any"
+voids[\B\](p: Pair[\(), B\]): String = "void"
+voids(p: Any): String = "any"
+tuples[\B\](p: Pair[\(Shape, Any), B\]): String = "tuple"
+tuples(p: Any): String = "any"
+arrows[\B\](p: Pair[\Shape -> Circle, B\]): String = "arrow"
+arrows(p: Any): String = "any"
+object Kinds[\T\]()
+  kind[\B\](p: Pair[\T, B\]): String = "its own"
+  kind(p: Any): String = "any"
+end
+takesAny[\B\](p: Any -> Box[\B\]): String = "Any"
+takesAny(p: Any): String = "any"
 
 (* Beside a generic declaration. *)
 side[\B\](p: Pair[\Shape, B\]): String = "shape"
@@ -31,6 +45,22 @@ run(): () = do
   assert(kindGeneric[\Shape\](Pair[\Shape, ZZ32\](Circle, z)), "shape", "a pair at Shape, from a generic function")
   assert(inner(Box[\(Shape, ZZ32)\]((Circle, z))), "shape", "a box at a tuple type with Shape")
   assert(inner(Box[\(Circle, ZZ32)\]((Circle, z))), "any", "a box at a tuple type with Circle")
+  assert(anys(Pair[\Any, ZZ32\](Circle, z)), "Any", "a pair at Any")
+  assert(anys(s), "any", "a pair at Shape, no pair at Any")
+  assert(voids(Pair[\(), ZZ32\]((), z)), "void", "a pair at ()")
+  assert(voids(s), "any", "a pair at Shape, no pair at ()")
+  assert(tuples(Pair[\(Shape, Any), ZZ32\]((Circle, z), z)), "tuple", "a pair at a tuple type")
+  assert(tuples(Pair[\(Circle, Any), ZZ32\]((Circle, z), z)), "any", "a pair at another tuple type")
+  circle = fn (x: Shape): Circle => Circle
+  assert(arrows(Pair[\Shape -> Circle, ZZ32\](circle, z)), "arrow", "a pair at an arrow type")
+  assert(arrows(Pair[\Shape -> Shape, ZZ32\](circle, z)), "any", "a pair at another arrow type")
+  assert(Kinds[\Shape\]().kind(s), "its own", "a pair at the object's static argument")
+  assert(Kinds[\Any\]().kind(s), "any", "a pair that is not at the object's static argument")
+  assert(Kinds[\Any\]().kind(Pair[\Any, ZZ32\](z, z)), "its own", "a pair at the object's static argument, Any")
+  f: Any = fn (x: Any): Box[\ZZ32\] => Box[\ZZ32\](z)
+  g: Any = fn (x: Shape): Box[\ZZ32\] => Box[\ZZ32\](z)
+  assert(takesAny(f), "Any", "a function that takes Any")
+  assert(takesAny(g), "any", "a function that takes Shape alone")
   assert(sideGeneric[\Shape, ZZ32\](Pair[\Shape, ZZ32\](Circle, z)), "shape", "beside a generic declaration, at Shape")
   assert(sideGeneric[\Circle, ZZ32\](Pair[\Circle, ZZ32\](Circle, z)), "pair", "beside a generic declaration, at Circle")
   println("PASS")

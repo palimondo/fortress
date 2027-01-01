@@ -21,6 +21,7 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.SizeConditions
+import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.Condition
 import com.sun.fortress.scala_src.overloading.ExtendsCondition
@@ -130,15 +131,8 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     found.toMap
   }
 
-  /* The conditions as constraints of a where clause: those on sizes, and on a type variable that the analyzer binds. */
   private def constraints(cs: Set[String]): List[WhereConstraint] =
-    cs.toList.sorted.map(condition).flatMap {
-      case s: SizeCondition => Some(s.constraint)
-      case e: ExtendsCondition => e.tested match {
-        case x@SVarType(_, id, _) if analyzer.env.staticParam(id).isDefined =>
-          Some(new WhereExtends(NF.makeSpanInfo(NU.getSpan(x)), id, toJavaList(List(e.bound.asInstanceOf[BaseType]))))
-        case _ => None }
-      case _ => None }
+    constraintsOf(cs.toList.sorted.map(condition), analyzer)
 
   /** The conditions under which tt extends the type named n, of the ways that lead there the one with the fewest. */
   def conditionsTo(n: Id): JavaList[WhereConstraint] =
@@ -149,10 +143,7 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
    * analyzer reads types there.
    */
   final class Reading private[Members] (held: Set[String]) {
-    val analyzer: TypeAnalyzer = constraints(held) match {
-      case Nil => Members.this.analyzer
-      case cs => Members.this.analyzer.extend(Nil, Some(NF.makeWhereClause(NU.getSpan(tt), toJavaList(List[WhereBinding]()),
-                                                                           toJavaList(cs)))) }
+    val analyzer: TypeAnalyzer = knowing(held.toList.sorted.map(condition), Members.this.analyzer, NU.getSpan(tt))
     private val schemas = new TypeSchemaAnalyzer()(analyzer)
     def isWithin(r: Reading): Boolean = held.subsetOf(r.conditions)
     private[Members] def conditions: Set[String] = held
@@ -278,13 +269,13 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     reading(if (condition.isEmpty) Set()
             else condition.collect { case (text, c) if holds(c.at(args), use) => text }.toSet)
 
-  /* The readings of the name under conditions that hold at no such use for all that is known there,
-   * since each names a static parameter in scope; each reading with these conditions. */
-  private def beside(args: StaticTypeReplacer, use: TypeAnalyzer, name: IdOrOp): List[(Reading, String)] = {
+  /* The sets of conditions under which tt can have other methods of the name than it has at such a
+   * use for all that is known there, the smallest first: each condition names a static parameter in
+   * scope, so that it holds at some instances of the code around. */
+  private def openAt(args: StaticTypeReplacer, use: TypeAnalyzer, name: IdOrOp): List[Set[String]] = {
     val here = at(args, use).conditions
     def open(text: String) = !condition(text).at(args).mentioned.isEmpty
-    readingsOf(name).map(_.conditions -- here).filter(cs => !cs.isEmpty && cs.forall(open(_))).
-      map(cs => (reading(here ++ cs), cs.toList.map(condition(_).at(args).toString).sorted.mkString(" and "))) }
+    readingsOf(name).map(_.conditions -- here).filter(cs => !cs.isEmpty && cs.forall(open(_))) }
 
   /** The methods that the bodies of tt's members can name, apart from a condition: its dotted ones,
    *  and the dotted methods, getters and setters that it inherits. */
@@ -314,7 +305,7 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
    * so that an argument that the replacer puts in place is not captured. */
   private val signatures = new HashMap[Functional, Option[Signature]]()
   private def signature(d: Declaration): Option[Signature] = signatures.getOrElseUpdate(d._1,
-    Signature.of(d._1, STypesUtil.whereClauseRead(d._1)).map(_.apart(analyzer.env.contains(_))))
+    Signature.of(d._1, STypesUtil.whereClauseRead(d._1)).map(_.apartFrom(analyzer)))
 
   private val parameterTypes = new HashMap[Functional, Option[Type]]()
   /**
@@ -429,29 +420,52 @@ object Members {
     toJavaList(at(t, name, analyzer, _.running))
 
   /**
-   * The declarations that a call can run besides those of running, where conditions hold that name
-   * static parameters in scope at this use, which analyzer does not know to hold; each with the
-   * fewest such conditions that bring it.
+   * What running gives under conditions: first under none, and then under each set of conditions that
+   * hold at some instances of the code around this use, since they name static parameters in scope,
+   * and under which t can have other declarations of the name; the smallest sets first.  An
+   * instance of the code has what stands with the last set of which each condition holds there.
+   * With each set, analyzer as it reads types where the conditions hold.
    */
-  def undecided(t: TraitType, name: IdOrOp, analyzer: TypeAnalyzer): JavaList[(Declaration, String)] = {
-    val decided = at(t, name, analyzer, _.running).map(_._1)
+  def runningUnder(t: TraitType, name: IdOrOp, analyzer: TypeAnalyzer): JavaList[(JavaList[Condition], JavaList[Declaration], TypeAnalyzer)] =
     toJavaList(of(t.getName, analyzer.traits).toList.flatMap { m =>
       val args = argsOf(t, m)
-      for (n <- namesOf(t, m, args, name) ; (r, under) <- m.beside(args, analyzer, n) ; d <- r.named(n).running ; if !decided.exists(_ eq d._1))
-        yield (atArgs(t, args, d), under)
-    }.distinctBy(_._1._1))
-  }
+      val ns = namesOf(t, m, args, name)
+      val here = m.at(args, analyzer).conditions
+      val at = new HashMap[String, Condition]()
+      (Set[String]() :: ns.flatMap(m.openAt(args, analyzer, _)).distinct.sortBy(cs => (cs.size, cs.toList.sorted.toString))).map { cs =>
+        val under = cs.toList.sorted.map(c => at.getOrElseUpdate(c, m.condition(c).at(args)))
+        (toJavaList(under), toJavaList(ns.flatMap(m.reading(here ++ cs).named(_).running).map(atArgs(t, args, _))), knowing(under, analyzer, NU.getSpan(t))) } })
 
-  /**
-   * Whether a call at the type t can run more than one declaration of the name with self at the
-   * place selfIndex, for all that analyzer knows or if such conditions hold (undecided).
-   */
-  def overloaded(t: TraitType, name: IdOrOp, selfIndex: Int, analyzer: TypeAnalyzer): Boolean = {
-    def several(ds: List[Declaration]) = ds.count(d => selfAt(d._1) == selfIndex) > 1
-    several(at(t, name, analyzer, _.running)) || of(t.getName, analyzer.traits).exists { m =>
-      val args = argsOf(t, m)
-      namesOf(t, m, args, name).exists(n => m.beside(args, analyzer, n).exists { case (r, _) => several(r.named(n).running) }) }
-  }
+  /** Whether a call at the type t can run more than one declaration of the name with self at the
+   *  place selfIndex, for all that analyzer knows or under such conditions (runningUnder). */
+  def overloaded(t: TraitType, name: IdOrOp, selfIndex: Int, analyzer: TypeAnalyzer): Boolean =
+    toListFromImmutable(runningUnder(t, name, analyzer)).exists(r => toListFromImmutable(r._2).count(d => selfAt(d._1) == selfIndex) > 1)
+
+  /** What the declaration takes, as runningUnder gives it; its own static parameters are apart from those around the use. */
+  def signatureOf(d: Declaration, analyzer: TypeAnalyzer): Signature =
+    Signature.of(d._1, STypesUtil.whereClauseRead(d._1)).get.apartFrom(analyzer).replaced(d._2)
+
+  /** The analyzer where such a declaration's own static parameters are in scope. */
+  def withOwn(s: Signature, analyzer: TypeAnalyzer): TypeAnalyzer =
+    if (s.ownAndVariables.isEmpty) analyzer else analyzer.extend(s.ownAndVariables, None)
+
+  /** What a call of it hands over (Signature.besideSelf), as a type schema. */
+  def schemaBesideSelf(s: Signature): Type = STypesUtil.insertStaticParams(s.besideSelf, s.ownAndVariables)
+
+  /* The conditions as constraints of a where clause: those on sizes, and on a type variable that the analyzer binds. */
+  private def constraintsOf(cs: List[Condition], analyzer: TypeAnalyzer): List[WhereConstraint] =
+    cs.flatMap {
+      case s: SizeCondition => Some(s.constraint)
+      case e: ExtendsCondition => e.tested match {
+        case x@SVarType(_, id, _) if analyzer.env.staticParam(id).isDefined =>
+          Some(new WhereExtends(NF.makeSpanInfo(NU.getSpan(x)), id, toJavaList(List(e.bound.asInstanceOf[BaseType]))))
+        case _ => None }
+      case _ => None }
+
+  /* The analyzer where the conditions hold. */
+  private def knowing(cs: List[Condition], analyzer: TypeAnalyzer, at: Span): TypeAnalyzer = constraintsOf(cs, analyzer) match {
+    case Nil => analyzer
+    case ws => analyzer.extend(Nil, Some(NF.makeWhereClause(at, toJavaList(List[WhereBinding]()), toJavaList(ws)))) }
 
   /**
    * The dotted methods, getters and setters of the name that a value of type t has, each at the

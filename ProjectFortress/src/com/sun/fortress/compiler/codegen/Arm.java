@@ -21,8 +21,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.OverloadSet.CapStructure;
 import com.sun.fortress.compiler.OverloadSet.OperatorStructure;
 import com.sun.fortress.compiler.OverloadSet.SelfTypeStructure;
@@ -80,6 +82,8 @@ import com.sun.fortress.useful.F;
 import com.sun.fortress.useful.MultiMap;
 import com.sun.fortress.useful.Pair;
 import com.sun.fortress.useful.Useful;
+
+import org.objectweb.asm.MethodVisitor;
 
 /**
  * Whether one declaration runs with the values that a dispatch method takes, and at which static
@@ -862,6 +866,9 @@ public final class Arm {
         boolean hasTypeVariables = false;
         boolean isVarType = false;
         boolean isObject = false;
+        /* A trait's or an object's class holds its descriptor; for a static parameter around, the instance tells what is there. */
+        Consumer<MethodVisitor> descriptor = t instanceof TraitType ? null :
+            mv -> OverloadSet.emitDescriptor(mv, t, null, in, OverloadSet.operatorsAround(t, scope));
         
         if (t instanceof TupleType) {
             type_elements = ((TupleType) t).getElements();
@@ -999,7 +1006,7 @@ public final class Arm {
             
             if (t instanceof TraitType && hasOpenOperator((TraitType) t, staticParams))
                 return new OperatorStructure(fullname, rttiStem, operatorPlaces((TraitType) t), parameters, storeAtIndex, next_index, variance);
-            return new TypeStructure(fullname, rttiStem, parameters, storeAtIndex, next_index, variance, hasTypeVariables, isObject);
+            return new TypeStructure(fullname, rttiStem, parameters, storeAtIndex, next_index, variance, hasTypeVariables, isObject, descriptor);
         } else if (isVarType) {
             TypeStructure x = null;
             /* If fullname is UP_INDEX, then this is "self", and we need to examine the
@@ -1028,7 +1035,7 @@ public final class Arm {
                 spmap.putItem(rttiStem, x);
             return x;
         } else { 
-            return new TypeStructure(fullname, rttiStem, parameters, storeAtIndex, storeAtIndex+1, variance, hasTypeVariables, isObject);
+            return new TypeStructure(fullname, rttiStem, parameters, storeAtIndex, storeAtIndex+1, variance, hasTypeVariables, isObject, descriptor);
         }        
     }
     

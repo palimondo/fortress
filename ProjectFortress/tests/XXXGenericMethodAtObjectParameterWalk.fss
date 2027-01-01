@@ -1,0 +1,14 @@
+(* A parameter type of a method with static parameters of its own can name the object's static parameter beside them: the call infers the method's own, and the object's argument is known (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXGenericMethodAtObjectParameterWalk
+export Executable
+
+object Pair[\A, B\](a: A, b: B) end
+object Firsts[\T\]()
+  first[\B\](p: Pair[\T, B\]): T = p.a
+end
+
+run(): () = do
+  assert(Firsts[\ZZ32\]().first(Pair[\ZZ32, String\](1, "b")), 1, "a pair at the object's static argument")
+end
+
+end
