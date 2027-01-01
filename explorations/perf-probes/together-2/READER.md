@@ -2,7 +2,13 @@
 
 # `probe/together-2`, read
 
-**Verdict: ready with my commits.** Two of them are needed before the last commit of `takes` lands: without `26b3192a7e` the checker lets through two kinds of pairs that break the Return Type Rule. One of them dies at the call, and the other gives a number where the program declares a `String`, without an error.
+**Verdict: ready with my commits.** Where each repair belongs in a batch:
+
+- `26b3192a7e` with the last commits of `takes`, and not after them. Without it the checker lets through two kinds of pairs that break the Return Type Rule. One of them dies at the call, and the other gives a number where the program declares a `String`, without an error.
+- `3afdeff9a0` with the third group of `dispatch`, whose `RTHelpers.tuple` it mends.
+- `308b5c1e3b` with any of them. The fault is older than the probes, and no ledger row has it.
+
+Each comes with its test, the commit before it in the table below.
 
 **R-1048's part can land, together with `26b3192a7e`.** I found no call of its pairs that runs a wrong body ("What I attacked", 1). What was wrong beside it was not the pair of R-1048, but the same generic declaration with a varargs parameter.
 
