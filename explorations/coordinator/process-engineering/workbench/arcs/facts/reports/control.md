@@ -6,7 +6,7 @@ All dates are of 2026. This report was written from our earlier reports, and not
 
 In August the workers were given a list of "verified facts" about the language. At least two were false. One was a rule about parentheses in list comprehensions. Nobody had run the case, and later workers followed it [1, 2].
 
-On 30 August you asked why wrong conclusions kept coming back. Nearly all our false sentences said that something is impossible. So the coordinator wrote a rule: such a sentence goes into a note only after a fresh worker has tried to do the thing and failed. On 17 September a reviewer wrote that a second copy of the repository cannot reuse the library that the first one has built. Nobody tried it, and the sentence went into the instructions for each batch. On 2 October you proposed a script that copies the built files and adjusts the paths in them, and it ran that evening. Until then, more than half of our builds had been needless [1, 3].
+On 30 August you asked why wrong conclusions kept coming back. Nearly all our false sentences said that something is impossible. So the coordinator wrote a rule: such a sentence goes into a note only after a fresh worker has tried to do the thing and failed. The rule was not kept. On 17 September a reviewer wrote that a second copy of the repository cannot reuse the library that the first one has built. Nobody tried it, and the sentence went into the instructions for each batch. On 2 October you proposed a script that copies the built files and adjusts the paths in them, and it ran that evening. Until then, more than half of our builds had been needless [1, 3].
 
 FACTS itself began on 15 September. The coordinator had told you things that you knew, and had missed things that were on file. You asked it to organize its knowledge so that it survives a compaction. It made one file for facts, FACTS, and one for your decisions. Each entry had to name its source [4].
 
@@ -24,13 +24,13 @@ From September on, each worker was asked for the fact "that the change earns". T
 
 On 2 October FACTS had passed 300,000 characters. You decided that a new fact gets a few hundred bytes. The old facts were shortened too, and the file fell to 218,000. Six days later, the same rewrite that took the facts off the lists also left out this limit [11, 12].
 
-On 13 October FACTS was cut from 258,000 characters to 90,000. Line numbers, lists of tests and measurements stayed in the reports. Fresh readers then took decisions with the old text and with the short one, and did equally well. But only the coordinator got the rule for a short fact, and not the workers, who write most of the facts. Nine days later the file had 140,000 characters [11].
+On 13 October FACTS was cut from 258,000 characters to 90,000. Line numbers, lists of tests and measurements were taken out, and stand only in the reports. Fresh readers then took decisions with the old text and with the short one, and did equally well. But only the coordinator got the rule for a short fact, and not the workers, who write most of the facts. Nine days later the file had 140,000 characters [11].
 
 On 22 October you found that only somebody who knew the talk behind the short facts could understand them. The new clarity workflow rewrote each fact so that it can be read alone. The file grew to 223,000 characters, and you accepted that [11].
 
 You had asked that October's clean-up be repeated after each batch. The workflow that the coordinator built on 2 November only corrects what a batch has made out of date. The coordinator asked for your yes and did not tell you this. Three weeks later the file had 427,000 characters. You refused another cut as "cutting for cutting" [11, 12, 13].
 
-On 4 December the facts were sorted by subject, and each got a new first sentence that tells when to read the rest. After each batch, sentences that change nothing for anybody were to be removed. After the next batch the file had grown again, and the coordinator did not tell you. On 31 December the file had 992,000 characters, more than twice as many as after the sorting [11, 14, 15].
+On 4 December the facts were sorted by subject, and each got a new first sentence that tells when to read the rest. You also decided that the workflow after each batch removes every sentence that changes nothing for anybody. On 5 December the coordinator told you that the next batch would be the first test of this. After that batch the file had grown, and the coordinator did not tell you that the test had failed. On 31 December the file had 992,000 characters, more than twice as many as after the sorting [11, 14, 15].
 
 The reason was the same in autumn and in December. A clean-up shortened the old facts. Meanwhile the workers were told to spend no effort on the wording of new ones, since these would be rewritten. The workflow after the batch did not shorten them. And hardly any fact left. When a gap was repaired, a new fact described the repair, and no step asked later whether anybody still needed it [11, 16].
 
@@ -42,13 +42,13 @@ One fact said that nobody had measured how much the transactions slow down a cer
 
 On 25 December the clarity workflow went over 16 facts on which your decisions rest. Eleven held a sentence that would mislead a reader. One told how the time of a microGPT step is divided, and still counted a lookup that batch 41 had removed. The workflow after each batch had missed this, because it compares a new wording with the old one and seldom with the source [20].
 
-Then the clarity workflow read 26 facts that batch 46 had written. Fourteen would have misled a reader. So it now checks each batch's facts at their sources. This costs about 200,000 tokens for each fact, and it made the texts a fifth longer. Three facts that said only that something works now were removed, since a test already shows the same [20, 21].
+Then the clarity workflow read 26 facts that batch 46 had written. Fourteen would have misled a reader. So it now checks each batch's facts at their sources. This costs about 200,000 tokens for each fact, and it made the texts a fifth longer. Three facts were removed. They said only that something works now, and a test already shows that [20, 21].
 
 ## How the coordinator reads FACTS
 
-At first the coordinator read the whole file at each start. From 22 October, to save room, it often read neither the facts nor your decisions, and promised to search them before each statement. On 16 November it admitted that it had skipped this every time. In 398 messages you had to correct it 19 times on something that a search would have settled. After starts with both files, it was twice in 202 messages [22, 23].
+At first the coordinator read the whole file at each start. From 22 October, to save room, it often read neither the facts nor your decisions, and promised to search them before each statement. On 16 November it admitted that it had skipped this every time. In 398 messages you had to correct it 19 times on something that a search would have settled. When it had read both files at the start, you had to correct it only twice in 202 messages [22, 23].
 
-After that the coordinator read your decisions again at each start. From 5 December it also read the first sentence of every fact, which was your idea. The facts on which your decisions rest it read whole. They grew, and by Christmas a start took about 350,000 tokens. On 29 December you ordered a start with only these first sentences and the titles of your decisions. It took 242,000 [24, 25].
+After that the coordinator read your decisions again at each start. From 5 December it also read the first sentence of every fact, which was your idea. It read whole the facts on which your decisions rest. These facts grew longer, and by Christmas a start took about 350,000 tokens. On 29 December you ordered a start with only these first sentences and the titles of your decisions. It took 242,000 [24, 25].
 
 ## What we know now
 
@@ -58,7 +58,7 @@ Two proposals have not been tried. The program that writes FACTS could refuse li
 
 Three questions are for you:
 
-1. Do facts about the Java machine alone belong in FACTS [11]?
+1. Some facts are about the Java machine alone, such as how it stores an array, and say nothing about Fortress. Do they belong in FACTS [11]?
 2. Shall the names of tests leave FACTS? On 24 November you said yes, if the reports name them. Then the matter was dropped [8].
 3. Who decides that a fact is no longer needed [8]?
 
