@@ -12,12 +12,12 @@ Everything below speaks of `probe/together-2`, where the probes `takes`, `member
 
 - On 1 January one reader found nine faults at varargs declarations, six of them wrong without an error. Its account says of the first six: "1 to 6 have one cause. The order of the dispatch knows that a varargs declaration takes its values in two ways. Six other places that have to know it did not" (`../together-2/READER-ORDER.md`).
 - Four of its programs went wrong on `probe/dispatch` too, which every test had passed.
-- The repair there showed that the overloading check let ambiguous sets through: 143 of 6,400 random ones. That repair was 200 lines, and its reader found more.
+- The repair there showed that the overloading check let ambiguous sets through: 143 of 6,400 random ones. Its repair changed some hundred lines in three files, and its reader found two more cases (`a6996e94e9`, `58b88bbbfd`).
 - Each round ended with the same kind of fault at another place. That is why this is a consolidation and not a repair.
 
 ## The places
 
-The six of the reader and the order of the dispatch are the seven that the curator names. The overloading check and the choice of the static call came to light after that count, so there are nine now:
+The curator's seven are the order of the dispatch and the six other places that the reader of it named: the code of a call, the table of a type's methods, the arms of a generic method, the arms of a declaration of one parameter, the search for other components' declarations, and the class plan. The list below goes by file, so two of these are one line in it (8). New against the reader's count are the overloading check (3) and the choice of a call (2), and the place that should answer for all stands first. That makes nine:
 
 | | file | what asks there |
 |---|---|---|
