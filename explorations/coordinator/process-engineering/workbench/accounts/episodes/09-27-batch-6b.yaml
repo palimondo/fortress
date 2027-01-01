@@ -1,0 +1,157 @@
+episode: >-
+  Climb batch 6b: why its one rung, integer overflow in the interpreter, took
+  six hours; its run, killed by a restart, was launched anew by a false rule of
+  FACTS, then resumed from its journal
+when: 2026-09-27
+matter: >-
+  Climb batch 6b had one rung, O. It made the interpreter raise
+  `IntegerOverflow` in 18 natives for integer arithmetic, where it had wrapped
+  silently, against the specification and the compiled path (R-379). It was
+  launched at 08:42 UTC, as the curator had approved the evening before.
+
+  Four times the curator asked what took so long in so small a change. Then a
+  restart by the platform killed the run, and a second question joined it: why
+  did the batch begin again from the start?
+course: >-
+  By 09:30 the worker had the edit built, tested and committed. The rest of its
+  two and a half hours went to one question: does anything rely on the
+  wrapping? In batch 4 the same edit had made eleven tests fail, and the code
+  that wrapped on purpose had been rewritten since.
+
+  Two other workers with heavy jobs, started on the same 4 CPUs, made it
+  longer: 17 demos hit their limit of 120 seconds and had to run again. The
+  coordinator named the overload when the curator asked, and the curator let
+  all jobs run. The coordinator also said that the worker was just comparing
+  the tests, which had ended an hour before.
+
+  All passes came out clean, and the worker reported that no library body
+  relies on wrapping. The skeptic, the worker that tries to refute a rung, then
+  took what is built on the arithmetic, ranges, to the ends of the integer
+  types in small programs of its own. In 36 minutes it had three library bodies
+  that had been right only because a step in between wrapped, such as `MAX #
+  1`, the range of one element at the largest integer. They now raised. It
+  refused the rung for its false report, not for its code, and the judge
+  ordered a repair: a true report, and tests marked as expected failures.
+
+  At 12:09, four minutes into this repair, the platform restarted the process
+  of the coordinating session. That killed the run. It also swelled the
+  coordinator's context, so that it was compacted, and the coordinator went on
+  without its boot. It followed FACTS, "a run is relaunched, never resumed",
+  and launched the batch anew. To the curator it wrote that the batch went on
+  from where it was. But it had begun with the rung's worker.
+
+  The curator objected: the run had been past the skeptic and the judge. Only
+  now did the coordinator open the journal of the dead run, which held the
+  results of all three finished workers. It stopped the new run after six
+  minutes and resumed the old one. The three results came back at once, and the
+  repair began again.
+
+  Little was lost, since the work was on the rung's branch. The worker of the
+  new run had found the commits and the judge's ruling there and had already
+  begun the repair. But the skeptic would have had to start over.
+
+  The curator asked where such a rule had come from, and a Sonnet worker traced
+  it. After a container was lost on 17 September, the notes said rightly that a
+  run can be resumed only in the session that launched it. On the 18th the
+  machine restarted and the session lived on. FACTS then said "never resumed",
+  because that one run had no finished worker to bring back. The curator asked
+  at once why not, and got the right answer in the talk, but FACTS kept its
+  sentence through every later clean-up. The search found no earlier try to
+  resume in this session.
+
+  After the repair a second skeptic approved. It found that ordinary ranges
+  reach one of the three bodies too: the size of `1:0`, an empty range, in the
+  unsigned types. The gate was green at 13:40, but the review of the merged
+  change refused, since one more defect had no test. That test cost a second
+  review and a second whole gate, an hour in all.
+passes: >-
+  What ran in the 152 minutes of the rung's worker:
+
+  - Three passes over 413 tests to compare what they print, 39 minutes: old
+  natives, new natives, old natives again. The second pass on the old ones
+  shows which tests vary by themselves. No output had changed.
+
+  - Two passes over the same tests, before and after the edit, in which each
+  native reports where it meets an overflow, 44 minutes. None did, but for the
+  tests that provoke it. This answers the question directly, and in batch 4 it
+  had named the same eleven tests as the comparison.
+
+  - The same reports over 62 demos, 48 minutes with those that ran again.
+
+  All this could only show what the tests and demos reach, and none of them
+  takes a range to the ends of the integer types.
+method: >-
+  - `uptime -s` showed that the machine had not restarted. The session and the
+  files were all there.
+
+  - `journal.jsonl` of the run lies below the folder of the session's
+  transcripts, in `subagents/workflows/`. It has a `result` line for each
+  worker that finished.
+
+  - If this session launched the run and there is a result, the Workflow tool
+  is called with the script and the arguments of the launch and with
+  `resumeFromRunId`, the ID of the dead run. A script that has changed since is
+  taken from git as it was.
+
+  - Results come back up to the first call that has none or has another prompt.
+  From there on all runs anew, and a half-done worker has only its worktree and
+  its commits to go on.
+
+  - If the session is gone, or no worker had finished, the run is launched
+  anew.
+outcome: >-
+  Batch 6b landed at 14:38, with a green gate. The restart had cost thirteen
+  minutes.
+
+  FACTS says since 12:19 when a run is resumed and when it is launched anew. A
+  hook now orders the boot after each compaction.
+
+  The three range bodies landed as they were, for the curator's review and a
+  later batch (R-450), since by the curator's rule of that night a stop that
+  can be undone does not hold a batch. The message on it spoke of rare edge
+  cases and left out the empty unsigned ranges.
+open: >-
+  - The curator had also asked why the same tests run three times. The
+  coordinator offered to make the passes on the old code once for all rungs of
+  a batch. The offer stood at the end of a long message and got no answer, and
+  batch 7 was launched that evening with the same passes.
+
+  - Why the platform had restarted the process was not known.
+from:
+  matter: >-
+    6bb5afd7-88f7.2 e8320ded-4136.1,2 25266c30-c9ac.1,3 06818bec-76f8.1
+    0eb568e3-3d90.4,5 b5034581-ed1e.1,3 7a41d61a-7d0f.4
+  course: >-
+    25266c30-c9ac.2 19cce1a0-9c44.1,2,3 0eb568e3-3d90.1,2,3 c6b3424d-b125.3
+    c8c363e3-36b9.3,5,6 7a41d61a-7d0f.1,4,5,7 114a83f5-6018.1,2
+    ce9db3a6-be39.1,3,4,7,8,12 9217e3f9-8dd2.1,2,3 c36dde48-4ba2.1,2
+    13d22a0f-e910.1,2 2504aebe-a3c0.1 d2ca515a-cf25.1 78db2f7b-8466.3
+    8c546e20-42ce.2,4 b76bfde7-d85b.3
+  passes: c6b3424d-b125.3 ce9db3a6-be39.10
+  method: 9217e3f9-8dd2.2,4 ce9db3a6-be39.6,9 d2ca515a-cf25.1
+  outcome: >-
+    62d9c07f-b7c7.1,2,3,5,6 ce9db3a6-be39.2,5 6be42ee4-4bbe.3,4
+    ae2d6423-8451.1,3,5
+  open: 7a41d61a-7d0f.2 ce9db3a6-be39.8,10,11,13
+commits: >-
+  5c368175fd the script as launched, 917bb7b32e the rung on main, 66c5fc7c8c
+  the landing, with the times of all passes in the rung's `probes/passes.txt`,
+  e6db75e8e5 the false sentence of 18 September, ce846a5cb8 FACTS corrected,
+  3ae7c4d840 the other places and the hook
+workers: >-
+  ac26c7d45c9c4495b rung O, a52c67932dc2d48c5 its skeptic, a9faf5d4ba876002d
+  the judge, aec779a5fc3c7f662 the worker of the relaunch, a38c4d29bfd6f53aa
+  the repair after the resume, a38bef8ced47463ae the second skeptic,
+  aa20153d49080027a the review of the merged change, aa066dd4794697f7f traced
+  the rule
+docs: >-
+  compile-ladder/rung-overflow-natives/REPORT.md,
+  compile-ladder/rung-overflow-natives/SKEPTIC.md,
+  compile-ladder/rung-overflow-natives/JUDGE.md,
+  compile-ladder/climb-batch-6b/RECORD.md,
+  compile-ladder/rung-walk-overflow/REPORT.md,
+  coordinator/resume-rule-archaeology.md
+phases: 28, 29
+kind: >-
+  climb batch, container and platform, rule from one case, waste of tokens or
+  time

@@ -1,0 +1,64 @@
+episode: >-
+  Weekly usage limit in the middle of a batch: the script took agents that the
+  limit had killed for refusals and dropped three finished rungs of batch 7b;
+  now a limit stops the run without a decision
+when: 2026-09-30
+matter: >-
+  At 02:16 UTC the account reached its weekly limit while climb batch 7b ran.
+  Its four rung workers and one skeptic had finished, and two skeptics were at
+  work.
+wrong: >-
+  The script tried each agent three times within seconds, and each try was
+  refused. It then read a skeptic that returned nothing as a refusal, called
+  the judge, the agent that rules on what follows a refusal, and read a judge
+  that returned nothing as an order to drop the rung. So it marked three
+  finished rungs as dropped and began to merge the fourth alone. The merging
+  failed at the limit too, and only this kept the fourth from landing without
+  the others. Had the limit ended before the merging began, one rung would have
+  landed, and the other three would have stood in the record as not landed.
+why: >-
+  The three tries had been built for another case, a single agent that comes
+  back empty while the others work. There an attempt at once is right, and the
+  batch should go on without a dead agent. A limit stops all agents at the same
+  time.
+done: >-
+  The batch was resumed by its run ID two and a half hours later, when the
+  coordinator's turns were served again though the limit still showed as
+  reached. The journal of the run holds a failed try as failed and never as a
+  result, so all that had finished came back and the rest ran anew.
+
+  The review after the batch found the fault in the script. Nobody else had
+  asked about it, since the resumed batch had gone well, and the curator, too,
+  thought at first that nothing had broken. The script now stops at once when
+  an agent fails with a message that names a usage or rate limit. It also stops
+  when a rung worker, a skeptic or a judge has returned nothing three times,
+  since an empty answer does not say why the agent died. Nothing is decided
+  after that. The later stages go on as before if they return nothing and no
+  message names a limit. A merging without an answer ends the run, the gate is
+  run once more, and without a review the batch lands on its gate and the
+  missing review is reported. None of this drops a rung. The script has no
+  clock and cannot wait for the end of a limit. The coordinator has to resume
+  it, and a scheduled check-in can do this at night.
+worked: >-
+  In stubbed runs only. In four of them the limit fell at a skeptic, once as an
+  empty answer and once as a message, at the gate, and at the last rung worker,
+  and the script stopped each time without dropping a rung. A fifth resumed the
+  first of them, and all four rungs landed. The first repeated the sequence of
+  batch 7b, and the old script had dropped three rungs in it. The first version
+  of the change had left out the rung worker, and this was mended a few minutes
+  later.
+from:
+  matter: 62c774ab-4aea.1 fa7524aa-4190.2
+  wrong: 8896587f-891f.4
+  done: >-
+    3b74f133-b603.1 6a735f52-e216.1 55904ac4-c41e.8 ebe7a100-7df7.4,5,6
+    8896587f-891f.5,6
+  worked: 7fa00ded-fc97.3,4
+commits: >-
+  7438dc0db6 the stop, 273a40f3e4 the rung worker too, both with their trial
+  runs in the manual
+workers: >-
+  a5add9947e6abffee the review that found it, ab7e7adf4fc2aff73 mended it
+docs: reviews/batch-7b-review.md
+phases: 34
+kind: container and platform, climb batch, failure without a sign

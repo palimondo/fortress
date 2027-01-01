@@ -1,0 +1,108 @@
+episode: >-
+  Cleaning committed scratch out of explorations/: the first rule kept each
+  cited file and folder and removed far too little; the second went by kind and
+  removed 9,923 of 11,006 files
+when: 2026-09-29 to 2026-09-30
+matter: >-
+  The climb batches had committed thousands of files of captured output, logs
+  and probes, the small programs that a worker writes to try something out. The
+  curator wanted them out of the tree, and asked how one could tell a script
+  that is used again from scratch. The coordinator meant to decide by a rule
+  and not file by file.
+wrong: >-
+  The first cleaning, in the night to 30 September, went over the folder of the
+  batches, `explorations/compile-ladder/`, and the script folders of the
+  reviews. It removed 4,366 files and kept 4,599, where some 7,000 removals had
+  been estimated. The worker reported the reason: a record that cites a folder
+  keeps everything in it. The coordinator passed this on as a neutral fact. The
+  curator saw in the morning that the premise was wrong.
+why: >-
+  - The rule asked whether a record names a file, and not who opens it. The
+  records of the batches named nearly every place somewhere, and the brief had
+  said outright that a file is cited when a folder that holds it is named. At
+  least 2,435 of the files that were kept are not named themselves in any
+  record that the project works with, such as FACTS, PLAN or the gap ledger.
+  They stayed because a folder that holds them was named, or because a whole
+  class of folders was kept.
+
+  - A citation does not need the file in the working tree, since git shows it
+  at any commit. Only a program that opens a file by its path needs it there.
+
+  - The curator had said the same evening that only the results are committed,
+  and that the transcripts hold the rest. The coordinator's rule kept scratch
+  all the same as soon as a record named it, and nobody noticed that the two
+  did not agree until the curator did.
+first_try: >-
+  The curator asked for a better strategy by a Fable worker. It took three
+  messages until this worker had the curator's point. The coordinator put its
+  own question at the head of the brief, whether a citation needs the file in
+  the tree, and the curator's point about folders into the last half sentence.
+  The curator asked whether the worker had got the message whole. It had not.
+  The coordinator then sent the curator's words, but still asked for a rule
+  that keeps what is named. The curator then had the coordinator say in its own
+  words what the cleaning was for, and hold the brief against that. Only now
+  did the coordinator see that scratch goes also when a record cites it. The
+  third message said so.
+method: >-
+  1. Keep by kind. Kept are every report and record (`.md`), the tables with
+  which the gate compares its results, the tools that a script calls by their
+  path, and the microGPT programs that the earlier runs had made, some of which
+  the gate compiles. All else goes, also if a record names it: captured output,
+  logs, probes, build output, copies of scripts and tests, scripts used once.
+
+  2. A script of some twenty lines makes the two lists from `git ls-files`,
+  from these kinds, and from a search for the paths that programs open. Nobody
+  reads thousands of files.
+
+  3. No record is rewritten. One sentence, in the README of the post-mortem and
+  nowhere else, says how a missing path is read from history: `git show $(git
+  log -1 --diff-filter=D --format=%h -- PATH)^:PATH`. It names no commit, so it
+  also survives a rewriting of the history.
+
+  4. Work on a branch, one commit for each folder, with explicit lists of files
+  and never a directory. Merge when no batch runs. Here batch 7b was running
+  while the branch was made, and its briefings opened three of the files by
+  path. These three were put back on the branch, the branch was merged right
+  after the batch had landed, and then they were removed as well.
+
+  5. Measure by what somebody gets who fetches the repository: a clone of depth
+  1, before and after.
+worked: >-
+  The Fable worker had proposed this rule only for the folder of the batches.
+  The curator had it applied to all of `explorations/`, one-off scripts
+  included, and had the same worker carry it out. After the first cleaning all
+  of `explorations/` still held 11,006 files. Of these, 9,923 with 173 MB went,
+  and 1,083 with 26 MB stayed. A clone of depth 1 fell from 329 MB on disk to
+  127, and its `.git` from 100 MB to 54.
+open: >-
+  No program was run on the cleaned tree. The checks were that INDEX finds its
+  notes and that briefings find their sources. The worker listed the doubtful
+  cases for the curator to look at. Among the removed ones was
+  `apl/reference/dzaima/`, an APL implementation kept for reference. The full
+  history still holds everything, 2.8 GB. Only the curator's plan of 20
+  September would change that, a main branch that holds Fortress alone.
+from:
+  matter: 3dace6c8-399e.18 802a249f-3756.3,4 06a15ffe-ed97.7,8
+  wrong: e3c18de6-769a.1,2 638782c9-5ca7.4 7de28828-5ed3.1,2
+  why: f6fbc2db-421f.1,2 06a15ffe-ed97.7 362fe9f9-962b.1,2 df0ea447-86ad.9
+  first_try: >-
+    7de28828-5ed3.3 52549c9c-5850.1,2 cd35a5bb-fac0.1,2,4
+    638782c9-5ca7.1,2,5,6,7 ee36e2da-763f.2,3,4 362fe9f9-962b.3,4
+    a1900036-9a2f.1,2
+  method: >-
+    f6fbc2db-421f.3,4 07b88a36-c15e.3,4,5,6,10,11 7e2362e0-5a74.3,5,6,9,10
+  worked: b690e188-e720.4,5 9dd08311-b8fb.3
+  open: b690e188-e720.2,9 f6fbc2db-421f.5
+commits: >-
+  9269f7bd28 the first cleaning, 26ca26345a its review, d2d5e83a8f the cleaning
+  by kind
+workers: >-
+  a63ff2fbaf3ad7d9a the first cleaning, a09e294eb84386fc3 its review and the
+  cleaning by kind
+docs: >-
+  coordinator/postmortem-2026-09-29/evidence/cleanup.md,
+  coordinator/postmortem-2026-09-29/evidence/cleanup-review.md,
+  coordinator/postmortem-2026-09-29/evidence/synthesis.md,
+  coordinator/postmortem-2026-09-29/evidence/README.md
+phases: 33, 34
+kind: the record, store that only fills

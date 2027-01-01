@@ -1,0 +1,133 @@
+{
+ "pieces": {
+  "09-27-corpus-run-three-times": {
+   "a": "27 September: why one small rung of batch 6b took hours, and what its repeated runs of the interpreter tests were for",
+   "b": "29 and 30 September: the same runs in batch 6.5b, where they came from, what the waits cost, and the rules that batch 7b ran by"
+  }
+ },
+ "groups": [
+  {
+   "name": "09-22-climb-batch-3",
+   "topic": "climb batch 3 and the script that ran it: the question about numeric targets just before the launch on the evening of 22 September, the end of the run in the following night, what the run cost, and what was changed in the script up to 24 September",
+   "from": "2026-09-22",
+   "to": "2026-09-24",
+   "phases": [
+    22,
+    23
+   ],
+   "files": [
+    "09-22-checker-count-gate",
+    "09-23-batch-cost-options"
+   ],
+   "why": "You asked what the batch had cost and whether more rounds of repair would have saved it, and the answer was that the count of checker errors in the gate had held it up; your next message then took up both the gate and the list of options that you could not follow."
+  },
+  {
+   "name": "09-27-batch-6b",
+   "topic": "climb batch 6b on 27 September: how long its rung O took and what it spent the time on, and how the run went on after the platform had restarted the session",
+   "from": "2026-09-27",
+   "to": "2026-09-27",
+   "phases": [
+    29
+   ],
+   "files": [
+    "09-27-run-resumed-not-relaunched",
+    "09-27-corpus-run-three-times/a"
+   ],
+   "why": "You had been asking all morning why this rung took so long when the restart came, and one message of yours then asked both why the tests run three times and why finished work was being done again."
+  },
+  {
+   "name": "09-27-review-after-each-batch",
+   "topic": "reviews of the climb batches after they have landed: what they are for, who orders them, and what they find",
+   "from": "2026-09-27",
+   "to": "2026-09-28",
+   "phases": [
+    27,
+    28
+   ],
+   "files": [
+    "09-27-review-after-each-batch"
+   ]
+  },
+  {
+   "name": "09-28-brief-verify-do-not-trust",
+   "topic": "the brief of the worker who prepared the decision on the `comprises` clause of `AnyIntegral`, and what that worker did with its time",
+   "from": "2026-09-28",
+   "to": "2026-09-28",
+   "phases": [
+    28
+   ],
+   "files": [
+    "09-28-brief-verify-do-not-trust"
+   ]
+  },
+  {
+   "name": "09-29-batch-practice-replaced",
+   "topic": "what climb batch 6.5b had changed in Fortress, what it had committed beside that and what it had cost, the practice of the batches behind this, and the next batch, 7b, up to its review on 30 September; a first question about the repeated test runs had come on 27 September",
+   "from": "2026-09-29",
+   "to": "2026-09-30",
+   "phases": [
+    29,
+    33,
+    34
+   ],
+   "files": [
+    "09-29-committed-scratch",
+    "09-27-corpus-run-three-times/a",
+    "09-27-corpus-run-three-times/b",
+    "09-29-batch-practice-replaced"
+   ],
+   "why": "The committed files and the repeated test runs both came to light within half an hour, when you asked what the tokens of batch 6.5b had bought; the search for their origin, the two reviews and the new script were the answer to both, and the question of 27 September stands here too, since it was the first one about these runs."
+  },
+  {
+   "name": "09-29-cleaning-by-kind",
+   "topic": "taking the files that the climb batches had committed over the weeks out of `explorations/`: what is to stay and what goes, from the evening of 29 September to the next morning",
+   "from": "2026-09-29",
+   "to": "2026-09-30",
+   "phases": [
+    33,
+    34
+   ],
+   "files": [
+    "09-29-cleaning-by-kind"
+   ],
+   "why": "You asked for this cleaning in the talk about batch 6.5b, but called it a separate task, and it had a course of its own on the morning of 30 September, over what your words had meant; with the new practice of the batches it would not fit into one account."
+  },
+  {
+   "name": "09-29-landing-batch-n",
+   "topic": "climb batch N on 29 September: the agent that merged its rungs, the gate and the landing, and the steps that follow a landing, up to the review of the batch and the changes to the script that came of it",
+   "from": "2026-09-29",
+   "to": "2026-09-29",
+   "phases": [
+    31
+   ],
+   "files": [
+    "09-29-gather-carried-the-reports",
+    "09-29-green-batch-held-by-owed-tests",
+    "09-29-landing-steps-shortened"
+   ],
+   "why": "It is one morning with one batch: the review after it answered both your question about the merging agent's context and your call to weigh the rules, and one worker built the changes for both; the message in which you asked for that weighing also asked for the usual steps after the landing, FACTS among them, which you then had to ask about again."
+  },
+  {
+   "name": "09-30-usage-limit-dropped-rungs",
+   "topic": "the weekly usage limit that the account reached in the night to 30 September while climb batch 7b ran, how the batch went on, and what the script does at such a limit",
+   "from": "2026-09-30",
+   "to": "2026-09-30",
+   "phases": [
+    34
+   ],
+   "files": [
+    "09-30-usage-limit-dropped-rungs"
+   ],
+   "why": "It happened to the first batch under the new practice, but it was set off by the limit and not by the practice, and both the fault and its repair are about agents that die."
+  }
+ ],
+ "beside": [
+  "09-27-mission-briefings seems to belong with 09-27-review-after-each-batch: you asked for the reviews ten minutes after the talk about what the workers read from the record had begun, the same proposal covered both, and the study of 28 September judged the briefings and the reviews together.",
+  "09-29-boot-size touches two groups: the consolidation of FACTS that was skipped after batch N is told in 09-29-landing-batch-n, and the larger one began on the evening of 29 September between the talk about the practice of the batches (09-29-batch-practice-replaced) and the launch of batch 7b.",
+  "09-20-anyintegral-closure seems to come before 09-28-brief-verify-do-not-trust: it tells of the earlier decision on the same clause of `AnyIntegral`.",
+  "09-22-two-instances-of-one-trait touches 09-22-climb-batch-3: its question was met by rung P of that batch, which backed out, and it was talked through on the same morning of 23 September.",
+  "09-29-decisions-audit touches 09-28-brief-verify-do-not-trust and 09-29-landing-batch-n: the audit was asked for a few hours after batch N had landed, and the doubts about the decision on `AnyIntegral` were among its reasons.",
+  "10-02-probe-p1-cost seems to go on from 09-29-batch-practice-replaced: the waits that empty the prompt cache had been stopped inside the batch script there, and the probe ran outside it.",
+  "10-03-where-the-tokens-go seems to go on from 09-29-batch-practice-replaced: it counts the tokens of the next batches in the way of counting that was settled on 30 September."
+ ]
+}

@@ -1,108 +1,139 @@
 episode: >-
-  Worker brief with the words "verify, do not trust": a worker measured again
-  for 6.1M tokens what the record held; since then a brief names findings to
-  cite and the one new thing to measure
+  Worker brief that said "verify, do not trust" of the record: hours of runs
+  before the decision on AnyIntegral's comprises clause; since then a brief
+  names what to cite and what is new to measure
 when: 2026-09-28
 matter: >-
-  The curator had one decision to make: should the type checker accept the
-  `comprises` clause of the trait `AnyIntegral`, by which only the types that
-  it lists may extend the trait? The curator had asked for the usual briefing
-  before such a decision, which the project called the nine steps. The brief
-  for it named six things to find out: what the mathematics and the
-  specification say, what each path does today, every way that the language and
-  the library offer, what each way touches, gains and costs, what other
-  languages do, and the history. A clean Opus worker, one that is not told
-  which way the coordinator prefers, was to prepare it. After more than two
-  hours and some 240 calls the curator found this excessive for a question that
-  the type rules and a few declarations should answer, and asked what in the
-  brief had set it off.
-why: >-
-  The coordinator read its brief again and found four instructions that added
-  up:
+  After climb batch 7 one early error was left in the compiled type checker's
+  reading of the library. A `comprises` clause closes a trait: only the listed
+  types may stand below it. `AnyIntegral` lists the five integer types. Between
+  it and them stands the generic trait `Integral`, which is not listed, so the
+  checker refused the clause.
 
-  - What the record already held was listed under "verify, do not trust". So
-  the worker checked each finding again instead of citing it. The brief also
-  said that one claim on record had proved wrong, which fed the distrust.
+  A rung of batch 7 had tried three changes of the library, and with each of
+  them walk failed at the load. So the coordinator put the choice to the
+  curator. The curator asked whether it had been through the nine steps, the
+  project's way of preparing a design question: from the mathematics and the
+  specification to the history. It had not.
+course: >-
+  1. The coordinator sent a clean Opus worker, one that is not told which ways
+  the coordinator has in mind, to list every way with its evidence. Fable, the
+  largest model, was then to judge from the list.
 
-  - What each path does today was to be "measured", with the long tools named:
-  the run that counts the errors still in the way of the switch-over to one
-  library, 14 to 24 minutes each time, the interpreter tests, and the two
-  checks of microGPT under walk, one for its flat and one for its APL version.
+  2. After more than two hours and some 240 calls the curator asked what in the
+  brief had set off such a deep search. To the curator this was a question of
+  type theory, to be answered from the theory and a few declarations. The
+  worker was to be left to finish, and a cheap one to sort its calls.
 
-  - Each way that a rung had measured a few hours before was to be "measured
-  again on today's tree".
+  3. The coordinator found four instructions in its brief that added up. The
+  findings on record stood under the heading "verify, do not trust". What each
+  path does today was to be measured, with the long runs named. What the rung
+  had measured hours before was to be "measured again on today's tree". And
+  every way found was to go through all of this. The pattern came from earlier
+  briefs, for ways that nobody had measured. Here, the coordinator said, only a
+  small change of the checker was still to measure.
 
-  - For each way found, the brief asked for all these measurements on both
-  paths. This multiplied the rest.
+  4. After this answer the curator no longer wanted the worker left alone. It
+  was to be steered to what was necessary, and a better procedure was to go
+  into the protocol, the principles by which the coordinator worked. The
+  coordinator wrote to the worker at once: cite the rung's results, start no
+  long run, measure only the change of the checker, then write the note.
 
-  The brief had been written from the pattern of earlier ones. There the ways
-  were changes that nobody had measured, and measuring each was the evidence.
-  Here they had been measured, and only one thing was new: a change of the
-  checker that had been put off a week before.
+  5. That saved little. The change of the checker had been measured almost
+  whole nearly an hour before, so the message mostly ended a queue of long
+  runs. The coordinator had looked in twice in the first two hours, and had
+  noted only that the worker was running.
 
-  On the same day a review found the same in the batches. Four rungs had run
-  the stages that count the checker's errors on the unchanged library, though
-  the last gate had done so on the same bytes: 87 minutes of machine time, and
-  every total the same. The reason was a rule, that a rung records its failure
-  before its edit.
-done: >-
-  1. The coordinator steered the running worker by a message, without waiting
-  for a summary of its work. It was to cite the earlier findings, to end each
-  long run that would not finish within some five minutes, to start no new one,
-  to measure only the change of the checker, in its two forms and with the
-  short tools, and then to write the note with the type question first.
+  6. The curator asked whether the repeated runs could still be of use. So the
+  worker held each repeated number against the one on record, without new runs.
+  All agreed, or differed by a change of the tree that could be named.
 
-  2. A Sonnet worker sorted the first 295 calls from the transcript into kinds.
-  Two thirds of the time, 90 minutes, had gone into waiting for its own long
-  runs, most of which repeated what was on record. The reading, the history,
-  the look at other languages and small pairs of nearly equal programs that
-  test one rule had been cheap. By the coordinator's judgement these, with the
-  short runs on the change of the checker, were all that the question needed.
+  7. Sonnet sorted the first 295 calls. Two thirds of the time, 90 minutes, had
+  gone into waiting for runs. The coordinator told the curator that most of
+  these repeated the record. The worker's transcript and note show something
+  else. The two longest kinds, the full count of the checker's errors and the
+  whole interpreter suite, had never started. The waits were for shorter
+  counts, for compiler tests and for loading the library under walk. Of the ten
+  changed forms of the library that it loaded, three repeated the rung's.
 
-  3. The curator asked whether the repeated measurements could be of use after
-  all. The worker added a last section to its note
-  (`reviews/anyintegral-comprises-ways.md`), with one line for each: its
-  number, the number on record, and whether they agree.
+  8. Fable judged from the note, with a brief of the new kind. It measured
+  nothing and took 19 minutes. The curator got four options. Two of them rested
+  on new runs of this worker: another spelling of the clause with an edit of
+  walk, and `Integral` moved out from under `AnyIntegral`. The curator chose
+  the change of the checker, in a form of 14 lines. A form of 5 lines breaks
+  one of the team's tests, as the worker had found.
+cost: >-
+  The worker wrote 6.1M tokens into the prompt cache, and most of that came
+  from waiting with a full context. The cache keeps a context for five minutes.
+  After 13 minutes, with FACTS read whole as the brief asked, the context held
+  370K tokens. Ten times the worker then waited 7 to 10 minutes in one call,
+  and each time its next call wrote the whole context anew, 470K to 640K
+  tokens. That makes 5.5M. New runs cost as much in this way as repeated ones.
+  Only shorter waits or a smaller context would have saved it.
+method: >-
+  How a brief for such a worker was written from then on:
 
-  4. The rule went into `explorations/protocol.md`, the principles by which the
-  coordinator worked in those days: what the record has measured is handed over
-  "as findings to cite, with their sources, never as claims to verify by
-  running them again". The brief names the one thing that is new to measure and
-  asks only for that. Something is measured again only when the tree has
-  changed under it, and the brief says what changed. A clean worker is kept
-  clean of the coordinator's preferences and not of the measurements.
+  1. It gives what is measured "as findings to cite, with their sources, never
+  as claims to verify by running them again", and names each report with its
+  section.
 
-  5. A rung that has to show the count of errors before its edit takes the
-  tables of the last landed gate. The gate now also commits its list of all
-  error sites, so that this state is complete.
-worked: >-
-  The steered worker finished 14 minutes after the message. All its repeated
-  numbers agreed with the record but one, and that one was explained by two
-  rungs that had landed in between. By its usage record it had written 6.1M
-  tokens into the cache.
+  2. It names the one thing that is new to measure, or says "Measure only what
+  no record answers". Something is measured again only if the tree has changed
+  under it, and the brief says how.
 
-  Three more clean workers got such questions later that day. Their briefs had
-  a part "On record, to cite and not re-measure" or the like, allowed small
-  programs only where no record gives an answer, and forbade or bounded the
-  heavy runs. They wrote 0.33M, 0.37M and 0.46M, and took 26 to 40 minutes. The
-  questions differ, so this is no exact comparison.
+  3. It allows small programs and keeps heavy runs out, two of the three later
+  briefs by name: no suite, no stage of the gate, no count of the checker's
+  errors.
+
+  4. A clean worker is kept clean of the coordinator's options, and not of the
+  measurements.
+
+  5. The one who judges measures nothing. If a deciding fact is missing, it is
+  named as a gap, and the judgement is given on that condition.
+outcome: >-
+  The rule went into principle 5 of the protocol. Three more clean workers got
+  such briefs that day, took 26 to 40 minutes and wrote 0.33M to 0.46M tokens
+  each, about their context written once. The questions differ, and it cannot
+  be told how much came from citing and how much from having no long waits.
+
+  On the clause, the sources disagree. The specification and the checker's rule
+  of 2009 want every direct child listed. The designers' texts of 2012 say only
+  where the values of a closed trait come from, so a generic trait may stand
+  between. The later word weighs more, by an earlier decision of the curator.
+  Batch 7C brought this into the checker and the specification the same day.
+
+  In the batches, repeated measuring had another cause. Four rungs had made a
+  long count again on an unchanged library, because a rung records its failure
+  before its edit. The curator decided that such a rung takes the numbers of
+  the last gate.
 open: >-
-  The rule for the rungs stood in the briefs of batch N, which was launched
-  that night. It was not seen yet whether the rungs kept to it.
+  An integer type that a program declares itself, in another file, is still not
+  refused. It has a row in the gap ledger.
 from:
-  matter: 038e8b28-60da.2,3,5,6,7
-  why: 2503c678-183f.1,2,3,4 cb6d5a20-42e8.5 62c5f173-fb8e.6 cd24532d-1ede.2
-  done: >-
-    de918828-5c79.1,2,3,4 a35f6b8e-ef89.1,2,3 cb6d5a20-42e8.1,2,3,4
-    6fb36d1f-263d.1,2 d671c904-cf64.1,2 cd24532d-1ede.4 1da5e3f1-346e.2,5,9
-  worked: 56a34427-4b38.1,2,3
+  matter: cc8143fe-da55.6 0d32fe8f-b05c.1 6030afb2-5bcf.1,2,3,4,5
+  course: >-
+    6030afb2-5bcf.6,7 44613fe5-69b7.1 038e8b28-60da.1,2,4,6,7,10
+    2503c678-183f.1,2,3,4,5,7 de918828-5c79.1,3,5 a35f6b8e-ef89.1,2,3
+    6fb36d1f-263d.1,2 d671c904-cf64.1,2 cb6d5a20-42e8.1,2,3,5,7
+    56a34427-4b38.2,3,5,6,8 9afabbe3-8ff3.1 6e7c8f12-7422.2,3,4,5
+    e6d0402b-3225.1
+  cost: cb6d5a20-42e8.3
+  method: a35f6b8e-ef89.3,4 2503c678-183f.5,6
+  outcome: >-
+    a35f6b8e-ef89.3 56a34427-4b38.4 6e7c8f12-7422.2 d9783f0b-5eca.1,2
+    62c5f173-fb8e.6 cd24532d-1ede.4 1da5e3f1-346e.2,5
+  open: 6e7c8f12-7422.6 d9783f0b-5eca.3
 commits: >-
-  75b87fee39 the rule in the protocol, 96c0bbf6ac the gate's list of error
-  sites
+  75b87fee39 the rule in the protocol, 7e412c7c8a the worker's note, 4359d24f55
+  the judgement, 079f54ea91 the change of the checker, d8e0cd28ec the change of
+  the specification
 workers: >-
   a58f58406d1ea6d72 the worker and its brief, ab4c1675be740f8e5 sorted its
-  calls, a7f91bcf3bdd190c4 a33de6d0a62fa0c93 a6ad2787fd9cbb5ed the three later
-  ones, aff4eafbf111a9bc7 the review of the batches
-docs: reviews/anyintegral-comprises-ways.md, reviews/process-review-6b-7-7R.md
+  calls, a915344d6ea214698 the judgement, a7f91bcf3bdd190c4 a33de6d0a62fa0c93
+  a6ad2787fd9cbb5ed the three later clean workers, aff4eafbf111a9bc7 the study
+  of the batches
+docs: >-
+  reviews/anyintegral-comprises-ways.md,
+  reviews/anyintegral-comprises-judgement.md, reviews/process-review-6b-7-7R.md
 phases: 28
 kind: workers and briefs, brief that misleads, waste of tokens or time

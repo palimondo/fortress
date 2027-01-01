@@ -1,0 +1,149 @@
+episode: >-
+  Climb batch N, its landing: a green batch held for 91 minutes by a second
+  refusal, a new gate and the permission check; since then a rule of the batch
+  is weighed by its cost against what it protects
+when: 2026-09-29
+matter: >-
+  Climb batch N brought coercion into the inference of static arguments, in the
+  compiled checker, the interpreter and the specification, and gave each
+  integer type its own `MIN` and `MAX`: four rungs, built side by side and then
+  merged. On the morning of 29 September the curator saw the context of the
+  gather, the agent that merges them, fall from 700K tokens to 200K. Had it
+  been compacted, had that done harm, and should a run carry fewer rungs, or
+  the merging be split? Then the batch was green and did not land, and the next
+  runs waited for it.
+course: >-
+  The question about the gather went to the review that follows each batch. It
+  was first to find out what had filled the context.
+
+  The gate, the full test run on the merged tree, was green at 07:20 UTC. But
+  the review of the merged change had refused, and a repair had added seven
+  tests and corrected records. At 08:14 a second review refused again: two
+  programs that the checker now accepted crashed when run (ledger rows R-447
+  and R-505), and their expected-failure tests were missing. By the script this
+  ended the run.
+
+  The coordinator proposed another ruling, repair and gate, up to two hours.
+  The curator chose to land at once, to give the two tests to the next run,
+  batch 6.5b, and to change the script accordingly. The run was resumed at
+  08:46.
+
+  Now the script started the whole gate again, since the repair had added test
+  files. The curator asked what for, and the coordinator stopped it, to land on
+  the first gate. For this the first gate's output had to be moved back to
+  where the last stage reads it. The session's automatic permission check
+  refused that, and refused it again after the curator's explicit go. The
+  coordinator tried no way round it. It believed that the phone offers no way
+  to allow the step, and planned a new gate for after 09:31, when the platform
+  was due to stop the session's process.
+
+  At 08:57 the curator made a general rule of it: the workflow was built so
+  that no agent skips a test, but here a test was added, and a rule has to be
+  weighed by its cost against its benefit. The curator also wanted the usual
+  steps after the landing done without a reminder.
+
+  After a compaction the curator found nothing running, and said that the
+  session can be switched to manual approval. With that the move went through.
+  The last stage started at 09:27, since the curator did not want to wait for
+  the platform's stop, and the stop killed it before it had committed. It was
+  resumed at 09:32, with word of the edits that it had left in the tree, and
+  the batch landed at 09:45.
+
+  Seven minutes later batch 6.5b was launched. The curator asked whether FACTS,
+  the file of what is established about Fortress, had been consolidated first,
+  as the rule on file demands. It had only got new entries, and the old ones
+  that batch N had made false still stood. Before the compaction the
+  coordinator had written a shorter list of steps into its boot note, and
+  afterwards it followed this list and not the rule. A worker consolidated
+  FACTS while the batch ran.
+findings: >-
+  The review of batch N came at 10:24. Its tokens are the size of an agent's
+  context at its last call.
+
+  1. The compaction of the gather cost three minutes and 70K tokens, and no
+  mistake came from it. Of the 785K tokens before it, 280K had been there
+  before the first action. 195K of these were the rungs' reports and verdicts,
+  which the script had pasted into the prompt, though most also lay as files on
+  the branches.
+
+  2. So it was enough to take these texts out of the prompt. Fewer rungs in a
+  run would cost more, since each further run brings its own gate, review and
+  landing, 0.8M to 1.8M tokens. A gather for each rung pays only from five
+  rungs on.
+
+  3. Two rules had held up the landing: a second refusal ends the run, and any
+  repair needs a new gate. Without them the batch would have landed 78 minutes
+  earlier. What they protected, the next batch and its gate protect too.
+
+  4. But if the second gate had been left to run, the batch would have landed
+  at about 09:27, earlier than it did.
+
+  5. Five more rules had been applied where their purpose did not hold. The
+  dearest cost 54 minutes and 1.0M tokens: the judge could not let the batch
+  land and pass the findings on to the next one.
+method: >-
+  The reviewer was asked what each of the two rules had cost this run against
+  what it protected, and which other rule had "the same shape, each with the
+  smallest change". The worker who then changed the script had a limit: "where
+  a change would weaken a check that protects something real, say so and do not
+  make it."
+outcome: >-
+  Two rules came into the script that morning. A review that still refuses
+  after its one repair does not hold a batch whose gate is green, and its
+  findings go to the next batch. And after a repair of tests and records only,
+  the first gate stands: the repair runs its own tests on the merged tree, and
+  they are noted beside the gate's numbers. In 6.5b this saved a whole gate of
+  42 minutes.
+
+  Six more changes reached main after batch 6.5b had landed. Among them, the
+  judge can let a batch land, and the gather has a command that writes missing
+  reports from the run's journal into files, past its own context. In the
+  evening a post-mortem of all batches dropped the second review.
+
+  Manual approval is the way through when the permission check refuses a step
+  that the curator has allowed. But while it is on, the agents of a running
+  batch wait for prompts too. In 6.5b a judge waited 30 minutes at one.
+
+  The steps after a landing went into the manual of the batch workflow, in
+  their order, with the word that a boot note's shorter list does not replace
+  them. This was not enough by itself: after 6.5b the coordinator's message
+  left FACTS out again, and the curator had to ask for it.
+open: >-
+  The six later changes had been tried only with stubs in place of the agents,
+  and not yet in a batch that landed.
+from:
+  matter: 7faa58d1-5c9c.1 22df2096-335f.1,2,4 74cb54eb-008f.7,10
+  course: >-
+    14e98c7f-f48e.2,3 f36716cd-8823.1,2 05687c7a-24f2.1,3
+    74cb54eb-008f.5,7,9,11 5b86db56-5aab.5,6,8 1fbd6c60-e736.1,2,3,4
+    c6c417ca-8b73.1,2 4180b1f5-3f0a.1,2,3 aea8f469-8b45.1,4 5f29bc3d-bfb8.1
+    3d0880d3-2aef.1,2 b89df9bf-8377.1,2,3 810d185e-9a14.2 5b03ac84-8549.2,4,6
+    1af669cf-664a.1,2 78c04560-9e56.1,2,3,4,5,6 886ffa08-dd9f.1
+    f47f74e5-7b41.1,2 0d978e17-8364.1 9b0f78a2-ee1c.2 1b0901e7-7be9.1,3
+    67c079e2-f9bc.1,2 936bcba6-24ab.1 f959f90f-1ae7.1 a4fce18a-b262.1
+    fb2353d6-2bd9.1,3 d5feaa59-3e1a.1,3 28941d07-4071.2,3,4 05d01c67-a27e.1
+    4951416f-84ac.1 55c66f69-41c3.1,2,3,8
+  findings: 4951416f-84ac.3,4,5,6
+  method: 55c66f69-41c3.2,3 936bcba6-24ab.16
+  outcome: >-
+    1fbd6c60-e736.4,5 87248c53-c7ce.2,4 4951416f-84ac.7,8,9,10,11
+    9df24065-bd99.1 2bcce168-c37a.5,11 5682cd2d-708f.1,3 3cb3b594-b0aa.9
+    28941d07-4071.5 573d59c0-9382.5,6,7 23c47f58-ec87.3 fa36ec63-e6fc.5
+    78c04560-9e56.6 f23d860e-6b6b.3
+  open: 6aa71558-34c1.1
+commits: >-
+  3fb0cd8c18 the landing of batch N, 12d5525d50 the first rule, 9caac07dac the
+  second, 3c36c7ba19 the six later changes, 5cb418ac55 their merge into main,
+  05212ab07f the script without a second review, d3350baed5 the consolidation
+  of FACTS, dd263128a8 the steps after a landing in the manual, 413f36ac05 the
+  two owed tests, d1c53a36dc FACTS before the next launch
+workers: >-
+  a368e1e3b5dc1fb4a the gather of batch N, aa251e29999af30bf the review of
+  batch N, a3fb454215dedd6cb built the second rule, ac7b70cb024c34ffe built the
+  six later changes, a0c1454fee83f9d35 consolidated FACTS, a0be70c2548c9f1da
+  the review of batch 6.5b
+docs: reviews/batch-N-review.md, reviews/batch-6.5b-review.md
+phases: 31, 32
+kind: >-
+  climb batch, tests and gate, rule followed by its letter, work held up
+  without need

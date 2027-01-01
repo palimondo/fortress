@@ -269,7 +269,8 @@
     what: >-
       A decision without the curator again. The coordinator had put an
       automatic review behind every batch, and the curator said that nobody had
-      asked for it. The episode 09-27-review-after-each-batch has this.
+      asked for it. The episode
+      evidence/before-the-rewrite/09-27-review-after-each-batch has this.
 
       By the way of restate and hold each reply had become the whole list, so
       each point of the curator's brought all of them back. The episode
@@ -396,7 +397,7 @@
     what: >-
       The nine steps stand in the coordinator's skill, in `references/road.md`,
       with the team's own word first.
-09-22-checker-count-gate:
+09-22-climb-batch-3:
   2026-09-26:
     what: >-
       Batch 4's rung N removed a crash of the checker, 22 errors behind it
@@ -411,6 +412,14 @@
       curator's first objection in numbers. The full count was to become a
       number that each batch reports and that is never red.
     from: ec9bd90d-3e45.1,2,5 a1afc599-540a.4
+  2026-09-29:
+    what: >-
+      The option left open came with the new practice: a skeptic refuses only
+      for the change or its test, and a wrong citation is a correction The
+      episode evidence/before-the-rewrite/09-29-batch-practice-replaced has
+      this. In October the skeptic mends such things itself. The episode
+      evidence/before-the-rewrite/10-07-refusal-chain has this.
+    from: 3cb3b594-b0aa.9
 09-22-two-instances-of-one-trait:
   2026-12-31:
     what: >-
@@ -423,15 +432,6 @@
       By the post-mortem's final report of 29 October the rule that a result
       goes into the turn's final text stands in the coordinator's skill.
     docs: coordinator/postmortem-2026-09-19/REPORT.md
-09-23-batch-cost-options:
-  2026-09-29:
-    what: >-
-      The option left open came with the new practice: a skeptic refuses only
-      for the change or its test, and a wrong citation is a correction The
-      episode 09-29-batch-practice-replaced has this. In October the skeptic
-      mends such things itself. The episode
-      evidence/before-the-rewrite/10-07-refusal-chain has this.
-    from: 3cb3b594-b0aa.9
 09-24-claude-md-timeless:
   2026-10-04:
     what: >-
@@ -504,7 +504,17 @@
       That redesign had left FACTS out of the list by which a planner writes a
       briefing, and it was found after eleven weeks. The episode
       evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
-09-27-corpus-run-three-times:
+09-27-batch-6b:
+  2026-09-29:
+    what: >-
+      Batch N was resumed three times, each time with all finished stages from
+      the journal.
+    from: 1fbd6c60-e736.1,2 1b0901e7-7be9.1 67c079e2-f9bc.1,2
+  2026-09-30:
+    what: >-
+      Batch 7b was resumed after a restart of the machine and after the weekly
+      limit, and lost no finished agent.
+    from: 075c3ef7-34ef.1,2 6a735f52-e216.1
   2026-10-02:
     what: >-
       The comparison with earlier outputs was put to the curator once more, as
@@ -531,6 +541,11 @@
       among them the gate's ladder regression. The episode
       11-23-gate-compared-outputs has this.
     docs: coordinator/process-engineering/output-comparisons-2026-11-23.md
+  2026-12-07:
+    what: >-
+      A /clear did not kill batch 38b but hung it, and a resume set it going
+      again.
+    from: 2dc4958b-8a36.1,2,3
 09-27-held-list-form:
   2026-09-29:
     what: >-
@@ -591,22 +606,6 @@
     what: >-
       `record.py check` compares the old and the new text of FACTS and
       POSITIONS before each commit.
-09-27-run-resumed-not-relaunched:
-  2026-09-29:
-    what: >-
-      Batch N was resumed three times, each time with all finished stages from
-      the journal.
-    from: 1fbd6c60-e736.1,2 1b0901e7-7be9.1 67c079e2-f9bc.1,2
-  2026-09-30:
-    what: >-
-      Batch 7b was resumed after a restart of the machine and after the weekly
-      limit, and lost no finished agent.
-    from: 075c3ef7-34ef.1,2 6a735f52-e216.1
-  2026-12-07:
-    what: >-
-      A /clear did not kill batch 38b but hung it, and a resume set it going
-      again.
-    from: 2dc4958b-8a36.1,2,3
 09-28-brief-verify-do-not-trust:
   2026-09-30:
     what: >-
@@ -625,9 +624,14 @@
       skeptic reads this in the worker's transcript. The coordinator traced it
       to a line of the synthesis. The episode
       evidence/before-the-rewrite/10-02-skeptic-builds has this.
+
+      The specification's line numbers in the older tests' messages were
+      replaced by section names in one pass, and the rule to renumber them
+      went.
     from: >-
       0090f771-3097.2,4 d0267110-533d.1 076eb294-68cb.1,2 8ce7c488-4731.2,3
       244a72e8-fe8e.1,4
+    commits: dc0eee2fe7 2040cd0560
 09-29-cleaning-by-kind:
   2026-10-02:
     what: >-
@@ -636,13 +640,6 @@
       it, and the files were restored (R-576).
     from: 7f5a625b-7cee.3,4
     commits: 1ee3b0bc54 8caa42acde
-09-29-committed-scratch:
-  2026-10-02:
-    what: >-
-      The specification's line numbers in the older tests' messages were
-      replaced by section names in one pass, and the rule to renumber them
-      went.
-    commits: dc0eee2fe7 2040cd0560
 09-29-decisions-audit:
   2026-10-12:
     what: >-
@@ -652,7 +649,7 @@
       it.
     from: 0dbdcb7f-c788.1
     commits: 799e9dfc9d e2c9551e2c
-09-29-green-batch-held-by-owed-tests:
+09-29-landing-batch-n:
   2026-09-30:
     what: >-
       In batch 7b the review passed two findings on to the next batch, with no

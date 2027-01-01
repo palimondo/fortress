@@ -1,151 +1,159 @@
 episode: >-
-  Post-batch review (conformance review) after every climb batch: the review
-  from above had been lost when the batches got a script; it finds mostly open
-  points that no batch holds
+  Review of each climb batch after its landing (conformance review, post-batch
+  review): lost when the batches got a script, then brought back; it finds few
+  bad rungs, but open points that no plan holds
 when: 2026-09-27 to 2026-09-28
 matter: >-
-  On 27 September it came out that the workers of the batches hardly used the
-  project's own notes, the map of the tree and the index. The curator feared
-  that they decided locally, without the whole in view, and asked for a review
-  of the last batches from above. Such a review had last been made on 17
-  September, after the first climb of eight rungs. It had found six local
-  mistakes, and all six had landed.
-wrong: >-
-  When the climb batches got their script on 19 September, it gave each batch a
-  review of its merged change, which reads only that change. The review from
-  above was not taken over, and nobody noticed. The curator believed that
-  batches 1 to 4 had had one.
+  A climb batch is run by a script. It starts a worker for each rung, that is,
+  each piece of the work, and reviews the merged change before the push. On 27
+  September it came out that the agents of the last batches hardly opened INDEX
+  and the map any more. The curator feared that they decided without the whole
+  in view, and asked for a separate review of the last batches, as they
+  remembered it from before. The model was the conformance review of 17
+  September, which had asked whether eight landed rungs met what the designers
+  intended.
+course: >-
+  1. No such review had been made since. The script of 19 September reviews
+  only the merged change, and nobody had put the wider review back.
+
+  2. The curator wanted any repairs done before the next phase of the plan.
+
+  3. The review of batch 5 judged all rungs to be in the spirit of the design.
+  But three defects of the compiled path stood in the gap ledger and in no
+  plan. And a judge, the agent that rules on disputes in a batch, had let a
+  size be of any magnitude, where the specification allows 32 bits. The report
+  named this conflict, and the coordinator still passed on the judge's choice
+  as the default. The curator decided for the specification.
+
+  4. A study found that about one local mistake for each rung, one that
+  overlooks what the library or the record holds, still passed every check. So
+  the coordinator offered to review batches 3, 3.5 and 4 too, and the curator
+  agreed. Without asking, the coordinator also ordered a review after every
+  batch as a stage of the script.
+
+  5. The curator refused that stage: whether a batch is reviewed is the
+  curator's decision, and the coordinator may propose it. The reviews were to
+  show that the process can be trusted, not to become a part of it. For now,
+  the curator added a little later, the coordinator may offer one after a
+  batch.
+
+  6. The reviews of batches 3 to 4 and of 6 gave the same picture. Two more
+  defects had no row in the ledger, and seven questions for the curator had
+  never reached PLAN. The defects became a repair batch, 6.5. From then on the
+  batch itself was to write its questions into PLAN.
+
+  7. The reports on batches 6b and 7 offered no review, the one on 7R did. The
+  curator asked whether it would show that the process now worked, so that the
+  reviews could stop. It would not: that needs a study of how the agents
+  worked. The curator ordered both for the three batches.
+
+  8. The study said that the reviews could not stop yet. They had found 15
+  points that the checks inside the batches had not. Twelve of them had fallen
+  between batches, such as a decided repair that no batch had, or a question
+  that was to reach the curator only after the batch whose code would answer
+  it. So the coordinator adopted a new step: at each landing, every open row,
+  every default (a choice that holds until the curator says otherwise) and
+  every list for the curator gets a batch or a line in PLAN.
+
+  9. Asked now, the curator said yes to a review after every batch. The
+  coordinator had given its price as 3M tokens. The curator saw 0.5M for such a
+  worker in Claude Code and asked. The study had weighted tokens by price,
+  which the coordinator had not said. The curator also proposed to make the
+  review and the study in one pass.
+
+  10. The first joint review, of batch 7C, found a question filed for batch 8
+  that concerned a chapter which batch 7b was to rewrite. It also met one
+  argument for the third time: that the test for a known defect can wait for
+  the rung that repairs it. Judges had rejected it, but only in the files of
+  their batches. Now the rule stands in the text that every rung worker reads.
+
+  11. That evening the curator, and no review, noticed that a question put as
+  open was mostly settled by a decision they had made less than an hour before.
+  A worker and a judgement by Fable had spent 0.7M tokens on it. Since then
+  each new question is first held against the decisions on record.
+
+  12. The review of batch 6.5's first run found a fact that a worker of batch N
+  needed, 18 minutes before that batch was launched.
 method: >-
-  One Opus worker for a batch or two, reading only: no build, no program run.
-  `reviews/batch-5-conformance.md` shows the form. The worker first reads the
-  plan, the curator's decisions and the map. For each rung it reads the change
-  and its report, then the code as it stands, then the specification and the
-  team's own code beside it. It judges the rung by three standards and keeps
-  them apart: the specification, the team's practice in library and code, and
-  the reasons of the designers outside the specification. Each rung gets a
-  verdict with its evidence. Then the brief asks four questions that no check
-  inside a batch asks:
+  1. One Opus worker starts when the batch has landed. It only reads, and does
+  not repeat what the batch's own review found.
 
-  - Does a choice that was made inside the rung, and not by the curator, get in
-  the way of a later phase of the plan?
+  2. It first reads the plan, the curator's decisions and the map, then for
+  each rung the change, its report and the code as it stands.
 
-  - Is anything built twice, or built so that later work has to undo it?
+  3. It judges each rung by three standards and keeps them apart: the
+  specification, the team's practice, and the designers' reasons outside the
+  specification.
 
-  - Did the rung solve its problem as the library solves others of the family,
-  or with a device of its own?
+  4. It asks four questions that no check inside a batch asks. Does a choice
+  made inside the rung, and not by the curator, get in the way of a later
+  phase? Is anything built twice, or so that later work must undo it? Did the
+  rung solve its problem as the library solves others of the family? What did
+  it leave in its report or the ledger that should have reached the curator?
 
-  - What did the rung leave in its report or in the gap ledger that should have
-  reached the curator?
+  5. It counts the local mistakes by kind, and those about something that stood
+  in the rung's own briefing. In the study these were 5 of 17. If they do not
+  become fewer, the briefings are to become smaller.
 
-  Beside these reviews another worker sorted every mistake of this sort, in all
-  batches so far, by kind and by who had caught it
-  (`reviews/worker-global-decisions.md`). The kinds came back again and again:
-  the library's own way overlooked, the ledger not searched, a second place
-  with the same defect left, and a decision on record contradicted, even where
-  the rung's brief quoted it.
-done: >-
-  1. Each rung got a briefing from the record. A script prints the decisions,
-  the facts, the ledger rows and the library code that bear on the rung, and
-  the rung worker reads all of it before anything else.
+  6. It checks whether each open row, default and list has the right place.
 
-  2. The skeptic, the agent that checks a rung before the merging, got a check
-  for each of these kinds. If the worker names no precedent, the skeptic looks
-  for the library's own way itself. It searches the ledger with its own terms,
-  and the tree for other places with the same defect. And it holds the rung's
-  text against each decision on record, in its scope and its words.
+  7. The coordinator files each finding with the batch that it must reach, and
+  before that batch starts. The report itself stays in `reviews/`.
+outcome: >-
+  One worker reviews every batch after its landing. The coordinator launches
+  it, and the curator's yes named no end. It takes about 0.5M tokens, a seventh
+  of a batch run.
 
-  3. Each question for the curator that an agent of a batch raises has a field
-  of its own in that agent's result, and is written into PLAN when the rungs
-  are merged. Seven questions from batch 6 had stood only in the ledger and the
-  handover.
-
-  4. On 27 September the coordinator, without asking, had a worker add a stage
-  to the batch script that would review each batch right after its landing. The
-  curator refused this: the coordinator may propose such a change of the
-  process, and not decide it. The coordinator took the order back, and from
-  then on only offered a review after a landing. On 28 September the curator
-  had a worker examine whether the changes of the day before had worked and
-  whether these reviews could stop. The answer was that they could not yet, and
-  the curator said yes to a review after every batch. It is no stage of the
-  script: the coordinator launches a worker for it after each landing. So far
-  one worker had judged the rungs of a landed batch and another had measured
-  how its agents worked. The curator wanted both in one pass, and so one Opus
-  worker does both. This worker also looks whether each open ledger row, each
-  question and each default of the batch has a later batch or a line in PLAN.
-  (A default is a choice that the batch's plan makes and that holds until the
-  curator says otherwise.)
-not_taken: >-
-  To make each rung worker answer three questions in its report: how the
-  library solves this kind of problem, which ledger rows bear on the rung, and
-  on which decisions it relies, with the searches named even where they found
-  nothing. The curator saw in this side quests on which the worker is graded.
-  The briefing should put the worker in the picture, and the check stays with
-  the skeptic.
-worked: >-
-  By the study of batches 6b, 7 and 7R (`reviews/process-review-6b-7-7R.md`),
-  which warns that the numbers are small and that the skeptics now search for
-  these kinds by name:
-
-  - The skeptics caught 12 of the 17 mistakes of these kinds that were found
-  inside the batches, against 6 of 20 before. Ten of the 12 came from the new
-  checks. The briefings did less: in five of the 17 mistakes the agent
-  overlooked or contradicted a decision or a fact that stood in the rung's own
-  briefing.
-
-  - The reviews after the landing found 15 points more, none of which held up a
-  landing. Three were mistakes of a rung. Twelve were points that nobody held,
-  such as a ledger row whose repair was decided and which stood in no batch's
-  plan, or a question for the curator that was planned to be asked only after
-  the batch whose code would answer it.
-
-  - Each review took about 0.5M tokens, where batch 7R took 3.1M. Both numbers
-  are the size of each agent's context at its last call, added up, as tokens
-  were counted then. The coordinator had first told the curator 3M a review.
-  This came from the study, which had weighted all tokens by their price, each
-  repeated reading from the cache too, and the coordinator passed its number on
-  as plain tokens.
+  Eight reports covered batches 3 to 7C and the first run of 6.5. None judged a
+  landed rung to be against the spirit. Batch 6.5 repaired the five defects
+  from the reviews of batches 3 and 5 within these days.
 open: >-
-  When the review can stop. The study proposed: after two batches in which it
-  finds nothing that a check of the open points at the landing would not have
-  caught. There was no proven remedy for an agent that overlooks what stands in
-  its own briefing. The next plans were to say with each item of a briefing
-  what the rung should do with it, and if that failed, the briefings were to
-  become shorter.
+  When the reviews can become fewer. The study's measure was two batches in
+  which the review finds nothing that the filing at the landing would have
+  caught. The first two joint reviews did not meet it.
 
-  In batch 6b a judge, the agent that rules on what follows a refusal, had
-  rejected an argument: that the test for a known defect can wait for the rung
-  that will repair it. The same argument was made again in batches 7R and 7C,
-  because the ruling lay only in the files of batch 6b. In the evening of 28
-  September the ruling was put as one sentence into the text that every rung
-  worker reads. No batch had shown yet whether this helps.
+  Whether the rule on tests helps, now that every worker reads it. No finished
+  batch had run with it yet.
 from:
-  matter: 958165c7-81a9.1,2,3 0626b6e2-839b.2,3 1ca120e2-9c20.9
-  wrong: 027c3522-2aea.1,2 76ee4ecd-1604.1,3 95f73058-f6ca.1 1ca120e2-9c20.15
-  method: 76ee4ecd-1604.1 b49291df-2884.1,2,3 c1b55add-dea6.1 1ca120e2-9c20.9
-  done: >-
-    a5787969-193d.1 1f497118-b8c4.2,3,4 86561999-e72c.1 1de9fcd9-bb02.1,2,6
-    3995ede5-294f.1,3 5156fdbd-2b02.4,5 b8c83ca8-9458.3 485db45e-86aa.1,2
-    c1b55add-dea6.1,3 f9784ac0-3126.8 cd24532d-1ede.1 1ae52c73-b21e.2
-    fff80f56-7c9a.3,4
-  not_taken: >-
-    2c0054d9-8e5b.1 30fba54f-bead.1,2,6,7 e915d598-06d5.4,5 724053dd-ba28.6
-  worked: >-
-    62c5f173-fb8e.4,5 105cde40-f43d.1,5 49e9e26b-55de.4,6 1ae52c73-b21e.1
-    fff80f56-7c9a.1,2
-  open: 62c5f173-fb8e.7,11 1da5e3f1-346e.1,3,6,7,8
+  matter: 0626b6e2-839b.2,3 958165c7-81a9.1,2,3 76ee4ecd-1604.1
+  course: >-
+    76ee4ecd-1604.1,2,3 027c3522-2aea.2 1ca120e2-9c20.5,9,16 0b0cfcf4-2feb.2
+    c318c7b8-9203.1,3 b49291df-2884.1,2,3,7 39b79439-cae3.3 d839366d-48d9.1
+    6f04d211-13e1.1 f88435a8-f03c.4 35d265fb-0204.2 1de9fcd9-bb02.1,2,4,6
+    3995ede5-294f.1,3 5156fdbd-2b02.4,5,6 f29f06ed-652d.7 9374a151-609d.2,4
+    697ccbb2-c880.2 1f497118-b8c4.3,4 86561999-e72c.1 f3a08848-7a02.3
+    996ebcb9-7aeb.3,5 b61cba50-65f7.1 b8c83ca8-9458.3 485db45e-86aa.1,2
+    c1b55add-dea6.1,2,3 52350074-ffdb.3 f9784ac0-3126.8 13886b52-d0cb.5,8
+    105cde40-f43d.1,5 49e9e26b-55de.4,9 62c5f173-fb8e.3,7,11 cd24532d-1ede.1
+    1ae52c73-b21e.1,2 fff80f56-7c9a.1,2,3 e748dd3a-b18b.1,6,7 c1762a5e-9bdd.1
+    494f1b9d-d326.1 73e56c95-6632.2 9c0c0759-4dbc.2,3,8
+  method: >-
+    76ee4ecd-1604.1 35d265fb-0204.1,3 fff80f56-7c9a.4 1da5e3f1-346e.3,7
+    62c5f173-fb8e.7
+  outcome: 1da5e3f1-346e.4 62c5f173-fb8e.11 3f26ae4f-b2e3.1 fff80f56-7c9a.2
+  open: 62c5f173-fb8e.11 e748dd3a-b18b.6,7
 commits: >-
-  2bfe8f0555 the skeptic's checks, e840949598 the questions into PLAN,
-  f5d7b8feb4 the sentence on tests, 7feff615de the briefing of each rung,
-  9d62feffd3 the one review after every batch
+  832f1c004e batch 6's seven questions filed by hand, e840949598 the gather
+  writes questions into PLAN, 9d62feffd3 the decision for one joint review,
+  88ccf8217e the first filing by a worker, 7a9d6fb732 the filing after 7C's
+  review, f5d7b8feb4 the sentence on tests, 6016fac3f8 the filing and its check
+  in the manual, 1621c61ee0 the filing after 6.5's review
 workers: >-
-  aac71c8b20916130b batch 5, whose brief has the four questions,
+  aac71c8b20916130b batch 5 and its brief with the four questions,
   a74e472d6da1aff51 batch 3, aa3bcb5320a894236 batches 3.5 and 4,
   ad24d8834d12b4eed batch 6, a3b6a9510a5f5b738 batches 6b and 7,
-  ac6383b7bc198ce8b batch 7R, ab15a07ab6597a63a who caught what,
-  aff4eafbf111a9bc7 whether the changes worked, a5cffdf368be44d61 the first
-  review that is one task, of batch 7C
+  ac6383b7bc198ce8b batch 7R, ab15a07ab6597a63a the local mistakes of all
+  batches, aff4eafbf111a9bc7 the study of batches 6b to 7R, a5cffdf368be44d61
+  the first joint review and its brief, a78f61185de5cd36a the joint review of
+  6.5's first run, a3932a16e36192b7d the filing into PLAN
 docs: >-
+  reviews/batch-5-conformance.md, reviews/batch-3-conformance.md,
+  reviews/batch-3.5-4-conformance.md, reviews/batch-6-conformance.md,
+  reviews/batch-6b-7-conformance.md, reviews/batch-7R-conformance.md,
+  reviews/batch-7C-review.md, reviews/batch-6.5-review.md,
   reviews/process-review-6b-7-7R.md, reviews/worker-global-decisions.md,
-  reviews/batch-5-conformance.md, reviews/batch-7C-review.md
-phases: 28
-kind: climb batch, rule lost in a rewrite, done without the curator's yes
+  reviews/rung-conformance-1-4.md, coordinator/climb-batch-workflow.md
+phases: 27, 28
+kind: >-
+  climb batch, questions and decisions of the curator, check that misses the
+  fault, done without the curator's yes

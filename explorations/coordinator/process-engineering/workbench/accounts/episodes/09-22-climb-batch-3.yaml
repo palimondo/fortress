@@ -1,0 +1,149 @@
+episode: >-
+  Climb batch 3 ended without landing over a count of checker errors, 103 where
+  102 was declared; the count now only reports, and of eight priced changes to
+  the batch script, those explained singly were taken
+when: 2026-09-22 to 2026-09-24
+matter: >-
+  A climb batch is one run of a script. Workers each make one change, a rung,
+  and a skeptic checks each. A judge rules on what follows a refusal or a red
+  gate. The rungs are then merged and reviewed together, and the gate runs all
+  tests.
+
+  In batch 3 the gate also counted, for the first time, the errors that the
+  compiler's type checker finds in the interpreter's library, 93 at that time.
+  A fall was green. A rise was red, unless it was exactly the total that a rung
+  had declared in the plan. The batch was expected to end at 23. The
+  coordinator had first said 2, by subtracting across separate measurements.
+
+  Four minutes after the launch, on the evening of 22 September, the curator
+  asked whether such numeric targets could halt the batch.
+course: >-
+  The coordinator answered at once, without opening the script, that they could
+  not. At worst a judge would declare the measured number and the gate would
+  run again.
+
+  Rung P, on which most of the expected fall rested, stopped for a good reason,
+  told in an episode of its own. What remained was the rise to 102 that rung L
+  had declared. That number had been measured, but on a copy of the library,
+  before the rung made its own edit. The rung then had to write one clause
+  otherwise, as the specification demands, and its own table said 103. In the
+  five and a half hours before the gate ran, nobody compared the two, or looked
+  at the expected numbers again after P had dropped out.
+
+  The run ended without landing. All tests had passed, and the count was the
+  one red line. The first explanation was that the review of the merged change
+  had refused a second time, over records and tests that were owed, and that
+  the script allows it one repair. So no judge ever saw the red count.
+
+  On the curator's word one worker finished the batch by hand. It declared 103,
+  supplied the owed tests, corrected the records, ran the whole gate again and
+  only then pushed. Five of six rungs landed.
+
+  The curator asked what the batch had cost. It was 1.6M tokens for each rung
+  that landed, against 1.25M in batch 2. A third had gone into four refusals by
+  skeptics, each of which brought a judge, a repair and a second skeptic. Two
+  had found real faults, and two were over a false phrase and a wrong line
+  number, for which the skeptic had already written the right text. The judges
+  had run on Fable, the scarcest model.
+
+  The curator asked whether more rounds of repair would have been better. The
+  study could not say, since it ended where the run ended. A second one priced
+  what came after the stop. It also priced one more round, some 1M tokens and
+  an hour, and read in the script where that round would have led. This decided
+  the matter and overturned the first explanation. The script read the declared
+  numbers once, at the launch, so no judge could have changed them, and every
+  further round would have ended at the same red gate.
+
+  The coordinator sent eight priced changes in one message and recommended six.
+  The curator understood almost nothing of them, perhaps for the many numbers.
+  They remembered having doubted the count when it was introduced, and asked
+  for a new look at it.
+
+  The doubt was on record: a count does not say how much work is left. The
+  coordinator had promised to bring the stage back as a plan of its own, and it
+  had come back as one line in a list, to which the curator said yes. The new
+  look showed that the number cannot tell progress from harm. The checker skips
+  its later checks on a file in which the earlier ones find errors, so whoever
+  repairs those brings new errors to light.
+
+  After a compaction the coordinator listed its six changes again as
+  unanswered, and the curator had to reject them a second time. Then it offered
+  only the two that keep a batch from stalling in this way, in a sentence each,
+  and these were approved and built the same morning.
+
+  Batch 3.5 ran on the mended script in the next night and landed without help.
+  But three judges had again run on Fable, and 90 percent of the week's tokens
+  were gone. So the coordinator proposed to make the script cheaper, one option
+  at a time. The curator put the one on the judges into a sentence of their own
+  and approved it in that sense. For two smaller ones the coordinator told what
+  the script does today, what would change, what that saves and what could go
+  wrong, and both got a yes at once.
+outcome: >-
+  1. The total of the count is only reported, beside the declared number, which
+  is now a prediction. The reviewer of the merged change explains every row of
+  the table that has risen by a named edit of a rung. A row without an
+  explanation goes to repair.
+
+  2. The skeptic compares the total in the rung's own table with the one in its
+  report. A difference is corrected, and the rung is not refused for it.
+
+  3. A judge's first ruling on a rung, or on the merged change, runs on Opus,
+  and only a second one on the same thing on Fable.
+
+  4. When the review refuses, its judge no longer waits for the gate, though
+  this saves little. And the gate writes under the ignored `tmp/` until the
+  landing, so that a stopped run leaves no untracked files.
+
+  Batch 3.5 had run with the first two, but its count stayed at 103, so a rise
+  had not yet tried them. No batch had run with the others.
+not_taken: >-
+  Red only above the sum of what the rungs measured: this can still stop a
+  batch for a joint effect that nobody caused.
+
+  Moving the text that all agents share into the system prompt, to save tokens:
+  each agent reads it from the cache at every call, wherever it stands. Only a
+  shorter text helps.
+open: >-
+  The option with the largest saving, 1.3M tokens in such a batch: a skeptic
+  who has already written the right text approves, and names the corrections.
+  But second skeptics had found further faults. The coordinator had recorded it
+  as not taken, then saw that the curator had never had it explained. The
+  question was still to be put.
+from:
+  matter: >-
+    37e8ab35-ad24.1 a3192848-6697.2 f8ea029e-5832.1,2 cd3ce295-6ae8.1
+    b3a520fe-0601.1
+  course: >-
+    37e8ab35-ad24.1 59e3fba2-7d7a.2,3,8 55f9d292-d907.1,3,4,5
+    59b617e1-5add.2,3,4,5,6,7,8,9,10 b421be82-b442.1 52e662bd-7e72.3,4,6,8
+    fc5f6880-1918.1 24107031-128e.2,3,4 b450ce33-95ed.1,2,3,4
+    58d9eae4-8712.1,2,3,4 ce999514-902a.6,7,8,9,19
+    f6a0ce6e-7f3f.4,6,8,9,10,11,13 8cf60847-1a39.1 447d92ba-0258.5
+    80e33a92-b410.11,12 9c350319-9b75.2 711f7a61-3c52.2,3,4,6 2b807337-9609.5,6
+    5214f2d2-8d7b.1,3 3d7df377-f4a0.5,6 f3728d9b-c788.1 469a8367-9ad6.2
+    f8169b6e-03b2.4,6 5decadf0-8c49.1,3 f78f7eac-2a3a.4,5 abf33c81-2a33.3,4
+    bbdf8502-cc10.3,4,5,6,7 b6ab13a5-48ac.1 ab85eabc-7b5e.1,2,3 0882c8f4-7b8d.1
+  outcome: f14339fc-a9af.1,2,3 bbdf8502-cc10.4 f86e592e-df51.1,2,3
+  not_taken: 24107031-128e.5 ce999514-902a.16,17
+  open: b90e2fca-b5ae.4,5,6 18ddcc33-4542.9
+commits: >-
+  7b93130a97 the stage, d610695c0c batch 3 launched from here, 0839428f11 the
+  103 declared, 1f01052bda batch 3 landed, 228b35c494 the first study,
+  b82154b309 the second, a8320da7bd the review of the stage, a2b4809a52 the
+  count reports, abdfbb2db2 batch 3.5 launched from here, 666a24d06a batch 3.5
+  landed, 343ad91df0 the judges, 9ed2a2109e the early judge and the gate's
+  output, 87ad36c6ea the record corrected
+workers: >-
+  ab9491d2819648f2c why the run stopped, a50efdf3f5a5b5e1b finished batch 3,
+  a7037170f1bbece85 the cost of the run, af33a9f33a20fe82f the cost of the stop
+  and the options, ae1ba537f9fcd8f76 the review of the stage, aa56d713829d432dc
+  the change of the stage
+docs: >-
+  coordinator/checker-gate-review.md, coordinator/climb-batch-3-cost.md,
+  coordinator/climb-batch-3-redesign.md,
+  compile-ladder/climb-batch-3/RECORD.md,
+  compile-ladder/climb-batch-3.5/RECORD.md
+phases: 22, 23
+kind: >-
+  climb batch, tests and gate, wrong measure for the goal, waste of tokens or
+  time
