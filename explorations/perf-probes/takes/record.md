@@ -40,6 +40,7 @@
 | R-831 | A trait whose `comprises` clause names a `where` variable can declare a coercion, on both paths. | `tests/CoercionToOpenTypeTrait` |
 | R-1370 | A call of a generic function whose static argument is an opened size can be an operand or an argument. A call of an operator or a dotted method at such a size cannot yet: the third draft below. | `one_library_tests/OneLibraryOpenedSizeAsOperand`, was `XXX…` |
 | R-1825 | `members` ends it. The two commits are theirs (`5e9fe1925a`, `c9aba6ece8`; here `cd12507666`, `f48239fa72`), so whoever lands second leaves them out. | `ConditionBetweenOneArgument`, was `XXX…` |
+| R-1634 | A reference that writes the static arguments of a functional method's own takes those of its type from the arrow type that receives it, and the `where` clause is asked there. | `FunctionalMethodAsValueWrittenCompiled`, new; `XXXFunctionalMethodAsValueWrittenRefused`, `XXXFunctionalMethodAsValueInScope` |
 | R-513 | Under walk, a coercion with static parameters of its own converts: to a generic type at the target's static arguments, and to a type without any. | `tests/CoercionOwnStaticRungK`, was `XXX…` |
 
 ### With the last piece, the Return Type Rule at a tuple instance
@@ -95,7 +96,7 @@ From the reader (`READER.md`). Each shows on `d1bbbfa4ca` too. The programs are 
 - **F-390, F-636, F-669:** the sentence on R-1764 goes from each.
 - **F-278:** "The compiled checker refuses a tuple expression at a function over `Index` (R-805, a gap of the checker)" goes.
 - **F-181:** "A function's or method's own clause that introduces a `where`-clause variable compiles, and the compiled call dies (R-867)" becomes "…compiles, and the variable is a static parameter of the compiled declaration". Of its tests, `XXXWhereVariableCallCompiled` with `WhereVariableCallCompiledLink` is `one_library_tests/WhereVariableCallCompiled`.
-- **F-547:** of its limits, "a coercion's own `where` clause binds no variable and its trait constraints are not read (R-1752, R-1753)" goes.
+- **F-547:** of its limits, "a coercion's own `where` clause binds no variable and its trait constraints are not read (R-1752, R-1753)" goes. So does "a written reference to a functional method of a generic trait is refused as a value (R-1634)".
 - **F-62:** "before that, the front end refuses such a clause on a trait that declares a coercion (R-831)" goes. The fact's words on the probe's fix past that refusal, in `CoercionLifter`, go too: the third rung repairs it.
 - **F-270, F-456:** "the checker refuses such a call as a juxtaposition operand (R-1370)" goes from each. In F-456 the limits gain: a dotted method, an operator or a varargs declaration at an opened size dies, or is refused as an operand (the draft above).
 - **F-128:** the exception "a coercion with its own static parameter, unless it is a numeral coercion (R-513)" goes.
