@@ -24,6 +24,10 @@ object Tag[\T\]() end
 trait Puts
   put(xs: Any...): String = "Any..."
   put[\T\](p: (T, String)): String = "(T, String)"
+  beside(self, xs: Any...): String = "Any... " || |xs|
+  beside(self, p: (Any, String)): String = "(Any, String)"
+  besideAt(self, xs: Any...): String = "Any... " || |xs|
+  besideAt[\T\](self, p: (T, String)): String = "(T, String)"
 end
 object Put extends Puts end
 
@@ -95,6 +99,10 @@ run(): () = do
     assert(Put.put(f, q), "(T, String)", "one of them a function")
     assert(Put.put(p, q), "(T, String)", "one of them a pair")
     assert(Put.put(p, z), "Any...", "and no String")
+    assert(beside(Put, z, q), "Any... 2", "a functional method, two values beside the receiver are no pair")
+    assert(beside(Put, p), "(Any, String)", "a functional method, a pair beside the receiver")
+    assert(besideAt(Put, z, q), "Any... 2", "a generic functional method, two values beside the receiver")
+    assert(besideAt(Put, p), "(T, String)", "a generic functional method, a pair beside the receiver")
     println("PASS")
   end
 
