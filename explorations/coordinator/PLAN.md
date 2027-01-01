@@ -28,10 +28,10 @@ Written by the coordinator at 00:59 UTC on 2027-01-01, at the curator's word of 
 2. **The arc on FACTS, the trial. Done** at 02:40 UTC on 2027-01-01, by his go (`c86b0554-8fc5`, `2e8a25a0-6b2c`); he has not seen it yet.
    - **The lens:** `process-engineering/workbench/arcs/facts/arc.yaml`, asked by `arc.py`. What a fixed step or a script does has held, and what a text only asks for mostly has not; each clean-up of FACTS grew back.
    - **The final report,** out of the arc and the control sample: `process-engineering/workbench/arcs/facts/reports/final.md`. Four proposals for step 4, the first being that a rewritten instruction is held against his marked orders before it lands, and three questions that are his (`HELD.md`).
-3. **Two more arcs, in the form that step 2 has shown to work.** They are ready to start (`process-engineering/workbench/arcs/`, `make.py go worker-ground` and `make.py go rewritten-texts`), some 1.4M each, an estimate.
-   - **What reaches a worker of a batch:** the ledger's rows, this plan, a batch's record with its reading lists, the briefs typed by hand, and the role files. Of his list of the texts, only these touch a batch; the others stand below, beside the running batch. Without it, the same remedy is tried again: a prompt that overrides the skill was found four times from October to December, and mended in one place or none each time.
-   - **Orders and rules when their texts are written anew,** the coordinator's addition, told him at 01:44 UTC and not answered: step 4 writes such texts anew, and 17 episodes tell of orders that fell out in a rewriting (`process-engineering/workbench/arcs/evidence/subjects/against-our-lists.md`).
-4. **Both skills, the role files and the planner's brief are sharpened from steps 2 and 3.** The skill writer, then fresh readers. The like job of 31 December wrote some 1.7M. Without it, the batch runs on the old grounds.
+3. **Two more arcs. Done** at 03:41 and 04:14 UTC on 2027-01-01, 1.6M and 1.4M; he has seen neither.
+   - **What reaches a worker of a batch** (`process-engineering/workbench/arcs/worker-ground/arc.yaml`; `arc.py worker-ground` prints it): a command in a worker's first step is run, and the lists and orders behind it kept losing something when a text was written anew.
+   - **Orders and rules when their texts are written anew** (`arcs/rewritten-texts/arc.yaml`), the coordinator's addition, told him at 01:44 UTC and not answered: each large rewriting lost some. A reader with the full old text finds most of them, and only his own orders show what the old text had lost already.
+4. **The workers' skill, the role files, the planner's brief and the batch's script are mended from steps 2 and 3.** The proposal, with the message for him, is `process-engineering/next-steps-2026-12-31/step-4-from-the-arcs.md`: five things to build, the check of a rewritten text first, and no skill written anew before this batch. It waits for his go. Some 2M, an estimate; the like job of 31 December wrote 1.7M. Without it, the batch runs on the old grounds.
    - Settled on 31 December already (`effca517b8`, `28c8d617d5`): no role file ranks itself above the skill, and the five contradictions between role files and skill are mended. The report on the prompts (`process-engineering/prompt-layers-2026-12-30/REPORT.md`) was written before that.
    - Left of that report, and wanted here: each rung's reading list stands in the batch's record again, with its reasons; the briefs of the planner and of both reviews get a file; the comparison of what the workers are told with what they were told last time runs once before the launch.
    - Left too, and only if it comes out of the same work: the 30 standing paragraphs that the skill repeats go. The batch loses nothing but tokens by them.
@@ -41,11 +41,11 @@ Written by the coordinator at 00:59 UTC on 2027-01-01, at the curator's word of 
 8. **Fable 5.1 reviews the plan.** 0.1M to 0.6M for climb batch 45, at three to four times the price.
 9. **His go.** The message lists each default that lands, and each piece of the team's code that is deleted. Then the base build, and the launch. Climb batch 46's run wrote 12.0M.
 
-From step 3 to his go that is some 7M to 8M, about two points.
+From step 4 to his go that is some 5M, about one and a half points.
 
 **What waits for an answer of his,** in the order in which the path meets it:
 
-- Before step 4, the three questions that the final report on FACTS leaves to him (`HELD.md`), after the homework for each.
+- Before step 4, his go for the proposal. The three questions that the final report on FACTS leaves to him (`HELD.md`) hold up neither this step nor the batch, which runs on what holds today; they come after the homework for each.
 - Before step 4 lands, he is told how item 703 stands: his own words answer it, and a changed role file lands like a change of `fortress-repo`, after a fresh reader and where he can see it (`process-engineering/next-steps-2026-12-31/two-asks.md`, 2).
 - Before step 6, item 727, in its new form: what may keep a rung from mending a known gap that it has in hand. The message is ready (the same file, 1). The study's other three proposals need no word of his: P-213 and his standing order on Fable's review settle two, and the third, a section that names its rule and where in the language that rule has to hold, goes into the plan as the coordinator's trial. Until he answers, P-180 holds: a rung mends the open rows of its files, or says why one stays.
 
