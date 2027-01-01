@@ -1,0 +1,17 @@
+(* A method with static parameters that an assumed trait declares beside one without takes part in the choice at a call on the assumed receiver (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfGenericOverloadWalk
+export Executable
+
+trait Shown end
+object Word extends Shown end
+trait Picker
+  pick(a: Any): String = "any"
+  pick[\X extends Shown\](a: X): String = "shown"
+end
+object P extends Picker end
+
+run(): () = do
+  assert((P asif Picker).pick(Word), "shown", "the overload with static parameters")
+end
+
+end

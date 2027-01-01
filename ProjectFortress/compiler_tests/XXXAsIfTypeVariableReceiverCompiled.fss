@@ -1,0 +1,22 @@
+(* A call at a receiver, or a functional method's self, that is assumed to have the type of a static parameter runs the body that this type gives at the instance (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfTypeVariableReceiverCompiled
+export Executable
+
+trait Named
+  greet(): String = "Named greets"
+  tag(self): String = "Named tag"
+end
+object Leaf extends Named
+  greet(): String = "Leaf greets"
+  tag(self): String = "Leaf tag"
+end
+greetAt[\T extends Named\](x: T): String = (x asif T).greet()
+tagAt[\T extends Named\](x: T): String = tag(x asif T)
+
+run(): () = do
+  assert(greetAt[\Leaf\](Leaf) || ", " || greetAt[\Named\](Leaf), "Leaf greets, Named greets", "a dotted method")
+  assert(tagAt[\Leaf\](Leaf) || ", " || tagAt[\Named\](Leaf), "Leaf tag, Named tag", "a functional method")
+  println("PASS")
+end
+
+end

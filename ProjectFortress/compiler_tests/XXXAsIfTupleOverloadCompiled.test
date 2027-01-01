@@ -1,0 +1,3 @@
+tests=XXXAsIfTupleOverloadCompiled
+compile
+compile_exception_contains=Can't compile a type assumption at an argument of a call that a declaration can take with others as one tuple or in a varargs parameter yet

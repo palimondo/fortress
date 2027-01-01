@@ -1,0 +1,15 @@
+(* A call of an overloaded function with its argument assumed to have the type of a static parameter, where a declaration takes a pair: the call runs that one at an instance whose static argument is such a pair's type, and the other one elsewhere (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfTupleOverloadCompiled
+export Executable
+
+object Word end
+told(a: Any): String = "any"
+told(a: (Word, Word)): String = "pair"
+telling[\T\](a: T): String = told(a asif T)
+
+run(): () = do
+  assert(telling[\Word\](Word) || ", " || telling[\(Word, Word)\]((Word, Word)), "any, pair", "an argument at a static parameter")
+  println("PASS")
+end
+
+end
