@@ -7158,10 +7158,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             return oneEach || !known;
         }
 
-        /* Whether it runs in the place of o where both take the arguments: its parameter types lie below o's, or they are o's and its trait lies below o's. */
+        /*
+         * Whether it runs in the place of o where both take the arguments: its parameter types
+         * lie below o's, or they are o's and its trait lies below o's; where one of the two has a
+         * varargs parameter, at one of its expansions.
+         */
         boolean isBelow(AssumedMethod o, TypeAnalyzer types) {
             TypeSchemaAnalyzer schemas = new TypeSchemaAnalyzer(types);
             Type taken = Members.schemaBesideSelf(signature), takenByO = Members.schemaBesideSelf(o.signature);
+            if (signature.varargsType().isSome() || o.signature.varargsType().isSome())
+                return new OverloadingOracle(types).replaces(owner, taken, o.owner, takenByO);
             return schemas.subtypeED(taken, takenByO) &&
                 (!schemas.subtypeED(takenByO, taken) || types.lteq(owner, o.owner) && !types.lteq(o.owner, owner));
         }
