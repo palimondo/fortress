@@ -10,7 +10,7 @@ Prepared at 04:30 UTC on 1 January 2027 by a clone of the coordinator. The propo
 >
 > **What the three arcs say together**
 > - Fifteen of our remedies were a rule in a text. None of them has held for good. Eight came back, four held in part, and for three nobody has looked yet.
-> - Most of the time nobody ignored the rule. Four of the eight had fallen out when the text was written anew or copied, and nobody noticed. In two, the rule stood there and wasn't followed.
+> - In half of the eight, nobody had ignored the rule: it had fallen out when the text was written anew or copied, and nobody noticed at the time. In only two, the rule stood there and wasn't followed.
 > - Workers do act by what they meet in their first reading. What we don't do is notice what a new text has lost.
 >
 > So I'd build the harness there: where a text is rewritten, and where a batch is launched.
@@ -32,7 +32,7 @@ Prepared at 04:30 UTC on 1 January 2027 by a clone of the coordinator. The propo
 
 ## The count, looked at step by step
 
-`arc.py --steps` prints for the three arcs: 36 steps, 16 of them with the form "rule in a text": 9 came back, 4 in part, 3 nobody looked, none held. **It holds as printed, with three limits.** Each label is one writer's judgement, and a step with two forms is counted under both.
+`arc.py --steps` prints for the three arcs: 36 steps, 16 of them with the form "rule in a text": 9 came back, 4 in part, 3 nobody looked, none held. **It holds as printed.** But each label is one writer's judgement, and a step with two forms is counted under both.
 
 - **Two of the 16 are one event:** `leaner-briefings` and `redesign-reviewed-in-the-curators-place` both tell the night of 8 October. So 15 remedies, 8 that came back.
 - **Why the eight came back:**
