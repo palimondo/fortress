@@ -252,41 +252,7 @@ On `0c975024fd`; its code is that of `0e8db79d6e`.
 
 ## What the record takes over
 
-Each probe has a `record.md`. This is what they say otherwise now, where the three stand together, and what the last commit brings. A row without a place ends with step 4.
-
-**Rows that end:** 1507 (`dispatch`), 1510, 1581, 1310 (`dispatch`), 1048, 1827; of 1723 and 1331 the compiled half; 1538 with `members`' third rung, and 1216 and a part of 818 with the type assumption.
-
-| row | test |
-|---|---|
-| R-1510, R-1581 | `one_library_tests/OneLibraryVarargsExpansionOrder` |
-| R-1723, R-1331, compiled | `one_library_tests/OneLibraryVarargsTakesTuple`. Walk's half of 1723 stays, `tests/XXXVarargsExpansionTakesPair` |
-| R-1048 | `GenericBesideTwoObjectsWithin`, `GenericBesidePairAtWiderPair`, `OverloadReturnTupleDomain`, all three were `XXX…` |
-| R-1827 | `VariableBelowVariableAtArrow`, was `XXX…` |
-
-**Drafts that are not to be opened** where all three land:
-
-| draft | why |
-|---|---|
-| `takes`, `XXXGenericDottedBesidePairCompiled` | passes since `dispatch`, promoted |
-| `takes`, a dotted method that only its `where` clause bounds | ends with `dispatch`'s second rung, `WhereDottedRunTime` |
-| `takes`, `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32` | refused since `db31aa5669`. Walk still loads it, so the row opens for walk alone |
-| `takes`, the valid pair that R-1544 costs | accepted, `DottedReturnsItsOwnTuple` |
-| `takes`, a generic functional method and the one that it overrides, whose owners have other numbers of static parameters | `f8247e02cd` of `members` mends it, and its `record.md` has the row, as fixed |
-| `members`, `XXXFunctionalMethodWhereStaticArgument` | passes, promoted |
-| `members`, `XXXWhereBoundMemberOrderCompiled` | passes since `da5ad14ad1` |
-| `members`, the two on a clause that the scope leaves open | end with the type assumption (`ASIF.md`) |
-| `dispatch`, `XXXFunctionalMethodTypeConditionCompiled` | passes, promoted |
-
-**Facts whose text changes with the last commit,** beside what the three files say:
-
-- **F-75:** the sentence "At a tuple of object types the rule still compares the instances that cannot meet" goes, with its example, and so does what pins R-1048's. **F-174:** the checker's refusal of R-1048 goes from the sets that each path fails.
-- **F-483:** "Beside a type parameter's type the rule reads the pair as written" goes: it reads it as it is grouped.
-- **F-564:** "The compiled checker does not let them reach it (R-1510)" goes.
-- **F-640:** the limit R-1827 goes. Where a template casts to a type variable, the class loader converts the value (`MethodInstantiater.visitTypeInsn`).
-- **F-641:** the limit R-1723 stands for walk. The compiled checker reads a varargs declaration's expansion to one parameter as taking a tuple.
-- **New:** "**A call that gives a varargs declaration all its values as one tuple says so in the tree.** Its argument is a tuple expression with one element, the tuple (`STypesUtil.asOneArgument`). `DeclarationChoice` chooses it, and the code generator hands over the elements of a tuple expression and chooses nothing."
-- **New:** "**A dispatch method asks a varargs declaration twice,** once for the values one by one and once for all of them as one tuple, each at its own place in the order (`OverloadSet.ArmCalls`, `OverloadingOracle.beforeTogether`)."
-- `references/compiler.md`, "The checker's gaps": the point on the Return Type Rule at a tuple of objects (R-1048) goes. "Type assumptions": its list of refusals changes by `ASIF.md`.
+`record.md` beside this report: the rows that end, those that the other three `record.md` draft and that are not to be opened, new rows, and the facts whose text changes.
 
 ## Found beside it
 
@@ -296,8 +262,8 @@ Each probe has a `record.md`. This is what they say otherwise now, where the thr
 - **A generic method that another one replaces with another number of static parameters of its own dies at the call through the trait:** `m[\V\](u: V, w: Any)` over `m[\U, W\](u: U, w: W)`, `NoClassDefFoundError`. The reader of `takes` has the same with programs of its own (`Ro3`, `Ro4`), and `takes`' `record.md` drafts the row.
 - **`NodeUtil.isTraitType`,** the team's, has no caller since `probe/members`. It says whether a type is a trait's. I left it, since that is that branch's to say.
 - **A map display whose one pair holds two pairs is read as two entries,** on both paths: `{ a |-> b }` for `a` and `b` of the type `(String, ZZ32)`, at `opr {|->[\K, V\] xs: (K, V)... }`, gives `|xs|` 2 (`programs/MapTwoPairs.fss`). The pair `(a, b)` is taken for two values. By `basic/expressions/aggregate.tex`, "Map Expressions", it is one entry.
-- **Two objects that inherit one operator method at two bounds stop the compile,** 'Two arms of a dispatch method that their order cannot tell apart': `Five[\T extends Object\]` and `Six[\T extends Any\]` below `Holds[\T, OTIMES\]` (`programs/TwoBounds.fss`). `main` does so too. R-1486 was the same at one instance. Walk stops at it as well, 'Expect all oprefs to be top level OTIMES'.
+- **Two objects that inherit one operator method at two bounds stop the compile,** 'Two arms of a dispatch method that their order cannot tell apart': `Five[\T extends Object\]` and `Six[\T extends Any\]` below `Holds[\T, OTIMES\]` (`programs/TwoBounds.fss`). `main` does so too. R-1486 was the same at one instance. Walk stops at it as well, 'Expect all oprefs to be top level OTIMES' (the message of R-184; R-1519 is the nearest row).
 - **The generic method that another one replaces with fewer static parameters** has a smaller program, `programs/OverOtherCount2.fss`. Called at the object it runs, through the trait it dies. Walk refuses the object at load.
 - **Walk does not take two values as one tuple,** the open half of R-1723. Three programs more: `programs/TwoWhole.fss`, `q(3, true)` for `q(xs: (Any, Any)...)` beside `q(x: Any, ys: ZZ32...)`; `programs/AsifTuple.fss`, both arguments assumed to be an `Object`; and its load check lets a set pass that the checker refuses for that expansion. Compiled, `programs/AsifTuple2.fss`, one assumed argument and one not, is refused, 'Can't compile a dispatched call whose arguments are not all type assumptions' (R-818).
-- **`Library/Map` does not compile against the one library,** on `main` either. And `<| (1, 2) |>`, a list of one pair of numerals: walk takes the pair apart, and the compile stops, "NaturalNumeral cannot be written".
+- **`Library/Map` does not compile against the one library,** on `main` either (R-1649). And `<| (1, 2) |>`, a list of one pair of numerals, stops the compile, "NaturalNumeral cannot be written" (R-1670).
 - **A function expression with open parameter types is no element of a whole tuple:** the last commit does not try it there.

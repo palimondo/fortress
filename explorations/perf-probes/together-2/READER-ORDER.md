@@ -6,7 +6,7 @@
 
 - **The choice of a varargs declaration at one tuple (`093f4a2720` and what stands on it) must not land without `9ebc5f54ef`.** Before that choice, the calls of finding 1 were refused. After it they run with the wrong number of values.
 - **R-1308 is closed for every way of taking the values only with `93cc09a6fc`** (finding 5). `dispatch` lists the row as closed.
-- **`f1cc3f3859` makes the checker refuse what it accepted on `takes` and here:** an own `m(x: Any)` beside an inherited `m(x: Any, ys: Any...)`. The start commit and walk refuse it too (finding 2).
+- **`f1cc3f3859` makes the checker refuse what it accepted on `takes` and here:** an own `m(x: Any)` beside an inherited `m(x: Any, ys: Any...)`. The start commit and walk refuse it too (finding 2, `Va1`). Where the inherited one is abstract (`Ab2`), walk refuses the object and the start commit runs it, `O, O, O, O, O`, so there the repair takes a program that ran.
 - The other commits go with `d8745c59a7`, which they mend.
 
 My branch merges with `wip/read-together-2-last` (`78191dc19b`) and with `probe/together-2` (`aba9dbe556`) without a conflict. I have not built them together.
