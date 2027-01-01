@@ -21,11 +21,13 @@ trait T
   pairs(ps: (Any, String)...): ZZ32 = |ps|
   pairs(a: Any, b: Any, c: (String, Any), ds: ZZ32...): ZZ32 = |ds|
   below(ps: (Any, Any)...): ZZ32 = |ps|
+  functional(self, p: (Any, String)): ZZ32 = 0
 end
 
-(* The inherited one takes no value and the own one takes one, so the own one does not stand for it. *)
+(* The inherited one takes no value and the own one takes one, so the own one does not stand for it. Nor does the own functional one, which takes the pair as one value beside self. *)
 object O extends T
   below(x: Any, ys: Any...): ZZ32 = |ys|
+  functional(self, x: Any, ys: String...): ZZ32 = |ys|
 end
 
 run(): () = ()
