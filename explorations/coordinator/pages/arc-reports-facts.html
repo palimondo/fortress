@@ -1,0 +1,535 @@
+<title>FACTS: three reports</title>
+<meta name="claude:search" content="Three reports on how one project collects and keeps what it has found out about its code, and where that leaks: one from its conversations, one from its files, and a final one out of both. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* House style: the CSS of the plan's page and of the two pages of skill changes. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; --same: #7b8681;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li, dd { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px 6px; }
+.first li { margin-bottom: .8rem; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts > ol { margin: 0; list-style: none; padding-left: 0; }
+nav.parts > ol > li { margin-bottom: .8rem; }
+nav.parts ul { list-style: none; margin: 0; padding-left: 0; }
+nav.parts ul li { margin: 0; }
+nav.parts a { display: inline-block; padding-block: .3rem; }
+nav.parts a.p { font-weight: 700; }
+.tag { font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: .05em .4em; margin-left: .15rem; white-space: nowrap; }
+.tag.L { color: var(--cut-rule); border-color: var(--cut-rule); font-weight: 600; }
+.tag.S { color: var(--fg); border-color: var(--note-rule); }
+
+section.part { min-width: 0; }
+.page > section.part:not(.intro) { border-top: 1px solid var(--rule); padding-top: 18px; }
+section.part.item { border-top: 1px dashed var(--rule); margin-top: 24px; padding-top: 18px; }
+h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.label { font-weight: 700; margin: .7rem 0 .15rem; }
+.label.L { color: var(--cut-rule); }
+.label.G, .label.K { color: var(--muted); }
+.label.A { color: var(--accent); }
+.say > p { margin-bottom: .5rem; }
+.say ul { margin-bottom: .5rem; }
+q { quotes: "\201C" "\201D"; border-radius: 3px; padding: .05em .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+q.was { background: var(--cut-bg); }
+q.now { background: var(--add-bg); }
+
+/* Both texts, whole, each in a fold. What a closed fold shows is generated content, so the reading voice leaves it out. */
+details.text { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; margin-top: .5rem; min-width: 0; }
+details.text > summary { cursor: pointer; padding: .7rem .8rem; font-size: .92rem; font-weight: 700; color: var(--accent); }
+details.text > summary::after { content: attr(data-name); }
+details.text[open] > summary { border-bottom: 1px solid var(--rule); }
+.words { padding: .7rem .8rem .2rem; }
+.words p, .words li { font-size: .95rem; max-width: none; }
+.words p { margin-bottom: .55rem; }
+.words .head { font-weight: 700; margin-top: .8rem; }
+.words .from { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .2rem 0 .3rem; }
+.words .same { color: var(--same); }
+.words pre { font-family: var(--mono); font-size: .78rem; line-height: 1.5; background: var(--code-bg); border-radius: 4px; padding: .45rem .6rem; margin: 0 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.none { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; }
+.none::after { content: attr(data-text); }
+
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.2em; }
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1.4rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ul { margin: 0 0 .5rem; padding-left: 0; list-style: none; }
+.refs li { margin-bottom: .3rem; max-width: none; overflow-wrap: anywhere; }
+.refs code { background: none; padding: 0; }
+button.sel { font-family: var(--mono); font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: .45em .8em; margin-left: .5rem; vertical-align: .12em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+.words > button.sel { margin: 0 0 .6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.src::after { content: attr(data-t); font-family: var(--mono); font-size: .7em; color: var(--muted); overflow-wrap: anywhere; }
+a.src { text-decoration: none; }
+a.src::after { color: var(--accent); }
+h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-bottom: .2rem; }
+section.item section.item h3 { font-size: 1.02rem; }
+.refs ol { margin: 0 0 .5rem; padding-left: 1.8rem; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; the workbench &middot; 1 January 2027</p>
+<h1>FACTS: three reports</h1>
+<p class="standfirst">Two ways to the same questions, each without the other, and the final report out of both. The final one comes first.</p>
+</header>
+
+<nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
+<li><a class="p" href="#final">The final report</a>
+<ul>
+<li><a href="#final-1">1. How a fact travels today, and where it leaks</a></li>
+<li><a href="#final-2">2. What plugs each hole</a></li>
+<li><a href="#final-3">3. How the two ways compare</a></li>
+<li><a href="#final-4">What I am least sure of</a></li>
+</ul></li>
+<li><a class="p" href="#workbench">The report on the arc</a>
+<ul>
+<li><a href="#workbench-1">In short</a></li>
+<li><a href="#workbench-2">How it came about</a></li>
+<li><a href="#workbench-3">What was tried against the growth</a></li>
+<li><a href="#workbench-4">How a fact reaches the one who needs it</a></li>
+<li><a href="#workbench-5">Where the process leaks</a></li>
+<li><a href="#workbench-6">What one should do, as far as it is known</a></li>
+<li><a href="#workbench-7">What waits for you</a></li>
+</ul></li>
+<li><a class="p" href="#control">The control sample</a>
+<ul>
+<li><a href="#control-1">In short</a></li>
+<li><a href="#control-2">1. How it came about, and what for</a></li>
+<li><a href="#control-3">2. What was tried, in the order of time</a></li>
+<li><a href="#control-4">3. How long it held</a></li>
+<li><a href="#control-5">4. Known already, or found once more</a></li>
+<li><a href="#control-6">5. What is known now</a></li>
+</ul></li>
+</ol></nav>
+
+<section class="part" id="final">
+<h2><span class="num">1 of 3. The final report, out of the arc and the control sample together</span>FACTS: how we handle them, and where we plug the holes</h2>
+<p>Orders of the curator's get lost when an instruction is rewritten, and the next rewriting comes before the next batch, so the first plug belongs there. What a fixed step or a script does has held, and what a text only asks for mostly has not. Nobody has shown yet that facts make the work better, so the next batch has to count what its facts do.</p>
+<p>FACTS is the file of what we know about Fortress and its tree. A batch is a set of changes built side by side, and each change is a rung. All dates are of 2026. What stands in square brackets is explained under &quot;Sources&quot;.</p>
+<section class="part item" id="final-1">
+<h3>1. How a fact travels today, and where it leaks</h3>
+<p><strong>From the work to the file.</strong> Until 25 December each rung was asked for a fact, and nobody asked whether it was needed. Of 288 pieces of work none handed in nothing<span class="src" data-t=" [97044892-6ca5]"></span>. Now a worker may write &quot;none&quot;, and the writer of the batch's record judges each fact. No batch has worked by this from its start<span class="src" data-t=" [check 4]"></span>.</p>
+<p><strong>In the file.</strong></p>
+<ul>
+<li>Sentences mislead. In December 11 of 16 facts and then 14 of 26 held such a sentence, by one reader's judgement each time<span class="src" data-t=" [check 6]"></span>. In September a false fact had a batch started anew<span class="src" data-t=" [arc: clean-ups-by-what-is-old]"></span>.</li>
+<li>Line numbers go out of date. They were cut out, and three weeks later 108 entries had them again. Today 54 do<span class="src" data-t=" [my count]"></span>.</li>
+<li>Facts hardly left. Until 25 December nobody asked, when a gap was closed, whether its fact was still needed<span class="src" data-t=" [c60274bf-42c7]"></span>.</li>
+</ul>
+<p><strong>From the file to the worker.</strong> A planner lists facts by number for each rung, and a script prints them as the worker's first reading.</p>
+<ul>
+<li>On 8 October the planner's instruction was rewritten without the facts. A rung had got 8.5 on average, and then got 1.5. The curator learned it on 25 December<span class="src" data-t=" [report, section 2]"></span>.</li>
+<li>What is on the list is read, and not always used. In September 5 of 17 oversights concerned something on the worker's own list. The skeptic, who attacks each change, caught four of them<span class="src" data-t=" [process-review-6b-7-7R]"></span>.</li>
+</ul>
+<p><strong>From the file to the coordinator.</strong> A search finds only what somebody thinks of. In 398 messages the curator had to correct 19 times what a look would have shown. With FACTS and the decisions read whole it was 2 times in 202<span class="src" data-t=" [check 7]"></span>.</p>
+<p><strong>Around all of this, orders get lost when an instruction is rewritten.</strong> Two counts find 13 and 20 such losses since August, of all kinds<span class="src" data-t=" [lost-orders.md]"></span>. Beside the planner's list, three concern facts:</p>
+<ul>
+<li>On 8 October the limit of length for a new fact went too<span class="src" data-t=" [e020159857]"></span>.</li>
+<li>On 2 November the record landing took the place of the order to consolidate what the last batch had added. It was not built for that, and until 25 December no step did it<span class="src" data-t=" [c2511074-b44d, 3f9b2a73-f8b6, 2c91720c6b]"></span>.</li>
+<li>On 5 November the sentence went that said when to run the clarity workflow, which holds a fact against its sources. The curator had approved that page whole<span class="src" data-t=" [f898915bce]"></span>.</li>
+</ul>
+</section>
+<section class="part item" id="final-2">
+<h3>2. What plugs each hole</h3>
+<p>First comes what the next batch would lose the most without. If not all can be done, take the first two: what they guard against comes with this batch. Where nobody is named, the proposal is mine.</p>
+<section class="part item" id="final-2-1">
+<h3>First: hold a rewritten instruction against the orders</h3>
+<ul>
+<li><strong>Tried:</strong> On 25 December a reader with the curator's marked orders in hand found eleven gaps in five minutes<span class="src" data-t=" [12-25-orders-lost-from-the-texts]"></span>. A program found only two of eight known losses in the end<span class="src" data-t=" [22-where-his-word-gets-lost]"></span>. A reminder hardly helps: one came 116 times in six days, and the coordinator looked six times<span class="src" data-t=" [lost-orders.md, first answer, point 8]"></span>.</li>
+<li><strong>Today:</strong> <code>skill-rewrite.md</code>, &quot;Writing a part or a skill anew&quot;, says what was learned<span class="src" data-t=" [4652d9800e]"></span>, but somebody has to remember it.</li>
+<li><strong>Proposal:</strong> <code>skill-writer.sh</code>, the script that starts a skill's writer, then starts a fresh reader too. The reader holds the new text against the marked orders and the old text. Would somebody who works by it do what was ordered? Only then does it land. The roles' files and the manual go the same way. A page for the curator's approval names what it leaves out.</li>
+<li><strong>What has to survive for facts:</strong> The planner reads the record first, and lists facts for each rung. A worker may write &quot;none&quot;. The record's writer asks who needs the fact. The clarity workflow runs before the record landing.</li>
+<li><strong>What must not come back:</strong> a limit of length, and a cut because a skill says the same<span class="src" data-t=" [41d5414f-5012]"></span>. The skill is written from the facts, and never the other way. Only a rule of work leaves FACTS for a skill<span class="src" data-t=" [997a929c-7d80, 0466d550-9bcc]"></span>.</li>
+<li><strong>Sign:</strong> the next batch's review finds no lost order.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-2">
+<h3>Second: notice when the code moves away from a fact</h3>
+<ul>
+<li><strong>Tried:</strong> Step 7 of <code>batch-roles/record.md</code> puts the method's name in place of a line number. But nobody notices a renamed method<span class="src" data-t=" [check 18]"></span>.</li>
+<li><strong>Why now:</strong> The next batch is planned from probes, and these rename much. On the branch that joins three of them, 30 facts name something that is gone. The probes correct 24, and not F-147, F-406, F-563, F-584, F-646 and F-667<span class="src" data-t=" [names-gone.py]"></span>.</li>
+<li><strong>Proposal:</strong> Step 7 runs the small script that showed this. <code>record.py check</code> fails if a new or changed entry holds a line number, as a report of 23 December proposed<span class="src" data-t=" [report, section 5]"></span>.</li>
+<li><strong>Sign:</strong> both counts are zero after the landing. But the script doesn't see a method that keeps its name and does something else.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-3">
+<h3>Third: no rung without facts, unless the planner says why</h3>
+<ul>
+<li><strong>Why:</strong> The curator wants the facts at hand when a batch is planned<span class="src" data-t=" [566e1f6e-2cfd]"></span>. The gain for workers looks small: of 40 faults, a missing fact would have prevented one or two<span class="src" data-t=" [check 8]"></span>.</li>
+<li><strong>Today:</strong> <code>planner.md</code> says what was learned, and no planner has worked by it. The batch script accepts a list without a fact<span class="src" data-t=" [climb-batch-workflow.js, &quot;The manifest, checked at load&quot;]"></span>. In batch 46 nine rungs had 15 facts, and one had none<span class="src" data-t=" [my count]"></span>.</li>
+<li><strong>Proposal:</strong> The batch script refuses a rung without a fact, unless a field gives the reason. In the manual, &quot;Preparing a batch record&quot;, the sentence on the skeptic's list names facts too.</li>
+<li><strong>Sign:</strong> at the launch, the facts for each rung; at the review, how many of them the work named.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-4">
+<h3>Fourth: count what comes in, what grows and what leaves</h3>
+<ul>
+<li><strong>Tried:</strong> In batch 46 the record's writer refused one of 15 drafts, but most were older than the question<span class="src" data-t=" [batch-46-review, section 8]"></span>.</li>
+<li><strong>Today:</strong> The roles' files put the question, but the writer returns no field on facts<span class="src" data-t=" [climb-batch-workflow.js, RECORD_SCHEMA]"></span>.</li>
+<li><strong>Proposal:</strong> A required field says what entered, what was refused, what left, and by how much old facts grew. Refusals alone would mislead, since the probes bring three new facts and change 75 old ones<span class="src" data-t=" [my count]"></span>. The review of batch 46 would let in only what no test and no comment tells a worker. That is undecided, so the field only notes it.</li>
+<li><strong>Sign:</strong> these numbers, at the landing.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-5">
+<h3>Two smaller ones</h3>
+<ul>
+<li><strong>Name the price of the clarity workflow before the go.</strong> It finds misleading sentences, so keep it<span class="src" data-t=" [check 6]"></span>. But <code>batch.md</code>, &quot;The landing&quot;, step 4, names the estimate only when it starts. At 203K tokens a fact, all 78 would cost some 16M, and the whole run of batch 46 wrote 12M<span class="src" data-t=" [PLAN]"></span>. The script that picks them will take fewer. Afterwards, compare the estimate with the cost.</li>
+<li><strong>Give each look its moment.</strong> A commit that changes how we work names what will show whether it helped<span class="src" data-t=" [0bbfb4d5ef]"></span>. Some 20 such lines wait for one reviewer after the next batch<span class="src" data-t=" [my count]"></span>. Whoever reviews the plan should take those on planning. In the end each has an answer.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-6">
+<h3>For the curator to settle</h3>
+<ul>
+<li>Which start is the coordinator's rule? The long one takes some 350K tokens, and the short one of 29 December 242K<span class="src" data-t=" [HELD, 31 December]"></span>. Nobody has checked what the short one misses<span class="src" data-t=" [check 13]"></span>.</li>
+<li>When does a full pass over all facts run? On 24 November the curator wanted the clarity workflow and the landing as one process, and asked whether it needs a second mode for everything<span class="src" data-t=" [2a0efcef-38d4, f70c9cb7-9325]"></span>. Today these are two workflows, and no text gives a full pass its moment.</li>
+<li>Who decides that a fact has ended? For now it is the record's writer<span class="src" data-t=" [97044892-6ca5]"></span>.</li>
+</ul>
+</section>
+<section class="part item" id="final-2-7">
+<h3>What can go</h3>
+<ul>
+<li>The printed list of long entries. 508 of 529 are on it, and nobody acts on it<span class="src" data-t=" [check 12]"></span>.</li>
+<li>The manual's pointer to F-415, a fact that is gone<span class="src" data-t=" [check 10]"></span>.</li>
+<li>The fixed order of eight parts in a fact, since no result of it is known<span class="src" data-t=" [check, &quot;What is in force&quot;]"></span>.</li>
+<li>Not yet the landing's own writer and checker of facts. One process would make them needless, but on 25 December the curator let nothing be taken out of the landing yet<span class="src" data-t=" [7e81fced-b705]"></span>.</li>
+</ul>
+</section>
+</section>
+<section class="part item" id="final-3">
+<h3>3. How the two ways compare</h3>
+<p>One way made the arc, a file of steps and lessons that can be asked, out of the talk. The other, the control sample, wrote a report out of the reports on file.</p>
+<p><strong>What only the talk showed.</strong> It has the words behind a fault. Each rung was asked for the fact that it &quot;earns&quot;: the curator read a condition, and the workers a duty. It also has what was taken back. Reports still say that eleven workers had never opened the facts, and the coordinator had corrected that to four at once<span class="src" data-t=" [c11448d5-e9a6]"></span>.</p>
+<p><strong>What only the reports showed.</strong> They have careful counts, with the limits of each. They also warned against the limit of length, which the first arc listed as a remedy that works<span class="src" data-t=" [check 2]"></span>.</p>
+<p><strong>What neither showed.</strong> Both missed what the curator said on 28 October about the order to consolidate, and what the probes will bring.</p>
+<p><strong>Which way for which question.</strong></p>
+<ul>
+<li>How much, how often, at what price: the reports.</li>
+<li>Why a remedy came, how it was lost, what the curator wants: the talk.</li>
+<li>Whether a remedy may be tried again: both. Reader 1 finds the arc enough for why something was refused. Reader 2 wants neither alone, and I agree, since the first arc lacked the refused cut of November.</li>
+<li>On a subject that nobody has studied, the reports give far less<span class="src" data-t=" [reader 2]"></span>.</li>
+</ul>
+<p><strong>What it cost, in tokens written.</strong> The arc took 0.61M with its mending, the report 0.68M, the first two readers 0.64M and the check 0.26M. The arc also rests on the episodes, 91M once for all subjects.</p>
+<p><strong>What the workbench lacked.</strong> It held most of what the first arc left out, and the writer had passed it over<span class="src" data-t=" [reader 1]"></span>. Worth building are three things that its writer proposed: a list of the episodes that an arc leaves out, a field for the file that holds a remedy today, and a count of a pattern in a file over time<span class="src" data-t=" [what-the-workbench-lacked]"></span>.</p>
+<p><strong>What the next arc should do in another way.</strong></p>
+<ul>
+<li>Search the curator's later word on each order that seems lost.</li>
+<li>Take figures from the reports, and leave out the full second report. I judge this from one subject.</li>
+<li>Keep the check claim by claim. Four claims would have misled somebody.</li>
+<li>Use one reader, since both found the same four main gaps. Let that reader look again at the end. Here it found mistakes of mine.</li>
+<li>End with what the next batch will do to the text.</li>
+</ul>
+</section>
+<section class="part item" id="final-4">
+<h3>What I am least sure of</h3>
+<ul>
+<li>Whether more facts on the lists change the work at all.</li>
+<li>Whether a reader finds the lost orders again, since this was done once.</li>
+<li>My counts on the probes' branches, which still change.</li>
+</ul>
+</section>
+<div class="refs"><p class="refs-title">Sources</p>
+<ul>
+<li><strong>arc: NAME</strong> is a step or a point of <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/arcs/facts/arc.yaml"><code>explorations/coordinator/process-engineering/workbench/arcs/facts/arc.yaml</code></a>.</li>
+<li><strong>report</strong>, <strong>reader 1</strong>, <strong>reader 2</strong>, <strong>check N</strong> and <strong>what-the-workbench-lacked</strong> lie beside it, in <code>reports/control.md</code> and in <code>evidence/</code>. N is the number of the claim in <code>ends.md</code>.</li>
+<li><strong>A code such as c60274bf-42c7</strong> is a message: <code>python3 .claude/skills/coordinator/scripts/workbench.py CODE</code>. One such as e020159857 is a commit.</li>
+<li><strong>12-25-orders-lost-from-the-texts</strong> is an episode, in <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/workbench/accounts/episodes"><code>explorations/coordinator/process-engineering/workbench/accounts/episodes/</code></a>.</li>
+<li><strong>22-where-his-word-gets-lost</strong> lies in <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/</code></a>, and <strong>lost-orders.md</strong> in <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/</code></a>.</li>
+<li><strong>HELD</strong>, <strong>PLAN</strong> (&quot;The way to the next batch&quot;) and <strong>climb-batch-workflow.js</strong> lie in <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator"><code>explorations/coordinator/</code></a>. The manual is <code>climb-batch-workflow.md</code> there, and the roles' files are in <code>batch-roles/</code>. <code>skill-writer.sh</code> and <code>record.py</code> are in <code>tools/</code> there. <code>skill-rewrite.md</code> and <code>batch.md</code> are parts of the coordinator skill. <strong>batch-46-review</strong> and <strong>process-review-6b-7-7R</strong> are in <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews"><code>explorations/reviews/</code></a>.</li>
+<li><strong>my count</strong> is of 1 January 2027. Line numbers: entries of FACTS that cite a file with a line, at the commits of 5, 25 and 31 December. Batch 46: the keys that begin with <code>F-</code> in the script's lists. The probes: the numbers in the sections on facts of four <code>record.md</code> files, those of <code>takes</code>, <code>members</code> and <code>dispatch</code> on <code>origin/probe/together-2</code> (<code>097a478fa5</code>) and that of <code>origin/probe/test-tracks</code> (<code>b359e15ccb</code>). The open tests: <code>git log --grep '^Remedy-test:'</code> since 26 December, 00:20 UTC.</li>
+<li><strong>names-gone.py</strong> lies in <a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools"><code>explorations/coordinator/tools/</code></a>. Its docstring has the call. No step runs it yet.</li>
+</ul>
+</div>
+</section>
+
+<section class="part" id="workbench">
+<h2><span class="num">2 of 3. The report on the arc, out of the talk, by the workbench alone</span>FACTS: how the project keeps what it has found out, and where that leaks</h2>
+<p>This page rests on the arc in <code>arc.yaml</code>. The name in square brackets is the step or the point of the arc on which a sentence rests. All dates are of 2026, and &quot;K&quot; means a thousand characters. A batch is a set of changes that several workers build side by side. Each change is called a rung.</p>
+<section class="part item" id="workbench-1">
+<h3>In short</h3>
+<ul>
+<li><strong>What lasts</strong> is what a tool or a fixed step does: the numbers, the one tool that writes, the briefing by number, and the reading at each start.</li>
+<li><strong>What came back every time</strong> is the size. Each remedy but two worked on the facts that were already in the file. The two that worked where facts come in were the limit of 2 October, which got lost within a week, and the question of 25 December, which no whole batch has met yet.</li>
+<li><strong>The process leaks most</strong> when somebody rewrites an instruction. Four things that nobody had decided to drop were lost in that way.</li>
+</ul>
+</section>
+<section class="part item" id="workbench-2">
+<h3>How it came about</h3>
+<p>You asked each exploration to leave a report, so that the cost of searching is paid once<span class="src" data-t=" [began]"></span>. Soon nobody knew any more what was known<span class="src" data-t=" [began]"></span>. One claim on file, that a program cannot declare its own Σ, was handed on to workers as a verified fact and was false<span class="src" data-t=" [began]"></span>.</p>
+<p>On 15 September you objected that the coordinator missed what had been established<span class="src" data-t=" [began]"></span>. So it made FACTS, and a rule that a fact enters with its source<span class="src" data-t=" [a-file-read-at-each-start]"></span>.</p>
+</section>
+<section class="part item" id="workbench-3">
+<h3>What was tried against the growth</h3>
+<p><strong>Cleaning.</strong> In September four clean-ups moved outdated text into a history file, and the file was soon full again each time<span class="src" data-t=" [clean-ups-by-what-is-old]"></span>. The growth was new and true, and a clean-up of old text does not touch that<span class="src" data-t=" [clean-ups-by-what-is-old]"></span>. In October a great cut went from 302K to 90K, and readers decided as well as before<span class="src" data-t=" [the-great-cut-of-october]"></span>. Six weeks later the file had 427K<span class="src" data-t=" [the-great-cut-of-october]"></span>.</p>
+<p><strong>A limit where facts come in.</strong> On 2 October the batch's instruction asked for a few hundred bytes for each fact<span class="src" data-t=" [a-few-hundred-bytes-each]"></span>. A rung then added 1.5K, where it had added some 5K before<span class="src" data-t=" [a-few-hundred-bytes-each]"></span>. Six days later a redesign dropped the limit, and nobody noticed<span class="src" data-t=" [a-few-hundred-bytes-each]"></span>.</p>
+<p><strong>A workflow after each batch.</strong> Since November the record landing puts right what a batch has made false<span class="src" data-t=" [the-record-landing]"></span>. It took the place of your order to consolidate before each batch, although its design says that it does not do that job, and you were not told<span class="src" data-t=" [the-record-landing]"></span>. Only 7 percent of the growth after 4 December came from the landing, but it cannot stop the rest, since those facts are in before it begins<span class="src" data-t=" [the-record-landing]"></span>.</p>
+<p><strong>A second cut.</strong> On 24 November the coordinator put five groups of shortened facts into the file before you had judged the sample<span class="src" data-t=" [a-cut-without-a-yes]"></span>. You refused the cut, and it was undone<span class="src" data-t=" [a-cut-without-a-yes]"></span>.</p>
+<p><strong>A question of need.</strong> In December it came out that each rung had been asked to hand in a fact, and that not one of 288 pieces of work had handed in nothing<span class="src" data-t=" [a-fact-for-each-change]"></span>. Since 25 December a worker may write &quot;none&quot;, and the writer of the batch's record asks whether anybody needs the fact<span class="src" data-t=" [asked-whether-anybody-needs-it]"></span>. In batch 46 the writer still refused only one of 15 drafts, but the workers had begun before the new text<span class="src" data-t=" [asked-whether-anybody-needs-it]"></span>.</p>
+</section>
+<section class="part item" id="workbench-4">
+<h3>How a fact reaches the one who needs it</h3>
+<p><strong>The workers.</strong> Since 27 September a script prints for each worker the facts that its briefing names, and the workers do read them<span class="src" data-t=" [facts-by-name-in-the-briefing]"></span>. But on 8 October the facts fell off the list that tells the planner what belongs in a briefing<span class="src" data-t=" [facts-by-name-in-the-briefing]"></span>. You learned it eleven weeks later<span class="src" data-t=" [facts-by-name-in-the-briefing]"></span>.</p>
+<p><strong>The coordinator.</strong> From 20 October it often started without the record and was to search it instead<span class="src" data-t=" [searching-in-place-of-reading]"></span>. Without the record read whole you had to correct it more often on things that a look would have shown: 19 times in 398 messages, against 2 in 202<span class="src" data-t=" [searching-in-place-of-reading]"></span>. Since December each start reads the first sentence of every fact, and whole those facts that your decisions cite<span class="src" data-t=" [first-sentences-as-an-index]"></span>.</p>
+<p><strong>The planners.</strong> The first sentences were meant for planning too, but none of the last ten planners had been given them<span class="src" data-t=" [first-sentences-as-an-index]"></span>. Since 26 December the planner's own file begins with reading the record, and no planner has worked by it yet<span class="src" data-t=" [asked-whether-anybody-needs-it]"></span>.</p>
+</section>
+<section class="part item" id="workbench-5">
+<h3>Where the process leaks</h3>
+<ol>
+<li><strong>Between an old instruction and its new wording.</strong> The limit, the facts in the briefing, the order to consolidate, and the sentence that said when to run the clarity workflow were all lost in this way<span class="src" data-t=" [a-rewriting-held-against-the-orders]"></span>. Whoever rewrote compared the new text with the old one, and not with what you had ordered<span class="src" data-t=" [a-rewriting-held-against-the-orders]"></span>.</li>
+<li><strong>Between knowing a cause and mending it.</strong> On 24 November the coordinator named the instruction that makes every rung hand in a fact, and left it for a month<span class="src" data-t=" [a-fact-for-each-change]"></span>.</li>
+<li><strong>Between a remedy and a look at what it did.</strong> Nobody noticed that the limit was gone, and for eleven weeks you did not learn that the facts had left the briefings<span class="src" data-t=" [a-few-hundred-bytes-each, facts-by-name-in-the-briefing]"></span>. A count at each batch would probably have shown both. That is an inference and stands in no step.</li>
+<li><strong>Between a tool and its moment.</strong> The clarity workflow existed, and on 25 December you had to send the coordinator to look for it<span class="src" data-t=" [entries-that-read-alone]"></span>.</li>
+<li><strong>Between the sentence and its source.</strong> False sentences passed through the clean-ups, and one of them had a batch started anew<span class="src" data-t=" [clean-ups-by-what-is-old]"></span>. In December 11 of 16 facts that the landing had rewritten still held a misleading sentence<span class="src" data-t=" [the-record-landing]"></span>.</li>
+</ol>
+<p>Of the thirteen steps in the arc, five did not start from what was known by then, although it stood on file or had been said<span class="src" data-t=" [clean-ups-by-what-is-old, the-great-cut-of-october, entries-that-read-alone, a-cut-without-a-yes, asked-whether-anybody-needs-it]"></span>. So the understanding was there, and the search for it was paid twice.</p>
+</section>
+<section class="part item" id="workbench-6">
+<h3>What one should do, as far as it is known</h3>
+<p><strong>Sure enough to build on</strong></p>
+<ul>
+<li>Put the effort where facts come in and where they leave. To clean the whole file again only buys some weeks<span class="src" data-t=" [a-clean-up-does-not-last]"></span>.</li>
+<li>Name each fact by its number on the worker's list. It is then read, but it isn't always heeded<span class="src" data-t=" [a-fact-given-by-number]"></span>.</li>
+<li>Put what has to be read into a fixed step. A rule to look something up is mostly not followed<span class="src" data-t=" [a-step-and-not-a-rule]"></span>.</li>
+<li>Keep the numbers and the one tool that writes<span class="src" data-t=" [numbers-instead-of-copies]"></span>.</li>
+<li>Before new instructions replace the old ones, have somebody hold them against your marked orders<span class="src" data-t=" [a-rewriting-held-against-the-orders]"></span>.</li>
+<li>Have the smallest program run for a claim that comes only from reading the code<span class="src" data-t=" [a-run-before-it-counts]"></span>.</li>
+<li>Hold new facts against their sources, as the clarity workflow does. It finds misleading sentences, makes nothing shorter, and costs 110K to 300K tokens a fact<span class="src" data-t=" [sources-read-again]"></span>.</li>
+</ul>
+<p><strong>Not to be done again</strong></p>
+<ul>
+<li>Don't cut a fact because the workers' skill says the same, since the skill is written from the facts<span class="src" data-t=" [a-cut-because-the-skill-says-it]"></span>.</li>
+<li>Don't bring back a limit of length without your word. It did make facts shorter, but you have refused it since<span class="src" data-t=" [a-limit-of-length-since-refused]"></span>.</li>
+<li>Don't expect the landing to keep the file small<span class="src" data-t=" [the-landing-as-a-brake]"></span>.</li>
+</ul>
+<p><strong>To be looked at with the next batch</strong></p>
+<ul>
+<li>Does the record's writer refuse more, now that workers may write &quot;none&quot;<span class="src" data-t=" [the-question-of-need]"></span>?</li>
+<li>Do planners put more facts on their lists<span class="src" data-t=" [the-question-of-need]"></span>?</li>
+</ul>
+<p><strong>Not known</strong></p>
+<ul>
+<li>Whether facts make plans and decisions better, which is what you want them for, has never been measured<span class="src" data-t=" [whether-facts-make-better-work]"></span>.</li>
+</ul>
+</section>
+<section class="part item" id="workbench-7">
+<h3>What waits for you</h3>
+<p>The arc's last part names three things that only you can settle:</p>
+<ol>
+<li>Which start is the rule: the long one in the skill, or the short one that you asked for on 29 December?</li>
+<li>What keeps a fact in the file, since your words of November and December differ?</li>
+<li>Do facts about the Java machine alone belong there?</li>
+</ol>
+</section>
+
+</section>
+
+<section class="part" id="control">
+<h2><span class="num">3 of 3. The control sample, out of the index and the reports on file alone</span>FACTS: how the project comes to know something, keeps it and hands it on</h2>
+<p>All dates are of 2026. &quot;K&quot; means a thousand characters of text. A batch is a set of code changes that several workers make side by side and land together. FACTS itself was not at hand, only reports about it.</p>
+<section class="part item" id="control-1">
+<h3>In short</h3>
+<p>Conclusions from what follows:</p>
+<ul>
+<li><strong>Keep</strong> handing over facts by number, the permanent numbers with a history file, the bold first sentence as an index, and the test of decisions with fresh readers.</li>
+<li><strong>Drop</strong> the expectation that every change brings a fact, lists that nobody has to act on, and cleaning as the only means against growth.</li>
+<li><strong>Do in another way</strong> the entrance and the exit: settle need and form when a fact is written, give it an end, and hold each sentence against its source before others build on it.</li>
+</ul>
+</section>
+<section class="part item" id="control-2">
+<h3>1. How it came about, and what for</h3>
+<p>Until mid-September, what had been learned stood in reports, handover notes, and a short list of &quot;facts that save time&quot; in the file that every session reads<a class="src" href="#control-s3" aria-label="Source 3" data-t=" [3]"></a>. Workers were also handed &quot;verified facts&quot; about the language, and took over at least two that were false<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1]"></a>. One, a warning about how lists are written, had never been tried out<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1"></a><a class="src" href="#control-s2" aria-label="Source 2" data-t=", 2]"></a>. An audit of 26 August found that nobody had opened the specification for a question of the language<a class="src" href="#control-s2" aria-label="Source 2" data-t=" [2]"></a>.</p>
+<p>On 15 September the coordinator explained to the curator what the curator already knew, and missed things on file<a class="src" href="#control-s3" aria-label="Source 3" data-t=" [3]"></a>. The curator asked for a knowledge base that survives a compaction, when a summary replaces a full session<a class="src" href="#control-s3" aria-label="Source 3" data-t=" [3]"></a>. The coordinator chose the form: one file for facts and one for the curator's decisions, with a line and a source for each entry<a class="src" href="#control-s3" aria-label="Source 3" data-t=" [3]"></a>.</p>
+<p>The facts were first the coordinator's memory, and four days later also the workers'<a class="src" href="#control-s4" aria-label="Source 4" data-t=" [4]"></a>. In the curator's words of November, they record what differs from what a model would assume<a class="src" href="#control-s5" aria-label="Source 5" data-t=" [5]"></a>. The cost of searching a huge project was to be paid once<a class="src" href="#control-s6" aria-label="Source 6" data-t=" [6]"></a>.</p>
+</section>
+<section class="part item" id="control-3">
+<h3>2. What was tried, in the order of time</h3>
+<p><strong>30 August: a rule for claims of impossibility.</strong> The curator had asked why wrong conclusions kept coming back<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1]"></a>. The cause named was that a model judges a strange language by those it knows, and that the notes repeat the error<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1]"></a>. The rule was a sentence in a report: no such claim enters a note until a fresh worker without the earlier analysis has tried and failed<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1]"></a>. On 17 September a plan, and then the index of reports, though never FACTS, said that a compiled library cannot be reused in another copy of the tree at all, which nobody had tried<a class="src" href="#control-s7" aria-label="Source 7" data-t=" [7]"></a>. On 2 October the curator proposed a way, and a worker had it running that evening<a class="src" href="#control-s7" aria-label="Source 7" data-t=" [7]"></a>. A later count called 245 of 425 builds needless<a class="src" href="#control-s7" aria-label="Source 7" data-t=" [7]"></a>.</p>
+<p><strong>15 to 19 September: the entrance.</strong> The coordinator wrote the rule that a fact enters with its source, in the commit that establishes it<a class="src" href="#control-s8" aria-label="Source 8" data-t=" [8]"></a>. From 17 September a sentence, first in a plan and then in the batch's script, had every finished change bring a line for FACTS<a class="src" href="#control-s8" aria-label="Source 8" data-t=" [8]"></a>. Soon workers handed these lines in, since parallel edits would have collided<a class="src" href="#control-s8" aria-label="Source 8" data-t=" [8]"></a>. On 19 September, 19 outdated entries moved word for word into a history file<a class="src" href="#control-s3" aria-label="Source 3" data-t=" [3]"></a>. In December a count of 288 pieces of work found none that said its change needed no fact<a class="src" href="#control-s8" aria-label="Source 8" data-t=" [8]"></a>.</p>
+<p><strong>27 September: facts by number.</strong> Workers decided without the whole picture, and eleven had never opened the facts<a class="src" href="#control-s9" aria-label="Source 9" data-t=" [9]"></a>. The curator asked for a script that gives each worker its part of the record<a class="src" href="#control-s10" aria-label="Source 10" data-t=" [10]"></a>. Since then a planner, the worker who prepares a batch, lists numbers of facts, decisions and known gaps in the language for each piece of work, and a script prints them as the fixed first reading<a class="src" href="#control-s10" aria-label="Source 10" data-t=" [10"></a><a class="src" href="#control-s11" aria-label="Source 11" data-t=", 11]"></a>. A review worker found a day later that all 17 workers and checkers had read their lists, and that five of 17 oversights concerned something on the worker's own list<a class="src" href="#control-s11" aria-label="Source 11" data-t=" [11]"></a>.</p>
+<p><strong>2 October: a size limit at the entrance.</strong> FACTS had passed 300K, and the cause was seen in the workers' entries, about 14K with each batch<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>. The batch's script now asked for &quot;a few hundred bytes&quot; for a fact, and longer ones were to be cut when a batch was joined<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>. Of all remedies against growth, this sentence alone worked where facts come in<a class="src" href="#control-s14" aria-label="Source 14" data-t=" [14]"></a>. Shortening the old entries once took the file to 218K<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. It then grew by 19K in five days, and by 46K in the two days after the limit had gone<a class="src" href="#control-s14" aria-label="Source 14" data-t=" [14]"></a>. A copy of the coordinator counted this in December, and called it no proof of the cause<a class="src" href="#control-s14" aria-label="Source 14" data-t=" [14]"></a>.</p>
+<p><strong>8 October: two losses.</strong> A redesign for cheaper batches took the limit out of the script, and no commit says why<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>. It also took facts off what the planner was told to list, because four workers in a study had named none of their 34 facts before the first repair<a class="src" href="#control-s15" aria-label="Source 15" data-t=" [15"></a><a class="src" href="#control-s16" aria-label="Source 16" data-t=", 16]"></a>. By the end they had named eight, which the coordinator did not tell the curator<a class="src" href="#control-s15" aria-label="Source 15" data-t=" [15]"></a>. The average fell from 8.5 facts for a piece of work to 1.5<a class="src" href="#control-s10" aria-label="Source 10" data-t=" [10]"></a>.</p>
+<p><strong>13 October: the great cut.</strong> The coordinator's start-up reading had grown too large, and no text defined a fact<a class="src" href="#control-s17" aria-label="Source 17" data-t=" [17]"></a>. A definition was written, with six questions for each sentence and five worked examples<a class="src" href="#control-s18" aria-label="Source 18" data-t=" [18]"></a>. After a trial on ten entries, nine groups were rewritten, each by one writer, and line numbers, lists of tests and measurements were left to the reports<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. Every entry got a permanent number, and FACTS fell from 258K to 90K<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13"></a><a class="src" href="#control-s34" aria-label="Source 34" data-t=", 34]"></a>. In a blind test of decisions, fresh readers reached 30 points with the new text and 28 with the old<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. This was done once, and its rule reached the coordinator's instructions but never the batch's script<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</p>
+<p><strong>22 October: clarity.</strong> The curator found that only somebody who knew the talk behind the short entries could understand them<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The clarity workflow, called by hand, gave each entry a writer, a reader without earlier knowledge, a check against the sources and a judge<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. FACTS grew from 140K to 223K, which the curator accepted as the price, and no test of decisions is on record<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</p>
+<p><strong>22 October to 16 November: searching in place of reading.</strong> To save room, the coordinator often started without FACTS and the decisions, and had to remember to search them before each statement<a class="src" href="#control-s19" aria-label="Source 19" data-t=" [19"></a><a class="src" href="#control-s20" aria-label="Source 20" data-t=", 20]"></a>. A worker counted the curator's corrections that a look would have spared: 19 in 398 messages, and 2 in 202 where both files had been read whole<a class="src" href="#control-s19" aria-label="Source 19" data-t=" [19]"></a>. After that the start named the decisions again, to be read whole<a class="src" href="#control-s20" aria-label="Source 20" data-t=" [20]"></a>.</p>
+<p><strong>2 November: a workflow after each batch, here called the record landing.</strong> The curator had ordered that October's practice run after every batch<a class="src" href="#control-s5" aria-label="Source 5" data-t=" [5]"></a>. The design instead brought the record in line with the batch, and the question put to the curator did not say so<a class="src" href="#control-s5" aria-label="Source 5" data-t=" [5"></a><a class="src" href="#control-s21" aria-label="Source 21" data-t=", 21]"></a>. Its first 16 runs rewrote entries 342 times and added 5K, and nobody acted on a program's list of long entries<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>.</p>
+<p><strong>24 November: a second cut, refused.</strong> With FACTS at 427K, a trial made the text 10 to 27 percent shorter and lost about three of 36 points in the test of decisions<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The coordinator cut five further groups without a yes and restored them within the hour, and the curator refused &quot;cutting for cutting&quot;<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</p>
+<p><strong>4 December: the sorting.</strong> The curator wanted the coordinator to read the bold first sentence of every entry, and a whole entry only when needed<a class="src" href="#control-s22" aria-label="Source 22" data-t=" [22]"></a>. In twelve groups each claim was numbered, moved to the entry that owns its subject, and looked for again afterwards<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The file hardly shrank, but entries with a line number fell from 123 to 2<a class="src" href="#control-s23" aria-label="Source 23" data-t=" [23]"></a>. Fresh readers reached 419 points with the new text and 418 with the old<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. From then on each record landing was also to remove what changes nothing for anybody<a class="src" href="#control-s21" aria-label="Source 21" data-t=" [21]"></a>. At the first one the file grew, and no message to the curator about it was found<a class="src" href="#control-s21" aria-label="Source 21" data-t=" [21]"></a>.</p>
+<p><strong>11 December: facts against facts.</strong> An entry still called a cost unmeasured after it had been measured, and the coordinator repeated this to the curator<a class="src" href="#control-s24" aria-label="Source 24" data-t=" [24"></a><a class="src" href="#control-s25" aria-label="Source 25" data-t=", 25]"></a>. A general instruction to compare entries missed the known case in two trials, and a script that pairs such a claim with the measured figure, with a rule for reading the pair, led to it in two<a class="src" href="#control-s25" aria-label="Source 25" data-t=" [25]"></a>. One run over the whole file corrected four entries<a class="src" href="#control-s26" aria-label="Source 26" data-t=" [26]"></a>.</p>
+<p><strong>25 and 26 December: questions first.</strong> The curator asked why yet another clean-up was due, and copies of the coordinator looked up one question after another<a class="src" href="#control-s27" aria-label="Source 27" data-t=" [27]"></a>. Since 4 December batches had brought 57 percent of the growth, and trials and reviews beside them 35 percent, which nobody had shortened<a class="src" href="#control-s28" aria-label="Source 28" data-t=" [28]"></a>. No fact had ever been removed because its subject was repaired and no longer surprising<a class="src" href="#control-s29" aria-label="Source 29" data-t=" [29]"></a>. The clarity workflow then went over 46 facts from beside the batches, 16 on which decisions rest, and 26 that the latest batch had written<a class="src" href="#control-s30" aria-label="Source 30" data-t=" [30"></a><a class="src" href="#control-s32" aria-label="Source 32" data-t=", 32]"></a>. In 11 of the 16, which were long, central entries and no fair sample, and in 14 of the 26, a sentence was judged to mislead<a class="src" href="#control-s31" aria-label="Source 31" data-t=" [31"></a><a class="src" href="#control-s32" aria-label="Source 32" data-t=", 32]"></a>. A sharper instruction for the record landing's checker found none of its four target faults and was not adopted<a class="src" href="#control-s31" aria-label="Source 31" data-t=" [31]"></a>. Since then the clarity workflow takes a batch's facts before the record landing, the batch's record writer asks of each draft whether it is needed, and the planner reads the record first<a class="src" href="#control-s9" aria-label="Source 9" data-t=" [9"></a><a class="src" href="#control-s31" aria-label="Source 31" data-t=", 31"></a><a class="src" href="#control-s33" aria-label="Source 33" data-t=", 33]"></a>.</p>
+</section>
+<section class="part item" id="control-4">
+<h3>3. How long it held</h3>
+<p><strong>The size came back every time,</strong> as counts from the version history show<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The limit at the entrance stood for six days<a class="src" href="#control-s34" aria-label="Source 34" data-t=" [34]"></a>. Nine days after the great cut, before the clarity rewrite, 90K had become 140K<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. After 4 December the file doubled in 19 days, and on 31 December it held 992K<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13"></a><a class="src" href="#control-s34" aria-label="Source 34" data-t=", 34]"></a>. It was the same trouble, since the entrance had not changed: each time about two thirds of the growth was new entries at their first length<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The clarity rewrite itself made up a quarter of the autumn's growth<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>.</p>
+<p><strong>Line numbers</strong> stood in 104 entries again after the same 19 days<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. From 23 December an instruction of the batch even asked to keep them up to date<a class="src" href="#control-s33" aria-label="Source 33" data-t=" [33]"></a>.</p>
+<p><strong>The facts missing from the workers' lists</strong> were a new trouble, brought along by the cheaper batch. Nobody noticed for eleven weeks, and three rewrites of the instructions carried the shortened list on<a class="src" href="#control-s15" aria-label="Source 15" data-t=" [15"></a><a class="src" href="#control-s17" aria-label="Source 17" data-t=", 17]"></a>.</p>
+<p><strong>False sentences</strong> were found in August and again in December<a class="src" href="#control-s1" aria-label="Source 1" data-t=" [1"></a><a class="src" href="#control-s32" aria-label="Source 32" data-t=", 32]"></a>. The record landing mostly held new wording against the old, not against the source, so old faults passed<a class="src" href="#control-s31" aria-label="Source 31" data-t=" [31]"></a>. The clarity workflow makes such faults too: at the latest batch its judges held back five new texts<a class="src" href="#control-s32" aria-label="Source 32" data-t=" [32]"></a>.</p>
+<p><strong>What held:</strong></p>
+<ul>
+<li>Every batch since 27 September has handed facts over by number, and since 4 December the workers printed all 213 facts so given<a class="src" href="#control-s10" aria-label="Source 10" data-t=" [10]"></a>.</li>
+<li>The permanent numbers and the history file have stayed<a class="src" href="#control-s34" aria-label="Source 34" data-t=" [34]"></a>. No case was found in which a finished pass lost something and a wrong decision followed<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</li>
+<li>The first sentences kept their length and grew only in number<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</li>
+<li>Facts also reach workers through their instructions, and there the 139 warnings whose gap was closed have left, as a written rule asks<a class="src" href="#control-s35" aria-label="Source 35" data-t=" [35]"></a>.</li>
+</ul>
+<p><strong>What was different there:</strong> a program or a fixed step did the work, or the end was tied to an event, such as the closing of a gap. A part of the instructions was opened in time in 22 of 25 cases where a fixed step named it, and in 17 to 32 of 100 under a general rule<a class="src" href="#control-s17" aria-label="Source 17" data-t=" [17]"></a>. That this explains what lasts is an untested inference<a class="src" href="#control-s17" aria-label="Source 17" data-t=" [17]"></a>.</p>
+</section>
+<section class="part item" id="control-5">
+<h3>4. Known already, or found once more</h3>
+<p>Some tries began from what was known: the cut of 13 October from every rule on file about an entry, the sorting of 4 December from November's map of subjects and its test of decisions<a class="src" href="#control-s18" aria-label="Source 18" data-t=" [18"></a><a class="src" href="#control-s36" aria-label="Source 36" data-t=", 36]"></a>.</p>
+<p>Others did not. In the design of 2 November the purpose got lost between the curator's words and the brief<a class="src" href="#control-s5" aria-label="Source 5" data-t=" [5]"></a>. On 24 November the coordinator presented the growth as a new problem<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12]"></a>. The curator had to recall the clarity workflow in October and again on 25 December<a class="src" href="#control-s34" aria-label="Source 34" data-t=" [34]"></a>. Its name and its duty stood in the same instructions without pointing to each other<a class="src" href="#control-s37" aria-label="Source 37" data-t=" [37]"></a>. That new facts arrive long and nobody shortens them was found five times<a class="src" href="#control-s17" aria-label="Source 17" data-t=" [17]"></a>.</p>
+<p>Of 43 things that four workers established for themselves in early October, 15 stood wholly in the record, and twelve of these were worked out again, seven although they were on the worker's own list<a class="src" href="#control-s16" aria-label="Source 16" data-t=" [16]"></a>. Of 55 agents that studied the process after 26 December, 14 opened an earlier report on it<a class="src" href="#control-s38" aria-label="Source 38" data-t=" [38]"></a>.</p>
+</section>
+<section class="part item" id="control-6">
+<h3>5. What is known now</h3>
+<p><strong>What works, and what has shown it</strong></p>
+<ul>
+<li><strong>Facts by number.</strong> Since 4 December, 77 percent of the facts given in a list were named later in the work, against 33 percent of those met otherwise, partly because a planner gives what fits<a class="src" href="#control-s39" aria-label="Source 39" data-t=" [39]"></a>.</li>
+<li><strong>Some facts are used.</strong> Since 8 December, 232 of 249 batch workers and checkers have fetched some<a class="src" href="#control-s24" aria-label="Source 24" data-t=" [24]"></a>. In a sample of 35 facts, sorted by one reader, 12 had shaped later work<a class="src" href="#control-s40" aria-label="Source 40" data-t=" [40]"></a>.</li>
+<li><strong>A short or sorted text serves decisions as well as a long one,</strong> as the tests of 13 October and 4 December showed<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. The tests see neither the form nor a claim that no question touches, but they showed one harmful cut, the words that say that a choice is still the curator's<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>. Such words also grow old: on 8 December, 44 of 63 choices marked as open had been settled<a class="src" href="#control-s41" aria-label="Source 41" data-t=" [41]"></a>.</li>
+<li><strong>Reading each sentence at its source</strong> found the misleading ones, cost about 200,000 tokens for an entry, and made the texts a fifth longer<a class="src" href="#control-s32" aria-label="Source 32" data-t=" [32]"></a>. No worker is known who was misled<a class="src" href="#control-s32" aria-label="Source 32" data-t=" [32]"></a>.</li>
+</ul>
+<p><strong>What does not work</strong></p>
+<ul>
+<li><strong>Cleaning afterwards, against growth.</strong> Decisions stayed as good after the great cut, but new entries arrived as before<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</li>
+<li><strong>Printed lists and general sentences.</strong> In November the long entries on the program's list rose from 228 to 285, and December's general instruction failed twice<a class="src" href="#control-s12" aria-label="Source 12" data-t=" [12"></a><a class="src" href="#control-s25" aria-label="Source 25" data-t=", 25]"></a>.</li>
+<li><strong>The coordinator's promise to search before it speaks</strong> failed each time, by its own account<a class="src" href="#control-s42" aria-label="Source 42" data-t=" [42]"></a>.</li>
+<li><strong>A sharper sentence for the record landing's checker.</strong> The way failed and not the idea, since the clarity workflow does find such faults<a class="src" href="#control-s31" aria-label="Source 31" data-t=" [31]"></a>.</li>
+<li><strong>Asking the author whether the fact is needed.</strong> The latest batch refused one draft of 15, but most were written before the question stood, so it has hardly been tested<a class="src" href="#control-s43" aria-label="Source 43" data-t=" [43]"></a>.</li>
+<li><strong>The size limit</strong> stood at the right place, but the curator has since said that only too large a sum is a problem, and one report warns against restoring it<a class="src" href="#control-s5" aria-label="Source 5" data-t=" [5"></a><a class="src" href="#control-s33" aria-label="Source 33" data-t=", 33]"></a>.</li>
+</ul>
+<p><strong>After which remedies nobody looked</strong></p>
+<ul>
+<li>Whether the record in view makes better plans was never measured, though it is the curator's main reason for it<a class="src" href="#control-s42" aria-label="Source 42" data-t=" [42]"></a>. Of forty faults, all by workers, a missing fact would have prevented one, at most two<a class="src" href="#control-s44" aria-label="Source 44" data-t=" [44]"></a>.</li>
+<li>Nobody has measured whether better wording of the facts helps<a class="src" href="#control-s24" aria-label="Source 24" data-t=" [24]"></a>.</li>
+<li>On 29 December the coordinator started with only the facts' first sentences and the decisions' titles, at 242,000 tokens after 350,000 the day before<a class="src" href="#control-s20" aria-label="Source 20" data-t=" [20]"></a>. No check was found of what it missed<a class="src" href="#control-s20" aria-label="Source 20" data-t=" [20]"></a>.</li>
+<li>The changes of 25 and 26 December wait for a batch, and by 31 December none had run<a class="src" href="#control-s17" aria-label="Source 17" data-t=" [17]"></a>.</li>
+<li>Some seventy entries that the latest batch changed in part were not read at their sources<a class="src" href="#control-s32" aria-label="Source 32" data-t=" [32]"></a>.</li>
+</ul>
+<p><strong>What nobody has tried, as far as the reports show</strong></p>
+<ul>
+<li>A program that refuses an entry with a line number, as proposed on 23 December<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</li>
+<li>Judging at each landing as many old entries as came new, beginning with those that nothing cites<a class="src" href="#control-s13" aria-label="Source 13" data-t=" [13]"></a>.</li>
+<li>Letting in only a fact that no test and no comment at the place would tell a worker<a class="src" href="#control-s43" aria-label="Source 43" data-t=" [43]"></a>.</li>
+<li>A signal when the tree changes under a fact. On 30 November it was noted that no test fails when a note on the language goes out of date<a class="src" href="#control-s22" aria-label="Source 22" data-t=" [22]"></a>.</li>
+<li>A start with the decisions alone, or a small start, compared with the full one<a class="src" href="#control-s42" aria-label="Source 42" data-t=" [42]"></a>.</li>
+</ul>
+<p>Three questions wait for the curator: whether facts about the Java machine alone belong in FACTS, whether an entry names its tests, and who decides that a fact has ended<a class="src" href="#control-s27" aria-label="Source 27" data-t=" [27"></a><a class="src" href="#control-s33" aria-label="Source 33" data-t=", 33]"></a>.</p>
+<p><strong>Where the reports disagree.</strong> Two cite the curator's praise of a start after the great cut, which the same message takes back<a class="src" href="#control-s34" aria-label="Source 34" data-t=" [34]"></a>. One gave work beside the batches 43 percent of the growth, which another corrected to 35<a class="src" href="#control-s28" aria-label="Source 28" data-t=" [28]"></a>.</p>
+</section>
+<div class="refs"><p class="refs-title">Sources</p>
+<ol>
+<li id="control-s1"><a href="https://github.com/palimondo/fortress/blob/main/explorations/navigation-retrospective.md"><code>explorations/navigation-retrospective.md</code></a>: the record of errors, &quot;The context echo chamber&quot;, &quot;Process changes&quot;.</li>
+<li id="control-s2"><a href="https://github.com/palimondo/fortress/blob/main/explorations/process-audit.md"><code>explorations/process-audit.md</code></a>: sections 1 and 3.1.</li>
+<li id="control-s3"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/record-origins-evidence.md"><code>explorations/coordinator/process-engineering/record-origins-evidence.md</code></a>: sections 2, 9, 11 and 14.</li>
+<li id="control-s4"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/next-steps-2026-12-31/seven-questions.md"><code>explorations/coordinator/process-engineering/next-steps-2026-12-31/seven-questions.md</code></a>: question 3.</li>
+<li id="control-s5"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/postmortem-2026-11-24-record-regrowth/HIS-WORDS.md"><code>explorations/coordinator/postmortem-2026-11-24-record-regrowth/HIS-WORDS.md</code></a>: rules 1.1, 3.2, 3.5 and 8.1; Part 3.</li>
+<li id="control-s6"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/next-steps-2026-12-31/his-account.md"><code>explorations/coordinator/process-engineering/next-steps-2026-12-31/his-account.md</code></a>.</li>
+<li id="control-s7"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/cache-sharing.md"><code>explorations/coordinator/process-engineering/cache-sharing.md</code></a>: sections 1, 4 and 5.</li>
+<li id="control-s8"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/14-the-entry-that-the-change-earns.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/14-the-entry-that-the-change-earns.md</code></a>.</li>
+<li id="control-s9"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/phases.md"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/phases.md</code></a>: rounds 4 and 16.</li>
+<li id="control-s10"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/16-facts-by-reference.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/16-facts-by-reference.md</code></a>.</li>
+<li id="control-s11"><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/process-review-6b-7-7R.md"><code>explorations/reviews/process-review-6b-7-7R.md</code></a>: &quot;The answer&quot;, &quot;What changed&quot;, section 4.</li>
+<li id="control-s12"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md"><code>explorations/coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md</code></a>: sections 1 to 4.</li>
+<li id="control-s13"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md"><code>explorations/coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md</code></a>: sections 1, 2, 3 and 5.</li>
+<li id="control-s14"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/02-what-makes-facts-grow.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/02-what-makes-facts-grow.md</code></a>: point 5 and the working notes.</li>
+<li id="control-s15"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/10-where-the-briefings-lost-the-facts.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/10-where-the-briefings-lost-the-facts.md</code></a>.</li>
+<li id="control-s16"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/context-study.md"><code>explorations/coordinator/process-engineering/context-study.md</code></a>: &quot;The answers&quot;, sections 2 and 5.</li>
+<li id="control-s17"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md</code></a>: rounds 4, 7, 12 and 16; &quot;What runs across them&quot;.</li>
+<li id="control-s18"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/record-rule-draft.md"><code>explorations/coordinator/process-engineering/record-rule-draft.md</code></a>: Part 1; Part 2, &quot;What an entry is&quot;.</li>
+<li id="control-s19"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md"><code>explorations/coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md</code></a>: summary, sections 3 and 7.</li>
+<li id="control-s20"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md</code></a>: both answers.</li>
+<li id="control-s21"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/01-never-worked.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/01-never-worked.md</code></a>.</li>
+<li id="control-s22"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md"><code>explorations/coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md</code></a>: &quot;Decided by the curator&quot;; &quot;What survived the pressing, small&quot;.</li>
+<li id="control-s23"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/09-the-reusable-process.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/09-the-reusable-process.md</code></a>: the table of 4 December.</li>
+<li id="control-s24"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md"><code>explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md</code></a>: sections 3, 4 and 8.</li>
+<li id="control-s25"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md"><code>explorations/coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md</code></a>: sections 1, 2 and 5.</li>
+<li id="control-s26"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md"><code>explorations/coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md</code></a>: section 1.</li>
+<li id="control-s27"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md</code></a>.</li>
+<li id="control-s28"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/04-facts-beside-the-landing.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/04-facts-beside-the-landing.md</code></a>.</li>
+<li id="control-s29"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/11-no-end-state-for-a-fact.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/11-no-end-state-for-a-fact.md</code></a>.</li>
+<li id="control-s30"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/side-loaded-facts-2026-12-25/README.md"><code>explorations/coordinator/process-engineering/side-loaded-facts-2026-12-25/README.md</code></a>.</li>
+<li id="control-s31"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/18-what-the-landing-leaves.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/18-what-the-landing-leaves.md</code></a>: sections 1, 3 and 6.</li>
+<li id="control-s32"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/19-the-batchs-own-facts.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/19-the-batchs-own-facts.md</code></a>.</li>
+<li id="control-s33"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/20-what-he-ordered.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/20-what-he-ordered.md</code></a>: gaps 3, 4 and 7; &quot;What must not be restored&quot;.</li>
+<li id="control-s34"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/what-came-back.md"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/what-came-back.md</code></a>: sections 2.1, 5, 6 and 7.</li>
+<li id="control-s35"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/12-do-repaired-traps-leave-the-skill.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/12-do-repaired-traps-leave-the-skill.md</code></a>.</li>
+<li id="control-s36"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/record-consolidation-plan.md"><code>explorations/coordinator/record-consolidation-plan.md</code></a>: &quot;What each step rests on&quot;.</li>
+<li id="control-s37"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/13-why-the-clarity-workflow-was-forgotten.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/13-why-the-clarity-workflow-was-forgotten.md</code></a>.</li>
+<li id="control-s38"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/reuse-in-this-round.md"><code>explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/reuse-in-this-round.md</code></a>.</li>
+<li id="control-s39"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/07-what-a-fact-is-for.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/07-what-a-fact-is-for.md</code></a>.</li>
+<li id="control-s40"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/03-which-facts-changed-work.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/03-which-facts-changed-work.md</code></a>.</li>
+<li id="control-s41"><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/open-markers-sweep-2026-12-08.md"><code>explorations/reviews/open-markers-sweep-2026-12-08.md</code></a>: &quot;The counts&quot;.</li>
+<li id="control-s42"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/15-why-we-work-this-way.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/15-why-we-work-this-way.md</code></a>: sections 1, 2 and 4.</li>
+<li id="control-s43"><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-46-review.md"><code>explorations/reviews/batch-46-review.md</code></a>: section 8.</li>
+<li id="control-s44"><a href="https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/17-would-the-facts-have-helped.md"><code>explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/17-would-the-facts-have-helped.md</code></a>.</li>
+</ol>
+</div>
+</section>
+</div>
+<script>
+{
+  // A button selects a text for the reading voice. A section's button takes what is said about it, and stops before the
+  // two folds. A part's button takes in its sections, and stops before the references. An open fold has its own button.
+  const button = (label, from, start, end) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      const r = document.createRange();
+      r.setStart(start, 0);
+      const last = end();
+      if (last) r.setEndBefore(last); else r.setEnd(from, from.childNodes.length);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    });
+    return b;
+  };
+  document.querySelectorAll('section.part').forEach(sec => {
+    const h = sec.querySelector(':scope > h2, :scope > h3');
+    if (!h) return;
+    const item = sec.classList.contains('item');
+    h.appendChild(button(item ? 'Select what is said about this section' : 'Select this part to have it read aloud', sec, h,
+      () => sec.querySelector(item ? ':scope > details, :scope > .none' : ':scope > .refs')));
+  });
+  document.querySelectorAll('details.text').forEach(d => {
+    const w = d.querySelector('.words');
+    d.addEventListener('toggle', () => {
+      if (d.open && !w.querySelector(':scope > .sel')) w.prepend(button('Select this text to have it read aloud', w, w.children[0], () => null));
+    });
+  });
+}
+</script>
