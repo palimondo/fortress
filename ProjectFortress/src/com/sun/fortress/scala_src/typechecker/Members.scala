@@ -175,13 +175,15 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
 
     /* Whether o, which a type declares, keeps that type from inheriting p: Some(true) where
      * their parameter types without self are the same, Some(false) where o has the modifier
-     * override and p's lie below o's. A declaration whose parameter types cannot be read
+     * override and p's lie below o's. A varargs declaration stands for one of each number of
+     * parameters, so m(x: Any) has the same as m(x: Any, ys: Any...) at one value alone, though
+     * it takes all that the other takes. A declaration whose parameter types cannot be read
      * replaces nothing, and nothing replaces it. */
     private def replaces(o: Declaration, p: Declaration): Option[Boolean] =
       if (!sameKind(o._1, p._1) || !takesAsMany(o._1, p._1)) None
       else (parameters(o), parameters(p)) match {
         case (Some(od), Some(pd)) =>
-          if (schemas.equivalentED(pd, od)) Some(true)
+          if ((takesMany(o._1) || !takesMany(p._1)) && schemas.equivalentED(pd, od)) Some(true)
           else if (o._1.mods.isOverride && schemas.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }
@@ -314,12 +316,14 @@ object Members {
    * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
    * Calls"), so the types without self compare only where the parameters are as many: x: Any
    * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number. */
-  private def takesAsMany(o: Functional, p: Functional): Boolean = {
-    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+  private def takesAsMany(o: Functional, p: Functional): Boolean =
     if (!o.isInstanceOf[FunctionalMethod]) true
-    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
-    else !varargs(p) && o.parameters.size == p.parameters.size
-  }
+    else if (takesMany(o)) p.parameters.size - (if (takesMany(p)) 1 else 0) >= o.parameters.size - 1
+    else !takesMany(p) && o.parameters.size == p.parameters.size
+
+  /* Whether f has a varargs parameter. */
+  private def takesMany(f: Functional): Boolean =
+    !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
 
   /* o, of one parameter, is a setter and p, of none, the getter of its name, which a setter does
    * not override (traits.tex, "Method Declarations"). The desugarer makes both declared methods,
