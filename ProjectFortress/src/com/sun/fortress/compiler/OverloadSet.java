@@ -391,9 +391,11 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             new java.util.IdentityHashMap<TopSortItemImpl<TaggedFunctionName>, Integer>();
         for (int fi = 0; fi < pofuns.length; fi++) {
             TaggedFunctionName f = pofuns[fi].x;
+            boolean twoWays = Signature.of(f.tagF).get().takesTogether();
             int i = 1; // for self
             /* Count the number of functions in LSTSF that are more
-             * specific than or equal to f.
+             * specific than or equal to f, or come between f's two ways
+             * of taking the values.
              * Also record any more-specific-than relationship encountered.
              */
             for (int gi = 0; gi < pofuns.length; gi++) {
@@ -404,7 +406,8 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                             System.err.println(g.toString() + " is <= " + f.toString());
                         i++;
                         pofuns[gi].edgeTo(pofuns[fi]);
-                    }
+                    } else if (twoWays && canRunFor(f, g) && !fLessSpecThanG(g, f))
+                        i++;
                 }
             }
             atOrBelow.put(pofuns[fi], i);
@@ -1303,9 +1306,9 @@ members.get(0) + "\n" +
             if (varargs == null) {
                 /* Beside self a tuple is one value of two. */
                 int n = only instanceof TupleType && selfIndex() == Naming.NO_SELF ? ((TupleType) only).getElements().size() : least;
-                /* One that answers a declaration which it overrides takes each call of it. */
+                /* One that answers a declaration which it overrides takes each call of it, and one parameter that holds a tuple takes any number of values, and none. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
-                if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
+                if ((overrides || selfIndex() == Naming.NO_SELF) && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
                     add(arms, run, f, signature, dispatched, Arm.Listed.together());
                 else if (n >= array || oneIsMore)
                     add(arms, run, f, signature, dispatched, new Arm.Listed(n, false));
@@ -1320,10 +1323,10 @@ members.get(0) + "\n" +
             return arms;
         }
 
-        /* Whether run, a varargs declaration, can take all the values as one tuple too, beside taking them one by one. */
+        /* Whether f, a varargs declaration that run is of, can take all the values beside a method's receiver as one tuple too, beside taking them one by one. */
         private boolean takesTogether(TaggedFunctionName run, TaggedFunctionName f) {
             boolean takesOneAsGiven = array < 0 && count == 1 && takesAsGiven(run, f);
-            return receiver(run != f) == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(run, f).takesTogether();
+            return selfIndex() == Naming.NO_SELF && count != 0 && !takesOneAsGiven && signature(f, f).takesTogether();
         }
 
         /* Adds the arms for one way of having the values, those after the first where they can apply to a call. */

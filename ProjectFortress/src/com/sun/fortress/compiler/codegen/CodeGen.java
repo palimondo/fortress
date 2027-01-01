@@ -1141,10 +1141,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /**
      * The declarations among which the dispatch methods of the current trait or object choose, by
-     * name, from the choices of its plan.
+     * name, from the choices of its plan.  An operator's declaration with a varargs parameter and
+     * its infix one are multifix and infix, and choose together, as the plan has them.
      */
     private Map<IdOrOpOrAnonymousName, Set<Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
         Map<IdOrOpOrAnonymousName, Set<Functional>> out = new HashMap<IdOrOpOrAnonymousName, Set<Functional>>();
+        Map<String, IdOrOpOrAnonymousName> names = new HashMap<String, IdOrOpOrAnonymousName>();
         dispatchSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
             if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
@@ -1152,7 +1154,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (e.apart()) continue;
             for (ClassPlan.Member m : e.among()) {
                 Functional f = atInstance(m);
-                IdOrOpOrAnonymousName name = m.instance.replaceIn(m.functional.name());
+                IdOrOpOrAnonymousName written = m.instance.replaceIn(m.functional.name());
+                IdOrOpOrAnonymousName name = names.computeIfAbsent(NodeUtil.nameString(written), n -> written);
                 Set<Functional> named = out.get(name);
                 if (named == null) out.put(name, named = new HashSet<Functional>());
                 named.add(f);
@@ -8070,6 +8073,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          * the call assumes a type for the value: that one is the value's type at the run too
          * (type-annotation.tex, section "Type Assumption"). */
         int elements = 0;
+        if (args.size() == 1 && beside != x && mayFitOneByOne(args.get(0), vt)) {
+            evalOneOrItsElements(x, args, p == 0 ? null : vt.getElements().get(0), elem);
+            return Taken.at(NamingCzar.varargsDomainAsArray(vt));
+        }
         if (args.size() == 1 && beside == x) {
             Expr arg = args.get(0);
             if (p == 0 && (arg instanceof VoidLiteralExpr || NodeUtil.isVoidType(exprType(arg)))) {
@@ -8100,6 +8107,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (int j = 0; j < slots.length; j++)
             mv.disposeCompilerLocal(slots[j]);
         return Taken.at(NamingCzar.varargsDomainAsArray(vt));
+    }
+
+    /*
+     * Whether the values of e, which the checker found to fit a varargs declaration of the domain
+     * vt only as one tuple (STypesUtil.asOneArgument), can turn out to fit its parameters one by
+     * one when they are evaluated, as an Object that is a ZZ32.  A type that the call assumes for
+     * a value is its type at the run too.
+     */
+    private boolean mayFitOneByOne(Expr e, TupleType vt) {
+        int p = vt.getElements().size();
+        for (Expr a : callArgList(e)) if (a instanceof AsIfExpr) return false;
+        Type t = exprType(e);
+        if (!(t instanceof TupleType)) return true;
+        List<Type> held = ((TupleType) t).getElements();
+        for (int i = 0; i < held.size(); i++)
+            if (typeAnalyzer.definitelyExcludes(held.get(i), i < p ? vt.getElements().get(i) : vt.getVarargs().unwrap())) return false;
+        return held.size() >= p;
     }
 
     /*

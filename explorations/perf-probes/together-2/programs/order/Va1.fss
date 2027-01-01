@@ -1,0 +1,14 @@
+(* An own m(x: Any) beside an inherited m(x: Any, ys: Any...): is the pair refused, as at the start commit and under walk (finding 2)? *)
+component Va1
+export Executable
+trait H
+  m(x: Any, ys: Any...): String = "H"
+end
+object O extends H
+  m(x: Any): String = "O"
+end
+run(): () = do
+  h: H = O
+  println(h.m(3, 4) ", " O.m(3, 4) ", " O.m())
+end
+end

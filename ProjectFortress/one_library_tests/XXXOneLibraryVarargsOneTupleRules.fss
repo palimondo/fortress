@@ -34,6 +34,16 @@ object P
   index(a: ZZ32, b: ZZ32): ZZ32 = a
 end
 
+(* An own method of one parameter that holds every tuple does not stand for the inherited one's expansions to more, which are the more specific there, and it is by its receiver. *)
+trait R
+  inherited(x: Any, ys: Any...): ZZ32 = |ys|
+  overridden(x: Any, ys: Any...): ZZ32 = |ys|
+end
+object S extends R
+  inherited(x: Any): ZZ32 = 0
+  override overridden(x: Any): ZZ32 = 0
+end
+
 (* These are valid: the more specific one returns a subtype, a third one takes the meet, at two values or as one pair, and no pair is a ZZ32. *)
 ordered(x: Any, ys: ZZ32...): Any = x
 ordered(a: String, b: String): String = a

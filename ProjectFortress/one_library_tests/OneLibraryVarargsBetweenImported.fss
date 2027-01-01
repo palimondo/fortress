@@ -5,6 +5,9 @@ export Executable
 
 far(a: Any, b: Any): String = "Any, Any"
 near(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+pair(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+two(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+pairAndRest(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 farAt(a: Any): String = far(a)
 nearAt(a: Any): String = near(a)
 
@@ -24,6 +27,13 @@ run(): () = do
     assert(nearAt((n, s)), "Any, Any", "a pair held at Any")
     assert(nearAt((s, n)), "Any, ZZ32... 1", "a pair held at Any whose second is a ZZ32")
     assert(nearAt(n), "Any, ZZ32... 0", "one value")
+    held: Any = (n, s)
+    numbers: Any = (n, n)
+    assert(pair(held), "(Any, String)", "an imported one of a pair, below the own one where that takes all as one tuple")
+    assert(two(held), "Any, String", "an imported one of two parameters there")
+    assert(pairAndRest(held), "(Any, String), Boolean... 0", "an imported one of a pair and an open number of values there")
+    assert(pair(numbers), "Any, ZZ32... 1", "a pair that fits the own one alone, one by one")
+    assert(two(numbers), "Any, ZZ32... 1", "the same beside one of two parameters")
     println("PASS")
   end
 

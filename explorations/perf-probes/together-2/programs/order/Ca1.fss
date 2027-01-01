@@ -1,0 +1,22 @@
+(* An own method of one parameter that holds every tuple, through the trait and through the object (finding 4). *)
+component Ca1
+export Executable
+trait H
+  m(x: Any, ys: ZZ32...): String = "H " || |ys|
+  g(x: Any, ys: ZZ32...): String = "H " || |ys|
+end
+object O extends H
+  m(x: Any): String = "O Any"
+  m(x: Any, y: ZZ32, zs: ZZ32...): String = "O Any, ZZ32, ZZ32... " || |zs|
+  g[\T\](x: T): String = "O T"
+  g(x: Any, y: ZZ32, zs: ZZ32...): String = "O Any, ZZ32, ZZ32... " || |zs|
+end
+run(): () = do
+  h: H = O
+  s: String = "s"
+  p: Any = (s, s)
+  q: Any = (s, 3)
+  println(h.m(s, s) ", " O.m(s, s) ", " h.m(p) ", " O.m(p) ", " h.m() ", " O.m() ", " h.m(3) ", " h.m(q) ", " h.m(s, 3) ", " h.m(s, 3, 4))
+  println(h.g(s, s) ", " O.g(s, s) ", " h.g(p) ", " O.g(p) ", " h.g(3) ", " h.g(q) ", " h.g(s, 3) ", " h.g(s, 3, 4))
+end
+end

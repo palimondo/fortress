@@ -1,0 +1,31 @@
+(* The () held at Any, at methods with and without a parameter (finding 6). *)
+component Vp
+export Executable
+object Red end
+trait H
+  n(x: Any): String = "Any"
+  s(): String = "()"
+  s(x: Any, ys: Red...): String = "Any, Red... " || |ys|
+end
+object O extends H
+  n(): String = "()"
+  n(x: Any, ys: Red...): String = "Any, Red... " || |ys|
+  r(): String = "()"
+  r[\T\](x: T): String = "T"
+  t(): String = "()"
+  t(x: Any): String = "Any"
+  u(): String = "()"
+  u(x: Any, ys: Red...): String = "Any, Red... " || |ys|
+end
+run(): () = do
+  a: Any = ()
+  b: Any = Red
+  println(O.n(a) ", " O.n(b))
+  println(O.r(a) ", " O.r(b))
+  println(O.t(a) ", " O.t(b))
+  println(O.u(a) ", " O.u(b))
+  h: H = O
+  println(h.n(a) ", " h.n(b))
+  println(h.s(a) ", " h.s(b))
+end
+end

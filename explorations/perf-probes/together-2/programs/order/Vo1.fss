@@ -1,0 +1,25 @@
+(* The own one with the modifier override takes each call of the inherited one (finding 2). *)
+component Vo1
+export Executable
+trait H
+  m(x: Any, ys: Any...): String = "H"
+  k(x: Any, ys: Any...): String
+  n(xs: ZZ32...): String = "H"
+  a(x: Any): String
+end
+object O extends H
+  override m(x: Any): String = "O"
+  override k(x: Any): String = "O"
+  override n(x: Any): String = "O"
+  a(x: Any, ys: ZZ32...): String = "O Any, ZZ32... " || |ys|
+end
+run(): () = do
+  h: H = O
+  s: String = "s"
+  p: Any = (s, s)
+  println(h.m(3, 4) ", " O.m(3, 4) ", " h.m(s, s) ", " O.m(s, s) ", " h.m(p) ", " h.m() ", " h.m(3))
+  println(h.k(3, 4) ", " O.k(3, 4) ", " h.k(s, s) ", " O.k(s, s) ", " h.k(p) ", " h.k() ", " h.k(3))
+  println(h.n(3, 4) ", " O.n(3, 4) ", " h.n() ", " h.n(3))
+  println(h.a((3, 4)) ", " O.a(3, 4) ", " h.a(3) ", " h.a(p))
+end
+end

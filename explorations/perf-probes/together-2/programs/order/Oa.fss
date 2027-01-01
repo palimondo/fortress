@@ -1,0 +1,16 @@
+(* Imported declarations that are more specific than an own varargs one where that takes its values as one tuple (finding 5). Link Pa first. *)
+component Oa
+import Pa.{...}
+export Executable
+f(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)... " || |ys|
+g(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)... " || |ys|
+h(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)... " || |ys|
+k(x: Any, ys: (Object, Any, Boolean)...): String = "Any, (Object, Any, Boolean)... " || |ys|
+m(x: Any): String = "Any"
+run(): () = do
+  s: String = "s"
+  p: Any = (3, s)
+  a: Any = s
+  println(f(p) ", " g(p) ", " h(a) ", " k(p) ", " m(p))
+end
+end

@@ -1,0 +1,42 @@
+(* Conditional methods, tuple parameters, nested tuples beside varargs declarations. *)
+component Ma
+export Executable
+object Red end
+(* conditional methods *)
+trait C[\E\]
+  m(x: Any, ys: ZZ32...): String = "C Any, ZZ32... " || |ys|
+  m(a: E, b: ZZ32): String where { E extends Object } = "C E, ZZ32"
+end
+object D[\E\](e: E) extends C[\E\]
+  k(x: Any, ys: ZZ32...): String where { E extends Object } = "D Any, ZZ32... " || |ys|
+  k(a: Any, b: Any): String = "D Any, Any"
+end
+(* Index-like parameter: tuple parameter beside varargs *)
+ix(i: (Any, ZZ32)): String = "(ZZ32, ZZ32)"
+ix(i: ZZ32, js: ZZ32...): String = "ZZ32, ZZ32... " || |js|
+at2(i: (Any, Any)): String = "(Any, Any)"
+at2(i: ZZ32, js: ZZ32...): String = "ZZ32, ZZ32... " || |js|
+at3(i: (ZZ32, ZZ32)): String = "(ZZ32, ZZ32)"
+at3(i: Any, js: String...): String = "Any, String... " || |js|
+nest(x: (Any, (Any, ZZ32)), ys: String...): String = "(Any, (Any, ZZ32)), String... " || |ys|
+nest(x: Any, y: Any): String = "Any, Any"
+nest(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+run(): () = do
+  s: String = "s"
+  n: Any = 3
+  p: Any = (s, n)
+  q: Any = (3, 4)
+  c: C[\String\] = D[\String\](s)
+  d: D[\String\] = D[\String\](s)
+  e: C[\Any\] = D[\Any\](s)
+  println("1 " c.m(p) ", " c.m(s, 3) ", " c.m(n, 3) ", " c.m(q) ", " c.m(p, 3) ", " c.m())
+  println("2 " e.m(p) ", " e.m(s, 3) ", " e.m(s, n) ", " e.m(q) ", " e.m((s, s)))
+  println("3 " d.k(p) ", " d.k(s, 3) ", " d.k(s, s) ", " d.k(3))
+  println("5 " ix((3, 4)) ", " ix(3, 4) ", " ix(3, 4, 5))
+  println("6 " at2((3, 4)) ", " at2(3, 4) ", " at2(s, 4) ", " at2(3, 4, 5))
+  println("7 " at3((3, 4)) ", " at3(3, 4) ", " at3(s, 4) ", " at3(3, s) ", " at3(q) ", " at3(p))
+  i: Any = (s, (s, 3))
+  j: Any = (s, (s, s))
+  println("8 " nest(i) ", " nest(j) ", " nest(s, (s, 3)) ", " nest((s, (s, 3)), s) ", " nest(i, s) ", " nest(j, s) ", " nest(i, 3) ", " nest(i, 3, 4) ", " nest(s, 3))
+end
+end

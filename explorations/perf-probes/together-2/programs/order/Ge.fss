@@ -1,0 +1,11 @@
+(* The instance of a generic varargs declaration decides in which way it takes the values (open; R-538). *)
+component Ge
+export Executable
+k[\T\](x: T, ys: ZZ32...): String = "T, ZZ32... " || |ys|
+held(a: Any): String = k(a)
+two(a: Any, b: Any): String = k(a, b)
+run(): () = do
+  s: String = "s"
+  println(two(s, 3) ", " held((s, 3)) ", " k(s, 3) ", " k[\String\](s, 3) ", " k[\Any\](s, 3))
+end
+end
