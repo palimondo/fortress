@@ -4,6 +4,18 @@
 
 ## Held in chat (2027-01-01)
 
+- **08:06 UTC (`a290bfa7-fd1f`) His reading of the page with the arcs, and his question how it came about.** The page: https://claude.ai/artifact/GG6AnpMPUtyZMkrFuwsNzX. He did not send the comments to Claude, so they get no reply there.
+  - 07:52, at the arc on FACTS, "How it came about" (thread `42cc081f`): "This section and every before it, including the glossary, is incoherent hodge podge thrown together without any unifying thought. Writing: 2/5. Narrative: 1/5."
+  - 07:54, at its last section, "What the sources do not say" (`dc7e4c8e`): "Previous sections listened to in sped up way, I couldn’t follow. I might have to read it slowly. Maybe it’s not utter garbage as previous sections?"
+  - 08:06, at the second arc, what reaches a worker, "Leaner briefings, out of which the facts fell" (`14357a35`): "I’m stopping my audible skimming here. I either need to engage with this by slow reading , so that I can parse the meaning carefully, assuming it’s not utter garbage like the opening sections."
+  - In the chat: "How did it came about? Is it's pure quality fault of your brief or the underlying scattered mess from the arcs lens themselves is unclear to me."
+  - **The coordinator's diagnosis, its own and not confirmed by him:**
+    1. Its brief of 06:45 UTC put the output of `arc.py` on a page: conclusions and a table of counts before any story, and no frame.
+    2. `arc.py` and `page.py` print the fields of a step one after another without saying which is which. So `before`, what was known already, stands as a sentence of the story between the trouble and what was done.
+    3. `write.md`, the coordinator's too, has no field for the one thought that holds the steps together.
+    4. It knew the fields and read over this, and it did not read the page before it sent the link.
+  - **Open:** whether the content under it is sound. The final report on FACTS is the test, since it was written from the same arc.
+  - **Nothing is rebuilt before he has talked it through.**
 - **What a long context does to the coordinator: six proposals and one trial wait for him. None is decided, and none is his or the coordinator's:** they are the proposals of the fresh session that he asked for at 07:18 UTC (`aa4bb2fe-d071`; `process-engineering/long-context-2027-01-01/WALKTHROUGH.md`, "What follows, as my proposal"; for him on a page, https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8, where he can comment).
   1. The boot stays light, as he ordered it, with a fixed step that looks up the record before a question goes to him. An earlier study found that each promise to look has failed.
   2. The coordinator says by itself when to compact, at a good break from about 400K on. No count proves the number. He asked for this on 2 and on 17 November.
