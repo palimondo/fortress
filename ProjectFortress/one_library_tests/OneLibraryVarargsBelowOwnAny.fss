@@ -1,0 +1,35 @@
+(* An object's own method of one parameter that holds a tuple beside an inherited varargs one: where the two take a call's values as one tuple, or the (), the own one is the more specific by its receiver, through the trait as through the object (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component OneLibraryVarargsBelowOwnAny
+export Executable
+
+trait T
+  m(x: Any, ys: ZZ32...): String = "T: Any, ZZ32... " || |ys|
+  generic(x: Any, ys: ZZ32...): String = "T: Any, ZZ32... " || |ys|
+end
+object O extends T
+  m(x: Any): String = "O: Any"
+  m(x: Any, y: ZZ32, zs: ZZ32...): String = "O: Any, ZZ32, ZZ32... " || |zs|
+  generic[\U\](x: U): String = "O: U"
+  generic(x: Any, y: ZZ32, zs: ZZ32...): String = "O: Any, ZZ32, ZZ32... " || |zs|
+end
+
+run(): () = do
+    t: T = O
+    s: String = "s"
+    held: Any = (s, s)
+    nothing: Any = ()
+    assert(O.m(s, s), "O: Any", "two strings, which fit the two only as one tuple")
+    println("REACHED")
+    assert(t.m(s, s), "O: Any", "through the trait")
+    assert(t.m(held), "O: Any", "a pair held at Any")
+    assert(t.m(nothing), "O: Any", "the () held at Any")
+    assert(t.m(), "O: Any", "no argument")
+    assert(t.m(3), "O: Any", "one value")
+    assert(t.m(s, 3), "O: Any, ZZ32, ZZ32... 0", "two that fit one by one")
+    assert(t.generic(s, s), "O: U", "a generic own one")
+    assert(t.generic(held), "O: U", "at a pair held at Any")
+    assert(t.generic(s, 3, 4), "O: Any, ZZ32, ZZ32... 1", "three values beside it")
+    println("PASS")
+  end
+
+end
