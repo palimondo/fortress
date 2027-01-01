@@ -1,4 +1,4 @@
-<!-- The arcs, the lens on top of the episodes, planned and not built: one file for each subject that kept coming back, told through all the months, as the latest input for the last rewrite of the skills before the next climb batch. Talked through with the curator on the evening of 31 December 2026. -->
+<!-- The arcs, the lens on top of the episodes: one file for each subject that kept coming back, told through all the months, as the latest input for the last rewrite of the skills before the next climb batch. Talked through with the curator on the evening of 31 December 2026. The first arc, on FACTS, has the curator's go of 1 January 2027 and is made by `make.py`. -->
 
 # The arcs
 
@@ -32,15 +32,27 @@ An episode ends with its days. The arcs are built on top of the episodes. An arc
 - **Then the systematic review of the whole flow, by both lists:** "Then Systematic review of this list of yours as well as what I mentioned already on my list."
 - **Episodes and arcs are the means, and for each piece there are four questions:** how and why it came about, what it is for, how well it works, and how to improve it. "It seems complex and complicated, but I think that episodes and arcs will help [us] holistically understand how and why these pieces came about, what is their purpose and how well they work and how to improve them."
 
-**Open:** how an arc is made, and who checks it. No arc is written yet, and of what is proposed here only the reader who finds the subjects is agreed.
+## How the arc on FACTS is made, by the curator's order
 
-**Proposed by the coordinator, put to the curator twice** (`6dd2ae09-7d60`, 00:43 UTC, and `010a90e3-f684`, 01:08 UTC, on 1 January 2027), **and not answered: how the FACTS arc is made.** It would start once the old episodes are written anew. The cost is some 2M tokens, an estimate, about half a percent of the week.
+The coordinator had proposed one writer with the episodes and the earlier studies together, and two readers (`6dd2ae09-7d60`). The curator, at 01:29 UTC on 1 January 2027 (`c86b0554-8fc5`): "I'd prefer we work first on the workbench from episodes to arc only. Simultaneously and independently from reports on index. Then combine them to see how these methods compare/complement/replace each other. And do synthesis from both for the next step on the critical [path]." And on the question whether it shall start: "Yes. You have a go for these while tokens last and after the reset as well (schedule a notification in case we run out of quota)."
 
-1. **What it covers:** the whole way of a fact, and not the file alone: how a fact is found, written down, kept short, and brought to the worker who needs it. The file was cut again and again for the coordinator's boot, while the facts hardly reached the workers, so the two troubles belong together.
-2. **The writer** is a fresh Opus. It gets all the new episodes that touch FACTS and the earlier studies, among them `record-origins-evidence.md` for the beginnings that no episode tells (added at 01:16 UTC, "Where the pieces came from" below). Where these are silent, it goes back to the messages. It does not get the coordinator's own story of FACTS, or it would only find that one again.
-3. **Two fresh readers check it.** Each first reads the raw trail, how the file grew and shrank in git and the curator's messages about it, and only then the arc, and says what is missing or wrong. In the trial of the episodes, readers who had read the days first found what the other checks had missed (`../accounts/evidence/against-their-days/`).
-4. **The end gets the hardest check,** since the skills are rewritten from it. "This works" needs something that shows it. If nobody ever looked whether a repair held, the arc says so.
-5. **The writer mends it, and then the curator reads it.** If it is good, the arcs on the other texts of the record are made in the same way.
+So two arcs are written first, and the trial also tries the two ways against each other. **`make.py go`,** in the background, goes through the steps, and after a stop or the week's limit the same command goes on where it stood. `make.py status` says how far it is. Each step is a headless Opus session, and what it is told stands in files here:
+
+1. **Two writers at the same time,** who don't know of each other. Both get `write.md` word for word, which says what an arc is and what it has to answer, `facts/subject.md`, which says what belongs to the subject, and `alone.md`. None of these says what the coordinator or the curator believes to have happened to FACTS.
+   - One has all the episodes with their list and `later.yaml` (`facts/sources-episodes.md`).
+   - The other has INDEX and the reports that it names, with the evidence beside each study (`facts/sources-reports.md`). The record itself, such as FACTS, PLAN and the held list, is not among them, and neither is anything of the workbench.
+   - Each works in a folder of its own, with no tool that leaves it. A small model tried it (`make.py trial`): to read, search or write outside of the folder is refused, and no instruction of the project reaches it.
+2. **Two readers,** by `hold.md`. Each first reads the raw trail, how the file grew and shrank in git and the curator's messages on it, and writes down what it shows. Only then do they open both arcs, each in another order: what one has that the other lacks, where they contradict each other and who is right, and whether one could stand in for the other.
+3. **The hardest check goes to the end,** "What we know now", by a worker of its own and `ends.md`, claim by claim: is it shown, or only said? It also looks for what is in force today and stands in neither end.
+4. **One arc of both,** by `join.md`, from a fresh writer to whom every source is open. Three texts come out of it: the arc, how the two ways compare, and what follows for the skills, the role files and the planner's brief, which are next on the way to the batch.
+5. **The first reader holds these three against the trail** (`again.md`), and the writer mends them and cuts them to some 2,500 words for the arc (`mend.md`).
+6. **The curator reads it.** If it is good, the arcs on the other texts of the record are made in the way that has shown itself to be the better one.
+
+**Where it lands:** `facts/arc.md`, `facts/ways.md` and `facts/next.md` are for the curator. `facts/evidence/` has the two arcs, the readers' pages, the check of the ends, and what each worker said at its end. Each step is committed and pushed when it is done.
+
+**The cost,** an estimate: some 2.5M tokens, 0.6 to 0.7 percent of the curator's week, and some two hours. `test_make.py` tries the runner without a model.
+
+## The reader who finds the subjects
 
 **A step before the arcs, to which the curator agreed: a reader who finds the subjects.** Proposed by the coordinator at 01:13 UTC on 1 January 2027 (`b6a6348d-ff98`); the curator at 01:15, on "That would test the lens and our lists at the same time": "Agreed." (`c9e4f9b7-0ad3`). The curator hoped that the subjects "should come up as arcs unprompted if that workbench lens works well" (`f6f9f11b-7d50`). In the coordinator's plan somebody names the subject first, so nothing would come up that nobody had thought of. So before the arcs, a fresh reader goes through all the episodes in short form, without having seen any of the lists on this page, and names the subjects that keep coming back, each with its episodes. Its result is then held against the lists. What it finds and the lists lack, they missed. What the lists have and it does not find is either missing from the episodes (next section) or never gave any trouble.
 
@@ -64,7 +76,7 @@ The later troubles of all but the small pieces are told, often several times.
 
 **Why these beginnings are missing:** the episodes were cut only from the phases on how we work, 82 of some 110. The phases of plain work are left out on purpose. 10 to 16 September, the APL side quest and the climb towards the compiled microGPT, are such phases, and FACTS, POSITIONS and INDEX were born there.
 
-**What follows for the writer of an arc:** the episodes alone would not tell why FACTS, POSITIONS, INDEX, PLAN and the review queue were made. So the writer gets `record-origins-evidence.md` beside them, which has these beginnings with his messages: sections 12 to 22, and for `CLAUDE.md`, the backup, the pages and the reports sections 2, 5, 6 and 9. It ends on 11 October. The reader who finds the subjects would meet the large pieces by their troubles, and would not find the small ones.
+**What follows for the writer of an arc:** the episodes alone would not tell why FACTS, POSITIONS, INDEX, PLAN and the review queue were made. `record-origins-evidence.md` has these beginnings with his messages: sections 12 to 22, and for `CLAUDE.md`, the backup, the pages and the reports sections 2, 5, 6 and 9. It ends on 11 October. On FACTS, the writer who has the reports finds it through INDEX, and the one who has the episodes is not told that something is missing, so the trial shows whether that one notices. The reader who finds the subjects would meet the large pieces by their troubles, and would not find the small ones.
 
 ## What his list of the flow's texts lacks
 

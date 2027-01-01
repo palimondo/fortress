@@ -24,7 +24,8 @@ ROOT = subprocess.run(['git', '-C', HERE, 'rev-parse', '--show-toplevel'], captu
 sys.path.insert(0, ACC); import episode
 T = ROOT + '/tmp/rewrite/'; STATE = T + 'state.json'; STOP = T + 'stop'
 CLAUDE = os.environ.get('CLAUDE_BIN', 'claude'); PUSH = os.environ.get('REWRITE_PUSH', '1') == '1'     # a test sets both
-TALKS = os.path.expanduser('~/.claude/projects/') + re.sub(r'[^A-Za-z0-9]', '-', ROOT) + '/'
+PROJECTS = os.path.expanduser('~/.claude/projects/'); TOOLS = ('Bash', 'Read', 'Write', 'Edit', 'Grep', 'Glob')
+def talk(session, cwd=ROOT): return PROJECTS + re.sub(r'[^A-Za-z0-9]', '-', cwd) + '/' + session + '.jsonl'     # its transcript, by the folder it works in
 POINT = 3.6e6                              # tokens written for one point of the curator's week: 47M took 13 points on 31 December 2026
 WORDS = 1250                               # above it the writer is asked once more to cut
 STEPS = ['read', 'anew', 'second', 'cut']
@@ -43,10 +44,10 @@ def cut_of(s): return load('%s/cuts/%s.json' % (HERE, s))
 def old_path(name):                        # an old file, or the one on the static numerals, which never had the first form
     for d in ('episodes', 'evidence/before-the-rewrite', 'evidence/second-form'):
         if os.path.exists('%s/%s/%s.yaml' % (ACC, d, name)): return '%s/%s/%s.yaml' % (ACC, d, name)
-def written(session):                      # tokens written by a session: input and what went into the cache, each answer once
+def written(session, cwd=ROOT):            # tokens written by a session: input and what went into the cache, each answer once
     seen = {}
     try:
-        for l in open(TALKS + session + '.jsonl', encoding='utf-8'):
+        for l in open(talk(session, cwd), encoding='utf-8'):
             if '"usage"' not in l: continue
             m = json.loads(l).get('message') or {}; u = m.get('usage')
             if u: seen[m.get('id')] = u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0)
@@ -59,10 +60,11 @@ def sound(path):
 
 def die_with_me(): ctypes.CDLL('libc.so.6').prctl(1, signal.SIGTERM)     # a session does not outlive the runner, or it would work twice
 class Stopped(Exception): pass
-def call(key, step, prompt, session, fresh):
-    """One step of a session. Gives its last message. A step that was cut off, by a stop or a fault, is taken up again in the same session."""
+def call(key, step, prompt, session, fresh, cwd=ROOT, model='opus', effort='high', tools=TOOLS, more=('--allowedTools',) + TOOLS):
+    """One step of a session. Gives its last message. A step that was cut off, by a stop or a fault, is taken up again in the same session.
+    The arcs (../../arcs/make.py) use it too, and give their workers other folders and tools."""
     if halt.is_set() or os.path.exists(STOP): raise Stopped
-    begun = os.path.exists(TALKS + session + '.jsonl')
+    begun = os.path.exists(talk(session, cwd))
     if state.get(key, {}).get('running') == step and begun:
         prompt = 'You were cut off in the middle of this step. Look first at what your last call did and what stands in your file already, and go on from there. The task of the step was:\n\n' + prompt
     how = ['--session-id', session] if fresh and not begun else ['--resume', session]
@@ -70,18 +72,18 @@ def call(key, step, prompt, session, fresh):
     for go in range(3):
         if go:
             if halt.is_set() or os.path.exists(STOP): raise Stopped
-            time.sleep(float(os.environ.get('REWRITE_WAIT', 60)) * go * go); how = ['--resume', session] if os.path.exists(TALKS + session + '.jsonl') else how
+            time.sleep(float(os.environ.get('REWRITE_WAIT', 60)) * go * go); how = ['--resume', session] if os.path.exists(talk(session, cwd)) else how
             text = 'You were cut off (%s). Look first at what your last call did and what stands in your file already, and go on from there. The task of the step was:\n\n%s' % (why[:200], prompt)
         else: text = prompt
         out = '%scalls/%s.%s.%d.json' % (T, key.replace('/', '__'), step, int(time.time()))
         with open(out, 'w') as o, open(out[:-5] + '.err', 'w') as e:
             try:
-                p = subprocess.run([CLAUDE, '-p', '--model', 'opus', '--effort', 'high'] + how + ['--permission-mode', 'acceptEdits', '--tools', 'Bash', 'Read', 'Write', 'Edit', 'Grep', 'Glob',
-                    '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Grep', 'Glob', '--output-format', 'json'], input=text, text=True, stdout=o, stderr=e, cwd=ROOT,
+                p = subprocess.run([CLAUDE, '-p', '--model', model, '--effort', effort] + how + ['--permission-mode', 'acceptEdits', '--tools', *tools, *more,
+                    '--output-format', 'json'], input=text, text=True, stdout=o, stderr=e, cwd=cwd,
                     env={**os.environ, 'FORTRESS_HEADLESS': '1'}, timeout=3600, preexec_fn=die_with_me)
                 code = p.returncode
             except subprocess.TimeoutExpired: code = 'an hour'
-        with lock: t = state[key].setdefault('tokens', {}); t[session] = written(session); save(STATE, state)
+        with lock: t = state[key].setdefault('tokens', {}); t[session] = written(session, cwd); save(STATE, state)
         try: d = json.load(open(out))
         except ValueError: d = {}
         if code == 0 and d and not d.get('is_error'): return d.get('result') or ''
