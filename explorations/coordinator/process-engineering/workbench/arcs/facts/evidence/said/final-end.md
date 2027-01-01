@@ -1,0 +1,5 @@
+The report now says something different in seven places, and it is shorter: 395, 949 and 420 words for the three parts, 2019 in all by the script's count.
+1. **The landing:** from 2 November to 25 December no step consolidated a batch's facts. The curator's wish for one process, the full pass that has no moment, and their word that nothing leaves the landing yet are now in.
+2. **Lost orders:** a fresh reader with the curator's orders and the old text takes the place of the weak program and my list of fixed passages. `skill-writer.sh` starts that reader, and pages for approval name what they leave out.
+3. **Order and limits:** the check for renamed methods is now second, and facts on each rung's list third, for the curator's reason. Also in: what that check can't see, which way text flows between facts and skills, the sizes of both starts, and that `names-gone.py` lies only in `tmp/`.
+4. **Not followed:** `HELD.md` does say under 26 December that the program has no moment to run (line 117). I cut that sentence anyway, since the program is no longer the remedy.
