@@ -62,10 +62,10 @@
     commits: 7266ed23c4
   2026-12-25:
     what: >-
-      A count found no more mistakes at 785K tokens of context than at 250K,
-      and can say nothing about less than 250K, so whether the limit of 200K
-      was right stays open. The episode
-      evidence/before-the-rewrite/12-25-full-context has the count.
+      A count of mistakes that somebody named compared contexts from about 250K
+      to 785K with each other, and found them level. It can say nothing about
+      less than 250K, so whether the limit of 200K was right stays open. The
+      episode evidence/before-the-rewrite/12-25-full-context has the count.
     docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
 08-23-commit-messages:
   2026-09-23:
@@ -3428,9 +3428,10 @@
       alone takes 330K, and nobody has shown that it needs to be this big. The
       episode evidence/before-the-rewrite/12-25-why-the-boot-is-large has this.
 
-      `12-25-full-context` counted the coordinator's mistakes and found no rise
-      from 250K to 785K tokens. That bears on the cause the curator and the
-      coordinator assumed this night.
+      `12-25-full-context` counted the coordinator's mistakes that somebody
+      named, in contexts from about 250K to 785K, and found them level. It does
+      not test the cause that the curator assumed this night, a decline beyond
+      some 200K.
     from: 4b6ff496-db11.5,6
   2026-12-26:
     what: >-
@@ -3521,9 +3522,10 @@
 12-19-coordinator-copies-itself:
   2026-12-25:
     what: >-
-      A count over the marked conversation found no rise of noticed mistakes
-      between about 250K and 785K tokens of context, which was the reason given
-      for the copies. The episode
+      A count of mistakes that somebody named found contexts from about 250K to
+      785K level, and the coordinator took the curator's reason for the copies,
+      that it follows instructions worse in a full context, out of the skill.
+      The count does not test that reason below 250K. The episode
       evidence/before-the-rewrite/12-25-full-context has this.
 
       The coordinator chose a fresh worker and not a clone, since a clone would
@@ -4748,6 +4750,12 @@
       The curator again blamed the "dumb zone", at 564K and at 459K, and wanted
       to compact. So the count had not settled it for them.
     from: 1ffdcf07-a977.1,2,3,4 65217fa7-bbff.1,2,3 85dba6e7-f629.1,2,3,4,5,6
+  2027-01-01:
+    what: >-
+      The curator called it gaslighting that the count was held against them
+      again and again. They had not checked its method, did not recall ordering
+      it, and asked for a study of their own words on the subject first.
+    from: aa4bb2fe-d071 76d3f287-0ab8.7
 12-22-numerals-beside-typed-values:
   2026-12-24:
     what: >-

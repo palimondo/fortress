@@ -1,6 +1,8 @@
-<!-- Whether the coordinator makes more mistakes when its context is fuller (his "dumb zone"), counted on the marked conversation, 13 September to 24 December 2026: no rise from about 250K to the compaction at 785K, about one turn in three with a named mistake; the 400 judged cases and 3,443 older turns; compactions before and after; the kinds; what points the other way; what the data can't show; and a proper test. -->
+<!-- A count of the coordinator's mistakes that somebody named, by how full its context was, 13 September to 24 December 2026: contexts of about 250K to 785K compared with each other, level at about one turn in three. It does not test the curator's "dumb zone", a model past its prime beyond some 200K; he did not order it, and nothing rests on it until a study of his own words on the subject has reported (note at its head). Also the 400 judged cases and 3,443 older turns; compactions before and after; the kinds; what points the other way; what the data can't show; a proper test. -->
 
 # Does the coordinator make more mistakes when its context is fuller?
+
+> **Note of 1 January 2027: this count is no answer to the curator's claim, and nothing is decided by it.** It counts mistakes that somebody named, and compares contexts from about 250K up with each other. The curator holds that the model is past its prime beyond some 200K, so a comparison above 250K does not test that, and what nobody named is not in it. The coordinator started the count; the curator neither ordered it nor checked its method, and was told its result many times as if it refuted him. He asked on 1 January for a study of their own words on the subject first (`aa4bb2fe-d071`). The report below stands as it was written.
 
 Made on 25 December 2026 from the marked conversation, 13 September to 24 December. Times are UTC. "K" is a thousand tokens of context.
 

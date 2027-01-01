@@ -33,7 +33,7 @@
 
 **Context, clones and boots**
 - What was tried against a boot that fills the context, and what helped? `pe/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md`.
-- What fills the context, and do clones save it? `re/coordinator-context-2026-09-27.md`, `pe/context-study.md`, `re/copy-practice-2026-12-24.md`, `re/clone-hook-2026-12-25.md`. Does a full context bring more mistakes? Not shown: `pe/full-context-2026-12-25/REPORT.md`.
+- What fills the context, and do clones save it? `re/coordinator-context-2026-09-27.md`, `pe/context-study.md`, `re/copy-practice-2026-12-24.md`, `re/clone-hook-2026-12-25.md`. Does a full context make the coordinator worse? Open. One count, `pe/full-context-2026-12-25/REPORT.md`, of mistakes that somebody named, compares only contexts from about 250K up with each other, and nothing rests on it until the study of his words that he asked for on 1 January (`aa4bb2fe-d071`).
 - Why is a loaded rule not followed? `co/postmortem-2026-11-16-light-boot`.
 
 **The rounds of work on our process, one after another:** `pe/kaizen-timeline-2026-12-31/TIMELINE.md`, a rough draft, with `evidence/phases.md`.
