@@ -11,3 +11,5 @@
 {"message": {"id": "m9", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
 {"prompt": "Read your brief and follow it: /tmp/rewrite-test-evhs2c0r/explorations/coordinator/process-engineering/workbench/accounts/rewrite/cut.md\n\nYour file: /tmp/rewrite-test-evhs2c0r/tmp/rewrite/episodes/11-08-static-numerals.yaml\nThe reader's report: /tmp/rewrite-test-evhs2c0r/tmp/rewrite/second/11-08-static-numerals.md\nWords in your fields of text: 1777"}
 {"message": {"id": "m11", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
+{"prompt": "The fields of text of /tmp/rewrite-test-evhs2c0r/tmp/rewrite/episodes/11-08-static-numerals.yaml still have 1477 words, and some 1,000 can be heard. Cut it to that, by the same brief, and run episode.py on it. Your last message is one line."}
+{"message": {"id": "m13", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}

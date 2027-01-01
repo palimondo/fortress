@@ -6,3 +6,5 @@
 {"message": {"id": "m4", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
 {"prompt": "Read your brief and follow it: /tmp/rewrite-test-evhs2c0r/explorations/coordinator/process-engineering/workbench/accounts/rewrite/cut.md\n\nYour file: /tmp/rewrite-test-evhs2c0r/tmp/rewrite/episodes/09-08-blinded-run.yaml\nThe reader's report: /tmp/rewrite-test-evhs2c0r/tmp/rewrite/second/09-08-blinded-run.md\nWords in your fields of text: 2617"}
 {"message": {"id": "m6", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
+{"prompt": "The fields of text of /tmp/rewrite-test-evhs2c0r/tmp/rewrite/episodes/09-08-blinded-run.yaml still have 2317 words, and some 1,000 can be heard. Cut it to that, by the same brief, and run episode.py on it. Your last message is one line."}
+{"message": {"id": "m8", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
