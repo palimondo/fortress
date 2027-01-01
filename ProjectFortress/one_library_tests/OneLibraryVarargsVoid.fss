@@ -1,0 +1,37 @@
+(* The value () at a declaration with a varargs parameter after one plain parameter whose type holds it: the plain parameter takes it, as the expansion to one parameter does (basic/overloading.tex, sections "Applicability to Named Functional Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"), and a declaration of no parameter beside it, whose parameter type () is the more specific, takes it first. *)
+component OneLibraryVarargsVoid
+export Executable
+
+alone(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+none(): String = "()"
+none(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+
+trait Holder
+  none(): String = "()"
+  none(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+  below(x: Any): String = "Any"
+end
+object H extends Holder
+  alone(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+  below(): String = "()"
+  below(x: Any, ys: String...): String = "Any, String... " || |ys|
+end
+
+run(): () = do
+    held: Any = ()
+    one: Any = 3
+    h: Holder = H
+    assert(alone(held), "Any, ZZ32... 0", "() held at Any")
+    assert(H.alone(held), "Any, ZZ32... 0", "a method there")
+    assert(none(held), "()", "beside a declaration without parameters")
+    assert(none(one), "Any, ZZ32... 0", "one value there")
+    assert(H.none(held), "()", "a method beside one without parameters")
+    assert(h.none(held), "()", "the same through its trait")
+    assert(h.none(one), "Any, ZZ32... 0", "one value there")
+    assert(H.below(held), "()", "a method beside an inherited one")
+    assert(h.below(held), "()", "the same through its trait")
+    assert(h.below(one), "Any, String... 0", "one value there")
+    println("PASS")
+  end
+
+end

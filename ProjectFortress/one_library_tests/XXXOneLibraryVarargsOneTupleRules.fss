@@ -1,0 +1,17 @@
+(* An expected failure: a declaration with a varargs parameter stands for each of its expansions, so the rules for overloaded declarations hold for each of them beside another declaration (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+component XXXOneLibraryVarargsOneTupleRules
+export Executable
+
+(* An own method of one parameter that holds every tuple does not stand for the inherited one's expansions to more, which are the more specific there, and it is by its receiver. *)
+trait R
+  inherited(xs: Any...): ZZ32 = |xs|
+  overridden(xs: Any...): ZZ32 = |xs|
+end
+object S extends R
+  inherited(x: Any): ZZ32 = 0
+  override overridden(x: Any): ZZ32 = 0
+end
+
+run(): () = println("RAN")
+
+end
