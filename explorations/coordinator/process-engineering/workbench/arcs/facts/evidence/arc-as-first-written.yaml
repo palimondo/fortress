@@ -1,0 +1,522 @@
+arc: >-
+  FACTS, what the project has established about Fortress and its tree, and how
+  it reaches whoever needs it: numbers, one writer and a fixed reading at each
+  start held, every clean-up grew back, and the last remedy has not met a whole
+  batch yet
+when: 2026-08-24 to 2026-12-31
+began:
+  what: >-
+    The project began in August as a curiosity: what do coding agents make of a
+    large tree that neither they nor the curator know? The curator asked each
+    exploration to leave a report, so that the cost of searching is paid once.
+    Soon nobody knew any more what was known. What is broken or missing went
+    into the gap ledger, a numbered list, on 8 September. All else lay in
+    reports and in the summary that replaces the coordinator's conversation
+    when it is full, which is called a compaction.
+
+    Early on a claim on file proved false. On 24 August the coordinator wrote,
+    after three tries, that a program cannot declare its own Σ, and later
+    workers got this as a verified fact. On 30 August a worker that had not
+    been told made it run in 19 minutes.
+
+    On 15 September the curator objected that the coordinator missed what had
+    been established. It was to order its knowledge so that it survives
+    compactions.
+  episodes: 08-30-sigma-and-vectors-on-the-page, 09-08-gap-ledger-merged
+  from: 7ca6ac37-3ed6.13,14 a676d9ad-9fd6.7
+steps:
+  a-file-read-at-each-start:
+    when: 2026-09-15
+    what: A file of facts, read at every start
+    trouble: >-
+      What was established lay scattered in the talk and in reports, and the
+      coordinator did not know it.
+    before: >-
+      In August a file of rules had hardly been opened after compactions. No
+      source says that the new order of reading was drawn from that.
+    start: not told
+    done: >-
+      The coordinator made FACTS, and beside it POSITIONS, the file of the
+      curator's decisions. A fact enters with its source, in the commit that
+      establishes it, and is never deleted. Both are read at each start and
+      after each compaction.
+    form: home of its own, rule in a text
+    came: >-
+      The same evening two things that the coordinator had called not on record
+      were found in an older note. So INDEX was added, a list of all notes, to
+      be searched before anything is called absent.
+    held: in part
+    after: >-
+      The file and its reading at the start are still there. The rule that
+      nothing leaves it fell after four days.
+    from: 7ca6ac37-3ed6.14 f524c9d3-3fce.11,12 f1ad3950-9caf.5,7
+    commits: >-
+      8ab10d9de3 the first FACTS and its rules, cc1dd66a49 INDEX and the miss
+  a-fact-for-each-change:
+    when: 2026-09-17 to 2026-12-25
+    what: Each piece of work hands in a fact
+    trouble: >-
+      In a climb batch several changes, the rungs, are built side by side, each
+      by a worker. All would have written into FACTS at once.
+    before: >-
+      This followed the coordinator's rule that a fact enters with the change
+      that establishes it.
+    start: from what was known
+    done: >-
+      Each worker was asked to hand in the FACTS lines "this rung earns", and a
+      later step of the batch wrote them in. The words were the coordinator's
+      own.
+    form: step that runs by itself
+    came: >-
+      Of 288 pieces of work since October, checked in December, not one handed
+      in nothing. So a repair brought a fact even when Fortress then only did
+      what everybody expects.
+    held: held
+    after: >-
+      It became the main source of the growth. The curator read "earns" as a
+      condition, the workers as a duty. On 24 November the coordinator named
+      this instruction as the cause, and left it. On 23 December a rewriting
+      carried it over.
+    episodes: 12-25-question-walkthrough, 11-24-facts-grew-back
+    from: 97044892-6ca5.1,2,3 e13c73c5-571e.1,2
+  clean-ups-by-what-is-old:
+    when: 2026-09-19 to 2026-09-30
+    what: Four clean-ups into a history file
+    trouble: >-
+      FACTS had 102 KB after four days, and the curator asked whether outdated
+      facts should go on confusing everybody.
+    before: >-
+      Each time the file was soon full again, and only on 30 September did the
+      curator ask who made it grow. In between the coordinator proposed new
+      measures, and had to be reminded of the history file.
+    start: found out once more
+    done: >-
+      Workers moved what no longer governs the work, word for word, into
+      `FACTS-history.md`.
+    form: one-time work, home of its own
+    came: >-
+      FACTS went from 102 to 71 KB, then from 108 to 53, from 100 to 79, and
+      from 333 to 284.
+    held: came back
+    after: >-
+      The clean-ups took out what was old, but the growth was new and true.
+      They also let false sentences pass. One said that a broken-off run is
+      never resumed, and because of it a batch was started anew on 27
+      September.
+    episodes: >-
+      09-19-own-reading, 09-24-claude-md-timeless, 09-29-boot-size,
+      09-27-batch-6b
+    from: 72818065-8891.1,2 b88eb4b5-6647.3
+  facts-by-name-in-the-briefing:
+    when: 2026-09-27 to 2026-10-08
+    what: A briefing for each worker, with the facts it needs
+    trouble: >-
+      Workers decided past what the record held. To look into it had been
+      advice, never a step of the work.
+    before: >-
+      By a count only 9 percent of the cost of searching went to things on
+      record, so the coordinator held a briefing for too dear. The curator
+      measured it by the wrong decisions instead.
+    start: from what was known
+    done: >-
+      The planner, the worker who prepares a batch, lists for each rung the
+      decisions, ledger rows and facts that it needs. A script,
+      `facts-extract.sh`, prints each whole, and to read them is the worker's
+      first step.
+    form: step that runs by itself
+    came: >-
+      All workers of the next batches read their briefing. Whether it prevented
+      mistakes could not be seen.
+    held: came back
+    after: >-
+      The reading has held, but the facts went missing. Until 3 October a
+      briefing had 7 to 13 of them. On 8 October a redesign to save tokens left
+      facts off the planner's list, and from then on there were 0 to 4. The
+      small study behind it had seen no fact named before a worker's first fix.
+      That 8 of 34 were named by the end, the curator was not told. It came out
+      on 25 December.
+    episodes: 09-27-mission-briefings, 10-08-workers-rediscover
+    from: 8debdaa8-109a.2,3,4 075240c7-4ad9.1,2,3
+  a-few-hundred-bytes-each:
+    when: 2026-10-02 to 2026-10-08
+    what: A limit for each new fact, where it comes in
+    trouble: The coordinator's start was hardly smaller after the clean-ups.
+    before: >-
+      A worker sorted 212 commits by their makers. Batches had added 244 KB,
+      all others 142. Each rung wrote its whole finding into FACTS and once
+      more into its report.
+    start: from what was known
+    done: >-
+      The batch's instruction now asked for the fact, its source and its test
+      in a few hundred bytes, with the detail left in the report. 65 old
+      entries were cut the same way.
+    form: rule in a text, one-time work
+    came: >-
+      FACTS went from 311 to 219 KB. The next batch brought half the usual
+      amount, in entries still longer than asked.
+    held: came back
+    after: >-
+      The redesign of 8 October dropped the limit unnoticed. Two days later
+      FACTS had 300K characters.
+    episodes: 09-29-boot-size, 10-12-record-consolidation
+    from: f2748de8-a532.4,5
+    commits: >-
+      6a9661477e the limit in the batch script, e020159857 the redesign without
+      it
+  the-great-cut-of-october:
+    when: 2026-10-12 to 2026-10-13
+    what: Cut to what a decision needs, with a test
+    trouble: FACTS and POSITIONS had 404K characters, all read at each start.
+    before: >-
+      In September a brief to keep what is in doubt had hardly shrunk the file.
+      The first night repeated this: the brief had no measure, and the checker
+      looked only for loss.
+    start: found out once more
+    done: >-
+      Then the brief got a size that follows from the goal, some 600 characters
+      an entry, and a definition: a sentence stays if the reader would act
+      otherwise without it. How a fact came about goes to the history, detail
+      to the report. One reader decided ten cases by the old texts and one by
+      the new.
+    form: one-time work, rule in a text
+    came: >-
+      FACTS went from 302K to 90K characters. The new texts got 30 of 30
+      points, the old ones 28.
+    held: came back
+    after: >-
+      After six weeks it had 427K. The batches handed in facts as before, and a
+      rewording for clarity added 81K.
+    episodes: 10-12-record-consolidation, 11-24-facts-grew-back
+  numbers-and-one-writer:
+    when: 2026-10-13
+    what: Permanent numbers, and one tool that writes
+    trouble: >-
+      Facts were cited by title, and a new title cut a fact off from its
+      history.
+    before: >-
+      The gap ledger had solved this with numbers and one script that writes.
+    start: from what was known
+    done: >-
+      Each entry got a number, such as F-87, that is never used again.
+      `record.py` alone writes, and files the old text with the reason.
+      `facts-extract.sh 'F-87+'` prints an entry with all that is linked to it.
+    form: home of its own, step that runs by itself
+    came: >-
+      All 1,681 citations that had worked still led to the same entry. 66
+      others pointed to removed entries and were mended.
+    held: held
+    after: >-
+      Both have been in use ever since, through every rewriting. Briefings name
+      facts by number, and nobody copies them.
+    episodes: 10-13-record-store
+    from: dd1f1b39-a426.1
+  entries-that-read-alone:
+    when: 2026-10-22
+    what: The clarity workflow
+    trouble: Only somebody who knew the talk behind an entry could follow it.
+    before: >-
+      The workers' skill, the text on how to work here, mostly said already
+      what belongs in an entry. The coordinator had not read it.
+    start: found out once more
+    done: >-
+      A workflow, `record-clarity`, takes entries by number. A worker rewrites
+      what fails, a reader without other knowledge says what it means, and a
+      checker holds that against the sources.
+    form: home of its own
+    came: >-
+      153 of 198 facts were rewritten, and FACTS grew from 140K to 221K
+      characters.
+    held: in part
+    after: >-
+      The tool works, but it was forgotten. On 5 November the one sentence that
+      said when to run it was cut. On 25 December the curator had to send the
+      coordinator to look for it.
+    episodes: 10-22-positions-and-facts-reworded
+    from: 48e6c034-2f21.1,2,3 90237d07-cdb7.2,3
+  the-record-landing:
+    when: 2026-11-01 to 2026-12-05
+    what: A workflow that puts the record right after each batch
+    trouble: >-
+      A batch makes sentences of the record false. Mended by hand, many stayed
+      as they were.
+    before: >-
+      The curator had wanted it to consolidate too, and the brief for its
+      design left that out. When the coordinator proposed new limits on 24
+      November, the curator answered that this was the old trouble, for which
+      rules existed.
+    start: found out once more
+    done: >-
+      One agent lists what has become false, writers rewrite it, a checker and
+      a judge go over it, and it lands by itself. Since 4 December a sentence
+      stays only if somebody would decide otherwise without it.
+    form: step that runs by itself
+    came: >-
+      By a report of 25 December each run puts right some 14 places that would
+      mislead somebody, for 5.9M tokens.
+    held: in part
+    after: >-
+      It corrects, but does not keep the file small. After 4 December it cut
+      82K characters and added 118K. Over 90 percent of the growth is there
+      before it begins, and facts from probes and reviews between batches pass
+      it by.
+    episodes: >-
+      11-01-record-landing-workflow, 12-01-landing-workflow-corrected,
+      12-25-record-landing-cost
+    from: e93035ee-7dbd.3,6 f2748de8-a532.4,5 9c6bf1ad-bb50.2,3
+  first-sentences-as-an-index:
+    when: 2026-11-30 to 2026-12-07
+    what: All first sentences at each start, whole facts when needed
+    trouble: >-
+      FACTS had some 170K tokens, and with shorter entries readers had just
+      decided worse.
+    before: >-
+      A worker that knew nothing of the project proposed to load only first
+      lines. The curator saw that every fact already began with a bold
+      sentence, its opening.
+    start: from what was known
+    done: >-
+      Entries were split and merged to one subject each. The opening states the
+      main claim in words that a search would use. Each start reads all
+      openings, and whole those facts that a decision cites.
+    form: step that runs by itself, one-time work
+    came: >-
+      In a test of decisions the old texts got 35 of 36 points and the new ones
+      34. The file hardly shrank. It took 68M tokens.
+    held: in part
+    after: >-
+      The start has read the openings since. They were meant for planning too,
+      but none of the last ten planners had been given them.
+    episodes: 11-30-facts-by-openings, 12-05-what-a-boot-reads
+    from: bc4dfa5c-8516.5,6 9768cc9a-abef.2
+  a-program-for-each-claim:
+    when: 2026-12-04 to 2026-12-08
+    what: Claims made from reading the code are run
+    trouble: >-
+      Writers had filed defects as shown by a program, though none had run.
+      Their brief had said "run nothing".
+    before: >-
+      The ledger's first rule, of 8 September, was that no claim enters without
+      a run.
+    start: found out once more
+    done: >-
+      A worker wrote the smallest program for each of 15 claims. One that shows
+      the defect stays as a test. A defect that was only read stands in FACTS,
+      marked so, until its test is written.
+    form: rule in a text, one-time work
+    came: >-
+      12 held, two could not be observed, and one was partly wrong. Four
+      sentences of FACTS were corrected.
+    held: nobody looked
+    after: >-
+      Two more rounds followed within days. No later count was found of facts
+      that rest on reading alone.
+    episodes: 12-04-what-goes-into-the-record, 12-08-stale-rows-and-walls
+    from: a640137c-43c5.1,2 0d73839b-5d81.1
+  a-correction-in-every-place:
+    when: 2026-12-11
+    what: A corrected claim is corrected wherever it stands
+    trouble: >-
+      FACTS said that most of the cost of a slow compiled loop "has no measured
+      share". The curator had corrected this twice, and it came back from FACTS
+      and from the plan.
+    before: >-
+      The coordinator had seen on 30 November that the entry was at fault, and
+      had not changed it.
+    start: found out once more
+    done: >-
+      By a new rule a correction of the curator's goes into every text that
+      work still reads. In the record landing a script sets each "not measured"
+      beside the figures of the entries that it points to.
+    form: rule in a text, step that runs by itself
+    came: >-
+      Tried on the run that had failed, this showed the false sentence both
+      times. A general order to compare had missed it twice.
+    held: in part
+    after: >-
+      Other kinds of false sentences still pass. On 25 December 11 of 16 facts
+      that only the landing had rewritten held one.
+    episodes: 12-11-corrected-claim-comes-back
+    from: 48d5aad5-6b0f.2
+  asked-whether-anybody-needs-it:
+    when: 2026-12-25 to 2026-12-26
+    what: The question is put where facts come in, and when a gap closes
+    trouble: >-
+      FACTS had grown from 277K characters in early November to 955K. Led by
+      the curator's questions, the coordinator found that each rung had to hand
+      in a fact, and that none left when its gap was closed.
+    before: >-
+      On 24 November the instruction had been named. That day the curator had
+      also said what facts are for: they record where this Fortress differs
+      from what a model would assume.
+    start: found out once more
+    done: >-
+      A worker hands in what it found, or "none". The writer of the batch's
+      record asks what a later worker would do wrong without it, and asks it
+      again of the old fact when a gap closes. The planner reads the record
+      before it plans. The clarity workflow takes a batch's facts before the
+      landing, and all others after it.
+    form: step that runs by itself
+    came: >-
+      In batch 46 the writer refused one of 15 drafts, as in the batch before.
+      Six facts left the file, four by a merging and two because nobody needed
+      them any more. 14 of 26 facts had held a misleading sentence and were
+      corrected.
+    held: nobody looked
+    after: >-
+      The workers and the planner of batch 46 had begun before the new texts,
+      and no batch has run since.
+    episodes: 12-25-question-walkthrough
+    from: >-
+      2eb68b05-8293.5 c60274bf-42c7.1,2 94781862-6aa5.4,6,12
+      93341bbe-4f38.3,5,6
+    commits: >-
+      eb9b03a34c the facts of batch 46 and the six that left, badc47b350 the
+      planner's file
+known:
+  a-clean-up-does-not-last:
+    state: does not work
+    what: >-
+      To clean the file keeps it small for days or weeks. The idea itself fails
+      while facts come in faster than they leave.
+    shown: >-
+      After each cut the file came back to about its old size or went above it.
+    steps: >-
+      clean-ups-by-what-is-old, a-few-hundred-bytes-each,
+      the-great-cut-of-october
+  a-measure-where-facts-come-in:
+    state: works
+    what: >-
+      A limit in the instruction by which workers hand in facts slows the
+      growth while it stands there. Nobody tested whether later work was as
+      good.
+    shown: The first batch under it brought half the usual amount.
+    form: rule in a text
+    steps: a-few-hundred-bytes-each
+  the-landing-as-a-brake:
+    state: does not work
+    what: >-
+      The record landing neither keeps FACTS small nor finds old false
+      sentences. It comes after the facts are in, and nobody in it holds an old
+      sentence against its source. An order to do so missed all four known
+      faults in a trial. That way failed, and the idea is open.
+    shown: >-
+      A count of the growth by its origin shows it, and the trial, both of 25
+      December.
+    steps: the-record-landing
+    from: 38411436-db6c.2,3
+  sources-read-again:
+    state: works
+    what: >-
+      The clarity workflow makes facts true and lasting, for it holds each
+      sentence against its source. It does not make them fewer or shorter, and
+      costs some 300K tokens a fact.
+    shown: It found misleading sentences in 11 of 16 facts and in 14 of 26.
+    form: home of its own
+    steps: entries-that-read-alone, asked-whether-anybody-needs-it
+    episodes: 12-25-record-landing-cost
+  a-run-before-it-counts:
+    state: works
+    what: >-
+      A claim from reading the code, or from a few failed tries, is tested by
+      the smallest program. For "impossible" it takes a worker that is not told
+      the claim.
+    shown: >-
+      Of 15 claims from reading three did not hold as written. The claim on Σ
+      fell within minutes.
+    form: rule in a text
+    steps: a-program-for-each-claim
+    episodes: 08-30-sigma-and-vectors-on-the-page
+  a-test-by-decisions:
+    state: works
+    what: >-
+      Whether a new text is as good shows when fresh readers decide cases of
+      work from the old and the new, and the grader does not know which is
+      which. It covers few entries, and lost claims need a comparison claim by
+      claim as well.
+    shown: >-
+      In October and December it found cut words whose loss led readers wrong,
+      and they were put back.
+    form: habit
+    steps: the-great-cut-of-october, first-sentences-as-an-index
+    episodes: 11-24-facts-grew-back
+  numbers-instead-of-copies:
+    state: works
+    what: >-
+      With permanent numbers and one tool that writes, texts change without
+      losing who cites them. Before an entry is removed, all other files have
+      to be searched for its number.
+    shown: The citations held through the change and every rewriting since.
+    form: home of its own
+    steps: numbers-and-one-writer
+  a-step-and-not-a-rule:
+    state: works
+    what: >-
+      What a fixed step of the start loads is read. What a rule tells the
+      coordinator to look up mostly is not.
+    shown: >-
+      Parts named by a step were loaded in 22 of 25 cases, parts left to a rule
+      in 33 of 192. Corrections that a look would have prevented came twice in
+      202 messages of the curator's with the record loaded, and 19 times in 398
+      without, though in different work.
+    form: step that runs by itself
+    episodes: 12-25-why-the-boot-is-large
+  a-fact-given-by-number:
+    state: works
+    what: >-
+      A fact named in the briefing reaches the worker. For that it has to be on
+      the planner's list.
+    shown: >-
+      All 213 facts given so since 4 December were read whole, and 77 percent
+      were named later in the work. Of facts met in other ways it was 33
+      percent.
+    form: step that runs by itself
+    steps: facts-by-name-in-the-briefing
+    from: 579ce972-fb2c.1,4
+  whether-facts-make-better-plans:
+    state: nobody looked
+    what: >-
+      Facts are meant above all for planning and deciding, and nobody has
+      measured that. For workers the gain looks small: of 40 faults drawn at
+      random a missing fact would have prevented one or two. Faults that a fact
+      quietly prevented do not show there.
+    shown: >-
+      This rests on one count of 25 December, judged by one reader. Another
+      reader sorted 177 places where the curator had to remind the coordinator
+      of something, and hardly any concerned a fact.
+    from: ea2d3357-48f3.2,3 73c020f1-ea49.5 0acb26f8-ab41.2,3
+  the-question-of-need:
+    state: nobody looked
+    what: >-
+      Whether the writer refuses more and planners pass on more facts, only the
+      next batch can show. An earlier form of the question failed, probably
+      because whoever hands in a fact always finds a reason for it.
+    shown: No batch has run by the new texts.
+    steps: asked-whether-anybody-needs-it
+  what-a-test-already-tells:
+    state: nobody has tried
+    what: >-
+      To refuse a fact when a test's message or a comment in the code would
+      tell a worker the same.
+    shown: It was proposed after batch 46, and nothing was decided.
+    episodes: 12-25-question-walkthrough
+  a-limit-on-what-a-start-loads:
+    state: nobody has tried
+    what: >-
+      A size that a tool enforces for what each start reads. The curator
+      refused hard limits for entries, since the matter does not fit them. The
+      outside worker then kept only this one.
+    shown: >-
+      It was talked about on 30 November. All sizes so far were goals, or
+      checks that only report.
+    from: 5713c0ea-260e.4 8e64d697-606f.1
+silent: >-
+  Why FACTS grew four times as fast in December as in autumn, with twice the
+  work. No source was found that says whether it mattered that the form of 4
+  December asks for no length. One would have to compare drafts of both times.
+
+  What keeps a fact in the file. In November the curator said that facts record
+  what a model would not assume, and in December that surprise is the measure
+  for the workers' skill only. Somebody would have to ask.
+
+  What false facts have cost. One search of two weeks found little harm, but
+  harm that nobody noticed would not show there.
