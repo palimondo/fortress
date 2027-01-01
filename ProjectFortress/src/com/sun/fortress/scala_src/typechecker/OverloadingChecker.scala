@@ -1205,9 +1205,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                           oracle: OverloadingOracle): Unit = {
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(List(d)).headOption
-        else toMethodArrows(List(d)).headOption.map(_.returned)
+        else toMethodArrows(List(d)).headOption
       (arrow(o), arrow(p)) match {
-        case (Some(oa), Some(pa)) =>
+        case (Some(od), Some(pd)) =>
+          // a varargs o in the place of a p without varargs is read at p's number of parameters
+          val (oa, pa) = ((if (equal && pd.least.isEmpty) od.at(pd.size).getOrElse(od) else od).returned, pd.returned)
           if (equal) {
             returnTypeCheck(name, oa, pa, oracle)
             returnTypeCheck(name, pa, oa, oracle)
