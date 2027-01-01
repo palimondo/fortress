@@ -225,7 +225,12 @@ def install(s):
         paths.add('%s/cuts/%s.json' % (HERE, s['id']))
         bad = sound(ACC + '/later.yaml') or ''.join(sound('%s/episodes/%s.yaml' % (ACC, g['name'])) for g in groups)
         paths.add(ACC + '/later.yaml'); rel = sorted(os.path.relpath(p, ROOT) for p in paths)
-        if bad: raise RuntimeError('not sound in place: ' + bad[-250:])
+        if bad:                            # the tree as the last commit has it, or the next stretch finds episodes missing that later.yaml names
+            for p in paths - {'%s/cuts/%s.json' % (HERE, s['id'])}:
+                was = in_head(p)
+                if was is not None: open(p, 'w', encoding='utf-8').write(was)
+                elif os.path.exists(p): os.remove(p)
+            raise RuntimeError('not sound in place: ' + bad[-250:])
         git('add', '-A', '--', *rel)
         if git('diff', '--cached', '--quiet', '--', *rel, ok=False).returncode:
             git('commit', '-q', '-m', 'Episodes written anew, stretch %s: %d accounts in place of %d old files\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB' % (s['id'], len(groups), len(olds)), '--', *rel)

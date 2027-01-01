@@ -34,6 +34,9 @@ def value(key, v, pad):                    # a field: on its own line if it fits
     return '%s%s: >-\n%s\n' % (pad, key, body)
 def form(d, pad=''):
     return ''.join('%s%s:\n%s' % (pad, k, form(v, pad + '  ')) if isinstance(v, dict) else value(k, v, pad) for k, v in d.items())
+def not_held(new, d):                      # why a file is not written anew: the line that is too long, such as one of the comment at the head, which the form leaves as it is
+    if read(new) != d: return ['not written anew: the form does not hold this text, look at episode.py']
+    return ['not written anew: line %d has %d characters, and %d is the most: %s' % (i, len(l), WIDTH, l) for i, l in enumerate(new.split('\n'), 1) if len(l) > WIDTH]
 def points(prefixes):                      # the points that the annotations have for these messages, and the messages that the conversation has
     if not prefixes: return {}, set()
     pat = '|'.join(sorted(prefixes)); found, seen = {}, set()
@@ -71,7 +74,7 @@ def speaks(text):                          # a sentence that is quoted, such as 
 def check_later(f):                        # later.yaml: by episode and day, what was found about the time after an episode
     s = open(f, encoding='utf-8').read(); d = read(s); bad = []
     head = ''.join(l for l in s.splitlines(True) if l.startswith('#')); new = head + form(d)
-    if read(new) != d or max(map(len, new.split('\n'))) > WIDTH: return ['not written anew: the form does not hold this text, look at episode.py']
+    if not_held(new, d): return not_held(new, d)
     if new != s: open(f, 'w', encoding='utf-8').write(new)
     here = os.path.join(os.path.dirname(os.path.abspath(f)), 'episodes')
     for n, days in d.items():
@@ -95,7 +98,7 @@ def check(f):
     src = d.get('from') or {}
     if not isinstance(src, dict) or any(not isinstance(v, str) for v in src.values()): return bad + ['from: for each field its IDs, with a space between them']
     new = form(d)
-    if read(new) != d or max(map(len, new.split('\n'))) > WIDTH: return bad + ['not written anew: the form does not hold this text, look at episode.py']
+    if not_held(new, d): return bad + not_held(new, d)
     if new != s: open(f, 'w', encoding='utf-8').write(new)
     bad += ['from names a field that is not there: ' + k for k in src if k not in d] + ids_bad(src)
     text = ' '.join(str(d.get(k) or '') for k in d if k not in ('from', 'commits', 'docs', 'phases'))
