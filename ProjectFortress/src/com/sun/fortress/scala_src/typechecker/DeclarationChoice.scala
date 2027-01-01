@@ -846,7 +846,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
           if (!hasStaticParams(pc.arrow)) { if (byRetyped) None else Some(pc.arrow.getDomain) }
           else {
             val tys = args.zipWithIndex.map {
-              case (Left(e), i) if !positions(i) || rules.writesStaticArgs(i) => Some(getType(e).get)
+              case (Left(e), i) if !positions(i) || !e.isInstanceOf[FunctionalRef] && rules.writesStaticArgs(i) => Some(getType(e).get)
               case (Left(e), i) if byRetyped && !e.isInstanceOf[FunctionalRef] => Some(getType(e).get)
               case _ => None
             }

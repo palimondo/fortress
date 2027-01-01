@@ -1133,14 +1133,15 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
   /**
    * Whether the arrow type carries static parameters that the kind environment
    * does not bind: one whose name it does not hold, and one of the function's
-   * own whose name it holds for another declaration's static parameter, as
+   * own, or of the type whose functional method it is, whose name it holds for
+   * another declaration's static parameter, as
    * where the function is named inside a generic declaration that calls its
    * static parameter the same.
    */
   private def carriesOwnStaticParams(t: ArrowType): Boolean =
     toListFromImmutable(t.getInfo.getStaticParams).exists(sp => env.staticParam(sp.getName) match {
       case None => true
-      case Some(bound) => !sp.isLifted && NU.getSpan(bound) != NU.getSpan(sp)
+      case Some(bound) => NU.getSpan(bound) != NU.getSpan(sp)
     })
 
   // Accessor method for kind env

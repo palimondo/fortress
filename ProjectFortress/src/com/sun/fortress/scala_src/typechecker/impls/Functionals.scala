@@ -992,8 +992,11 @@ trait Functionals { self: STypeChecker with Common =>
    * A reference to a generic function, or to a functional method of a generic
    * type, where an arrow type is expected, as an argument at a parameter of
    * arrow type or the value of a variable declared with one: the reference with
-   * the static arguments that make its type a subtype of the arrow type. None
-   * where the reference writes its static arguments, has several declarations
+   * the static arguments that make its type a subtype of the arrow type. Where
+   * the reference writes the functional method's own static arguments, these
+   * are the ones of the method's type, before the written ones. None
+   * where the written static arguments leave none open, where the reference has
+   * several declarations
    * or one without static parameters, where the expected type is no arrow type,
    * and where no instance is a subtype of it. A static parameter that the arrow type does not fix, or a
    * size condition not met at the static arguments (unmetAtReference), is an
@@ -1002,16 +1005,18 @@ trait Functionals { self: STypeChecker with Common =>
   private def instantiatedReference(fn: FunctionalRef,
                                     overloadings: List[Overloading],
                                     expected: Option[Type]): Option[Expr] = {
-    if (!fn.getStaticArgs.isEmpty) return None
+    val written = toListFromImmutable(fn.getStaticArgs)
     overloadings match {
-      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema)) if getStaticParams(ty).nonEmpty =>
+      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema))
+        if getStaticParams(ty).nonEmpty && (written.isEmpty || getStaticParams(ty).forall(_.isLifted)) =>
         val arrow = expected.map(normalize) match {
           case Some(a: ArrowType) if !hasStaticParams(a) && !hasInferenceVars(a) => a
           case _ => return None
         }
         def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula = analyzer.subtype(inf, arrow)
-        val (inst, sargs) = inferStaticParamsHelper(ty, constraint).getOrElse(return None)
-        val open = getStaticParams(ty).zip(sargs).collect {
+        val (inst, inferred) = inferStaticParamsHelper(ty, constraint).getOrElse(return None)
+        val sargs = inferred ++ written
+        val open = getStaticParams(ty).zip(inferred).collect {
           case (sp, STypeArg(_, _, t)) if t.isInstanceOf[BottomType] || hasInferenceVars(t) => sp.getName
           case (sp, SIntArg(_, _, _: _InferenceVarInt)) => sp.getName
         }
@@ -1020,11 +1025,31 @@ trait Functionals { self: STypeChecker with Common =>
                       "that receives it, and %s does not fix %s.").format(fn.getOriginalName, normalize(arrow),
                                                                          open.mkString(", ")))
         else unmetAtReference(o, sargs).foreach(signalUnmetReference(fn, _))
-        Some(addType(addStaticArgs(addOverloadings(fn, List(SOverloading(info, name, origName, Some(inst), schema)), false),
-                                   sargs),
+        Some(addType(withStaticArgs(addOverloadings(fn, List(SOverloading(info, name, origName, Some(inst), schema)), false),
+                                    sargs),
                      inst))
       case _ => None
     }
+  }
+
+  /**
+   * The type of a reference that stands as a value and has no instance, where
+   * it is to functional methods of generic types: the static parameters of
+   * these types renamed apart from those in scope. Only the arrow type that
+   * receives the reference gives it static arguments, and only there are the
+   * bounds and the where clause asked (instantiatedReference). A parameter
+   * with the name of one in scope, as of another declaration's or, inside the
+   * type itself, its own, would pass for it, and nothing would ask.
+   */
+  private def apartFromScope(typ: Type): Type = {
+    def isTaken(p: StaticParam) = p.isLifted && analyzer.env.staticParam(p.getName).isDefined
+    val arrows = typ match {
+      case SIntersectionType(_, ts) => ts
+      case _ => List(typ)
+    }
+    if (!arrows.exists(getStaticParams(_).exists(isTaken))) typ
+    else NF.makeMaybeIntersectionType(toJavaList(arrows.map(t =>
+      renameStaticParamsApart(t, getStaticParams(t).filter(isTaken).map(staticParamToArg), _.isLifted))))
   }
 
   /**
@@ -1294,13 +1319,13 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * An argument the retry checks again: a call whose checked form carries
-   * static args. Where they are written, the check again gives the same
+   * An argument the retry checks again: a reference that lacks static args,
+   * and a call whose checked form carries
+   * static args. Where the call writes them, the check again gives the same
    * type, and the retry passes over the argument.
    */
   private def retypable(c: Expr): Boolean = c match {
-    case f: FunctionalRef =>
-      f.getStaticArgs.isEmpty && getType(f).exists(t => conjuncts(t).exists(hasStaticParams(_)))
+    case f: FunctionalRef => getType(f).exists(t => conjuncts(t).exists(hasStaticParams(_)))
     case S_RewriteFnApp(_, f: FunctionalRef, _) => !f.getStaticArgs.isEmpty
     case SOpExpr(_, f, _) => !f.getStaticArgs.isEmpty
     case m: MethodInvocation => !m.getStaticArgs.isEmpty
@@ -2370,7 +2395,8 @@ trait Functionals { self: STypeChecker with Common =>
           case List(o) if !applied => withWhereArgsAt(fn, o, Nil, None)
           case _ => fn
         }
-        addType(withOverloadingsOf(reference, typed), getType(typed).get)
+        val typ = getType(typed).get
+        addType(withOverloadingsOf(reference, typed), if (applied) typ else apartFromScope(typ))
       }
     }
 
