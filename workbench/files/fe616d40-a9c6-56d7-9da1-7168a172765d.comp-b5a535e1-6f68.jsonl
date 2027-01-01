@@ -19,3 +19,9 @@
 {"id": "7ccd9eda-d47f", "file": "explorations/coordinator/process-engineering/workbench/arcs/make.py", "version": "3ea14cb5db83", "how": "read", "part": "1-45, filtered"}
 {"id": "7ccd9eda-d47f", "file": "explorations/coordinator/process-engineering/workbench/arcs/write.md", "version": "6615a2c66c57", "how": "read"}
 {"id": "7ccd9eda-d47f", "file": "explorations/coordinator/process-engineering/workbench/arcs/read.md", "how": "read", "part": "part"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/write.md", "version": "f28ce9037642", "how": "read"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/control.md", "version": "5bc3c44fffcf", "how": "read"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/questions.md", "how": "read"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/alone.md", "how": "read"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/subject.md", "how": "read"}
+{"id": "7f03055e-9dcf", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/subject.yaml", "version": "11575c692397", "how": "read"}
