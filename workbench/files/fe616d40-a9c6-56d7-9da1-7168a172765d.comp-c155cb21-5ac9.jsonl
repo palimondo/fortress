@@ -1,0 +1,8 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-c155cb21-5ac9", "on": {"conversation": "open"}, "by": "lenses.py@6cd821de48", "made": "2027-01-01T07:18Z"}
+{"id": "a73c8744-7d2c", "timestamp": "2027-01-01T07:15:57.473Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "2ab4cccaa637", "how": "given"}
+{"id": "a73c8744-7d2c", "timestamp": "2027-01-01T07:15:57.473Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "4a2782c3cc3e", "how": "given"}
+{"id": "a73c8744-7d2c", "timestamp": "2027-01-01T07:15:57.473Z", "file": ".claude/skills/workflow-authoring/SKILL.md", "how": "given"}
+{"id": "ed77b397-63e8", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "690e04ab-b475", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "4a2782c3cc3e", "how": "loaded"}
+{"id": "ccbf34de-f3cd", "file": ".claude/skills/coordinator/SKILL.md", "version": "2ab4cccaa637", "how": "loaded"}
+{"id": "ae2df0dc-30ad", "file": "explorations/coordinator/BOOT.md", "version": "8d58f6a87953", "how": "read"}
