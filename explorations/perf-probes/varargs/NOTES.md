@@ -31,6 +31,10 @@ The curator's seven are the order of the dispatch and the six other places that 
 | 8 | `compiler/OverloadSet.java` | `turns`, `arms`, the count in `split`: when the dispatch tries which declaration |
 | 9 | `compiler/codegen/CodeGen.java` | `evalVarargs`, `evalOneOrItsElements`, `AssumedMethod.isBelow`: how the values of a call are handed over |
 
+The last reader counts eight that had the fault at least once, by method and with the fault of each, and lists which of them ask `Signature` and which work a part of it out again (`../together-2/READER-CHECK.md`, "The places"). Its largest is the overloading check, which has in `tupleParamSpread` a third form of its own: a dotted method's one tuple parameter read as its elements. A function, a dotted and a functional method differ in whether one tuple is one value, and each place tells them apart by itself.
+
+More code has to know the two ways, without a fault seen there so far: `Functionals.asRead`, `STypesUtil.zipWithDomain`, the constructor of `Arm.java`, `OverloadSet.membersUnderAssumptions`, `AbstractMethodChecker.checkImplemented`.
+
 Walk has its own code for all of this and was not changed.
 
 ## What is settled
@@ -43,7 +47,7 @@ Walk has its own code for all of this and was not changed.
 
 **Compiled, a wrong value without an error**
 
-1. A declaration with one type parameter at two places, `xs: T...` among them, beside types that exclude each other. The check takes the two for exclusive, and the run picks one. `../dispatch/programs/TypeParameterAtTwoPlaces.fss`; the cause lies in `OverloadingOracle.excludes`. On `main` too. It needs no varargs, but all 16 sets of 24,000 that the check still lets through have it.
+1. A declaration with one type parameter at two places, `xs: T...` among them, beside types that exclude each other. The check takes the two for exclusive, and the run picks one. `../dispatch/programs/TypeParameterAtTwoPlaces.fss`; `../together-2/programs/check/B1.fss`, `B3.fss`. On `main` too. All sets that the random runs still let through have it. **The cause is known:** `Formula.reduceOnce` (`scala_src/typechecker/Formula.scala`, lines 388 to 390) keeps the meet of the types that a variable must not exclude, and the meet of two that exclude each other is Bottom (`../together-2/READER-CHECK.md`, "The older hole"). A trial of a few lines worked on its four programs and was not tried on the libraries. One form, `B5.fss`, a dotted method, dies on `main` with a `VerifyError` and answers without an error on the joined branch.
 2. An operator between two operands does not reach a varargs declaration, and a less specific one of two parameters runs. `../together-2/programs/order/Mh.fss`; alone it is 'not defined', `order/Mi.fss`, under walk too. On `main` too.
 3. A generic varargs declaration that the static call chose keeps the instance of the whole tuple, and takes two values as one: `k[\T\](x: T, ys: ZZ32...)`. `order/Ge.fss`; a note to R-538. `main` refuses the call (R-1723).
 4. An own `z(self, xs: ZZ32...)` beside an inherited `z(self)`: `z(O)` runs the inherited one. `../takes/programs/reader/RdHide.fss`, `RdHideM.fss`. On `main` too.
@@ -61,17 +65,20 @@ Walk has its own code for all of this and was not changed.
 13. Type assumptions: a call at an assumed receiver where a varargs method can take the arguments together (`one_library_tests/XXXOneLibraryAsIfVarargsMethod`); an assumed argument that a varargs parameter or a tuple can take (`compiler_tests/XXXAsIfTupleOverloadCompiled`); one assumed argument beside one that is not (`../together-2/programs/AsifTuple2.fss`, R-818). `main` runs the first two wrongly without an error, and refuses the third.
 14. An inherited generic `m[\T\](x: T)` beside an own generic varargs one dies at a pair: the draft row of `order/Go.fss`, its second program. On `main` too.
 
+15. A valid set is refused where a declaration's own two ways have no order, though its one tuple decides every call: `check/Ti.fss`. On `main` too.
+16. `override` on an own varargs method in the place of an inherited `p(x: Any)`, or of a generic one of one parameter, is refused: `check/Ov.fss`. On `main` too.
+
 **Walk,** all on `main`; no probe changed walk here
 
-15. It never takes several values as one tuple: R-1723, `tests/XXXVarargsExpansionTakesPair`, `TwoWhole.fss`, `AsifTuple.fss`; `alone()` for `(x: Any, ys: ZZ32...)`. One pair at `xs: (Key, Val)...` is taken apart, `../takes/programs/reader/RdVarargsAtTuple.fss`. Its check at load does not read that way either, so three invalid sets load.
-16. A generic declaration runs in place of the more specific varargs expansion, R-1505, and the reverse across components, `one_library_tests/OneLibraryCrossComponentVarargsReach` under walk.
-17. Its choice between a generic varargs functional method and a plain one changes from run to run: `../dispatch/programs/WalkChoiceVaries.fss`.
-18. Refused at load though valid: R-1672; a functional varargs method below an inherited one, `../dispatch/programs/VarargsFunctionalMethodBelowPair.fss`; the set of 9.
-19. Loads though invalid: `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32`, `../takes/programs/ReturnRuleFunctionVarargs.fss`. A failure of the Meet Rule between expansions is a Java exception, R-1503.
+17. It never takes several values as one tuple: R-1723, `tests/XXXVarargsExpansionTakesPair`, `TwoWhole.fss`, `AsifTuple.fss`; `alone()` for `(x: Any, ys: ZZ32...)`. One pair at `xs: (Key, Val)...` is taken apart, `../takes/programs/reader/RdVarargsAtTuple.fss`. Its check at load does not read that way either, so three invalid sets load.
+18. A generic declaration runs in place of the more specific varargs expansion, R-1505, and the reverse across components, `one_library_tests/OneLibraryCrossComponentVarargsReach` under walk.
+19. Its choice between a generic varargs functional method and a plain one changes from run to run: `../dispatch/programs/WalkChoiceVaries.fss`.
+20. Refused at load though valid: R-1672; a functional varargs method below an inherited one, `../dispatch/programs/VarargsFunctionalMethodBelowPair.fss`; the set of 9.
+21. Loads though invalid: `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32`, `../takes/programs/ReturnRuleFunctionVarargs.fss`. A failure of the Meet Rule between expansions is a Java exception, R-1503.
 
 ## Where a probe starts
 
 - **From `probe/together-2`, or `main` after it has landed.** On today's `main` the places look different, and `Signature` is not there.
 - **The question for its design:** can `Signature` give each asker one list of a declaration's ways of taking n values, in their order, so that 2 to 9 walk over the list and none knows the two ways by itself? That is my reading, and not tried.
-- **Its measure stands ready.** `../dispatch/trial/tuple_sets.py` makes random sets of overloads with tuples and works out from the specification which are valid and what each call runs. `../together-2/programs/order/order_sets.py` with `compare.py` does it for calls, methods, imported declarations and `()`. They hold no conditional members, operators, constructors or type assumptions.
+- **Its measure stands ready.** `../dispatch/trial/tuple_sets.py` makes random sets of overloads with tuples and works out from the specification which are valid and what each call runs. `../together-2/programs/order/order_sets.py` with `compare.py` does it for calls, methods, imported declarations and `()`. `../together-2/programs/check/rule_sets.py` is a second model of the check, with two levels of traits, `where` clauses, return types and two components. None holds operators, constructors or type assumptions.
 - **Beside it:** open fault 1 belongs to the exclusion test and not to varargs; 10 and 11 belong to numerals.
