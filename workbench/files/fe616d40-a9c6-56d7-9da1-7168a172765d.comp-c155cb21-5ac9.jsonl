@@ -78,3 +78,7 @@
 {"id": "0276a847-6126", "file": "tmp/nothing-needs-you/err.txt", "how": "read", "part": "last 3"}
 {"id": "86245c7e-8085", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "47946c8c1e33", "how": "read"}
 {"id": "86245c7e-8085", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/control.md", "version": "b9afc7ebb6d8", "how": "searched", "part": "10-10 15-15 23-23 39-39 47-47 55-55 72-72 94-94 96-97 102-102, filtered", "words": "nobody|no one|not (been )?(measured|shown|counted|tested|proven)|unproven|never (measured|tested|counted)"}
+{"id": "03e882b0-a6d6", "file": "tmp/nothing-needs-you/session", "how": "read"}
+{"id": "03e882b0-a6d6", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "c0fe0878-4cd6", "file": "tmp/nothing-needs-you/session", "how": "read"}
+{"id": "c0fe0878-4cd6", "file": "tmp/nothing-needs-you/err2.txt", "how": "read", "part": "last 3"}
