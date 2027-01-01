@@ -1,0 +1,36 @@
+(* A functional method of a generic type is no value where nothing states its where clause, also where the code around has a static parameter of the name of the type's: in a generic function, in the type itself, and where a generic function receives it (trait-parameters.tex, section "Where Clauses"). *)
+component XXXFunctionalMethodAsValueInScope
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+  own(): String = do
+      f: Holder[\T\] -> String = told
+      f(self)
+    end
+end
+object Sized[\nat n\]
+  long(self): String where { n > 3 } = "long"
+end
+
+app[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+appSized[\nat k\](f: Sized[\k\] -> String, s: Sized[\k\]): String = f(s)
+held[\T\](h: Holder[\T\]): String = do
+    f: Holder[\T\] -> String = told
+    f(h)
+  end
+given[\T\](h: Holder[\T\]): String = app(told, h)
+sized[\nat n\](s: Sized[\n\]): String = appSized(long, s)
+
+run(): () = do
+    h = Holder[\Plain\](Plain)
+    println(h.own())
+    println(held(h) || given(h))
+    println(sized(Sized[\2\]))
+  end
+
+end
