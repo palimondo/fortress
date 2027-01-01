@@ -61,20 +61,7 @@
       The curator pushed the eight modernization tags from their own machine.
     from: fb94990c-5aaa.1,6
     commits: 7266ed23c4
-08-30-claims-of-impossible:
-  2026-09-08:
-    what: >-
-      The curator asked why the graph of the derivatives has to hang on the
-      numbers and not on the computation. With that, plain matrices of the
-      library are enough, and the question of opening Number no longer arose
-      for the program. It became the design of Run B.
-
-      The merge of the gap ledger retired one sentence of the Σ report, that
-      the library cannot call the user's `opr +` at all. It holds for an
-      operator declared at the top level and not for a functional method.
-    from: db4b49a9-ebc0.8,9 6bdfb03e-4e68.2,3 e7dbb3bd-7a08.2
-    commits: 30b081851d b9c8ee33e5
-    docs: matrix-ad-probes/REPORT.md
+08-30-sigma-and-vectors-on-the-page:
   2026-09-09:
     what: >-
       The five rules went into Run B's brief as gates, and the coordinator's
@@ -94,6 +81,13 @@
       coordinator's own run, were wrong or incomplete, all on the side of
       'Fortress cannot'. The reviewer named the retrospective of August.
     docs: reviews/run-c2-vs-run-c3.md
+  2026-09-19:
+    what: >-
+      An interrupt of the coordinator's turn again killed what ran in the
+      background, this time climb batch 1, and the coordinator again reported
+      it as healthy. The episode
+      evidence/before-the-rewrite/09-19-batch-killed-by-an-interrupt has this.
+    from: 206400f5-a99a.1 a22a3e04-2c62.1,2,3
   2026-11-05:
     what: >-
       A review found that only the team's interpreter library closes Number and
@@ -104,22 +98,6 @@
   2026-11-07:
     what: Number declares nothing any more in the one library.
     commits: a97d60dc60
-08-30-dead-worker:
-  2026-09-19:
-    what: >-
-      An interrupt of the coordinator's turn again killed what ran in the
-      background, this time climb batch 1, and the coordinator again reported
-      it as healthy. The episode
-      evidence/before-the-rewrite/09-19-batch-killed-by-an-interrupt has this.
-    from: 206400f5-a99a.1 a22a3e04-2c62.1,2,3
-08-30-link-in-a-long-message:
-  2026-09-08:
-    what: >-
-      The form with the link alone on the first line was used for both review
-      pages, since the compaction summary carried it. The curator still got
-      lost in the paragraph under the first link, and on the phone wanted the
-      files themselves and not their paths.
-    from: 072f2733-e928.1 abc04f91-d8b9.1 b2398b2d-f55c.1 8ff36487-6364.1,4
 09-08-blinded-run:
   2026-09-09:
     what: >-

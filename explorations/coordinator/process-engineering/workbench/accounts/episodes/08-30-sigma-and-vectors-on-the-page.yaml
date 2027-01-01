@@ -1,0 +1,158 @@
+episode: >-
+  Page on microGPT in Fortress: its claims that Σ is closed to a program's own
+  type and that vectors and matrices don't exist for it, both refuted by
+  blinded workers; the second correction went out nine days late
+when: 2026-08-30 to 2026-09-08
+matter: >-
+  The coordinator had written microGPT, a small language model, in Fortress so
+  that the typeset code reads like the formulas of the papers, and a published
+  page showed both. The program's numbers are objects of its own type Value,
+  which also remembers how each was computed. The page excused two things by
+  the language. The program called a function `sum` where the papers write Σ,
+  because the library's Σ was "sealed" to the library's numbers. And it had its
+  own types Vec and Mat, because Fortress had no vectors and matrices for
+  Value.
+
+  On 30 August the curator read the first claim and did not believe it, since
+  Fortress was designed for its users to extend. They ordered an experiment by
+  a new worker that was not to be told the coordinator's conclusion.
+course: >-
+  The claim on Σ came from 24 August. After three tries in two minutes the
+  coordinator had written "Definitive negative". A reviewer confirmed it, and
+  each later worker got it as a verified fact.
+
+  The new worker got only the goal. It met the same error as the coordinator
+  had, went on, and after a dozen test programs looked up the grammar of
+  imports. An import can leave a name out: with `import FortressLibrary.{...}
+  except { opr BIG + }` the program loses the library's Σ and can declare its
+  own, for its own type and for plain numbers. This ran after 19 minutes. What
+  the coordinator had found stopped only a second Σ beside the library's. At
+  the curator's order the program and the page then got Σ wherever the papers
+  write it.
+
+  The brief had also asked for the smallest change to the library, in case user
+  code was not enough. The curator objected to this research, which they had
+  not ordered. It took a third of the worker's time and was never used.
+
+  Next the curator asked why the program had Vec and Mat when the library has
+  Vector and Matrix. The coordinator said that nobody had tried these with
+  Value. In fact a worker had, and had stopped when the dot product failed. A
+  second blinded worker found that the library's types did everything needed,
+  if Value was declared a subtype of Number. The library's line `comprises {
+  RR64 }` forbade that, and the program ran only because the interpreter did
+  not check the line. Without that declaration the dot product, the matrix
+  products and Σ failed. The coordinator offered three ways: keep Vec and Mat
+  and correct the reason on the page, which it recommended; use the forbidden
+  declaration; or open Number in the library.
+
+  Meanwhile the curator had asked for a report on systematic errors. It found
+  that no claim that something runs had ever fallen, since each had to pass a
+  check against the numbers of the Python original. Claims that something is
+  impossible or needed had to pass nothing, and these had fallen. The model
+  tries what better known languages offer and then says "impossible", and the
+  project's documents hand that on as fact.
+
+  Then the curator asked where the updated page was. They meant the one with Σ,
+  out for two hours, whose link stood in a long message that they had not read.
+  The coordinator thought of the second correction, answered that the page was
+  not updated yet, took the question as a choice of the first way, and launched
+  a worker. To the curator it sounded as if sums were impossible again. It took
+  four long answers to tell the two updates apart and to find the message.
+
+  In these answers the coordinator kept proposing to open Number. The curator
+  refused: it was again claiming an impossibility out of constraints that it
+  had set itself. Asked to state the goal, the coordinator said that a way is
+  sought in user code first, and that the library is not changed to make this
+  program pass.
+
+  The page worker was dead by then. An interrupt by the curator, 18 seconds
+  after the launch, had ended it, and no notice came. The coordinator called it
+  running in five messages, though its own context showed the interrupt, and
+  the worker's transcript file had stopped growing. The loss came out on 8
+  September, when the coordinator listed its open work. A new worker then made
+  the correction in two minutes.
+method: >-
+  The briefs of the two blinded workers gave:
+
+  1. The goal, as something to be made to run, such as `SUM[x <- xs] f(x)` over
+  an object `V(data: RR64)`, and no word of the project's claim.
+
+  2. The sources: the specification, the library, the interpreter's code and
+  the worker's own test programs, but none of the project's reports.
+
+  3. "Never stop at the first error": follow each way until it runs, or until
+  what stops it can be named, with its place in the specification or the
+  library.
+
+  4. Evidence for both outcomes: named test cases for what works, and for what
+  fails enough to convince a reviewer who expects it to work.
+
+  5. For the vectors, the same list with plain numbers first, to show whether a
+  failure lies in the program's type or in the library.
+outcome: >-
+  The program kept its own Σ. It also kept Vec and Mat, and since 8 September
+  the page gave the true reason for them.
+
+  Explaining that correction led to a better design. The curator asked why the
+  record of the computation has to hang on each number. If it hangs on the
+  steps instead, the elements stay plain numbers, and the library's vectors and
+  matrices can be used within the rules. Probes showed that this runs, and the
+  curator chose it for the next microGPT, Run B.
+
+  The report set five rules. No "impossible" or "needed" goes into a document
+  before a blinded worker with the task of achieving the thing has failed. Such
+  a claim is argued against a list of all mechanisms in the specification.
+  Lists of facts keep apart what ran and what was not found. A claim about the
+  language is reproduced blind before it goes on the page. The lines that a
+  design costs are forecast from a written skeleton.
+
+  For deliveries the coordinator promised the link alone on the first line and
+  at most three sentences. Yet it announced the corrected page at the end of a
+  dense paragraph on something else, without the link.
+open: >-
+  The five rules stood in the report and in the plan for Run B, but not in the
+  rules that each session read, and nobody had made the list of mechanisms. No
+  rule came of the dead worker: neither to look at a worker before calling it
+  running, nor to check after an interrupt what still lives.
+from:
+  matter: aea648a4-a86a.1,2,3,4 e02db798-846c.1,2 5dd58e70-e866.1
+  course: >-
+    843ac8ab-a84e 2c927a15-1ce9.1,2,3,4,7 9608c073-e822.1,2 985e2db4-6f36.1
+    2c765b25-bb8b.1 925d7219-69cf.1,2 99379ccc-7d6a.2,3 53e670bf-3fe0.2
+    d8e980f2-20c2.1,3 f23722f7-2eaf.1,2,3 e02db798-846c.1,2,3
+    c50f1768-4ac4.1,2,3 fb69ab9e-3a78.2,3,5,6,7,8 14129622-b88b.2,3,6,7
+    8e9b5772-8efd.2,3,4 4eeacf6b-4eb7.1 bca3c15c-8e11.1,2 ee79b221-f5b9.1,2
+    f26e8a4f-c8e5.1,2 79230b59-c46c.1,2 72407036-5631.1 4d20ea65-9606.1,2
+    b19b92bf-9ca3.1,2 1e64784e-247e.1 fb7211f6-e93c.1 eab82ce4-fd25.1,3
+    7b043036-5867.1,2,4 50f2e934-02df.1 5356c5e9-19f3.2,3 19fa6c34-c55e.1,2,3
+    b30d92d4-8696.1,2 e7c2bc1d-357a.4 8f2022a9-225c.1,2 5dd58e70-e866.1,2,3,4
+    0528280a-12db.1 072f2733-e928.4
+  method: aea648a4-a86a.3 b163b1b2-d026.1 c50f1768-4ac4.3
+  outcome: >-
+    d8e980f2-20c2.1,2 5dd58e70-e866.1 db4b49a9-ebc0.3,8,9 6bdfb03e-4e68.2,3
+    cd846a94-2b64.2 e7dbb3bd-7a08.2,4 de6a6acb-d0b7.2
+    8e9b5772-8efd.8,9,10,11,12,13 4d20ea65-9606.3 072f2733-e928.4
+    b2398b2d-f55c.1,3,4 1b396e9a-a595.1,3
+  open: 45f7b9a4-da7d.1 e7c2bc1d-357a.4
+commits: >-
+  3f374674b6 the first claim, 24 August; abacb89289 the experiment on Σ;
+  3e90082a83 Σ in the program; 130fadf72e the report on errors; f0994160f9 the
+  experiment on Vector and Matrix; 30b081851d the probes with plain matrices;
+  7353ec1f22 the plan for Run B with the five rules; a112edd8c8 on the branch
+  `transcripts`, the transcripts up to the interrupt, with the platform's
+  record "stoppedByUser"
+workers: >-
+  agent-a57c5c71 on Σ, agent-a70fb43e put Σ into the program, agent-ad5e39a1
+  the page with Σ, agent-a03b77f2 on Vector and Matrix, agent-a6162287 the page
+  worker that was ended, agent-a6b94bb5 the one of 8 September, agent-a2caeb9e
+  the probes with plain matrices; briefs and transcripts lie only on the branch
+  `transcripts`
+docs: >-
+  sum-experiment-report.md, microgpt2-sigma.md, libvector-report.md,
+  navigation-retrospective.md, process-audit.md, expressiveness-review.md,
+  microgpt-iteration2-plan.md, matrix-ad-probes/REPORT.md,
+  microgpt-run-b-handover.md
+phases: 9, 10
+kind: >-
+  Fortress itself, public texts, claim without a look, text that its reader
+  cannot use

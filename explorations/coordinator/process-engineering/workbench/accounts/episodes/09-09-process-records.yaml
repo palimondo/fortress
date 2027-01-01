@@ -1,113 +1,145 @@
 episode: >-
-  Process records: how eight microGPT runs had found their way, with what they
-  tried and dropped, recovered from the transcripts in one common format
-when: 2026-09-09
+  Process records of eight microGPT runs, drawn from the transcripts afterwards
+  in one format; and the second merge into the gap ledger, 56 rows, for which a
+  worker ran a program for each
+when: 2026-09-09 to 2026-09-10
 matter: >-
   Two more runs that wrote microGPT, a small language model, in Fortress were
-  finished, one in a session of its own, called Run B, and one by the
-  coordinator itself, called Run B2. The curator wanted them brought into the
+  finished: Run B in a session of its own, almost without workers, and Run B2
+  by the coordinator, with workers. The curator wanted their results in the
   main branch and asked the coordinator to describe the task back before
-  starting.
-wrong: >-
-  The coordinator described an import, two independent reviews, a comparison,
-  and new rows for the gap ledger, the list of what Fortress can and cannot do.
-  The curator doubted that this was the right shape. They had a worker find out
-  from the transcript how the two runs before, ChatGPT 6 Astra's and a blinded
-  one by Claude, had been brought in, since a compaction lay in between. It
-  came back with a list of eleven steps, most of them for checking the results
-  again, and the coordinator proposed to take them all. The curator was not
-  interested in that. They wanted the "breadcrumbs" of the exploration: what
-  was tried, what failed and why, and what each worker had found out.
+  starting anything.
+course: >-
+  The coordinator described an import, a review of each run, a comparison, and
+  a merge of their findings into the gap ledger, the list of what Fortress can
+  and cannot do. The curator doubted the shape, and had a worker look up in the
+  transcript how two earlier runs had been brought in, ChatGPT 6 Astra's and a
+  blinded one by Claude Fable. The worker listed eleven steps, most of them for
+  checking results again, and the coordinator proposed them all.
 
-  Nothing had been started by then. The right shape came out of the next four
-  exchanges, in which the coordinator said back each time what it had
-  understood, before it did anything, and what lay in the repository already.
-why: >-
-  Both runs had been told not to keep notes, since the transcript has it all.
-  The curator had wanted this so that the runs would not be distracted. So
-  nothing lay there of what the curator now looked for. The earlier runs had
-  brought it along, the blinded one because its brief asked for notes, and
-  Astra in a timeline written afterwards.
+  This was a misunderstanding. The curator wanted to keep how each run had
+  explored: what it tried, what failed, what its workers found. They had taken
+  note-keeping out of the brief for both runs so that nothing would distract
+  them, and wanted it drawn from the transcripts now. The review could be
+  lighter. The strict checks had been made for Astra's run, which left no
+  transcript, and the curator doubted that they had paid, but was open to
+  correction. The coordinator agreed without looking whether they had.
 
-  The curator's own question had also pointed the other way. They had asked
-  whether the checks that workers had made on the earlier runs now had to be
-  made for the new ones too, "the same level of integration", and the
-  coordinator went by that. Only later did the curator say that those checks
-  had been so strict because Astra's run had left no transcript, and that they
-  had hardly paid.
+  It then offered two forms for the records, the blinded run's notes or Astra's
+  timeline. The curator asked instead for the form that the project's own
+  explorations already had, with a timeline on top. Only now did the
+  coordinator look into the repository. There each question had a report beside
+  its probes, the small programs that test it. Run B2's workers had written
+  such reports too, but they stood only in the transcript. So the plan became
+  to recover these reports word for word and to add a timeline for each run.
+
+  Last came the purpose. The gaps serve later repairs. The course of each run
+  serves to compare ways of working later, one long context against a
+  coordinator with workers, by tokens and by quality. So the coordinator's four
+  earlier rounds needed records too.
 method: >-
-  1. Name the uses first. The gaps that a run met go into the ledger, to be
-  repaired one day. The course of the run is for comparing ways of working
-  later, such as one long context against a coordinator with workers, by effort
-  and by quality. What a record has to hold follows from that.
+  1. One format for all runs was committed before the first record was written
+  (`explorations/process-records/FORMAT.md`). A table at the head has strategy,
+  models, delegations, tokens, time, conditions of the brief, outcome and
+  sources. The timeline follows, where "a phase is a change of goal, not a
+  change of file" and dead ends are phases too. After it stand what was dropped
+  and why, the delegations, the gaps, and a few sentences on how the run went
+  about it. A record does not judge the result.
 
-  2. One format for all runs, committed before the first record is written
-  (`explorations/process-records/FORMAT.md`). A table at the head: strategy,
-  models, delegations, tokens of the main thread and of the workers, time, the
-  conditions that the brief set, outcome, sources. Then the timeline, in
-  phases, where "a phase is a change of goal, not a change of file" and dead
-  ends are phases too. Then a table of the dead ends with the reason and the
-  evidence, the delegations, the gaps, and five to ten sentences on how the run
-  went about it. It records and does not judge.
+  2. Only numbers that the transcript gives for free were taken. The curator
+  wanted orders of magnitude, by one measure for all runs.
 
-  3. Only numbers that the transcript gives for free. No tokenizer, no counting
-  of calls. The curator wanted orders of magnitude, by the same measure for
-  each run.
+  3. Five new workers on Opus wrote at once, for one or two runs each. The
+  brief named the transcript, how its lines are built, and the span of time. A
+  script took out texts and calls in order, and the worker read them in slices.
+  What the sources did not settle was written down as such.
 
-  4. The four earlier rounds in the coordinator's own session get a record as
-  well, so that all eight stand on the same ground.
+  4. Another worker merged the gaps. No row enters the ledger before the worker
+  itself has run a program that shows it and has checked the specification. A
+  finding that was there already sharpened its old row.
 
-  5. Five new workers on Opus at once, for one or two runs each. None of the
-  five had taken part in a run. The brief names the transcript, how its lines
-  are built, the span of time, and "never read a file whole": a script takes
-  out the texts and calls in order, and the worker reads them in slices. Each
-  also saves the final report of every worker of that run, word for word,
-  beside the probes that it speaks of.
+  5. A second table, `explorations/gap-cross-run.md`, says for each gap which
+  runs met it, avoided it by their design, or never came near it. What all had
+  met was to be repaired first.
 
-  6. The results are compared by a shorter way than all runs with all. The two
-  last runs had been told to take the best from the others, so only these two
-  are set against each other, with one short section that sets the winner of
-  each formula beside the best earlier version. So the curator doesn't read the
-  same thing twice.
-worked: >-
-  From the go to the eighth record it took 26 minutes. Ten reports of workers
-  that had never been committed came into the repository.
+  6. Only Run B and Run B2 were compared with each other, since both had been
+  told to take the best of the earlier runs. The curator did not want to read
+  the same thing twice.
+outcome: >-
+  The eight records took 26 minutes, and all the work 76. Some ten lost reports
+  of workers came into the repository.
 
-  The records also brought out a loss. Run B had kept the output of each probe
-  in a `.out` file, its article and its table of gaps cite them, and an ignore
-  rule at the root of the repository had kept all 115 from its branch. A worker
-  took them from the results of the calls in the transcript. 74 of them are
-  incomplete, since the run had looked at its output only through filters such
-  as `tail`. So the transcript could stand in for notes, but not for files.
+  The records show what the results do not. The coordinator's own run had lost
+  time on nine small errors of spelling, most of which the ledger could have
+  spared it. One earlier round had run the interpreter 106 times while
+  designing and had never searched the specification.
+
+  They also brought out a loss. Run B's article cites the output of its probes,
+  but an ignore rule had kept those files from its branch. A worker recovered
+  115 from the transcript, 74 of them incomplete, since the run had looked at
+  its output through filters such as `tail`. So a transcript can stand in for
+  notes, and not for files.
+
+  The ledger grew from 83 to 139 rows. Every result in the two runs' tables
+  could be reproduced. Running them again still settled contradictions between
+  the runs and corrected some readings. It also showed a gap that neither run
+  had seen. Where two overloads clash, the interpreter says so only the first
+  time that it runs a version of a program. After that the parsed program lies
+  in a cache (`interpreter_parsed_cache`), and the same program passes. From
+  then on the worker deleted that entry before each run. The reviews refuted
+  three statements in Run B2's article. So checking again did pay, for claims
+  on which others build. Nobody told the curator, who had doubted it.
+
+  Only two gaps had been met by all runs: the library lacks the matrix
+  operators that the specification promises, and a big operator such as Σ can
+  be declared only once in a program. Run B and Run B2 shared just 10 of the 55
+  new gaps that they had found.
+
+  The review judged Run B the stronger work. Run B2 was quicker, 60 minutes
+  against 91, and took less than half the output tokens in its main thread.
+
+  The records name the models, which the project's rules forbade in committed
+  files. The curator decided on 10 September that the names stay.
 open: >-
-  The later comparison for which the records were made, that of the ways of
-  working by effort and quality, was not begun. The curator had read none of
-  the reviews of the earlier runs by then. The worker that had looked up the
-  earlier process had also proposed to write this process down in the
-  repository, step by step with its commands, so that a compaction can't lose
-  it again. That was not carried out, and only the plan for these two runs went
-  into the handover note (`explorations/microgpt-run-b-handover.md`).
+  The comparison of ways of working over all eight runs was not made. The
+  review made a first one, of these two runs, and warned that two settle
+  nothing. The workers' tokens are not by one measure yet: for two of the
+  August rounds they are totals from the notices of completion, for other runs
+  the context processed. Astra's run has none.
+
+  The coordinator looked only at headings and a few lines of each record before
+  it committed them. No check of a record against its transcript is on file.
+
+  The coordinator had also proposed to write down in the repository how a run
+  is brought in, since a compaction had taken most of it from the handover
+  note. That was not done.
 from:
   matter: bf5f5fd0-7646.1,2,3,4
-  wrong: >-
-    4c3fa1ed-2a40.1 647feed0-a1a0.1,2 f9b49701-4ebd.1,5 0e2a14da-3aef.2,3,5
-  why: >-
-    b2631f51-e6e8.1,2 0e2a14da-3aef.7,10,12 647feed0-a1a0.4,5
-    651ba2b5-dab7.1,3,4
-  method: >-
-    4eb3d498-e321.2,3,6,8,9,11 623bede1-2eac.1,5,6,7 82637075-89d7.1,3
-    a6c617e9-7577.3,4 de910c19-7ac9.3,4,11,12 0d98fdb5-7764.1,2,4,5
-  worked: 6a170d92-3177.1 87407cf2-4c95.1,2,3 25ddc493-8825.2
-  open: 4eb3d498-e321.9 de910c19-7ac9.9 f9b49701-4ebd.6 8104b683-e4de.3
+  course: >-
+    4c3fa1ed-2a40.1 647feed0-a1a0.1,2,4,5 f9b49701-4ebd.1,2,5
+    0e2a14da-3aef.2,3,5,7,8,9,10,12 b2631f51-e6e8.1,2 651ba2b5-dab7.1,2,4,7,8
+    82637075-89d7.1,2,3 a6c617e9-7577.1,2,3,4,5 4eb3d498-e321.2,6,7,8,9,11
+    623bede1-2eac.6,7 6a170d92-3177.1
+  method: 623bede1-2eac.1,5,9 de910c19-7ac9.2,3,4,11,12 0d98fdb5-7764.1,2,4,5
+  outcome: >-
+    87407cf2-4c95.1,2,3,4 590634c4-84fb.1 25ddc493-8825.2,3,4,5,6,8
+    d1ea5524-6a74.2 fa0cb2a5-8bcf.1
+  open: 4eb3d498-e321.9 623bede1-2eac.5 f9b49701-4ebd.2,6
 commits: >-
-  fcc3cae0ed the format, 237cf5ef09 all eight records, fc29135380 the recovered
-  outputs, 32daa275ef the plan in the handover note
+  bb2f57f790 the import of Run B, fcc3cae0ed the format, 237cf5ef09 all eight
+  records, fc29135380 the recovered outputs, 6f97fe3af0 the ledger and the
+  table of ports and gaps, f4acfd73c4 9e2f6aab99 the review of Run B2 and the
+  comparison
 workers: >-
   agent-a7a26c42 the worker that looked up the earlier process, agent-a699b5f3
-  the records of Run B and the blinded run; both only on the branch
+  the records of Run B and the blinded run, agent-ad903f53 the record of Run
+  B2, agent-ae35a452 the records of the third and fourth round, agent-a0ff95bd
+  the recovered outputs, agent-a18d9984 the ledger; all only on the branch
   `transcripts`
 docs: >-
-  process-records/FORMAT.md, process-records/07-run-b.md,
-  run-b/probes/RECOVERED-OUTPUTS.md
+  process-records/FORMAT.md, process-records/02-microgpt-native.md,
+  process-records/07-run-b.md, process-records/08-run-b2.md,
+  run-b/probes/RECOVERED-OUTPUTS.md, fortress-gap-ledger.md, gap-cross-run.md,
+  reviews/run-b2-phase1.md, reviews/run-b-vs-run-b2.md
 phases: 10
-kind: studies of the past work, new way of working
+kind: studies of the past work, gap ledger, new way of working

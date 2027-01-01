@@ -1,150 +1,148 @@
 episode: >-
-  Run B's brief, too long and too prescriptive: cut from steps and requirements
-  to conditions for claims and standards for the result, then attacked by a
-  reviewer who found four faults that would have spoiled the run
+  Run B's brief, for a microGPT made with all that the project knew: cut from
+  steps and requirements to standards and a few gates, then reviewed cold,
+  which found four faults that would have spoiled the run
 when: 2026-09-08 to 2026-09-09
 matter: >-
-  After two runs that had been kept from the project's earlier work came Run B:
-  the best microGPT, a small language model, in Fortress that a session can
-  write when it is given all that the earlier runs had learned. Its session was
-  to be cleared first, so the brief had to bring this knowledge, without doing
-  the run's thinking for it.
-wrong: >-
-  The first draft had a method in five steps, a reading list in order, and
-  sixteen requirements for the program, the article and the record. It ordered
-  to "delegate by default", to keep a log of commands, notes at each milestone
-  and hashed snapshots of the source, and to report each stage of the setup as
-  it passed. The curator found it "nowhere brief" and feared that it steered
-  too much. They pointed out that the best run so far had chosen its own way
-  and had worked alone.
+  ChatGPT 6 Astra had written microGPT, Karpathy's small language model, in
+  Fortress without sight of the project's own solution. The curator asked how
+  the coordinator would do it once more with everything learned so far, to get
+  the most canonical Fortress and the clearest mathematics.
+course: >-
+  The coordinator proposed to write the ideal Fortress line for each formula
+  first, from the mathematics alone, and then to make the language meet it.
+  Five rules stood around this: list the mechanisms of the language; try the
+  library's own types before making any; admit "impossible" only after an
+  attempt to achieve the thing; typeset candidates within the design loop;
+  probe in fresh contexts. A blinded run by Claude Fable was to come first, as
+  a fair comparison with Astra, and then Run B with all knowledge. The curator
+  agreed. The blinded run chose by itself to work alone in one context, and was
+  judged better than Astra's.
 
-  And the five steps in the draft were not the ones that the curator meant. In
-  the afternoon of 8 September the coordinator had proposed a way of working
-  for this run: first write the ideal line for each formula, from the
-  mathematics alone, and then make the language meet it, by five steps. They
-  were: list the mechanisms of the language, try the library's own types before
-  making any, admit "impossible" only after an attempt to achieve it, typeset
-  within the design loop, probe and build in fresh contexts. This stood in the
-  conversation only. The summary of a compaction an hour later kept the words
-  "five methods" and explained them by five older rules, on how claims are
-  checked. In the evening the curator missed the "five step approach" in the
-  plan and asked for it. The coordinator put the older rules in, and from there
-  they came into the draft. The ideal lines and the library's own types were
-  gone. Nobody remarked on it.
-why: >-
-  By the coordinator's own review, its working rule of delegating had leaked
-  into the brief. And it had turned the lists of what each earlier run should
-  adopt from the others into requirements. Several of those settled design
-  questions that the run was there to answer, and some belonged to a design
-  that had been dropped in the meantime. A long brief buries the mission, so a
-  model satisfies the points and no longer pursues the goal.
+  The plan for Run B stood in the talk only. An hour later the summary of a
+  compaction kept the words "five methods" and put another five under them,
+  from an older retrospective. Two were the same in both lists. In the evening
+  the curator missed the five steps in the handover note, and the coordinator
+  wrote in those of the summary. So the ideal lines and the rule about the
+  library's types were lost, and nobody spoke of it.
+
+  The coordinator recommended to build two designs, with derivatives computed
+  number by number or on whole matrices, and to let the eye decide. The curator
+  decided for matrices, as the papers write it. They also wanted the blinded
+  run's session used again, where the coordinator had advised a new one: the
+  machine was set up, and the transcripts were being saved. The coordinator
+  merged the whole repository onto that session's branch, and the curator
+  cleared the conversation and pasted one line: pull, read the brief, follow
+  it.
+
+  The first draft of the brief had 2,300 words, with steps in a fixed order and
+  sixteen requirements. The curator feared that it steered too much, since the
+  best run so far had chosen its own way. The coordinator then found two
+  causes. Its own rule of delegating by default had leaked into the brief. And
+  it had turned the lists of what each earlier run should adopt from the others
+  into requirements, which settled questions that the run was there to answer.
+  In a long brief the mission is buried, and a model satisfies the points. The
+  curator also struck the duty to keep notes, since the transcript holds the
+  course of the run, and the reports on each stage of the setup.
+
+  At 1,600 words the curator asked for an adversarial review. A worker on Opus
+  read the brief cold and had 17 findings after 8 minutes. Four would have
+  spoiled the run. CLAUDE.md and the protocol, which the session loads by
+  itself, told it to ask before acting, with nobody there to answer, and to
+  push to `main`. Nothing kept it from taking over the notation of the finished
+  programs. Three ways to compute the derivatives were called proven, and only
+  one had been tried. The path to the reference numbers was wrong. The
+  coordinator checked the findings and applied nearly all, which brought the
+  brief back to almost 2,000 words.
 method: >-
-  1. What stays a requirement is how the result is judged: which numbers it has
-  to match, on the full model, and what makes the comparison by eye fair, such
-  as formula and code typeset at the same size. What only prescribes a design
-  goes out. The lists of the reviews become evidence, and the run adopts each
-  item or says why not.
+  What the brief held in the end:
 
-  2. The rules about claims become "gates": conditions that a claim or a choice
-  has to meet, and not work of their own. No "impossible" without a failed
-  attempt to achieve it. One pass through the specification's table of contents
-  before a representation is chosen. At least two different designs built as
+  1. Standards for how the result is judged: which numbers it has to match, on
+  the full model, and what makes the comparison of formula and code by eye
+  fair.
+
+  2. "The prior programs' notation is a result to beat, not a starting point."
+  Each line is derived from the formula first. The reviewer proposed this, and
+  so brought back the ideal lines without knowing of them.
+
+  3. Gates, which are conditions and not extra work. No "impossible" without a
+  failed attempt to achieve it. A pass through the specification's table of
+  contents before a representation is chosen. A new claim reproduced by
+  somebody who has not seen the reasoning. Two different designs built as
   working skeletons before one is picked.
 
-  3. The brief asks for a worker in two cases only, where a second mind is
-  needed: to try what the run holds to be impossible, and to reproduce a new
-  claim without seeing the run's reasoning. In all else the run decides whether
-  it uses workers.
+  4. Workers only where a second mind is needed: to attempt what seems
+  impossible, and to reproduce a new claim. The rest is the run's choice.
 
-  4. This run is asked for no log and no notes, since they would distract it
-  from its search. Its whole transcript is kept, and somebody else can draw the
-  course of the run from it later.
+  5. What earlier reviews had told the strongest run to adopt is adopted, or
+  refused with a reason.
 
-  5. The setup takes three sentences: run the script, go on if it passes, stop
-  with the end of the log if it fails.
+  6. The brief goes before CLAUDE.md and the protocol. Where a question would
+  go to a human, the run decides and gives its reason in the article.
 
-  6. A decision that is already taken stands there with the reasons in the
-  words of whoever took it. Here it was the curator's, to compute the
-  derivatives on whole matrices.
+  The reviewer got paths, and the curator's wishes as limits to its proposals.
+  It checked every path, number and claim. It looked for contradictions, also
+  with what the session loads by itself, for orders that predictably lead to
+  bad behaviour, and for what the earlier, successful brief had and this one
+  lost. Each finding came with a new wording.
+outcome: >-
+  Run B needed no further word. In 91 minutes it delivered an article and a
+  program that passed every check against the Python original. Its one worker
+  refuted two of its claims, and both were corrected.
 
-  7. Then a worker on Opus, who was no part of the writing, reviews the brief
-  cold. It gets only pointers: the brief, the earlier brief that had worked,
-  the setup script, the reports that the brief names, and the curator's wishes
-  as limits to its proposals. It checks each path, number and claim against the
-  repository. It looks for contradictions, also with the files and rules that
-  the session will load by itself, for sentences that can be read in two ways,
-  for orders that will predictably lead to bad behaviour, and for what the
-  earlier brief had and this one lost. Each finding has the sentence, the
-  evidence and a new wording.
-worked: >-
-  The cut brought the brief to 1,600 words. The review took 8 minutes, had 17
-  findings, and brought it to 1,964. Four findings would have spoiled the run.
-  First, CLAUDE.md and `explorations/protocol.md`, which a session loads by
-  itself, order it to ask before it acts, though nobody would be there to
-  answer, and to push to `main`; now the brief said that it goes before them.
-  Second, nothing kept the run from simply taking over the notation of the
-  three finished programs. Now stood there: "The prior programs' notation is a
-  result to beat, not a starting point", with the order to derive each line
-  from the formula first. So the reviewer brought back the ideal lines that the
-  compaction had lost, without knowing of them. Third, the brief said that
-  three ways to compute the derivatives were known to work, and only one had
-  been tried. Fourth, the path to the reference numbers was wrong.
+  The two skeletons decided its design by a measurement. In one, each value has
+  a slot that collects its derivative. In the other, which the coordinator had
+  recommended, each value carries a function that passes derivatives back, and
+  nothing is changed in place. There a value used twice has its function called
+  twice, and the calls multiply from step to step. On a chain of ten steps this
+  took 6,950 ms against 198, and Run B took the first. The coordinator, in a
+  run of its own by the same brief, took the second for its look and accepted
+  the cost. The brief had not said how look and speed weigh against each other.
 
-  Run B needed no word from the curator after the one that started it, and took
-  91 minutes. The order to build two skeletons decided its design. The two
-  differ in how they find the derivatives. In the first, each value has a slot
-  in which its derivative is added up. In the second, each value carries a
-  function that computes from its derivative those of the parameters, and
-  nothing is changed in place. The coordinator had recommended the second in
-  its plan. But there a value that is used twice has its function called twice,
-  and each call goes back through all earlier steps again. On a chain of ten
-  steps the run measured 198 ms for the first and 6,950 ms for the second, and
-  it built its program on the first. Its one worker refuted two of its claims,
-  and both were corrected in the article. It went through the 18 items to adopt
-  one by one. By a reviewer's count it took 13, refused two with a reason, and
-  missed two, and one did not apply.
+  The coordinator's run won six formulas, Run B five, and four were even, but
+  Run B was judged the stronger as a whole. The coordinator's run had left no
+  record of what it adopted or refused, and had published its article before
+  its claims were reproduced.
 
-  A second run by the same brief was made by the coordinator itself. For each
-  of 15 formulas a reviewer took the better one of the two runs' versions and
-  set it beside the best version that any earlier run had written. The new
-  version was better in 12, equal in two and worse in one.
+  When the curator asked for the course of both runs some hours later, workers
+  drew it from the transcripts.
 open: >-
-  Two things that the review had brought into the brief failed on another
-  machine, since git ignores such files. The reviewer had asked that the output
-  of each probe be kept beside it in a `.out` file, and git left all 115 of
-  them out of the run's commits. And it had pointed to the built table of
-  contents of the specification, which lay on the coordinator's machine only,
-  so the run had to gather it from the sources. The reviewer had checked the
-  paths in the coordinator's working copy, and nobody checked them in a fresh
-  clone.
+  Two instructions that came from the review failed, because git ignores the
+  files. The output of each probe was to be kept in a `.out` file, and none of
+  the 115 came into the commits. From the transcript 74 came back incomplete,
+  so it does not replace files that serve as evidence. And the built table of
+  contents lay on the coordinator's machine only. The reviewer had checked the
+  paths in that working copy, and not in a fresh clone.
 
-  For each formula the run was to compare its own line with those of the
-  earlier runs. It did so for 6 of 15.
+  The rule to try the library's own types first did not come back.
 from:
-  matter: 8ebd03e4-fee4.4,9 a96a24f4-413a.6,9 6da5ac42-a729.1,2
-  wrong: >-
-    46fd8cc1-dac1.1,2,10 78d20d96-7dbc.1 bc830393-55f2.1,2,3,4,5,6
-    8ebd03e4-fee4.10 476eb4f7-223e.2 45f7b9a4-da7d.1 de6a6acb-d0b7.1
-    704894cd-a27a.2
-  why: 668f10ff-8ef5.1,4,11
+  matter: 30cc8dbf-6879.1,2,4
+  course: >-
+    bc830393-55f2.1,2,3,4,5,6,7,8,9 8ebd03e4-fee4.1,4,9,10 4ddd38dd-87e7.1
+    476eb4f7-223e.2 45f7b9a4-da7d.1 de6a6acb-d0b7.1,2,3,4,5 704894cd-a27a.1,2
+    a96a24f4-413a.2,3,6,8 dd1695ad-cb42.3 6da5ac42-a729.3,4,5,6
+    31e885e6-4a9b.2,5 9fac65a3-f0da.1,2,3 704aacc9-d521.1,2,3,5
+    46fd8cc1-dac1.1,2,6,8,10 668f10ff-8ef5.1,4,6,11 b2631f51-e6e8.1,2
+    78d20d96-7dbc.1,3,4 aa3dd7e1-e9f2.1 2c86527e-54ed.1 010f81e4-6cf9.1
+    805180cd-5f27.1,2 a0a59e3e-9433.1 0a2279cf-dd6c.3,4,5 7294fe7c-48e9.2
   method: >-
-    668f10ff-8ef5.2,3,5,6,10 b2631f51-e6e8.1,2 bf7a1d00-b7fd.1
-    78d20d96-7dbc.4,6 492842c8-adc5.1,2 de6a6acb-d0b7.2,4 2c86527e-54ed.1
-    010f81e4-6cf9.1
-  worked: >-
-    aa3dd7e1-e9f2.1 a0a59e3e-9433.1 0a2279cf-dd6c.3,4,5 7294fe7c-48e9.2
-    01a57f71-d8b4.1,6,9 25ddc493-8825.5
-  open: 87407cf2-4c95.3 25ddc493-8825.7
+    668f10ff-8ef5.2,3,5,6,10 bf7a1d00-b7fd.1 0a2279cf-dd6c.3,4 010f81e4-6cf9.1
+  outcome: >-
+    01a57f71-d8b4.1,4,6,9 704894cd-a27a.6,7 da465f72-08ba.1,2,3,4
+    98514e2d-c6fd.2 25ddc493-8825.5,6 87407cf2-4c95.1 0e2a14da-3aef.5
+  open: 87407cf2-4c95.3 25ddc493-8825.2,7
 commits: >-
-  7353ec1f22 the plan, 744188b178 the plan with the wrong list, 848dfd9f20 the
-  brief as it was used, 652972fc73 the end of the run, 9e2f6aab99 the
-  comparison
+  7353ec1f22 the plan in the handover note, 744188b178 the plan with the older
+  rules, 848dfd9f20 the brief as it was used, on the merged branch, 652972fc73
+  the end of Run B, 9dbdee21bd its review, 9e2f6aab99 the comparison
 workers: >-
   agent-a9c7c3b1 the reviewer of the brief, whose brief and review lie only on
-  the branch `transcripts`; a3425313e0fb75a35 the one worker of Run B
+  the branch `transcripts`, in the transcript of this worker; a3425313e0fb75a35
+  the one worker of Run B
 docs: >-
-  microgpt-run-b-handover.md, experiment/RUN_B_BRIEF.md,
-  process-records/07-run-b.md, reviews/run-b-phase1.md,
-  reviews/run-b-vs-run-b2.md
-phases: 10
+  experiment/RUN_B_BRIEF.md, microgpt-run-b-handover.md,
+  navigation-retrospective.md, process-records/07-run-b.md,
+  reviews/run-b-phase1.md, reviews/run-b2-phase1.md,
+  reviews/run-b-vs-run-b2.md, run-b2/design.md
+phases: 9, 10
 kind: workers and briefs, brief that misleads

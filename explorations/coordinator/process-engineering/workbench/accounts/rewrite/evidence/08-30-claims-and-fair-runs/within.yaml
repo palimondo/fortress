@@ -1,0 +1,21 @@
+08-30-sigma-and-vectors-on-the-page:
+  2026-09-08:
+    what: >-
+      The curator asked why the graph of the derivatives has to hang on the
+      numbers and not on the computation. With that, plain matrices of the
+      library are enough, and the question of opening Number no longer arose
+      for the program. It became the design of Run B.
+
+      The merge of the gap ledger retired one sentence of the Σ report, that
+      the library cannot call the user's `opr +` at all. It holds for an
+      operator declared at the top level and not for a functional method.
+
+      The form with the link alone on the first line was used for both review
+      pages, since the compaction summary carried it. The curator still got
+      lost in the paragraph under the first link, and on the phone wanted the
+      files themselves and not their paths.
+    from: >-
+      db4b49a9-ebc0.8,9 6bdfb03e-4e68.2,3 e7dbb3bd-7a08.2 072f2733-e928.1
+      abc04f91-d8b9.1 b2398b2d-f55c.1 8ff36487-6364.1,4
+    commits: 30b081851d b9c8ee33e5
+    docs: matrix-ad-probes/REPORT.md

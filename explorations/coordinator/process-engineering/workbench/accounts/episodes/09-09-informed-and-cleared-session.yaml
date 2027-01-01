@@ -1,113 +1,150 @@
 episode: >-
-  Cleared or informed session, which does better? The coordinator, full of the
-  project's history, and the cleared session of Run B each made a microGPT by
-  one brief: the informed one was faster and cheaper, the cleared one's work
-  stronger
+  Run B2, a second microGPT by the brief of Run B, made by the coordinator
+  after a compaction, to compare it with a cleared session: it was faster and
+  cheaper, and the cleared session's work was judged stronger
 when: 2026-09-09 to 2026-09-10
 matter: >-
-  Run B, a microGPT (a small language model) in Fortress, had just begun in a
-  session whose conversation had been cleared, from a brief and the repository
-  alone. The curator asked the coordinator whether it wanted to make an attempt
-  of its own, with all that it knew. The coordinator took it as a second sample
-  by the same brief, called Run B2. It called itself the most anchored agent
-  that there is for this problem, that is, the one most tied to its earlier
-  solutions.
+  Run B was to be the best microGPT, a small language model, that can be
+  written in Fortress. Typeset, its code should look like the formulas of the
+  papers. It had just begun in a cleared session, which knew only its brief and
+  the repository. The curator asked the coordinator whether it wanted to make
+  an attempt of its own with what it knew, after a compaction.
+
+  The coordinator agreed, though it called itself the worse candidate, since it
+  was the session most tied to its earlier solutions. If two runs by one brief
+  came to the same form, that would speak for the form.
+course: >-
+  It set three conditions. The work goes into a folder of its own,
+  `explorations/run-b2/`. Independent workers review both runs. Workers on Opus
+  try out the language, while the coordinator designs and writes the program
+  itself. It put this into the handover note, with a list of what to read and
+  do after the compaction. This list did not name the reviews of the earlier
+  runs, and the coordinator did not open them, though the brief pointed to
+  them. Run B read them in its first two minutes.
+
+  First the coordinator listed the mechanisms of the language from the
+  specification's table of contents. Five that it found unused so far went to
+  two workers, with the goal to achieve each one and to take a first error as a
+  reason to try the next spelling.
+
+  Meanwhile it built and typeset three small trial programs for computing the
+  derivatives. In the first, each value has a slot in which its derivative is
+  added up. In the other two, each value carries a function that passes the
+  derivative back, and nothing is changed in place. It took the third, a design
+  that it had already recommended before the run, because its rules read like
+  the equations in the papers. A value used twice has its function called
+  twice, and it expected this to cost little.
+
+  After half an hour the program matched the numbers of the Python original,
+  and after 44 minutes the article was published. Only then did it read a
+  reminder of the curator's, 41 minutes old, to delegate to workers as agreed.
+  It gave the list of gaps in the language to a worker too.
+
+  Run B ended 20 minutes later. It had built both designs too, but measured
+  them on a growing chain of steps before it chose. At ten steps the one with
+  the slot took 198 ms and the one with the functions 6,950 ms, since the cost
+  grows exponentially. It took the slot. So the two runs had not come to the
+  same form.
+
+  For the reviews the coordinator planned the strict procedure of the earlier
+  runs, in which everything is checked again, and the curator wanted a lighter
+  one. Since both runs had been told to take the best from the earlier ones,
+  only the two were compared in full.
 method: >-
-  1. The same brief for both, with its conditions for claims and its standards.
-  Each run had to deliver a program, and an article that sets each formula
-  beside the typeset code. The program had to match the numbers of the Python
-  original on the full model over two training steps, and the typeset code was
-  judged by eye beside the formula.
+  One worker for each run reviewed it alone, without opening the other. It ran
+  the checks, judged each typeset definition beside its formula, and went
+  through 18 items that earlier reviews had recommended. A third worker
+  compared the two, formula by formula, and set the better version beside the
+  best earlier one. It was told how the conditions of the two differed, and
+  that it has to state this and excuse nothing by it.
+faults: >-
+  The coordinator published its article while a worker was still trying to
+  reproduce seven of its claims about the language. The brief demanded the
+  opposite order. Two minutes later the worker refuted one, and the program and
+  the article had to be changed.
 
-  2. The conditions differed in what the session knew. The cleared one read its
-  way in for six minutes. The coordinator began from the summary of a
-  compaction made just before. They differed in the work as well. The cleared
-  one did all itself and sent one worker near the end, who had to reproduce its
-  claims. The coordinator sent five workers, for the probes, for reproducing
-  claims and for the list of gaps, the first of them after six minutes, and
-  designed and wrote the program itself.
+  The article said that calculations on whole rows have to be written entry by
+  entry. No worker had been asked to try otherwise. Run B's program does it in
+  one line, and this cost the coordinator the two pairs that it lost most
+  clearly.
 
-  3. The coordinator reviewed neither run. A worker on Opus reviewed each
-  alone, without opening the other. Another compared the two, was told how the
-  conditions differed, and was to state that and excuse nothing. For each of 18
-  items that earlier reviews had told a best run to adopt, the reviewers noted
-  whether it was adopted, refused with a reason, or missed. Each pair's winner
-  was also set beside the best earlier version of the same formula.
-result: >-
-  The cleared session took 91 minutes and 1.8M tokens of output. The
-  coordinator took 60 minutes, 0.77M of its own and 0.11M of its workers.
+  It also said that a matrix can't be indexed both by a list and by a range.
+  This had gone to a worker, but as the question whether two definitions, one
+  for each type, can stand side by side. Run B had one definition for the type
+  above both. The worker had been given the spelling that failed, and not the
+  thing that was wanted.
 
-  Of fifteen pairs of formula and code, six went to the coordinator, five to
-  Run B, and four were even. Both programs passed their checks. Run B was
-  judged the stronger as a whole. It covered more of the original. It had
-  checked the derivatives of its finished program by finite differences too,
-  where the coordinator had done this only for its three trial designs. And the
-  five pairs that it won were, by the reviewer, the ones in which the way of
-  writing decides whether an expression looks like a formula at all: with a
-  real fraction bar, for example, or with a Σ that stands directly before its
-  vector and has no index.
-wrong: >-
-  The brief's first condition was that no "can't be done" is written down
-  before somebody has tried to achieve the thing. The coordinator's article had
-  two such claims that nobody had tried to refute: that a calculation on whole
-  rows has to be written entry by entry, and that a matrix can't be indexed by
-  a range. Run B's program does both. It also said of one definition that it
-  was identical to its formula line by line, and the typeset picture beside it
-  shows that it is not. The first two cost the coordinator the two pairs that
-  it lost most heavily.
+  It called one definition identical to its formula, though the typeset
+  fractions beside it were not stacked. Leaving out the spaces around the slash
+  would have done it, and the handover note had named this very trick.
 
-  The article was published twice before the workers who were to reproduce its
-  claims had come back. One of them then refuted a claim, and the program was
-  changed for it.
+  The brief asked to adopt or refuse each of the 18 items with a reason. This
+  stood in its list of things to read, and not among its conditions. Run B
+  adopted 13 and refused two. The coordinator's article said nothing on them,
+  and five were missed. The reviewer believed that the coordinator had them in
+  mind and only didn't write them down. But after the compaction it had no more
+  of them than a summary and a few words in its note.
+outcome: >-
+  Of 15 pairs of formula and code, six went to the coordinator, five to Run B,
+  and four were even. The better of the two beat the best earlier version in
+  12. Run B was judged the stronger as a whole. It covered more of the
+  original, checked its finished program more closely, and won where the
+  spelling decides whether an expression looks like a formula at all.
 
-  Of the 18 items to adopt, the coordinator's article named none as considered.
-  The reviewer found eight adopted, three in part and five missed, and two that
-  did not apply. The cleared session had gone through them one by one, with 13
-  adopted, two refused with a reason, two missed and one that did not apply.
-  The coordinator had itself ordered the reviews in which these lists stand.
-why: >-
-  By the reviewer: the cleared session had to read everything from nothing, so
-  it arrived with the judgements of the earlier reviews in hand and applied
-  them. The informed one had them already, neither wrote them down nor checked
-  them. The duties that it skipped were the cheap ones.
-worked: >-
-  What the informed session did gain, by the same reviewer: time and tokens, a
-  denser trail of evidence, since it had made an exception to the repository's
-  ignore rule and so kept the output of its 102 probes, and negatives traced to
-  the line in the interpreter's source. Its list of the language's mechanisms
-  was in the repository before it wrote any Fortress. The five on it that no
-  earlier run had used went to workers, as things to achieve and not to check.
-done: >-
-  On 10 September a table with the 18 items and the correction of the three
-  statements went into the coordinator's article, marked as added after the
-  review. The coordinator had advised against it, since the article then no
-  longer shows what the run itself had done. The curator decided: "Write it."
+  The coordinator's design for the derivatives was judged the best to read of
+  all runs. With the single layer of this model a training step took 11 to 12
+  s, against about 9 s in Run B.
+
+  The coordinator needed 60 minutes against 91, and half the tokens of output,
+  its workers included. It had also kept the output of its trials in the
+  repository, by an exception to the rule that makes git ignore `.out` files.
+  That rule had kept all of Run B's out.
+
+  Of the 55 new gaps in Fortress that the two runs found, they shared only 10,
+  since each had met those around its own design.
+
+  On 10 September the curator decided that the missing list of the 18 items
+  goes into the coordinator's article. The coordinator had advised against it,
+  since the article would then no longer show what the run had done. The list
+  is marked as added later, and the three claims are corrected.
 open: >-
-  Two specimens settle nothing about the two conditions in general, the
-  reviewer wrote. One difference was no matter of memory: the built table of
-  contents of the specification lay on the coordinator's machine only, since
-  git ignores it.
+  Two runs settle nothing about the two conditions in general, as the reviewer
+  wrote. These two also differed in how they worked, since the coordinator had
+  five workers from early on and Run B one near its end. Only the coordinator's
+  machine had the built table of contents of the specification. And only Run B
+  had read the reviews.
 from:
-  matter: 98514e2d-c6fd.2 b31cd441-4891.1,2
-  method: >-
-    b31cd441-4891.3,4,5 1f3273d5-6d77.2,3 0d98fdb5-7764.3,4,5
-    0e2a14da-3aef.9,11
-  result: 9383d85b-30c8.1 01a57f71-d8b4.1,4 25ddc493-8825.1,5
-  wrong: >-
-    25ddc493-8825.6 9383d85b-30c8.1 006fed91-6891.1 4bcd9085-e806.2
+  matter: 98514e2d-c6fd.1,2 b31cd441-4891.1,2
+  course: >-
+    704894cd-a27a.6 b31cd441-4891.3,4,5,6 1f3273d5-6d77.2,3,4 5ca0f001-65da.1,2
+    d6cd4613-9fd5.1,2,3 03f6ebb9-488b.1 9383d85b-30c8.1 006fed91-6891.1
+    49f4f88d-7d72.1,2 454fafa6-4f63.1 3664d8cc-41d5.1 4bcd9085-e806.1,2,3
+    d3244721-83d6.1 01a57f71-d8b4.1,6 bf5f5fd0-7646.2 f9b49701-4ebd.5
+    0e2a14da-3aef.5,8,9 de910c19-7ac9.8,12 0d98fdb5-7764.2
+  method: 0d98fdb5-7764.3,4,5 6a170d92-3177.1
+  faults: >-
+    9383d85b-30c8.1 006fed91-6891.1 3664d8cc-41d5.1 25ddc493-8825.6
     58dbd160-5784.1
-  done: >-
-    25ddc493-8825.9 fa0cb2a5-8bcf.2 58dbd160-5784.2,3 fb713a6c-b462.1
-    d1ea5524-6a74.1,2
-  open: 25ddc493-8825.7
+  outcome: >-
+    25ddc493-8825.1,2,4,5,9 fa0cb2a5-8bcf.2 58dbd160-5784.1,2,3 fb713a6c-b462.1
+    d1ea5524-6a74.1,2 590634c4-84fb.1
+  open: 25ddc493-8825.7 4eb3d498-e321.4
 commits: >-
-  652972fc73 the end of Run B, c5a5a4144c the end of the coordinator's attempt,
-  f4acfd73c4 9dbdee21bd the reviews of each, 9e2f6aab99 the comparison,
-  4c199391d9 the table added
-workers: a3425313e0fb75a35 the one worker of the cleared session
+  fb9638c127 the conditions and the list for after the compaction, 848dfd9f20
+  the brief, 40a910514b the three trial programs, f691464d36 the article as
+  first published, d836268919 the refuted claim taken out, c5a5a4144c the end
+  of Run B2, 652972fc73 the end of Run B, 9dbdee21bd and f4acfd73c4 the reviews
+  of each, 9e2f6aab99 the comparison, 4c199391d9 the list and the corrections
+  in the article
+workers: >-
+  agent-af89a409 and agent-af95ec6f the five mechanisms, agent-a5c65774 the
+  seven claims, agent-a08b5ab7 the list of gaps, agent-a1406b0a the review of
+  Run B, agent-a81d6fd6 that of Run B2, agent-ac9ec1c2 the comparison, all only
+  on the branch `transcripts`; a3425313e0fb75a35 the one worker of Run B
 docs: >-
-  reviews/run-b-vs-run-b2.md, reviews/run-b-phase1.md,
-  reviews/run-b2-phase1.md, process-records/07-run-b.md,
-  process-records/08-run-b2.md
+  microgpt-run-b-handover.md, reviews/run-b-vs-run-b2.md,
+  reviews/run-b-phase1.md, reviews/run-b2-phase1.md,
+  process-records/07-run-b.md, process-records/08-run-b2.md, run-b2/design.md,
+  gap-cross-run.md
 phases: 10
-kind: boot and context, measuring, comparison or trial
+kind: measuring, comparison or trial

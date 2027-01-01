@@ -1,0 +1,104 @@
+{
+ "pieces": {
+  "08-30-dead-worker": {
+   "a": "the worker that was to correct the microGPT page on 30 August, what became of it, and the correction on 8 September",
+   "b": "8 September: the order for a review of Astra's microGPT, given in the message about the blinded run, and when it was carried out"
+  },
+  "09-08-gap-ledger-merged": {
+   "a": "the evening of 8 September: what the two blinded runs had left behind, Astra's archive, the first merge into one ledger, and the curator's question about precedence",
+   "b": "9 September: the findings of Run B and Run B2 merged into the ledger, and the table of which run met which gap"
+  }
+ },
+ "groups": [
+  {
+   "name": "08-30-sigma-and-vectors-on-the-page",
+   "topic": "the published page about microGPT in Fortress: what it says of Σ and of vectors and matrices, the experiments on both, and the talk about them on 30 August, up to the version of the page of 8 September",
+   "from": "2026-08-30",
+   "to": "2026-09-08",
+   "phases": [
+    9,
+    10
+   ],
+   "files": [
+    "08-30-claims-of-impossible",
+    "08-30-link-in-a-long-message",
+    "08-30-dead-worker/a"
+   ],
+   "why": "This was one talk of five hours about one page: your two objections brought two updates of it, your question where the page was got an answer about the wrong one of the two, your refusal to open Number fell in that same exchange, and the worker that was lost was the one making the second update; it is a full account, and the lost worker is its end rather than a topic of its own."
+  },
+  {
+   "name": "09-08-blinded-run",
+   "topic": "the microGPT that Claude Fable was to write under the same conditions as ChatGPT 6 Astra: how the run was prepared and started, how it went, and the reviews of both programs",
+   "from": "2026-09-08",
+   "to": "2026-09-08",
+   "phases": [
+    9,
+    10
+   ],
+   "files": [
+    "09-08-blinded-run",
+    "08-30-dead-worker/b"
+   ],
+   "why": "You ordered the review of Astra's program in the same message as the blinded run, and the stop that you meant for the run also held up the review; the old file had put this beside the lost worker of 30 August only because both had to do with an interrupt."
+  },
+  {
+   "name": "09-08-gap-ledger-merged",
+   "topic": "what the two blinded runs, Astra's and Claude's, had left behind besides their programs, and the gap ledger on the evening of 8 September",
+   "from": "2026-09-08",
+   "to": "2026-09-08",
+   "phases": [
+    10
+   ],
+   "files": [
+    "09-08-gap-ledger-merged/a"
+   ],
+   "why": "It began with your question what the blinded run had produced besides its program, but became a piece of work of its own that evening; the second merge came out of another talk on the next morning and is told there."
+  },
+  {
+   "name": "09-08-run-b-brief",
+   "topic": "the brief for Run B, the best microGPT that a session can write with all that the earlier runs had learned: from the first plan for it to the run itself",
+   "from": "2026-09-08",
+   "to": "2026-09-09",
+   "phases": [
+    9,
+    10
+   ],
+   "files": [
+    "09-08-run-b-brief"
+   ],
+   "why": "The plan for this run came up in the same exchange as the blinded run, but you put it off until that one was done, and the brief was then worked out in a talk of its own around midnight."
+  },
+  {
+   "name": "09-09-informed-and-cleared-session",
+   "topic": "the coordinator's own microGPT, Run B2, by the same brief as Run B, and the reviews and the comparison of the two",
+   "from": "2026-09-09",
+   "to": "2026-09-10",
+   "phases": [
+    10
+   ],
+   "files": [
+    "09-09-informed-and-cleared-session"
+   ],
+   "why": "This is a doubtful case, since the comparison was agreed in the talk about the process records; it stays apart because it answers a question of its own, which of the two sessions did better, and the two together would not fit into one account."
+  },
+  {
+   "name": "09-09-process-records",
+   "topic": "how the results of Run B and Run B2 were to be brought into the main branch: what should be kept of each run, and what was made of it on the morning of 9 September",
+   "from": "2026-09-09",
+   "to": "2026-09-09",
+   "phases": [
+    10
+   ],
+   "files": [
+    "09-09-process-records",
+    "09-08-gap-ledger-merged/b"
+   ],
+   "why": "In this talk you named two uses for what the runs had left, the gaps for later repairs and the course of each run for comparing ways of working; the second merge of the ledger was the first of the two and was carried out in the same hours."
+  }
+ ],
+ "beside": [
+  "08-21-wall-of-text seems to touch 08-30-sigma-and-vectors-on-the-page: it tells of the orders for short answers in August, and on 30 August the long messages were again the reason why the curator had not seen the link; nine days lie between.",
+  "09-23-wall-of-text-spiral seems to touch 08-30-sigma-and-vectors-on-the-page: on 30 August the curator also spoke of a wall-of-text spiral, and in September the way out of one was looked for in the transcripts; three weeks lie between.",
+  "09-19-batch-killed-by-an-interrupt seems to touch 08-30-sigma-and-vectors-on-the-page: in both a turn that was broken off killed workers in the background, and the coordinator went on calling them running; three weeks lie between."
+ ]
+}
