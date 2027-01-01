@@ -264,7 +264,17 @@ public class RTHelpers {
     /** The one of a and b that lies above the other, or what lies below each type that both lie below.  One that is null has no say. */
     public static RTTI join(RTTI a, RTTI b) {
         if (a == null || b == null) return a == null ? b : a;
-        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : new Join(a, b);
+        return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : union(new RTTI[] { a, b });
+    }
+
+    /** The descriptor of the union of types. */
+    public static RTTI union(RTTI[] types) {
+        List<RTTI> key = Arrays.asList(types);
+        Join before = Join.made.get(key);
+        if (before != null) return before;
+        Join one = new Join(types);
+        before = Join.made.putIfAbsent(key, one);
+        return before == null ? one : before;
     }
 
     /**
@@ -316,13 +326,28 @@ public class RTHelpers {
         }
     }
 
-    /** Two types that a third lies above. */
+    /** The union of types: one for the same types, since the closures of an instance are kept by the serial numbers. */
     private static final class Join extends RTTI {
+        static final ConcurrentHashMap<List<RTTI>, Join> made = new ConcurrentHashMap<List<RTTI>, Join>();
         private final RTTI[] types;
 
-        Join(RTTI... types) {
+        Join(RTTI[] types) {
             super(Join.class);
             this.types = types;
+        }
+
+        @Override
+        public boolean runtimeSupertypeOf(RTTI other) {
+            if (other.unionMembers() != null) return super.runtimeSupertypeOf(other);
+            for (RTTI t : types)
+                if (t.runtimeSupertypeOf(other)) return true;
+            return false;
+        }
+
+        /* As the code generator names the type (NamingCzar.makeBoxedUnionName). */
+        @Override
+        public String className() {
+            return CompiledName.spell(Naming.UNION, classNames(types));
         }
 
         @Override
@@ -420,6 +445,20 @@ public class RTHelpers {
         return values;
     }
 
+    /** The values that v, the one argument of a call, hands over where it is a tuple or () and they are least or more; else null. */
+    public static Object[] elements(Object v, int least) {
+        if (!(v instanceof TupleValue || v instanceof FVoid)) return null;
+        Object[] values = values(v);
+        return values.length < least ? null : values;
+    }
+
+    /** Whether each of values from the place from up to the place to is of the type t. */
+    public static boolean areOf(Object[] values, int from, int to, RTTI t) {
+        for (int i = from; i < to; i++)
+            if (!t.runtimeSupertypeOf(((fortress.AnyType.Any) values[i]).getRTTI())) return false;
+        return true;
+    }
+
     /**
      * The one value that values are together: a tuple, () of none, or one value itself.  The
      * tuple's class has the element type Any at each place, which every value has.  Its type is
@@ -495,11 +534,12 @@ public class RTHelpers {
         return MainWrapper.icl.loadClass(Naming.sepToDot(Naming.mangleFortressIdentifier(name)));
     }
 
-    /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest. */
+    /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest.
+       One with an erased parameter has the type's name after its own (Naming.mangleMethodSignature). */
     private static Method method(Class<?> c, String name, int parameters) {
         Method found = null;
         for (Method m : c.getMethods())
-            if (m.getName().equals(name) && m.getParameterCount() == parameters &&
+            if ((m.getName().equals(name) || Naming.demangleFortressIdentifier(m.getName()).startsWith(name + Naming.UNION_OX)) && m.getParameterCount() == parameters &&
                 (found == null || parameters > 0 && found.getParameterTypes()[parameters - 1].isAssignableFrom(m.getParameterTypes()[parameters - 1])))
                 found = m;
         if (found == null) throw new Error("No method " + name + " in " + c.getName());
