@@ -2165,13 +2165,15 @@ object STypesUtil {
     def setterBesideGetter(o: Functional, p: Functional): Boolean =
       p.parameters.isEmpty && o.parameters.size == 1 &&
       (o.isInstanceOf[FieldSetterMethod] || (answersVoid(o) && !answersVoid(p)))
-    // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
+    // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None.
+    // A varargs declaration stands for one of each number of parameters, so m(x: Any) has the same
+    // as m(x: Any, ys: Any...) at one value alone, though it takes all that the other takes.
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
           selfAt(o._1) != selfAt(p._1) || !takesAsMany(o._1, p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
-          if (a.equivalentED(pd, od)) Some(true)
+          if ((takesMany(o._1) || !takesMany(p._1)) && a.equivalentED(pd, od)) Some(true)
           else if (o._1.mods.isOverride && a.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }
@@ -2240,12 +2242,14 @@ object STypesUtil {
    * Calls"), so the types without self compare only where the parameters are as many: x: Any
    * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
    */
-  private def takesAsMany(o: Functional, p: Functional): Boolean = {
-    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+  private def takesAsMany(o: Functional, p: Functional): Boolean =
     if (!o.isInstanceOf[FunctionalMethod]) true
-    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
-    else !varargs(p) && o.parameters.size == p.parameters.size
-  }
+    else if (takesMany(o)) p.parameters.size - (if (takesMany(p)) 1 else 0) >= o.parameters.size - 1
+    else !takesMany(p) && o.parameters.size == p.parameters.size
+
+  /* Whether f has a varargs parameter. */
+  private def takesMany(f: Functional): Boolean =
+    !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
 
   /**
    * Each declaration p of the methods of the trait or object tt and of the types that it
