@@ -1,0 +1,33 @@
+(* An abstract member, a wider body from another trait, and one of its own parameter types under a where clause. *)
+component CpTop4
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+object Sq end
+
+trait Base
+  abs(a: Sq): String
+end
+trait Wide extends Base
+  override abs(a: Any): String = "any"
+end
+trait Mid[\V\] extends Base
+  abs(a: Sq): String where { V extends Shape } = "cond"
+end
+object Bag[\V\](v: V) extends { Mid[\V\], Wide } end
+object BagToo[\V\](v: V) extends Wide
+  abs(a: Sq): String where { V extends Shape } = "cond"
+end
+base(b: Base, s: Sq): String = b.abs(s)
+wide(b: Wide, s: Sq): String = b.abs(s)
+
+run(): () = do
+    println("fails " || base(Bag[\Plain\](Plain), Sq) || " " || wide(Bag[\Plain\](Plain), Sq) || "; due any any")
+    println("fails " || base(BagToo[\Plain\](Plain), Sq) || " " || wide(BagToo[\Plain\](Plain), Sq) || "; due any any")
+    println("holds " || base(Bag[\Ring\](Ring), Sq) || " " || wide(Bag[\Ring\](Ring), Sq) || "; due cond cond")
+    println("holds " || base(BagToo[\Ring\](Ring), Sq) || " " || wide(BagToo[\Ring\](Ring), Sq) || "; due cond cond")
+  end
+
+end

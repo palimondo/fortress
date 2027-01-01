@@ -1,0 +1,17 @@
+(* The instance at () of a generic function that calls an overloaded one, with and without a type assumption. *)
+component AsVoid
+export Executable
+
+object Word end
+who(a: Any): String = "any"
+who(a: Word): String = "word"
+at0[\T\](x: T): String = who(x)
+at1[\T\](x: T): String = who(x asif T)
+
+run(): () = do
+    println("0 " || at0[\()\](()))
+    println("1 " || at1[\()\](()))
+    println("DONE")
+  end
+
+end

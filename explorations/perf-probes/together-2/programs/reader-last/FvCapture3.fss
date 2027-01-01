@@ -1,0 +1,10 @@
+(* FvCapture2's size condition alone, which the base refuses no more than this. *)
+component FvCapture3
+export Executable
+object Sz[\nat n\]
+  long(self): String where { n > 3 } = "long"
+end
+appS[\nat k\](f: Sz[\k\] -> String, s: Sz[\k\]): String = f(s)
+d[\nat n\](s: Sz[\n\]): String = appS(long, s)
+run(): () = println("d " || d[\2\](Sz[\2\]) || "; due a refusal")
+end

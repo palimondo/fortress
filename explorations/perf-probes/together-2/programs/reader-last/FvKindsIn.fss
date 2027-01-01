@@ -1,0 +1,16 @@
+(* The same where an operator parameter of the enclosing code is the type's argument. *)
+component FvKindsIn
+export Executable
+
+trait Red[\T, opr ODOT\]
+  red(self, a: T, b: T): T = b
+end
+object Rminus extends Red[\ZZ32, -\] end
+in4[\T, opr OPLUS\](r: Red[\T, OPLUS\], a: T, b: T): T = do f: (Red[\T, OPLUS\], T, T) -> T = red; f(r, a, b) end
+
+run(): () = do
+    println("1 " || in4[\ZZ32, -\](Rminus, 9, 2))
+    println("DONE")
+  end
+
+end

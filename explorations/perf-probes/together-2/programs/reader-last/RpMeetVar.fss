@@ -1,0 +1,22 @@
+(* The Meet Rule's third declaration among varargs ones: fine where one covers the meet, refused where none does. *)
+component RpMeetVar
+export Executable
+
+object Word end
+a1(x: Any, ys: ZZ32...): String = "any zz"
+a1(x: ZZ32, ys: Any...): String = "zz any"
+a1(x: ZZ32, y: ZZ32, zs: ZZ32...): String = "zz"
+a2(x: Any, y: ZZ32): String = "any zz"
+a2(x: ZZ32, y: Any): String = "zz any"
+a2(xs: ZZ32...): String = "var"
+a3(p: (Any, ZZ32)): String = "any zz"
+a3(p: (ZZ32, Any)): String = "zz any"
+a3(x: ZZ32, y: ZZ32): String = "two"
+two(x: ZZ32, y: Any): String = a1(x, y) || ", " || a2(x, y) || ", " || a3(x, y)
+run(): () = do
+    println("1 " || two(1, 2) || "; " || two(1, Word))
+    println("2 " || a1(1, 2, 3) || " " || a2(1, 2) || " " || a3((1, 2)))
+    println("DONE")
+  end
+
+end

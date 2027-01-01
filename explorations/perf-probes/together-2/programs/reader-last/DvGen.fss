@@ -6,7 +6,7 @@ object Word end
 count(xs: Any...): ZZ32 = |xs|
 after(x: Any, ys: Any...): ZZ32 = |ys|
 strs(x: Any, ys: String...): ZZ32 = |ys|
-strs2(x: Any): ZZ32 = typecase x of (Any, String) => strs(x) else => 7 end
+strs2(x: Any): ZZ32 = typecase x of y: (Any, String) => strs(y) else => 7 end
 each[\T\](xs: T...): ZZ32 = |xs|
 over(xs: Any...): String = "any " || |xs|
 over(a: ZZ32, xs: String...): String = "zz " || |xs|

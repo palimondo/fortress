@@ -1,0 +1,26 @@
+(* Overloaded references whose generic declaration takes a tuple at its type parameter, in several places, beside a varargs one and another component-like one; called and given as a value. *)
+component RpPairGen
+export Executable
+
+object Word end
+f[\T\](x: T): String = "one"
+f(x: ZZ32, y: ZZ32): String = "zz"
+g[\S, T\](x: S, y: T): String = "gen"
+g(x: (ZZ32, ZZ32), y: Word): String = "pair word"
+h[\T\](x: T, y: ZZ32): String = "gen zz"
+h[\T\](x: (T, T), y: ZZ32): String = "pair zz"
+k[\T\](xs: T...): String = "var " || |xs|
+k(x: Word): String = "word"
+in1[\A, B\](a: A, b: B): String = f((a, b)) || ", " || g((a, b), a) || ", " || g(a, (a, b)) || ", " || h((a, b), 1) || ", " || h((a, a), 1)
+in2[\A, B\](a: A, b: B): String = f(a, b) || ", " || f((a, b), b) || ", " || k(a, a) || ", " || k[\A\](a)
+
+run(): () = do
+    println("1 " || in1[\ZZ32, String\](1, "s"))
+    println("2 " || in1[\ZZ32, ZZ32\](1, 2))
+    println("3 " || in1[\(ZZ32, ZZ32), Word\]((1, 2), Word))
+    println("4 " || g((1, 2), Word) || " " || g((1, "s"), Word) || " " || h((1, 2), 3) || " " || h((Word, Word), 3) || " " || f((1, 2)) || " " || f((1, "s")))
+    println("5 " || in2[\ZZ32, ZZ32\](1, 2) || "; " || in2[\Word, ZZ32\](Word, 2))
+    println("DONE")
+  end
+
+end

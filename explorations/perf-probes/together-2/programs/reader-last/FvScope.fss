@@ -24,7 +24,6 @@ given[\T, U\](f: (Holder[\T\], U) -> (T, U), h: Holder[\T\], u: U): (T, U) = f(h
 crossed[\U, T\](h: Holder[\U\], t: T): (U, T) = given(pick, h, t)
 mk[\T extends Shows\](): Holder[\T\] -> T = ret
 branch[\T\](b: Boolean): Holder[\T\] -> T = if b then ret else fn (h: Holder[\T\]): T => h.x end
-both[\T\](p: (Holder[\T\] -> T, Holder[\T\] -> T), h: Holder[\T\]): T = do (f, g) = p; g(h) end
 
 run(): () = do
     w = Holder[\Word\](Word)
@@ -37,7 +36,6 @@ run(): () = do
     println("4 " || c.show() || " " || d.show())
     println("5 " || mk[\Line\]()(l).show())
     println("6 " || branch[\Word\](true)(w).show() || " " || branch[\Word\](false)(w).show())
-    println("7 " || both[\Word\]((ret, ret), w).show())
     println("8 " || apply[\Holder[\Word\], Word\](ret, w).show())
     println("DONE")
   end

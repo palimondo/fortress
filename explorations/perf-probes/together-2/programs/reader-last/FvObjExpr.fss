@@ -1,0 +1,44 @@
+(* References in and to object expressions, in generic code and in a parallel loop. *)
+component FvObjExpr
+export Executable
+
+object Word end
+trait Holder[\T\]
+  item(): T
+  ret(self): T = self.item()
+  kindOf(self): String = typecase self.item() of
+      Word => "Word"
+      ZZ32 => "ZZ32"
+      else => "other"
+    end
+end
+mk[\T\](t: T): Holder[\T\] = object extends Holder[\T\]
+    item(): T = t
+  end
+trait Runs
+  go(): String
+end
+inside[\T\](t: T): Runs = object extends Runs
+    go(): String = do
+        f: Holder[\T\] -> String = kindOf
+        g: Holder[\ZZ32\] -> String = kindOf
+        f(mk[\T\](t)) || " " || g(mk[\ZZ32\](3))
+      end
+  end
+
+run(): () = do
+    f: Holder[\Word\] -> String = kindOf
+    println("1 " || f(mk[\Word\](Word)))
+    println("2 " || inside[\Word\](Word).go() || " " || inside[\String\]("s").go())
+    n: ZZ32 := 0
+    for i <- 0#200 do
+      a: Holder[\Word\] -> String = kindOf
+      b: Holder[\ZZ32\] -> String = kindOf
+      c: Holder[\ZZ32\] -> ZZ32 = ret
+      if a(mk[\Word\](Word)) = "Word" AND b(mk[\ZZ32\](i)) = "ZZ32" AND c(mk[\ZZ32\](i)) = i then atomic n += 1 end
+    end
+    println("3 " || n)
+    println("DONE")
+  end
+
+end

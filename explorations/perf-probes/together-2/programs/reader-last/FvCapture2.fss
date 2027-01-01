@@ -1,0 +1,31 @@
+(* FvCapture's question where the receiving arrow type is open, and where the condition is one on a size: no line may run a method whose clause fails. *)
+component FvCapture2
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Word extends Shows
+  show(): String = "word"
+end
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = "told"
+  own(): String = do f: Holder[\T\] -> String = told; f(self) end
+end
+object Sz[\nat n\]
+  long(self): String where { n > 3 } = "long"
+end
+appH[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+appS[\nat k\](f: Sz[\k\] -> String, s: Sz[\k\]): String = f(s)
+b[\T\](h: Holder[\T\]): String = appH(told, h)
+d[\nat n\](s: Sz[\n\]): String = appS(long, s)
+
+run(): () = do
+    h = Holder[\Plain\](Plain)
+    println("own " || h.own())
+    println("b " || b[\Plain\](h))
+    println("d " || d[\2\](Sz[\2\]))
+  end
+
+end

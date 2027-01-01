@@ -1,0 +1,29 @@
+(* A generic method at a type assumption whose trait has it under a where clause, static arguments inferred and written. *)
+component RpAsifGen
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+trait Base
+  gen[\U\](u: U): String = "base"
+end
+trait Mid[\V\] extends Base
+  gen[\U\](u: U): String where { V extends Shape } = "mid"
+end
+object Low[\V\](v: V) extends Mid[\V\]
+  gen[\U\](u: U): String = "low"
+end
+
+run(): () = do
+    r = Low[\Ring\](Ring)
+    p = Low[\Plain\](Plain)
+    println("1 " || (r asif Base).gen(1))
+    println("2 " || (r asif Base).gen[\String\]("s"))
+    println("3 " || (r asif Mid[\Ring\]).gen(1))
+    println("4 " || (r asif Mid[\Ring\]).gen[\String\]("s"))
+    println("5 " || (p asif Mid[\Plain\]).gen(1))
+    println("DONE")
+  end
+
+end

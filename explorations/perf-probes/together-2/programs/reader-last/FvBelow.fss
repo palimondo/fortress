@@ -1,0 +1,44 @@
+(* A functional method of a generic type named as a value in a type below it, whose parameter has the same name, another, and the same name at another place; called there too, and with an operator of the library beside. *)
+component FvBelow
+export Executable
+
+object Word end
+trait Up[\T, S\]
+  getter x(): T
+  getter y(): S
+  kindOf(self): String = "kind"
+  first(self): T = self.x
+  second(self, n: ZZ32): S = self.y
+end
+object Same[\T, S\](a: T, b: S) extends Up[\T, S\]
+  getter x(): T = self.a
+  getter y(): S = self.b
+  s1(): String = app(kindOf, self)
+  s2(): T = do f: Same[\T, S\] -> T = first; f(self) end
+  s3(): S = do f: (Same[\T, S\], ZZ32) -> S = second; if 1 = 1 then f(self, 1) else second(self, 2) end end
+end
+object Swapped[\S, T\](a: T, b: S) extends Up[\T, S\]
+  getter x(): T = self.a
+  getter y(): S = self.b
+  s2(): T = do f: Swapped[\S, T\] -> T = first; f(self) end
+  s3(): S = do f: (Up[\T, S\], ZZ32) -> S = second; f(self, 1) end
+end
+object Crossed[\T, S\](a: T, b: S) extends Up[\S, T\]
+  getter x(): S = self.b
+  getter y(): T = self.a
+  s1(): String = app(kindOf, self)
+  s2(): S = do f: Crossed[\T, S\] -> S = first; f(self) end
+  s3(): T = do f: (Up[\S, T\], ZZ32) -> T = second; f(self, 1) end
+end
+app[\T, S\](f: Up[\S, T\] -> String, h: Up[\S, T\]): String = f(h)
+
+run(): () = do
+    a = Same[\String, ZZ32\]("a", 1)
+    println(a.s1() || " " || a.s2() || " " || a.s3())
+    b = Swapped[\ZZ32, String\]("b", 2)
+    println(b.s2() || " " || b.s3())
+    c = Crossed[\ZZ32, String\](3, "c")
+    println(c.s1() || " " || c.s2() || " " || c.s3())
+  end
+
+end

@@ -1,0 +1,48 @@
+(* Getters, subscripts, operators, an assumed self whose type is an object's, arguments with effects, and a call inside a call, at assumed receivers. *)
+component AsPlaces
+export Executable
+
+trait Shown end
+object Word extends Shown end
+var count: ZZ32 = 0
+trait Named[\T\]
+  getter name(): String = "Named"
+  getter caption(): String where { T extends Shown } = "Named caption"
+  opr [i: ZZ32]: String = "Named[" || i || "]"
+  opr OPLUS(self, b: Any): String = "Named OPLUS any"
+  opr OPLUS(self, b: Shown): String where { T extends Shown } = "Named OPLUS shown"
+  opr MINUS(self): String = "Named MINUS"
+  take(a: Any, b: Any): String = "Named any any"
+  take(a: Shown, b: Any): String where { T extends Shown } = "Named shown any"
+  tag(self, a: Any): String = "Named any"
+  tag(self, a: Word): String = "Named word"
+end
+object Leaf[\T\]() extends Named[\T\]
+  getter name(): String = "Leaf"
+  getter caption(): String = "Leaf caption"
+  opr [i: ZZ32]: String = "Leaf[" || i || "]"
+  override opr OPLUS(self, b: Any): String = "Leaf OPLUS"
+  opr MINUS(self): String = "Leaf MINUS"
+  override take(a: Any, b: Any): String = "Leaf"
+end
+made[\T\](): Leaf[\T\] = do println("  made"); Leaf[\T\]() end
+next(s: String): Word = do println("  next " || s); Word end
+all[\T\](l: Leaf[\T\]): () = do
+    println("1 " || (l asif Named[\T\]).name || " " || l.name)
+    println("2 " || (l asif Named[\T\])[3] || " " || l[3])
+    println("3 " || ((l asif Named[\T\]) OPLUS Word) || ", " || ((l asif Named[\T\]) OPLUS (Word asif Any)) || ", " || ((l asif Named[\T\]) OPLUS 2))
+    println("4 " || (made[\T\]() asif Named[\T\]).take(next("a"), next("b")))
+    println("6 " || (l asif Named[\T\]).take((l asif Named[\T\]).take(1, 1), (l asif Named[\T\]).take(Word, 1)))
+    println("7 " || tag(l asif Named[\T\], Word) || ", " || tag(l asif Named[\T\], Word asif Any) || ", " || tag(l asif Named[\T\], Word asif Shown))
+    println("8 " || tag(l asif Leaf[\T\], Word) || ", " || tag(l asif Leaf[\T\], Word asif Any) || ", " || tag(l, Word))
+  end
+shown[\T extends Shown\](l: Leaf[\T\]): () = println("9 " || (l asif Named[\T\]).caption || " " || l.caption)
+
+run(): () = do
+    all[\Word\](Leaf[\Word\]())
+    all[\ZZ32\](Leaf[\ZZ32\]())
+    shown[\Word\](Leaf[\Word\]())
+    println("DONE")
+  end
+
+end

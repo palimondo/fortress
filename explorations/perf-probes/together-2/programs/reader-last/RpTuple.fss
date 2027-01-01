@@ -1,0 +1,42 @@
+(* Values that the run time puts together in one tuple, among them tuples, read by patterns, parameters, typecase, containers and results that name the elements' types. *)
+component RpTuple
+export Executable
+
+object Box[\T\](v: T)
+  get(): T = v
+end
+all(x: Any): String = typecase x of
+    (a: (ZZ32, ZZ32), b: ZZ32) => "pair zz " || sum(a) || " " || b
+    (a: ZZ32, b: ZZ32) => "zz zz " || (a + b)
+    else => "else"
+  end
+all(x: ZZ32, y: Any, z: Any): String = "three"
+sum(p: (ZZ32, ZZ32)): ZZ32 = do (a, b) = p; a + b end
+gen[\T\](x: T): Any = x
+gen(x: String): Any = x
+keep[\T\](x: T): Any = Box[\T\](x)
+keep(x: String): Any = x
+last[\T\](xs: T...): Any = xs[|xs| - 1]
+last(x: String): Any = x
+box(x: Any): String = typecase x of
+    b: Box[\((ZZ32, ZZ32), ZZ32)\] => do (p, n) = b.get(); "box " || sum(p) || " " || n end
+    b: Box[\(ZZ32, ZZ32)\] => "box zz " || sum(b.get())
+    else => "no box"
+  end
+count(xs: Any...): ZZ32 = |xs|
+count(x: (ZZ32, ZZ32)): ZZ32 = 100
+obj(x: Any): String = "any"
+obj(x: (Any, Any)): String = "two"
+obj(x: ((Any, Any), Any)): String = "nested"
+through(a: Any, b: Any): String = all(a, b) || ", " || obj(a, b) || ", " || count(a, b)
+
+run(): () = do
+    println("1 " || all((1, 2), 3) || ", " || all(1, 2) || ", " || all((1, 2)) || ", " || all("s", 1))
+    println("2 " || all(gen((1, 2), 3)) || ", " || all(gen(4, 5)))
+    println("3 " || box(keep((1, 2), 3)) || ", " || box(keep(1, 2)) || ", " || box(keep((1, 2))))
+    println("4 " || all(last((1, 2), (3, 4), (5, 6))) || ", " || all(last(((1, 2), 3), ((4, 5), 6))))
+    println("5 " || through((1, 2), 3) || "; " || through(1, 2) || "; " || through(1, (2, 3)))
+    println("DONE")
+  end
+
+end

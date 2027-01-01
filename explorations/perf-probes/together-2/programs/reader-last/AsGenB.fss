@@ -1,0 +1,21 @@
+(* As AsGenA, with a type assumption. *)
+component AsGenB
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Box[\T\](v: T) end
+who(a: Any): String = "any"
+who[\T\](a: Box[\T\]): String = "box"
+who[\T extends Shown\](a: Box[\T\]): String = "box shown"
+at1[\T\](x: T): String = who(x asif T)
+
+run(): () = do
+    println("1 " || at1[\Box[\ZZ32\]\](Box[\ZZ32\](1)))
+    println("2 " || at1[\Any\](Box[\Word\](Word)))
+    println("3 " || at1[\Box[\Word\]\](Box[\Word\](Word)))
+
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,19 @@
+component DvLib
+export DvLib
+trait Base
+  m(xs: Any...): String = "base " || |xs|
+  f(self, xs: Any...): String = "fbase " || |xs|
+end
+trait Mid extends Base
+  m(p: (ZZ32, String)): String = "mid pair"
+end
+count(xs: Any...): ZZ32 = |xs|
+over(xs: Any...): String = "any " || |xs|
+over(a: ZZ32, b: String): String = "zs"
+over[\T\](p: (T, T), x: ZZ32): String = "pair zz"
+arrow[\T extends Object\](f: Crate[\T\] -> String, x: Any): String = "crate"
+arrow(f: Any, x: Any): String = "any"
+trait Crate[\T extends Object\] extends Object end
+object Full[\T extends Object\](item: T) extends Crate[\T\] end
+held(b: Base, x: Any): String = b.m(x) || " " || f(b, x)
+end

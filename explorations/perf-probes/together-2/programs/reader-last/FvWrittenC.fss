@@ -1,0 +1,21 @@
+(* As FvWritten, with a where clause on the type's parameter that nothing states: due a refusal of both lines. *)
+component FvWrittenC
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  beside[\U\](self, u: U): String where { T extends Shows } = self.x.show()
+  w1(): String = do f: (Holder[\T\], String) -> String = beside[\String\]; f(self, "w1") end
+  w2(): String = app(beside[\String\], self)
+end
+app[\V\](f: (Holder[\V\], String) -> String, h: Holder[\V\]): String = f(h, "app")
+
+run(): () = do
+    h = Holder[\Plain\](Plain)
+    println(h.w1() || " " || h.w2())
+  end
+
+end

@@ -1,0 +1,20 @@
+(* The same where the entry's condition fails: refused. *)
+component FvCondR
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+trait Up[\T\]
+  upm(self, t: T): String = "up"
+end
+object Cx[\T\](t: T) extends { Up[\T\] where { T extends Shows } } end
+
+run(): () = do
+    f: (Cx[\Plain\], Plain) -> String = upm
+    println("REACHED " || f(Cx[\Plain\](Plain), Plain))
+  end
+inner[\T\](c: Cx[\T\], t: T): String = do f: (Cx[\T\], T) -> String = upm; f(c, t) end
+
+end

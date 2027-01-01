@@ -1,0 +1,52 @@
+(* CpTop3's shape, an overload under a where clause at the parameter types of the inherited member beside a wider override, for generic and varargs methods, getters apart, in a trait and an object expression, and with a tuple. *)
+component CpTop6
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+object Sq end
+
+trait Base
+  gen[\U\](a: Sq, u: U): String
+  many(a: Sq, xs: Sq...): String
+  pair(a: (Sq, Sq)): String
+  two(self, a: Sq, b: Sq): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Sq, u: U): String where { V extends Shape } = "cond"
+  override many(a: Any, xs: Any...): String = "any"
+  many(a: Sq, xs: Sq...): String where { V extends Shape } = "cond"
+  override pair(a: (Any, Any)): String = "any"
+  pair(a: (Sq, Sq)): String where { V extends Shape } = "cond"
+  override two(self, a: Any, b: Any): String = "any"
+  two(self, a: Sq, b: Sq): String where { V extends Shape } = "cond"
+end
+trait Mid[\V\] extends Base
+  override gen[\U\](a: Any, u: U): String = "any"
+  gen[\U\](a: Sq, u: U): String where { V extends Shape } = "cond"
+  override many(a: Any, xs: Any...): String = "any"
+  many(a: Sq, xs: Sq...): String where { V extends Shape } = "cond"
+  override pair(a: (Any, Any)): String = "any"
+  pair(a: (Sq, Sq)): String where { V extends Shape } = "cond"
+  override two(self, a: Any, b: Any): String = "any"
+  two(self, a: Sq, b: Sq): String where { V extends Shape } = "cond"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+made[\V\](v: V): Base = object extends Mid[\V\] end
+ask(b: Base, s: Sq): String = b.gen(s, 1) || " " || b.many(s, s) || " " || b.pair(s, s) || " " || two(b, s, s)
+mid[\V\](b: Mid[\V\], s: Sq): String = b.gen(s, 1) || " " || b.many(s, s) || " " || b.pair(s, s) || " " || two(b, s, s)
+
+run(): () = do
+    println("fails " || ask(Bag[\Plain\](Plain), Sq) || "; due any any any any")
+    println("fails " || ask(Leaf[\Plain\](Plain), Sq) || "; due any any any any")
+    println("fails " || ask(made(Plain), Sq) || "; due any any any any")
+    println("fails " || mid(Leaf[\Plain\](Plain), Sq) || "; due any any any any")
+    println("holds " || ask(Bag[\Ring\](Ring), Sq) || "; due cond cond cond cond")
+    println("holds " || ask(Leaf[\Ring\](Ring), Sq) || "; due cond cond cond cond")
+    println("holds " || ask(made(Ring), Sq) || "; due cond cond cond cond")
+    println("holds " || mid(Leaf[\Ring\](Ring), Sq) || "; due cond cond cond cond")
+  end
+
+end

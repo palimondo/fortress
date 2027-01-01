@@ -1,0 +1,18 @@
+(* A functional method and a generic function as elements of a tuple that a call hands over, which its parameter's tuple type receives. *)
+component FvPair
+export Executable
+object Holder[\T\](x: T)
+  ret(self): T = self.x
+end
+ident[\T\](x: T): T = x
+fns[\T\](p: (T -> T, T -> T), x: T): T = do (f, g) = p; g(x) end
+both[\T\](p: (Holder[\T\] -> T, Holder[\T\] -> T), h: Holder[\T\]): T = do (f, g) = p; g(h) end
+one(p: (ZZ32 -> ZZ32, ZZ32)): ZZ32 = do (f, x) = p; f(x) end
+run(): () = do
+    (a, b): (ZZ32 -> ZZ32, ZZ32 -> ZZ32) = (ident, ident)
+    println("0 " || b(1))
+    println("1 " || one((ident, 3)))
+    println("2 " || fns[\ZZ32\]((ident, ident), 2))
+    println("3 " || both[\ZZ32\]((ret, ret), Holder[\ZZ32\](4)))
+  end
+end

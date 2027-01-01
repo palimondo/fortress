@@ -1,0 +1,35 @@
+(* A functional method that a type has by a conditional extends entry, or by an entry at other arguments, as a value. *)
+component FvCond
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Up[\T extends Shows\]
+  upm(self, t: T): String = "up " || t.show()
+end
+object Cx[\T\](t: T) extends { Up[\T\] where { T extends Shows } } end
+trait Lst[\T\]
+  lst(self): String = typecase self of
+      Lst[\Word\] => "Word"
+      Lst[\Lst[\Word\]\] => "Lst Word"
+      else => "other"
+    end
+end
+object Nest[\T\](t: T) extends Lst[\Lst[\T\]\] end
+inner[\T extends Shows\](c: Cx[\T\], t: T): String = do f: (Cx[\T\], T) -> String = upm; f(c, t) end
+
+run(): () = do
+    f: (Cx[\Word\], Word) -> String = upm
+    println("1 " || f(Cx[\Word\](Word), Word))
+    println("2 " || inner[\Word\](Cx[\Word\](Word), Word))
+    g: Nest[\Word\] -> String = lst
+    println("3 " || g(Nest[\Word\](Word)))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,30 @@
+(* The Return Type Rule at the numbers of values where a varargs declaration meets another: each pair has to be refused where the more specific one's result does not fit, and accepted where it does. *)
+component RpReturn
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Word end
+ok1(xs: Shape...): Shape = Ring
+ok1(a: Ring, b: Ring): Ring = Ring
+ok2[\T\](xs: T...): Any = Ring
+ok2(a: Ring, b: Ring): Word = Word
+ok3(x: Any, ys: Shape...): Any = Ring
+ok3[\T extends Shape\](x: T, y: T): T = y
+bad1(xs: Shape...): Shape = Ring
+bad1(a: Ring, b: Ring): Word = Word
+bad2(a: Any, xs: Shape...): Shape = Ring
+bad2(a: Ring): Word = Word
+bad3[\T\](xs: T...): T = fail("")
+bad3(a: Ring, b: Ring, c: Ring): Word = Word
+object C
+  bad4(xs: Shape...): Shape = Ring
+  bad4(a: Ring, b: Ring): Word = Word
+  bad5[\T extends Shape\](self, a: T, xs: T...): T = a
+  bad5(self, a: Ring, b: Ring): Word = Word
+end
+trait Up bad6(xs: Shape...): Shape = Ring end
+object Down extends Up bad6(a: Ring): Word = Word end
+run(): () = println("DONE")
+
+end

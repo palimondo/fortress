@@ -1,0 +1,41 @@
+(* Generic declarations under an assumption with two static parameters, a repeated one, a nested one, a size and an operator; the results as numbers, booleans and objects; within generic objects and with a tuple assumed. *)
+component AsMore
+export Executable
+
+trait Shown excludes { Number, String } end
+object Word extends Shown end
+object Box[\T\](v: T) end
+object Pair[\A, B\](a: A, b: B) end
+object Vec[\nat n\]() end
+f(a: Any, b: Any): ZZ32 = 0
+f[\A, B\](a: Pair[\A, B\], b: Any): ZZ32 = 1
+f[\A\](a: Pair[\A, A\], b: Any): ZZ32 = 2
+f[\A\](a: Pair[\A, A\], b: Box[\A\]): ZZ32 = 3
+f[\A, B\](a: Pair[\A, B\], b: Box[\A\]): ZZ32 = 4
+g(a: Any, b: Any): Boolean = false
+g[\A\](a: Box[\Box[\A\]\], b: Any): Boolean = true
+h(a: Any): Any = "any"
+h(a: Shown): Shown = Word
+h[\nat n\](a: Vec[\n\]): ZZ32 = n
+h(a: Vec[\3\]): ZZ32 = 33
+object In[\T, S\](x: T, y: S)
+  one(b: Any): ZZ32 = f(x asif T, b)
+  three(): ZZ32 = f(x asif T, y asif S)
+  four(): Boolean = g(x asif T, 1)
+  five(): Any = h(x asif T)
+end
+showAll[\T, S\](i: In[\T, S\], b: Any): String = i.one(b) || " " || i.three() || " " || i.four() || " " || i.five()
+
+run(): () = do
+    w = Word
+    pw = Pair[\Word, Word\](w, w)
+    println("1 " || showAll[\Pair[\Word, Word\], Box[\Word\]\](In[\Pair[\Word, Word\], Box[\Word\]\](pw, Box[\Word\](w)), 1))
+    println("2 " || showAll[\Pair[\Word, ZZ32\], Box[\Word\]\](In[\Pair[\Word, ZZ32\], Box[\Word\]\](Pair[\Word, ZZ32\](w, 1), Box[\Word\](w)), Box[\Word\](w)))
+    println("3 " || showAll[\Any, Box[\Word\]\](In[\Any, Box[\Word\]\](pw, Box[\Word\](w)), 1))
+    println("4 " || showAll[\Pair[\Word, Word\], Any\](In[\Pair[\Word, Word\], Any\](pw, Box[\Word\](w)), Box[\Word\](w)))
+    println("5 " || showAll[\Box[\Box[\ZZ32\]\], Any\](In[\Box[\Box[\ZZ32\]\], Any\](Box[\Box[\ZZ32\]\](Box[\ZZ32\](1)), 1), 1))
+    println("6 " || showAll[\Vec[\3\], Any\](In[\Vec[\3\], Any\](Vec[\3\](), 1), 1) || ", " || showAll[\Vec[\4\], Any\](In[\Vec[\4\], Any\](Vec[\4\](), 1), 1))
+    println("DONE")
+  end
+
+end

@@ -1,0 +1,31 @@
+(* An abstract inherited member, and beside a wider override one of its own parameter types under a where clause: where the clause fails, the wider one runs. *)
+component CpTop3
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+object Sq end
+
+trait Base
+  abs(a: Sq): String
+  fabs(self, a: Sq): String
+  gets(a: Sq): String
+end
+object Bag[\V\](v: V) extends Base
+  override abs(a: Any): String = "any"
+  abs(a: Sq): String where { V extends Shape } = "cond"
+  override fabs(self, a: Any): String = "any"
+  fabs(self, a: Sq): String where { V extends Shape } = "cond"
+  override gets(a: Any): String = "any"
+  gets(a: Sq): String where { V extends Shape } = "cond"
+end
+base(b: Base, s: Sq): String = b.abs(s) || " " || fabs(b, s) || " " || b.gets(s)
+bag[\V\](b: Bag[\V\], s: Sq): String = b.abs(s) || " " || fabs(b, s) || " " || b.gets(s)
+
+run(): () = do
+    println("fails " || base(Bag[\Plain\](Plain), Sq) || " " || bag(Bag[\Plain\](Plain), Sq) || "; due any any any any any any")
+    println("holds " || base(Bag[\Ring\](Ring), Sq) || " " || bag(Bag[\Ring\](Ring), Sq) || "; due cond cond cond cond cond cond")
+  end
+
+end

@@ -1,0 +1,14 @@
+(* A dotted method with a where clause named as a value inside its type, where the clause is not stated. *)
+component FvDotted
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  told(n: ZZ32): String where { T extends Shows } = self.x.show()
+  own(): String = do f: ZZ32 -> String = told; f(1) end
+end
+run(): () = println(Holder[\Plain\](Plain).own())
+end

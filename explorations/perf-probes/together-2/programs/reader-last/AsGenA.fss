@@ -1,0 +1,19 @@
+(* Two generic declarations of which the bounds alone differ, beside a plain one, without a type assumption. *)
+component AsGenA
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Box[\T\](v: T) end
+who(a: Any): String = "any"
+who[\T\](a: Box[\T\]): String = "box"
+who[\T extends Shown\](a: Box[\T\]): String = "box shown"
+at0[\T\](x: T): String = who(x)
+
+run(): () = do
+    println("1 " || at0[\Box[\Word\]\](Box[\Word\](Word)) || ", " || at0[\Box[\ZZ32\]\](Box[\ZZ32\](1)) || ", " || at0[\Any\](Box[\Word\](Word)))
+
+    println("DONE")
+  end
+
+end

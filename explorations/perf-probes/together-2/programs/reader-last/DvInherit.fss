@@ -40,7 +40,7 @@ run(): () = do
     println("5 " || up(Low, (1, 2, 3)) || "; " || up(Low2, (1, 2, 3)))
     println("6 " || gg(Goo[\Any\], (1, s)) || "; " || gg(Goo[\Any\], 1))
     println("7 " || gg2(Goo[\Any\], 1, s) || "; " || gg2(Goo[\Any\], 1, 2))
-    println("8 " || gg2(Goo[\String\], s, s) || "; " || gg(Goo[\(ZZ32, String)\], (1, s)))
+    println("8 " || gg2(Goo[\String\], s, s))
     println("DONE")
   end
 

@@ -1,0 +1,20 @@
+(* A reference to a functional method whose where clause nothing around states, in code whose static parameter has the name of the type's: has to be refused, as it is with another name. *)
+component FvCaptureS
+export Executable
+
+trait Shows
+  show(): String
+end
+object Plain end
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+  ret(self): T = self.x
+end
+same[\S\](h: Holder[\S\]): String = do f: Holder[\S\] -> String = told; f(h) end
+
+run(): () = do
+    println("REACHED")
+    println(same[\Plain\](Holder[\Plain\](Plain)))
+  end
+
+end
