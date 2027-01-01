@@ -2197,11 +2197,15 @@ object STypesUtil {
    * passes its arguments as one tuple, which one parameter of o may hold. A functional method's
    * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
    * Calls"), so the types without self compare only where the parameters are as many: x: Any
-   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
+   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number,
+   * and a pair beside self is one value of it: m(self, x: Any, ys: String...) does not take the
+   * p: (Any, String) of m(self, p), though the types without self are the same.
    */
   private def takesAsMany(o: Functional, p: Functional): Boolean = {
     def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+    def oneTuple(f: Functional) = f.parameters.size == 2 && Signature.of(f).exists(_.atOneVararg.isInstanceOf[TupleType])
     if (!o.isInstanceOf[FunctionalMethod]) true
+    else if (o.parameters.size != p.parameters.size && (oneTuple(o) || oneTuple(p))) false
     else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
     else !varargs(p) && o.parameters.size == p.parameters.size
   }
