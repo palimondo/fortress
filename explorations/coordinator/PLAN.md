@@ -20,7 +20,7 @@ The order Pavol approved on 2026-09-26 (P-33). The evidence under it is the inve
 
 ## The way to the next batch
 
-Written by the coordinator at 00:59 UTC on 2027-01-01, at the curator's word of that hour: the critical path to the next batch, "what's needed now and what can be done beside the running batch" after the reset (slips of the dictation mended). The goal it is held to is his of 00:39 UTC: "get ready for launching the next batch from solidly improved grounds" (`83f5b8f4-6e93`). The choice of the steps is the coordinator's. Costs are tokens written, taken from a like job where one is named; 1M is about 0.28 points of his week. This section goes when the batch is launched.
+Written by the coordinator at 00:59 UTC on 2027-01-01, at the curator's word of that hour: the critical path to the next batch, "what's needed now and what can be done beside the running batch" after the reset (slips of the dictation mended). The goal it is held to is his of 00:39 UTC: "get ready for launching the next batch from solidly improved grounds" (`83f5b8f4-6e93`). At 01:08 UTC he set the order: "Let's focus on what's on critical path to launching next climb batch first", and then the "Systematic review" of the whole flow of information (`75e7710a-6bc7`). The choice of the steps is the coordinator's. Costs are tokens written, taken from a like job where one is named; 1M is about 0.28 points of his week. This section goes when the batch is launched.
 
 **On the path, in this order.** Each step says what it needs, who does it, what it costs, and what the batch would lose without it.
 
@@ -66,7 +66,7 @@ From step 2 to his go that is some 9M, between two and three points.
 
 **Beside the running batch, after the reset of 1 January, 10:00 UTC:**
 
-- The other arcs: the talk and its backup, the compaction's summary, the boot note, the held list and the review queue, POSITIONS, INDEX, the reports and reviews, and what goes to him. They only read and write.
+- The systematic review of the whole flow of information, by his list of texts and the coordinator's together, which he took up (`75e7710a-6bc7`): of each piece, how and why it came about, what it is for, how well it works, and how to improve it (`process-engineering/workbench/arcs/README.md`). Its means are the other arcs: the talk and its backup, the compaction's summary, the boot note, the held list and the review queue, POSITIONS, INDEX, the reports and reviews, and what goes to him. They only read and write.
 - The level of memory on top, his mid-term goal. It starts from `explorations/reviews/project-memory-2026-12-24/HISTORY.md` and the finished arcs.
 - Item 711 prepared for him, and after his answer the probe on what a written number becomes, for the batch after.
 - The benchmark system, designed with him, due since climb batch 42 closed.

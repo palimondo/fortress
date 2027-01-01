@@ -25,11 +25,18 @@ An episode ends with its days. The arcs are built on top of the episodes. An arc
 - **The mid-term goal:** "And probably another level of the memory hierarchy on top of everything that gets to level of compression seen in Claude.ai memory files. That's mid term goal."
 - **The short-term goal:** "get ready for launching the next batch from solidly improved grounds."
 
-**Open:** how an arc is made, and who checks it; and which of the texts below join his list. No arc is written yet.
+**What he said on the two steps, at 01:08 UTC on the same day** (`75e7710a-6bc7`), once he had heard what his list lacks (below):
+
+- **He takes the list up.** "Good list. Crucial part of mapping our information flow."
+- **First what the next batch needs:** "Let's focus on what's on critical path to launching next climb batch first." That path stands in `PLAN.md`, "The way to the next batch".
+- **Then the systematic review of the whole flow, by both lists:** "Then Systematic review of this list of yours as well as what I mentioned already on my list."
+- **Episodes and arcs are the means, and for each piece there are four questions:** how and why it came about, what it is for, how well it works, and how to improve it. "It seems complex and complicated, but I think that episodes and arcs will help [us] holistically understand how and why these pieces came about, what is their purpose and how well they work and how to improve them."
+
+**Open:** how an arc is made, and who checks it. No arc is written yet.
 
 ## What his list of the flow's texts lacks
 
-He asked "did I forget something?". The answer in this section and the next is the coordinator's, and not his until he takes it up. A clone made it on 1 January 2027 from the tree and the earlier studies, and did not query the index of `flow.py`. The most important come first.
+He asked "did I forget something?". A clone made this list on 1 January 2027 from the tree and the earlier studies, and did not query the index of `flow.py`. He heard it shortened, the first six points and most of the others by name, and took it up ("Good list", above): these texts join his own list for the systematic review. The notes on how each one leaks are the clone's. The most important come first.
 
 1. **The skills with their parts, and `CLAUDE.md`.** The skill writer writes them. The coordinator and the workers read them at the start. They leak on both sides: rules of his drop out when a skill is rewritten (13 rounds since August), and a prompt can override a skill.
 2. **The talk itself, with its backup and the workbench.** It is the only source of his words, and is read on demand. In the round of 26 to 31 December, 39 of 55 agents searched it, and 3 asked the annotations.
@@ -48,7 +55,7 @@ Hooks carry knowledge too, in the text that they inject. He names them as harnes
 
 ## Which earlier work holds part of the mapping
 
-Found by the same clone. Paths start at `explorations/coordinator/process-engineering/`, unless they begin with `explorations/`.
+Found by the same clone, and the ground from which the review starts. Paths start at `explorations/coordinator/process-engineering/`, unless they begin with `explorations/`.
 
 - **Origins and motives:** `record-origins-evidence.md` traces 23 homes of knowledge in the order in which they appeared, each with his message before it and how its use changed. It ends on 11 October.
 - **Every try at a memory, and why it fell short:** `explorations/reviews/project-memory-2026-12-24/HISTORY.md`, whose section 3 has nine causes that come back, and `QUESTIONS.md` beside it. It also serves the mid-term goal.
