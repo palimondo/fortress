@@ -1,0 +1,7 @@
+The report is at `/home/user/fortress/tmp/arcs/facts/final/report.md`. I committed nothing and changed no tracked file; I added one trial script beside the report, `evidence/names-gone.py`. The holes, in the order I'd plug them:
+1. **Rewritten instructions lose the curator's orders.** Before the new texts land, hold them against the orders, and have the launch check stop if a required passage is gone.
+2. **Rungs get hardly any facts.** The batch script should refuse a rung without a fact unless the planner gives a reason.
+3. **The code moves away from the facts.** On the probes' joined branch, 30 facts name something that is gone, and the probes corrected only 24. Run the script after each batch, and refuse line numbers in facts.
+4. **Nobody counts what comes in, grows or leaves.** The record's writer should have to return these numbers. The probes bring 3 new facts but touch 75 old ones, so counting refusals alone would mislead.
+5. **Price and follow-up.** Name the cost of the clarity workflow before the go (at most some 16M tokens), and sort the some 20 open `Remedy-test:` lines by when they are due.
+**Least sure:** whether more facts on the lists improve the work at all (of 40 faults, a missing fact would have prevented one or two), and whether a list of required passages catches a loss nobody foresaw. One correction to the arc: on 28 October the curator had already narrowed the order to consolidate before each batch (`c2511074-b44d`), so it was not simply lost.
