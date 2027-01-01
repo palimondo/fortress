@@ -3,5 +3,7 @@ export OneLibraryVarargsBetweenLib
 
 far(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
 near(a: Any, b: Any): String = "Any, Any"
-
+pair(p: (Any, String)): String = "(Any, String)"
+two(a: Any, b: String): String = "Any, String"
+pairAndRest(p: (Any, String), ys: Boolean...): String = "(Any, String), Boolean... " || |ys|
 end
