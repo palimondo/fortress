@@ -1103,6 +1103,7 @@
 "annotation layers over the conversation",
 "automatic annotation of new talk",
 "automatic update of the workbench",
+"comparing the two arcs and their methods",
 "context window and size of the small reader sessions",
 "converting old annotations after a change of form",
 "cost and token cap of the annotation",
@@ -1489,6 +1490,7 @@
 "work stealing and the JDK's ForkJoinPool"
 ],
 "What belongs in FACTS": [
+"arc on how the FACTS file is made and checked, and its cost",
 "chasing fact references for worker briefings",
 "clarity and register of the entry texts",
 "clarity workflow for facts and its place in the record landing",
