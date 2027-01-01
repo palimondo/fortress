@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Rewrite the report from the arc, plainly","toolUseId":"toolu_01UZjtXvwq1wBCxaVTFmqxhF","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-6"}
