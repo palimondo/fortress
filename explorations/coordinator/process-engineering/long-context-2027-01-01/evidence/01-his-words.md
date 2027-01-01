@@ -370,7 +370,7 @@ He has many names for it: the dumb zone (the dictation often writes "dump zone")
 > we should check documentation for the reasons they lowered the defaults. I guess my dumb zone accusations are vindicated?
 
 - Before: Newer versions of the app compact near 400K by themselves.
-- Answer: The count was started 35 seconds later (`b0bcfd81`).
+- Answer: The count was started 28 seconds later (`b0bcfd81`).
 
 **2026-12-25 16:11 UTC, 447K** (`97663946-e9f2`, Opus 5.6)
 
