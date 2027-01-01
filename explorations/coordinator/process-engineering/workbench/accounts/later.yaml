@@ -1877,16 +1877,7 @@
       The check for two indices still has its old form in the library, `if NOT
       (0 <= c0 < s0)` (Library/FortressLibrary.fss, `offset`), so the rewriting
       that was measured on 12 December is not built.
-12-13-jvm-benchmark-scatter:
-  2026-12-15:
-    what: >-
-      The curator put the benchmark suite off to a later batch, since it needs
-      probes and prototypes first.
-
-      Compact object headers were turned on for every Fortress JVM, so every
-      timing on record before that day ran without them; the baselines are to
-      be measured again with the suite's own batch.
-    from: 17921e32-956f.1 d3c2f095-0df7.1,2,3 f0a7affa-6c52.1,2
+12-13-timing-on-the-jvm:
   2026-12-20:
     what: >-
       The curator approved the principle that measuring is made robust by its
@@ -1922,14 +1913,6 @@
       note or the chat.
     from: 62357f96-8ba3.3 926786aa-443e.3
     commits: 3c2718950e e19fb7229a
-12-14-ten-process-rule:
-  2026-12-15:
-    what: >-
-      The coordinator put the strike of 14 December to the curator as a
-      standing principle: no timing rules for workers, and every method of
-      benchmarking goes to the curator first. What became of it was not
-      followed.
-    from: 2ae04f90-ae6e.16
 12-16-held-list-corrections:
   2026-12-19:
     what: >-

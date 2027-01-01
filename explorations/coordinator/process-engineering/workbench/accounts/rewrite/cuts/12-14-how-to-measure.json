@@ -1,0 +1,24 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-13-timing-on-the-jvm",
+   "topic": "how the speed of compiled Fortress is to be timed on the JVM: from the curator's wish on the evening of 13 December for a serious benchmark of the Mandelbrot programs with CC64, over the timings that were taken, the study of the curator's own work on Swift's benchmarks, the study of benchmarking on the JVM and the curator's questions on both, to what was agreed on a benchmark suite and on rules for timings",
+   "from": "2026-12-13",
+   "to": "2026-12-15",
+   "phases": [
+    87,
+    90,
+    91
+   ],
+   "files": [
+    "12-13-jvm-benchmark-scatter",
+    "12-14-ten-process-rule"
+   ],
+   "why": "On the morning of 14 December you sent a worker to your Swift benchmarks because of the jitter in the Mandelbrot timings, and its one report both explained that scatter and proposed the ten processes as the remedy; your questions on that answer started the study of the JVM, which repeated the ten, and one message of yours that afternoon closed both matters, with no benchmarking rules for workers and the suite left for later."
+  }
+ ],
+ "beside": [
+  "12-14-promises-in-the-chat tells of the checks of 14 December on what had been said in the chat and not recorded; the check of that evening also found the last three places to correct in the reports of 12-13-timing-on-the-jvm."
+ ]
+}

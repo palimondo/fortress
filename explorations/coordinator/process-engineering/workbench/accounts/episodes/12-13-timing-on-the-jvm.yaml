@@ -1,0 +1,169 @@
+episode: >-
+  Benchmark timings of compiled Fortress on the JVM (Mandelbrot with CC64)
+  scattered by 10 percent, from slow drift; a rule of ten processes was
+  refused, and the benchmark suite put off to a batch of its own
+when: 2026-12-13 to 2026-12-15
+matter: >-
+  The next batches were to take the numbers of compiled Fortress out of their
+  boxes, the Java objects that hold them. On 13 December the curator named the
+  measure of success: a number type that a program declares itself must run as
+  fast as the built-in ones. The example was CC64, the complex numbers of the
+  curator's Mandelbrot program, in one form only computed and in a second also
+  stored in arrays. Their speed with boxes had to be measured first.
+course: >-
+  A worker timed both forms on a small picture. The curator wanted a serious
+  benchmark, so large that the JIT, the JVM's compiler at run time, has time to
+  settle. There a sweep, which computes the picture once, took 57 ms with a
+  `while` loop, 33.8 with a tail recursion and 99.8 with arrays. But the
+  samples, sums of 16 sweeps, went on scattering by about 10 percent.
+
+  The next morning the curator sent a worker to the curator's own earlier work
+  on Swift's benchmark suite, to see what of it applies here. In the times
+  already printed the worker found few of the interruptions by other processes
+  that the coordinator had suspected. Instead, each sample resembles the one
+  before it. The speed drifts slowly, so many samples say little more than a
+  few. Besides, a whole run can lie at a level of its own. Since then every
+  sweep is a sample with a time stamp.
+
+  The curator did not recognise the Swift work in the coordinator's dense
+  summary, and saw that a benchmark suite was being designed on the side. It
+  should be done on purpose, by a method for the JVM that is understood,
+  written down and free of folklore. So a second study was to give each
+  practice with its mechanism and its evidence. The curator also asked whether
+  the garbage collector causes the drift, and wanted the factors isolated.
+
+  The study changed one factor at a time. The drift stayed with the collector's
+  pauses subtracted, and with collections six times rarer. Late compilations
+  did not explain it either. That leaves the host machine.
+
+  In the afternoon the curator met the words "ten-process protocol", ten JVM
+  processes for each timing, and refused such a fixed count as folklore. The
+  coordinator had ascribed it to the curator's Swift work. The first study had
+  taken it from the message of a commit, without looking at the change, and had
+  marked it as a proposal. The coordinator had announced it as the rule, and
+  the second study had taken a ten in a paper for a confirmation.
+
+  A new worker was told: "Read the code, not prose". The commit concerns a
+  script that measures again, in rounds of some milliseconds, only the
+  benchmarks that seem to have changed. It raised from 5 to 10 the rounds
+  without progress after which the script stops and reports the change. It set
+  no minimum for a timing.
+
+  The coordinator then wanted to pool the samples of all processes for a
+  significance test. The worker first tried this on the curator's old raw data.
+  Between two measurements of the same program the test reported a change,
+  because whole processes differ in level.
+
+  The curator had the coordinator read the Swift write-up itself, and set the
+  principle: robust measurement comes from design, also on a busy machine, and
+  neither from a silent machine nor from a long run. A benchmark that
+  misbehaves is examined, and not left out as unstable.
+
+  The curator then struck the timing rules that the coordinator still meant to
+  put into the workers' skill. That evening a check of the files found two more
+  fixed counts in a report that the coordinator had called clean. On 15
+  December the curator put the suite off to a batch of its own, since it needs
+  probes and prototypes.
+faults: >-
+  The loop and the tail recursion ran in one JVM process. For the second, the
+  JIT recompiled library code to fit both. So the 33.8 ms hold only after the
+  loop, and each form needs its own process.
+
+  Skipping a fixed number of sweeps does not prove that warm-up is over. The
+  log of compilations shows when the measured code is no longer compiled.
+
+  The p10, the time below which the fastest tenth of the sweeps lies, hides the
+  collector. With arrays, 40 percent of the sweeps held a pause of 10 ms, which
+  the p10 leaves out.
+
+  One process for each version is too little. The p10 of the same program with
+  arrays went from 68.5 to 95.2 ms over eight processes.
+method: >-
+  1. Before counting samples, compute the correlation of neighbours, with
+  `explorations/perf-probes/bench-stats.py`.
+
+  2. Put the collector's log on the clock of the samples, with
+  `-Xlog:gc,safepoint:file=F:tn,tags`. Then each pause falls into a known
+  sweep. `-Xlog:jit+compilation=debug:file=F:tn,tags` does the same for
+  compilations.
+
+  3. Count the bytes that a sweep allocates too. They are constant within a
+  process, but differed by 16 percent between processes, so several are needed.
+
+  4. Keep the normal collector for reported numbers, since its time is part of
+  what boxes cost.
+
+  5. Try a statistic first on two measurements of the same program.
+
+  6. Know in which cache the data lie. An array without boxes is smaller and
+  can move to a faster one, and then the benchmark measures something else.
+outcome: >-
+  The suite will hold fast micro-benchmarks. How time grows with the size of
+  the input is a separate design for later. Workers get no timing rules, and
+  the coordinator presents each method to the curator before it is used. Until
+  the suite stands, by the coordinator's reading, rungs are proved by their
+  tests and their gain is measured later.
+
+  On 15 December the curator had compact object headers turned on for all of
+  Fortress, a switch of the JVM that makes objects smaller. In a probe it had
+  brought the median p10 with arrays from 92.3 to 73.0 ms, though single
+  processes overlapped. Earlier timings do not compare with later ones, and the
+  baseline has to be taken anew.
+
+  The corrected reports hold a recipe that the curator has not reviewed.
+  Processes of both versions run in turn, and the process is the unit of the
+  test. Their number is a result: they are added until the difference is clear
+  or a budget is used up.
+open: >-
+  The cause of the drift. A fixed loop timed on another CPU would show whether
+  the host slows down. It waits for the curator's word.
+
+  Which test decides that a program became faster, and how long a sample is.
+  The coordinator had called samples below a millisecond impossible on a JVM.
+  At the curator's objection it found that, after warm-up, a slice of the
+  picture can be timed by itself. This was not tried.
+from:
+  matter: f89d81ef-3334.2,3,6 7e119c77-263b.2,3
+  course: >-
+    28268db7-136c.1 7451136b-06a0.1,2 a13cbd06-9ec0.3,4,5 ae70d420-6ee4.1,2,3
+    709469c2-5cd7.1,2 0c1d0a36-90f7.1,2 bf3ed2a6-8ff8.2,3,6 6518bc6f-dd0f.3
+    9b74718e-65cb.1,2 9d69a5fe-f4f9.1,3 bd087368-f90c.1,2,3,4,5,6,7,8
+    3466bc3d-6cb5.1 5e12c5f6-6ce1.2,3,5,6 7b3e6c6a-fb68.2,4,5
+    adc5128a-3dc8.1,2,3,4 fc9f0fe4-61fa.1,2 a5869751-2806.4,9 c5ad4c07-b343.1,8
+    3639108e-d198.2,3,4 c40573e4-333e.1 79d2334b-85ab.1,2 c67e9844-c87d.1
+    5c654a6c-e743.2 e8212de1-8b2c.3,4 9e2691de-f30f.1 8ea47a5f-74ec.4,5,6
+    6fdeb613-3222 b3e48527-7218.2,3,4 4b0ddd17-cc91.3,4 a138eedd-f0cb.1,2,11
+    ec90392a-74dc.2,3,4 0391f316-a444.2 4b095066-0c87.1,2 931591cf-ee20.1,2
+    49bb23ea-1433.4 0bea7550-2e5c.1 39390279-1f91.1 a43caa44-0f98.3
+    37f357f7-7408.1,2 596eb3cc-b344.1 75853145-9c69.6 17921e32-956f.1
+  faults: 3639108e-d198.4 08928430-91ad.2
+  method: >-
+    bf3ed2a6-8ff8.3,7 7b3e6c6a-fb68.4 3639108e-d198.2,5 4b0ddd17-cc91.4
+    fc9f0fe4-61fa.2
+  outcome: >-
+    08928430-91ad.2 024c72bb-c8dd.6,7 1e4549f6-19ea.1 d3c2f095-0df7.1,3
+    f0a7affa-6c52.1,2 adc5128a-3dc8.2,4 37f357f7-7408.1,3,4 e0266fe9-a0f1.1,2,3
+    62866450-a70e.5 6b83b0b6-dc0e.2 49bb23ea-1433.7 931591cf-ee20.2
+    39390279-1f91.1
+  open: 3639108e-d198.3 39390279-1f91.2 4401e39d-d924.1 6a2a0f9b-ee0b.1,2
+commits: >-
+  a76ca10937 the baseline, 6c7b36080f the study of the Swift work, 5b4cb2e5a6 a
+  line per sweep and the script, 998a53fbf1 the study of the JVM, dec2285621
+  its facts and the limit of 10 to 15 percent out, 5c2f72c153 each form in its
+  own JVM, 6aa90cefb4 9f6a27054f the first report corrected, 54131dcdee the
+  second corrected, 111fbe3d3f the rest, 60e556b090 the rules struck,
+  79796c0318 the suite put off, fd49387e8b compact object headers on
+workers: >-
+  a61e9a1b3fe1811e2 the programs, the baseline and the script,
+  a972cb2a3ad67ee00 the study of the Swift work, a609bbeac59139a80 the study of
+  the JVM with its seven runs, a4b49c7f0c3262f38 its facts into FACTS,
+  a946bd38fb2798381 the reading of Swift's code and the test on raw data,
+  a2ed4334b7896d464 the second report corrected, a22daaebfdc05c67b the check in
+  the evening, ac6a6895dccc09688 its findings mended, ad3272f2bf2d60170 compact
+  object headers
+docs: >-
+  cc64-stress/REPORT.md, reviews/swift-benchmarking-method-2026-12-14.md,
+  reviews/jvm-benchmarking-method-2026-12-14.md, perf-probes/bench-stats.py,
+  perf-probes/valhalla-ea/REPORT.md
+phases: 87, 90, 91
+kind: measuring, Fortress itself, rule from one case, claim without a look
