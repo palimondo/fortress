@@ -1,0 +1,46 @@
+(* A type assumption beside a declaration with a varargs parameter: the assumed type is the value's type, at the run too. *)
+component AsifVarargs
+export Executable
+
+f(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+f(a: Any, b: Any): String = "Any, Any"
+g(xs: Any...): String = "Any... " || |xs|
+g(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+h(x: Any, ys: Any...): String = "Any, Any... " || |ys|
+h(a: String, b: Any): String = "String, Any"
+k(a: Any, b: Any): String = "Any, Any"
+k(a: String, b: Any): String = "String, Any"
+k(a: Any, b: (Any, ZZ32)): String = "Any, (Any, ZZ32)"
+k(a: String, b: (Any, ZZ32)): String = "String, (Any, ZZ32)"
+alone(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+trait T
+  m(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+  m(a: Any, b: Any): String = "Any, Any"
+end
+object O extends T end
+within[\A\](a: A, p: Any): String = k(a asif A, p)
+withinAny[\A\](a: A, p: Any): String = k(a asif Any, p)
+
+run(): () = do
+    p: Any = (3, 4)
+    q: Any = (3, "b")
+    s: String = "s"
+    println("alone " || alone(p asif Any))
+    println("f " || f(p asif Any))
+    println("f " || f(q asif Any))
+    println("g " || g(p asif Any))
+    println("h " || h(q asif Any))
+    println("h " || h(s asif Any, q))
+    println("h " || h(s, q asif Any))
+    println("f2 " || f(s asif Any, p))
+    println("f2 " || f(p asif Any, s))
+    println("k " || k(s asif Any, p))
+    println("k " || k(s, p asif Any))
+    println("k " || k(s asif String, p))
+    println("within " || within(s, p))
+    println("within " || withinAny(s, p))
+    println("within " || within[\Any\](s, q))
+    println("m " || (O asif T).m(p))
+    println("m " || (O asif T).m(q))
+  end
+end

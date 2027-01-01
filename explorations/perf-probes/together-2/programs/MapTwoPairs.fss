@@ -1,0 +1,11 @@
+(* A map expression of one pair whose key and value are pairs: |xs| is 1 for one value of (K, V), and both paths give 2 (Specification/basic/expressions/aggregate.tex; basic/overloading.tex, "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component MapTwoPairs
+export Executable
+opr {|->[\K, V\] xs: (K, V)... }: ZZ32 = |xs|
+run(): () = do
+  a: (String, ZZ32) = ("a", 1)
+  b: (String, ZZ32) = ("b", 2)
+  println({ a |-> b })
+  println({ "k" |-> b })
+end
+end

@@ -1,0 +1,19 @@
+(* An assumed argument beside one held at Object, of a varargs declaration that takes the two one by one or as one tuple. *)
+component AsifWhole
+export Executable
+after(x: Any, ys: ZZ32...): String = "Any, ZZ32... " || |ys|
+after(a: Any, b: String): String = "Any, String"
+after(a: String, b: String): String = "String, String"
+run(): () = do
+    s: String = "s"
+    o: Object = "t"
+    n: Object = 3
+    b: Object = true
+    println(after(s asif Any, o))
+    println(after(s, o))
+    println(after(s, o asif Object))
+    println(after(s asif Any, n))
+    println(after(s asif Any, b))
+    println(after(s asif Any, 4))
+  end
+end

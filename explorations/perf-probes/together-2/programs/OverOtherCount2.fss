@@ -1,0 +1,16 @@
+(* A generic method that another with fewer static parameters replaces, called through the trait. Compiled, 'NoClassDefFoundError'; the base alike. *)
+component OverOtherCount2
+export Executable
+trait A
+  m[\U extends ZZ32, W\](u: U, w: W): ZZ32 = 1
+end
+object C extends A
+  override m[\V\](u: V, w: Any): ZZ32 = 3
+end
+run(): () = do
+  println("m " C.m(1, "a"))
+  y: A = C
+  println("y " y.m(1, "a"))
+  println("PASS")
+end
+end

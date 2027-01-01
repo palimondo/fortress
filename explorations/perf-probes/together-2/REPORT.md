@@ -1,4 +1,4 @@
-<!-- How the probe branches takes, members and dispatch are put together on probe/together-2, 31 December 2026: each conflict, how it was solved and why, what Git does not see, what was run, and what was found, so that a batch that lands them as rungs can do the same. By an Opus worker. -->
+<!-- How the probe branches takes, members and dispatch are put together on probe/together-2, 31 December 2026 and 1 January 2027: each conflict, how it was solved and why, what Git does not see, what was run, and what was found, so that a batch that lands them as rungs can do the same. By an Opus worker. -->
 
 # The probes `takes`, `members` and `dispatch` on one branch
 
@@ -10,7 +10,36 @@
 
 The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2952e78c6f`. `probe/members` had merged the first rung of `takes` already (`c99bc08940`), so much was joined there. Then the repairs of the two readers came in, by a merge of each branch (`151a472c96`, `68c7e7d1f7`).
 
-## How a batch takes it
+## In which order it lands
+
+**Taken whole, this branch needs no order.** For a batch that takes it in rungs, this is the order, by the three reports ("How a rung takes it") and by what I met here. It is also the order in which the branches came in, and I built and ran after each of the steps 1 to 4. But the repairs that came later belong to earlier steps, and with them no step was built but the whole. So the gate of such a batch is the first run of each step as it stands in this table.
+
+| step | what | what goes with it from here |
+|---|---|---|
+| 1 | **`takes`,** its rungs in the order of its report. Needs nothing | nothing. The two commits on a functional method as a value, here `5781310914` and `7c03e6639c`, stand there as `309488797e` and `15556a66e1` |
+| 2 | **`members`, the first two rungs,** up to `12e7179e89`. By itself it needs nothing | the three conflicts of `07a473a50c`, `1c0bca72ef` with its test in `0c975024fd`, and `b7dea03c64` with `0e8db79d6e` for the object expressions |
+| 3 | **`dispatch`,** its rungs in the order of its report | the conflicts of `db67089802`, and the promotions of `f0392f159f`. With its third rung `3afdeff9a0`, which stands there as `83a737fd13` |
+| 4 | **the last commit,** a varargs declaration at each of its expansions. It is written on the steps before it | `c569b53bfb`, `093f4a2720`; `016a481c43`, `db31aa5669`; `8493097898`; `ca9a7ca9a0`, `26b3192a7e`; `97585c4fac`, `d8745c59a7`; `1af3c7fa48`. All of these in one rung: each repairs one before it |
+| 5 | **`members`' third rung,** a member's own `where` clause, with its reader's commits, up to `d442eb38e3`. Needs steps 2, 3 and 4 | the conflicts of `d83a00d355` and `fcc32bcaa5`; `9a3ad1e352`, `8b549f6073`, `8525138d31`; `137e9fd50d`, `da5ad14ad1`; the type assumption, `7432011232`, `0f888abb36`; `6255c4652c`, `417dc979cb`. In one rung too |
+| any | a call at a pair of an overloaded name, a fault older than the probes | `50f252b36f`, `308b5c1e3b` |
+
+**`members`' third rung is no rung before `dispatch`.** The checker then accepts programs that it refused before, and the code generator without the other steps runs some of them wrong, without a word, where `main` refuses them (`../members/READER-WHERE.md`, its verdict). It needs the arms of `dispatch`, which test a condition, and from here the class plan that keeps the inherited member (`8b549f6073`) and compares two members where the clauses of both hold (`da5ad14ad1`).
+
+**R-1048 lands only with `26b3192a7e`.** `37d1ebb46c` of `takes` refuses its pairs again, and the last commit turns that back. Without the reader's `26b3192a7e` the checker then lets two kinds of pairs through that break the Return Type Rule (`READER.md`, 1 and 2). So the two are never in two batches.
+
+**`3afdeff9a0` belongs to `dispatch`'s third rung,** since `RTHelpers.tuple` is wrong there alone: `put[\T\](p: (T, String))` beside `put(xs: Any...)` dies on that branch, by its report.
+
+**What whoever lands second leaves out.** I compared the test files and the rows that each branch changes:
+
+| of | the second leaves out |
+|---|---|
+| `takes` and `members` | R-1825: the row, the test `ConditionBetweenOneArgument` and the code, with `tests/XXXMutualConstraintsOverloadWalk`. They are the same two commits on both |
+| `takes` and `dispatch` | R-1764: the row and the test `OneLibraryVarargsGenericMethod`. Of the code, `dispatch`'s stands, but for the stub of a generic functional method, where `58b87ac592` of `takes` stands |
+| `members` and `dispatch` | R-1486: the row, and the tests `OprParamTwoObjectsOneInstance` and `OprParamThroughSubtrait`. In `OperatorParameterMethods` the cases of both stand |
+
+**If `dispatch` lands before `takes`,** the promotion of `GenericDottedBesidePairCompiled` goes with `takes`, and so do the conflicts in `Functionals` and `SExprUtil` that `takes`' report names. If `dispatch` lands before `members`, the conflict in `ClassPlan.Member` goes with `members`. I did not build either.
+
+## The commits here
 
 | commit | what |
 |---|---|
@@ -20,7 +49,6 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `0c975024fd` | the test of the first join, and an expected failure that is promoted |
 | `151a472c96` | `probe/takes` again, `705681368d`: its reader's repairs, and R-1048 refused again. Three conflicts, each where the join stands already |
 | `68c7e7d1f7` | `probe/members` again, `08aa324956`: the repairs of the reader of the object expressions. No conflict |
-
 | `db67089802` | `probe/dispatch`, `1faa72284a`: its three groups. The conflicts are below |
 | `1c02277200`, `f0392f159f` | `probe/dispatch` again, `776f8cce1c`, and two expected failures that pass where the three stand together |
 | `79defb6310` | `probe/dispatch` again, `65f6155f7f`. No conflict |
@@ -37,8 +65,15 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `137e9fd50d`, `da5ad14ad1` | the class plan compares two members where the clauses of both hold: test, then the patch of that reader |
 | `2c6c8bfa33` | the repairs of this branch's own reader, `387ae48ba0` (`READER.md`). No conflict |
 | `5781310914`, `7c03e6639c` | a functional method of a generic type as a value: tests, then code |
+| `4507eb27a2` | this report as it stood then |
+| `7b2dfe3f8b` | `probe/takes` again, `6fd3d8e422`: its report alone |
+| `097a478fa5` | `probe/dispatch` again, `102a79894f`: its last repairs. One conflict, below |
+| `97585c4fac`, `d8745c59a7` | each of the two ways of a varargs declaration has a place of its own in a dispatch method: tests, then code |
+| `d301bf167c` | `probe/together-2-asif`, `912d36f057`: a type assumption is decided where the code runs. One conflict, below |
+| `fb1be3762c` | `probe/dispatch` again, `d52f9e83cc`: texts alone |
+| `6255c4652c`, `417dc979cb` | a type assumption beside a varargs declaration: tests, then code |
 
-The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show. In a batch, the rung that lands second takes both commits.
+The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show.
 
 ## The conflicts of `takes` and `members`
 
@@ -108,6 +143,10 @@ The conflicts of `db67089802`:
 
 **The conflicts of `fcc32bcaa5`,** as the account of `members`' reader says: in `Signature` both sides had `withAsked`, and one stays. `CoercionOracle` has the imports of both. `OverloadingChecker.boundedStaticParameters` gives a trait's parameters the bounds that the clause asks of them, as in `members`, and has the variables of the clause after a declaration's own, as in `takes`.
 
+**The conflict of `097a478fa5`,** `OverloadSet.ArmCalls.arms`: `dispatch` adds an arm to the list through `add`, which puts the two declarations without an order between them side by side. The arm for the whole tuple goes through it too.
+
+**The conflict of `d301bf167c`,** the constructor of `OverloadSet.ArmCalls`: whether the method keeps a list of its values is asked of its turns, as here, and the first free local lies behind the descriptors of the assumed types, as on the asif branch. What Git does not see there is below, "A type assumption beside a varargs declaration".
+
 ## The last commit
 
 `takes`' report names its parts. `c569b53bfb` has the tests, `093f4a2720` the code.
@@ -119,6 +158,13 @@ The conflicts of `db67089802`:
 - **The choice stands in the tree.** The argument of such a call is a tuple expression whose only element is the one tuple (`STypesUtil.asOneArgument`). The code generator hands over the elements of a tuple expression, so it chooses nothing itself. I took this rather than a new field of the call: the tree's text form, its fingerprints and every phase between stay as they are, and `TreeCheck` holds the call against that expansion. Its cost: a phase that would drop a tuple expression around a single element would lose the choice. None does.
 - Two expansions that no order tells apart make the call ambiguous, `f(x: (Any, String), ys: Any...)` with two values (`XXXOneLibraryVarargsExpansionsTie`).
 - **The overloading rules hold for that expansion too** (`OverloadingChecker`, `Declared.ofOneTuple`; `XXXOneLibraryVarargsOneTupleRules`). This was not among the parts. Without it the checker would accept what then goes wrong: with `f(x: Any, ys: ZZ32...): ZZ32` beside `f(a: String, b: String): String`, a call with two `Object`s is a `ZZ32` for the checker, and the dispatch would run the second. The generic function of one parameter beside a varargs one, which `takes`' `record.md` drafts as a row, `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32`, is of the same kind, and `db31aa5669` refuses it as well. The check needed one repair (`8493097898`): a varargs method that is the lower by its receiver, and has the inherited method's parameters at that number, leaves no call to the pair (`OneLibraryVarargsBelowInheritedPair`).
+
+**The two ways of a varargs declaration have two places in a dispatch method** (`97585c4fac`, `d8745c59a7`). Another declaration can stand between them. Of `f(x: Any, ys: ZZ32...)` and `f(a: Any, b: Any)`, the first takes two values one by one as `(Any, ZZ32)`, which is the more specific, and as one tuple as `Any`, which is the less specific.
+
+- The last commit tried both ways at the place of the first. So for a pair `(3, "b")` held at `Any` the varargs declaration ran, where the base and walk run the pair. No test showed it. It was a regression of mine, and it came out only when `dispatch`'s last repairs were merged and its programs run again.
+- Now `ArmCalls` has a list of turns, each a declaration and one of its ways. `OverloadingOracle.beforeTogether` says where the second way stands. `before` orders two declarations by the values one by one, where that gives an order.
+- Whether a declaration can be left out of a method for another one is a different question: it must take less at every way. `OverloadingOracle.replaces` answers it, for the class plan and for the set of a call's declarations.
+- Tests: `OneLibraryVarargsTakesTuple`, `between…`, and `OneLibraryVarargsBetweenImported` across two components. `programs/MixedOrder.fss` gives walk's answer in every line. `OneValueAnotherTakes.fss` of `dispatch`, which that branch leaves wrong, gives walk's answers here.
 
 **2. A pair held at `Any` is two values beside a varargs declaration as well.** The dispatch method takes a lone value that can be a tuple apart before it asks its arms. With this R-1310 has no case left that I know.
 
@@ -141,7 +187,7 @@ The two can have the same name and descriptor in the class. The slot stays the r
 - **Of two overloads, one can be the more specific only where its clause holds,** `kind(a: V) where { V extends Shape }` over an inherited `kind(a: Shape)`. The plan compared them without the clause, so the first got no arm and the second ran, silently (the reader of `members`' third rung, finding 1). `da5ad14ad1` compares them where the clauses of both hold (`WhereBoundMemberOrderCompiled`, promoted).
 - `explorations/perf-probes/members/plan-versus-table.sh` compares the plan with the checker's table of the members that run. Where the plan has both members, it can print a difference, which is then this one.
 
-**A type assumption in generic code,** `(self asif Bag[\T\]).size()`, where nothing says whether the clause holds at `T`, ran the inherited member at every instance, silently. I found it here, and it is of `members`' third rung. It is refused now with a message (`members`, `70c4db8e7d`), until a test at the run stands in its place (`probe/together-2-asif`).
+**A type assumption in generic code,** `(self asif Bag[\T\]).size()`, where nothing says whether the clause holds at `T`, ran the inherited member at every instance, silently. I found it here, and it is of `members`' third rung. `70c4db8e7d` refused it with a message, and since `0f888abb36` the code tests the clause where it runs (`../members/ASIF.md`).
 
 **What a member with a clause shares with R-774:** a member that comes through an `extends` entry with a clause runs at each instance on both paths, as on the base. `object B[\T\](x: T) extends { Sized, Fancy where { T extends Shows } }`, where `Fancy extends Sized` declares `size` again, gives `fancy` at `B[\Plain\]`, and `sized` is right. That is one more program for that row, not a new one.
 
@@ -150,6 +196,13 @@ The two can have the same name and descriptor in the class. The slot stays the r
 `f: Holder[\Word\] -> String = told`, for `told(self): String where { T extends Shows }` in `object Holder[\T\](x: T)`, ran on the base, and `takes` refused it: a valid program lost. The base took the parameter of a clause for the method's own, and so found its argument from the arrow type. `takes` leaves it a parameter of the type, and for those the checker never looked there.
 
 So the base had the wider gap: it refuses a functional method of a generic type as a value that has no clause, with a bound in the type's header and without one. Walk runs all of them. `7c03e6639c` ends both: `instantiatedReference` infers the type's arguments too, and the argument retry checks such a reference again. A size condition is asked at them (`unmetAtReference`), since no call fixes them any more. Tests: `FunctionalMethodAsValueCompiled`, `XXXFunctionalMethodAsValueRefused`. I searched the ledger for "as a value" and found no row of it.
+
+## A type assumption beside a varargs declaration
+
+What no conflict showed when the asif branch came in.
+
+- `f(p asif Any)`, for a pair `p`, is one value, also where a declaration that takes two values stands beside the varargs one. An assumed argument beside a pair held at `Any` chooses right too. `OneLibraryVarargsAsIf` has thirteen cases, and walk gives the same answers.
+- **A dotted call at an assumed receiver was wrong, without a word:** `(O asif Takes).takes(p)`, for `takes(x: Any, ys: ZZ32...)` beside `takes(a: Any, b: Any)` and a pair held at `Any`. `CodeGen.AssumedMethod.isBelow` ordered the two by their types alone, so the varargs one ran. It asks `OverloadingOracle.replaces` now. Then the call is refused with the message that stands there for a declaration that takes its arguments together, `XXXOneLibraryAsIfVarargsMethod`. Walk runs it. It is one more program for the second draft row of `ASIF.md`.
 
 ## The unit tests
 
@@ -179,10 +232,72 @@ On `0c975024fd`; its code is that of `0e8db79d6e`.
 - **After the two merges of the readers' repairs,** on `68c7e7d1f7`: both libraries compile, with the same five class files that differ. 173 test files of `compiler_tests/`, 29 of `one_library_tests/` and 35 programs of `tests/` under walk, those that the merges changed and the nearest. All are as expected but three, which are red on `probe/members` too: `XXXCondExtendRefuseChecker`, `XXXWhereClauseMemberImplementsAbstract` and `OneLibraryRunListOfPairsEquality`. `5da53d7511` brings them alone, before the code of their rule (the condition that a member states itself).
 - **Not run:** the other compiled tests, the other programs of `tests/`, `library_tests/`, `parser_tests/`, `other_compiler_tests/`, and nothing for time.
 
+**On `3ac6eaf003`,** after the repairs of `dispatch`'s reader:
+
+- `compiler_tests/`, the whole folder, 1019 files and 1358 runs, and `one_library_tests/`, 146 files and 303 runs: all as expected.
+- 423 programs of `tests/` under walk, every `XXX` and those that a branch touched: all as expected.
+- 116 programs of `tests/` compiled against the one library: 101 pass. Of the 15 others 12 stop with the message that the base gives. `IntMapTest` and `IntMapUplusManyEntry` I did not run on the base. They stop with the message of `IntMapSymdiffManyEntry`, which the base gives too. The fifteenth is `DottedVarargsMethodChoiceWalk`, which runs since.
+- The 130 programs of the compiled folders that a branch changed, under walk, against the base: 16 differ, each for a reason that a report names. Six pass now that did not. `CoercionWhereBoundCondition` (P-59), `MethodConditionInDispatch` and `WhereBoundMethodOverloadCompiled` (R-1313) run further or say more. Four `XXX` are refused as their tests ask. Three name the two declarations of a message in the other order, or choose by R-1505.
+
+**On `db31aa5669`:** both libraries against the base: two jars of the prelude and nine of the one library differ, for the reasons that `dispatch` and `members` give.
+
+**On `7c03e6639c`:** 525 runs of `compiler_tests/`, 147 of `one_library_tests/`, all as expected.
+
+**On `417dc979cb`,** the last code:
+
+- Both libraries stand. Against `probe/dispatch` six classes of the one library differ, those that `members` explains, and none of the prelude.
+- 848 tests of `compiler_tests/`, those with a varargs parameter, an arrow, `asif`, an overloading, a dispatch, a `where` clause, a condition, a value, an override, a member or a method in their name: as expected. One failed, my own new one, since the prelude has no varargs. It is in `one_library_tests/` now and passes.
+- The whole of `one_library_tests/`, 998 tests: as expected.
+- Ten unit test classes: `StaticChoice`, `RunTimeAlone`, `Signature`, `DeclarationChoice`, `TreeCheck`, `Overloading`, `ArmInLine`, `Entry`, `KeptChoice`, `STypesUtil`.
+
+## What the record takes over
+
+Each probe has a `record.md`. This is what they say otherwise now, where the three stand together, and what the last commit brings. A row without a place ends with step 4.
+
+**Rows that end:** 1507 (`dispatch`), 1510, 1581, 1310 (`dispatch`), 1048, 1827; of 1723 and 1331 the compiled half; 1538 with `members`' third rung, and 1216 and a part of 818 with the type assumption.
+
+| row | test |
+|---|---|
+| R-1510, R-1581 | `one_library_tests/OneLibraryVarargsExpansionOrder` |
+| R-1723, R-1331, compiled | `one_library_tests/OneLibraryVarargsTakesTuple`. Walk's half of 1723 stays, `tests/XXXVarargsExpansionTakesPair` |
+| R-1048 | `GenericBesideTwoObjectsWithin`, `GenericBesidePairAtWiderPair`, `OverloadReturnTupleDomain`, all three were `XXX…` |
+| R-1827 | `VariableBelowVariableAtArrow`, was `XXX…` |
+
+**Drafts that are not to be opened** where all three land:
+
+| draft | why |
+|---|---|
+| `takes`, `XXXGenericDottedBesidePairCompiled` | passes since `dispatch`, promoted |
+| `takes`, a dotted method that only its `where` clause bounds | ends with `dispatch`'s second rung, `WhereDottedRunTime` |
+| `takes`, `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32` | refused since `db31aa5669`. Walk still loads it, so the row opens for walk alone |
+| `takes`, the valid pair that R-1544 costs | accepted, `DottedReturnsItsOwnTuple` |
+| `takes`, a generic functional method and the one that it overrides, whose owners have other numbers of static parameters | `f8247e02cd` of `members` mends it, and its `record.md` has the row, as fixed |
+| `members`, `XXXFunctionalMethodWhereStaticArgument` | passes, promoted |
+| `members`, `XXXWhereBoundMemberOrderCompiled` | passes since `da5ad14ad1` |
+| `members`, the two on a clause that the scope leaves open | end with the type assumption (`ASIF.md`) |
+| `dispatch`, `XXXFunctionalMethodTypeConditionCompiled` | passes, promoted |
+
+**Facts whose text changes with the last commit,** beside what the three files say:
+
+- **F-75:** the sentence "At a tuple of object types the rule still compares the instances that cannot meet" goes, with its example, and so does what pins R-1048's. **F-174:** the checker's refusal of R-1048 goes from the sets that each path fails.
+- **F-483:** "Beside a type parameter's type the rule reads the pair as written" goes: it reads it as it is grouped.
+- **F-564:** "The compiled checker does not let them reach it (R-1510)" goes.
+- **F-640:** the limit R-1827 goes. Where a template casts to a type variable, the class loader converts the value (`MethodInstantiater.visitTypeInsn`).
+- **F-641:** the limit R-1723 stands for walk. The compiled checker reads a varargs declaration's expansion to one parameter as taking a tuple.
+- **New:** "**A call that gives a varargs declaration all its values as one tuple says so in the tree.** Its argument is a tuple expression with one element, the tuple (`STypesUtil.asOneArgument`). `DeclarationChoice` chooses it, and the code generator hands over the elements of a tuple expression and chooses nothing."
+- **New:** "**A dispatch method asks a varargs declaration twice,** once for the values one by one and once for all of them as one tuple, each at its own place in the order (`OverloadSet.ArmCalls`, `OverloadingOracle.beforeTogether`)."
+- `references/compiler.md`, "The checker's gaps": the point on the Return Type Rule at a tuple of objects (R-1048) goes. "Type assumptions": its list of refusals changes by `ASIF.md`.
+
 ## Found beside it
 
 - **`XXXFunctionalMethodWhereStaticArgument` runs on both branches together, and is promoted** (`FunctionalMethodWhereStaticArgument`). A functional method whose `where` clause constrains its object's static parameter, called with its own static argument written, was refused on `probe/members`. With the reading of the clause that `takes` has, it runs. So the row that `members`' `record.md` drafts for it is not opened.
 - **`tests/XXXObjectExpressionImportedTraitWalk` fails or passes by what ran before it in the same JVM.** Alone it fails as it should, 'Missing value: gtag in environment', three times out of three. In the run of 400 programs it passes. The cause is not found. The gate runs its shards in one JVM each, so it can turn red there. The fault is walk's, or the harness's.
-- **A functional method with varargs that a subtype declares again at the same varargs stops the compile:** `g(self, xs: ZZ32...)` in a trait `V` and in `object W extends V`, `IndexOutOfBoundsException` in `TypeSchemaAnalyzer.makeParamFromDomain`, from `OverloadSet`. It is so on `d1bbbfa4ca` too, and no ledger row has it. The third group of `dispatch` replaces that code: see below.
+- **A functional method with varargs that a subtype declares again at the same varargs stops the compile:** `g(self, xs: ZZ32...)` in a trait `V` and in `object W extends V`, `IndexOutOfBoundsException` in `TypeSchemaAnalyzer.makeParamFromDomain`, from `OverloadSet`. It is so on `d1bbbfa4ca` too, and no ledger row has it. The third rung of `dispatch` replaced that code: on `417dc979cb` such a program runs, and as under walk `W`'s own method answers, at `W` and through `V`.
 - **A generic method that another one replaces with another number of static parameters of its own dies at the call through the trait:** `m[\V\](u: V, w: Any)` over `m[\U, W\](u: U, w: W)`, `NoClassDefFoundError`. The reader of `takes` has the same with programs of its own (`Ro3`, `Ro4`), and `takes`' `record.md` drafts the row.
 - **`NodeUtil.isTraitType`,** the team's, has no caller since `probe/members`. It says whether a type is a trait's. I left it, since that is that branch's to say.
+- **A map display whose one pair holds two pairs is read as two entries,** on both paths: `{ a |-> b }` for `a` and `b` of the type `(String, ZZ32)`, at `opr {|->[\K, V\] xs: (K, V)... }`, gives `|xs|` 2 (`programs/MapTwoPairs.fss`). The pair `(a, b)` is taken for two values. By `basic/expressions/aggregate.tex`, "Map Expressions", it is one entry.
+- **Two objects that inherit one operator method at two bounds stop the compile,** 'Two arms of a dispatch method that their order cannot tell apart': `Five[\T extends Object\]` and `Six[\T extends Any\]` below `Holds[\T, OTIMES\]` (`programs/TwoBounds.fss`). `main` does so too. R-1486 was the same at one instance. Walk stops at it as well, 'Expect all oprefs to be top level OTIMES'.
+- **The generic method that another one replaces with fewer static parameters** has a smaller program, `programs/OverOtherCount2.fss`. Called at the object it runs, through the trait it dies. Walk refuses the object at load.
+- **Walk does not take two values as one tuple,** the open half of R-1723. Three programs more: `programs/TwoWhole.fss`, `q(3, true)` for `q(xs: (Any, Any)...)` beside `q(x: Any, ys: ZZ32...)`; `programs/AsifTuple.fss`, both arguments assumed to be an `Object`; and its load check lets a set pass that the checker refuses for that expansion. Compiled, `programs/AsifTuple2.fss`, one assumed argument and one not, is refused, 'Can't compile a dispatched call whose arguments are not all type assumptions' (R-818).
+- **`Library/Map` does not compile against the one library,** on `main` either. And `<| (1, 2) |>`, a list of one pair of numerals: walk takes the pair apart, and the compile stops, "NaturalNumeral cannot be written".
+- **A function expression with open parameter types is no element of a whole tuple:** the last commit does not try it there.

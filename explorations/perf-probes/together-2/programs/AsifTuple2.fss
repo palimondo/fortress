@@ -1,0 +1,10 @@
+(* As AsifTuple, with one argument that is assumed and one that is not. Compiled it is refused, walk finds no overload. *)
+component AsifTuple2
+export Executable
+f(x: Any, ys: ZZ32...): String = "Any"
+f(a: String, b: String): String = "String, String"
+run(): () = do
+  s: String = "s"
+  println(f(s asif Object, s))
+end
+end
