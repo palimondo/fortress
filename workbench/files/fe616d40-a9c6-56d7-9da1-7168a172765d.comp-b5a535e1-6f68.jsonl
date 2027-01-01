@@ -13,3 +13,5 @@
 {"id": "091f396a-d20e", "file": "explorations/coordinator/HELD.md", "version": "4e2cbfac97e6", "how": "read", "part": "part, filtered"}
 {"id": "c6ce49f8-80ca", "file": ".claude/skills/coordinator/references/delegating.md", "version": "a745377ebe81", "how": "loaded"}
 {"id": "83167557-5aa7", "file": "explorations/coordinator/process-engineering/workbench/accounts/rewrite/run.py", "version": "304af6c94c45", "how": "searched", "part": "3-3 11-11 68-68 73-73 91-91, filtered", "words": "resum\\|goes on\\|detach\\|setsid"}
+{"id": "bbf03a25-2b43", "file": "Specification-1.0-frozen/appendices/internal-document.tex", "version": "e81628e4375f", "how": "read", "part": "418-442 528-540"}
+{"id": "bbf03a25-2b43", "file": "explorations/coordinator/POSITIONS.md", "version": "442b50132aa2", "how": "searched", "part": "54-54, filtered", "words": "where", "entries_cut": ["P-44"]}
