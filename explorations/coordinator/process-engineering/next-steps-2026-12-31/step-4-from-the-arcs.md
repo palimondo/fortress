@@ -70,7 +70,7 @@ So it can be told him as above, and not as "sentences don't work".
   - It counts for each change the facts, decisions, gaps and sections on its list, beside the last batch's.
   - A fresh Opus reader gets the whole difference, and not the filter's list. It names what an agent would now do in another way, and whose word is behind it.
   - Ten lines at most go into the message that asks for his go.
-- **Against the final report on FACTS:** it wants the script to refuse a change without a fact unless the planner gives a reason. I would only count and show. The same arc tells why: when each change was asked for a fact, 288 of 288 pieces of work handed one in. A list that must hold a fact will hold one. And no one has shown yet that facts on a list make the work better.
+- **Against the final report on FACTS:** it wants the script to refuse a change without a fact unless the planner gives a reason. I would only count and show. The same arc tells why: when each change was asked for a fact, 288 of 288 pieces of work handed one in. A list that must hold a fact will hold one.
 - **What can go:** nothing today. The manual's list of the kinds that a briefing holds and the one in `planner.md` become one, in `planner.md`, since a list that stood in two places lost the facts on 8 October.
 - **What shows that it worked:** before its first use, it finds the two known cases, the facts on 8 October and the order on open gaps at batch 43, without knowing them. After the batch, the review asks whether a worker lacked something that the batch before had been given.
 - **Cost and who:** 0.4M, an Opus worker; then some 0.1M for each launch.
@@ -126,6 +126,7 @@ Before it lands he hears how a changed role file is handled (`two-asks.md`, 2). 
 
 ## Left out, since the batch loses nothing by it
 
+- **Any count of what facts do for the work.** The final report on FACTS asks for it in its opening and, under its third proposal, as the facts that the work named. It is out by the curator's word of 1 January, 08:15 UTC (`30769b94-8a8e`), and comes into no brief, no role's file and no review. What points 2 and 5 count is something else: what stands on a list, so that a loss shows, and what comes into the file.
 - **A new writing of either skill.** He called it "the final skill rewrite before next climb batch" (22:11 UTC on 31 December, `fa828525-8142`), and in the afternoon "mended in principled way" (`587f9612-8335`). Each large rewriting in the arc lost rules, some found before it landed and some long after: 27 September, 8 and 13 October, 23 and 25 December. No agent of a batch reads the coordinator's skill, and the arcs on most of its texts are not made yet.
 - **The three questions that the report on FACTS leaves to him** (`HELD.md`): which start is the rule, when a full pass over FACTS runs, who decides that a fact has ended. The batch runs on what holds today.
 - **A hook against his last chat message in front of a brief.** It came back in four batches of December, and none of the 62 agents did anything because of it that one can see.
