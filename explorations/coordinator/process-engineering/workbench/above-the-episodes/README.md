@@ -22,4 +22,34 @@ An episode ends with its days. This level is built on top of the episodes and fo
 - **The mid-term goal:** "And probably another level of the memory hierarchy on top of everything that gets to level of compression seen in Claude.ai memory files. That's mid term goal."
 - **The short-term goal:** "get ready for launching the next batch from solidly improved grounds."
 
-**Open:** the name, which he wants to find in talk with the coordinator ("let's brainstorm good name for the workbench lens that builds on top of the account episodes"); how a file is made, and who checks it; and what his list of the flow's texts lacks. Nothing of this level is built.
+**Open:** the name, which he wants to find in talk with the coordinator ("let's brainstorm good name for the workbench lens that builds on top of the account episodes"); how a file is made, and who checks it; and which of the texts below join his list. Nothing of this level is built.
+
+## What his list of the flow's texts lacks
+
+He asked "did I forget something?". The answer in this section and the next is the coordinator's, and not his until he takes it up. A clone made it on 1 January 2027 from the tree and the earlier studies, and did not query the index of `flow.py`. The most important come first.
+
+1. **The skills with their parts, and `CLAUDE.md`.** The skill writer writes them. The coordinator and the workers read them at the start. They leak on both sides: rules of his drop out when a skill is rewritten (13 rounds since August), and a prompt can override a skill.
+2. **The talk itself, with its backup and the workbench.** It is the only source of his words, and is read on demand. In the round of 26 to 31 December, 39 of 55 agents searched it, and 3 asked the annotations.
+3. **The compaction summary, and beside it the inventory that a hook takes.** The app writes the summary, and the next context reads it first. On 15 December it counted batches where he wanted the state of the phases.
+4. **INDEX, the way to everything else.** Workers and the coordinator write it, and it is searched on demand. 4 of the same 55 agents asked it. All nine findings of that round stood in an earlier document, and seven were found again.
+5. **A batch's own record, `CLIMB-BATCH-N.md`, with a section and a reading list for each rung.** The planner writes it, and every agent of the batch reads it. Perhaps he counts it under "plan". A duty to list the open gaps vanished when the record of batch 43 was trimmed, and nobody noticed for five days.
+6. **The briefs that the coordinator types by hand,** for a planner, a review, a single worker or a clone. They stand in no file. Since 8 October the facts hardly reached planners and workers.
+7. **Reviews and post-mortems.** Fresh reviewers write them, and the coordinator reads them once. A proposal in one lives only if the coordinator takes it up, and the one of 23 November against the ledger's main fault was lost that way.
+8. **Commit messages, with their lines `Closes:` and `Remedy-test:`.** The inventory of what is owed and the review after a batch read them. No measure was found of how well they work.
+9. **The history files** of FACTS, POSITIONS, PLAN, the ledger and the review queue. They are read when a reason is asked for. Where an entry differs from his words in its history, people act on the entry.
+10. **Messages between sessions, and the texts of check-ins.** They stay in the coordinator's context until somebody files them.
+11. **What goes to him:** the chat, the pages with his comments, and `curator-profile/PROFILE.md`, which the light boot leaves out.
+12. **What the tree itself teaches:** tests, comments in the code, and the READMEs and headers of our tools. The clarity workflow was forgotten in October and again on 25 December, though the skill named it.
+
+Hooks carry knowledge too, in the text that they inject. He names them as harnesses.
+
+## Which earlier work holds part of the mapping
+
+Found by the same clone. Paths start at `explorations/coordinator/process-engineering/`, unless they begin with `explorations/`.
+
+- **Origins and motives:** `record-origins-evidence.md` traces 23 homes of knowledge in the order in which they appeared, each with his message before it and how its use changed. It ends on 11 October.
+- **Every try at a memory, and why it fell short:** `explorations/reviews/project-memory-2026-12-24/HISTORY.md`, whose section 3 has nine causes that come back, and `QUESTIONS.md` beside it. It also serves the mid-term goal.
+- **The processes, and who changes which text:** `explorations/reviews/process-map-2026-12-19.md`.
+- **The leaks:** `kaizen-timeline-2026-12-31/`, sixteen rounds, with `evidence/what-came-back.md`, `evidence/lost-orders.md` and `evidence/reuse-in-this-round.md`; and `question-walkthrough-2026-12-25/evidence/`, with `22-where-his-word-gets-lost.md` and `10-where-the-briefings-lost-the-facts.md`.
+- **Single texts:** the prompts, `prompt-layers-2026-12-30/REPORT.md`; FACTS and POSITIONS, `record-consolidations-2026-12-23/`; the ledger, `ledger-origins-2026-12-28/SUMMARY.md`; INDEX, `index-use-archaeology.md` and `index-consolidation-2026-12-23/`; the boot, `kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md`.
+- **Tools, in `.claude/skills/coordinator/scripts/`:** `flow.py` says who wrote, read, launched and sent what, over all transcripts. `annotate/across.py`, which is on trial, reads all marked points of one matter over all the months and says what was repeated, replaced or not kept, so it is possible material for this level. `workbench/STUDIES.md` lists the studies by question.
