@@ -231,8 +231,8 @@
       first two days 46 of them did 2.2M tokens of work and put 0.11M into its
       context. But more was looked up for each question than before, the
       coordinator's own reading went up as well, and its context grew as fast
-      as in the week before. The episode 12-19-coordinator-copies-itself has
-      this.
+      as in the week before. The episode
+      evidence/before-the-rewrite/12-19-coordinator-copies-itself has this.
     docs: reviews/copy-practice-2026-12-24.md
   2026-12-25:
     what: >-
@@ -1278,7 +1278,8 @@
   2026-12-18:
     what: >-
       A boot took about 290K tokens, and four smaller forms were put to the
-      curator. The episode 12-18-boot-at-290k has this.
+      curator. The episode evidence/before-the-rewrite/12-18-boot-at-290k has
+      this.
     from: 80592ffb-5337.1,2,3,4,5
   2026-12-23:
     what: >-
@@ -1592,8 +1593,8 @@
   2026-12-18:
     what: >-
       The curator asked why the boot had grown to about 280K tokens, and more
-      and longer cited entries were the cause. The episode 12-18-boot-at-290k
-      has this.
+      and longer cited entries were the cause. The episode
+      evidence/before-the-rewrite/12-18-boot-at-290k has this.
     docs:
       "coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
@@ -2074,8 +2075,25 @@
       The coordinator chose a fresh worker and not a clone, since a clone would
       share its mistaken memory. The hook's text leaves out the fresh worker,
       and the judge of the trial is to count one as right where it fits better.
-    from: 7a944587-ccee.2 4b6ff496-db11.3 6805a8ed-0c18.2,5,7
+
+      The study of matters over the weeks shows the same fault as older. The
+      coordinator had reversed the curator's rule that workers commit their own
+      verified steps.
+
+      In the study of the coordinator's mistakes the missed instruction was in
+      the context about half the time.
+    from: >-
+      7a944587-ccee.2 4b6ff496-db11.3 6805a8ed-0c18.2,5,7 0bf2203c-eac7.4
+      82556351-38aa.7
     docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
+  2026-12-28:
+    what: >-
+      By the report on pushing the ban during a landing was the coordinator's
+      own, and on 28 December the curator's rule went back into the skills, the
+      batch's instructions and the script. The episode
+      evidence/before-the-rewrite/12-26-push-ban has this.
+    from: 211302d8-fcef.1,2,5
+    docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
 12-19-self-check-readers:
   2026-12-22:
     what: >-
@@ -2098,24 +2116,6 @@
       followed. Since the rule of 22 December 49 workers and skeptics had
       started, and none had run a whole suite.
     from: 86a84450-6b31.6
-12-22-workers-results-filed-by-coordinator:
-  2026-12-25:
-    what: >-
-      The study of matters over the weeks shows the same fault as older. The
-      coordinator had reversed the curator's rule that workers commit their own
-      verified steps.
-
-      In the study of the coordinator's mistakes the missed instruction was in
-      the context about half the time.
-    from: 0bf2203c-eac7.4 82556351-38aa.7
-  2026-12-28:
-    what: >-
-      By the report on pushing the ban during a landing was the coordinator's
-      own, and on 28 December the curator's rule went back into the skills, the
-      batch's instructions and the script. The episode
-      evidence/before-the-rewrite/12-26-push-ban has this.
-    from: 211302d8-fcef.1,2,5
-    docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
 12-23-batch-workflow-rebuilt:
   2026-12-25:
     what: >-

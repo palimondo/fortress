@@ -1,0 +1,65 @@
+{
+ "pieces": {
+  "12-19-coordinator-copies-itself": {
+   "a": "19 to 22 December: the idea that the coordinator sends a copy of itself, its trial, and how the rule for it came into the skill",
+   "b": "24 December: the count of two days with these copies, and the changes that the rule got on that day"
+  }
+ },
+ "groups": [
+  {
+   "name": "12-18-boot-at-290k",
+   "topic": "the size of the coordinator's context after a boot and how fast it fills afterwards, from the curator's question in the night to 18 December on",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "phases": [
+    95
+   ],
+   "files": [
+    "12-18-boot-at-290k"
+   ],
+   "why": "It ended in that night with the two counts that you had asked for; your idea of a copy came a day and a half later from another occasion, the coordinator's own digging for an answer, and did not refer back to these counts."
+  },
+  {
+   "name": "12-19-coordinator-copies-itself",
+   "topic": "what the coordinator does itself and what it gives to workers or to a copy of itself, and what this means for its context: from the curator's idea of 19 December to the evening of 22 December, with the filing of workers' results",
+   "from": "2026-12-19",
+   "to": "2026-12-22",
+   "phases": [
+    96,
+    97,
+    98
+   ],
+   "files": [
+    "12-19-coordinator-copies-itself/a",
+    "12-22-workers-results-filed-by-coordinator"
+   ],
+   "why": "On the morning of 22 December you asked whether the coordinator had sent a copy of itself since the last compaction; its answer, that it had sent none and had spent 57K tokens on filing workers' results, led within minutes to the talk on who should file them."
+  },
+  {
+   "name": "12-24-clone-hook",
+   "topic": "the coordinator's practice of sending clones, copies of itself: its evaluation on the morning of 24 December, and the hooks for it on that day and the next",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "phases": [
+    101,
+    103,
+    104,
+    105
+   ],
+   "files": [
+    "12-19-coordinator-copies-itself/b",
+    "12-24-clone-hook"
+   ],
+   "why": "You had the practice evaluated on the morning of 24 December, asked twice more in the next hours how often the coordinator had cloned itself, and then ordered the hook; the skill's rule and the hook were reworked together that noon, while the talk of 22 December had ended two days before and would not fit into the same account."
+  }
+ ],
+ "beside": [
+  "12-19-self-check-readers tells of the first copy that was tried, on 19 December, in the same hour in which the idea of 12-19-coordinator-copies-itself came up; there it is about checking the record, here about sparing the context.",
+  "12-22-defaults-landing-unseen lies within the talk of 12-19-coordinator-copies-itself: the copy that picked questions from the review queue on 22 December was sent between the steps in which the rule on copies was written.",
+  "12-19-unreadable-drafts tells of the same page of drafts, at noon on 22 December, on which the curator approved the rule on copies of 12-19-coordinator-copies-itself.",
+  "12-22-whole-suites-in-rungs and 12-22-waits-past-the-cache share the afternoon of 22 December with 12-19-coordinator-copies-itself.",
+  "12-17-one-question-asked-eight-times runs through the same night as 12-18-boot-at-290k: the scout with the short brief was sent for its question on the low bits.",
+  "12-25-why-the-boot-is-large asks again, a week later, why the boot is as large as 12-18-boot-at-290k had found it.",
+  "12-25-question-walkthrough shares the afternoon of 25 December with the end of 12-24-clone-hook: the look that the coordinator took itself, past the new hook, was for the questions about FACTS."
+ ]
+}
