@@ -1,0 +1,43 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "10-08-ledger-rewrite",
+   "topic": "the gap ledger, explorations/fortress-gap-ledger.md: how workers find, read and write its rows, and the work on the file on 8 October",
+   "from": "2026-10-08",
+   "to": "2026-10-08",
+   "phases": [
+    38,
+    40
+   ],
+   "files": [
+    "10-08-ledger-rewrite"
+   ],
+   "why": "This talk began with your comment on the skill's section on the ledger and ran on to the landing of the rewrite; it meets the talk on the revival's changes in one message of 09:25 UTC, where you settled the words for a row's status, asked for a check of the ledger against the batch reports, and also asked what we had changed in Fortress, and from there each went its own way."
+  },
+  {
+   "name": "10-08-revival-changes-part",
+   "topic": "what the revival has changed in Fortress against the sources that the original team left, the page \"Fortress Revival So Far\" on which the curator read about it, and where a worker learns of these changes",
+   "from": "2026-10-08",
+   "to": "2026-10-08",
+   "phases": [
+    38,
+    40,
+    41,
+    42
+   ],
+   "files": [
+    "10-08-revival-changes-part"
+   ],
+   "why": "It grew out of the quiz on what a model believes of Fortress and out of your comments on the story page, and nothing in it depended on how the ledger was rewritten the same day."
+  }
+ ],
+ "beside": [
+  "10-08-reports-into-the-skill seems to be one talk with 10-08-revival-changes-part: it tells of the same quiz, of how the section \"Fortress as a language\" came into the skill that morning, of the curator's suspicion about the number types and of the part revival-changes.md, and both files cite many of the same messages.",
+  "10-08-skill-rewrite tells of the rewriting of all parts of the skill in the night after 8 October, in the course of which the part of 10-08-revival-changes-part was written.",
+  "10-08-suites-on-one-thread touches 10-08-revival-changes-part: the curator objected to the single thread in a comment on the same story page, at its point on parallel evaluation.",
+  "10-08-workers-rediscover ran beside 10-08-ledger-rewrite on the same morning, and both came from the curator's reading of the skill's part on the record; its question is another one, what workers look up again.",
+  "10-22-ledger-stale-rows takes up what 10-08-ledger-rewrite left open, the full rows and the missing command of ledger.py; two weeks lie between them.",
+  "10-21-revival-part-rebuilt tells what became of the part from 10-08-revival-changes-part; almost two weeks lie between them."
+ ]
+}

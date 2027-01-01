@@ -1,217 +1,153 @@
 episode: >-
-  Gap ledger consolidation: 638 rows cut from 1.25M to 0.54M characters in one
-  day by a row template, a tool as the only writer (`ledger.py`) and forty
-  rewriters; their questions stayed unread
+  Gap ledger, 1.25M characters in 638 rows, cut to 0.54M in a day by forty
+  workers, with a fixed row form and `ledger.py` as only writer; the form was
+  not tried first, and workers' remarks went unread
 when: 2026-10-08
 matter: >-
-  The gap ledger, `explorations/fortress-gap-ledger.md`, has one row for each
-  known defect or gap of the tree, a single line of a table. A repair starts
-  from its row, and reports cite rows by number. While reviewing the section on
-  the ledger in the worker skill, the curator asked that it say how to read so
-  large a file safely. Then the curator asked how workers learn to write a row,
-  what belongs in one, and whether rows that repeat each other can be merged
-  while every number stays.
-wrong: >-
-  The file had 1.25M characters, about 400K tokens, and its longest row alone
-  12K characters, so that a search which prints whole lines brought in far more
-  than was asked for. FACTS and POSITIONS had been consolidated before, the
-  ledger never. The legend at its head listed the words for a row's status and
-  class, but 27 percent of the rows had another status, and 65 percent another
-  class. A repaired row was marked in five ways, so no one search found them
-  all. Later additions had made the rows 308K characters longer, and cuts had
-  taken out 814 characters in all. The rows since 17 September stood at the end
-  of one section, whatever their topic.
-why: >-
-  A study of that morning (step 2) found that no text said what each cell of a
-  row holds, how long a row may be, what a repaired row looks like, or when a
-  row repeats another. The script that runs a climb batch asked each worker for
-  its note to the ledger, "which row, and exactly what to append", and the
-  worker who puts the batch together appended it. To learn which words to use
-  for status and class, at least 21 workers had counted what stood in the
-  existing rows. They came to different results, since the ledger held several
-  habits side by side. No instruction asked anybody to shorten a row.
+  The gap ledger, `explorations/fortress-gap-ledger.md`, holds one numbered
+  row, a single line, for each known defect or gap of the tree. Repairs start
+  from a row, and reports cite it by number. The curator, reviewing the worker
+  skill, found that it did not say how to work with this file, which had only
+  ever grown and was probably not safe to read. It had some 400K tokens.
+course: >-
+  1. A query that prints the starts of at most ten rows, and a rule never to
+  read the file whole, were there within minutes. The curator went on to the
+  cause. Nobody had defined an entry. How had workers learned to write one,
+  what belongs in it, and can repeated rows be joined while every number stays?
 
-  Repeated rows were not what made the file large. The study found 9 rows that
-  repeat an earlier one. But 196 rows stood in 59 families, where one mechanism
-  fails at different places. These need pointers to each other, and no merging.
+  2. A Sonnet worker studied the file's history and the workers' calls. No text
+  gave the form of a row. At least 21 workers had counted the words in existing
+  rows to learn it, and had learned different ones. Repaired rows were marked
+  in five ways. Edits had added 308K characters and taken out 814. Only 9 rows
+  repeated another. But 196 stood in families, where one mechanism fails at
+  several places, and these need pointers to each other and no merging.
+
+  3. The study proposed a fixed form and two phases. To shorten the repaired
+  and repeated rows was cheap and would take off a quarter. To cut the 272 long
+  open rows as well would halve the file, but needed judgement and a second
+  reader, and could also be done row by row, at the next edit. The coordinator
+  listed the full cut among several defaults, and the curator accepted them
+  together.
+
+  4. The curator asked for an insurance before the rewrite: do the findings in
+  the batches' reports stand correctly in the ledger? Four Sonnet workers
+  compared some 490 rows and found three small mismatches.
+
+  5. The coordinator advised to leave the rows where they stood. The curator
+  reasoned that the key of a row is the number written in it, so that rows can
+  move, and chose sections by topic. An earlier sorting had decayed, because
+  batches put every new row at the end of one section. So a tool was to check
+  each new row and put it into its section.
+
+  6. The curator asked how this tool and the existing query script would avoid
+  doing the same work twice. It was settled that `ledger.py` owns the form and
+  alone writes, and that `facts-extract.sh` reads through its parser.
+form: >-
+  A row has at most 1,200 characters, its claim 300, its notes 700. Its status
+  is one of seven words, with nothing beside it. Its class is a kind with an
+  area, as in `implementation gap (walk)`. The design of a repair belongs in
+  the worker's report, and the story of a batch in its `RECORD.md`.
+
+  A repaired row shrinks to the first sentence of its claim, the test and the
+  commit, and a repeated one to a pointer. Every old line stands word for word
+  in `fortress-gap-ledger-history.md`.
 method: >-
-  1. The help that needs no rewrite came first, four minutes after the curator
-  had agreed to it. The query `ledger-find:WORDS` of `facts-extract.sh` prints
-  number, status and the first 150 characters of at most ten rows, and the
-  skill got the rule never to read the file whole.
+  1. An Opus worker built the tool, which also compares the whole ledger with
+  an earlier commit.
 
-  2. A Sonnet worker studied how rows had been written and read, in the 175
-  commits that changed the file and in the calls of 562 workers. It changed
-  nothing, and ended with a proposal for a row's form and eight decisions for
-  the curator.
+  2. The curator had wanted many small workers, each with related rows. One
+  worker could sort all rows, since their starts and the files they cite come
+  to about 40K tokens. It made 15 sections and 40 groups of 10 to 25 rows, and
+  named likely duplicates. A stage of its own for duplicates was dropped at the
+  curator's remark that the sorter sees them anyway.
 
-  3. The curator decided the form before anything was rewritten. The status is
-  one of seven words, with nothing in brackets. The class is a kind with an
-  area in brackets, each from a fixed list, as in `implementation gap (walk)`.
-  A row has at most 1,200 characters, its claim 300 and its notes 700. For what
-  does not belong in a row, the rewriters were told to follow a list in the
-  proposal, which was not among the decisions put to the curator. The list says
-  where each thing goes instead: the design of a repair into the worker's
-  report, the story of a batch into the batch's `RECORD.md`, the curator's
-  words into POSITIONS, the state of a test into its `.test` file. Dates go
-  nowhere, since git has them. Every old line is kept word for word in a
-  history file. The template stands at the head of the ledger.
+  3. Forty workers, two at a time, each read one group whole and wrote it to a
+  file of its own. Their brief: "Keep every fact a worker needs to act on an
+  open row: its mechanism, its reproducer, its workaround. Do not invent:
+  everything in a new line is in the old line or in the files it cites." A row
+  counted as repeated only if it had the same defect at the same place as
+  another.
 
-  4. Four Sonnet workers took the reports of all batches and looked up in the
-  ledger each row that these name, some 490, changing nothing. The rows held
-  what the reports say of them, but for three mismatches. The rewriters of step
-  7 were given the report on this check. Each was to search it for the numbers
-  of its rows, and to mend what it had found wrong with them.
+  4. A last worker joined the files by script, ran the tool's check, and made
+  reports that had cited the ledger by line cite the row.
+outcome: >-
+  The ledger had 0.54M characters, with every number kept: 108 rows closed as
+  repaired, 24 as repeated, 506 rewritten. Sorting by topic had found more
+  repeated rows than the study's search by common citations and wording. The
+  rewriters also found three rows that stood open though batches had repaired
+  them. No report had named these rows, so the check that went from the reports
+  to the ledger had passed them by.
 
-  5. Then a workflow of 43 Opus workers ran, two at a time. The first built
-  `ledger.py`. It refuses a line that breaks the template, puts the old line
-  into the history, and compares the whole ledger with an earlier commit.
+  The skill, rewritten that night, tells a worker to search the ledger before
+  it investigates a defect, and to list the rows that cite a file before it
+  edits the file. In the redesigned batch script a new row gets its number only
+  when the batch is put together, so that parallel workers cannot take the same
+  one.
+what_went_wrong: >-
+  The form was not tried on a few rows first. It asked for a test or program in
+  the tree that reproduces the defect, and kept `none` for a defect that no
+  program can show. But a cleaning in September had deleted many of the
+  programs that rows cite. The builder of the tool had reported that hundreds
+  of rows failed on this cell, before the first rewriter started. The first
+  rewriter asked what to write. The script kept all answers for the end, so the
+  others decided for themselves, and the last worker gave `none` a new meaning:
+  nothing in the tree reproduces it.
 
-  6. One worker sorted all rows by topic. It read only their heads: number,
-  status, class, 150 characters of the claim, the files cited. By the
-  coordinator's estimate that is 40K tokens for all 638. It formed 15 sections
-  and in them 40 groups of 10 to 25 rows, was to keep each family in one group,
-  and named 17 sets of likely duplicates, each with its reason. The workflow's
-  script checked that every row stood in exactly one group, and would have
-  asked for the sorting again if not.
+  Of the forty rewriters' remarks the coordinator read none after the run. One
+  said that rows 44 and 102 look repaired.
 
-  7. Forty rewriters, one for each group, read their rows whole and wrote each
-  group to a file of its own. The brief said what stays: "every fact a worker
-  needs to act on an open row: its mechanism, its reproducer, its workaround",
-  and that everything in a new line is in the old line or in the files that it
-  cites. Of a repaired row, the first sentence of its claim stayed, with the
-  commit and the test. A row became a mere pointer to another only if both,
-  read whole, showed the same defect at the same place. The other row then took
-  over in one sentence what it had lacked.
+  The study had wanted the tool to refuse a note to a full row, so that rows
+  stop growing, and had proposed no command to rewrite one. The builder had
+  named the lack in its answer, and this went unread too. Minutes after the
+  landing the tool refused the coordinator's own correction to a full row. 298
+  of the 506 rewritten rows had no room for another 100 characters.
 
-  8. The last worker put the forty files together by a script of its own and
-  ran the tool's check against the old commit: every number is there, every row
-  keeps the template, every old line is in the history. It also changed 183
-  places in reports that cited the ledger by line number, so that they name the
-  row or the section meant.
-not_taken: >-
-  One worker over the whole file, or a cut into ranges of numbers. The study
-  had proposed a script and one worker. The curator wanted the file split among
-  many workers, so that none has too much in its context, and asked whether
-  related rows could go to one worker. They could, since the heads of all rows
-  fit into one context together.
+  The check sees form and numbers, not meaning. Nobody but its rewriter held a
+  new row against the old one.
 
-  A stage of its own that searches each group for duplicates. The run had just
-  started with it when the curator said that the worker who sorts sees the
-  duplicates, and that the rewriter can close them. The run was started anew
-  without that stage.
-
-  Rows left in their old sections, with new ones in a last table. The study and
-  the coordinator had proposed this. The curator had thought that a row is
-  known by its line in the file, which must not change. When told that each row
-  carries its number and can stand anywhere, the curator chose sections by
-  topic.
-worked: >-
-  The median row went from 1,373 to 916 characters. The rows lost 658K
-  characters, by a count over both versions: 372K from the 263 rows that had
-  been over the limit of 1,200, and 288K from the 132 rows that were cut to a
-  short line, 108 as repaired and 24 as repeated. The other 243 rows had been
-  short enough and stayed about as long. The remaining 48K that the file lost
-  had stood outside the rows, such as old counts and an outdated list of work,
-  and went into the history word for word. All numbers stayed, and the old file
-  could be put together again from the history without a difference.
-
-  Sorting by topic found more duplicates than the study's search by shared
-  citations and close wording: 24 against 9. The worker who sorted had named 22
-  of them. The rewriters, with whole rows before them, refused two of its
-  candidates and added two.
-
-  The rewriters also found what step 4 could not. Rows 73, 422 and 467 stood as
-  open, though batches had repaired them without naming them in a report. Step
-  4 had gone from the reports to the rows, and so passed them by. The rewriters
-  opened the files that a row cites, and saw it.
-failed: >-
-  Nobody tried the template on a few rows before all forty rewriters were set
-  to work, and one of its rules could not be kept by about half of the rows. It
-  asked for a reproducer, one test or one program that is in the tree, and kept
-  the word `none` for a defect that no program can show. But a cleaning of
-  `explorations/` on 30 September had deleted many of the small programs that
-  the rows cite as their reproducers, and neither the study nor the brief said
-  what to write then. The first rewriter put this as a question at the head of
-  its answer, with two ways out. The workflow's script handed no question on,
-  so the other rewriters decided for themselves. Some kept the dead path, and
-  handed their rows in although the tool's check had refused them for it. Most
-  wrote `none` and put the old path into the notes, as they had seen it in the
-  finished groups. The last worker settled it alone: it changed the remaining
-  92 rows to `none`, and wrote a new meaning of the word into the template,
-  that nothing in the tree reproduces the defect. Its answer names the 92 rows,
-  but not the new meaning. 312 of the 638 rows now said `none`.
-
-  The forty answers held 167K characters of remarks. The workflow's script
-  returned them all in one text when the run was over. The notice by which the
-  coordinator learns that a run has ended shows only the beginning of such a
-  text, here the remarks of the first rewriter and a part of the second's.
-  After the notice the coordinator opened one answer, the last worker's. So
-  nobody took up that a rewriter had run the programs of rows 44 and 102 again
-  and no longer seen the defect. Both rows stayed open.
-
-  The tool can add a row, add to its notes and close it, but not change the
-  words of an open one. The worker who built it had said so in its answer, four
-  hours before the end, and this too went unread. Two minutes after the landing
-  the tool refused the coordinator's first note, a correction to row 638, since
-  the row was full. The correction went into PLAN, the coordinator's list of
-  work. Of the 506 rows that had kept their full form, 298 had no room for
-  another 100 characters, under the limit of the whole row or under that of its
-  notes.
-
-  No second reader compared new rows with old ones, although the study had said
-  that shortened rows need one. The tool's check sees the form alone. That
-  nothing needed was lost rests on the word of each rewriter.
-
-  The run took 4 hours 8 minutes and 7.3M tokens, against an estimate of 2.5M.
-  Neither number counts what was read again from the cache. The coordinator had
-  reckoned with 15K tokens of rows for each rewriter. A rewriter used 163K on
-  average. It also loaded the skill and looked up cited lines, commits and
-  tests.
+  The run wrote 7.3M tokens, against an estimate of 2.5M. The coordinator had
+  reckoned 15K tokens of rows for each rewriter, and each used about 160K, with
+  the skill and the cited code. The curator was told of the landing, and of
+  none of these faults.
 open: >-
-  That evening the skill named the tool as the only way to write the ledger.
-  The batch script now had a worker give a new row a placeholder, and the
-  worker who puts the batch together enters the row with the tool, which
-  numbers it. No batch had run with either yet.
+  How a full row gets new text, and how the claim of an open row is corrected.
 
-  Nothing had been decided about the full rows and the command that the tool
-  lacks. The coordinator had only noted in FACTS that a full row takes no more
-  notes, and that the tool can correct a claim only while it closes the row.
-  Most of the rewriters' remarks were still unread, those on rows 44 and 102
-  among them.
+  Whether findings that batches keep out of the ledger on purpose should get
+  rows, such as a defect that the same change repairs.
 
-  Step 4 had also found that batches leave some kinds of findings out of the
-  ledger on purpose, such as a defect that the same change repairs, or a slip
-  in the text of the specification. Whether these should get rows was put off.
+  Rows 44 and 102, and the other unread remarks.
 from:
-  matter: 159c1bc4-590e.4,7 37d1d6d3-9a15.2,3,4,5
-  wrong: 677eabcb-adba.2,5 bf5163ef-c52d.3,4 14b2f926-51ef.1 159c1bc4-590e.5
-  why: bf5163ef-c52d.2,5 86608cc9-742c.1
-  method: >-
-    37d1d6d3-9a15.1 aa69032c-c56f.1 bf5163ef-c52d.6,7,9 b34fcdf9-a307.5
-    3d8e05a6-be59.1,2 3af5a851-c810.2,3,4,5,6,7 3936de41-0ccb.2,3
-    6fc9990d-4aca.1 5cfc910a-2607.2,3,4 004c014c-7ae4.5,6 0a1c9d95-94eb.1,2
-  not_taken: >-
-    6f0d2814-573d.1 f184c698-ca7c.2,3 3936de41-0ccb.1,6 f8ccfaed-6b44.1,2
-    14b2f926-51ef.2,4 754ade01-b1df.3,6 004c014c-7ae4.2,8
-  worked: 08b5a277-fd34.1
-  failed: 8813b703-78d5 6a3f6e2d-2022 3936de41-0ccb.4 afe3f943-84de.3
-  open: 5cfc910a-2607.5,6
+  matter: 159c1bc4-590e.1,3,4,5,6,7 677eabcb-adba.1,2
+  course: >-
+    37d1d6d3-9a15.1,2,3,4,5,7,9,10 aa69032c-c56f.1,2 677eabcb-adba.3,4
+    bf5163ef-c52d.2,3,4,5,7,8 6f0d2814-573d.1,2 f184c698-ca7c.2,3
+    3936de41-0ccb.1,2,3,6 b34fcdf9-a307.3,5 3d8e05a6-be59.1,2 aefe7449-da71.4
+    3af5a851-c810.3,6 d571c7be-bcc5.1 5cfc910a-2607.1,2,3,4,5
+    14b2f926-51ef.1,2,4 754ade01-b1df.3,4,6,7 004c014c-7ae4.2,3,5
+    6fc9990d-4aca.1,2 afe3f943-84de.1 f8ccfaed-6b44.1,2 0a1c9d95-94eb.1
+  form: >-
+    bf5163ef-c52d.6,7 b34fcdf9-a307.5 3d8e05a6-be59.1 3af5a851-c810.4,5,6,7
+    d571c7be-bcc5.1
+  method: 3af5a851-c810.2 c5d9533c-d68f.2 0a1c9d95-94eb.2 004c014c-7ae4.5
+  outcome: 08b5a277-fd34.1,2
+  what_went_wrong: 3936de41-0ccb.4 afe3f943-84de.3 08b5a277-fd34.1
+  open: 5cfc910a-2607.5,6 99b765d9-59ee.4
 commits: >-
-  3241012326 the query, 917b379390 the rule for reading, 052a7c3feb the check
-  of step 4 and the state before the rewrite, a8896972bd the tool, ae4f8e38af
-  the new ledger, 8220eb1f49 the correction in PLAN and the note in FACTS,
-  e020159857 the batch script, 24af7743b6 the skill
+  3241012326 the query, 917b379390 the rule for reading, 062fcbc0a5 the study,
+  7cc27e74cb the decisions in POSITIONS, 052a7c3feb the check of the reports
+  and the state before the rewrite, a8896972bd the tool, ae4f8e38af the new
+  ledger, 8220eb1f49 the correction in PLAN and the note in FACTS, e020159857
+  the batch script, 24af7743b6 the skill, e879b6a446 one of the commits that
+  deleted the small programs
 workers: >-
-  af6e9789e22ba7b9d the study, a78ac31cc49dbf3e8 one of the four of step 4,
-  a717c05ffd98079ac the tool, with the missing command, ad456789bd335cfb1 the
-  sorting, a841ada2729f752d4 the first rewriter, with a refused duplicate and
-  the question on deleted programs, a3f682c318ffa2c9b row 422,
+  af6e9789e22ba7b9d the study, a78ac31cc49dbf3e8 one of the four who checked
+  the reports, a717c05ffd98079ac the tool, ad456789bd335cfb1 the sorting,
+  a841ada2729f752d4 the first rewriter, a3f682c318ffa2c9b row 422,
   a1ccf69d72dd7068b row 73, a8254a521c9bb72d0 row 467, af776e9d1d1a7765a rows
   44 and 102, ac648edfcd563b975 the last step
 docs: >-
-  fortress-gap-ledger.md,
+  fortress-gap-ledger.md, fortress-gap-ledger-history.md,
   coordinator/process-engineering/gap-ledger-archaeology.md,
   coordinator/process-engineering/ledger-check.md
-phases: 40
-kind: gap ledger, store that only fills
+phases: 38, 40
+kind: gap ledger, store that only fills, new way of working
