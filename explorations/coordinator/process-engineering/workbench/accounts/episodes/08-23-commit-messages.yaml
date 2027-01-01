@@ -1,116 +1,140 @@
 episode: >-
-  Commit messages full of test counts, timings and mishaps, since the plan had
-  asked for a log: 21 were rewritten to what changed and why, and only a limit
-  on the length halved them
+  Commit messages of the clean upgrade series, full of test counts and mishaps
+  since the plan wanted a log: rewritten in three versions for a reader of the
+  history, 21 commits cut to 14, test results moved into tags
 when: 2026-08-23
 matter: >-
-  The upgrade of the toolchain was being done again as a clean series of
-  commits, to be shown to strangers like a piece in a museum. The curator read
-  the messages on GitHub while the work went on, found them full of notes on
-  the process, and decided at once that the workers go on as before and that
-  all messages are gone through once at the end, before the branch becomes
-  `main`.
-wrong: >-
-  The 21 messages had 40,000 characters. They told which old commit a change
-  came from, what had deviated from the first upgrade, which errors had come up
-  on the way, how many tests had run and for how long. Some spoke of steps of
-  the plan by letters that nobody outside can know, and one of a commit that
-  had since been dropped. Two commits were empty and only recorded that a test
-  run had passed.
-why: >-
-  The workers had done what they were told. The plan for the first upgrade,
-  which the coordinator had written and the curator had approved as a whole,
-  had the rule that messages "carry the full reasoning (they are the project
-  log)". The plan for the new series took it over, and added that the results
-  of the test runs go into the message. The first briefs repeated the rule, and
-  the others asked for the numbers of the test runs in the message. So one text
-  had to serve as the record of the work and as the history for a stranger.
-method: >-
-  1. A document for the curator before anything is changed: each message in
-  full, what becomes of each commit, and the order of the steps. At first the
-  coordinator gave only the document's path in the repository. The curator
-  reads on a phone and could do nothing with it, so it was published as a web
-  page, and so was each later version.
+  Workers were redoing the upgrade of the toolchain, from JDK 8 to 25, as a
+  clean series of commits on a branch of its own, `clean-ladder`. The series
+  was to take the place of `main` and to show strangers, like an exhibit, how
+  the old code had been brought back. The curator followed it on GitHub, on a
+  phone, and found the messages full of notes on the process.
+course: >-
+  The curator decided that the workers go on writing as before, and that all
+  messages are gone through once at the end, before the branch becomes `main`.
 
-  2. The coordinator's first version followed a list of its own of what is
-  stripped and what stays. The names of steps, the old commits, the deviations
-  and the timings went. The result of the test runs stayed in each message, as
-  proof that every step had passed. The two empty commits were dropped, and
-  four messages stayed as they were. Some 34,000 characters.
+  The notes came from the plan. It had taken over the rule of an earlier plan
+  that messages "carry the full reasoning", as the project's log, and had added
+  the numbers of each test run. So one text had to be the record of the work
+  and the history for a stranger. The 21 messages had some 40,000 characters,
+  and named steps of the plan by letters that nobody outside can know. Two
+  commits were empty and only recorded that the tests had passed on a newer
+  JDK. They were dropped, which left 19.
 
-  3. The curator then named the reader: somebody who looks at the repository as
-  a historic exhibit, without patience, and wants to see what was changed, and
-  nothing of the process of the upgrade. In the second version each word about
-  test runs, steps and mishaps went. A failed test stayed only where it is the
-  sign of the fault that the commit repairs, and numbers only in the commit
-  that makes the tests faster, where they are the point. Some 30,000
+  When the last step was done, the coordinator named two things that remained,
+  the messages and the renaming of the branch. The curator missed a third: two
+  days earlier it had been agreed to mark the steps with tags, so that a
+  stranger can check out the state that fits an installed JDK. That stood in
+  the plan for the README, but not in the checklist of the series. The tags had
+  to come after the messages, since a tag points at a hash. The curator asked
+  for the new messages as a document to review.
+
+  In the first version the step names, old hashes and timings were gone, but
+  the result of the test runs stayed in each message, as proof. It had to be
+  published as a web page, since a path in the repository is no use on a phone.
+
+  The curator named the reader: somebody impatient who examines the repository
+  as a historic exhibit, wants to see what was changed, and cares nothing for
+  the process. For the second version the coordinator took out whatever spoke
+  of the process. This brought the messages only from some 34,000 characters to
+  30,000, because the lists of every file and call that had been touched were
+  not process and stayed.
+
+  The curator said that a message should hold the essential of what happened
+  and why, and that 19 commits were too many. Now neighbours that are one act
+  were joined: the move to JDK 11, for one, took in the retirement of an old
+  library that it made needless. The setting up of the exhibit and each repair
+  of a fault stayed apart. The third version had 14 messages with 15,000
   characters.
 
-  4. The curator set the limit: only the essential of what happened and why,
-  and fewer commits than the 19 that were left. The third version had 14
-  messages with 15,000 characters. Commits that make one act were joined, and
-  each repair of a fault kept its own.
+  Two more points were settled on the way. The tags were to be called
+  `ladder/...`, a name from the work that no stranger understands, and became
+  `modernization/...`. And the lines had been broken at 72 characters, an old
+  custom of e-mail and terminals. GitHub keeps such breaks, and a phone adds
+  its own, so now a paragraph is one line and only the title is short.
 
-  5. Then single sentences. A flowery one was first put plainly, and when the
-  curator asked whether it belongs there at all, deleted. The same with a
-  paragraph on jars and scripts: it was made fluent, the curator said that this
-  had not been the point and asked what it was meant to tell. The coordinator
-  then found nothing in it that the change itself does not show, and deleted
-  it.
-done: >-
-  In the new messages no line is broken by hand at 72 characters. The
-  coordinator had done so out of habit. A phone breaks the text at its own
-  width, and the breaks made by hand come on top. Only the title stays short.
+  The coordinator had put its open questions in the chat as "19→14" and "E5
+  content change", and the curator could not tell what was being asked. Written
+  out, with the reason for each join, they were answered at once. The final yes
+  was to come only after the curator had read the whole result.
 
-  What was taken out has a place of its own: the results of the test runs went
-  into the messages of eight tags, one for each version of the JDK, of Scala
-  and of ASM that the series passes through, and the course of the work stays
-  on the old branch.
+  That reading found two passages, and both went the same way. The coordinator
+  first improved the wording, the curator asked what the passage was there for,
+  and it was deleted. One explained the code and not the change. The other, on
+  jars and scripts, told only what the diff shows, and that checksums had been
+  compared. The first also made the curator ask for the printed pages that it
+  was about. A made-up notation for two operators was found there, and repaired
+  in the commit where it belongs.
+method: >-
+  How a message was shortened, seen on the commit that moves to Scala 2.13:
 
-  While reading the messages the curator had also asked for changes in what the
-  commits hold, in four files: the LaTeX style that prints Fortress code and
-  the PDF of the specification that is built with it, the `.gitignore`, and a
-  paragraph of the map of authors. A script built the series anew, and a
-  comparison of its last state with that of the old series showed the changes
-  in these four files and nothing else.
-worked: >-
-  The curator found the descriptions of the third version "generally
-  excellent", but for the paragraph on jars, and approved the whole when that
-  was gone, nine hours after the first remark. The finished series has 14
-  commits.
+  1. For each passage the first question is what it tells the reader that the
+  diff does not, and only then how it is worded.
+
+  2. Out went test results, other hashes, steps of the plan, checks that had
+  been made, and the list of jars, scripts and version numbers.
+
+  3. The edits in nine files, listed one by one, became one sentence with the
+  kinds of change.
+
+  4. What stayed was the reason: this Scala no longer brings the tasks by which
+  the build had called its compiler, and so the build calls it in another way.
+
+  How the series was written anew: a script took the 14 messages out of the
+  approved document, so that what had been read is what was committed, and
+  built the commits on the same base. The files at the end of the old and the
+  new series then differed only where a change had been approved: in the style
+  file and the PDF with the repaired notation, in the `.gitignore`, and in the
+  map of authors. So no tests were run again, and the branch was pushed over
+  the old one, which was kept as a backup.
+outcome: >-
+  The curator approved the whole nine hours after the first remark on the
+  messages, and the 14 commits stood on GitHub minutes later. The results of
+  the test runs went into the messages of eight tags, each with the lowest JDK
+  that the state needs.
+
+  In the evening the curator was surprised that the tags for JDK 11, 17 and 21
+  point at one commit. JDK 17 and 21 had needed no change of the code, and so
+  had no commit of their own, and the join had brought JDK 11 to the same
+  place. The page had said so, but the list of names in the chat had not. Once
+  the reason was clear, the curator kept all three, which lets a stranger find
+  a tag by the version that is installed.
 open: >-
-  The rule for the next commit message. That a message holds only the essential
-  of what happened and why, for a reader who does not care about the process,
-  and that its lines are not broken by hand, stands only in the document for
-  this series, `c2-proposal.md`. The protocol, with the rules for all work, was
-  not changed.
+  The rule for the next commit message stood only in the document for this
+  series. The plan's rule that messages are the log was not changed.
 
-  Two things were left for the curator to do: to push the tags from another
-  machine, which the session could not do from its container, and to rename the
-  new branch to `main`.
+  The curator still had to push the tags, which the session could not do from
+  its container, and to rename the branch to `main`.
 from:
-  matter: 482ca594-e7a8.2,3,4 e4c8db06-5a09.2,3,4
-  wrong: 482ca594-e7a8.2 6a239e87-2ce2.2 fcb3db44-64a6.3,4 c40abfcf-b05b.2,3
-  why: e4c8db06-5a09.3
+  matter: 482ca594-e7a8.2 eae34322-c871.4,5 4054ddb5-b112.1
+  course: >-
+    482ca594-e7a8.2,3,4 e4c8db06-5a09.2,3,4 e32968a9-c8f6.1,5,6
+    a53411a9-59bf.1,2 822d6085-b3b4.1,2 70a4b1b4-9cb6.2,5
+    37219f2b-c3f7.1,2,4,5,6,7 fcb3db44-64a6.2,3,4,5,7 09df7b68-b68c.1
+    b6ea9eec-3eb3.1 6a239e87-2ce2.1,2 747f499c-b48b.2,3 992976d5-f400.1,2,4,6
+    c40abfcf-b05b.2,4,5,6,7,8,9,10 e15f5fb7-5312.1,2,3 6203a250-9a14.1,2
+    a92c4972-7b24.1,4,6 3acfdb3d-1a82.1,2,4,5 228d40f7-0f7b.1,3,7
+    bdd1944a-0c17.2,3,4 1ce06cf4-e006.1,2,3 15f7a021-6a16.1,3 3fd2b926-e1b4.2
+    ebcc35cd-073f.1 674ba0e2-61cd.1,2 a070ed65-7323.2 453b5aca-b004.1
+    77c6bdb6-2129.1,2,3 4e11099a-f7c5.1,2,3,4 7fbb26a9-27f8.1,2,7
+    16ee76bf-fb9c.1,2,4 509d0d52-ba1c.2
   method: >-
-    37219f2b-c3f7.5,6,7 09df7b68-b68c.1 fcb3db44-64a6.2,4,5 6a239e87-2ce2.1,2
-    747f499c-b48b.2,3 992976d5-f400.1,2,4,6 c40abfcf-b05b.4,5,6,7,8,9,10,11
-    1ce06cf4-e006.1,2 002ecd2b-3988.1,2 15f7a021-6a16.1,3 3fd2b926-e1b4.2
-    ebcc35cd-073f.1 494401db-1a3e.1 a070ed65-7323.2 453b5aca-b004.1
-    77c6bdb6-2129.2,3 4e11099a-f7c5.1,2,3 2b82c0a4-57f0.1
-  done: >-
-    a92c4972-7b24.1,4,6 3acfdb3d-1a82.1,2,4,5 747f499c-b48b.2
-    94449d5a-1169.1,2,3
-  worked: a070ed65-7323.1,2 bfdb02f8-b43b.1
-  open: 94449d5a-1169.5,7
+    4e11099a-f7c5.1,2,3 77c6bdb6-2129.2,3 2b82c0a4-57f0.1 50829f27-91ea.3
+    1ce06cf4-e006.4 94449d5a-1169.1,2
+  outcome: >-
+    bfdb02f8-b43b.1 747f499c-b48b.2 94449d5a-1169.3,4 b94fb48e-7b61.1
+    47f5d585-fe93.1 cda7a387-c203.1,2,3,5 002ecd2b-3988.4 8629e1b4-d27a.1,5
+  open: 94449d5a-1169.5,7 eae34322-c871.2,4
 commits: >-
-  d9ee1a3ddb the plan with the rule, d6c2b132fc c50820244e e722de2b6f the three
-  versions, 4de175ca4d the paragraph deleted, 8332bd34fa the last commit of the
-  finished series
+  d9ee1a3ddb both plans with the rule, d6c2b132fc c50820244e e722de2b6f the
+  three versions of the proposal, 9622f9db3e the repaired notation, 4de175ca4d
+  the paragraph deleted, 8332bd34fa the last commit of the finished series,
+  d734150209 the script for the tags
 workers: >-
   agent-a582f0fd and agent-a3bff516, two of the workers whose briefs ask for
   the process in the message. Their transcripts lie only on the branch
-  `transcripts`, under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
-docs: modernization-plan.md, rebuild-plan.md, c2-proposal.md
-phases: 7
+  `transcripts`, under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/. The
+  coordinator wrote the proposal and the script itself.
+docs: modernization-plan.md, rebuild-plan.md, readme-plan.md, c2-proposal.md
+phases: 5, 7
 kind: public texts, text that its reader cannot use

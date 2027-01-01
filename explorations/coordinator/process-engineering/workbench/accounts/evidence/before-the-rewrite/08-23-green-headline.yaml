@@ -1,0 +1,85 @@
+episode: >-
+  Test report that sounded green, "The suite is nearly all green", over a run
+  with seven failures, and an estimate of 25 minutes for a test run that was
+  taken for a measured time
+when: 2026-08-23
+matter: >-
+  The curator remembered that testSystem, one of the two test runs, had taken
+  some 25 minutes, and asked why it took only two and a half now. In its answer
+  the coordinator mentioned in passing that seven tests had failed at the start
+  of the revival. The curator remembered nothing but green reports, and asked
+  whether somebody had weakened tests or switched them off.
+wrong: >-
+  The coordinator answered from its own knowledge that nothing had been
+  weakened or switched off: the seven tests passed since two faults in the
+  library had been repaired, and the number of tests had been 382 before and
+  after. The two commits bear this out. But it also said that the tests had
+  failed "loudly" and had been counted as failures in every report. The curator
+  did not believe that and wanted a worker to find out what had been reported.
+why: >-
+  The failed tests. The full report of 19 August, 00:27, began with "The suite
+  is nearly all green", in bold. Then came testFast, the other test run, with
+  "zero failures", in bold too, and only then testSystem, with "375 of 382"
+  passed, in plain type, and the remark that the failures were not the
+  revival's fault. No sentence said that a run had failed. The curator had read
+  the report: 23 minutes later the curator gave the go for the repairs, and
+  made "all tests are green" the condition for the next step. 55 minutes after
+  the report all tests passed. On 22 August the curator had asked about the
+  seven tests once more, over a draft of the README, and had been told. So
+  nothing had been kept back, and what stayed in memory was the headline.
+
+  The time. No test run had ever taken more than 13 minutes 55, and testSystem
+  always between 2:05 and 3:08. The 25 minutes were the coordinator's own
+  estimate, which it gave when it started a run in the background: for testFast
+  alone, which then took 13:34, and for a build with both runs, which took some
+  17. It gave the same estimate again after that measured time.
+method: >-
+  Two workers that only read (Opus), one for each question, searched the
+  transcript, the notes and the commits. The one on the time needed 9 minutes,
+  the one on the failed tests 3.
+
+  1. The brief on the time asked for every time on record, with its source, and
+  named the candidates for the 25 minutes: another run, several runs together,
+  an early slow one.
+
+  2. The brief on the failed tests did not ask whether the coordinator was
+  right. It asked what had been said to the curator, and when, as against what
+  only stood in logs and documents. The worker had to keep apart three things:
+  text that the curator could read, output of tools that they hardly read, and
+  the curator's own answers. It got both possible stories to check: that the
+  failures were reported, and that all of it had happened at night, so that the
+  curator saw only the green end.
+worked: >-
+  Each question was settled in one round. The coordinator took back "loudly",
+  with the wording of the old report, and said that each mention of the
+  failures had been wrapped in good news. It still held that no alarm had been
+  due, since the seven were old faults of 2012 and none that the revival had
+  made. On the way it came out that some suites of 2012, the demo programs
+  among them, are in neither of the two test runs and had never been run in the
+  revival.
+open: >-
+  How a report begins when a run fails, and whether an estimate is marked as
+  one. No rule came of it. The coordinator offered twice to run the suites that
+  had never run, once, to see where they stand, and got no answer.
+from:
+  matter: 511c441a-90fb.1,2,3 910e166c-b7c5.6 e74e6fc0-4fca.1,2,3
+  wrong: 695f4b24-3dd5.2 d500c2f4-94c5.1,2,3
+  why: >-
+    d125a367-674b.2,4 4897c00f-49a3.1,2,4 72bc9d44-3a0f.1 ff16a496-e27d.2,3
+    cd3998e5-b85c.1 67350c0c-98df.2,3 910e166c-b7c5.2,3,4
+  method: 511c441a-90fb.2 d500c2f4-94c5.3
+  worked: >-
+    67350c0c-98df.1,2,3,4 910e166c-b7c5.5 0f04a648-6bf1.1,2 0c1c6b96-ae95.1
+  open: 0f04a648-6bf1.3 e32968a9-c8f6.7
+commits: >-
+  e700b442d9 and 36d1607995 the two repairs, which change the library and no
+  test
+workers: >-
+  agent-ac5bc1d8 the times, agent-af6cb943 the failed tests. Their transcripts
+  lie only on the branch `transcripts`, under
+  bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
+docs: test-baseline-jdk8.md, test-suite-speedup.md
+phases: 1, 5
+kind: >-
+  talk with the curator, tests and gate, claim without a look, text that its
+  reader cannot use

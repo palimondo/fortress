@@ -1,0 +1,105 @@
+{
+ "pieces": {
+  "08-22-builds-to-workers": {
+   "a": "the compactions: your remark that they come from too little delegation, the proposal of 23 August that workers do the steps, your question at 07:12 why the coordinator was compacted all the same, what filled its context, the limit raised to a million tokens, and the brief for a fresh context on the 24th",
+   "b": "how the redone upgrade was carried out: the plan written as a contract and attacked by a reviewer, one worker for each step, what the briefs say, the checks between two workers, the two workers taken for dead, the blocked pushes, and what the sixteen steps took"
+  }
+ },
+ "groups": [
+  {
+   "name": "08-21-test-run-time",
+   "topic": "the time that the two test runs, testFast and testSystem, take: where it goes, what was changed about it, and its place in the clean series of commits for the upgrade of the toolchain",
+   "from": "2026-08-21",
+   "to": "2026-08-23",
+   "phases": [
+    2,
+    5
+   ],
+   "files": [
+    "08-21-test-run-time"
+   ]
+  },
+  {
+   "name": "08-21-wall-of-text",
+   "topic": "the length of the coordinator's answers, for a curator who reads on a phone and often hours behind, and what the curator asked for about it from 21 to 23 August",
+   "from": "2026-08-21",
+   "to": "2026-08-23",
+   "phases": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "files": [
+    "08-21-wall-of-text"
+   ]
+  },
+  {
+   "name": "08-22-builds-to-workers",
+   "topic": "how the second, clean upgrade of the toolchain was carried out: its plan, the workers for its steps, their briefs, and what the coordinator and the curator did and saw while they ran",
+   "from": "2026-08-22",
+   "to": "2026-08-23",
+   "phases": [
+    5,
+    6
+   ],
+   "files": [
+    "08-22-builds-to-workers/b"
+   ],
+   "why": "The steps were given to workers to spare the coordinator's context, and what came of that is told with the compactions; how such a plan is written, checked and carried out step by step is a piece of work of its own, and would not fit there any more."
+  },
+  {
+   "name": "08-22-rules-lost-to-compactions",
+   "topic": "the compactions of the coordinator's context: what becomes of the rules and decisions of the collaboration, the file `protocol.md`, the handing of work to workers so that the context lasts, and the limit of the context",
+   "from": "2026-08-22",
+   "to": "2026-08-24",
+   "phases": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "files": [
+    "08-21-rules-lost-to-compactions",
+    "08-22-builds-to-workers/a"
+   ],
+   "why": "One message of yours, shortly after midnight on 22 August, began both: it put the many compactions down to too little delegation and told the coordinator to have the lost rules recovered; and both came to an end with one message on the 23rd, in which you had the protocol read again and raised the limit."
+  },
+  {
+   "name": "08-23-commit-messages",
+   "topic": "the commit messages of the clean series for the upgrade of the toolchain, and their review by the curator: what they say, how long they are, how many commits there are, and the tags",
+   "from": "2026-08-23",
+   "to": "2026-08-23",
+   "phases": [
+    5,
+    7
+   ],
+   "files": [
+    "08-23-commit-messages"
+   ],
+   "why": "The forgotten decisions and the protocol came up in the middle of this review, but they belong to the talk about the compactions; the review itself went on from the first remark to your approval as one talk."
+  },
+  {
+   "name": "08-23-green-headline",
+   "topic": "the curator's questions of the morning of 23 August about the test runs of the upgrade: how long they had taken, what had been reported about their results since 19 August, and which suites belong to them",
+   "from": "2026-08-23",
+   "to": "2026-08-23",
+   "phases": [
+    1,
+    5
+   ],
+   "files": [
+    "08-23-green-headline"
+   ],
+   "why": "This one is a doubtful case, since it began with your question how much the faster test runs had gained; it stays apart because within minutes it was no longer about the speed but about whether the reports had been true, and it stays whole because the answer about the times brought up the failed tests."
+  }
+ ],
+ "beside": [
+  "12-25-full-context seems to take up the question that 08-22-rules-lost-to-compactions leaves open, whether a full context makes the coordinator worse, but four months lie between.",
+  "08-30-dead-worker seems to touch 08-22-builds-to-workers: in both the coordinator misjudged whether a worker was still alive, here taken for dead and there for running, and in both an interrupt of a turn had killed a worker.",
+  "08-30-link-in-a-long-message seems to touch 08-21-wall-of-text: a week later a link was lost in a long message.",
+  "09-23-wall-of-text-spiral seems to touch 08-21-wall-of-text: the way out that it dug out of the transcripts, to gather the remarks and answer them later, may be the order of 21 August.",
+  "09-19-own-reading seems to touch 08-22-rules-lost-to-compactions: there too it is about what a compaction loses and what is read after it, but four weeks lie between."
+ ]
+}

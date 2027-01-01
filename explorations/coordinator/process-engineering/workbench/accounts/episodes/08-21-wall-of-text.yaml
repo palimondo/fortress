@@ -1,102 +1,145 @@
 episode: >-
-  Wall of text in August: the coordinator wrote more in a day than the curator
-  could read, and three orders for short answers held for two hours at most
+  Wall of text in August: the curator read hours behind, and three orders for
+  short answers held only for messages with a fixed form, such as a receipt or
+  a step's report; questions brought long answers back
 when: 2026-08-21 to 2026-08-23
 matter: >-
-  The curator reads the conversation on a phone, often hours behind, and
-  answers passage by passage. On 21 August the coordinator's answers came
-  faster than the curator could read them, and the questions that needed a
-  decision lay buried in them. The curator called this the wall of text, a
-  failure mode, and asked for a way out of it.
-wrong: >-
-  From 14:30 to midnight the coordinator wrote some 130,000 characters. Up to
-  17:22 half of its answers to the curator had more than 3,100 characters. They
-  dealt with every point that the curator had touched, with its background. The
-  coordinator itself said that such answers had buried the one thing that the
-  curator needed to act on. Fifteen messages between 19:55 and 23:39 said only
-  that the same file still waited for the curator's decision. When a turn ended
-  while a file was not committed, a hook of the platform asked for the commit,
-  and each time the coordinator wrote once more why it made none. Shortly
-  before midnight the curator spoke of an endless downward spiral: what was
-  still to be read grew faster than it could be read.
-why: >-
-  Not found. Compactions, in which a summary replaces the coordinator's full
-  context, do not explain it. The summaries carried the first order on for a
-  day and a half, and only those of 23 August, 07:06 to 10:31, lacked it. Twice
-  the answers grew long again within three minutes after a compaction, but
-  after two other compactions they had stayed short.
+  The curator reads the conversation on a phone, from top to bottom, and
+  answers passage by passage. The coordinator, Claude Fable, went on working
+  and writing meanwhile. On the afternoon of 21 August half of its answers to
+  the curator had more than 3,100 characters.
 
-  Two things were seen that may have had a part in it. Neither is shown to be
-  the cause. First, the orders spoke of acknowledgments and reports, and the
-  long texts were answers to questions: on 21 August four of five messages of
-  the curator's held one. Second, the first order got shorter from summary to
-  summary, though it was carried on. In the first of them it stood in the
-  curator's words, with the reason, and two hours later as five words in a list
-  of shell settings. In the morning of 22 August the coordinator added to it
-  that questions of substance still get real answers, an exception that the
-  curator had not made.
-done: >-
-  Three orders of the curator's within two days.
+  So the curator answered texts that events had overtaken. They pasted part of
+  an old message and asked whether the change in it was already running. The
+  reply ended with a question on raising the level of the Java sources, and the
+  curator could no longer tell whether the move to Java 25 was finished. They
+  called this the wall of text, from which they had to recover.
+course: >-
+  The first order came on the 21st at 17:22: only gather the feedback,
+  acknowledge it shortly, and work through it later as one batch. The
+  coordinator named the fault: long answers on several topics had buried the
+  one thing that the curator had to act on. For three quarters of an hour its
+  answers had some 220 characters, also to questions.
 
-  1. 21 August, 17:22: only gather the feedback, acknowledge it shortly, and
-  work through it later as one batch. Where something is to be done at once,
-  the curator says so.
+  Then the curator asked for advice on a new README, and the coordinator put it
+  into one message with a proposal on the speed of the tests, 2,800 characters.
+  It had not forgotten the order. Less than a minute before, its context had
+  been compacted, that is, replaced by a summary, and this summary held the
+  order in the curator's words and the advice to keep this very reply compact.
+  Long answers went on until midnight. Many were asked for, since the curator
+  wanted things explained.
 
-  2. 22 August, 07:21: only terse acknowledgment from now on.
+  Other text answered no question. A repaired file waited for the curator's
+  decision, and at the end of each turn a hook of the platform asked for its
+  commit. Fifteen times that evening the coordinator wrote why it made none.
+  The decision itself stood as the second of three points at the end of a long
+  report, which the curator had not reached. They met one of the fifteen
+  messages and had to ask what it was about. Given the background and the
+  choices in one place, they decided within the hour.
 
-  3. 23 August, 10:57, while workers redid the upgrade of the toolchain step by
-  step and the coordinator reported each step: short progress reports, no
-  stories with timings and changes. The coordinator answered with the form that
-  it would use, "R6 green, R7 launched", unless something goes wrong. R6 and R7
-  are two steps of the upgrade.
-worked: >-
-  None of the orders made the answers short for more than two hours. The
-  lengths given here are medians.
+  By then the curator was seven hours behind, and asked whether to read on
+  first or to let the next work begin, the rebuild of the Java upgrade as a
+  clean series of commits. What helped was the answer that nothing in the
+  rebuild depended on what was unread, so that it could run while the curator
+  read.
 
-  The first held for three quarters of an hour. An answer had 220 characters,
-  also when there was a question: two lines with the answer, and "full story on
-  request". At 18:07 the curator asked for advice on the README, a proposal on
-  the speed of the tests was ready too, and the coordinator put both into one
-  message of 2,800 characters. From then to midnight an answer had 2,200.
+  In the night the curator had the rules of the collaboration, some of them
+  lost through compactions, recovered into a file, `explorations/protocol.md`.
+  It says to hold edits and acknowledge briefly, and to be terse when
+  requested, but also to teach and not to gloss over. Six hours later a remark
+  on one sentence of the README, with a question in it, again got a long
+  answer.
 
-  The second held for two hours, at 380 characters. In this time the curator
-  dictated changes to the README sentence by sentence. The coordinator answered
-  each with a line that named the change, such as "Queued: section title
-  'Building and running', placed at the end", and changed the text only when
-  the curator said so, for all points together. For the rest of the day an
-  answer had 1,200.
+  So the second order came, on the 22nd at 07:21: only terse acknowledgment,
+  with a reminder of the protocol. While the curator went through the README
+  sentence by sentence, this mostly held. At 08:32 they released the batch and
+  asked several questions at once, and from then on the answers grew. In its
+  summary the coordinator had added to the order that questions of substance
+  still get real answers, an exception that the curator had not made.
 
-  The third held for the 40 minutes until the upgrade was finished. Eight of
-  the eleven reports had fewer than 70 characters. This order was about one
-  kind of message only, and in its answer the coordinator had given that kind a
-  fixed form and named the case in which it would say more. Whether that is why
-  it held cannot be told: the time was short, and no compaction fell into it.
+  On the 23rd workers carried out the rebuild, and the curator, who wanted a
+  message at each major step, got commit numbers, timings, tables, and notices
+  that a worker was still waiting. The third order, at 10:57, asked for short
+  progress reports. The coordinator named a form, one line such as "R6 green,
+  R7 launched", where R6 and R7 are steps of the rebuild, and the case for
+  more: something goes wrong or deviates. It kept to this until the rebuild was
+  finished, 40 minutes later, and its next three answers were short too, across
+  four compactions. Then a question brought a long one again.
 
-  In the evening of the 23rd, when the talk turned to what could be done with
-  Fortress, an answer had 2,200 again.
+  That afternoon also showed that short is not enough. Two open decisions stood
+  in one line at the end of an answer on another matter, in the coordinator's
+  own shorthand, and the curator asked what this was. Set out at greater
+  length, with their background, both were decided in one reply.
+method: >-
+  From each of these forms the curator could go on without asking back.
+
+  1. Remarks on a text: one line that names the change, such as "Queued:
+  section title 'Building and running', placed at the end". All changes are
+  made together when the curator says so.
+
+  2. A sentence that the curator dislikes: two or three new wordings, and which
+  one the coordinator would take.
+
+  3. A question in passing: the answer in two lines, and the offer of the full
+  story.
+
+  4. Work that runs: one line for each step, and more only if something goes
+  wrong.
+
+  5. A long explanation: a document behind a link, with a message of two
+  sentences. To be reviewed on the phone, a text needs a page with a link, and
+  not a path in the repository or a diff. Plain Markdown is enough.
+
+  6. A decision: what it is about, the choices with letters, and a link to the
+  place. It must be understood without the messages before it, and it does not
+  stand at the end of a report.
+outcome: >-
+  What held was the form of one kind of message, for as long as such messages
+  came. The orders spoke of acknowledgments and reports, while most long texts
+  answered questions.
+
+  Forgetting does not explain the first relapse. It may have helped the third:
+  in the summaries the first order shrank to a few words, and the five before
+  the third order held nothing on the length of answers to the curator.
+
+  Length alone was not the trouble. On the evening of the 23rd the curator read
+  along and asked one question after another about virtual machines. The
+  answers were long, and no complaint came.
 open: >-
-  How a question gets a short answer. And how there is less to read at all: the
-  coordinator had begun to put long texts into documents, but those have to be
-  read too. At midnight of the 21st two that it had written that day, of 1,500
-  and 1,700 words, lay unread.
+  How long the answer to an ordinary question should be. Sometimes the question
+  said it: one asked for a terse reply and got it, another asked for a lesson.
+  How there is less to read at all, since documents have to be read too. Two
+  written on the 21st lay unread at midnight. And the hook still asked for a
+  commit while a file waited for a decision.
 from:
-  matter: 8c8692c2-9e0c.1,2,3,4 07113862-7066.2 09df7b68-b68c.1
-  wrong: >-
-    9f5588a4-ed32.4 7ddeb403-f2f3.20,21 97118f8f-c0fd.1 c1ee935f-800b.1
-    35bc1e71-5a6e.4,5
-  why: 8c8692c2-9e0c.2 566e653f-d217.1
-  done: >-
-    8c8692c2-9e0c.1,2,4 f26ed6d5-ad63.5 9f5588a4-ed32.1,2 566e653f-d217.1,2
-    726ce13c-1f4d.1 d3193b45-b564.1
-  worked: >-
-    163d4e7a-706a.1,2 3a1f0983-0794.4 be01c22c-45a8.1 febd3db5-b279.1,2
-    a8717eaa-065f.1 be06131b-682c.1
-  open: 35bc1e71-5a6e.1 164030d3-d75a.1,9
+  matter: >-
+    1530716d-99a4.1,2 43c7df81-d395.6 f951ba47-793b.1,3,4 a38b2ab5-b923.1,2,4,8
+    8c8692c2-9e0c.2,3 7ddeb403-f2f3.20,21
+  course: >-
+    8c8692c2-9e0c.1,2,4 9f5588a4-ed32.1,2,4 f26ed6d5-ad63.5 3a1f0983-0794.4,5
+    be01c22c-45a8.1,2,12,13,16,17 02ad3c04-b45a.10 97118f8f-c0fd.1
+    e740b177-7dce.1 c1ee935f-800b.1,2 edcb3729-1964.1,3,4,5,6 24da97e2-6c80.1,2
+    b8083232-43c9.1 35bc1e71-5a6e.1,4,5 164030d3-d75a.1,8,9,10
+    78a34778-6120.7,9 79c0ba90-9a08.5,6 7a5cb976-7928.1,2 cd3998e5-b85c.1,2
+    566e653f-d217.1,2 049635ba-e0fe.1 d8b1374a-c106.1 dd4c7b20-b4bd.2
+    726ce13c-1f4d.1 d3193b45-b564.1 747f499c-b48b.1 cadb9d4e-9e78.1
+    3acfdb3d-1a82.6,7 228d40f7-0f7b.1,2,3,7 bdd1944a-0c17.2,3,4,6,7
+    1ce06cf4-e006.1,4 7fa9db02-aff5.1 156b9228-0063.1 be06131b-682c.1,8
+    84ce7ae1-06e8.1 ff16a496-e27d.2,3
+  method: >-
+    a8717eaa-065f.1 febd3db5-b279.1 be06131b-682c.1 a9831812-893b.2,3,4
+    f51f8782-785d.2,3,4 163d4e7a-706a.1,2 9367b2d2-2021.1 f02f1433-fc79.1,2
+    07113862-7066.1 09df7b68-b68c.1 ec3174a0-7264.2,3 80714416-332a.1,2
+    bdd1944a-0c17.2,5,6,7
+  outcome: d3193b45-b564.1 566e653f-d217.1,2 ddcd5d76-e714.1 a447f418-7442.1
+  open: >-
+    164030d3-d75a.1,9 e740b177-7dce.1 7fa9db02-aff5.1 e364eced-869f.3
+    35bc1e71-5a6e.1
+commits: 505d3ba480 the protocol
 workers: >-
-  None. For this account the lengths were counted over the conversation, and
-  the 41 summaries were read in the transcript of the first session, on the
-  branch `transcripts`.
-phases: 3, 4, 5, 6
+  None. The summaries lie in the transcript of the first session, on the branch
+  `transcripts`.
+phases: 1, 3, 4, 5, 8
 kind: >-
   talk with the curator, text that its reader cannot use, rule known and not
   followed

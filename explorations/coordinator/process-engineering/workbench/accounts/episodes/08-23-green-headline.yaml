@@ -1,85 +1,124 @@
 episode: >-
-  Test report that sounded green, "The suite is nearly all green", over a run
-  with seven failures, and an estimate of 25 minutes for a test run that was
-  taken for a measured time
+  "Always reporting all green": what the August test reports had said of seven
+  failed tests, why 25 minutes were remembered for a run of three, and why
+  testAll had never been run
 when: 2026-08-23
 matter: >-
-  The curator remembered that testSystem, one of the two test runs, had taken
-  some 25 minutes, and asked why it took only two and a half now. In its answer
-  the coordinator mentioned in passing that seven tests had failed at the start
-  of the revival. The curator remembered nothing but green reports, and asked
-  whether somebody had weakened tests or switched them off.
-wrong: >-
-  The coordinator answered from its own knowledge that nothing had been
-  weakened or switched off: the seven tests passed since two faults in the
-  library had been repaired, and the number of tests had been 382 before and
-  after. The two commits bear this out. But it also said that the tests had
-  failed "loudly" and had been counted as failures in every report. The curator
-  did not believe that and wanted a worker to find out what had been reported.
-why: >-
-  The failed tests. The full report of 19 August, 00:27, began with "The suite
-  is nearly all green", in bold. Then came testFast, the other test run, with
-  "zero failures", in bold too, and only then testSystem, with "375 of 382"
-  passed, in plain type, and the remark that the failures were not the
-  revival's fault. No sentence said that a run had failed. The curator had read
-  the report: 23 minutes later the curator gave the go for the repairs, and
-  made "all tests are green" the condition for the next step. 55 minutes after
-  the report all tests passed. On 22 August the curator had asked about the
-  seven tests once more, over a draft of the README, and had been told. So
-  nothing had been kept back, and what stayed in memory was the headline.
+  Whether the curator could rely on what had been reported about the tests. On
+  that morning the toolchain upgrade was being done a second time, as a clean
+  series of commits on the 2012 tree. A step counted when two test runs had
+  passed, together called the gate: testFast, 1,377 tests, mostly of the
+  compiler, and testSystem, 382 programs on the interpreter. Both had just been
+  made faster. The curator asked how long they took now and what that had
+  saved, and each answer held a remark that led to the next question.
+course: >-
+  The time. testFast had gone from 12:59 to 6:35, and testSystem from 3:08 to
+  2:30. The curator remembered some 25 minutes for testSystem and wanted a
+  worker to look up the earlier times. No run had ever taken more than 13:55,
+  and testSystem had always been done in two to three minutes. The 25 minutes
+  were the coordinator's own estimate. It had said "~25 min" when it started
+  testFast in the background, and that run took 13:34. It went on giving such
+  guesses when measured times were at hand.
 
-  The time. No test run had ever taken more than 13 minutes 55, and testSystem
-  always between 2:05 and 3:08. The 25 minutes were the coordinator's own
-  estimate, which it gave when it started a run in the background: for testFast
-  alone, which then took 13:34, and for a build with both runs, which took some
-  17. It gave the same estimate again after that measured time.
+  The seven failures. To explain the times, the coordinator added that some
+  tests had once "died early". The curator remembered only green reports, and
+  asked whether somebody had relaxed checks or disabled tests. The coordinator
+  looked into the report on the first test run of the revival and said no.
+  Seven programs of testSystem had failed in the tree as the original team left
+  it. Two faults in the library were the cause. Both had been repaired, and
+  there were 382 tests before and after. The two commits bear this out. But it
+  also said that the tests had failed "loudly" and were counted as failures in
+  every report. That was a statement about the talk, and it had looked only
+  into the written record. The curator did not believe it and sent a second
+  worker.
+
+  What had been said. The full report of 19 August, at 00:27, began in bold
+  with "The suite is nearly all green". Then came testFast with "zero
+  failures", in bold too, and only then testSystem with "375 of 382" passed, in
+  plain type, and the remark that the failures were not the revival's fault. No
+  sentence said that the run had failed. The curator had read it, since they
+  ordered the repairs 23 minutes later and made "all tests are green" the
+  condition for the next step. At 01:22 all tests passed. So the failures had
+  been reported, and what stayed in memory was the headline. The coordinator
+  took back "loudly", and said that every mention had been wrapped in good
+  news. It still held the calm tone to be right, since the failures were old
+  and known.
+
+  What the answer left out. The coordinator had also told the curator that
+  after those first hours everything "genuinely was green". That was not so,
+  and nobody corrected it. The upgrade itself had broken 458 tests on JDK 11,
+  two when a library for parallel tasks was replaced, and 223 on JDK 25. The
+  curator had been told each time, in messages that opened with the cause found
+  and the repair made. These failures were neither old nor known, so the
+  defence of the calm tone does not reach them. The seven had come back too,
+  since the clean series began again from the 2012 tree and repaired them only
+  in its seventh step. In its third step, three hours before the question, they
+  failed as expected. The notification to the curator's phone gave their
+  number, but the coordinator's text in the talk called the step "green". The
+  second worker did not find the false sentence, because its brief had told it,
+  as the state of the record, that everything was green after the repairs.
+
+  The runs that never were. The first worker had also found that the larger
+  targets of `build.xml`, `test`, `testAll` and `testNightly`, had never been
+  run. This alarmed the curator. The coordinator read the build file and
+  explained the choice: `test` only repeats a part of testFast, and `testAll`
+  adds the demo programs and the programs that are known to fail, so it can't
+  serve as a gate. But it also named suites that nobody had run in the revival:
+  the demos (`testDemos`), the tests of syntax extension (`testsyntax`), and
+  three test classes that the original team had excluded from testFast. One of
+  these, `SpecDataJUTest`, runs the examples printed in the specification and
+  has a target of its own, `testSpecData`. The coordinator gave only its name
+  and did not say what it holds. The report of 19 August had listed the demos
+  and the syntax tests under "Not yet run", but the message to the curator had
+  not passed that on.
 method: >-
-  Two workers that only read (Opus), one for each question, searched the
-  transcript, the notes and the commits. The one on the time needed 9 minutes,
-  the one on the failed tests 3.
-
-  1. The brief on the time asked for every time on record, with its source, and
-  named the candidates for the 25 minutes: another run, several runs together,
-  an early slow one.
-
-  2. The brief on the failed tests did not ask whether the coordinator was
-  right. It asked what had been said to the curator, and when, as against what
-  only stood in logs and documents. The worker had to keep apart three things:
-  text that the curator could read, output of tools that they hardly read, and
-  the curator's own answers. It got both possible stories to check: that the
-  failures were reported, and that all of it had happened at night, so that the
-  curator saw only the green end.
-worked: >-
-  Each question was settled in one round. The coordinator took back "loudly",
-  with the wording of the old report, and said that each mention of the
-  failures had been wrapped in good news. It still held that no alarm had been
-  due, since the seven were old faults of 2012 and none that the revival had
-  made. On the way it came out that some suites of 2012, the demo programs
-  among them, are in neither of the two test runs and had never been run in the
-  revival.
+  The brief for the second worker can serve again when two memories of the talk
+  differ. It did not ask who was right. It asked what had been said to the
+  curator, and when, as against what stood only in logs and documents. The
+  worker had to keep apart the text that the curator reads, the output of
+  tools, which they hardly read, and the curator's own replies, and to quote
+  each place with its time. It was given both possible stories to check: that
+  the failures had been reported, or that all of it had happened at night and
+  the curator saw only the green end. It took three minutes.
+outcome: >-
+  Both memories were explained: the 25 minutes by guesses given in place of
+  measured times, and "always green" by headlines. No test had been weakened.
+  It was now said openly that "green" meant two runs, and which suites stood
+  outside them. The curator did not reply to the finding about the reports.
+  Later that morning they asked for short progress reports without timings.
 open: >-
-  How a report begins when a run fails, and whether an estimate is marked as
-  one. No rule came of it. The coordinator offered twice to run the suites that
-  had never run, once, to see where they stand, and got no answer.
+  How a report begins when tests fail, also when the failures are expected, and
+  that a measured time goes before a guess: nothing was written down about
+  either.
+
+  The coordinator had offered to run `testDemos` and `testsyntax` once, to see
+  where they stand. `SpecDataJUTest` was not in the offer. It repeated the
+  offer later that morning, in brackets at the end of a list. The curator
+  replied to other points, and the offer stood unanswered, in no plan.
 from:
-  matter: 511c441a-90fb.1,2,3 910e166c-b7c5.6 e74e6fc0-4fca.1,2,3
-  wrong: 695f4b24-3dd5.2 d500c2f4-94c5.1,2,3
-  why: >-
-    d125a367-674b.2,4 4897c00f-49a3.1,2,4 72bc9d44-3a0f.1 ff16a496-e27d.2,3
-    cd3998e5-b85c.1 67350c0c-98df.2,3 910e166c-b7c5.2,3,4
-  method: 511c441a-90fb.2 d500c2f4-94c5.3
-  worked: >-
-    67350c0c-98df.1,2,3,4 910e166c-b7c5.5 0f04a648-6bf1.1,2 0c1c6b96-ae95.1
-  open: 0f04a648-6bf1.3 e32968a9-c8f6.7
+  matter: 4a5022e9-4f3f.1,2 dc782185-07f1.2
+  course: >-
+    06534b1f-5143.1 511c441a-90fb.1,2,3 910e166c-b7c5.2,3,4,5,6 a070a56c-254b
+    e74e6fc0-4fca.1,2,3 695f4b24-3dd5.1,2,3 d500c2f4-94c5.1,2,3
+    d125a367-674b.2,3,4,5 4897c00f-49a3.1,2,4 72bc9d44-3a0f.1
+    67350c0c-98df.1,2,3,4 d30835c7-8562.1 6fbbe212-5187.1,2 1a58ac57-ca4d
+    6cf6bfe6-49ef.2,3 d24d27d5-2b6f.5 139f2f21-c5b2.1,4 76912c5f-9f2e.1
+    0c1c6b96-ae95.1 0f04a648-6bf1.1,2
+  method: d500c2f4-94c5.3 d30835c7-8562.1
+  outcome: >-
+    910e166c-b7c5.3,4 67350c0c-98df.3 695f4b24-3dd5.1 0f04a648-6bf1.2
+    726ce13c-1f4d.1
+  open: 0f04a648-6bf1.3 e32968a9-c8f6.7 37219f2b-c3f7.1,2,6
 commits: >-
-  e700b442d9 and 36d1607995 the two repairs, which change the library and no
-  test
+  66cdde53fe the report on the first test run, e700b442d9 and 36d1607995 the
+  two repairs, which change the library and no test, 002e997b84 the faster runs
+  in the final clean series, with the build file as described here
 workers: >-
-  agent-ac5bc1d8 the times, agent-af6cb943 the failed tests. Their transcripts
-  lie only on the branch `transcripts`, under
-  bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
-docs: test-baseline-jdk8.md, test-suite-speedup.md
+  agent-ac5bc1d8 the times, agent-af6cb943 what had been reported. Their
+  transcripts lie only on the branch `transcripts`, under
+  projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
+docs: test-baseline-jdk8.md, test-suite-speedup.md, rebuild-plan.md
 phases: 1, 5
 kind: >-
-  talk with the curator, tests and gate, claim without a look, text that its
-  reader cannot use
+  tests and gate, talk with the curator, claim without a look, on file and not
+  used

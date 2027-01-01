@@ -1,0 +1,141 @@
+episode: >-
+  Compactions of the coordinator's context in August: rules and decisions
+  dropped out of the summaries, neither `protocol.md` nor delegation stopped
+  it, and the limit was raised to a million tokens
+when: 2026-08-22 to 2026-08-24
+matter: >-
+  When the coordinator's context is full, it is compacted: a summary takes the
+  place of the conversation. The curator had set the limit at 200K tokens,
+  believing that a model works worse in a fuller context. In fact the
+  compaction came at some 145K, and fourteen times on 22 August. The rules of
+  the collaboration stood for the most part only in the conversation and its
+  summaries.
+
+  Shortly after midnight on the 22nd the curator remarked that so many
+  compactions look like a failure to delegate work to workers. If the
+  coordinator no longer knew the rules for this, it should have a worker
+  recover them from the transcript.
+course: >-
+  The coordinator answered that the rules had survived. It had looked only at
+  its own summary, which does not show what it has dropped. The curator ordered
+  the recovery a second time. Held against the worker's report, the coordinator
+  found four rules gone: choices are put into the chat and not into the tool
+  for questions; an explanation teaches and does not gloss over; no order is
+  ascribed to the curator without the curator's words; a worker's brief names
+  its reader and the earlier research.
+
+  CLAUDE.md is loaded by every context. The curator had the rules written into
+  a file to which CLAUDE.md points, `protocol.md`, to be read at the start of a
+  session. But a compaction is no start of a session. In the next 37 hours
+  there were 23 compactions, and the coordinator read the whole file twice:
+  once to amend it, and once on the curator's order.
+
+  Early on the 23rd the coordinator asked three times whether to bring the
+  branch `main` up to date, which it had long done after every push. The rule
+  stood in the file, but worded too narrowly. Nor was it marked as the
+  curator's word or as inferred, as only 19 of the 37 rules were, and so it
+  read as something to confirm. But the coordinator had not even opened the
+  file before it asked. The rule was written anew, with the curator's words,
+  their day, how far it reaches, and "do not re-ask".
+
+  That morning the upgrade of the toolchain was to be done again as a clean
+  series of commits. Its plan had a checklist and was written to survive
+  compactions, as the curator had wanted. To spare the coordinator's context,
+  the curator had workers carry out the steps, read their part of the plan
+  themselves, commit, and tick the checklist. The coordinator made only the
+  first six commits, which needed no build. The curator compacted it by hand
+  before the work began.
+
+  Less than an hour into the work it was compacted again, and the curator asked
+  why it did so much itself. Without measuring, the coordinator blamed builds
+  for its six commits, the planning before, and a worker's transcript that it
+  had to read. Its calls show that the builds and the planning lay before the
+  curator's compaction, and the transcript after the new one. It expected no
+  further compaction, and nine more came by 14:28.
+
+  Twice, just after a compaction, it took a worker for dead that was only
+  waiting for its test run. The first time it sent a second worker, and the
+  second time it began to do the work itself.
+
+  Decisions were forgotten too. The coordinator reported the upgrade as
+  finished without the agreed tags, which stood in another plan. It gave the
+  curator, who reads on a phone, a path to a document for approval, though the
+  protocol asks for a page. At 14:29 the curator ordered it to read the
+  protocol again, and raised the limit to a million tokens. The coordinator
+  wrote what had been decided so far into the document under review.
+
+  The next context ran for 28 hours without a compaction. On the evening of the
+  24th, at some 740K tokens, the curator feared that it was now too full for
+  good work, and had it write a brief from which a fresh context could do the
+  next task, a rewrite of microGPT. Then the curator compacted it.
+
+  The fresh context read the brief and the whole protocol, and could start at
+  once. But it did all the trials itself, and grew from 88K to 259K tokens in
+  38 minutes. The protocol says "Delegate by default", but neither the brief
+  nor the summary named workers for this task. The curator had to order that
+  experiments go to workers on Opus 5, so that the coordinator's model, Fable
+  5, is kept for decisions and judgement, and that a worker's brief points to
+  documents and adds only what is special to the task.
+cause: >-
+  A new context opened with some 75K tokens in it, the instructions, the tools
+  and the summary, so half of the room was gone at the start. In the last ten
+  contexts before the limit was raised, the coordinator's own writing, thinking
+  included, took 20 to 46K, in eight of them more than the results of its
+  tools. Delegated steps were not free either: the briefs, checks and notices
+  of the first four took some 35K together.
+method: >-
+  The worker that recovered the rules needed five minutes. It was told to
+  search the transcript for words such as standing, always, never and from now
+  on, and to read around the hits, to quote the wording with its line, and to
+  keep the curator's rules apart from those inferred from repeated corrections.
+
+  The brief for the fresh context, `microgpt-native-brief.md`, has 216 lines:
+  the task with the curator's critique of the first version; what exists, with
+  its numbers; the sources in the order of reading; what is decided and what is
+  open; what to try out first; the test that the result has to pass; the traps
+  that had already cost time; an index of files. What lay only in the
+  conversation was first written into a file.
+outcome: >-
+  What held was what stood in the document that the next step had to open. The
+  plan with its ticks carried the upgrade through all compactions. A file to be
+  read at the start of a session did not do this, and even a rule that had just
+  been read was not followed when the brief for the work did not name it.
+
+  Delegation took the builds out of the coordinator's context, but only the
+  higher limit ended the frequent compactions. It stayed, and so did the
+  protocol.
+open: >-
+  Nothing made the coordinator open the protocol after a compaction. Whether a
+  full context makes the model work worse was feared and not measured, so
+  nobody knew at what size a context is best ended.
+from:
+  matter: 78a34778-6120.7,8,9 c5213672-17a7.6 15184110-dba4.3,4
+  course: >-
+    ed0ffa89-bb6d.14 79c0ba90-9a08.5,6 c5213672-17a7.5,6,7,8,9
+    2df9b708-e5ef.1,2 7a5cb976-7928.1,2 db323bc8-df86.8 baabb874-2719.12
+    85e4df58-4218.4,5 dad2693a-c428.1,2,3,4 5e6d9498-1f6f.1,2
+    9e777ac0-27f6.2,3,4 dc616143-075e.14 77cec7f0-5fc4.2,3
+    59eae64a-3f27.3,7,8,9 76ddff2e-d9ac.1,2,3 cbfb066d-6403.1 4ca27b95-d8f1.1,2
+    246daf09-9d3e.1,2 c8ffc340-64df.1,2,3,4 80d2e5cb-cdac.5,6 dc782185-07f1.8
+    e32968a9-c8f6.1,4 37219f2b-c3f7.1,2,3 fcb3db44-64a6.1 09df7b68-b68c.1,2,3
+    f04ddcfd-3548.1,2 15184110-dba4.1,2,3,4 0400fcb7-ac1b.1,2 54395b4a-1c08.1,2
+    16cf1d54-e1e2.1,4,5 1132651f-7240.1 b0e2a239-a6f7.1,2 340212ad-6573.1
+    4d532739-1e97.1,2,3 821bcf96-9c74.1 50f37f20-c973.1
+  cause: c8ffc340-64df.1 4ca27b95-d8f1.1
+  method: c5213672-17a7.5 7a5cb976-7928.3 16cf1d54-e1e2.1,3
+  outcome: 0400fcb7-ac1b.1,2 821bcf96-9c74.1 15184110-dba4.3
+  open: 15184110-dba4.4 54395b4a-1c08.2 16cf1d54-e1e2.5
+commits: >-
+  505d3ba480 the protocol and the pointer to it, 9eafef956b the rule on `main`,
+  d9ee1a3ddb the work shared between coordinator and workers, 29c8a4d25f the
+  decisions of the review into its document, 5f1f92ca58 the brief for the fresh
+  context
+workers: >-
+  agent-ad90f3bc recovered the rules, agent-a76c849a the rule on `main`. Their
+  transcripts lie only on the branch `transcripts`, under
+  projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
+docs: protocol.md, rebuild-plan.md, c2-proposal.md, microgpt-native-brief.md
+phases: 4, 5, 6, 7, 8
+kind: >-
+  boot and context, skills and rules of work, the curator's word lost or bent,
+  rule known and not followed
