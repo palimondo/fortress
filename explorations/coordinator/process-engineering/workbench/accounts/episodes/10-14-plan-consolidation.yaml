@@ -1,91 +1,128 @@
 episode: >-
-  PLAN consolidation, the first: PLAN cut from 519K to 115K characters, since
-  more than half of it was finished work that no step ever took out, and two
-  thirds stood in another file as well; since then each landing moves closed
-  items to PLAN-history
+  PLAN consolidated for the first time, from 519K to 115K characters: over half
+  of it was finished work that no step took out, and two thirds stood in
+  another file too; mapped by Sonnet, moved by script, checked by matching
 when: 2026-10-14 to 2026-10-16
 matter: >-
-  PLAN holds the phases of the work, the questions for the curator in the order
-  in which they are needed, and what is parked. The curator noticed its size
-  and asked how anybody works with it. Unlike FACTS and POSITIONS, it had never
-  been consolidated.
-wrong: >-
-  PLAN had 510K characters when the curator asked, and 519K when it was
-  consolidated in the night after, since batch 15 had landed in between. The
-  coordinator read its first section of 1K at each boot, the reading of its
-  notes at the start of a session and after a compaction, and a brief named the
-  sections that a worker needed. Nobody read it whole. The lists of what each
-  of ten batches had left for the curator's review took 197K alone.
-why: >-
-  A Sonnet worker mapped the file line by line. It gave each item a status,
-  with the decision, the commit or the row of the gap ledger that shows it, and
-  named the other places where the item stands. 54 percent of the text was
-  answered, built or outdated. 68 percent stood elsewhere too: in the review
-  queue, into which the lists had been sorted four days before without leaving
-  PLAN, in the gap ledger, or in the records of the batches.
+  PLAN (`explorations/coordinator/PLAN.md`) holds the phases of the work, the
+  questions for the curator, what is parked, and for each landed climb batch a
+  list of what the curator may still review. On 14 October the curator saw how
+  large it was, and asked how anybody works with it and whether the coordinator
+  reads only a part when it starts.
+course: >-
+  PLAN had 510K characters, some 130K tokens. The coordinator read the first 1K
+  at its start, a brief named the sections that a worker needed, and nobody
+  read it whole. FACTS and POSITIONS had been cut the day before. PLAN had been
+  measured on 10 October, at 467K, and nothing had followed.
 
-  Nine tenths of the growth had come with landings. At each one three write
-  into PLAN: the gather, which is the batch's worker that merges the changes,
-  the review of the merged batch, and the coordinator, who afterwards files
-  what is left open. Several lines of the coordinator's skill and of the batch
-  manual send text there, and the map found none that takes any out. FACTS and
-  POSITIONS had a history file and a regular pass, and PLAN had neither.
-  Removal was also costly: some 540 references in other files named a line
-  number of PLAN.
+  The coordinator proposed to consolidate it too, after the weekly token limit
+  was reset on Friday. The curator agreed, and wanted a cheap worker to map the
+  sections first and find what also stands elsewhere. The curator also asked
+  why PLAN fills up. The coordinator named its own skill and the batch manual,
+  which send text into PLAN in several places and nowhere take any out. The
+  curator put this right: the skill was one day old, and had taken those lines
+  over from older rules and a process that had grown by itself.
+
+  By the map's estimate 54 percent of the text was finished: answered, built or
+  stale. 68 percent also stood in another place, mostly in the review queue or
+  the gap ledger. The review queue had been made four days before by sorting
+  PLAN's lists by theme, but the lists had stayed in PLAN as well. Nine tenths
+  of the growth had come with landings, when the worker that merges the batch,
+  the review after it and the coordinator all write into PLAN. Taking something
+  out was costly, since some 540 references in other files named a line number
+  of PLAN.
+
+  When batch 15 landed, the coordinator held its new entries back, so that they
+  could go straight into the new form and not swell the old one. Then it saw
+  that 9 percent of the weekly limit would be lost on Friday, and offered to
+  spend it on PLAN first and on preparing batch 16 after that, so that the
+  planner would read a clean PLAN. The curator agreed.
+
+  The worker had just begun when the coordinator read two messages that the
+  curator had typed in the meantime: a repair held back from batch 15 comes
+  first. The coordinator stopped the worker before it had edited anything. When
+  the repair had landed, in the night, it woke the same worker with a message
+  that said which files to read again and what had changed since. Half an hour
+  later the consolidation was committed.
 method: >-
-  1. Map first, with a cheap model that only reads, and let the map be the
-  input. It also estimates what would be left, here 60K to 90K.
+  1. The map is made by a cheap model that only reads. Each line gets a status
+  (open, answered, built, stale, a rule in force, or undecided), the source
+  that shows it, and the other places that hold the same claim. The map also
+  asks which written rule sends each kind of text into the file, and which
+  takes it out.
 
-  2. An Opus worker consolidates by these rules. An open item stays. If its
-  text also stands in another place, PLAN keeps one line with what is asked,
-  its default and a pointer, and anything that only PLAN had moves to that
-  place. A closed item goes word for word into a new file, PLAN-history, under
-  its old heading, and so does the longer text of an open item that is cut to
-  one line. A script extracts both, so that nothing is typed anew. A built
-  phase or batch becomes at most one line with its commit. An item that cannot
-  be classified stays as one line, with the reason, in a group "Not classified,
-  to check". The estimate is no cap, since an open item keeps what a reader
-  needs to act on it.
+  2. An open item stays. If another place holds its text, PLAN keeps one line:
+  what is asked, the default, and a pointer. What only PLAN had moves to that
+  place first.
 
-  3. What others hold on to stays. Each question for the curator keeps its
-  number, although the numbering then has holes, since other files cite the
-  numbers. The headings that the batch script looks up keep their wording. The
-  review queue's 229 references were changed from line numbers to a heading and
-  an item. The 313 in other files were left, and the head of PLAN names the
-  commit in which they can be read.
+  3. A finished item goes word for word into `PLAN-history.md`, under its old
+  heading, and so does the longer text of an item cut to one line. A script
+  extracts it, so that nothing is typed anew.
 
-  4. The missing step goes into the rules of a landing: what the batch built or
-  answered, and what is found stale, moves to PLAN-history, and an open item
-  whose text stands elsewhere shrinks to one line. The same worker wrote it
-  into the batch manual (`coordinator/climb-batch-workflow.md`), and the skill
-  writer, the worker that edits the skills, took it, shortened, into the
-  landing's steps in the coordinator's skill on the same day.
+  4. An item that cannot be classified stays as one line with the reason, in a
+  group of its own.
 
-  5. A script checks that every line of the old PLAN stands in PLAN or in its
-  history. The coordinator then looks whether an open item went to the history
-  by mistake.
-worked: >-
-  PLAN went from 519K to 115K characters in one run of about 1M tokens, after a
-  map of 0.45M. PLAN-history took 472K. The review queue grew from 99K to 125K,
-  since a place named by its heading is longer than a line number. PLAN stayed
-  above the estimate because the open items of batch 14 stood nowhere else
-  (15K) and batch 15 had just brought a list of 12.5K. The check found no open
-  item lost. On 16 October PLAN had 117K.
+  5. What others hold on to stays: the numbers of the questions, gaps and all,
+  and the headings that the batch script looks up. The review queue's 229
+  references now name a heading and an item. The 313 in other files were left,
+  and the head of PLAN names the commit in which an old line number can be
+  looked up.
+
+  6. The brief gave the map's estimate of the size, 60K to 90K, and called it
+  no cap, since an open item keeps what a reader needs to act on it.
+
+  7. The worker reports each status that it judged without a source, and each
+  pointer that is now wrong in a file it may not edit. The coordinator repaired
+  those pointers the same night.
+check: >-
+  A script found every line of the old PLAN in the new one or in its history.
+  That shows that no text was lost, but not that every open item is still in
+  view. So the coordinator took the lines that the map called open and looked
+  for each in the new PLAN, by its item number, its ledger rows or a few of its
+  words. Eight did not match. It looked up most of them, and found them closed,
+  or present in other words. That took a minute. It is no reading of the items,
+  and it relies on the map's statuses.
+outcome: >-
+  PLAN went from 519K to 115K characters. It stayed above the estimate because
+  the open items of batch 14 stood nowhere else, and batch 15 had just brought
+  its own list.
+
+  The missing step went into the batch manual and the coordinator's skill that
+  night: at each landing the coordinator moves what was built, answered or has
+  become stale to the history. A fresh reader of the skill's sentence found two
+  faults in it. Taken literally, it lost text where the other place holds only
+  a part, and it did not say that moving an item breaks the references to it.
+  So the skill now says that the rest of a text moves first and that references
+  are repointed, and also who makes the moves and what stale means.
+
+  The step was carried out at the next landing, batch 16's on 16 October. It
+  moved 24K to the history, and PLAN grew all the same, from 117K before the
+  batch to 125K after it, since the landing also brought new entries.
 open: >-
-  About half of PLAN was still lists of items for the curator's review, one for
-  each batch. 17 proposals of earlier reviews, on how batches should run, stood
-  unclassified.
+  Whether the step is enough to keep PLAN small: the first landing under it did
+  not show that, and no script checks whether finished items were moved. About
+  half of PLAN was still lists for the curator's review. 17 proposals of
+  earlier reviews, on how batches should run, stood unclassified.
 from:
-  matter: 1ea54a49-d7e6.1,2 3d1df76d-b48f.4
-  wrong: 8dab8264-6eaf.2,3,4
-  why: 0b90cddc-cdeb.3,4 3d1df76d-b48f.3
-  method: 0b90cddc-cdeb.2,3 dc904768-ae2a.1,2
-  worked: dc904768-ae2a.1 f82b3268-efc3.8 ed32d19b-dc80.1
+  matter: 1ea54a49-d7e6.1,2,3,4 8dab8264-6eaf.1
+  course: >-
+    8dab8264-6eaf.2,3,4,5 0b90cddc-cdeb.1,2,3,4,5 3d1df76d-b48f.1,2,3,4
+    ef81b7c2-2532.1,2,3 c3c0f584-4ece.1,2 40db6851-9ac9.1 69d103a9-115a.4,8
+    1af5260f-ab74.3,4,5 24ade711-dd2d.1 4ba99484-62f5.2 5108864c-f0d4.1,4,6
+    c1ba142f-caac.1 1e555569-6dfe.3 f2724649-10ea.1,2 77bbd1fd-87a4.1
+    dc904768-ae2a.1
+  method: 0b90cddc-cdeb.3,4 3d1df76d-b48f.2
+  check: dc904768-ae2a.1,2 f82b3268-efc3.8
+  outcome: dc904768-ae2a.1 d37fa6ab-c9d7.1,2 99d6c10b-5632.1
   open: ed32d19b-dc80.1
 commits: >-
-  6a3e207839 the map, ad56edb62f the consolidation, 401d81de15 the step in the
-  coordinator's skill
-workers: a438e94fca106d105 the map, af7ca90cb0740688f the consolidation
+  6a3e207839 the map, ad56edb62f the consolidation and the step in the batch
+  manual, e2906af776 the pointers repaired after it, 401d81de15 the step in the
+  coordinator's skill, 11fb10c643 its wording after the fresh reader,
+  6df3e18920 the step carried out at batch 16's landing
+workers: >-
+  a438e94fca106d105 the map, af7ca90cb0740688f the consolidation,
+  a6d544365ceebef70 the fresh reader of the skill
 docs: coordinator/evidence/plan-map.md
-phases: 50
+phases: 49, 50
 kind: the record, store that only fills, one thing in several places

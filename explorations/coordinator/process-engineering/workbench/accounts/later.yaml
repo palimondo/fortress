@@ -328,7 +328,7 @@
     what: >-
       The whole reading of INDEX paid little: over 27 boots since 8 October, 55
       of 587 uses of a note came from it alone. The episode
-      10-20-index-read-whole has this.
+      evidence/before-the-rewrite/10-20-index-read-whole has this.
     docs: coordinator/process-engineering/index-use-archaeology.md
   2026-11-16:
     what: INDEX is searched since, and no longer read at the boot.
@@ -917,7 +917,7 @@
   2026-10-16:
     what: >-
       The profile of what the curator knows was made. The episode
-      10-16-curator-profile has this.
+      evidence/before-the-rewrite/10-16-curator-profile has this.
     commits: 43dea0a6f1 77467c2c52
   2026-11-16:
     what: >-
@@ -972,14 +972,15 @@
     what: >-
       The third of the three principles was narrowed. What peer languages do
       weighs only where the team's earlier and later word conflict, or where
-      the team left no word. The episode 10-15-ask-before-the-deciding-fact has
-      this.
+      the team left no word. The episode
+      evidence/before-the-rewrite/10-15-ask-before-the-deciding-fact has this.
     from: 266bed8b-84cf.2 e4270b2f-303b.1
     commits: 5192089718
   2026-10-20:
     what: >-
       Options made up to fill the form came back, in the first item of the
-      review queue. The episode 10-20-unclear-ask-three-writers has this.
+      review queue. The episode
+      evidence/before-the-rewrite/10-20-unclear-ask-three-writers has this.
     from: 5991ebcf-a021.5,6,7,8 1aa8494d-6884.2
 10-13-record-store:
   2026-10-22:
@@ -1097,7 +1098,7 @@
       List, against the option that the curator had chosen. The sorting of the
       review queue brought it out.
     from: fc4ffb89-5443.12 6ce5ba62-0b06.13,14
-10-20-index-read-whole:
+10-20-what-fills-the-context:
   2026-10-23:
     what: >-
       The question of the last 60 lines was still undecided, and the boot still

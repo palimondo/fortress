@@ -1,0 +1,209 @@
+{
+ "pieces": {
+  "10-15-ask-before-the-deciding-fact": {
+   "a": "the question of 15 October on an object that inherits a method without a body from one trait and a body for it from another, the probe and the second putting of the question, the rules for asks that were drawn from it and went into the skill on 16 October, and the questions in a line each in the reports of that evening",
+   "b": "the first ask of the morning of 16 October, on the meaning of a `where` clause in an `extends` clause, and the two hours until it was clear what kind of item it was"
+  }
+ },
+ "groups": [
+  {
+   "name": "10-13-asks-without-a-choice",
+   "topic": "the design questions on Fortress's type system that the coordinator put to the curator for climb batch 14, the form of such a question, and who decides what",
+   "from": "2026-10-13",
+   "to": "2026-10-14",
+   "phases": [
+    49,
+    50
+   ],
+   "files": [
+    "10-13-asks-without-a-choice"
+   ],
+   "why": "It stays apart from the question of 15 October, which was put a day later for the next batch and has a course of its own, with a probe and a decision that changed; both together would not fit into one account."
+  },
+  {
+   "name": "10-14-old-skill-copy",
+   "topic": "the start of the coordinator's boot after a compaction, on the day after its skill had been written anew",
+   "from": "2026-10-14",
+   "to": "2026-10-14",
+   "phases": [
+    50
+   ],
+   "files": [
+    "10-14-old-skill-copy"
+   ]
+  },
+  {
+   "name": "10-14-plan-consolidation",
+   "topic": "PLAN, the file of the open work: its size, what stood in it, and the pass over it",
+   "from": "2026-10-14",
+   "to": "2026-10-16",
+   "phases": [
+    49,
+    50
+   ],
+   "files": [
+    "10-14-plan-consolidation"
+   ]
+  },
+  {
+   "name": "10-14-second-plan-review",
+   "topic": "the review of a climb batch's plan before the batch starts, for batches 14 to 16: which model does it, and what it costs and finds",
+   "from": "2026-10-14",
+   "to": "2026-10-15",
+   "phases": [
+    49,
+    50
+   ],
+   "files": [
+    "10-14-second-plan-review"
+   ]
+  },
+  {
+   "name": "10-15-ask-before-the-deciding-fact",
+   "topic": "the question of climb batch 16 on an object that inherits a method without a body from one trait and a body for it from another, and how questions were put to the curator from then until the evening of 16 October",
+   "from": "2026-10-15",
+   "to": "2026-10-16",
+   "phases": [
+    50,
+    51
+   ],
+   "files": [
+    "10-15-ask-before-the-deciding-fact/a"
+   ],
+   "why": "This is the talk about one question for batch 16 and the rules for asks that came out of it; the second case in the old file, an ask on `where` clauses, was part of another talk on the next morning and is told there."
+  },
+  {
+   "name": "10-16-checker-timing",
+   "topic": "the timing of the compiled checker before and after a change, and what may run on the machine beside a climb batch",
+   "from": "2026-10-16",
+   "to": "2026-10-17",
+   "phases": [
+    50,
+    51
+   ],
+   "files": [
+    "10-16-checker-timing"
+   ],
+   "why": "The rule on timing was also one of the skill changes that the curator objected to that evening, but it ended by itself on the next morning, over the question what the timing is for, before the talk turned to who may change the skill."
+  },
+  {
+   "name": "10-16-curator-profile",
+   "topic": "the file on what the curator knows, `coordinator/curator-profile/PROFILE.md`: what it is for, how it was made and what stands in it",
+   "from": "2026-10-16",
+   "to": "2026-10-16",
+   "phases": [
+    50
+   ],
+   "files": [
+    "10-16-curator-profile"
+   ]
+  },
+  {
+   "name": "10-16-own-skill-changes",
+   "topic": "the changes of the coordinator's skill and the worker skill in the evening after climb batch 16, and how such changes come about",
+   "from": "2026-10-16",
+   "to": "2026-10-17",
+   "phases": [
+    50,
+    51
+   ],
+   "files": [
+    "10-16-own-skill-changes"
+   ]
+  },
+  {
+   "name": "10-16-resident-compiler",
+   "topic": "the starts of the JVM in the work of the agents and in the test suites, and the idea of a compiler that stays running",
+   "from": "2026-10-16",
+   "to": "2026-10-16",
+   "phases": [
+    50
+   ],
+   "files": [
+    "10-16-resident-compiler"
+   ]
+  },
+  {
+   "name": "10-16-where-clauses-label",
+   "topic": "`where` clauses: the first ask on them, the errors before the switch-over that were filed under them, and what was decided about the feature",
+   "from": "2026-10-16",
+   "to": "2026-10-16",
+   "phases": [
+    50,
+    51
+   ],
+   "files": [
+    "10-16-where-clauses-label",
+    "10-15-ask-before-the-deciding-fact/b"
+   ],
+   "why": "The morning's first ask on `where` clauses made the curator ask why the feature was on the agenda at all, and that question led to the look at the 13 errors, while the same talk also cleared up what the ask itself had been about."
+  },
+  {
+   "name": "10-20-landing-around-a-held-push",
+   "topic": "the landing of climb batch 20: the commits and pushes in the main checkout while the batch ran, and the steps after its gate",
+   "from": "2026-10-20",
+   "to": "2026-10-20",
+   "phases": [
+    51,
+    53,
+    54
+   ],
+   "files": [
+    "10-20-landing-around-a-held-push"
+   ]
+  },
+  {
+   "name": "10-20-review-queue",
+   "topic": "the open questions to the curator on the morning after climb batch 19: what they were for, in which order and when they come, and the review queue, the file of what batches decided by themselves",
+   "from": "2026-10-20",
+   "to": "2026-10-20",
+   "phases": [
+    53
+   ],
+   "files": [
+    "10-20-morning-orientation",
+    "10-20-review-queue"
+   ],
+   "why": "On one morning the curator first asked what the open questions were for, then why the next of them had come up at all; the coordinator therefore offered to put two of them off, and the curator's answer, when is later, led to the sorting of the whole queue."
+  },
+  {
+   "name": "10-20-unclear-ask-three-writers",
+   "topic": "the question on the element types of `Vector` and `Matrix` and the entry P-86 of POSITIONS, and the drafts of it that fresh workers wrote",
+   "from": "2026-10-20",
+   "to": "2026-10-21",
+   "phases": [
+    55,
+    57
+   ],
+   "files": [
+    "10-20-unclear-ask-three-writers"
+   ],
+   "why": "The question was the first item that came out of the sorted review queue, but from its first putting on the talk was about this one question and why it stayed unclear, and that fills an account by itself."
+  },
+  {
+   "name": "10-20-what-fills-the-context",
+   "topic": "what fills the coordinator's context: the task list that it shares with the agents of its batches, and the reading of INDEX at each boot, on which a proposal had been open since 16 October",
+   "from": "2026-10-20",
+   "to": "2026-10-20",
+   "phases": [
+    53
+   ],
+   "files": [
+    "10-20-task-list",
+    "10-20-index-read-whole"
+   ],
+   "why": "The curator asked why the context was filling so quickly, and one answer named both the old to-dos and the reading of INDEX; for each of the two a worker then searched the transcripts on the same day, since the curator wanted data before a decision."
+  }
+ ],
+ "beside": [
+  "10-20-provenance-audit seems to go on from 10-20-unclear-ask-three-writers: the doubt about P-86, which came up over the question on `Vector` and `Matrix`, stopped the batches and set off the audit of all entries.",
+  "10-12-coordinator-skill-written seems to lead to 10-13-asks-without-a-choice: the curator's remark late on 13 October was about two rules in the new skill on how to put a question.",
+  "10-12-coordinator-skill-written also seems to lead to 10-14-old-skill-copy: the boots after the rewriting looked for a file that the new skill no longer had.",
+  "10-22-stale-skill-copy tells of the same fault as 10-14-old-skill-copy, the search for the deleted `boot.md`; eight days lie between them, so it is the same subject and probably not the same talk.",
+  "10-12-record-consolidation seems to hold the origin of 10-14-second-plan-review: the curator's remark about Fable that was taken for all reviews was made on 13 October about that consolidation.",
+  "10-10-which-rules-to-write seems to hold the origin of 10-16-curator-profile: the curator first asked for such a file on 12 October.",
+  "10-19-review-of-haiku-window seems to lead to 10-20-review-queue: the ten questions whose purpose the curator asked about on the morning of 20 October came from that review.",
+  "10-29-review-queue takes up the queue of 10-20-review-queue again nine days later: the same subject, and probably not the same talk.",
+  "10-29-context-spend asks the question of 10-20-what-fills-the-context again nine days later: the same subject, and probably not the same talk."
+ ]
+}

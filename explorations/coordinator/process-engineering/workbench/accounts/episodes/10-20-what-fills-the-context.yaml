@@ -1,0 +1,134 @@
+episode: >-
+  Coordinator's context two thirds full after five hours: a list of old to-dos
+  that came 22 times is now swept at each landing; the use of reading INDEX
+  whole at each boot was counted, but not decided on
+when: 2026-10-20
+matter: >-
+  Five hours after a compaction the coordinator's context stood at 687K of 1M
+  tokens. The curator asked whether to compact, whether enough was delegated to
+  workers, and why the context fills so quickly.
+
+  The coordinator counted in its own transcript what had come in. Ten workers
+  had done the heavy work. What filled the context were three other things.
+  Claude Code had pasted in the same list of 217 old to-dos 22 times, as a
+  reminder. The boot, the reading of the project's notes after each compaction,
+  had taken about 100K tokens, more than half of them for INDEX, which has a
+  line for each note of the repository. And the coordinator's own commands,
+  scripts and briefs had taken another 100K.
+
+  It offered to clear the to-dos and then compact, and at the boot to read only
+  the last 60 lines of INDEX, where new notes go, and to search the rest. This
+  second proposal had been without an answer since 16 October.
+course: >-
+  The coordinator moved the to-dos away. The curator then asked what they had
+  been, whether any was still to be done, and for a remedy at the root. Claude
+  Code gives agents a tool to keep a list of their steps. The coordinator's
+  session and all agents of its batch workflows share one such list, and
+  nothing takes a finished item off it. The 217 came from six batches that had
+  landed. Eight were not marked as done, and the reports of their agents showed
+  that they were.
+
+  The coordinator wanted to forbid the batch agents the list. The curator
+  refused: if it is the workers' instinct to use it, they should keep it, and a
+  step at the landing should clear it. A ban would need evidence that they gain
+  nothing from it. The coordinator had none, and a Sonnet worker looked for it
+  in the transcripts.
+
+  The worker found no use in the list, and a cost that grows with its length.
+  No text of the project asks for it. The agents begin by themselves, and it
+  seems that a long list draws them in: 2 of 6 wrote to it when it was empty at
+  their start, and 24 of 25 when it had more than 120 items. No agent ever
+  called the list up, and agents with and without items reached their final
+  steps alike. Of the lines that an agent was shown, 97 percent were other
+  agents' items. The reminders made up 1 percent of the agents' input in batch
+  14 and 15 percent in batch 19. Workers launched singly get no such reminder.
+
+  The coordinator had emptied the list once before, on 13 October, without
+  looking for the cause or telling the curator. So it had filled again.
+
+  The agents kept the tool, and the coordinator wrote a small script that
+  empties the list. The curator thought that this needed no rule in the skill,
+  since hardly anybody writes to a clean list. The coordinator disagreed on one
+  point: without a line in the steps of the landing, a compaction makes it
+  forget the sweep, as after 13 October. The curator's yes stood under the
+  quote of another question. The coordinator said that it took it for this one,
+  and the curator did not object.
+
+  The proposal on INDEX had no answer because the curator had no data to judge
+  it by. For the curator, reading INDEX whole is the guard against a repository
+  into which one only writes. A second Sonnet worker was to count. The
+  coordinator said beforehand how it would read the result: if notes found only
+  through INDEX had fed real decisions, the reading pays for itself, and if
+  almost none had, a search is the cheaper guard.
+
+  The count covered 27 boots in 13 days. A reading of INDEX cost 84K tokens and
+  not 57K, as the coordinator had said, and was close to half of what a boot
+  read. About one in ten of the notes used, 55 in all, had come through that
+  reading alone. They had fed 21 briefs and 10 answers to the curator, and no
+  decision or change of the record that could be found. Half of them were at
+  most five days old.
+
+  The worker then tried the proposal on these 31 cases. The last 60 lines alone
+  held all the notes needed in 13 of them, and a search alone found them in 24.
+  Both together did so in 25, and the 60 lines added little to the search. The
+  worker had chosen the search words itself, afterwards, so these numbers are
+  an estimate. The coordinator had never used the record tool's search of
+  INDEX, though its skill offered it.
+method: >-
+  To count the use of a file that is read at each boot, list for each boot
+  every note that was opened, named in a brief or named to the curator. Look up
+  what had shown its path before in the same context: that file alone, or
+  something else too, such as a report or a search. For the first kind, note
+  what they fed, how old they were, and whether a cheaper way would have
+  brought them. Take the cost from the growth of the context at the reading,
+  and not from the number of characters.
+
+  Such a count misses a line that did its work without the path being named,
+  for example by keeping the coordinator from giving a task twice.
+outcome: >-
+  The sweep is the first step of each landing in the coordinator's skill:
+  `explorations/coordinator/tools/sweep-tasks.py --delete`, with `--running`
+  while another workflow runs, so that only finished items go. Batch 20 started
+  with an empty list. One of its 8 agents wrote to it, and the reminders took 1
+  percent of the batch's input.
+
+  For INDEX the coordinator recommended the last 60 lines at the boot, and a
+  search tied to fixed moments, before each brief and each question to the
+  curator.
+open: >-
+  This recommendation was not put to the curator as a question, since an
+  unclear question about a review item took up the talk. So the boot still read
+  INDEX whole.
+
+  By then the context was at 537K again, although the to-dos were gone. The
+  curator took this for the reason why the coordinator explained that question
+  so badly, and ordered a single boot without INDEX, FACTS and POSITIONS, to
+  have it reason with a free context. Whether the length was the reason was not
+  settled.
+from:
+  matter: >-
+    ee5e71cd-565f.1 21608b78-2a34.1,2 5e9ef4d4-8bc4.1,2,3,4,5,6 75038fd4-2d69.3
+    319f6bdf-5446.4
+  course: >-
+    c2785166-4201.4 ed409f55-3a68.1 08e339b2-bde5.6,7,8,9
+    dd68f4ea-b926.10,11,12,13,14 979db37f-b282.2,3,4,6,7,8 e3f07a74-aa57.3,4,5
+    6ce5ba62-0b06.1,2,3,4,5,7 4f8c05e6-ae76.3,13,15 c2835993-fe75.5,6,8
+    205cf687-b552.1,5,6,7,8 a915ef3c-73d5.1,11,12 c3e34b72-4b86.2,3,4,5,6
+  method: 205cf687-b552.7 a915ef3c-73d5.11
+  outcome: 2b0509c7-475a.2,9 6ce5ba62-0b06.6 c2835993-fe75.5 c3e34b72-4b86.10
+  open: >-
+    c3e34b72-4b86.9 a9e2b8d7-c8d3.1 85818fdb-9d63.1,2 1920fbf4-8b46.7
+    0dcc195a-3050.1,2
+commits: >-
+  247bced1be the study of the task list and the script, 222c9d5fe9 the sweep in
+  the steps of the landing, 31723d98b3 the count on INDEX
+workers: >-
+  ae031c3423f8fd42c the study of the task list, af9a5a8cbec6e4742 the count on
+  INDEX
+docs: >-
+  coordinator/process-engineering/task-list-archaeology.md,
+  coordinator/process-engineering/index-use-archaeology.md,
+  coordinator/tools/sweep-tasks.py, reviews/batch-20-review.md
+phases: 53
+kind: >-
+  boot and context, climb batch, store that only fills, waste of tokens or time

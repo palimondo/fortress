@@ -1,78 +1,137 @@
 episode: >-
-  Review queue, the one file for what batches decided by themselves, had grown
-  to 189 items, since none said by when it is needed; with the point of the
-  work beside each, only seven were due
+  Review queue and open questions to the curator: what are they for and when is
+  later? 189 items sorted by the work that needs them; the delivery was agreed
+  for seven, and stopped at the first
 when: 2026-10-20
 matter: >-
-  A choice that a batch makes where the record says nothing lands with a
-  default. It goes on the review list of its batch and from there into the
-  review queue, one file for all batches, sorted by theme, for the curator to
-  judge later. The curator was ready to put two open questions off to later,
-  but wanted to know when later is, and wanted no list that nobody looks at.
-wrong: >-
-  The queue held 189 open items. 56 were consequential: they touch a decision
-  of the curator, or the sources do not settle them. 133 were routine, small
-  choices with a default. In 18 days the curator's answers had closed 35 items
-  and later repairs another 35, while each batch added 6 to 18.
-why: >-
-  The coordinator found the cause in the items themselves. Each named its
-  default and none a time, so later came to mean never, unless something forced
-  a question.
+  Two stores of questions waited for the curator. Ten, each with a default, had
+  come out of the review of the three days in which the coordinator had run on
+  Haiku, the smallest model. And the review queue, one file for all batches,
+  held the choices that batches had made by themselves where the record said
+  nothing, each landed with a default, for the curator to judge later.
+
+  In the night the curator asked where all the questions came from, had them
+  held until morning, and asked for no wall of text at breakfast.
+course: >-
+  One question was changed before it was put. Its default was to leave 21
+  errors in the library's array code until after the switch-over. The
+  coordinator saw that a library with errors does not compile, and had the
+  repairs listed and measured in the night. In the morning it asked only for
+  the one choice that was left, with the finished diff, and the curator agreed
+  (P-40).
+
+  Asked whether this now fixed everything, the coordinator sent a list headed
+  1, 6, 3 and 1. These were counts of the errors that would remain, and the
+  message did not explain them. The curator, who had to drive soon, lost the
+  thread: were the questions there to inform or to unblock the next batch, what
+  was the plan, and how much time would it take?
+
+  One message put that right. It gave the goal in two sentences, with what the
+  count of errors counts; the remaining errors in words; the plan, by which no
+  open question blocked the next batch; and the time, 5 to 10 minutes a
+  question and nothing before the drive.
+
+  One line of it, "a negative power raises an error", the curator did not
+  recognize as their decision of the night (P-153). It was only one case of
+  that: an integer base raises an error where the result is no integer, and a
+  float or rational base gives the fraction. They also asked what an answer
+  does: does it correct what Haiku did, or only agree with it? The coordinator
+  sorted the ten by that: a go for stopped work, questions put badly or never,
+  choices that landed without the curator's yes and can be kept or changed, and
+  the way of working.
+
+  The next question, whether a list of floats has an order, was answered at
+  once (P-154), but the curator asked why it was on the agenda if it does not
+  bring the switch-over nearer. The repair of an error on that way had taken
+  the order from such lists, against the specification, and so needed the
+  curator's word. The coordinator proposed to put two more of this kind on the
+  review list. The curator agreed, but wanted to know when later is.
+
+  The queue had 189 open items. 56 were consequential, which means that they
+  touch a decision of the curator's or that the sources do not settle them, and
+  133 were routine. In 18 days 70 had been closed, while each batch added 6 to
+  18. The coordinator named the cause: no item says by when it is needed. The
+  curator approved that a worker write this to each.
+
+  The coordinator's proposal for the delivery came with the sorted queue, in
+  one message with two other matters. The curator's next message answered other
+  points, among them when the checker should check operators such as `+`:
+  before the switch-over, against the recommendation (P-155). Reminded of the
+  proposal by its name only, the curator did not recall it. Put alone, with the
+  numbers and three ways, it was answered by the next message: not all one by
+  one, nor one long page, but by need, and at first only the seven items marked
+  for batch 20.
+
+  One of the seven had just been settled by another answer. The first of the
+  others, on the element types of `Vector` and `Matrix`, failed in three
+  attempts. The curator could not tell what had landed or why it was a
+  question, and called three of its four options made up. The question leaned
+  on an entry of the record, P-86, that turned out never to have been the
+  curator's decision. That afternoon the curator stopped all batches until the
+  record was verified, and the other five were not put.
 method: >-
-  An Opus worker read each item with its source and the plan and wrote one line
-  under it: by when it is needed, and in a clause which entry of the plan, row
-  of the gap ledger or file shows that. The points to choose from were events
-  of the work and not dates: the batch that runs now, a named later piece of
-  work that builds on the item or would change it, the switch-over, microGPT
-  compiling, microGPT fast, or never, if nothing later builds on it and it can
-  be undone at any time. An item that a later decision, repair or closed row
-  had answered was moved to the settled ones, with what answered it. In doubt
-  it stayed open with the reason. The worker changed no item's text and no
-  decision. If an item stood among the routine ones and was consequential, or
-  the other way round, this was only reported.
-done: >-
-  The coordinator proposed to bring the items by need, and set two other ways
-  beside it, 179 messages or one long page. By need, the items of the running
-  batch come when it has landed, one in a message. An item for a later piece of
-  work comes before that piece. The ones that nothing needs go on one page for
-  each phase, which the curator skims, marking what should be opened again. And
-  at each landing only what changes one of the curator's decisions or microGPT
-  is put to the curator, so that the queue grows less.
+  An Opus worker read each item with its source and the plan, in 23 minutes.
+  Under each it wrote one line: by which point it is needed, and what in the
+  plan, the gap ledger or a file shows that. It changed no decision and no
+  item's text.
 
-  The curator took this way for the items of the running batch, and wanted to
-  decide about the rest after that.
-worked: >-
-  Ten items were stale, since later decisions or repairs had answered them. Of
-  the other 179, 7 were needed by the batch that was running, 22 by a named
-  later piece of work, 12 before the switch-over, 9 before microGPT compiles
-  and 1 before it is fast. 128 were needed by nothing. So the queue had looked
-  long and overdue, and seven items were due.
+  - The points were events of the work and not dates: batch 20, if its plan
+  "builds on it or changes it"; a named later piece of work; before the
+  switch-over; before microGPT compiles; before it runs fast; or never, if
+  "nothing later builds on it, the landed default can stand, and it can be
+  undone at any time".
 
-  The look at the sources also found two choices that went against a decision
-  of the curator, one on the team's demo programs and one on the library's
-  operations for lists. By the coordinator's skill such a thing goes to the
-  curator at once and not into the queue. The coordinator had just proposed to
-  put the second of the two with those that are never needed.
+  - An item that a later decision, repair or closed row had answered went to
+  the settled ones, with what answered it. In doubt it stayed open.
+outcome: >-
+  Ten items were stale. Of the other 179, 7 were marked for batch 20, 22 for a
+  named later piece of work, and 22 for before the switch-over or a later goal.
+  128 were needed by nothing.
+
+  Two choices had gone against a decision of the curator's. By the
+  coordinator's skill such a thing goes to the curator at once and not into the
+  queue. One of them, on the library's list operations, the coordinator had
+  just put off as never needed.
+
+  The seven were not due when they were put. "Batch 20" marked what that
+  batch's plan built on, and the batch had been launched 14 minutes before the
+  sorted queue was committed. Except on the demo programs, for which the batch
+  held its push, an answer could no longer steer it. Four minutes after the
+  first item had gone out, the filing of the landing gave the other six later
+  points, two of them "never". No message told the curator.
 open: >-
-  One of the seven was settled by another answer of that day. Of the other six
-  only the first was put to the curator that day, and three attempts did not
-  make it clear what there was to decide. How the other 172 reach the curator
-  was not decided. The ten items that the landing of batch 20 added on that day
-  carry the line on when they are needed too, but no step in the instructions
-  for a landing asked for it.
+  How the other items reach the curator was not decided, nor the proposal to
+  bring at a landing only what changes a decision or microGPT. The ten items
+  that batch 20 added got their line too, and 185 were open by the evening, but
+  no step in the instructions for a landing asked for that line.
+
+  The queue was not complete: of 58 entries in the plan's own lists for batches
+  14 to 17, only three point into it. Of the ten questions, five were still to
+  be answered.
 from:
-  matter: 08e339b2-bde5.1,2,10 5991ebcf-a021.3
-  wrong: dd68f4ea-b926.1,2 08e339b2-bde5.3,4,5
-  why: dd68f4ea-b926.3
-  method: dd68f4ea-b926.4 979db37f-b282.1
-  done: >-
-    dd68f4ea-b926.5,6,7 6ce5ba62-0b06.9,10,11,12 a915ef3c-73d5.18,19,20
-    a9e2b8d7-c8d3.1,2
-  worked: 6ce5ba62-0b06.8,13,14 dd68f4ea-b926.9
-  open: 1aa8494d-6884.1,2 85818fdb-9d63.4 a9e2b8d7-c8d3.2
+  matter: ac7dfd03-86a5.1,2 fc4ffb89-5443.2 bce62975-77b2.1 d2ff5b39-be7e.1
+  course: >-
+    76fff693-a8dc.8 94a25f67-2d62.3,4 61cadcd1-0bf1.1,4 11ca8b7c-33ef.2
+    c7164b92-8ecf.4,7,9,12,15,17 f2e263cc-1966.2,3,4,10,11 57cee117-923e.1,3
+    2642157b-de62.1,2,3,4 573dc146-6b3d.1 c2785166-4201.2,3 ed409f55-3a68.3,5
+    08e339b2-bde5.1,2,4,5,10 dd68f4ea-b926.1,2,3,4,5 979db37f-b282.1,9
+    6ce5ba62-0b06.8,9,10,11,12 4f8c05e6-ae76.1,11 c2835993-fe75.17,18
+    205cf687-b552.2,3 a915ef3c-73d5.16,17,18,19,20 a9e2b8d7-c8d3.1,2
+    5991ebcf-a021.1,2,3 1aa8494d-6884.1,2,3,4 b178bc78-0cf3.15
+  method: dd68f4ea-b926.4 e3f07a74-aa57.1
+  outcome: dd68f4ea-b926.9 6ce5ba62-0b06.8,9,13 4f8c05e6-ae76.7 5991ebcf-a021.4
+  open: a9e2b8d7-c8d3.2 dd68f4ea-b926.6,7 c2835993-fe75.17
 commits: >-
-  4968ba966a the sorted queue, bd33a2f8bd the items of batch 20's landing
-workers: aa49abd5c9e00bfe9 the sorting
-docs: coordinator/review-queue.md
+  4968ba966a the sorted queue, d0870885a6 batch 20 launched, bd33a2f8bd the
+  filing after batch 20's landing with the new points, 4d2aef6910 P-40,
+  d3b5b812da P-153, 27722cd3f7 P-154, f502f55639 P-155
+workers: >-
+  aa49abd5c9e00bfe9 the sorting, a1d1a5a67e7258784 the filing after the landing
+docs: >-
+  coordinator/review-queue.md, reviews/batch-20-review.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/fable-judgement.md,
+  reviews/item31-drafts.md
 phases: 53
-kind: questions and decisions of the curator, store that only fills
+kind: >-
+  questions and decisions of the curator, talk with the curator, store that
+  only fills, text that its reader cannot use

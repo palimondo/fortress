@@ -1,132 +1,140 @@
 episode: >-
-  Unclear ask on the element rule of `Vector` and `Matrix` (P-86), put three
-  times, and a blind test whether the long context was to blame: a fresh writer
-  repeated the mistake, and two who had to check the premise found it false
+  Ask on which elements a `Vector` or `Matrix` may hold, unclear three times;
+  three fresh writers each saw something else, and a check of their differences
+  at the sources led to a clear explanation
 when: 2026-10-20 to 2026-10-21
 matter: >-
-  The coordinator put the first item of the review queue to the curator. Since
-  10 October the elements of a `Vector` or a `Matrix` had to be numbers of a
-  type that has plus, minus and times. One rule on the whole type demanded
-  this, also where a function only copies elements. The question was whether it
-  may stay so. After three attempts the curator still could not tell what was
-  to be decided, and held the coordinator's context, 537K tokens at that time,
-  for the cause.
-wrong: >-
-  The first attempt had four options. One kept the rule. Each of the other
-  three would have undone a decision or work that had landed, and nothing said
-  why anybody would choose it. The ask said neither what had landed nor why
-  this was a question. The curator called it a cargo cult: the coordinator's
-  skill asks for options, so options are made up.
+  After climb batch 20 the curator wanted the open questions on which it had
+  built, one in a message. The first was item 31 of the review queue, the list
+  of choices that landed and wait for the curator. Since 10 October the library
+  demands that the elements of a `Vector` or a `Matrix` are numbers of a type
+  with its own plus, minus and times. The record held this against P-86, an
+  entry among the curator's decisions: each array function is checked for what
+  it needs itself, and no one rule for all may shut out arrays of integers.
+course: >-
+  1. The first ask offered to keep the rule, or one of three other ways. Each
+  of these undid something that had landed, and nothing said why anybody would
+  want that, what had landed, or why this was a question. The curator could not
+  answer.
 
-  The second had two options and asked whether the curator accepts the rule
-  although it goes against the words of P-86. P-86 is an entry of POSITIONS,
-  where the curator's decisions stand, and it says that each operation is
-  checked for what it needs itself, with no one rule for all that would shut
-  out arrays of integers. The curator neither recognized the entry as their own
-  words nor understood it, and took the question for one about operators
-  between a matrix and a number.
+  2. The second asked whether the curator accepts the rule against "your rule
+  P-86". The curator neither understood P-86 nor knew it as their own words,
+  and took the question to be about multiplying a matrix by a number. They
+  asked for a scout, a worker that searches the past, to find its origin.
 
-  The third took the question back in part, since probably nothing was to be
-  decided, and explained it anew. The curator still found it very unclear.
-why: >-
-  P-86 was not the curator's decision. It was the coordinator's summary of a
-  review by Astra, an assistant of another vendor. The curator had once said
-  yes to taking that review's checks into the briefs of one batch. And its
-  reason was out of date. In the draft of the number types that Astra had read,
-  the integer types had no multiplication that gives back their own type, so a
-  rule that demands one would have shut them out. In the library as it was
-  built they had it, from the day after the review.
+  3. The third said in plain words that there was probably nothing to decide.
+  It was still unclear to the curator, who put this down to the coordinator's
+  context of 537K tokens and asked for two fresh writers, on Opus and on Fable.
 
-  The coordinator saw that the rule shuts out no integers. It did not see that
-  P-86 had never been decided by the curator, since in three attempts it wrote
-  from the record and never looked up what the curator had said. So it
-  explained better and better a conflict that did not exist.
+  4. The coordinator gave both its failed attempts. The curator objected that
+  this could not show whether the long context or the framing was at fault. So
+  a third writer, on Opus, got only what the coordinator had had before the
+  first ask.
 
-  The length of the context was not shown to be the cause. The writer who had a
-  fresh context and the same premise made the same mistake.
-test: >-
-  The coordinator first gave two fresh workers, one on Opus and one on Fable,
-  the record and its three failed attempts with the curator's reactions. The
-  curator objected that this was no test: it had to be seen whether a fresh
-  writer does better with what the coordinator had had.
+  5. The scout found that on 26 September the curator had only said "Yes" to
+  carrying the checks of a review into the briefs of one batch. The review was
+  by Astra, an assistant of another vendor. The coordinator had put its own
+  summary among the decisions. It was soon taken out as done, and on 30
+  September a rewriting of the whole file put it back as a standing rule, with
+  no reason given.
 
-  So a third worker on Opus got only the situation, the coordinator's reasoning
-  before the first attempt, and the skill's form for an ask. It got no failed
-  attempt, no reaction, and no order to write more clearly.
+  6. The two informed writers held that nothing was left to decide, the blind
+  one that something was. The curator read the drafts as contradicting each
+  other and stopped all batches until the record was verified. The coordinator
+  answered that two of them agreed. To the curator each stressed something
+  else. They asked for one more try, after a compaction and a boot without
+  FACTS, POSITIONS and INDEX.
 
-  The brief of the first two had something else as well. They were to find out
-  by themselves what landed, why it is on the list "and whether that is right".
-  For P-86 the brief sent them to the entry's history and to the curator's own
-  words behind it, with the tools for both: `facts-extract.sh 'history:P-86'`,
-  and `curator-profile/show.py`, which prints any message of the curator's by
-  its time. They were to say whether a real decision remains, and to say so
-  plainly if none does. "Do not invent options to fill the form. If only one
-  way makes sense, say so." An option was to be offered only if a person would
-  choose it for a reason that is given. The curator held these orders to check
-  for what set the two apart. The coordinator named the curator's reply that
-  P-86 was not recognized, which only these two had. The test does not separate
-  the one from the other.
+  7. The new session checked at its source each statement on which the drafts
+  differ, and explained the matter anew. The next day the curator accepted
+  this. They also said that they had been accepting such unclear texts on
+  trust, since they know less of language theory.
+drafts: >-
+  The blind Opus had the order to put the item as one ask, and its brief called
+  P-86 the curator's position. It found that the reason of P-86 was out of
+  date, but not that the curator's yes had been for one batch. So a fresh
+  context alone did not uncover the false ground. But this writer alone
+  searched the model programs, and found two functions that the rule touches:
+  `gather` in C4, the flat microGPT, and `ravel` in the APL program. Both only
+  copy elements, and their headers do not ask for times, so the compiled
+  checker should refuse them.
 
-  A Sonnet worker traced the origin of P-86 at the same time. The curator got
-  all four texts word for word in one file.
-worked: >-
-  The third worker, who had no such order, wrote an ask in good form on the
-  false premise. It named P-86 as something the curator had taken, offered two
-  ways, one of them in two forms, and said that neither path builds `where`
-  clauses, which had not been true since batch 17.
+  The informed writers were asked whether a decision remains at all, and were
+  sent to the history of P-86 and to the curator's own messages, which
+  `curator-profile/show.py` prints by their time. Their brief said: "An option
+  is offered only if a person would choose it for a reason you state." Both
+  found the "Yes" behind P-86, and places in the record that wrongly called the
+  curator's answer pending. Neither named the two functions. Fable also
+  misquoted an older answer of the curator's, and so wanted to record a
+  decision that was never made.
+explanation: >-
+  1. The explanation that the curator accepted began with the curator's own
+  reading and said where it was off: multiplying a matrix by a number works and
+  is not in question. The question is which types may be elements.
 
-  The two others found that P-86 is not in the curator's words and that its
-  reason is false, and both said that no decision remains. But the one on Fable
-  also wanted the record to say that the curator had decided the rule on 10
-  October. That day the curator had answered another question with "option
-  two", and the worker quoted the text of option one for it. By its proposal
-  the record would have got one more decision that the curator never made.
+  2. It said what the other way, a rule for each function, would gain. No
+  number type has plus without times, so no further type would be let in. Only
+  functions that copy could keep the simpler header.
 
-  The two also listed the places in the record that still called the question
-  open. But only the third, with its false premise, named a real consequence of
-  the rule: two functions of the model programs, `gather` and `ravel`, only
-  copy elements, and their headers do not demand that the element type has
-  times, as the rule on the whole type now does. So, by what stands in the
-  code, the compiled checker will refuse them.
+  3. It went back from P-86 to the review. Astra had given two reasons against
+  one rule for all. Integers would be shut out, which had been false since 27
+  September. And copying needs less than arithmetic, which still held. P-86 had
+  kept the first and dropped the second.
 
-  The coordinator said at first that two of the drafts agree. The curator had
-  read them as contradicting each other, and did not accept that. After a
-  compaction the coordinator started with the drafts alone, without FACTS,
-  POSITIONS and INDEX. It checked at its source each statement on which the
-  drafts differ, and wrote where the curator's reading was off, what P-86 is,
-  and what each draft had right and wrong. And it named the small decision that
-  does remain: to keep the one rule and write the demand for times into the
-  headers of `gather` and `ravel`, about three lines, or to let each function
-  demand only what it needs, once the code generator can compile the `where`
-  clauses which that takes. The curator accepted the correction and found this
-  well grounded.
+  4. It said for each draft what was right and what was wrong, gave its own
+  opinion last, and marked what nobody had measured.
+outcome: >-
+  microGPT was not broken. Walk, which runs it, does not check such rules, and
+  on the compiled path it had never come as far as the checker. So no gate
+  could show the trouble with the two functions.
+
+  The coordinator concluded that one reader for a claim is not enough, and that
+  each needs the source itself and not the record's summary. The tracing of all
+  entries of POSITIONS to their origin began, with P-86 as the known bad case.
+
+  On the evening of the 21st the curator had to ask what had become of P-86. It
+  was struck, and item 31 took over Astra's second reason with the two
+  functions. The curator refused the way that the coordinator had recommended,
+  to make `gather` and `ravel` ask for times: a function that only copies
+  should not do so just to pass the checker. The coordinator agreed, and named
+  a form of the original team's: `Vector` holds any number, and has arithmetic
+  only where its elements have it. The curator had asked about just this on 16
+  October, and the answer had missed it.
 open: >-
-  Whether the two functions are refused had been read from the code and not
-  measured. The coordinator wanted a probe to measure it before it put the
-  small decision to the curator. How many more entries of POSITIONS are not the
-  curator's was not known, and by the curator's word no batch was to run until
-  the entries of FACTS and POSITIONS had been verified anew. What the length of
-  the context does was not settled either: the good explanation came from a
-  fresh context, but also from the drafts and from the sources.
+  Whether that form fits was not known, since `Vector` declares its own plus
+  and times. A probe was put off until POSITIONS was traced, and item 31 stayed
+  open.
+
+  What the long context had done to the first asks was not settled either. The
+  writers had different orders, and the good explanation had a fresh context,
+  but also the drafts and the sources.
 from:
-  matter: 5991ebcf-a021.3 497656dc-8660.2 85818fdb-9d63.1,2
-  wrong: >-
-    5991ebcf-a021.5,6,7,8 1aa8494d-6884.1,2,3,4 9f0aa7d8-4d18.2,4,6,7
-    795d3fbd-01b6.1,4 c284cf13-aadf.2,6 85818fdb-9d63.4
-  why: 8be4ec00-2526.8,10,11,12 4a24a2fd-ee64.5,6
-  test: >-
-    97934f09-e472.2 1b3f4f92-88d7.1,3 c6a8f852-d8ff.1,2 89da600b-c3aa.1
-    1920fbf4-8b46.5 8be4ec00-2526.8
-  worked: >-
-    8be4ec00-2526.1,4,6,8,9 497656dc-8660.5,6 b178bc78-0cf3.11
-    1920fbf4-8b46.7,8,9 4a24a2fd-ee64.1,4,8,9,10,11 94851b1f-9fa9.2,11
-  open: 4a24a2fd-ee64.4,12,13 b178bc78-0cf3.15 94851b1f-9fa9.16
+  matter: a9e2b8d7-c8d3.1 5991ebcf-a021.2,3 9f0aa7d8-4d18.3,4
+  course: >-
+    5991ebcf-a021.5,6,7,8 1aa8494d-6884.1,2,3,4 9f0aa7d8-4d18.2,6,7
+    795d3fbd-01b6.1,4,5 c284cf13-aadf.2,3,6 85818fdb-9d63.1,2,3,4
+    97934f09-e472.2 1b3f4f92-88d7.1,3 c6a8f852-d8ff.1,2 cd934dbe-1e28.1,2
+    89da600b-c3aa.1 8be4ec00-2526.1,4,6,8,10,11 b178bc78-0cf3.4,11,15
+    1920fbf4-8b46.7,8,9 900ccc35-f789.3,4 1e38e402-6761.2
+    94851b1f-9fa9.2,4,7,11,22
+  drafts: >-
+    8be4ec00-2526.4,5,6,8 1920fbf4-8b46.5 4a24a2fd-ee64.4,8 497656dc-8660.5
+  explanation: 4a24a2fd-ee64.1,2,3,4,5,6,7,9,10,11,13,14
+  outcome: >-
+    497656dc-8660.3,4,6 94851b1f-9fa9.16 c5624340-392f.3,4 a9b00ee4-965f.4,5
+    4f0e379c-e149.1,5,6 b70b0755-1769.1,3,5,7,8,9
+  open: b70b0755-1769.10,11 4a24a2fd-ee64.13
+commits: >-
+  bf85252943 the drafts, the scout's report and the briefs, 5160e328f3 and
+  1ea8fee45d the boot without the record, a294000d22 the scout's brief,
+  93b7c921e7 P-86 struck and item 31 rewritten
 workers: >-
-  aec3dd16b5e9e0dac Opus with the failed attempts, a32ae1cc3f4f199f8 Fable with
-  them, addd5f202071da0bf Opus without them, a254b6907c2833ea3 the origin of
-  P-86
-docs: reviews/item31-drafts.md
-phases: 55
+  addd5f202071da0bf the blind Opus, aec3dd16b5e9e0dac the informed Opus,
+  a32ae1cc3f4f199f8 the informed Fable, a254b6907c2833ea3 the scout on P-86
+docs: >-
+  reviews/item31-drafts.md, reviews/numeric-hierarchy-integration-review.md,
+  reviews/array-fork2-judgement.md, reviews/array-judgements-popl-check.md
+phases: 55, 57
 kind: >-
   questions and decisions of the curator, Fortress itself, text that its reader
-  cannot use, claim without a look
+  cannot use, comparison or trial

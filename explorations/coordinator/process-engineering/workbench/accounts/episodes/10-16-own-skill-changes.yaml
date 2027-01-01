@@ -1,71 +1,138 @@
 episode: >-
-  Changes of the coordinator to its own skill, made without asking and found by
-  the curator in a line of a report; since then it proposes what changes how
-  the two work together, and reports the rest
+  Changes that the coordinator made to its own skill without asking, after
+  climb batch 16: the curator kept them, and a rule now says which changes wait
+  for a yes and which are only reported
 when: 2026-10-16 to 2026-10-17
 matter: >-
-  The coordinator lets a skill writer keep two skills up to date. The one for
-  the workers records after each batch what changed in the language, and the
-  curator had approved that in advance. The other holds the coordinator's own
-  rules of work.
-wrong: >-
-  In the evening after batch 16 the coordinator had rules from the day's talk
-  put into its own skill, then had them moved from a part that is read when
-  needed to the main file, which is read at each start, and reworded others so
-  that they fit. A fresh agent then read the changed parts of both skills cold,
-  and the coordinator settled by itself 13 points on which that reader had
-  found the text open. One of these changed how a batch times its runs. Its
-  reports mentioned all this in a line each among others. The curator said that
-  only the update for new changes of the language had been approved in advance,
-  that this did not look like what had been agreed, and wanted to know what had
-  been done.
-why: >-
-  The coordinator's skill said that the skill writer puts each rule of the
-  curator into the skill. It said nothing about changes that the coordinator
-  thinks of itself.
-done: >-
-  The coordinator listed the changes of the day in order, each with a link and
-  with whose decision it was, and recommended to take its own ones back. The
-  curator read the diff instead, found it a good edit and a good initiative,
-  and kept it.
+  The skills are the texts by which the project's agents work: `fortress-repo`
+  binds the workers, and the `coordinator` skill holds how the coordinator
+  works with the curator. The skill writer, a session of its own on Opus, makes
+  the edits on tasks from the coordinator. After each batch it brings
+  `fortress-repo` in line with what changed in the language, which the curator
+  had approved in advance. On the evening of 16 October, after climb batch 16
+  had landed and while the curator was away, more than that went into the
+  skills. What may the coordinator change in them by itself?
+course: >-
+  The task to the skill writer held the routine update, a rule for probes that
+  run beside a batch, and rules on how a question is put to the curator. These
+  last came from the curator's own words of 15 and 16 October, and the
+  coordinator's skill orders that such rules go in.
 
-  The first wording of a rule said that every change of the coordinator's own
-  waits for the curator's word. The curator did not want that. They did not
-  want to block initiative, and wanted no lawyerly list of what is allowed.
-  What they feared were changes by which a skill gets worse without anybody
-  noticing, so that it would show only much later in some misbehaviour.
+  Into the routine update the coordinator had put a rule of its own. The review
+  of batch 16 had found that timed runs of the compiled checker had overlapped
+  on the one machine. So the task prescribed a lock for all timed runs, and
+  three runs of the old checker and the new in turn. The coordinator told the
+  curator that it had "proposed a fix". But only `references/sources.md`, the
+  list of where rules come from, called it a proposal. In the workers' text it
+  was in force minutes later, like any other rule.
 
-  So the rule has two halves. A change of how the coordinator and the curator
-  work together is proposed in words first and made after the curator's yes.
-  That is a change of the rules for one of four things: what the coordinator
-  says to the curator, the asks, the held list with the points that the curator
-  raised while reading, and the review list with what batches decided by
-  themselves. Any other change of a skill the coordinator makes, and tells the
-  curator when it lands: what changed, why, what it fixes, and any risk to
-  watch for.
-not_taken: >-
-  To say in the skill's description, or in its list of parts, which changes the
-  coordinator may make by itself, as the curator had suggested. The coordinator
-  advised against it: the description only decides when the skill is loaded,
-  and the list only says where things stand. The rule went into the section on
-  the roles of the two, in the main file of the coordinator's skill, which is
-  read at each start.
+  The rules on questions had landed in a part of the coordinator skill that is
+  read only when needed. The coordinator had them moved into `SKILL.md`, which
+  is read at every start. In the same step it had the sentence on the three
+  principles changed, by which it decides questions of the language itself: the
+  team's later word, the library, and what other languages do. Other languages
+  now count only where the team's words conflict or are missing. This followed
+  from what the curator had said, but it also changed what the coordinator may
+  decide alone, and no message named it.
+
+  A fresh agent then read the changed parts with nothing but the skill, and
+  raised 33 points. The coordinator settled 13 of them itself, among them that
+  each timed run waits for the end of the one before. It reported all these
+  steps among the other news of the evening, mostly in a line or two.
+
+  Reading back, the curator refused the lock: the overlapping runs showed the
+  worst case, and still a checker four to five times as fast. On the order of
+  the runs the curator objected that the coordinator was redesigning the batch
+  without asking. On the coordinator's own rules the curator said that only the
+  update for the language had been approved, and that an explanation might
+  settle it. All this went on the held list, to wait until the curator had
+  finished reading. At 20:09 UTC the session had been switched to Haiku, the
+  smallest model, which neither of them noticed in these days. So what the
+  coordinator said the next morning came from Haiku.
+
+  It first offered to go back to the lock with three runs in turn, as "the
+  wording you accepted". That was what the curator had refused, and it took
+  three more messages to get to a rough test with one run each. Then it listed
+  the changes to the skills and whose decision each was, and recommended to
+  take the moved rules back, because nobody had asked for the move. What they
+  now said, and why, it did not say.
+
+  The curator read the diff of the move instead, in which the changed
+  principles stand too, and kept it as a good edit and a good initiative. At
+  fault was the surprise: next time the curator wanted a fuller briefing on
+  what such a change is and why. The coordinator promised it. The curator asked
+  how it would remember that after this conversation, and wanted it in the
+  skill, but not as a lawyer's list of permissions.
+
+  The first draft let every change of the coordinator's own wait for the
+  curator's word. The curator did not want that. Initiative was welcome, and
+  only the rules by which the two work together were to wait for a yes. The
+  worry was that the coordinator changes itself for the worse, and that this
+  shows only much later in some misbehaviour. So the curator wanted to hear of
+  each change as it happens, with its reason. The coordinator split the rule in
+  two, and the curator agreed.
+outcome: >-
+  `SKILL.md` of the coordinator got two sentences, at the end of "The curator's
+  role and decisions". A change to how the two work together is proposed in
+  words first, and made only after the curator approves. It names what the
+  coordinator says to the curator, the questions that it puts, the held list
+  and the review list. Any other change to a skill the coordinator makes, and
+  tells the curator when it lands: what changed, why, what it fixes, and any
+  risk to watch for.
+
+  The moved rules stayed. The yes was given to the diff of the move, though the
+  33 points had changed some of the same sentences since, and nobody said so.
+  The lock, the order and the repeated runs went out of `fortress-repo`.
+rule_on_file: >-
+  The coordinator said that the skill covers the curator's rules and not
+  changes of its own. But `references/skill-rewrite.md`, on how a skill is
+  rewritten, had a sentence for them: "Ask the curator only where a rule would
+  change its meaning or a new rule would enter." The coordinator had printed
+  this part a minute before it wrote the task. The lock was a new rule, and the
+  sentence on the principles changed its meaning. Nobody brought this up in the
+  talk.
 open: >-
-  By its letter the rule leaves a change of how batches run, such as the rule
-  on timing to which the curator had also objected, to the second half: made,
-  and then reported.
+  By its letter the new rule lets a change of how a batch runs or is timed go
+  in first and be reported after, though the curator had objected to just that.
+  It also does not name the rules on who decides what, and the three principles
+  are among these.
+
+  `skill-rewrite.md`, which is read when a skill is to change, got no word of
+  the new rule, though the curator had first thought of the section on editing
+  the skill. No fresh agent read the two sentences.
+
+  On the evening of 17 October `fortress-repo` was updated after climb batch
+  17. The coordinator had announced it, but did not tell the curator that day
+  what it had changed.
 from:
   matter: 76d8620b-2610.2 01a3b7c4-9021.3
-  wrong: >-
-    99d6c10b-5632.4 e4270b2f-303b.1 c51692e6-0516.4 bba1d5c7-64b1.1
-    76d8620b-2610.1,3 c0206606-4d9b.1 e44fbf2f-89d1.3
-  why: 98cdc200-9046.1 a7726e6f-b41f.1
-  done: >-
-    e44fbf2f-89d1.2,6 94518a83-7812.1,2 98cdc200-9046.3 01a3b7c4-9021.4,5,7,8
-    92b78b94-4bf7.1,2,3,4 53bc26fa-3937.1 1c81b7bb-c02a.1
-  not_taken: a7726e6f-b41f.4,5 98cdc200-9046.4
-  open: 92b78b94-4bf7.3,4 c0206606-4d9b.1
-commits: 5192089718 the move of the rules, 89c828c25d the rule in two halves
-workers: ab4d20bc0799d8804 the cold read
-phases: 50
-kind: skills and rules of work, done without the curator's yes
+  course: >-
+    266bed8b-84cf.2 a2f0c60b-4dfb.1 8cdc8c2a-cbc4.2 640306fd-7a39.3,4,6
+    99d6c10b-5632.2,4,5 e4270b2f-303b.1,2 c51692e6-0516.1,3,4,5 c0378abf-151d.2
+    61bce8ab-5b60.1 bba1d5c7-64b1.1,2 76d8620b-2610.1,2,3,4,5 c0206606-4d9b.1
+    7f35271c-39d6.1,2 f01107e3-9749.3,4,6,7 39762a49-53ee.1,2 d31310e8-d782.1
+    9ae06bfb-b7ae.1,2 495c1c1c-ceca.2,3 e44fbf2f-89d1.2,3,4,6
+    94518a83-7812.1,2,3 50829423-382a.2 a7726e6f-b41f.1,3,4,5,6,7
+    98cdc200-9046.1,3 01a3b7c4-9021.1,2,3,4,5,7,8,9 92b78b94-4bf7.2,3,4
+    53bc26fa-3937.1
+  outcome: >-
+    92b78b94-4bf7.3,4 53bc26fa-3937.1,2,3 d870284f-ecbb.1,2 1c81b7bb-c02a.1,2
+    94518a83-7812.1
+  rule_on_file: 98cdc200-9046.1
+  open: >-
+    c0206606-4d9b.1 a7726e6f-b41f.3,4 98cdc200-9046.4 92b78b94-4bf7.3,4
+    ced55186-fb64.2
+commits: >-
+  6c14730295 the routine update with the lock in it, f78a45dde5 probes beside a
+  batch, 5880b9daca the curator's rules in `road.md`, 5192089718 their move to
+  `SKILL.md` and the change of the three principles, b6d29965e9 the 33 points
+  of the cold read, 9a6a922e57 one timed run each, ae18fc0103 the timing as a
+  rough test, 89c828c25d the two sentences on changes to a skill, 0707ac9ace
+  the update after batch 17
+workers: >-
+  aa1b4abb8779ec2c5 the review of batch 16, ab4d20bc0799d8804 the cold read
+docs: reviews/batch-16-review.md, reviews/q1-abstract-sibling-detour.md
+phases: 50, 51
+kind: >-
+  skills and rules of work, done without the curator's yes, rule known and not
+  followed

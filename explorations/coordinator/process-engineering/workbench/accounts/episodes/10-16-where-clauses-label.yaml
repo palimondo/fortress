@@ -1,115 +1,152 @@
 episode: >-
-  `where` clauses: 13 of the 49 errors before the switch-over were filed under
-  a feature that the team never finished, a label passed on as if it had to be
-  built; one probe tried every error with and without it
+  `where` clauses, 13 of the 49 errors before the switch-over: a label read as
+  a feature to build; a probe tried each error without and with the clause, and
+  only the team's own forms were chosen (P-151)
 when: 2026-10-16
 matter: >-
-  The compiled checker had to report no error on the interpreter's library
-  before the compiled path could take that library over. 49 errors were left,
-  and the plan said of 13 that they wait for `where` clauses. Six of them were
-  in the fusion, a fast path of the library for a sum inside a maximum or a
-  minimum. Four were in `AnyList`, the type for a list whose element type is
-  not known, two in the zero and the one that an empty sum and an empty product
-  answer, and one in the order of lists.
+  Before the compiled path could move onto the interpreter's library, the
+  compiled checker had to report no error there. 49 errors were left. The
+  coordinator reported that 12 of them wait for `where` clauses, a language
+  feature not built, and the curator put these clauses on the day's list.
 
-  A `where` clause puts conditions on type parameters. The team had designed it
-  and marked it as not yet supported. The curator is no language designer, did
-  not want the language extended where the team left no guidance, and asked how
-  this feature came to stand on the way to a fast microGPT, which does not use
-  it.
-wrong: >-
-  The coordinator had carried the label through its reports, as 12 or 13 errors
-  that wait on a language feature not built yet, and put `where` clauses on the
-  list of what the curator was to decide that day, as the second of three
-  subjects, after the questions that were open already and before the design of
-  the arrays. The worker that drafted the day's questions got the feature as
-  one of its three subjects and wrote two questions on the meaning of the
-  specification's text. No error depended on either. The curator asked in five
-  messages why this was on the agenda and whether it was needed, and also took
-  it for a consequence of an earlier, narrow use of such a clause in the array
-  code, which it was not.
-why: >-
-  The plan of batch 10 left the six errors of the fusion out and said that they
-  wait for `where` clauses. An earlier ruling had allowed the fusion to be
-  dropped instead, but the planner did not want to lose the team's fast path,
-  and chose to wait. The other seven joined them later for other reasons: a
-  comment that the team had left at `AnyList`, or a sentence of the
-  specification. So the label named the first fix that somebody had thought of,
-  and it was read as a finding that the feature is needed. Nobody had traced
-  each error to its cause and tried another fix.
+  A `where` clause states conditions on type parameters, or adds a variable
+  that the caller never writes. The team had designed it and listed it as not
+  yet supported.
+
+  The label had grown by steps. The planner of batch 10 let six errors wait for
+  `where` clauses, since the other way was to drop the fusion, the team's fast
+  path for a maximum or minimum of sums. Later came four errors in `AnyList`,
+  the type of a list whose element type is unknown, two in the answer of an
+  empty sum or product, and last one in the order of lists. Each group had its
+  own cause, and the label named the first fix that somebody had thought of.
+course: >-
+  The first question. A worker drafted the day's questions. For the 13 errors
+  it named a probe instead, since facts were missing. But it also wrote two
+  questions on the specification's text, which needed no measurement, and the
+  coordinator put one of them first: if a trait extends another under a
+  condition, does the condition count when its inherited members are checked?
+  The curator asked why a feature that was never built stood on the way to a
+  fast microGPT. Only the 13 errors did. The question was a choice that batch
+  13 had made by itself and listed for the curator to see. The coordinator
+  withdrew both questions.
+
+  The curator's two grounds. The curator refused to leave the matter there. A
+  feature with little support in the team's work bends the language where the
+  curator cannot review it. It is built if it is easy and the team left enough
+  of its intention, or if it is on the critical path to running fast compiled.
+  A probe started, to look for fixes without new language.
+
+  What the label was. Long answers did not make clear why these errors needed a
+  language feature. A short one did: a planner's label had been carried forward
+  and taken for a need, and the probe would test each error. It also said, for
+  each result, what would then be left to decide.
+
+  The turn to building. The curator asked whether the feature could make the
+  checker unsound. By the coordinator's answer, the risk lies in the clause
+  that says "for some type", as Java's `List<?>` does. The team's papers give
+  the rule for it, and the known hole of Java and Scala needs `null`, which
+  Fortress does not have. With papers and precedents the curator leaned to
+  building, and had the running probe try that too.
+
+  The first question again. The curator found the root of the confusion: a
+  decision shown for information had been put as if the next batch waited for
+  it. They asked for concrete cases. The coordinator gave lists, which have an
+  order only if their elements have one, and showed that Swift, Rust and
+  Haskell check such a part with the condition assumed. The curator accepted
+  the rule at once. So the question had mattered after all: the worker was to
+  build this form only by an exact rule, and neither the papers nor the
+  specification give one.
+
+  The report. The coordinator led with the fixes without the clause and
+  announced them for the next batch, the removal of the fusion among them. The
+  curator asked for the results of building the clauses, and did not want the
+  fusion deleted. The coordinator then put three options: to go beyond the
+  forms that the team wrote; to take the library edits with conditional
+  extension alone, and remove the fusion; or to build the team's forms and no
+  more, and keep the fusion. The curator chose the third, as recommended. That
+  mixture had not been counted as a whole.
 method: >-
-  A single Opus worker did it. By its brief it was to measure, and not to
-  recommend a change of the language. The coordinator had proposed a rule for
-  the choice: where the team left something for a case, such as a comment, a
-  test that runs or a written design, that is followed. Where it left nothing,
-  the library's own means are used and no language is added. The curator
-  decides only the cases in which there is neither: the team left nothing, and
-  no means of the library clears the error.
+  One worker did both halves, to measure and not to recommend.
 
-  1. For each error, trace the cause to its line. Then try to clear it by an
-  edit of the library that uses only what both paths already run, the library's
-  own devices first: a declaration moved to where the condition on its type
-  holds, a narrower condition, a checked cast. Build each edit as a patch in
-  the probe's own copy of the tree. Say which errors it clears, which tests and
-  which results of programs change with it, and what it costs. At the end, run
-  all edits together once through the tests and the count of the errors.
+  1. Without new language: trace each error to its line, then try an edit of
+  the library by means that both paths already have. Say what it clears, what
+  it changes in the interpreter's results and what it costs. The brief itself
+  allowed removal where only the team's experimental library calls the code. So
+  the worker removed the fusion, which batch 10 had declined to do for a reason
+  on record.
 
-  2. Where no edit works, say what the team left for the case and which
-  smallest piece of language it would take.
+  2. With the clause: build the narrow forms that the errors need in a
+  prototype of the checker, tests first. The first half had to be written down
+  before the second began, so that neither coloured the other.
+findings: >-
+  Without the clause 12 of the 13 errors clear, and 49 fall to 37. Only the
+  order of lists needs conditional extension, by which a type extends another
+  only where a condition holds. With that added, 36 remain.
 
-  3. While this ran, the curator, who now saw the point of the feature, asked
-  for the other half too: build the narrow forms of the clause in a prototype
-  of the checker, tests first. The worker got the order to finish the first
-  half and write it down before it began the second, so that the wish for the
-  feature could not colour the search for other ways. Both halves came back in
-  one report.
-worked: >-
-  Ordinary edits of the library cleared 12 of the 13 errors, and the errors
-  fell from 49 to 37. The thirteenth, the order of lists, needs a condition on
-  what a type extends, and a prototype of that in the checker cleared it.
+  With the clauses as the team wrote them, and no other edit, 49 fall only to
+  43. So the label had not even named a full fix.
 
-  The second half showed that the label had not even named a full fix. With the
-  clauses built as the team had written them, the errors fell only to 43: four
-  of the six in the fusion went, one of the four in `AnyList`, and the one in
-  the order of lists.
+  In `List` only the order may stand under the condition. With the trait
+  `ZeroIndexed` under it too, 49 rose to 71.
 
-  The coordinator's message on the report led with the first half and presented
-  one edit as good as done, the removal of the fusion. The curator objected to
-  deleting it and asked where the results of building the clauses were. The
-  coordinator conceded that removal was a poor default.
+  The hole of Java and Scala is refused. Two others showed. A member that
+  relies on the condition can be called where the condition fails. And a
+  method's condition on a parameter of its trait is not checked at the call.
+outcome: >-
+  P-151: only the forms that the team wrote down are built. These are
+  conditional extension, a method's condition as a bound, and the clause in the
+  team's comment at `AnyList`. The fusion stays, and the rest of `AnyList`
+  moves into `List`. The entry gave as its reason only that one builds what the
+  team left, and not the curator's other ground, the critical path.
 
-  With both halves side by side the curator then decided within an hour of
-  talk: build the three forms that the team wrote down and nothing beyond them,
-  keep the fusion, and clear the rest by library edits. The three are a
-  condition on what a type extends, a condition on a method's type parameter,
-  and the clause in the team's comment at `AnyList`. A further probe tried a
-  version of the fusion's method that the team had left commented out in the
-  library. With one change in its declared result, and with the `where`
-  conditions, it cleared all six errors of the fusion and kept the fast path.
+  In the evening a second probe tried a generic method that the team had left
+  commented out in the fusion. With one change in its declared result, and with
+  the conditions, all six errors of the fusion clear, and the fast path still
+  runs.
+
+  The coordinator's skill got two rules from this day. A question says whether
+  the switch-over needs its answer, and an item of the review list is put as a
+  decision already taken.
 open: >-
-  With that version, a sum of sums over nested generators stops in the
-  interpreter, which cannot infer the type arguments of a generic method. No
-  test reaches it. Whether the interpreter should learn this before a batch
-  builds that version was a question that waited for the curator. The code
-  generator refused every `where` clause, also the one in the array code.
+  With the generic method, a sum of sums that has no fast path stops in the
+  interpreter. The curator leaned to keeping the method and mending the
+  interpreter first, but wanted more context, since the coordinator had asked
+  in a line each.
+
+  Closing the two holes as Swift, Rust and Haskell do was the coordinator's own
+  choice, listed for review. The code generator still refused every `where`
+  clause, and its part was left for after the switch-over.
 from:
-  matter: 28f6addf-1fef.7,8,10,11 5d1ae9e3-2020.4,6 744b99d4-7183.2,4
-  wrong: >-
-    4c892ac1-7de9.2 a6f1f2d3-5b38.8 991d42e2-970e.3 5d1ae9e3-2020.1
-    91cd6e3f-ad90.2,3 c4652bdc-807a.11,12,13 77804815-cbf7.5,6
-  why: 91cd6e3f-ad90.2 c419729c-9bbc.13,15 e2b2d146-4db5.1,2 9c256577-3ecb.2
-  method: >-
-    744b99d4-7183.7,8,9 00aac398-9192.1 52c822b6-57ea.5,8 742ae3cb-9ea2.1,2,6,7
-  worked: >-
-    80b48486-8a01.2,3,5 bda29f4d-8d5f.1,9,10,12 bb3140a9-b255.2,3,4,5,8,9,16
-    d2a629c1-c4f9.1 23dfe54f-24d1.2
-  open: 23dfe54f-24d1.3,5 bb3140a9-b255.12
+  matter: >-
+    4c892ac1-7de9.2 a6f1f2d3-5b38.8 30fc001c-a4fa.3 744b99d4-7183.1,2,4
+    91cd6e3f-ad90.2 e2b2d146-4db5.1,2
+  course: >-
+    991d42e2-970e.4 bce59b60-cb49.2,4,5 5d1ae9e3-2020.1,4,6
+    91cd6e3f-ad90.3,4,5,6,7,8 28f6addf-1fef.1,2,5,7,8,10,11 744b99d4-7183.8
+    00aac398-9192.1 c4652bdc-807a.11,13 c419729c-9bbc.13,14,15
+    acc5b15a-86ae.4,6 77804815-cbf7.2,5,6,7,9,10,11 6ee4c558-7892.2,4
+    9a93a171-2b21.2,3,4 52c822b6-57ea.1,2,8 742ae3cb-9ea2.1,4,7
+    a2f0c60b-4dfb.4,5,6 2506fc47-d61b.2,3,4,5 c6e23b6e-3fb4.1 70f79330-9444.1
+    80b48486-8a01.2,3,11,12 bda29f4d-8d5f.3,10,12
+    bb3140a9-b255.2,9,13,14,15,16,17 d2a629c1-c4f9.1
+  method: 742ae3cb-9ea2.1,2,5
+  findings: 80b48486-8a01.2,5,6,9,10 bb3140a9-b255.3,4,5,8
+  outcome: d2a629c1-c4f9.1 eb53118d-bfd3.1,2,3,4,5,6 23dfe54f-24d1.2
+  open: >-
+    23dfe54f-24d1.3,4,5 03cd588f-89cd.2,3,4,5 9094c05c-7f77.1 a7a67b5a-0d81.1,3
+    eb53118d-bfd3.7 bb3140a9-b255.12
+commits: >-
+  0cf66dbdbe the plan's line on `where` clauses of 3 October, a428d0dc14 the
+  draft of the day's questions, c68a8f5b66 P-151, 7a91239e74 its work in the
+  plan, 5880b9daca the rules in the coordinator's skill
 workers: >-
   a92c449e72e694ae0 the draft of the day's questions, a8298993a636463bf the
-  measurement in two halves, a1926baf248c89567 the team's commented version
+  measurement in two halves, a1926baf248c89567 the generic `distribute`
 docs: >-
   perf-probes/where-clauses/REPORT.md,
   perf-probes/generic-distribute/REPORT.md, coordinator/CLIMB-BATCH-10.md,
   coordinator/evidence/open-asks-2026-10-16.md
-phases: 50
-kind: Fortress itself, claim without a look
+phases: 50, 51
+kind: >-
+  Fortress itself, questions and decisions of the curator, claim without a
+  look, comparison or trial

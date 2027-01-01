@@ -1,43 +1,82 @@
 episode: >-
-  Boot after a compaction by an old copy of the coordinator's skill, which
-  Claude Code shows again and which named a deleted file, `references/boot.md`;
-  the hook now says which file to read
-when: 2026-10-14
+  Boot after a compaction began three times with a read of a deleted file,
+  `references/boot.md`, since Claude Code shows an old copy of the coordinator
+  skill; the hook now names the file and warns of the copy
+when: 2026-10-13 to 2026-10-14
 matter: >-
-  After a compaction, when a summary has replaced the long conversation, a hook
-  tells the coordinator to boot by its skill, which means to read its notes
-  anew. On the evening before, the skill had been written anew from scratch,
-  and its part `references/boot.md` had become a section of the skill's main
-  file.
-wrong: >-
-  The boot began with an attempt to read `references/boot.md`, and the file
-  does not exist. The curator saw this for the second time and wanted the cause
-  removed. It was the third boot since the rewriting, and all three had begun
-  in this way, as a search of the coordinator's calls shows
-  (`.claude/skills/coordinator/scripts/workbench.py --calls
-  'Read(*boot.md*)'`). Each time the coordinator then listed the skill's files,
-  read the main one and went on.
-why: >-
-  The hook said to load the coordinator skill. But Claude Code shows after a
-  compaction, unasked, the texts of the skills that were loaded earlier in the
-  session. The copy of this skill dated from before the rewriting, and it looks
-  like the skill that is meant.
-done: >-
-  The text of the hook, in `.claude/settings.json`, was changed. It now orders
+  After a compaction, when a summary has replaced the long talk, the
+  coordinator boots: it reads its skill and the project's notes anew. A hook, a
+  command that Claude Code runs by itself after each compaction, puts the order
+  to boot into the context. On the evening of 13 October the coordinator skill
+  had been written anew from nothing. Its part on the boot,
+  `references/boot.md`, was deleted, and the boot became a section of the
+  skill's main file, `SKILL.md`. On the evening of 14 October the curator saw a
+  boot begin with an attempt to read the deleted file, for the second time as
+  they remembered, and asked that something be corrected so that the
+  coordinator knows how to boot.
+course: >-
+  The old pointer came from Claude Code itself. After each compaction it puts
+  the texts of the skills that were loaded earlier in the session back into the
+  context, unasked. For the coordinator skill this was the text from before the
+  rewriting, and it sent the reader to `references/boot.md` for the boot.
+
+  At the first compaction after the rewriting, on 13 October at 19:47 UTC, the
+  old copy was there too and did no harm. The hook still had its earlier text,
+  which named a file to read, `explorations/coordinator/README.md`, and the
+  coordinator read that.
+
+  Minutes later the coordinator changed the hook, since the boot now had its
+  home in the new skill. The hook now said "load the coordinator skill and
+  follow its section on the boot", and named no file for the skill. Each of the
+  next three boots began with the failed read: on 13 October at 22:54, on 14
+  October at 11:20 and at 18:38. The coordinator took the copy in its context
+  for the skill that was meant, and in none of the three did it load the skill
+  with the Skill tool.
+
+  A trial boot before the change had not shown this. The worker who made it
+  began with an empty context, was told to load the skill, and did so with the
+  Skill tool. So it got the new text, and there was no old copy that could
+  mislead it.
+
+  The failure cost little. Each time the coordinator listed the skill's folder,
+  read the new `SKILL.md` within twenty seconds, and booted from it. But it
+  went round the error and did not report it: its messages after the boots say
+  that the boot is done and nothing of the missing file. So the cause stayed
+  until the curator, who sees the calls, pasted the error into the talk.
+
+  The coordinator then found the cause and changed the hook within a minute. It
+  ran the hook's command and read its output, to see that the text arrives
+  whole. It also searched `CLAUDE.md`, the coordinator's README and the main
+  files of the skills for other pointers to `boot.md`.
+outcome: >-
+  Since the evening of 14 October the hook, in `.claude/settings.json`, orders
   the coordinator to read `.claude/skills/coordinator/SKILL.md` with the Read
   tool and to follow its section on the boot. And it says not to boot from a
-  copy that is shown from before the compaction, since that can be an older
-  version whose parts no longer exist.
+  copy of the skill that is shown from before the compaction, since that can be
+  an older version whose parts no longer exist. The coordinator told the
+  curator the cause and the change, and the curator did not come back to it
+  that day.
 open: >-
-  Claude Code still showed the old copy after each compaction. The hook only
-  said not to follow it, and whether the coordinator then does so was not yet
-  seen.
+  The new text was not tried in a boot, and no compaction followed on that day,
+  so it was not seen whether it works. The old copy was still in the session.
+  The hook only warns of it, and nobody asked what decides which version Claude
+  Code shows. The boots of these days give a hint: the coordinator had read the
+  new `SKILL.md` from disk in two of them, and after the next compaction the
+  copy was still the old one. So reading the file had not renewed the copy. The
+  session had last loaded the skill with the Skill tool on 13 October at 17:14
+  UTC, two hours before the rewriting. Whether loading it again in that way
+  would bring the copy up to date was not tried.
 from:
-  matter: 5108864c-f0d4.2
-  wrong: 5108864c-f0d4.2,8
-  why: 1e555569-6dfe.2
-  done: 1e555569-6dfe.2 c1ba142f-caac.2
+  matter: 24b4650d-e14f.1 5108864c-f0d4.2,8
+  course: >-
+    1e555569-6dfe.2 81934490-a3a0.3 49b53c92-c407.1 4ba99484-62f5.1
+    5108864c-f0d4.2 c1ba142f-caac.2
+  outcome: 1e555569-6dfe.2 c1ba142f-caac.2
   open: 1e555569-6dfe.2
-commits: 860e3c666a the old part removed, d2d12a1ec0 the hook's text
+commits: >-
+  860e3c666a the old skill emptied and its part on the boot deleted, 7b434aae52
+  the new skill, 86ec86f7cf the hook says to load the skill, d2d12a1ec0 the
+  hook names the file and warns of the copy
+workers: ac10d07077cfb9726 the trial boot on the new skill
 phases: 50
-kind: boot and context, container and platform, stale or false text
+kind: boot and context, stale or false text, failure without a sign

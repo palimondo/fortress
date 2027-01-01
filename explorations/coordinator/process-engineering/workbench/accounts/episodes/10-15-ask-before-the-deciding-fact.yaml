@@ -1,131 +1,149 @@
 episode: >-
-  Asks to the curator without the deciding fact: for a question of climb batch
-  16 nobody had looked whether the library uses the pattern, so the curator
-  decided and turned round ten minutes later
+  Asks to the curator: one of climb batch 16 did not stress that the
+  specification refuses the pattern, so a decision was recorded on a false
+  belief and soon reversed; rules for asks followed
 when: 2026-10-15 to 2026-10-16
 matter: >-
-  The plan of climb batch 16 left one question to the curator: may the checker
-  refuse an object that inherits a method without a body from one trait and a
-  body for it from another? The curator reads such an ask on a phone, or has it
-  read aloud in a car. What it leaves out or says late is missing from the
-  decision.
-wrong: >-
-  15 October. The ask gave the sources as two lists, those that refuse the
-  pattern and those that accept it, with the specification in the one and Scala
-  in the other, as if each counted the same. It did not say that the designers'
-  own texts point to refusing. It called the other way Scala's, and gave as the
-  price of refusing that Scala's way is then lost. Half of it was in the
-  shorthand of the record, such as "review-queue item 62". And it said that the
-  work would stop if the library itself used the pattern, which nobody had
-  looked up. The curator asked why not, since that was the most important
-  factor, and leaned to Scala's way. Two hours later, while a probe looked into
-  it, the curator had Scala's way recorded as the decision, and in the next
-  minute asked whether the specification did not declare it this way anyhow. It
-  says the opposite.
+  An ask is a question that the coordinator puts to the curator for a decision,
+  with its context, numbered options and a recommendation. The curator often
+  reads it on a phone or has it read aloud, so what it leaves out is missing
+  from the decision.
 
-  The detour cost some 1.7M tokens. The probe wrote 0.56M of them. The rest was
-  the coordinator's context of 550K tokens, which had to be read into the cache
-  anew after a restart of the machine and again after a pause of two hours.
+  The plan of climb batch 16 left one. A trait `A` declares the method
+  `pick(self)` without a body, a trait `B` gives it a body, and `object O
+  extends { A, B }` declares none of its own. May the compiled checker refuse
+  `O`? Until then it accepted `O`, and the body from `B` ran. The planner had
+  been told to run no new measurement, so nobody had looked whether the library
+  uses the pattern.
+course: >-
+  The first ask, in the night to 15 October, recommended refusing. It listed
+  the specification on one side and Scala on the other, as if both counted the
+  same, and named as the price of refusing that Scala's way is given up. Its
+  options were in shorthand.
 
-  16 October, morning. The first ask of the day was about the meaning of a
-  `where` clause in an `extends` clause. Its answer decided nothing that the
-  next batch needed, and no error of the library depended on it. It was a
-  review item: a choice that batch 13 had made by itself, listed so that the
-  curator sees where agents extend the language. The curator took it for a
-  question that blocks the work, and needed two hours of messages to find out
-  what there was to decide.
+  The curator could follow only the example at its start, leaned to Scala's way
+  if it had a clean solution, and asked why the library's use had not been
+  looked up, to them the most important factor. The coordinator conceded this
+  and sent a probe. It did not repeat that the specification refuses `O`. Two
+  hours later, before the probe was back, it said that it would recommend
+  Scala's way unless the probe found a problem. It gave no reason for this
+  turn, and again did not name the specification.
 
-  16 October, evening. The message on the landing of batch 16 named two open
-  questions in a line each. The curator answered them by guess.
-why: >-
-  By the coordinator's report on the detour: the planner of the batch had been
-  told to run no new probe, so its plan left the look into the library to the
-  worker that would build the answer. The coordinator knew this, since its ask
-  said as much, and it put the question to the curator all the same. And it had
-  given a comparison with another language the same standing as the designers'
-  word.
+  So the curator had Scala's way recorded in advance. In the next minute they
+  gave as a further reason that the specification declared it this way, and
+  asked whether they had misread that. Only this brought the error to light.
+  The coordinator answered that the specification refuses `O`, and marked the
+  decision as not yet taken.
 
-  The review item had been put first because it was one of the few questions
-  that needed no measurement, and not because it mattered. The ask did not say
-  so.
-done: >-
-  The probe looked first whether the two libraries use the pattern, and they do
-  not. Then it built Scala's way as a prototype and read what the designers'
-  later work says. The question was put again in this order: what the
-  specification says, what the team's later work says, what each path does
-  today, what the library needs, and then two options with their prices. The
-  curator refused the pattern at once and gave the rule behind it: another
-  language is consulted only where an earlier and a later choice of the
-  designers conflict.
+  Then the probe reported, and the question was put again. It now began with
+  the designers: the specification refuses `O`, and so does the later calculus
+  of the team's type group. Neither library uses the pattern, so that fact
+  decided nothing. Scala's way could be built, but two passages of the
+  specification would have to be rewritten. The curator at once chose to refuse
+  `O`. What turned the decision had been on record all along.
 
-  On the next day a worker drafted the other open questions. Its brief held
-  rules that the coordinator had drawn from the detour. The designers' text
-  comes first, then the library's way. A term of the record is explained where
-  it stands. What POSITIONS settles is not asked. If a question needs a fact
-  that the record does not have, the worker writes no ask, but describes in a
-  paragraph the probe that would settle it, and the coordinator has that run
-  first. For five of the open questions, errors that the compiled checker
-  reported on the interpreter's library waited for the curator's answer. By
-  these rules none of the five could be asked yet. One was settled already, and
-  the other four went to probes.
+  The curator gave a rule as the reason: Fortress is not bent for a
+  convenience, and other languages are consulted only where earlier and later
+  choices of the designers conflict. The detour had cost some 1.7M tokens.
 
-  In the evening these rules went into the coordinator's skill, with two more.
-  An ask says whether the work towards the goal needs its answer. And an item
-  of the review list is put as what it is, a decision that a batch has already
-  taken and that the curator is shown, and never as something for which the
-  work waits. The skill had said since 14 October that what peer languages do
-  is one of three principles by which the coordinator settles a question
-  itself. Now it added that an ask shows what they do as context, and that it
-  weighs, or is offered as an option, in two cases only: where the team's
-  earlier and later word conflict, as the curator had said, or where the team
-  left no word.
-worked: >-
-  One message ended the two hours over the review item. It said what kind of
-  item this was and how it had come up. It showed the rule in two concrete
-  cases, lists that are ordered if their elements are, and vectors that can be
-  added if their elements can, each with a call that is accepted and one that
-  is refused. Then it went in a line or two each through the nine steps by
-  which such a question is investigated: the logic of the rule, the
-  specification, the team's later texts, the library, what Swift, Rust and
-  Haskell do, what the interpreter and the compiled path do today, the history,
-  the curator's earlier decisions, and the verdict. The curator had asked for
-  this form: a rule can be judged by somebody who sees several specific cases
-  of it, and not from an abstract toy example. The curator now found the rule
-  solid.
+  On 16 October a worker drafted the other open questions under rules drawn
+  from this (see `method`). Every question that lacked a fact became a probe.
+  The first ask that was left failed in a new way. A type can extend a trait
+  under a condition, written as a `where` clause. Does the condition also hold
+  for what the type inherits? The curator asked why a feature that was never
+  built stood on the agenda. The coordinator found two causes. The ask had come
+  first because it needed no measurement, and not because it mattered. And the
+  subject itself was only a label. An earlier planner had noted a `where`
+  clause as the fix for 13 errors of the checker, and the coordinator had
+  passed this on as a feature to be built, without a look whether the errors
+  need it.
+
+  The curator named a third cause. This was a review item, a choice that a
+  worker of batch 13 had made by itself, shown so that the curator sees whether
+  an agent bent the language. It had been put as if the next batch waited for
+  it. They also said that they cannot judge a rule from an abstract toy
+  example, but can from several concrete cases. The coordinator then showed the
+  rule on lists that are ordered if their elements are, and on vectors that can
+  be added if their elements can, each with a case that is refused. The curator
+  accepted the rule, and a running probe built by it: one of the 13 errors
+  needed just this rule. So the question was not idle, but put at the wrong
+  time and in the wrong form.
+
+  The ask on that probe's result, which forms of the `where` clause to build,
+  went well. It gave the team's own design, the errors that each way clears,
+  and three options with their prices, and the curator answered with a number.
+
+  That evening the coordinator had the rules for asks put into its skill, and
+  then moved to the main file, which is read at each start. The curator
+  objected that only skill changes for new features of the language had been
+  approved in advance, and not changes of the coordinator's own rules.
+  Meanwhile the coordinator's reports broke the same rules. One named two open
+  questions in a line each, and the curator answered them by guess. Four
+  announced questions for some later time. The curator began to answer these
+  too, and then asked for no such announcements while they were away.
+method: >-
+  The rules in the brief of the worker that drafted the questions:
+
+  1. First what the designers' text and their later word say and which way they
+  point, then what the library does. Another language enters only where the
+  designers' earlier and later choices conflict.
+
+  2. If a fact is missing, most often whether the library uses the pattern or
+  what a change costs, write no ask, but describe the probe that would settle
+  it.
+
+  3. Use plain words and a Fortress example, and ask nothing that POSITIONS,
+  the file of decisions, settles.
+
+  The skill gained three more. Say whether the way to the switch-over, when the
+  compiled path takes over the interpreter's library, needs the answer. Put a
+  review item as a decision already taken, never as something for which work
+  waits. Read the profile of what the curator knows before explaining or
+  asking. The coordinator widened the first rule by itself: other languages
+  also count where the team left no word.
+outcome: >-
+  The refusal stands in POSITIONS as P-149, with the curator's rule on other
+  languages. Batch 16 built it and landed on 16 October, and both libraries
+  still compile. The rules for asks stand in the main file of the coordinator's
+  skill.
 open: >-
-  Not all that the coordinator writes is an ask, and the rules did not reach
-  the rest. In the same evening three of its reports named questions that
-  waited for the curator, in a line each, to be put some time later. The last
-  of the three came ten minutes after the rules had been moved into the part of
-  the skill that is read at each start. The curator began to answer them,
-  noticed that they were not being asked yet, wanted no such teasers, and asked
-  for the least possible chatter while they were away.
+  No rule said that the coordinator holds a leaning of the curator's against
+  the sources before it goes along with it or records it. The new rules spoke
+  of asks, and not of a question that a report mentions in passing. Whether the
+  coordinator may change the rules of its own work without asking was not
+  settled.
 from:
-  matter: f82b3268-efc3.4 0a724db0-7907.2 ebaec4dd-97a3.3
-  wrong: >-
-    f82b3268-efc3.4,5,10,11 ebaec4dd-97a3.3,6,8,10,12 066da9ee-b1a1.1
-    0a724db0-7907.1 77a8adab-7101.1,3 df5d8a24-7719.7 bce59b60-cb49.5
-    5d1ae9e3-2020.1,5 a2f0c60b-4dfb.6 262eb20f-bfb1.7 f940a611-001b.5
-    a0bfcf98-515e.1
-  why: >-
-    654b837e-e4e7.12 df5d8a24-7719.3,4,5,6 91cd6e3f-ad90.3,5 2506fc47-d61b.2,3
-  done: >-
-    6bcc3bb6-338c.1,2,5,6 266bed8b-84cf.1,2 991d42e2-970e.4 bce59b60-cb49.1,2
-    e4270b2f-303b.1
-  worked: a2f0c60b-4dfb.2,4,5 2506fc47-d61b.1,3,4,5 c6e23b6e-3fb4.1
-  open: >-
-    23dfe54f-24d1.4,5,6 640306fd-7a39.8,9,10 c51692e6-0516.10,11,12
-    03cd588f-89cd.5,6 81c9c1f2-0f3d.1,2
+  matter: f82b3268-efc3.4 ebaec4dd-97a3.3 654b837e-e4e7.9,12
+  course: >-
+    f82b3268-efc3.4,5,10,11,12 ebaec4dd-97a3.3,5,6,8,10,12
+    654b837e-e4e7.2,8,10,12,13 73d53dae-85cd.1 49277c55-4484.1,6
+    066da9ee-b1a1.1,2 e971084e-0e2c.1 0a724db0-7907.1,2 77a8adab-7101.1,2,7
+    2c8262e4-1bdb.3 6bcc3bb6-338c.1,2,3,4,5,6,8,9 266bed8b-84cf.1,2,4
+    df5d8a24-7719.2,3,4,5,6 991d42e2-970e.3,4 bce59b60-cb49.2,5
+    5d1ae9e3-2020.1,4 91cd6e3f-ad90.2,3,5 c419729c-9bbc.13,14
+    77804815-cbf7.5,6,7 a2f0c60b-4dfb.1,2,3,4,5,6 2506fc47-d61b.1,2,3,4,5
+    c6e23b6e-3fb4.1 70f79330-9444.1 80b48486-8a01.5 bb3140a9-b255.3,13,14,15,16
+    d2a629c1-c4f9.1 e4270b2f-303b.1 262eb20f-bfb1.7 f940a611-001b.2,4,5
+    a0bfcf98-515e.1,2,5,6 23dfe54f-24d1.4,5,6 640306fd-7a39.8,9,10
+    c51692e6-0516.10,11,12 c0378abf-151d.9,10,11 03cd588f-89cd.4,6
+    81c9c1f2-0f3d.1,2 76d8620b-2610.1,2,3
+  method: 991d42e2-970e.4 e4270b2f-303b.1
+  outcome: 266bed8b-84cf.1,2 df5d8a24-7719.1 262eb20f-bfb1.1,4
+  open: 49277c55-4484.6 262eb20f-bfb1.7 76d8620b-2610.3,4
 commits: >-
-  5880b9daca the rules in the skill, 5192089718 moved to the part that is read
-  at each start
+  2798e75d50 the probe's report, 6b1e1b1b2e the refusal recorded and the report
+  of the detour, c23b85fdc2 the refusal built, 5880b9daca the rules in the
+  skill, 5192089718 moved to the main file
 workers: >-
   a4be876ab0d689f8d the plan of batch 16, af7a343e848d2b829 the probe,
-  a92c449e72e694ae0 the draft of the open questions
+  a92c449e72e694ae0 the draft of the open questions, a8298993a636463bf the
+  probe on the `where` clauses
 docs: >-
   reviews/q1-abstract-sibling-detour.md,
   perf-probes/abstract-sibling-body/REPORT.md,
-  coordinator/evidence/open-asks-2026-10-16.md
-phases: 50
+  coordinator/evidence/open-asks-2026-10-16.md,
+  perf-probes/where-clauses/REPORT.md
+phases: 50, 51
 kind: >-
-  questions and decisions of the curator, Fortress itself, claim without a look
+  questions and decisions of the curator, talk with the curator, text that its
+  reader cannot use, claim without a look

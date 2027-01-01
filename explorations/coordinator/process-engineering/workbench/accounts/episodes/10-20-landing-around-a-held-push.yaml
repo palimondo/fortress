@@ -1,68 +1,127 @@
 episode: >-
-  Landing of climb batch 20: a plain `git commit` of the coordinator took along
-  what the batch had staged and pushed it before the gate; then review and
-  skill update waited 2 hours 40 minutes for a push that only the curator could
-  release
+  Landing of climb batch 20: a check-in's `git commit` without paths took along
+  a rung that the batch had staged and pushed it before the gate; the batch's
+  push was then held, and every landing step waited 2 h 40 min with it
 when: 2026-10-20
 matter: >-
-  A batch merges its rungs in the main checkout, stages them there, runs the
-  gate and then commits and pushes. The coordinator writes its notes in the
-  same checkout while the batch runs, among them the boot note, the file that
-  says what is in flight. After the landing follow the review of what landed,
-  the update of the worker's skill and the filing of what is left open.
-wrong: >-
-  At a check-in the coordinator added its boot note by name and ran `git
-  commit` without a path. This took the whole index, and so the staged change
-  of a rung, with library edits, tests and reports. It landed under the message
-  of a boot note and was pushed before the gate had run.
+  A climb batch builds several changes, called rungs, each in a worktree of its
+  own. Then one agent, the gather, merges them in the main checkout, a gate
+  tests the whole, and a last agent pushes. After that come the landing steps,
+  among them the review of what landed and the update of the skills. This tells
+  what the coordinator did in the main checkout while batch 20 ran with its two
+  rungs, and how the landing went when the batch's push was held.
+course: >-
+  The launch left a question open. A decision of the curator's, P-153, let the
+  batch rewrite a line in two of the team's demo programs. The review of the
+  batch's plan found the same line in a third demo. The curator had said that
+  the demos were not to be touched. The coordinator launched with the third
+  rewrite as the default, and asked the curator only sixteen minutes later. No
+  answer came while the batch ran.
 
-  The batch script noticed that and held the batch's own push for the curator,
-  together with one question about a demo program. The gate was green at 09:17.
-  The notification did not reach the curator's phone. When the curator came at
-  11:50, nothing was running, and the landing steps began only after the push.
-why: >-
-  The boot note itself said to keep the main tree free while the batch merges,
-  and the coordinator broke that. That it had added one file by name gave no
-  protection, since a commit without a path takes everything that is staged, by
-  whomever. As for the wait: only the push needed the curator's two answers, on
-  the commit that had gone out and on the demo program. The coordinator had
-  taken the push for the start of all that follows a landing.
-done: >-
-  The history was left as it was, by the curator's choice, since the gate had
-  passed on the same content. The slip was written into the batch's record. The
-  other way was a forced push that rewrites `main` and the two branches that
-  are kept equal to it, for the sake of one message.
+  The coordinator looked after the run by check-ins, messages that it sends to
+  itself 45 minutes ahead. Each armed the next one and wrote the new ID into
+  the boot note, the tracked file that says what is in flight. So each look at
+  the run ended in an edit, a commit and a push in the main checkout. The first
+  did no harm, since the rungs were still at work in their own worktrees.
 
-  Three rules went into the coordinator's skill. A commit names its paths in
-  the command itself, `git commit -- <paths>`, a new file is added by name just
-  before, and `git add -A`, `git add .` and `git commit -a` are not used. The
-  first form of the rule came from the curator, who took `-a` for the fault.
-  From the launch until the run ends no tracked file in the main tree is
-  edited, not even the boot note, and nothing is pushed to `main`. What the
-  coordinator has to note meanwhile, such as the IDs of its check-ins, goes
-  into a scratch file that the boot note names beforehand. And if a push is
-  held, only the push waits, and the other steps of the landing start at once
-  on the local commits.
-worked: >-
-  The gate had passed on the same code, so nothing had to be undone. The review
-  found that both rungs followed the curator's decisions.
+  At the second the gather was at work in the main checkout. It had committed
+  the first rung and staged the second, to commit it once its report was folded
+  into the record. The check-in asked only whether agents were alive, and not
+  which stage ran. It added the boot note by name, then ran `git commit -q`
+  without a path, which takes everything that is staged, by whomever. So the
+  second rung, with library edits, tests and reports, landed under the message
+  "Boot note: the next check-in". The option `-q` hid the list of files, and
+  the coordinator noticed nothing.
+
+  The push was a fault of its own. It took both rungs to GitHub half an hour
+  before the gate had finished, and the first would have gone out even if the
+  commit had named its path.
+
+  The gather noticed. It did not rewrite the history, since that needs a forced
+  push of `main`, which cannot be undone. It wrote into the batch's record
+  which commit holds the rung.
+
+  The gate passed on the same code. But a batch's push is held if a step was
+  taken that cannot be undone, or one that goes against a decision of the
+  curator's. The batch's review found one of each, the early push and the third
+  demo. The coordinator sent a push notification, and put both points to the
+  curator. Then it stopped, since its boot note put the landing steps after the
+  push.
+
+  The curator came back two and a half hours later, had seen no notification,
+  and answered both. The rewrite stays, and from now on all demos are to be
+  kept running as the tree changes (P-79). The history stays as it is. The
+  curator added a rule: commit only files that are named, never with `-a` or a
+  dot. The coordinator pointed out that it had named the file, in `git add`, so
+  the paths have to stand in the commit command itself.
+
+  The curator asked as well whether the landing steps had been run. By the time
+  that the coordinator read this, it had pushed and started them. Its reply
+  said so and left out the lost time. Only when the curator asked why they had
+  not run when the batch ended did it look the times up: the answers had
+  blocked the push alone, and the review and the update of the skills could
+  have started at once.
+cause: >-
+  The rules that would have prevented the early push were all there. The boot
+  note, in the very line that the check-in edited, said to keep `main` free of
+  other pushes while the batch gathers and commits. The workers' skill gave the
+  commit command with its paths. Two skills said to arm all check-ins of a run
+  in one turn, and not each from the one before. The review after the landing
+  named this chain as what made a check-in edit and commit at all. It also
+  found the gather's half of the fault: it staged a rung in one command and
+  committed it in a later one.
+
+  The question about the third demo was late by a standing rule too: what acts
+  against the curator's word goes to the curator at once.
+
+  For the wait the coordinator's skill had only a general sentence, to start at
+  once whatever may start. Its list of the landing steps did not speak of a
+  held push, and the coordinator took the push for the start of them all.
+outcome: >-
+  Three rules went into the coordinator's skill the same day. The first is the
+  curator's, the other two are the coordinator's own.
+
+  - A commit names its paths in the command, `git commit -- <paths>`. A cold
+  reader of the first wording found that git refuses a new file that way, so
+  such a file is first added by name.
+
+  - From the launch until the run ends, by landing, by stopping or by a held
+  push, the coordinator edits no tracked file in the main checkout, the boot
+  note included, and pushes nothing to `main` from any checkout. The IDs of the
+  run and of the check-ins go into a scratch file that the boot note names
+  before the launch. If that file is lost with the machine, the tool
+  `list_triggers` finds the check-ins again.
+
+  - If a push is held, only the push waits, with the filing that needs the
+  hashes of the pushed commits. All other landing steps start at once on the
+  local commits.
 open: >-
-  A restart of the machine can lose the scratch file. The IDs of the check-ins
-  can then be had again from the platform that delivers these scheduled
-  messages, by its tool `list_triggers`.
+  The gather still stages a rung and commits it in a later command. The review
+  proposed one command for both, and this was filed in the plan.
 from:
-  matter: d561c919-fb12.4 edae0677-2587.3,4,5,8
-  wrong: d561c919-fb12.1,2,3,4 205cf687-b552.12,15 a915ef3c-73d5.3,5,7,8
-  why: d561c919-fb12.7 c2835993-fe75.15 a915ef3c-73d5.4,6
-  done: >-
-    d561c919-fb12.5,6 4f8c05e6-ae76.9,10 c2835993-fe75.14,15 a915ef3c-73d5.9
-    2b0509c7-475a.7,8,10
-  worked: d561c919-fb12.1 2b0509c7-475a.2
-  open: 2b0509c7-475a.12
+  matter: d561c919-fb12.1,2 edae0677-2587.4,5,7,8
+  course: >-
+    6ce5ba62-0b06.15 d561c919-fb12.1,2,3,4,5,6 4f8c05e6-ae76.5,7,9,10
+    c2835993-fe75.9,13,15 2ae9cab6-cf1a.1,2 edae0677-2587.1
+    205cf687-b552.11,12,13,15 a915ef3c-73d5.3,4,5,6,7
+  cause: d561c919-fb12.7 a915ef3c-73d5.4,5
+  outcome: >-
+    c2835993-fe75.13,14 d561c919-fb12.7,8 a915ef3c-73d5.9,10
+    2b0509c7-475a.7,8,10,12
 commits: >-
-  e487cec2d3 the commit that took the rung along, d5541535fe why the push was
-  held, 1130effc70 the rule on commits, 222c9d5fe9 the held push
-workers: a7451f35dae5baf23 the review of batch 20
-docs: reviews/batch-20-review.md
+  56d0840183 the first check-in's commit, e487cec2d3 the second's, which took
+  the rung along, 444f370184 the rung's title and record, d5541535fe why the
+  push was held, f258c3dd9c the push noted in the record, 1130effc70 the rules
+  on commits and on the main checkout, 222c9d5fe9 their second wording and the
+  held push
+workers: >-
+  ab1fa80f16b938035 the gather, a4e8be8c179bebd8b the review inside the batch
+  that held the push, a7451f35dae5baf23 the review after the landing,
+  a27ddfebb034f28f5 the reader of the new rules, a1d1a5a67e7258784 the filing
+docs: >-
+  reviews/batch-20-review.md, compile-ladder/climb-batch-20/RECORD.md,
+  coordinator/CLIMB-BATCH-20.md, coordinator/climb-batch-20-review.md
 phases: 53, 54
-kind: climb batch, container and platform, work held up without need
+kind: >-
+  climb batch, skills and rules of work, rule known and not followed, work held
+  up without need

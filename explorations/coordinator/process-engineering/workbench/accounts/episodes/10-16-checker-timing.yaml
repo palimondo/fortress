@@ -1,89 +1,126 @@
 episode: >-
-  Timing a change of the checker on a busy machine: five probes held back for
-  clean times, and a lock with three pairs of runs prescribed; all withdrawn
-  for a smoke test of one run each
+  Timing the checker after a change, and what may run beside a climb batch: a 6
+  percent limit, a lock and three pairs of runs were put in place and taken out
+  again for a smoke test of one run each
 when: 2026-10-16 to 2026-10-17
 matter: >-
-  A rung that changes the compiled checker has to show that the checker did not
-  become slower. For that it times the count run, which counts the checker's
-  errors in `FortressLibrary`, the main component of the interpreter's library,
-  before and after its change. The rungs of a batch, and probes for the next
-  one, share a machine with 4 CPUs and 15 GB of memory. The worker's skill
-  counted a change as slower from 6 percent on, the difference between two runs
-  on an idle machine, and let a worker wait up to 30 minutes for other builds
-  to end.
-wrong: >-
-  The coordinator told the curator that five probes had to wait for hours until
-  batch 16 had landed, since they would slow the batch and skew its times. The
-  curator doubted that times mattered at all on a machine that mostly waits for
-  a model in the cloud, and wanted to be shown the load.
+  In mid-October the static type checker of the compiler had become so slow
+  that its own test stage ran past its time limit. So the curator had set a
+  rule, P-148: a rung, one change within a batch, that touches the checker
+  measures what this does to its speed, and makes a second pass for speed once
+  the change is correct. What is timed is the count stage, one run of the
+  checker over the interpreter's library.
 
-  In the evening the review of batch 16 found that timed runs of different
-  agents had overlapped, some since both had waited for the same quiet moment
-  and started within a second of each other. The coordinator told the curator
-  in one line of a report that a stricter rule was proposed and stood on the
-  review list, and three minutes later the rule stood in the worker's skill:
-  one lock for all timed runs, three runs of the old checker and three of the
-  new in turn, the median of each. After a fresh agent had read that text cold,
-  the coordinator added that each run starts only after the one before has
-  ended. The curator had not been asked, and refused both.
-why: >-
-  The rule guarded a precision that nobody needed. The review itself said that
-  no conclusion of the batch hung on a time that noise could have turned. The
-  one rung whose aim was speed had made the checker four to five times as fast,
-  and the old code by itself had varied by 45 percent from run to run. Where a
-  change was to make no difference, it was the profile that showed it, with
-  under 1 percent of the samples in the changed code. In the curator's words,
-  the slowdowns that matter are several times or orders of magnitude. The
-  coordinator had read a flaw in the measuring as a reason to measure more
-  strictly, and had not asked what the measurement is for.
-done: >-
-  In the morning the load was measured. The 4 CPUs were 74 to 97 percent busy.
-  And in an earlier gate the distance run, a longer run of the checker over
-  several components of that library, had taken 15 percent longer beside the
-  test suites than alone. So the machine was not idle, but that did not call
-  for waiting. The first probe started at once under `nice -n 19`, by which
-  Linux gives the CPUs to the batch first. The next one followed within the
-  hour. This went into the worker's skill: beside a batch, everything runs
-  under `nice -n 19`, with one own command at a time that starts a JVM, since a
-  JVM can take 4 GB, and only while 6 GB are free. After 30 minutes without
-  that, the worker starts nothing and reports back.
+  The rule named no precision. The workers' skill, `fortress-repo`, had added
+  one after a fresh reader had gone through its text. Two runs of one tree on
+  an idle machine had differed by 6 percent, so beyond 6 percent a change
+  counted as slower. Before a timed run a worker waited up to 30 minutes for
+  the Java processes of others to end.
 
-  The next morning the coordinator offered to take back only the order of the
-  runs, then the lock as well, and then the three runs and the 6 percent, each
-  time after the curator had said more plainly what the timing is for. In the
-  end all of it went: the lock, the order, the limit in percent, and the wait
-  for other builds to end before a timed run. The rule for work beside a batch
-  stayed, with its 6 GB of free memory, and holds for a timed run as for any
-  other. The skill now calls the timing a smoke test. One run of the old and
-  one of the new checker are enough, a change that makes it three times slower
-  must show, and a small difference is no finding and is not analysed. The
-  curator wanted this put vaguely on purpose, so that no worker sweats over it.
-worked: >-
-  The probe that started in the morning had its result two hours later,
-  although a restart of the machine had cut it off, and two more were done
-  before the batch landed. The batch's times served all the same. By its review
-  the count run had become about four times faster, and the load explained none
-  of that.
+  On 16 October three rungs of climb batch 16 changed the checker, on a machine
+  with 4 CPUs and 15 GB of memory. Probes for the next batch were due at the
+  same time.
+course: >-
+  Probes held back. The coordinator told the curator that five probes, on which
+  open decisions waited, would run only after the batch, since they would slow
+  it and skew its times. The curator took the machine for mostly idle, because
+  the models think elsewhere, said that an idle machine is very rarely needed
+  in this work, and wanted the load measured.
+
+  The load measured. The 4 CPUs were 74 to 97 percent busy. In an earlier gate
+  a longer run of the checker had taken 15 percent more time beside the test
+  suites than alone. So load did move the times, but waiting for hours did not
+  follow from that. The first probe started at once, under `nice -n 19`. The
+  coordinator expected that Linux would then give the CPUs to the batch first,
+  which was not measured. The harder limit was memory: there is no swap, one
+  Java process of Fortress can take 4 GB, and the batch ran two.
+
+  A flaw in the measuring. Batch 16 landed in the evening with a checker about
+  four times as fast, 82 seconds for the count stage after 325. Its review
+  found that timed runs of different agents had overlapped. The waiting rule
+  itself had brought this about: two agents had waited for quiet, and both
+  started when it came, within a second of each other. The old checker alone
+  had taken from 302 to 437 seconds, so a limit of 6 percent could not have
+  caught a small slowdown. But no conclusion of the batch hung on this. The
+  gain was far larger than the noise, and where a change was to cost nothing,
+  the profile showed it.
+
+  Stricter, twice. The review still proposed one lock for all timed runs, and
+  three runs of the old and three of the new checker in turn, compared by their
+  medians. The coordinator told the curator of it as a proposal, and did not
+  say that the skill writer was already putting it into the workers' skill. A
+  fresh agent then found that a lock keeps runs apart but not in order. So the
+  coordinator ruled that each run starts only after the one before has ended.
+
+  The refusal. The curator refused the lock and the three runs, since even the
+  overlapping runs had shown four to five times the speed, and objected that
+  the order of the runs had been changed without asking. Both points went onto
+  the held list, and the refused text stayed in the skill overnight.
+
+  The purpose named. The next morning the coordinator offered to take back only
+  the order of the runs, and called the lock and the three runs the wording
+  that the curator had accepted. The curator then said what the timing is for:
+  to find slowdowns of several times or of orders of magnitude. For that it
+  needs no lock, no repeated runs, and no pause of other work. The curator
+  asked for a wording that is vague on purpose, so that no worker labours over
+  small differences: a smoke test, which shows whether the new checker is, say,
+  three times slower. Each step towards more precision had come from careful
+  work, and none had begun with this question, how large an effect the timing
+  has to show.
+method: >-
+  As the skill had it at the end.
+
+  Timing a change of the checker: one run of the count stage on the base build
+  and one on the change, with the same command, whatever else runs on the
+  machine. A small difference is no finding.
+
+  What stayed exact: the second pass for speed begins with a profile, and if
+  that shows no gain, nothing is changed. The pass must leave the checker's
+  results the same, line for line.
+
+  Working beside a batch: everything runs under `nice -n 19`. A worker runs one
+  command at a time that starts Java, and only while `free -g` shows 6 GB
+  available. If that does not come within 30 minutes, it starts nothing and
+  reports back. A timed run follows the same rules.
+outcome: >-
+  The lock, the order, the three runs, the 6 percent and the wait for quiet
+  were all taken out of the skill. Three of the five probes ran beside batch 16
+  and had their results before it landed.
+
+  Batch 17 worked by the smoke test on the same day. Its three checker rungs
+  measured 71 and 82 seconds, 76 and 93, 74 and 81. By the old limit all three
+  would have counted as slower. But their profiles had under 0.34 percent of
+  the samples in the changed code, and for the largest difference the skeptic
+  measured 73 seconds on both sides.
+
+  The objection about the order also led to a talk on which changes of a skill
+  need the curator's yes, an episode of its own.
+open: >-
+  The curator had allowed that a serious measurement may now and then need an
+  idle machine. Which one that would be was not said.
 from:
-  matter: 85f98be1-451c.4,7
-  wrong: >-
-    bce59b60-cb49.2,3 60bd29cc-a7f3.2,3,4,7 640306fd-7a39.3,4 c51692e6-0516.3
-    61bce8ab-5b60.1 c0206606-4d9b.1
-  why: 39762a49-53ee.2 9ae06bfb-b7ae.1 640306fd-7a39.2 5301d284-57f6.1
-  done: >-
-    85f98be1-451c.1,2,5,6,7 c51692e6-0516.6 f01107e3-9749.4 4e1a8388-fa89.2
-    d31310e8-d782.1 5301d284-57f6.3 9ae06bfb-b7ae.2 1b279d8b-d20f.1
-  worked: d9f29dbd-5dac.1 23dfe54f-24d1.1 640306fd-7a39.2
+  matter: 25d6da7e-8db1.1 51b630e7-2c41.1,2 85f98be1-451c.4,7 bce59b60-cb49.3
+  course: >-
+    bce59b60-cb49.2,3 60bd29cc-a7f3.2,3,4,5,6,7 85f98be1-451c.1,2,4,5,6,7
+    262eb20f-bfb1.2 640306fd-7a39.2,3,4,5,6 c51692e6-0516.3,4 61bce8ab-5b60.1
+    6220903e-420f.1,2 c0206606-4d9b.1 7f35271c-39d6.1,2 f01107e3-9749.3,4,5
+    39762a49-53ee.2 4e1a8388-fa89.2,3 d31310e8-d782.1 5301d284-57f6.1,2,3,5
+    9ae06bfb-b7ae.1,2 493531f6-059f.1,2
+  method: 1b279d8b-d20f.1 ff8f961e-a3a5.1 5301d284-57f6.3,5 c51692e6-0516.6
+  outcome: >-
+    d9f29dbd-5dac.1 e678ce00-3540.1 640306fd-7a39.2 ced55186-fb64.1
+    9ae06bfb-b7ae.2 5301d284-57f6.3,5 01a3b7c4-9021.3
+  open: 60bd29cc-a7f3.5
 commits: >-
-  6c14730295 the lock and the alternated runs, b6d29965e9 the order of the
-  runs, f78a45dde5 running beside a batch, 9a6a922e57 one run each, ae18fc0103
-  the smoke test
+  315420c02c b875d2de70 the timing rule of 15 October with the 6 percent,
+  6c14730295 the lock and the three runs, f78a45dde5 running beside a batch,
+  b6d29965e9 the order of the runs and the 30 minutes for memory, 9a6a922e57
+  one run each, ae18fc0103 the smoke test
 workers: >-
-  aa1b4abb8779ec2c5 the review of batch 16, a89638e04ae7cb13f the first probe
-  beside it, ab4d20bc0799d8804 the cold read
-docs: reviews/batch-16-review.md
+  aa1b4abb8779ec2c5 the review of batch 16, ab4d20bc0799d8804 the fresh reader
+  of the skill, a89638e04ae7cb13f a8298993a636463bf abe276b08a6edeb40 the three
+  probes beside the batch
+docs: reviews/batch-16-review.md, reviews/batch-17-review.md
 phases: 50, 51
 kind: >-
-  measuring, climb batch, rule followed by its letter, work held up without
-  need
+  measuring, climb batch, wrong measure for the goal, work held up without need
