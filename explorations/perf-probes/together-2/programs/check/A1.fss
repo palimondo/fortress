@@ -1,0 +1,20 @@
+(* An own varargs method in the place of an inherited m(x: Any), with a wider return type (finding 2).  At 51892dd9a1 accepted, and dies with a ClassCastException.  Now refused, as by the start commit. *)
+component A1
+export Executable
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+trait H
+  m(x: Any): Circle = Circle
+end
+object O extends H
+  m(x: Any, ys: ZZ32...): Shape = Square
+end
+g(c: Circle): String = "Circle"
+g(s: Shape): String = "Shape"
+run(): () = do
+  h: H = O
+  c: Circle = h.m(3)
+  println(g(c))
+end
+end

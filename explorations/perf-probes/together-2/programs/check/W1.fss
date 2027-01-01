@@ -1,0 +1,10 @@
+(* A where clause's bound in the exclusion of two declarations: a tuple is no Shape.  The start commit and probe/dispatch refuse it, probe/together-2 reads the clause and accepts it. *)
+component W1
+export Executable
+trait Shape excludes { String, Number } end
+trait H[\X\]
+  m(x: X, y: Object): String where { X extends Shape } = "a"
+  m(x: (Any, String), y: Shape): String = "b"
+end
+run(): () = ()
+end

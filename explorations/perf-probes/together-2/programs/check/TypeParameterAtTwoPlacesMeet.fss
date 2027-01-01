@@ -1,0 +1,37 @@
+component TypeParameterAtTwoPlacesMeet
+export Executable
+
+(* A type parameter that stands at two places, beside two types that exclude each other.  Where an instance of the parameter holds both types, the two declarations share calls, and a third one that takes just these makes the overloading valid and runs (advanced/overloading.tex, section "Meet Rule").  Where the parameter's bound, or a box of it, lets no instance take both, the declarations exclude each other and need no third one. *)
+
+object Box[\E\] end
+
+three[\T\](x: Object, y: T, z: T): String = "generic"
+three(a: Any, b: String, c: ZZ32): String = "plain"
+three(x: Object, y: String, z: ZZ32): String = "both"
+three(a: Any): String = "Any"
+
+numbers[\T extends Number\](x: Object, y: T, z: T): String = "generic"
+numbers(a: Any, b: String, c: ZZ32): String = "plain"
+
+boxes[\T\](x: Object, y: Box[\T\], z: Box[\T\]): String = "generic"
+boxes(a: Any, b: Box[\String\], c: Box[\ZZ32\]): String = "plain"
+
+boxAndValue[\T\](x: Object, y: Box[\T\], z: T): String = "generic"
+boxAndValue(a: Any, b: Box[\String\], c: ZZ32): String = "plain"
+
+held(a: Any): String = three(a)
+
+run(): () = do
+    assert(held(("s", "t", 3)), "both", "what both take runs the third declaration")
+    assert(held((("s", 1), "t", 3)), "plain", "a tuple is no Object")
+    assert(held(("s", 3, "t")), "generic", "a ZZ32 before a String")
+    assert(numbers("s", "t", 3), "plain", "a String beside a bound of Number")
+    assert(numbers("s", 4, 3), "generic", "two numbers")
+    assert(boxes("s", Box[\String\], Box[\ZZ32\]), "plain", "two boxes of different types")
+    assert(boxes("s", Box[\String\], Box[\String\]), "generic", "two boxes of one type")
+    assert(boxAndValue("s", Box[\String\], 3), "plain", "a box of String and a ZZ32")
+    assert(boxAndValue("s", Box[\String\], "t"), "generic", "a box of String and a String")
+    println("PASS")
+  end
+
+end

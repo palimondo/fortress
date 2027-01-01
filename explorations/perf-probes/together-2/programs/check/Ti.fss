@@ -1,0 +1,13 @@
+(* A valid set that is refused: at two values the own declaration's expansion one by one ties with the inherited one, and its whole tuple decides (not mended).  The start commit refuses it too. *)
+component Ti
+export Executable
+trait H
+  m(x: Any, y: (Any, String)): String = "H"
+  k(x: (Any, String), y: Any): String = "H"
+end
+object O extends H
+  m(x: (Any, (Any, String)), ys: Any...): String = "O"
+  k(x: ((Any, String), Any), ys: Any...): String = "O"
+end
+run(): () = println("accepted")
+end

@@ -1,0 +1,8 @@
+(* A generic varargs parameter stands for several, so its type parameter stands at several places though it is written once.  Beside a declaration that has types there which exclude each other the set is accepted, though both take ("s", "t", 3) and neither is more specific.  What runs at values held at Object, Any and Any?  A direct call, f("s", "t", 3), is refused as ambiguous. *)
+component B3
+export Executable
+f[\T\](x: Object, ys: T...): String = "generic " || |ys|
+f(a: Any, b: String, c: ZZ32): String = "plain"
+held(a: Object, b: Any, c: Any): String = f(a, b, c)
+run(): () = println(held("s", "t", 3))
+end

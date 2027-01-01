@@ -1,0 +1,20 @@
+component TypeParameterTwoPlacesThree
+export Executable
+
+(* A type parameter that stands at two places takes values of two types that exclude each other, at an instance that holds both, so these pairs of declarations share calls, neither declaration is the more specific, and no third one covers what they share: invalid overloadings (advanced/overloading.tex, sections "Meet Rule" and "Declarations with Static Parameters"). *)
+
+(* Both take ("s", "t", 3), the first at T = Any. *)
+three[\T\](x: Object, y: T, z: T): String = "generic"
+three(a: Any, b: String, c: ZZ32): String = "plain"
+
+(* The same where the parameter has a bound. *)
+bounded[\T extends Object\](x: Object, y: T, z: T): String = "generic"
+bounded(a: Any, b: String, c: ZZ32): String = "plain"
+
+(* One of the two types is a tuple type. *)
+pair[\T\](x: T, y: T, z: String): String = "generic"
+pair(a: ZZ32, b: (String, ZZ32), c: Any): String = "plain"
+
+run(): () = ()
+
+end

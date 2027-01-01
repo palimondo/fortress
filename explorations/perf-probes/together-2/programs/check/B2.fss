@@ -1,0 +1,11 @@
+(* A valid set that is refused: a function beside two functional methods, the second of them the meet.  On the start commit too (not mended). *)
+component B2
+export Executable
+trait H
+  f(self, y: Object): String = "m Object"
+  f(self, y: String): String = "m String"
+end
+object O extends H end
+f(x: Object, y: String): String = "f"
+run(): () = println(f(O, "s") ", " f("s", "s"))
+end
