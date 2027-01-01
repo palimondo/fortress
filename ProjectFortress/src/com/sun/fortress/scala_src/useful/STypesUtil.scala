@@ -1613,7 +1613,7 @@ object STypesUtil {
       val self = selfPlace(arrow)
       private val compared = scala.collection.mutable.Map[Visible, Boolean]()
       def atOrBelow(m: Visible): Boolean = compared.getOrElseUpdate(m,
-        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || hasVarargs(a))) oracle.before(arrow, m.arrow)
+        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || hasVarargs(a))) oracle.replaces(arrow, m.arrow)
         else isSubtype(arrow.getDomain, m.arrow.getDomain))
       def mayMeet(ty: ArrowType) = {
         val sps = getStaticParams(arrow)
