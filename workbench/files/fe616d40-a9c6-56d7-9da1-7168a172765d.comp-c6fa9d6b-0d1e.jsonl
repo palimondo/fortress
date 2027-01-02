@@ -103,3 +103,4 @@
 {"id": "86035297-3f07", "file": ".claude/skills/coordinator/scripts/inventory/inventory.py", "version": "0d3abe94dc12", "how": "read", "part": "1-45, filtered"}
 {"id": "86035297-3f07", "file": ".claude/skills/coordinator/references/analysis.md", "version": "2f5f08d64cb5", "how": "searched", "part": "3-3 163-163 165-165 167-167 169-170 177-177, filtered", "words": "owed\\|inventory"}
 {"id": "3f967019-318e", "file": ".claude/skills/coordinator/SKILL.md", "version": "df0099372075", "how": "searched", "part": "269-270", "words": "references/analysis.md\\`:\\|references/workbench.md\\`:"}
+{"id": "0b0daedd-c58c", "file": ".claude/skills/coordinator/scripts/week-points.tsv", "version": "71386794287d", "how": "read", "part": "last 2"}
