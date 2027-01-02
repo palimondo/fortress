@@ -79,7 +79,7 @@ The coordinator watches what a job costs, tells you if it costs much more, and n
 - **2 January.** That sentence is gone again: change 254 above.
 - **28 December, at your order.** No brief says "commit nothing" or "do not push". This rule was from 2 December, and the rewrite had dropped it too.
 - **31 December, from your words.** On 4 October you said of a worker: "It is not its job to monitor the token spend. It's yours." And: "If the spend will go high, you tell me." Both stand in the skill now.
-- **31 December.** If a worker tells something only to the coordinator, the coordinator writes it into a file, so that the next worker has it.
+- **31 December.** If a worker tells something only to the coordinator, the coordinator writes it into a file, so that the next worker has it. Gone again since 2 January: change 256 above.
 - **January.** One sentence came on top here, with change 215 above.
 
 ## references/delegating.md | Which tier runs what

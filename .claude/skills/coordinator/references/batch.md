@@ -124,7 +124,7 @@ The rungs were judged one by one, by agents in a hurry to land. One fresh reader
 - the sentences of the skills that the landing made false;
 - what both checks of microGPT show, compiled and under walk;
 - how many of the agents that had a briefing opened it;
-- whether the remedies to our own process worked. The reviewer looks at each test whose time has come, and says what it shows. It names those that stay open, for the next review. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists the new ones, and the last review names the open ones;
+- whether the remedies to our own process worked. The reviewer looks at each test whose time has come, and says what it shows. It names those that stay open, for the next review. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists the new ones, and the last review names the open ones. It also answers each point of `PLAN.md`, "Review points", whose time has come;
 - the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. `spend.py` counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. `python3 explorations/coordinator/tools/batch-measures.py FOLDER...`, over this batch's runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.
 
 ### What the record landing leaves to you

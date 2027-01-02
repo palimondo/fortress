@@ -88,6 +88,17 @@ From step 4 to his go that is some 5M, about one and a half points.
 - **The main tree, from the gather's start to its push,** some 40 minutes: nobody commits. Then, until the gate has ended, nobody touches what it reads (`batch-roles/main-tree.md`).
 - **The machine's four places for builds.** They belong to the batch. A probe that builds waits, or takes a place that the batch leaves free.
 
+## Review points
+
+What is to be looked at later, once there is enough work to judge from, whether a text or a practice of ours holds. The curator sets most of them, when he leaves a text as it is and wants to see first whether the feared failure comes. Each point says what to look at, with the command, when, and who set it. The post-batch review that is named under "When" answers it, besides the remedies whose test is due, and its answer goes to the curator with that review. An answered point moves to `PLAN-history.md` with the answer.
+
+1. **Does a worker's report get lost, because it stands only in its last message to the coordinator?**
+   - **What to look at:** every worker's report in that time. Did one stand nowhere but in the last message? If so, did the coordinator notice, and save it?
+   - **The command:** `python3 explorations/coordinator/tools/reports-unsaved.py FROM`, with the launch of the first of the two batches as FROM. It names the workers whose message says that a file or a commit was not written, and those that name no place. Its head says how to judge a hit.
+   - **When:** the post-batch review of the second batch that lands after 2 January 2027.
+   - **Set by:** the curator, 2 January 2027, 03:03 UTC (thread `7f42b268-d42d`): "Let’s create a review point to judge whether this failure will occur and coordinator would fail to catch it. The review of this needs to come back after we have enough work to judge from."
+   - **What hangs on it:** if it happened and the coordinator missed it, `delegating.md`, "The worker finishes its own work", says too little, and he decides. If not, the words of the rewrite stand.
+
 ## The principle for the batches
 
 Every batch lands with the specification, the library and both paths agreeing. So the work is grouped by what has to change together, not split finer.
