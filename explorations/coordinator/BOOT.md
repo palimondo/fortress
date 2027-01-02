@@ -31,11 +31,11 @@ Each fact, decision and held point is read whole before you act on it. `record.m
 
 **The arc is being designed, and the trial comes next.** An arc is a level of the workbench's memory: script cuts the conversation out of the transcript, lenses and annotations mark it, a model writes episodes from it, and from the episodes the arcs, one for each subject through all the months. Each level is made from the one below and points down to it by IDs. The design is the third draft, with everything that he said since: https://claude.ai/artifact/XB2kGpjQCUs1nfjo56VUtY (made by `arcs/reports.py arc-design` from `arcs/DESIGN.md`).
 
-**He read the page from 15:49 UTC on and commented on it eight times** (16:03 to 16:47). One clone answered in the threads and took all of it into the design. **The page on the net is still the one of 15:42**, so that the text does not change under him. When he says that he is through: publish `explorations/coordinator/pages/arc-design.html` at the link, then tell him what changed.
+**He read the page from 15:49 UTC on and commented on it nine times** (16:03 to 16:48). One clone answered in the threads and took all of it into the design. **The page on the net is still the one of 15:42**, so that the text does not change under him. When he says that he is through: publish `explorations/coordinator/pages/arc-design.html` at the link, then tell him what changed.
 
 **Then the trial, by DESIGN.md, section 6.** His go: "so that you can start launching the trial" (15:49 UTC), after his reading and the compaction. Cost told him in the chat: 2.3M tokens, and in the threads 2.6M, a little over half a percent of his week. His offer of "2x usage" ends on 4 January at 00:00 UTC, and the same work then takes twice the share: start at once. In this order:
 1. **The leak first:** his comments on a page, when a clone takes them, never reach the conversation, so no annotation and no episode knows of them (`HELD.md`, 7:06 UTC; DESIGN, section 5).
-2. The one-time script for the schema: the same field names on all levels, `from` and `to` as points, the folder for the year.
+2. The one-time script for the schema: the same field names on all levels, `start` and `end` as two times in the form of the transcript's `timestamp`, the folder for the year.
 3. The commands for writing and reading an arc, the gatherer that draws the context by the marks (`arcs/evidence/context-by-marks.py` is its trial), the check of the pointers.
 4. The first trial: the process writes the episode on the newest talk; Sonnet and Haiku check the sources; the process mends the arc of 1 January (`6cd821de48`) by itself.
 5. The second: FACTS once more, and the boot beside it. **He sees the result before there is another arc.**
