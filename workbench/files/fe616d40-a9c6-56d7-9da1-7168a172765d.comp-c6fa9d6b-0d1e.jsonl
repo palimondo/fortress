@@ -82,3 +82,4 @@
 {"id": "5cf62d34-b0f2", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/arc.yaml", "version": "a00ec792bb85", "how": "searched", "part": "1-1 6-7 11-11 27-28 60-60 82-82 107-107 132-132 159-159 180-180 201-201 228-228 250-250 280-280 304-304 328-328 363-363 388-389 404-404 414-414 426-426 435-435 446-446 462-462 480-480 494-494 510-510 522-522 535-535 552-552 569-569 583-583 595-595", "words": "^[a-z]|^  [a-z0-9-]+:$"}
 {"id": "45527de5-e052", "timestamp": "2027-01-02T11:08:59.248Z", "file": "explorations/coordinator/pages/arc-design.html", "version": "506b5262901c", "how": "given", "part": "part"}
 {"id": "9b392800-5700", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "5f6a53bbddfe", "how": "read", "part": "part"}
+{"id": "f468405a-c0b3", "file": "explorations/coordinator/HELD.md", "version": "001e21cdcc8b", "how": "read", "part": "8-8, filtered"}
