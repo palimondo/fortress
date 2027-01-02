@@ -124,3 +124,14 @@
 {"id": "c88ffdc8-f05b", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "c88ffdc8-f05b", "file": "explorations/coordinator/BOOT.md", "version": "a70ca7f445bf", "how": "read"}
 {"id": "0b5b38e5-b21c", "file": "explorations/coordinator/HELD.md", "version": "71c6b7f966e2", "how": "read", "part": "part, filtered", "cut": true}
+{"id": "c27dd7b6-c413", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "c27dd7b6-c413", "file": "explorations/coordinator/HELD.md", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "18-18 48-48", "words": "BEFORE-HE-READS\\|one rung's step\\|stops all\\|review point"}
+{"id": "c27dd7b6-c413", "file": "explorations/coordinator/PLAN.md", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "99-99", "words": "BEFORE-HE-READS\\|one rung's step\\|stops all\\|review point"}
+{"id": "c27dd7b6-c413", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/restored-rules-judged.md", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "2027-2027", "words": "227"}
+{"id": "c27dd7b6-c413", "file": "explorations/coordinator/HELD.md", "version": "71c6b7f966e2", "how": "searched", "part": "18-18 48-48, filtered", "words": "227"}
+{"id": "c27dd7b6-c413", "file": "explorations/coordinator/PLAN.md", "version": "309e8274c760", "how": "searched", "part": "99-99, filtered", "words": "227"}
+{"id": "15831d18-00fe", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/restored-rules-judged.md", "version": "d97553b7801c", "how": "read", "part": "23-34, filtered"}
+{"id": "f9be8f33-7751", "file": "explorations/coordinator/BOOT.md", "version": "010444906cd4", "how": "read", "part": "9-32, filtered"}
+{"id": "d040b5db-e3ea", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "4a2782c3cc3e", "how": "loaded"}
+{"id": "e16ad29b-087e", "file": ".claude/skills/coordinator/SKILL.md", "version": "8dc2f7f5221e", "how": "loaded"}
+{"id": "175159ec-bae3", "timestamp": "2027-01-02T04:16:00.060Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "8dc2f7f5221e", "how": "given"}
