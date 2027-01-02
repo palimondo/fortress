@@ -1,5 +1,5 @@
-<title>FACTS: two reports</title>
-<meta name="claude:search" content="Two reports on how one project collects and keeps what it has found out about its code, and where that gets lost: one from its conversations, one from its files. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.">
+<title>FACTS: three reports</title>
+<meta name="claude:search" content="Three reports on how one project collects and keeps what it has found out about its code, and where that gets lost: one from its conversations, one from its files, and one that brings both together and proposes what to change. A reader selects a section to have it read aloud and comments on it. One reading column, sources at the foot of each report. Also called a knowledge base review or a process improvement report.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -102,9 +102,9 @@ section.item section.item h3 { font-size: 1.02rem; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; the workbench &middot; 1 January 2027</p>
-<h1>FACTS: two reports</h1>
-<p class="standfirst">Two ways to the same questions, each without the other: first from the talk, then from our reports on file.</p>
+<p class="eyebrow">Fortress revival &middot; the workbench &middot; 2 January 2027</p>
+<h1>FACTS: three reports</h1>
+<p class="standfirst">Two ways to the same questions, each without the other: first from the talk, then from our reports on file. The third report brings them together.</p>
 </header>
 
 <nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
@@ -127,10 +127,21 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><a href="#control-5">How the coordinator reads FACTS</a></li>
 <li><a href="#control-6">What we know now</a></li>
 </ul></li>
+<li><a class="p" href="#final">Both together</a>
+<ul>
+<li><a href="#final-1">Workers hand in facts that nobody needs</a></li>
+<li><a href="#final-2">Facts say more than anybody has seen</a></li>
+<li><a href="#final-3">Facts become false when the code changes</a></li>
+<li><a href="#final-4">Facts did not reach the workers</a></li>
+<li><a href="#final-5">Your orders fall out when an instruction is written anew</a></li>
+<li><a href="#final-6">What the next batch has to show</a></li>
+<li><a href="#final-7">How the two ways compare</a></li>
+<li><a href="#final-8">Three questions for you</a></li>
+</ul></li>
 </ol></nav>
 
 <section class="part" id="workbench">
-<h2><span class="num">1 of 2. From the talk, written without our reports</span>FACTS: how we keep what we have found out about Fortress</h2>
+<h2><span class="num">1 of 3. From the talk, written without our reports</span>FACTS: how we keep what we have found out about Fortress</h2>
 <p>Written from the talk between you and the coordinator. Square brackets name the sources: parts of <code>arc.yaml</code>, and messages. All dates are of 2026.</p>
 <section class="part item" id="workbench-1">
 <h3>How the file came about</h3>
@@ -184,7 +195,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 </section>
 
 <section class="part" id="control">
-<h2><span class="num">2 of 2. From our reports, written without the talk</span>FACTS: how the project learns something, keeps it and hands it on</h2>
+<h2><span class="num">2 of 3. From our reports, written without the talk</span>FACTS: how the project learns something, keeps it and hands it on</h2>
 <p>All dates are of 2026. This report was written from our earlier reports, and not from the talk.</p>
 <section class="part item" id="control-1">
 <h3>How FACTS began</h3>
@@ -262,7 +273,61 @@ section.item section.item h3 { font-size: 1.02rem; }
 </ol>
 </div>
 </section>
-<p>The report that brings the two together will be written anew after you have read them.</p>
+
+<section class="part" id="final">
+<h2><span class="num">3 of 3. Both together, written from the two and their sources</span>FACTS: what goes wrong in our process, and what to change</h2>
+<p>This text brings two reports on FACTS together. One was written from the talk between you and the coordinator, the other from our reports on file. I checked both at their sources and read today's instructions. The proposals are mine, and you have decided on none of them.</p>
+<p>Most of the faults were mended in the last week of December. No batch has been planned since then, so only the next one can show whether that helps. Some faults are still there. For these I propose four changes before the batch is planned.</p>
+<section class="part item" id="final-1">
+<h3>Workers hand in facts that nobody needs</h3>
+<p>Since 17 September the coordinator told each worker of a batch to hand in the fact that the change &quot;earns&quot;. You later read this word as a condition. The workers had read it as a duty: in each of 288 pieces of work, they had handed something in. So the file grew with every batch, and after each clean-up it grew back. In October a large clean-up brought it down to 90,000 characters. Today it has 992,000.<span class="src" data-t=" [97044892-6ca5; walkthrough 14, a file in question-walkthrough-2026-12-25/evidence; git]"></span></p>
+<p>Since 25 December a worker who found out nothing writes &quot;none&quot;. Another worker enters the facts of the batch, and now asks of each one whether somebody would go wrong without it. Still only one of the 15 new facts of batch 46 was refused, as in the batch before. Most had been drafted under the old instruction, and nearly every draft already said what a worker would do wrong without it. So the question kept out little. The reviewer of the batch found four of them needless. One warns of a mistake that a test reports anyway.<span class="src" data-t=" [batch-46-review.md, section 8]"></span></p>
+<p>I propose the question that this reviewer suggested: what would a worker see if the fact were missing? The answer can be a failing test, a comment in the code, or nothing. The fact goes in only if the answer is &quot;nothing&quot;. This takes the place of today's question, also for facts from probes and reviews. Each fact that stays out also saves the check at its source, which costs some 200,000 tokens.<span class="src" data-t=" [batch-roles/record.md, &quot;The pass over FACTS&quot;; records.md]"></span></p>
+</section>
+<section class="part item" id="final-2">
+<h3>Facts say more than anybody has seen</h3>
+<p>A worker describes a plan as if it had been built, or gives a list that looks complete and is not. The clarity workflow finds such sentences, because it holds each one against its source. On 25 December it read 16 facts on which your decisions rest, and 11 would have misled somebody. Then it read 26 facts from batch 46, and 14 would have.<span class="src" data-t=" [walkthrough 18, 19]"></span></p>
+<p>For new facts this is mended. The clarity workflow now reads them after each batch, before our other files are brought in line with the batch. Older facts are not covered. The workflow last went over the whole file on 4 December. Of the 208 facts written since then, it has never read about 130. My second question is about them.<span class="src" data-t=" [batch.md, &quot;The landing&quot;, step 4; counted in FACTS-history.md]"></span></p>
+</section>
+<section class="part item" id="final-3">
+<h3>Facts become false when the code changes</h3>
+<p>After each batch a workflow looks for facts that the batch has made false. It does not look whether the methods and tests that a fact names still exist. Since 1 January we have a small program that does, but no step runs it. I ran it on the code that the probes have ready for the next batch. Thirty facts name something that is gone there, and for six of them the notes of the probes don't say so.<span class="src" data-t=" [names-gone.py on probe/together-2, 6e3a9ba056]"></span></p>
+<p>Line numbers go out of date in the same way. They were taken out in October and in December, and came back each time. Since 25 December the instruction asks for the name of the method in place of the number. On that day 93 facts had a line number, and today 54 do.<span class="src" data-t=" [record-consolidations-2026-12-23/REPORT.md; a74b8bbc1f; my count]"></span></p>
+<p>I propose that programs do both. The worker who enters the facts of a batch runs the one that finds the missing names. The program that writes FACTS refuses a line number. Once the 54 old ones are out too, this worker no longer has to search for moved lines by hand.<span class="src" data-t=" [batch-roles/record.md, step 7; record.py]"></span></p>
+<p>One order of yours was never carried out. On 24 November you said that the names of tests should leave a fact if its report names them. First you wanted to know how workers use them. That was counted the same day: of 450 tests that workers ran, 10 came from a fact. Then the matter was dropped. The reports of a batch name their tests. So I would carry your order out for new facts.<span class="src" data-t=" [2eb68b05-8293; walkthrough 20, gap 7]"></span></p>
+</section>
+<section class="part item" id="final-4">
+<h3>Facts did not reach the workers</h3>
+<p>The planner, who prepares a batch, writes a list for each worker: the facts, decisions and known gaps to read first. The workers do read what stands there. But on 8 October the instructions for a batch were written anew to save tokens, and the new text no longer named facts as a part of the list. The reason was a study of four workers with 34 facts on their lists. Before their first repair they had mentioned none of these facts, and by the end eight. The coordinator told you only that they had mentioned none. Before 8 October a list had held eight or nine facts on average, and afterwards one or two. Nobody noticed until 25 December, when you sent the coordinator to find out what a fact is for.<span class="src" data-t=" [walkthrough 10, 16]"></span></p>
+<p>Today the planner first reads all your decisions and the first sentence of every fact, and then picks the facts for each worker. The plan shows you each list with its reasons before your go.<span class="src" data-t=" [batch-roles/planner.md]"></span></p>
+<p>The review after a batch still asks only how many workers opened their list, so it cannot notice such a loss. I propose that it asks instead which fact on file a worker lacked, and who should have found it, the planner or the worker. It already asks this about known gaps.<span class="src" data-t=" [batch.md, &quot;What the post-batch review is asked&quot;]"></span></p>
+</section>
+<section class="part item" id="final-5">
+<h3>Your orders fall out when an instruction is written anew</h3>
+<p>On 8 October the facts fell off the lists in this way. On 5 November another rewriting dropped the sentence that says when the clarity workflow runs. It ran once more, for the clean-up of 4 December. Nobody ran it on new facts until you sent the coordinator to search on 25 December. Nobody had held the new texts against your orders. Since 31 December the coordinator's skill asks for that, but somebody has to remember it.<span class="src" data-t=" [walkthrough 13; skill-rewrite.md]"></span></p>
+<p>I propose a step before each launch. A program puts two things side by side: what the planner and the workers are told now, with their lists, and what they were told in the batch before. A fresh reader says where somebody would now act in another way. You get these few lines together with the question for your go. The reader does not report each missing sentence. You looked at several such alarms on 2 January, and most were false: the new text covered the case, or the old reason was gone. By the coordinator's estimate this costs 400,000 tokens to build and 100,000 for each launch. The step does not cover the coordinator's own skill. Today the planner's file and the manual for a batch both say what belongs on a worker's list. I would keep that in the planner's file alone.<span class="src" data-t=" [step-4-from-the-arcs.md, 2; what-was-lost.md, B19 to B23]"></span></p>
+</section>
+<section class="part item" id="final-6">
+<h3>What the next batch has to show</h3>
+<p>Only the next batch can show three things: whether fewer needless facts come in, whether the planner gives each worker the right ones, and whether the reader before the launch finds what has changed. The review after the batch has to answer this, and the coordinator has to tell you. Once it did not do so. On 5 December it told you that the next batch would test a new rule against the growth of FACTS. Two days later the file had grown, and you were not told.<span class="src" data-t=" [walkthrough 01]"></span></p>
+</section>
+<section class="part item" id="final-7">
+<h3>How the two ways compare</h3>
+<p>Both reports found the main causes: the duty to hand in a fact, the rewriting of 8 October, and clean-ups that do not last because new facts keep coming.</p>
+<p>Only the talk shows what you wanted. The report from our files says that you set a limit of a few hundred bytes for a fact, and that a rewriting lost it. Whoever reads only this would bring the limit back. But in November you said that a long fact is no problem in itself, and that a limit has to be soft.<span class="src" data-t=" [41d5414f-5012; 5713c0ea-260e]"></span></p>
+<p>Only our files show why some things happened, such as the half of the study that you were not told. They also have the careful counts.</p>
+<p>So neither can take the place of the other. But two reports are not needed each time. One writer can begin with the talk and then look up causes and counts in our reports.</p>
+</section>
+<section class="part item" id="final-8">
+<h3>Three questions for you</h3>
+<ol>
+<li><strong>Shall the short start be the rule for the coordinator?</strong> Since 29 December you have ordered it after each compaction of yours. The coordinator then reads only the titles of your decisions and the first sentences of the facts. Its skill still asks for your decisions whole, with the facts under them, some 75,000 tokens more. There is a risk. In autumn the coordinator began without both files and promised to look things up. You had to correct it 19 times in 398 messages on things that a look would have shown, and only twice in 202 when it had read them. But now it at least knows that a decision exists, and the planner reads all of them whole. I would make it the rule.<span class="src" data-t=" [5c378e72-43fd; postmortem-2026-11-16-light-boot/ANALYSIS.md]"></span></li>
+<li><strong>When does the clarity workflow go over the whole file again?</strong> You want one process with two forms, a small one after each batch and a full one. No text says when the full one runs. By my estimate it takes some 100 million tokens, about 30 percent of your week. Before the launch I would have it read only those facts that the planner puts on a list and that it has never read. By my guess that is 20 to 40 facts, for one or two percent. The full one I would run once a batch has shown that fewer needless facts come in. Otherwise the file fills up again.<span class="src" data-t=" [b4bc5d41-b37a; walkthrough 19]"></span></li>
+<li><strong>Does the new question also decide which facts leave?</strong> Today the worker who enters the facts of a batch judges that, when a gap is closed. The coordinator chose this on 25 December and told you. In batch 46 two facts left in this way. And what about facts on Java alone, such as how a coming version stores arrays? They say nothing about Fortress, but some of them help to make microGPT fast. I would use the one question for both.<span class="src" data-t=" [97044892-6ca5; da25b3bb-219c]"></span></li>
+</ol>
+</section>
+
+</section>
 </div>
 <script>
 {
