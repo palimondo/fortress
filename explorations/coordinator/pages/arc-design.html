@@ -98,21 +98,28 @@ a.src::after { color: var(--accent); }
 h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-bottom: .2rem; }
 section.item section.item h3 { font-size: 1.02rem; }
 .refs ol { margin: 0 0 .5rem; padding-left: 1.8rem; }
+.add { background: var(--add-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
+.parts .tagged { color: var(--add-rule); font-weight: 700; }
+.all { font: inherit; color: inherit; background: var(--add-bg); border: 1px solid var(--add-rule); border-radius: 6px; padding: .55rem .9rem; min-height: 44px; }
 </style>
 
 <div class="page">
 <header class="masthead">
 <p class="eyebrow">Fortress revival &middot; the workbench &middot; 2 January 2027</p>
 <h1>The arc, second iteration</h1>
+<p class="standfirst">Marked is what has changed since the third draft, from 11:59 your time on 2 January. The list of parts names these places, and what has not changed is folded. If the last one that you read was the second draft, on which you commented at 11:53, then nearly all of this is new to you.</p>
+<p><button type="button" class="all">Open the whole text</button></p>
 </header>
 
 <nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
 <li><a href="#arc-design-1">1. How the workbench builds up what we know</a></li>
 <li><a href="#arc-design-2">2. What the first arc on FACTS lacked</a></li>
-<li><a href="#arc-design-3">3. The requirements</a></li>
-<li><a href="#arc-design-4">4. The technical design</a></li>
-<li><a href="#arc-design-5">5. The trial</a></li>
-<li><a href="#arc-design-6">6. What is open</a></li>
+<li><a href="#arc-design-3">3. The requirements</a>: <span class="tagged">changed</span></li>
+<li><a href="#arc-design-4">4. The technical design</a>
+<ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-8">The commands</a>: <span class="tagged">changed</span></li></ul></li>
+<li><a href="#arc-design-5">5. The trial</a>: <span class="tagged">changed</span></li>
+<li><a href="#arc-design-6">6. What is open</a>: <span class="tagged">changed</span></li>
 </ol></nav>
 
 <section class="part" id="arc-design">
@@ -123,6 +130,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 
 <section class="part item" id="arc-design-1-1">
 <h3>The levels, from the bottom</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <ol>
 <li><strong>The transcript.</strong> The app writes down everything: what you and the coordinator say, each call of a tool, each result, and the work of every worker. It is far too large to read.</li>
 <li><strong>The conversation.</strong> A script cuts out of the transcript what you and the coordinator said to each other. That is some 17,000 messages with 11.8 million characters.</li>
@@ -130,9 +138,11 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>The episodes.</strong> A strong model gets a stretch of the conversation together with its lenses. It writes down one matter of a few days: what brought it up, how it went, how it was done, and what came of it. There are 221 episodes with 1.3 million characters.</li>
 <li><strong>The arcs.</strong> A strong model gets all episodes on one subject, together with the lenses. It writes down how the subject went through all the months: what went wrong, what we tried, what came of it, and why.</li>
 </ol>
+</div></details>
 </section>
 <section class="part item" id="arc-design-1-2">
 <h3>From one level to the next the same thing happens</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <ul>
 <li><strong>A script gathers</strong> the right pieces from the levels below.</li>
 <li><strong>A model reads them and writes a shorter account.</strong> It keeps what matters for its own unit. For an episode that is one matter. For an arc it is one subject.</li>
@@ -140,9 +150,11 @@ section.item section.item h3 { font-size: 1.02rem; }
 </ul>
 <p>Each of these steps makes the text some eight times shorter. The first arc on FACTS has 17,000 characters. The 23 episodes under it have some 140,000.</p>
 <p>Then the loop closes. Somebody uses an arc to decide something or to do a piece of work. That is new conversation. It comes in at the bottom, gets its lenses, becomes an episode, and the episode goes into the arcs that it belongs to.</p>
+</div></details>
 </section>
 <section class="part item" id="arc-design-1-3">
 <h3>One real way down</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>Question: why does the coordinator read only the first sentence of most facts?</p>
 <ol>
 <li><strong>The arc</strong> on FACTS has a step for that, <code>arc:facts#first-sentences-as-an-index</code>. It says that FACTS had become too long to read, and that shortening it had failed.</li>
@@ -152,9 +164,11 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>The transcript</strong> has the same message under the same ID. After it stands each file that the coordinator looked at before it answered.</li>
 </ol>
 <p>It works upwards too. From your message one finds the episode, and from the episode the arcs.</p>
+</div></details>
 </section>
 <section class="part item" id="arc-design-1-4">
 <h3>What goes from an episode into an arc</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>An arc takes from an episode only what matters for its own subject. So one episode gives different things to different arcs. The episode of 5 December is a good example:</p>
 <ul>
 <li><strong>The arc on FACTS takes:</strong> the first sentences became an index that is read at each boot. The facts under your decisions are still read whole.</li>
@@ -164,6 +178,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 </ul>
 <p>That is the work of the model that writes the arc. It reads the episode whole and asks: what of this changed the course of my subject? Everything else stays in the episode.</p>
 <p>And an arc is more than its episodes one after the other. Only across several of them one sees that a trouble came back, or that each cut of FACTS failed for the same reason. No episode can tell that, since each one ends with its days.</p>
+</div></details>
 </section>
 </section>
 <section class="part item" id="arc-design-2">
@@ -171,6 +186,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 
 <section class="part item" id="arc-design-2-1">
 <h3>How the report became good</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>You asked whether the report was shaped by prompts afterwards, or whether the way of writing arcs had become better. It was shaped afterwards.</p>
 <ul>
 <li><strong>The first report</strong> was written from the arc in the night of 1 January. You could not stomach its style.</li>
@@ -178,9 +194,11 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>On 2 January the part on the boot was added,</strong> after your comment.</li>
 <li><strong>Nothing of this went back into the brief by which arcs are written,</strong> but a pointer to the style. So the next arc would have had the same faults.</li>
 </ul>
+</div></details>
 </section>
 <section class="part item" id="arc-design-2-2">
 <h3>What the report took from the arc, and what it had to fetch</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>The arc and the report are two things. The arc is the material that a model works from. The report is one text made from it for you. So the two can be held against each other, and the difference shows what the arc lacked.</p>
 <p><strong>From the arc came nearly everything:</strong> the order of the story and all of its sections. Of the arc's thirteen steps twelve are in the story, and the last one is in the advice. So its form with named steps and fields was sound.</p>
 <p><strong>The writer had to fetch these:</strong></p>
@@ -192,10 +210,13 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>What FACTS did to the rest.</strong> The coordinator carried the whole record in its context, and all its files together were too much. The arc had this only in pieces, because the coordinator had told its writer to leave the other files out.</li>
 </ul>
 <p>The last one is what you missed, and it weighs most.</p>
+</div></details>
 </section>
 <section class="part item" id="arc-design-2-3">
 <h3>What the draft of this morning got wrong</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>It threw the fields out. The reason was the page of 1 January that you called a &quot;hodge podge&quot;. But on that page a script had printed the fields without their names. The fault lay in the print, and not in the fields. The draft was also built for a single use, and it put one line for each episode where the arc has to compress.<span class="src" data-t=" [evidence/first-iteration.md has the whole analysis.]"></span></p>
+</div></details>
 </section>
 </section>
 <section class="part item" id="arc-design-3">
@@ -203,7 +224,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <ol>
 <li><strong>Each level is made from the levels below it.</strong> An arc is made from episodes and lenses. Its writer goes down to the conversation where an episode is silent.</li>
 <li><strong>An arc keeps what is essential for its subject.</strong> What went wrong, what was meant, what was tried, what came of it, why it worked or didn't, and what you said about it. Your words: &quot;So that you have the full picture instead of partial understanding of the topic.&quot;<span class="src" data-t=" [5130786c-2abe]"></span></li>
-<li><strong>Everything has an ID that never changes,</strong> and each part names the IDs that it was made from. The IDs follow one scheme, and the same thing has the same name on every level. So one gets from any level to any other by a command.</li>
+<li><strong>Everything has an ID that never changes,</strong> and each part names the IDs that it was made from. <span class="add">The IDs follow one scheme, and the same thing has the same name on every level.</span> So one gets from any level to any other by a command.</li>
 <li><strong>A subject is seen together with the others.</strong> Where one part of the record pushes on another, both arcs say so and name each other's step.</li>
 <li><strong>The form has a fixed frame and room for more.</strong> A script needs some fields to work. A writer needs to add a field where the matter asks for one, as in the episodes.</li>
 <li><strong>An arc grows with the episodes.</strong> A new episode adds to it. What stands there stays.</li>
@@ -218,73 +239,75 @@ section.item section.item h3 { font-size: 1.02rem; }
 
 <section class="part item" id="arc-design-4-1">
 <h3>The folder</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>All arcs stand in one folder, <code>arcs/</code>, one YAML file for each subject: <code>facts.yaml</code>, <code>boot.yaml</code>, <code>held-list.yaml</code>. The episodes stand in <code>accounts/episodes/</code> in the same way. Briefs, checks and reports stand elsewhere.</p>
+</div></details>
 </section>
 <section class="part item" id="arc-design-4-2">
 <h3>The IDs</h3>
-<p>An ID does two things. It names one thing and nothing else, and it should say to whoever reads it what the thing is about. So episodes, arcs and the sections of an arc have a name as their ID, and no number. Your words: &quot;There it's much more useful to have the ids be semantic.&quot;<span class="src" data-t=" [1cc52a72-e1a4]"></span> Numbers stand only where nobody could give names, such as for the 63,800 points, and where things have had a number for long, such as the facts.</p>
+<p><span class="add">An ID does two things.</span> <span class="add">It names one thing and nothing else, and it should say to whoever reads it what the thing is about.</span> <span class="add">So episodes, arcs and the sections of an arc have a name as their ID, and no number.</span> Your words: <span class="add">&quot;There it's much more useful to have the ids be semantic.&quot;<span class="src" data-t=" [1cc52a72-e1a4]"></span> Numbers stand only where nobody could give names, such as for the 63,800 points, and where things have had a number for long, such as the facts.</span></p>
 <ul>
 <li><strong>A message</strong> is eight and four digits: <code>af85e8c2-94c8</code>. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.</li>
-<li><strong>An episode</strong> is its date and its name: <code>12-05-what-a-boot-reads</code>.</li>
-<li><strong>An arc</strong> is the word arc and its name: <code>arc:facts</code>. The word in front shows the level, since a bare name could be anything.</li>
-<li><strong>A batch</strong> has its number: <code>batch:31</code>. A phase of the conversation has one too: <code>phase:79</code>. Today this number is only the place in a list. If one phase is added, all later numbers move, and the episodes point to the wrong phase. So each phase gets its number written down.</li>
-<li><strong>The rest</strong> keeps the ID that it has: a fact <code>F-87</code>, a decision <code>P-48</code>, a gap <code>R-307</code>, a commit, a worker.</li>
+<li><span class="add"><strong>An episode</strong> is its date and its name:</span> <code>12-05-what-a-boot-reads</code>.</li>
+<li><span class="add"><strong>An arc</strong> is the word arc and its name:</span> <code>arc:facts</code>. <span class="add">The word in front shows the level, since a bare name could be anything.</span></li>
+<li><span class="add"><strong>A batch</strong> has its number:</span> <span class="add"><code>batch:31</code>.</span> <span class="add">A phase of the conversation has one too:</span> <span class="add"><code>phase:79</code>.</span> <span class="add">Today this number is only the place in a list.</span> <span class="add">If one phase is added, all later numbers move, and the episodes point to the wrong phase.</span> <span class="add">So each phase gets its number written down.</span></li>
+<li><span class="add"><strong>The rest</strong> keeps the ID that it has: a fact <code>F-87</code>, a decision <code>P-48</code>, a gap <code>R-307</code>, a commit, a worker.</span></li>
 </ul>
-<p><strong>A part is named by the whole and the part, by one rule on all levels:</strong></p>
+<p><span class="add"><strong>A part is named by the whole and the part, by one rule on all levels:</strong></span></p>
 <ul>
-<li><strong>A part with a name stands behind a #.</strong> A section of an arc is <code>arc:facts#searching-in-place-of-reading</code>, as you wrote it. A field of an episode is <code>12-05-what-a-boot-reads#course</code>. A rung of a batch is <code>batch:31#K</code>.</li>
-<li><strong>A part with a number stands behind a dot.</strong> A point in a message is <code>af85e8c2-94c8.1</code>, and two points are <code>af85e8c2-94c8.1,3</code>. You settled this form with the coordinator on 31 December.<span class="src" data-t=" [b7c51832-f83e, 04abba06-0b9a]"></span></li>
+<li><span class="add"><strong>A part with a name stands behind a #.</strong></span> <span class="add">A section of an arc is <code>arc:facts#searching-in-place-of-reading</code>, as you wrote it.</span> <span class="add">A field of an episode is <code>12-05-what-a-boot-reads#course</code>.</span> <span class="add">A rung of a batch is <code>batch:31#K</code>.</span></li>
+<li><span class="add"><strong>A part with a number stands behind a dot.</strong></span> <span class="add">A point in a message is <code>af85e8c2-94c8.1</code>, and two points are <code>af85e8c2-94c8.1,3</code>.</span> <span class="add">You settled this form with the coordinator on 31 December.<span class="src" data-t=" [b7c51832-f83e, 04abba06-0b9a]"></span></span></li>
 </ul>
-<p>So one sees from the sign whether a name or a number follows. It changes nothing that stands: the points have the dot already, and no file yet writes a section together with its arc. Only the lens on the batches writes <code>31/K</code> today.</p>
-<p><strong>In a text made from an arc</strong> the sources stay as you liked them in the report on FACTS: short names in brackets that one can read. Two things are added. A section has the # in front, and the episode is named too. Such a source reads <code>#a-cut-without-a-yes</code>, <code>11-24-facts-grew-back</code>, <code>41d5414f-5012</code>. So one sees at a glance what is a section, what an episode and what a message. The arc itself is named once, at the head of the text.</p>
-<p>These rules hold for all of them:</p>
+<p><span class="add">So one sees from the sign whether a name or a number follows.</span> <span class="add">It changes nothing that stands: the points have the dot already, and no file yet writes a section together with its arc.</span> <span class="add">Only the lens on the batches writes <code>31/K</code> today.</span></p>
+<p><span class="add"><strong>In a text made from an arc</strong> the sources stay as you liked them in the report on FACTS: short names in brackets that one can read.</span> <span class="add">Two things are added.</span> <span class="add">A section has the # in front, and the episode is named too.</span> <span class="add">Such a source reads <code>#a-cut-without-a-yes</code>, <code>11-24-facts-grew-back</code>, <code>41d5414f-5012</code>.</span> <span class="add">So one sees at a glance what is a section, what an episode and what a message.</span> <span class="add">The arc itself is named once, at the head of the text.</span></p>
+<p><span class="add">These rules hold for all of them:</span></p>
 <ul>
-<li><strong>An ID never changes, and is never used again,</strong> also where it is a name. What one wants to say better goes into the title, which can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier &quot;we are free to rewrite the titles and contents freely&quot;.<span class="src" data-t=" [74e154d0-1ec3]"></span></li>
-<li><strong>If two episodes are joined or one is split,</strong> the new file names the old IDs in the field <code>replaces</code>, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.</li>
-<li><strong>New episodes have the year in front,</strong> such as <code>27-01-12-</code> and a name. Without it an episode of this January looks like one of the next. The 221 old ones keep their IDs.</li>
-<li><strong>From an ID one knows the file.</strong> <code>arc:facts</code> is the file <code>arcs/facts.yaml</code>. Inside its own file a section is named without the arc, as the annotations name a point by its number alone.</li>
+<li><span class="add"><strong>An ID never changes, and is never used again,</strong> also where it is a name.</span> <span class="add">What one wants to say better goes into the title, which can be written anew at any time, since nobody points to a title.</span> You said the same about the facts on 13 October: with a stable identifier &quot;we are free to rewrite the titles and contents freely&quot;.<span class="src" data-t=" [74e154d0-1ec3]"></span></li>
+<li><span class="add"><strong>If two episodes are joined or one is split,</strong> the new file names the old IDs in the field <code>replaces</code>, and the commands still find them.</span> We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.</li>
+<li><span class="add"><strong>New episodes have the year in front,</strong> such as <code>27-01-12-</code> and a name.</span> <span class="add">Without it an episode of this January looks like one of the next.</span> <span class="add">The 221 old ones keep their IDs.</span></li>
+<li><span class="add"><strong>From an ID one knows the file.</strong></span> <span class="add"><code>arc:facts</code> is the file <code>arcs/facts.yaml</code>.</span> <span class="add">Inside its own file a section is named without the arc, as the annotations name a point by its number alone.</span></li>
 <li><strong>A part points only downwards,</strong> or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.</li>
-<li><strong>No level is skipped.</strong> A text made from an arc names the section, and where its writer went further down, also the episode and the message. The report on FACTS names sections and messages and no episode, so there you could not see the level between them.</li>
+<li><strong>No level is skipped.</strong> <span class="add">A text made from an arc names the section, and where its writer went further down, also the episode and the message.</span> <span class="add">The report on FACTS names sections and messages and no episode, so there you could not see the level between them.</span></li>
 <li><strong>A script refuses a file</strong> with an ID that leads nowhere, and a source that skips a level.</li>
 </ul>
 </section>
-<section class="part item" id="arc-design-4-3">
+<section class="part item fresh" id="arc-design-4-3">
 <h3>One name for one thing</h3>
-<p>On 2 January the coordinator looked through the fields of all lenses, the episodes and the arcs. The same thing has different names on different levels, and some names mean two things. These are the names for all levels:</p>
+<p><span>On 2 January the coordinator looked through the fields of all lenses, the episodes and the arcs.</span> <span>The same thing has different names on different levels, and some names mean two things.</span> <span>These are the names for all levels:</span></p>
 <ul>
-<li><strong><code>id</code></strong> stands in a lens, and is the message that the line is about. That is so already. An episode, an arc and a section have their ID as the name of the file or of the section, so it is not written a second time.</li>
-<li><strong><code>title</code></strong> is the one line that says what something is about. Today it is called <code>episode</code> in an episode, <code>arc</code> in an arc and <code>what</code> in a step. At the end of an arc <code>what</code> is not the title but the text.</li>
-<li><strong><code>when</code></strong> is the time, as today.</li>
-<li><strong>A source has the name of the level to which it leads:</strong> <code>points</code>, <code>episodes</code>, <code>arcs</code>, <code>commits</code>, <code>workers</code>, <code>docs</code>. Today the points stand in a field <code>from</code>. In the lens of the phases <code>from</code> is the point with which a phase begins. The field <code>arcs</code> is new. It names the steps of other arcs on which this step pushed, or which pushed on it.</li>
-<li><strong><code>replaces</code></strong> names what something takes the place of. The annotations already use the word so, for a point that replaces an earlier one.</li>
-<li><strong><code>made</code>, <code>by</code> and <code>on</code></strong> say when something was made, by which model and brief, and from which state of the levels below. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.</li>
-<li><strong><code>chain</code></strong> is for the points in the conversation that belong to one matter. The annotations call that <code>episode</code> today, so the word stands for two different levels.</li>
+<li><span><strong><code>id</code></strong> stands in a lens, and is the message that the line is about.</span> <span>That is so already.</span> <span>An episode, an arc and a section have their ID as the name of the file or of the section, so it is not written a second time.</span></li>
+<li><span><strong><code>title</code></strong> is the one line that says what something is about.</span> <span>Today it is called <code>episode</code> in an episode, <code>arc</code> in an arc and <code>what</code> in a step.</span> <span>At the end of an arc <code>what</code> is not the title but the text.</span></li>
+<li><span><strong><code>when</code></strong> is the time, as today.</span></li>
+<li><span><strong>A source has the name of the level to which it leads:</strong></span> <span><code>points</code>, <code>episodes</code>, <code>arcs</code>, <code>commits</code>, <code>workers</code>, <code>docs</code>.</span> <span>Today the points stand in a field <code>from</code>.</span> <span>In the lens of the phases <code>from</code> is the point with which a phase begins.</span> <span>The field <code>arcs</code> is new.</span> <span>It names the steps of other arcs on which this step pushed, or which pushed on it.</span></li>
+<li><span><strong><code>replaces</code></strong> names what something takes the place of.</span> <span>The annotations already use the word so, for a point that replaces an earlier one.</span></li>
+<li><span><strong><code>made</code>, <code>by</code> and <code>on</code></strong> say when something was made, by which model and brief, and from which state of the levels below.</span> <span>Nearly every lens says that in its first line.</span> <span>The arcs say it in other words, and the episodes don't say it at all.</span></li>
+<li><span><strong><code>chain</code></strong> is for the points in the conversation that belong to one matter.</span> <span>The annotations call that <code>episode</code> today, so the word stands for two different levels.</span></li>
 </ul>
-<p>In a list of IDs a space stands between two of them, because the comma joins the numbers of one whole. Today some fields use one and some the other.</p>
-<p>What a lens found keeps its own names, such as <code>act</code> and <code>to</code> in the annotations. So do the fields of the story, below. There the things differ, and one name for all would say less.</p>
-<p><strong>The change comes before the trial,</strong> so that the new arcs are written in the new form. A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before. The commands that read them change in the same step, and so does the program that marks new conversation.</p>
+<p><span>In a list of IDs a space stands between two of them, because the comma joins the numbers of one whole.</span> <span>Today some fields use one and some the other.</span></p>
+<p><span>What a lens found keeps its own names, such as <code>act</code> and <code>to</code> in the annotations.</span> <span>So do the fields of the story, below.</span> <span>There the things differ, and one name for all would say less.</span></p>
+<p><span><strong>The change comes before the trial,</strong> so that the new arcs are written in the new form.</span> <span>A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before.</span> <span>The commands that read them change in the same step, and so does the program that marks new conversation.</span></p>
 </section>
 <section class="part item" id="arc-design-4-4">
 <h3>The fields</h3>
 <p><strong>The frame is fixed.</strong> A script needs it.</p>
 <ul>
-<li>For the arc: <code>title</code>, <code>when</code>, <code>made</code>, <code>by</code>, <code>on</code>, the steps, and what we know now.</li>
-<li>For a step: its ID, <code>title</code>, <code>when</code>, whether it held, and its sources: <code>episodes</code>, <code>points</code>, <code>arcs</code>, and commits or reports where there are some.</li>
+<li><span class="add">For the arc:</span> <span class="add"><code>title</code>, <code>when</code>, <code>made</code>, <code>by</code>, <code>on</code>, the steps, and what we know now.</span></li>
+<li><span class="add">For a step: its ID, <code>title</code>, <code>when</code>, whether it held, and its sources:</span> <span class="add"><code>episodes</code>, <code>points</code>, <code>arcs</code>, and commits or reports where there are some.</span></li>
 </ul>
 <p><strong>The story of a step stands in fields that the writer chooses.</strong> Most steps have <code>trouble</code>, <code>done</code>, <code>came</code> and <code>why</code>. From the comparison above come <code>meant</code>, what somebody wanted to reach, and <code>curator</code>, what you said about it later. Where a step needs more, the writer adds a field, such as <code>method</code>, <code>measured</code>, <code>example</code> or <code>refused</code>. The episodes work like this: all 221 tell the matter, the course, the outcome and what stood open. Some eighty other fields stand only where a matter needed them.</p>
-<p><strong>An arc is divided by topic, as the first ones were.</strong> It has two kinds of sections, and each section has a name that says what it is about, and an ID:</p>
+<p><span class="add"><strong>An arc is divided by topic, as the first ones were.</strong></span> <span class="add">It has two kinds of sections, and each section has a name that says what it is about, and an ID:</span></p>
 <ul>
-<li><strong>The steps,</strong> in order of time, such as <code>arc:facts#a-few-hundred-bytes-each</code> or <code>arc:facts#searching-in-place-of-reading</code>. A step can join several episodes.</li>
-<li><strong>What we know now,</strong> at the end, such as <code>arc:facts#a-clean-up-does-not-last</code>. Such a section says what works or doesn't, and names the steps that show it, across all months. The first arc on FACTS has fifteen of them.</li>
+<li><span class="add"><strong>The steps,</strong> in order of time, such as <code>arc:facts#a-few-hundred-bytes-each</code> or <code>arc:facts#searching-in-place-of-reading</code>.</span> <span class="add">A step can join several episodes.</span></li>
+<li><span class="add"><strong>What we know now,</strong> at the end, such as <code>arc:facts#a-clean-up-does-not-last</code>.</span> <span class="add">Such a section says what works or doesn't, and names the steps that show it, across all months.</span> <span class="add">The first arc on FACTS has fifteen of them.</span></li>
 </ul>
-<p>What we know now says only what the steps show. What you have seen yourself counts as seen.</p>
+<p><span class="add">What we know now says only what the steps show.</span> What you have seen yourself counts as seen.</p>
 </section>
 <section class="part item" id="arc-design-4-5">
 <h3>One step as it would stand there</h3>
 <p>Written by hand from its two episodes, as an example:</p>
 <ul>
 <li><strong>ID:</strong> <code>arc:facts#first-sentences-as-an-index</code></li>
-<li><strong>title:</strong> The first sentences of FACTS as an index</li>
+<li><span class="add"><strong>title:</strong></span> <span class="add">The first sentences of FACTS as an index</span></li>
 <li><strong>when:</strong> 30 November to 7 December</li>
 <li><strong>trouble:</strong> FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.</li>
 <li><strong>meant:</strong> The coordinator sees of every fact what it is about, and reads it whole before it acts on it.</li>
@@ -293,13 +316,14 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>came:</strong> It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.</li>
 <li><strong>refused:</strong> To read only the first sentences of the facts under your decisions. You had that taken back.</li>
 <li><strong>held:</strong> yes</li>
-<li><strong>arcs:</strong> <code>arc:boot#the-part-before-the-record</code>, since the boot stayed at 260K all the same.</li>
-<li><strong>episodes:</strong> <code>11-30-facts-by-openings</code> <code>12-05-what-a-boot-reads</code></li>
-<li><strong>points:</strong> <code>15c192df-793c.2</code> <code>af85e8c2-94c8.1</code></li>
+<li><span class="add"><strong>arcs:</strong></span> <code>arc:boot#the-part-before-the-record</code>, since the boot stayed at 260K all the same.</li>
+<li><strong>episodes:</strong> <span class="add"><code>11-30-facts-by-openings</code> <code>12-05-what-a-boot-reads</code></span></li>
+<li><span class="add"><strong>points:</strong></span> <span class="add"><code>15c192df-793c.2</code> <code>af85e8c2-94c8.1</code></span></li>
 </ul>
 </section>
 <section class="part item" id="arc-design-4-6">
 <h3>How an arc is written</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <ol>
 <li><strong>The subject.</strong> The annotations have topics, and a list joins those that belong together. A reader who knew nothing of our lists has also sorted the episodes under 54 subjects. The subjects come from these two.</li>
 <li><strong>A script gathers</strong> the episodes of the subject by the topics of their points, the ties between them, and the lenses that fit: how the file grew, what we had agreed, the mistakes. It also lists what else was changed in the record in the same weeks.</li>
@@ -309,15 +333,18 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>A second reader holds the steps against the episodes:</strong> what is wrong, and what is essential and missing.</li>
 </ol>
 <p>The brief for the writer exists, <code>write.md</code>. It gets steps 3 and 4, the two new fields, and the plain style.</p>
+</div></details>
 </section>
 <section class="part item" id="arc-design-4-7">
 <h3>How it grows</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <ol>
 <li><strong>New conversation gets its lenses by itself,</strong> as today.</li>
 <li><strong>A new episode is written</strong> from the conversation and the lenses.</li>
 <li><strong>A script names the arcs that it may belong to,</strong> by its topics. A model reads the episode with these arcs, and adds to each what is essential there: a new step, or a word to the last one, that the trouble came back or that it held.</li>
 <li><strong>Where no arc fits,</strong> the episode waits. When a second one on the same subject comes, a new arc begins.</li>
 </ol>
+</div></details>
 </section>
 <section class="part item" id="arc-design-4-8">
 <h3>The commands</h3>
@@ -331,7 +358,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <p>These are added:</p>
 <ul>
 <li><strong>A print with the names of the fields,</strong> so that one hears what is what.</li>
-<li><strong>Several arcs together,</strong> in one order of time: <code>arc.py facts boot</code>. A step that another one names in <code>arcs</code> is printed beside it.</li>
+<li><strong>Several arcs together,</strong> in one order of time: <code>arc.py facts boot</code>. <span class="add">A step that another one names in <code>arcs</code> is printed beside it.</span></li>
 <li><strong>A choice of fields.</strong> With the story alone the arc on FACTS has some 9,500 characters in place of 17,000. Twelve arcs of that size would take some 40K tokens together, and most subjects are smaller than FACTS. The rest stays one call away. So the size is settled when one prints, and the writer need not leave out what matters.</li>
 <li><strong>An arc as it stood on a day,</strong> for tests.</li>
 <li><strong>The context for a question:</strong> from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.</li>
@@ -339,7 +366,9 @@ section.item section.item h3 { font-size: 1.02rem; }
 </section>
 <section class="part item" id="arc-design-4-9">
 <h3>What stands already</h3>
+<details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.</p>
+</div></details>
 </section>
 </section>
 <section class="part item" id="arc-design-5">
@@ -351,7 +380,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>An episode that was held back</strong> is added at the end. Does it find its place by the script?</li>
 <li><strong>Then the coordinator loads both,</strong> and you talk with it.</li>
 </ol>
-<p>I estimate 1.1 million tokens, a little over a quarter of a percent of your week: 0.1 for the new names of the fields, 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.</p>
+<p><span class="add">I estimate 1.1 million tokens, a little over a quarter of a percent of your week: 0.1 for the new names of the fields, 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.</span></p>
 <p>After that come the arcs on the rest of the record.</p>
 </section>
 <section class="part item" id="arc-design-6">
@@ -359,7 +388,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <ul>
 <li><strong>New episodes.</strong> None has been written since 31 December, so nothing flows up into the arcs yet. By the way of that day it would take over one percent of your week, each week. The trial can do without them, and the workbench can't.</li>
 <li><strong>Arcs on Fortress itself,</strong> such as numerals or dispatch. The form fits them. But most days of plain work on Fortress have no episodes, and an arc can't be made from what is not there.</li>
-<li><strong>The names of the episodes.</strong> They stay as they are from now on. For the 119 that went, the lists of 1 January say what became of each, and a script can fill in <code>replaces</code>.</li>
+<li><strong>The names of the episodes.</strong> They stay as they are from now on. <span class="add">For the 119 that went, the lists of 1 January say what became of each, and a script can fill in <code>replaces</code>.</span></li>
 </ul>
 </section>
 
@@ -400,4 +429,5 @@ section.item section.item h3 { font-size: 1.02rem; }
     });
   });
 }
+document.querySelector('.all').addEventListener('click', e => { document.querySelectorAll('details.text').forEach(d => d.open = true); e.target.remove(); });
 </script>
