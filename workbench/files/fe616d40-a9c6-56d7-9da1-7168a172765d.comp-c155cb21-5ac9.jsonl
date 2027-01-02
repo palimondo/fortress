@@ -121,3 +121,6 @@
 {"id": "df7adce5-8744", "file": "explorations/coordinator/pages/skill-changes.html", "version": "c40b0900316f", "how": "searched", "part": "470-470 586-586 673-673 782-782 898-898, filtered", "words": "9fc14e64-2e2e"}
 {"id": "df7adce5-8744", "file": "explorations/coordinator/pages/skill-changes.html", "version": "c40b0900316f", "how": "searched", "part": "470-470 586-586 673-673 782-782 898-898, filtered", "words": "five\\|four questions\\|open question"}
 {"id": "724ab759-9837", "file": ".claude/skills/coordinator/SKILL.md", "version": "adc955cb7bc4", "how": "searched", "part": "172-172", "words": "🧱"}
+{"id": "c88ffdc8-f05b", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "c88ffdc8-f05b", "file": "explorations/coordinator/BOOT.md", "version": "a70ca7f445bf", "how": "read"}
+{"id": "0b5b38e5-b21c", "file": "explorations/coordinator/HELD.md", "version": "71c6b7f966e2", "how": "read", "part": "part, filtered", "cut": true}
