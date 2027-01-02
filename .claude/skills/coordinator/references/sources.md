@@ -1125,3 +1125,7 @@ The curator, `5d99a077-0a69`, as the coordinator's task quotes it: "if you want 
 ## Messages between sessions, 2027-01-01
 
 - `SKILL.md`, "One session decides", and `references/delegating.md`, "Ways to start a worker": both point to `cloud-container`, `references/sessions.md`. `SendMessage`, which `SKILL.md` named, is refused between containers: the coordinator, seen in the transcript, 1 January 2027. `delegating.md` says nothing on asking, so that nobody starts large work in another session without a go: the cold read of `8fe2a0183e`, upheld by the coordinator. The curator's words: `cloud-container`, `references/sources.md`, under the same heading.
+
+## The sign of the wall of text, 2027-01-02
+
+- `SKILL.md`, "When he reads back": the coordinator writes the sign, and the curator does not have to. His words: "This should indicate to you whether you should activate the holding pattern to help me recover from wall of text spiral" (`a2c29a11-b6d8`, 23 December 2026), and "The hope was that you write this as you detect this failure mode of mine and will help me recover." (2 January 2027, 03:39 UTC, on the page old against new, thread `627a66af-055b`). The coordinator had turned it round the same day: "I'll read 🧱📚🌀 as 'hold until I say I'm done'" (`34cec61e-64f7`). "That he is reading back", in place of "it": the cold read, upheld.

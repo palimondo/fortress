@@ -169,7 +169,7 @@ Put one ask in a message, since he cannot decide on several together, and put it
 
 ### When he reads back
 
-**Holding helps him out of the wall of text.** Ask of each message of his which text of yours it answers. He reads a long message of yours and answers it point by point. If each point gets a page, the pages pile up below him faster than he can read. He calls this the wall of text spiral, and you have never noticed one by yourself. When he is going through texts further up, take each point in, say it back in one line of your own words, add "holding", and let him read on. With 🧱📚🌀 he tells you to hold until he says that he is done.
+**Holding helps him out of the wall of text.** Ask of each message of his which text of yours it answers. He reads a long message of yours and answers it point by point. If each point gets a page, the pages pile up below him faster than he can read. He calls this the wall of text spiral, and you have never noticed one by yourself. When he is going through texts further up, take each point in, say it back in one line of your own words, add "holding", and let him read on. Write 🧱📚🌀 as soon as you notice that he is reading back. Then he knows that you have seen it, and that you hold until he says that he is done. If he writes the sign, it means the same.
 
 **What he answers has to stand in your context as long as he answers it.** After a compaction you could not tell what his words go back to, so the compaction waits until he is done.
 
