@@ -564,6 +564,16 @@ def pasted():
     check('week: the fit meets its pages, and says what comes later', (slack, abs(best - 48.5) < 1, low <= 48.5 <= high), (.5, True, True))
     check('week: it begins on Friday, or at a page that shows less', [week.iso(week.week_of(made + [made[-1]._replace(at=x, percent=n, message=x)], x))[:16] for x, n in (
         ('2026-12-27T00:00:00.000Z', 50), ('2026-12-27T00:00:00.000Z', 0), ('2027-01-02T00:00:00.000Z', 3))], ['2026-12-25T10:00', '2026-12-27T00:00', '2027-01-01T10:00'])
+    wrote = lambda hour: week.price('claude-opus-5-6', 0, 1000000, 0, 0, hour)
+    both = [wrote(True)[0], wrote(False)[0]]
+    week.LISTED = True
+    both.append(wrote(True)[0])
+    week.LISTED = False
+    check('week: the limit counts every cache write alike, and the meter by list price', (both, wrote(True)[3:]), ([5., 5., 8.], [1000000, 0, 0]))
+    found = week.kept()
+    check('week: the pages of one week foretell the next within two points', max(abs(week.told(week.fits([x for x in found if '2026-12-22T12' < x.at < '2026-12-25T10'])[0], p[5:8], p.offer)[0] - p.percent) for p in found if '2026-12-25T13' < p.at < '2027-01-01T10') < 2, True)
+    check('week: what a session was for', [week.session(*x) for x in (('-tmp-upkeep-inventory-ab12x', ()), ('-home-user-fortress-transcripts-blinded--backup-new-talk-runs-2027-gain-empty', ()), ('-tmp-claude-0-s-9-scratchpad-batches-mend-empty', ()), ('-home-user-fortress', ()))],
+          ['upkeep: inventory', 'upkeep: annotations', 'session: batches-mend', 'session: others'])
 
 
 def asked(base, name):

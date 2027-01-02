@@ -1,16 +1,27 @@
-"""week.py: how much of the subscription's week is used, without the curator's usage page. "workbench.py --week" prints it.
+"""week.py: how much of the subscription's week is used, without the curator's usage page. "workbench.py --week" prints it, and
+"workbench.py --week FROM TO" says what the week went to: the coordinator, its clones and workers, each workflow and kind of session,
+and, by itself and day by day, the upkeep of the workbench, which is what runs without anybody asking for it.
 
 What everybody spent comes from the workbench: the coordinator's answers from the conversation, a worker's from the lens "workers",
 and one by one through the same filter where a worker still runs or was at work across the edge of a span. The probe session's
 transcripts, on the branch transcripts-probes, go through that filter too; they lie in ~/.cache/fortress-week/probes, and only what
-has changed is written there. Tokens are weighed by the list prices below. A cache write counts as one for an hour in a session and
-as one for five minutes in an agent, which the raw transcripts of 18 to 24 December show without an exception.
+has changed is written there. Tokens are weighed by the list prices below, with one exception that the usage pages show.
+
+THE LIMIT COUNTS EVERY CACHE WRITE LIKE ONE FOR FIVE MINUTES. By list price, a write that lives an hour costs 1.6 times as much, and
+the sessions write such ones, the agents the others. Until 2 January 2027 this file weighed them by list price. Nobody could see the
+fault as long as few sessions wrote much. In the last night of 2026 the sessions of the episodes wrote 120M tokens, and it came out
+at 102 % where the page showed 91. With one weight for both, the pages of the week to 25 December alone foretell those of the week after it
+within 1.5 points, where they were off by up to 12, and all 17 pages of the two weeks are met within 0.75.
 
 What a percent of the week costs is not published, nor what the limit counts for a cached read. Both are fitted to the usage pages
 that the curator has pasted, which the lens "screens" holds; one that was just sent counts at once. week.py tries many weights and
 keeps all that meet the pages of this week within their rounding, or of the last weeks, as long as this one has too few. The range that it prints is what these say of now.
-week-points.tsv holds, for each page up to 24 December, what had been spent since its week began; for later ones that is worked out
+week-points.tsv holds, for each page up to 1 January 2027, what had been spent since its week began; for later ones that is worked out
 once and kept in ~/.cache/fortress-week/points.tsv, in the same form.
+
+WHO SPENT stands in a name that a script gives: an agent has its description, a run its workflow, and a session the brief, or the
+first words, that it began with. A step of the workbench's upkeep runs its sessions in a folder whose name begins with "upkeep-"
+and one word, as in "upkeep-inventory-x". So a new step is counted with the others from its first run, and nobody has to add it here.
 
 What it cannot see: use of the subscription outside this container and the probe session's; the probe session's last minutes, until
 its next backup; and calls that Claude Code makes without a line in a transcript, about a twentieth, which the fit takes in.
@@ -42,25 +53,26 @@ POINTS = (HERE + '/week-points.tsv', CACHE + '/points.tsv')
 PROBES = CACHE + '/probes'
 BRANCH = 'refs/remotes/origin/transcripts-probes'
 # Dollars for a million tokens: input, cache write for five minutes, for an hour, cache read, output. platform.claude.com, 2026-12-25.
-# The sums in week-points.tsv were made with these.
+# The sums in week-points.tsv were made with these, and with every cache write at the price for five minutes.
 PRICES = (('haiku', (.1, .125, .2, .01, .5)), ('sonnet-5-', (2, 2.5, 4, .1, 10)), ('sonnet', (2, 2.5, 4, .2, 10)), ('opus-5-', (4, 5, 8, .2, 20)),
           ('opus', (5, 6.25, 10, .5, 25)), ('fable-5-2', (8, 10, 16, .2, 40)), ('fable-5-1', (10, 12.5, 20, .25, 50)), ('fable', (10, 12.5, 20, 1, 50)))
 WEEK, A_RESET = 7 * 86400, seconds('2026-12-18T10:00:00Z')      # it resets each Friday at 10:00 UTC, and when the curator uses a reset
-ENOUGH = 6          # pages that a fit needs. If this week has fewer, those of the weeks before come in: what a percent costs has changed
+ENOUGH = 12         # pages that a fit needs. If this week has fewer, those of the weeks before come in: what a percent costs has changed
                     # over the months, by a third and more, but little from one week to the next
+LISTED = False      # the meter counts by list price, where a cache write for an hour has a price of its own; the limit does not
 Point = collections.namedtuple('Point', 'at percent fable offer message wrote read output fables')
 
 
 # ---- what was spent ----
 
 def price(model, new, written, cached, output, hour):
-    """[input and cache writes, cache reads, output] in dollars."""
+    """[input and cache writes, cache reads, output], weighed, and then the same three in tokens."""
     p = next((v for k, v in PRICES if k in (model or '')), None)
     if not p:
-        return [0., 0., 0.]
+        return [0., 0., 0., new + written, cached, output]
     if 'haiku' in model and new + written + cached > 100000:
         p = [5 * x for x in p]
-    return [(new * p[0] + written * p[2 if hour else 1]) / 1e6, cached * p[3] / 1e6, output * p[4] / 1e6]
+    return [(new * p[0] + written * p[2 if hour and LISTED else 1]) / 1e6, cached * p[3] / 1e6, output * p[4] / 1e6, new + written, cached, output]
 
 
 @functools.lru_cache(400)
@@ -82,6 +94,34 @@ def launched():
     return {x: y for x, y in out.items() if y}
 
 
+@functools.lru_cache(None)
+def begun(path):
+    """The first words that a session was given."""
+    with open(path, 'rb') as f:
+        for line in f:
+            if b'"type":"user"' in line:
+                text = json.loads(line).get('message', {}).get('content') or ''
+                return text if isinstance(text, str) else ' '.join(x.get('text', '') for x in text if isinstance(x, dict))
+    return ''
+
+
+def session(folder, files):
+    """What a session was for: its step of the upkeep, the folder of its run, its brief, or its first words."""
+    m = re.match(r'-tmp-.*?upkeep-([a-z]+)', folder)
+    if m:
+        return 'upkeep: ' + m[1]
+    if folder.startswith('-home-user-fortress-transcripts-') and 'new-talk' in folder:
+        return 'upkeep: annotations'
+    first = begun(files[0]) if files else ''
+    if folder.startswith('-tmp-tmp') and first.startswith('A language-model session, the coordinator, runs'):
+        return 'upkeep: inventory'                  # until 2 January 2027 it ran in a folder without a name
+    m = re.search(r'scratchpad-(.*?)(-part-\d.*)?(-empty)?$', folder)
+    if m:
+        return 'session: ' + '-'.join(m[1].split('-')[:2])
+    brief = re.search(r'([\w.-]+/[\w.-]+)\.md', first[:400])
+    return 'session: ' + ('skill writer' if 'skill writer' in first[:200] else brief[1] if brief else ' '.join(re.sub(r'[#<>!-]+', ' ', first[:200]).split()[:6]) or 'others')
+
+
 def label(folder, run, notes, files):
     """Who spent, in the words of the pace."""
     if run:
@@ -89,14 +129,13 @@ def label(folder, run, notes, files):
         return 'workflow ' + (os.path.basename(script[0])[:-len(run) - 4] if script else launched().get(run, run))
     if not folder:
         return '%s: %s' % ('clone' if notes.get('agentType') == 'fork' else 'worker', notes.get('description') or '?')
-    m = re.search(r'scratchpad-(.*?)(-part-\d.*)?(-empty)?$', folder)
-    return 'readers: ' + ('-'.join(m[1].split('-')[:2]) if m else 'new-talk' if 'new-talk' in folder else 'others')
+    return session(folder, files)
 
 
 def add(out, who, model, usage, hour):
     s = price(model, *usage, hour)
     for key in [who] + ['fable'] * ('fable' in (model or '')):
-        out[key] = [x + y for x, y in zip(out.get(key, (0, 0, 0)), s)]
+        out[key] = [x + y for x, y in zip(out.get(key, (0,) * 6), s)]
 
 
 @functools.lru_cache(2)
@@ -115,7 +154,7 @@ def here(w, a, b):
         key = lenses.who(r)
         files, changed = live.get(key, ((), 0))
         if r['start'] >= a and r['end'] < b and changed < seconds(r['end']) + 300:
-            add(out, label(key[0], r.get('runId'), r, files), r['model'], tuple(r['usage'].get(x) or 0 for x in lenses.USAGE), bool(key[0]))
+            add(out, label(key[0], r.get('runId'), r, files or on_disk(w.BACKUP + '/projects').get(key, ((), 0))[0]), r['model'], tuple(r['usage'].get(x) or 0 for x in lenses.USAGE), bool(key[0]))
         else:                                       # at work across the edge, or gone on since the lens was brought up to date
             single.append((key, files or on_disk(w.BACKUP + '/projects').get(key, ((), 0))[0]))
     ended = {lenses.who(r) for r in w.workers(a, '9999-12-31')}       # those in the lens began after b, or are counted already
@@ -217,7 +256,7 @@ def points(w, since=None, path=None):
         last = max((q for q in found if q.at < at and seconds(q.at) >= start), default=None)
         if seconds(at) > start:
             s = spent(w, last.at if last else iso(start), at)
-            p = p._replace(**{k: y + v for k, v, y in zip(Point._fields[5:], together(s) + [sum(s.get('fable', (0, 0, 0)))], last[5:] if last else (0, 0, 0, 0))})
+            p = p._replace(**{k: y + v for k, v, y in zip(Point._fields[5:], together(s) + [sum(s.get('fable', ())[:3])], last[5:] if last else (0, 0, 0, 0))})
         found = sorted(found + [p])
         known.add(one)
         os.makedirs(CACHE, exist_ok=True)
@@ -296,17 +335,21 @@ def check(found):
 def meter(w, readings):
     """Keep what the platform's meter says, and hold the time since its last reading against the workbench's count."""
     path, now = CACHE + '/meter.tsv', iso(time.time())
+    global LISTED
+    LISTED = True
     old = [l.split('\t') for l in open(path)] if os.path.exists(path) else []
     with open(path, 'a') as f:
         f.write('\t'.join([now, *readings]) + '\n')
     if old:
         a, s = old[-1][0], spent(w, old[-1][0], now)
         own, there = {k: v for k, v in s.items() if k not in ('fable', 'probe session')}, s.get('probe session', (0, 0, 0))
-        shell = sum(sum(v) for k, v in own.items() if k.startswith('readers'))
+        own, there = {k: v[:3] for k, v in own.items()}, there[:3]
+        shell = sum(sum(v) for k, v in own.items() if k.startswith(('session', 'upkeep')))
         print('Since %s the meter of this session rose by $%.2f. The workbench has $%.2f for the main thread and the agents, and $%.2f for the sessions that the meter leaves out.' % (
             a[5:16], float(readings[0]) - float(old[-1][1]), sum(map(sum, own.values())) - shell, shell))
         if len(readings) > 1 and len(old[-1]) > 2:
             print('That of the probe session rose by $%.2f, and its transcripts hold $%.2f.' % (float(readings[1]) - float(old[-1][2]), sum(there)))
+    LISTED = False
 
 
 def show(w, hours=1):
@@ -329,14 +372,57 @@ def show(w, hours=1):
     print('  The probe session is counted up to %s.' % max((r['ts'] for r, _ in probe_answers()), default='no time')[11:16])
     own = [p for p in lately(found) if p.fable]
     if own:
-        print('Fable: %.0f %% of its own limit.' % (((last.fables if same else 0) + sum(fresh.get('fable', (0, 0, 0)))) / offer * sum(p.fable for p in own) / sum(p.fables / p.offer for p in own)))
+        print('Fable: %.0f %% of its own limit.' % (((last.fables if same else 0) + sum(fresh.get('fable', ())[:3])) / offer * sum(p.fable for p in own) / sum(p.fables / p.offer for p in own)))
     print('NOW, %s UTC: %.0f %% of the week is used, between %.1f and %.1f. The last page: %d %% at %s.' % (clock(now), best, low, high, last.percent, clock(seconds(last.at))))
     full = now + (100 - best) / pace * 3600 if pace > 0 else end + 1
     print('PACE: %.1f points an hour. At this pace %s The reset: %s UTC.' % (pace, '100 %% is reached at %s UTC.' % clock(full) if full < end else '%.0f %% are left at the reset.' % (100 - best - pace * (end - now) / 3600), clock(end)))
 
 
-def main(w, hours=1, check_it=False, readings=()):
+def accounts(w, a, b, words=None):
+    """What a span of the talk's time went to, in points of the week and in tokens. With words: each job whose name has them."""
+    found = points(w)
+    near = [p for p in found if seconds(p.at) <= next_reset(seconds(b))]
+    good, _ = fits(lately(near))
+    offer = near[-1].offer if b <= found[-1].at else offer_now(w, found)
+    fit = sorted(good, key=lambda f: part(f, (1., 1., 1.), offer))[len(good) // 2]
+    line = lambda s, who: '  %6.2f  %7.1fM written  %7.0fM read  %6.2fM output  %s' % (part(fit, s, offer), s[3] / 1e6, s[4] / 1e6, s[5] / 1e6, who)
+    days, t = [], seconds(a)
+    while t < seconds(b):                           # by days, so that one sees whether the upkeep comes to rest
+        end = min((t // 86400 + 1) * 86400, seconds(b))
+        days.append((t, {k: v for k, v in spent(w, iso(t), iso(end)).items() if k != 'fable'}))
+        t = end
+    total = {}
+    for _, s in days:
+        for who, v in s.items():
+            total[who] = [x + y for x, y in zip(total.get(who, (0,) * 6), v)]
+    rows = lambda d: sorted(d.items(), key=lambda x: -part(fit, x[1], offer))
+    if words:
+        some = {k: v for k, v in total.items() if re.search(words, k, re.I)}
+        print('\n'.join(line(v, k) for k, v in rows(some)) or 'No job has these words in its name.')
+        return
+    kinds = {}
+    for who, v in total.items():
+        kind = re.match(r'(clone|worker)?', who)[0]
+        kind = {'clone': 'clones', 'worker': 'workers'}.get(kind, who)
+        kinds[kind] = [x + y for x, y in zip(kinds.get(kind, (0,) * 6), v)]
+    upkeep = {k: v for k, v in kinds.items() if k.startswith('upkeep')}
+    print('From %s to %s UTC, in points of the week:' % (clock(seconds(a)), clock(seconds(b))))
+    large = [x for x in rows({k: v for k, v in kinds.items() if k not in upkeep}) if part(fit, x[1], offer) >= .1]
+    small = [v for k, v in kinds.items() if k not in upkeep and k not in dict(large)]
+    print('\n'.join(line(v, k) for k, v in large))
+    if small:
+        print(line([sum(v[i] for v in small) for i in range(6)], '%d others' % len(small)))
+    print(line([sum(v[i] for v in total.values()) for i in range(6)], 'ALL, with the upkeep'))
+    print('The upkeep of the workbench, by step and by day:')
+    print('\n'.join(line(v, k) for k, v in rows(upkeep)) or '  nothing')
+    for t, s in days:
+        print('  %s  %5.2f' % (clock(t)[:6], sum(part(fit, v, offer) for k, v in s.items() if k.startswith('upkeep'))))
+
+
+def main(w, hours=1, check_it=False, readings=(), span=(), words=None):
     fetched()
+    if span:
+        return accounts(w, *span, words)
     if readings:
         meter(w, readings)
     if check_it:

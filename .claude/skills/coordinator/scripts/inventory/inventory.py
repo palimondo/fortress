@@ -148,7 +148,7 @@ def ask(text):
     env = {k: v for k, v in os.environ.items() if k not in ('CLAUDE_CODE_SESSION_ID', 'CLAUDE_EFFORT')}
     env.update(FORTRESS_HEADLESS='1', DISABLE_PROMPT_CACHING='1')
     began = time.time()
-    with tempfile.TemporaryDirectory() as empty:
+    with tempfile.TemporaryDirectory(prefix='upkeep-inventory-') as empty:     # by this name week.py counts what it costs
         r = subprocess.run(['claude', '-p', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--output-format', 'json', '--model', MODEL, '--effort', EFFORT,
                             '--session-id', str(uuid.uuid4()), '--system-prompt', 'You answer exactly in the form that is asked for.'], input=text, capture_output=True, text=True, cwd=empty, env=env, timeout=600)
     r = json.loads(r.stdout)

@@ -25,6 +25,11 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              pace over more; --fit: how well it meets the curator's usage pages; --meter COST
                                              [COST]: keep the cost_usd that get_session gives for this session, and for the
                                              probe session, and compare. week.py says what it counts and what it cannot see
+  workbench.py --week 2026-12-25 2026-12-31  what a span of time went to, in points of the week and in tokens: the coordinator,
+                                             its clones and workers, each workflow and kind of session; by itself the upkeep
+                                             of the workbench, what runs without being asked for, with a line for each day.
+                                             --grep WORDS: the single jobs with these words in their names, which is where an
+                                             estimate for a like job comes from
   workbench.py --hand 16e74bff --grep POSITIONS          which files' texts had come into that context by then: read, loaded,
                                              given, or by a search. Of a program that opened files by
                                              itself, what it was run for
@@ -937,7 +942,7 @@ TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'sess
              take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(), trail={'grep', 'all', 'base', 'count'},
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
              origin={'all', 'base'}, agent={'all', 'base'}, touched={'all', 'base'}, up={'all', 'base'}, down={'all', 'base'},
-             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter'})
+             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter', 'grep'})
 
 
 def main():
@@ -981,7 +986,8 @@ def main():
         for x in o.what:
             print('\n'.join(trace_flow.ask(command, x, o.base, o.all)))
     elif o.week:
-        week.main(sys.modules[__name__], o.hours or 1, o.fit, o.meter or ())
+        a = [span(x) for x in o.what]
+        week.main(sys.modules[__name__], o.hours or 1, o.fit, o.meter or (), (a[0][0], min(a[-1][1], span('now')[0])) if a else (), o.grep)
     elif o.write:
         grow.write(o.what[0])
     elif o.dates:

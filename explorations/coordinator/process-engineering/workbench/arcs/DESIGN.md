@@ -436,6 +436,10 @@ They move to the other lenses, into the folder of the workbench that the backup 
 
 Some 0.1 million tokens each time an episode is written, with its check and its arcs, in place of 0.4. With two episodes a day, each written twice on average, that is some 2.8 million tokens a week, or 0.7 percent of your week. These are estimates, and the trial counts them.
 
+**What the upkeep really costs is counted by itself,** as you asked on 2 January. The command `workbench.py --week FROM TO` says what each day of the workbench took of your week, apart from the talk, the clones and the batches. Each step that runs by itself works in a folder with its own name, and by that name a script counts it. So the episodes and the arcs will show up there from their first run.
+
+The steps that run today, the annotations and the inventory, took 0.4 percent in the week to 1 January, between nothing and 0.13 a day. Once the episodes and the arcs run as well, this number should come to rest at a new height. If it goes on growing, something is wrong. [scripts/week.py]
+
 ## 6. The trial
 
 ### First: the newest talk
