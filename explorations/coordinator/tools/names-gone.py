@@ -11,7 +11,7 @@ the last line counts both. Without one, each entry stands without a mark.
 
 A name is a word of mixed case with more than six letters, between backticks in the entry: BaseTask, cellAccess. So it does not
 see a method that keeps its name and does something else, a name of one case such as `choose`, or a name that still stands
-somewhere else in the tree. What it prints is a list to look at, and no fault by itself.
+somewhere else in the tree. It reads `ProjectFortress` and `Library`, and no heading of the specification. What it prints is a list to look at, and no fault by itself.
 
 Reads git alone, in the repository of the working directory, and changes nothing. Written for the final report on FACTS of
 1 January 2027 (process-engineering/workbench/arcs/facts/reports/final.md, "Second"). test_names_gone.py tries it."""

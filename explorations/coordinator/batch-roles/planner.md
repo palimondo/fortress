@@ -40,10 +40,12 @@ The briefing is there to help the worker. It need not show how much you have rea
 Your brief has what holds for this batch alone:
 
 - its target, and the curator's words that bear on it;
-- what was prepared for you: the review of the code that has to change, the probes' reports and finished patches with their branches, and the post-batch review of the batch before;
+- what was prepared for you: the review of the code that has to change, the probes' reports and finished patches with their branches, the post-batch review of the batch before, and a build that stands;
 - what stays out of it, and why.
 
-Work on a branch of your own, `wip/plan-<N>` from `origin/main`, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. Commit by named paths, and push the branch as you finish a part.
+Work on a branch of your own, `wip/plan-<N>` from `origin/main`, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. The reproducers of a row that you split run against a build that stands already, which your brief names. Commit by named paths, and push the branch as you finish a part.
+
+First bring your choice, and end your turn with it: the rungs in a line each, why these and not others, and what you left out. The curator can still have a say then. When the coordinator sends you on, work out the record.
 
 You give back the batch record, `explorations/coordinator/CLIMB-BATCH-<N>.md`, with the fields of each rung. The manual, `explorations/coordinator/climb-batch-workflow.md`, says what they hold, in "Preparing a batch record" and in "The manifest and the scatter". `explorations/coordinator/batch-roles/every-role.md`, "What you may decide", tells a question for the curator from one that the sources settle.
 

@@ -6,7 +6,7 @@ Load `fortress-repo` first. Your message gives the record, its branch and worktr
 
 ## First: is it the right batch?
 
-Hold the record against the target and the curator's words, and not against its own account of them. What brings the project nearer to the target, and what is only easy to take up? What did the curator ask for that is not in it?
+Hold the record against the target and the curator's words, and not against its own account of them. What brings the project nearer to the target, and what is only easy to take up? What did the curator ask for that is not in it? What makes a good batch and a good rung stands in `.claude/skills/coordinator/references/batch.md`, "Planning it".
 
 ## Then each rung
 
