@@ -100,3 +100,5 @@
 {"id": "c92259dc-ac45", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/approved-changes.md", "version": "8bb9ed5a3898", "how": "searched", "part": "25-37", "words": "^#* *149\\b\\|\\*\\*149"}
 {"id": "c92259dc-ac45", "file": "explorations/coordinator/review-queue.md", "version": "287326350ce3", "how": "read", "part": "part", "entries": ["Q-149", "Q-168"], "entries_cut": ["Q-236"]}
 {"id": "f5238ce8-92fa", "file": ".claude/skills/coordinator/references/sources.md", "version": "c9b5c59e264b", "how": "searched", "part": "155-155, filtered", "words": "stop button hit"}
+{"id": "fdc9e316-9faf", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/restored-rules-judged.md", "version": "d97553b7801c", "how": "searched", "part": "29-29", "words": "42c"}
+{"id": "fdc9e316-9faf", "file": "git log", "how": "searched", "part": "29-29", "words": "--grep=42c"}
