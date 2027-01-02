@@ -83,3 +83,15 @@
 {"id": "45527de5-e052", "timestamp": "2027-01-02T11:08:59.248Z", "file": "explorations/coordinator/pages/arc-design.html", "version": "506b5262901c", "how": "given", "part": "part"}
 {"id": "9b392800-5700", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "5f6a53bbddfe", "how": "read", "part": "part"}
 {"id": "f468405a-c0b3", "file": "explorations/coordinator/HELD.md", "version": "001e21cdcc8b", "how": "read", "part": "8-8, filtered"}
+{"id": "4a2066a3-faca", "file": "explorations/coordinator/BOOT.md", "version": "6fff378cf9e6", "how": "searched", "part": "78-78", "words": "$w"}
+{"id": "4a2066a3-faca", "file": "explorations/coordinator/BOOT.md", "version": "6fff378cf9e6", "how": "searched", "part": "78-78", "words": "episode\\|\\barc"}
+{"id": "4a2066a3-faca", "file": ".claude/skills/coordinator/references/workbench.md", "version": "740d9f9db2f0", "how": "read", "part": "1-20, filtered"}
+{"id": "4a2066a3-faca", "file": "explorations/coordinator/BOOT.md", "version": "6fff378cf9e6", "how": "searched", "part": "78-78", "words": "lenses of episodes and arcs"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/references/analysis.md", "version": "1bfd9c73825a", "how": "searched", "part": "20-20 40-40", "words": "accounts\\|episode.py\\|boots.py"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/SKILL.md", "version": "8cc86b66d664", "how": "searched", "part": "2-3 71-71, filtered", "words": "accounts\\|episode.py\\|boots.py"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/references/analysis.md", "version": "1bfd9c73825a", "how": "searched", "part": "20-20 40-40", "words": "-Slenses of episodes and arcs"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/SKILL.md", "version": "8cc86b66d664", "how": "searched", "part": "2-3 71-71, filtered", "words": "-Slenses of episodes and arcs"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/references/analysis.md", "version": "1bfd9c73825a", "how": "searched", "part": "20-20 40-40", "words": "-Sepisode.py"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/SKILL.md", "version": "8cc86b66d664", "how": "searched", "part": "2-3 71-71, filtered", "words": "-Sepisode.py"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/references/analysis.md", "version": "1bfd9c73825a", "how": "read", "part": "38-42"}
+{"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/SKILL.md", "version": "8cc86b66d664", "how": "read", "part": "1-4, filtered"}
