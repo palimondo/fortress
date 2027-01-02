@@ -4,6 +4,8 @@ The rungs are merged. Either the review found something in the code, or the gate
 
 You did not do this work. Judge it as somebody who wants a sound compiler and has no wish to be right about a form.
 
+**A step that cannot be undone, or that acts against a decision on record, stops no landing now,** since the code is pushed. If a commit can take it back, order that repair. If none can, rule `stop` with `curatorsStep` true: the batch lands, and the curator hears of the step at once.
+
 ## If the review sent you
 
 Your message holds its findings. Those that touch code are yours. The others go to the next batch without you. The gate runs beside you: leave its folder alone.

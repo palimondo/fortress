@@ -2,7 +2,7 @@
 # What a running Workflow run does now, for the coordinator's check-in, in two lines: how many of its agents
 # are done, which work and how many seconds ago each last wrote, the free disk space, the machine's last start
 # and the transcript backup's last pass. A line more for each step that the curator has to hear of at once: one that a
-# skeptic, the review or a repair reported with staysOpen (climb-batch-workflow.md, "A step that waits for the curator").
+# skeptic, the review or a repair reported with staysOpen, or for which a judge stopped (climb-batch-workflow.md, "A step that waits for the curator").
 #
 #   run-status.sh RUN_ID          two lines
 #   run-status.sh RUN_ID --long   a line for each agent, with the start of its result
@@ -21,6 +21,7 @@ for l in open(R+'/journal.jsonl'):
         if isinstance(r,dict) and n.split(':')[0] in ('skeptic','repair','review'):
             rung=':' in n and not n.startswith(('repair:review','repair:gate'))
             hold[n.split(':')[1] if rung else n]=[n+': '+str(p.get('point'))+' ('+str(p.get('evidence'))+')' for p in r.get('pointsReached') or [] if isinstance(p,dict) and p.get('staysOpen')]
+        if isinstance(r,dict) and n.startswith('judge:') and r.get('decision')=='stop' and r.get('curatorsStep'): hold[n]=[n+': '+str(r.get('summary'))]
 def age(a):
     f=R+'/agent-'+a+'.jsonl'
     return '%d s'%(time.time()-os.path.getmtime(f)) if os.path.exists(f) else 'nothing written'
