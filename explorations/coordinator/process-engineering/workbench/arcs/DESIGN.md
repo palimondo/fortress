@@ -1,4 +1,4 @@
-<!-- The arc as a level of the workbench, for the curator and for whoever builds it: how the levels build on each other, with one real way from an arc down to the transcript; what the first arc on FACTS lacked, held against the report that was made from it; the requirements; the technical design with the IDs; the trial; and what is open. The third draft, of 2 January 2027, by his messages of that day (his words: evidence/his-words.md); the second is 9ef2f33fd4, and its analysis of the first iteration stands in evidence/first-iteration.md. A proposal: nothing of it is built but what "What stands already" names. -->
+<!-- The arc as a level of the workbench, for the curator and for whoever builds it: how the levels build on each other, with one real way from an arc down to the transcript; what the first arc on FACTS lacked, held against the report that was made from it; the requirements; the technical design with the IDs; how new talk becomes episodes and arcs by itself; the trial; and what is open. The third draft, of 2 January 2027, by his messages of that day (his words: evidence/his-words.md); the second is 9ef2f33fd4, and its analysis of the first iteration stands in evidence/first-iteration.md. A proposal: nothing of it is built but what "What stands already" names. -->
 
 # The arc, second iteration
 
@@ -87,7 +87,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 3. **Everything has an ID that never changes,** and each part names the IDs that it was made from. The IDs follow one scheme, and the same thing has the same name on every level. So one gets from any level to any other by a command.
 4. **A subject is seen together with the others.** Where one part of the record pushes on another, both arcs say so and name each other's step.
 5. **The form has a fixed frame and room for more.** A script needs some fields to work. A writer needs to add a field where the matter asks for one, as in the episodes.
-6. **An arc grows with the episodes.** A new episode adds to it. What stands there stays.
+6. **An arc grows with the episodes, and by itself.** New points become an episode, and the episode goes to its arcs. The writer then only looks "which sections were affected" and adds the change there. What stands there stays. [b25043ec-c179]
 7. **It serves any use.** The coordinator before a decision, a planner, a worker with a design question, a report for you, the improvements to the skills: each takes from the same arcs what it needs. No use shapes the form.
 8. **Several arcs fit into one context together.** Your words: "they still fit your memory". [5130786c-2abe]
 9. **The subjects come out of the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". [f6f9f11b-7d50]
@@ -191,13 +191,6 @@ Written by hand from its two episodes, as an example:
 
 The brief for the writer exists, `write.md`. It gets steps 3 and 4, the two new fields, and the plain style.
 
-### How it grows
-
-1. **New conversation gets its lenses by itself,** as today.
-2. **A new episode is written** from the conversation and the lenses.
-3. **A script names the arcs that it may belong to,** by its topics. A model reads the episode with these arcs, and adds to each what is essential there: a new step, or a word to the last one, that the trouble came back or that it held.
-4. **Where no arc fits,** the episode waits. When a second one on the same subject comes, a new arc begins.
-
 ### The commands
 
 These exist since 1 January, and work:
@@ -219,21 +212,100 @@ These are added:
 
 The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.
 
-## 5. The trial
+## 5. How new talk becomes episodes and arcs by itself
 
-**FACTS once more, and the boot beside it.** FACTS, because there is a first arc and a report to compare with. The boot, because you missed it there, and because one arc alone cannot show whether two fit together.
+You asked on 2 January why this does not run yet, since the pieces for it are there. [b25043ec-c179]
+
+### What runs today
+
+After each turn a hook saves the transcript, and a script cuts the new conversation out of it. When some 38,000 characters have come together, or when a compaction has ended a part of the talk, models read it, most of them small ones. They mark the points, say which earlier point each one answers, and gather the points on one thing into a chain. All this is committed and pushed with the transcripts. The talk of 2 January up to 10:37 was marked at 10:58.
+
+A command already prints a line for each chain: what you wanted, and what came of it. Two of the lines of 2 January:
+
+- "The curator wanted the next step on the critical path. The FACTS synthesis was written, points 1 to 3 landed and point 4 was dropped."
+- "The curator wanted arcs that give the coordinator the full picture of the record with drill-down. Analysis, requirements and technical design of the second iteration are written; the trial is still to come."
+
+So the points do gather upwards. They stop one level below the episode.
+
+### Why it stops there
+
+- **A chain is smaller than an episode.** Half of the larger chains are over within 40 minutes. An episode draws on ten of them, in the middle of all 221. On 31 December the coordinator put them together by hand, in a list that it typed.
+- **Each writer had to look for its own material.** It searched the talk, the reports and the work of the workers with tools. So one episode took 0.4 million tokens. The coordinator held that for too much to run each day, and did not ask what a script could gather.
+- **It was built as one run over the old talk.** You said on 31 December that the process for new talk has to become good enough by trying, looking and mending. The coordinator had a plan for that and never began. [efc11998-707c, cd71ac3c-ba2a]
+
+And there is a leak, found on 2 January. **When a clone takes your comments on a page, they don't reach the conversation.** Your two comments on the report on FACTS, of 06:35 and 06:41, stand only in the transcript of the clone. So no episode would know what you missed in the report. The script that cuts the conversation has to take your comments from there too. This comes first.
+
+### The steps
+
+1. **The points are marked,** as today.
+2. **A small model joins the chains.** It gets the lines of the new chains, the episodes that are still open and those that ended last. It says to which episode each chain belongs, which ones begin something new, and which episode has ended. For the talk since 1 January this is a question of 1,700 tokens. An episode ends when you are content with it, or when nothing has come to it for three days.
+3. **A script gathers the material.** For each episode: the talk of its chains, the sentence on each point, what the workers of these hours were told and gave back, and the commits. The talk alone is some 52,000 characters for an episode in the middle, which is 14,000 tokens. So a writer can get it whole.
+4. **A strong model writes the episode,** from this material and with no tools. If the episode is open, it also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
+5. **A second model holds the account against the same material,** and says what is wrong and what is missing. The writer mends it once. A script checks the form and every ID.
+6. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
+7. **All of it is committed and pushed,** with the annotations.
+
+An episode that is still open stands in an arc as one open step. That step is written again with the episode, until the episode has ended. After that neither is touched, and what comes later is added below.
+
+### When it runs
+
+**When a part of the talk ends,** by a compaction or a `/clear`, and after a pause of three hours. At these moments the coordinator loses its own view of the talk. After each turn would be too often, because an open episode would then be written ten times a day.
+
+It takes some minutes until the last talk is marked and the episodes are written. The boot does not wait for that. For the last hours the coordinator has the summary and the inventory.
+
+### Where episodes and arcs lie
+
+**The annotations go with the backup of the transcripts. The episodes and the arcs do not.** They lie on `main`, and somebody commits them by hand.
+
+They should move to the other lenses, into the folder of the workbench that the backup commits and pushes. A step that runs by itself can't write to `main`: while a batch is gathered there, nobody may commit. In the workbench's folder one lock and one commit serve all levels. The briefs and the programs stay on `main`. Links from our reports to an episode have to be changed once.
+
+### What keeps it safe
+
+- The models get no tools, so they can change nothing. A script writes the files.
+- If a step fails, what stood before stays, and the step comes again at the next turn.
+- There is a limit for each day, a switch, and a command that says whether all is well, as for the annotations.
+- Each episode says that it was written by this process, until a person has looked at it.
+
+### What it costs
+
+Some 0.1 million tokens each time an episode is written, with its check and its arcs, in place of 0.4. With two episodes a day, each written twice on average, that is some 2.8 million tokens a week, or 0.7 percent of your week. These are estimates, and the trial counts them.
+
+## 6. The trial
+
+### First: the newest talk
+
+The talk about FACTS and the arcs since 31 December is a good case. It has run over three parts, with compactions between them, and your feedback is in it.
+
+1. **The process writes the walkthrough of 25 December,** and is not shown any account of it. We hold the result against the one that you accepted. So we see whether a writer without tools is good enough, before it writes anything new.
+2. **The episode on FACTS and the arcs is written three times,** after each of the three parts, as if the process had run. Then it is written once more, in one go from everything. If the third version lacks something that the single one has, then writing again and again loses things.
+3. **We look for your feedback in it:** the style that you refused, the order of the reports, the doubt about what facts are worth, the page that you called a hodge podge, the weight of the whole record, an arc that is no report, the way down, the fields, the names as IDs. Each has to be there, with what it changed.
+4. **The arc on FACTS gets the episode,** in the state before the morning of 2 January. A clone then added the short start and the weight of all files by hand. The process has to find these two places by itself, and leave the other sections as they are.
+
+You hear the episode and see the changed sections of the arc. What you find goes into the briefs. After that the process is switched on.
+
+### Then: FACTS once more, and the boot beside it
+
+FACTS, because there is a first arc and a report to compare with. The boot, because you missed it there, and because one arc alone cannot show whether two fit together.
 
 1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
-2. **Both arcs together.** A fresh session gets them and your question of this morning: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
-3. **An episode that was held back** is added at the end. Does it find its place by the script?
-4. **Then the coordinator loads both,** and you talk with it.
+2. **Both arcs together.** A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
+3. **Then the coordinator loads both,** and you talk with it.
 
-I estimate 1.1 million tokens, a little over a quarter of a percent of your week: 0.1 for the new names of the fields, 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.
+### The cost of both
+
+Some 1.9 million tokens, or half a percent of your week:
+
+- 0.1 for the new names of the fields
+- 0.4 to build the steps of section 5
+- 0.4 for the trial on the newest talk
+- 0.4 for the two arcs with their check
+- 0.25 for the commands
+- 0.35 for the tests of the two arcs
 
 After that come the arcs on the rest of the record.
 
-## 6. What is open
+## 7. What is open
 
-- **New episodes.** None has been written since 31 December, so nothing flows up into the arcs yet. By the way of that day it would take over one percent of your week, each week. The trial can do without them, and the workbench can't.
+- **The days since 31 December.** No episode stands for them yet. The trial writes those on FACTS and the arcs. The others follow when the process is switched on.
 - **Arcs on Fortress itself,** such as numerals or dispatch. The form fits them. But most days of plain work on Fortress have no episodes, and an arc can't be made from what is not there.
 - **The names of the episodes.** They stay as they are from now on. For the 119 that went, the lists of 1 January say what became of each, and a script can fill in `replaces`.
