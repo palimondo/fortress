@@ -27,6 +27,12 @@ And `references/delegating.md`. Each fact, decision and held point is read whole
 
 ## 1. Where the talk stands, and the first thing to do
 
+**Done since this note was written (04:55 UTC); what stands below in this section is the history of it.**
+- Both analyses were made, and he got the answers at about 04:30 UTC. He said "Yes" to the page and to the correction of the push. The page is made anew as he asked, 42 changes, at the same link. The push: a rung with a step against his word waits alone on its branch, the rest lands, and what is found after the merge is repaired by the next commit (`3e68745b19`).
+- The 17 restored rules, at his "just do it", which confirms nothing below that text: three kept, four in principles, ten out (`1b1fdec804`). Not carried out, since it stood below: the two sentences of section 52 and a review point for each of the ten.
+- The sign is written once: the skill and the hook say so (`9b62e73b85`).
+- **He went to sleep at about 04:35 UTC, and set the next step right:** the synthesis of the two FACTS reports, which he ordered with his go on 1 January (`c86b0554-8fc5`), and not step 4 (PLAN, "The way to the next batch"). **It runs since 04:45 UTC:** an Opus writer, brief `process-engineering/workbench/arcs/facts/reports/synthesis-brief.md`, some 0.3M tokens. Then a fresh reader hears it, and it goes third on https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke (`reports.py facts`, where END goes and the third report comes in). Then the proposal for step 4 is made anew from it, with his word of 31 December, "the final skill rewrite before next climb batch" (`fa828525-8142`), as a question.
+
 **He said at 04:14 UTC (`b983bfb2-408e`), on the new page of skill changes:** "What is that new form? The point of freezing old, having special page to did [show what] the principled rewrite and a new review page is to have on the be the same review format as in the old frozen one, with just the delta/diff of changes after the rewrite. It should have been small. I don't understand the questions you've put out there. Seems like you took own initiative and it is not really helpful. Probably wasted quite a few tokens along the way. And it's not what I asked for."
 
 So there are three pages, each with one purpose:
