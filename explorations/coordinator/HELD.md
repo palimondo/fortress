@@ -4,6 +4,11 @@
 
 ## Held in chat (2027-01-01)
 
+- **01-02, 01:05 UTC, his question "What else was lost in the writing?", and what is still gone.** The list, each case looked up in git and in today's texts: `process-engineering/workbench/arcs/rewritten-texts/evidence/what-was-lost.md`. 35 rules beyond the three about FACTS, 20 of them his orders; 28 stand again, seven do not. What is open:
+  - **His order on style has been gone since 25 December:** "Use no metaphor, no flourish, no closing line that sums up, and no coda after a semicolon", with "active voice, one word for one thing" (his words of 15 September, `aa2a31f3-639b` and `cef71c57-bcd3`). For the skill writer, `SKILL.md`, "Talking to the curator", once he has heard of it. On 1 January he met the same style in the reports on FACTS.
+  - **65 rules that the writers of that night left out on purpose** stand on the two pages old against new, and the chat never told him that there are such. Whether he wants them held against his orders is his to say.
+  - Five small rules of ours, and the reading list in the batch's plan, which the proposal for step 4 brings back (the list, A2 to A7).
+  - The story on the revival page at a phase's close, ordered on 23 November and 15 December, stands in no text (E).
 - **08:06 UTC (`a290bfa7-fd1f`) His reading of the page with the arcs, and his question how it came about.** The page: https://claude.ai/artifact/GG6AnpMPUtyZMkrFuwsNzX. He did not send the comments to Claude, so they get no reply there.
   - 07:52, at the arc on FACTS, "How it came about" (thread `42cc081f`): "This section and every before it, including the glossary, is incoherent hodge podge thrown together without any unifying thought. Writing: 2/5. Narrative: 1/5."
   - 07:54, at its last section, "What the sources do not say" (`dc7e4c8e`): "Previous sections listened to in sped up way, I couldn’t follow. I might have to read it slowly. Maybe it’s not utter garbage as previous sections?"
