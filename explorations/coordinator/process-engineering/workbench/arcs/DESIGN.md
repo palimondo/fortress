@@ -116,7 +116,7 @@ An ID does two things. It names one thing and nothing else, and it should say to
 
 So one sees from the sign whether a name or a number follows. It changes nothing that stands: the points have the dot already, and no file yet writes a section together with its arc. Only the lens on the batches writes `31/K` today.
 
-**In a text made from an arc** the sources stay as you liked them in the report on FACTS: short names in brackets that one can read. Two things are added. A section has the # in front, and the episode is named too: `[#a-cut-without-a-yes, 11-24-facts-grew-back, 41d5414f-5012]`. So one sees at a glance what is a section, what an episode and what a message. The arc itself is named once, at the head of the text.
+**In a text made from an arc** the sources stay as you liked them in the report on FACTS: short names in brackets that one can read. Two things are added. A section has the # in front, and the episode is named too. Such a source reads `#a-cut-without-a-yes`, `11-24-facts-grew-back`, `41d5414f-5012`. So one sees at a glance what is a section, what an episode and what a message. The arc itself is named once, at the head of the text.
 
 These rules hold for all of them:
 
