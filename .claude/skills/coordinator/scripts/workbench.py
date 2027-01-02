@@ -21,7 +21,7 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              that these added to the context (measured for each answer, shared out by
                                              length), and the time that the calls took
   workbench.py --week                        how much of the subscription's week is used now, the pace of the last hour by what
-                                             spent it, and when it runs out: the last two lines are enough. --hours 3: the
+                                             spent it, and when it runs out: the last three lines are enough. --hours 3: the
                                              pace over more; --fit: how well it meets the curator's usage pages; --meter COST
                                              [COST]: keep the cost_usd that get_session gives for this session, and for the
                                              probe session, and compare. week.py says what it counts and what it cannot see
@@ -30,6 +30,10 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              of the workbench, what runs without being asked for, with a line for each day.
                                              --grep WORDS: the single jobs with these words in their names, which is where an
                                              estimate for a like job comes from
+  workbench.py --transcripts 2027-01-01      each transcript that was at work since then, or from one time to another: its first and its
+                                             last record, by the dates inside, so that it holds after a restore from git too; what
+                                             it took in that time, and the sum. --grep WORDS: those with these words in their name
+                                             or path. Without a time: the timeline of all, by their dates alone, in seconds
   workbench.py --hand 16e74bff --grep POSITIONS          which files' texts had come into that context by then: read, loaded,
                                              given, or by a search. Of a program that opened files by
                                              itself, what it was run for
@@ -942,7 +946,7 @@ TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'sess
              take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(), trail={'grep', 'all', 'base', 'count'},
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
              origin={'all', 'base'}, agent={'all', 'base'}, touched={'all', 'base'}, up={'all', 'base'}, down={'all', 'base'},
-             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter', 'grep'})
+             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter', 'grep'}, transcripts={'grep'})
 
 
 def main():
@@ -979,7 +983,7 @@ def main():
         p.error('--sum --by tool, model, context, day or worker')
     os.nice(10)
     here = o.base or os.path.join(BACKUP, 'workbench')
-    if command and not o.what and command not in ('parts', 'stale', 'week'):
+    if command and not o.what and command not in ('parts', 'stale', 'week', 'transcripts'):
         p.error('--%s needs a TIME, an ID or a FILE' % command.replace('_', '-'))
     if command in ('origin', 'agent', 'touched', 'up', 'down'):
         import trace_flow
@@ -988,6 +992,10 @@ def main():
     elif o.week:
         a = [span(x) for x in o.what]
         week.main(sys.modules[__name__], o.hours or 1, o.fit, o.meter or (), (a[0][0], min(a[-1][1], span('now')[0])) if a else (), o.grep)
+    elif o.transcripts:
+        a = [span(x) for x in o.what]
+        week.fetched()
+        week.timeline(sys.modules[__name__], *((a[0][0], a[-1][1] if a[1:] else span('now')[1]) if a else ()), words=o.grep)
     elif o.write:
         grow.write(o.what[0])
     elif o.dates:

@@ -8,7 +8,7 @@ It reads the workbench's lenses "runs" (which run was a landing) and "workers" (
 the split into model and command time the transcripts under ~/.claude/projects. Dollars are list prices, by week.py's table; points
 of the week come from its fit to the curator's usage pages, for a week without the doubled limits. "Written" is input and cache
 writes, as spend.py counts; output stands apart. A headless writer is found by its folder (fortress-landing-N) or, in the main tree,
-by its start while a driver of the landing ran. A driver and its writers share the clock, so only the driver's minutes count.
+by its start while a driver of the landing ran. It runs with week.py as of commit a9229bdd0b: since 2 January 2027 that file counts otherwise. A driver and its writers share the clock, so only the driver's minutes count.
 """
 import collections, datetime, glob, json, os, re, statistics, sys
 

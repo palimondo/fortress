@@ -235,4 +235,4 @@ The items say how the skill reads now, and why. They don't say what came in and 
 @ skill-rewrite | The method
 @ analysis | Measuring
 @ analysis | Asking what is owed
-**No new rule.** On 31 December the coordinator struck what the skill said twice. The command `boots.py` is new: it shows what each start of the coordinator cost, as you asked on 2 January. New too, by your word of the same day: one command says what the week went to, with the upkeep of the workbench by itself, and an estimate comes from a like job.
+**No new rule.** On 31 December the coordinator struck what the skill said twice. The command `boots.py` is new: it shows what each start of the coordinator cost, as you asked on 2 January. New too, by your word of the same day: one command says what the week went to, with the upkeep of the workbench by itself, and an estimate comes from a like job. The count holds in weeks with the doubled limit and without it. Another command shows which transcripts were at work in a time, by the dates inside them.

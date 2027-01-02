@@ -28,6 +28,7 @@ import lenses  # noqa: E402
 import screens  # noqa: E402
 import touched  # noqa: E402
 import trail  # noqa: E402
+import transcripts  # noqa: E402
 import week  # noqa: E402
 import workbench as w  # noqa: E402
 from rows import rows_of  # noqa: E402
@@ -343,6 +344,7 @@ def main():
 
         naming()
         pasted()
+        dated(root)
         store('%s/named/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), [said(1, at(0), 'Go.'), answer(2, at(0, 5), [text('Going.')], 'm1'), queue(at(1), 'enqueue', 'Is\n row 307 it?'), queue(at(2), 'enqueue', 'P-58 stands.'),
                                                                                said(50, at(2, 30), 'Is\n row 307 it?\nP-58 stands.'), answer(51, at(3), [text('R-307 is fixed.')], 'm2')])
         quiet(grow.write, root + '/named')
@@ -557,23 +559,70 @@ def pasted():
         ('told in words', 'Our quota is 74%. So', [dict(at=[4, 16], screen='words', all=74)]),
         ('a quote, a plan, Fable, the context', '> Quota at 99% now\nI want to go to 99%. Fable quota is at 5%. Context still at 90%.', [])):
         check('screens: ' + name, screens.read(text), wanted)
-    # a week in which a percent costs 30 dollars, cached reads count 0.3 of their price, and the limits are doubled
-    made = [week.Point('2026-12-26T%02d:00:00.000Z' % n, round((9 * n + .3 * 14 * n + 5 * n) / 30 / 2 * 4), None, 2, str(n), 36. * n, 56. * n, 20. * n, 0.) for n in range(3, 20, 2)]
-    good, slack = week.fits(week.lately(made))
-    best, low, high = week.told(good, (36. * 40, 56. * 40, 20. * 40), 2)
-    check('week: the fit meets its pages, and says what comes later', (slack, abs(best - 48.5) < 1, low <= 48.5 <= high), (.5, True, True))
-    check('week: it begins on Friday, or at a page that shows less', [week.iso(week.week_of(made + [made[-1]._replace(at=x, percent=n, message=x)], x))[:16] for x, n in (
-        ('2026-12-27T00:00:00.000Z', 50), ('2026-12-27T00:00:00.000Z', 0), ('2027-01-02T00:00:00.000Z', 3))], ['2026-12-25T10:00', '2026-12-27T00:00', '2027-01-01T10:00'])
-    wrote = lambda hour: week.price('claude-opus-5-6', 0, 1000000, 0, 0, hour)
-    both = [wrote(True)[0], wrote(False)[0]]
-    week.LISTED = True
-    both.append(wrote(True)[0])
-    week.LISTED = False
-    check('week: the limit counts every cache write alike, and the meter by list price', (both, wrote(True)[3:]), ([5., 5., 8.], [1000000, 0, 0]))
-    found = week.kept()
-    check('week: the pages of one week foretell the next within two points', max(abs(week.told(week.fits([x for x in found if '2026-12-22T12' < x.at < '2026-12-25T10'])[0], p[5:8], p.offer)[0] - p.percent) for p in found if '2026-12-25T13' < p.at < '2027-01-01T10') < 2, True)
+    # a percent costs 30 dollars, and Opus's cached reads count 0.3 of their price: a week before the offer, one in it, and the one in which it ends
+    def made(day, last, times, step=2):
+        return [week.Point('%sT%02d:00:00.000Z' % (day, n), round((36 * n + .3 * 56 * n + 20 * n) / 30 / times), None, times, '%s %d' % (day, n), 36. * n / times, 56. * n / times, 20. * n / times, 0.) for n in range(12, last, step)]
+    before, during = made('2026-12-19', 24, 1, 1), made('2026-12-26', 24, 2, 1)
+    good, slack = week.fits(week.lately(before + during))
+    best, low, high = week.told(good, (36. * 40, 56. * 40, 20. * 40))
+    check('week: the pages of both kinds of week are met by one set of weights', ([(x[1], x[2] <= .6) for x in week.kinds(week.lately(before + during))], slack <= .6, abs(best - 97) < 2, low <= 97 <= high), ([(12, True), (12, True)], True, True, True))
+    opus = lambda ts, **k: transcripts.Answer(ts, 'claude-opus-5-6', *[k.get(x, 0) for x in ('input', 'written', 'hour', 'cached', 'output')])
+    check('week: an answer counts half while the offer runs, and whole from its last moment on', [week.weighed(opus(ts, written=1000000))[0] for ts in ('2026-12-21T18:59:59.999Z', '2026-12-21T19:00:00.000Z', '2027-01-03T23:59:59.999Z', '2027-01-04T00:00:00.000Z')], [5., 2.5, 2.5, 5.])
+    x = opus('2027-01-05T00:00:00.000Z', written=1000000, hour=1000000)
+    check('week: the limit counts every cache write alike, and the meter by list price', (week.weighed(x), week.listed(x)), ((5., 0., 0., 1000000, 0, 0), 8.))
+    now, after = week.seconds('2027-01-03T12:00:00.000Z'), before[-1]._replace(at='2027-01-05T12:00:00.000Z', offer=1)
+    check('week: what it says of the offer before its end, without a page from after it, with one, and with one that shows another offer', [
+        (week.offers(f, n) or '')[:16] for f, n in ((during, now), (during, now + 2 * 86400), (during + [after], now + 3 * 86400), (during + [after._replace(offer=3)], now + 3 * 86400))], ['The offer (2x) e', 'The offer (2x) e', '', 'ATTENTION: the p'])
+    check('week: after the end of the offer the same work takes twice as much', [round(x, 1) if x < 1000 else week.clock(x) for x in week.reached(40, 1, now, now + 48 * 3600)], ['05 Jan 00:00', 124.])
+    check('week: it begins on Friday, or at a page that shows less', [week.iso(week.week_of(during + [during[-1]._replace(at=x, percent=n, message=x)], x))[:16] for x, n in (
+        ('2026-12-27T00:00:00.000Z', 70), ('2026-12-27T00:00:00.000Z', 0), ('2027-01-02T00:00:00.000Z', 3))], ['2026-12-25T10:00', '2026-12-27T00:00', '2027-01-01T10:00'])
+    found = [p for p in week.kept() if p.percent]
+    check('week: his pages from both sides of the offer\'s beginning are met within a point', [(x[1] >= 13, x[2] < 1) for x in week.kinds(week.lately([p for p in week.kept() if p.at < '2027-01-03']))], [(True, True)] * 2)
+    good = week.fits(tuple(p for p in found if '2026-12-22T11' < p.at < '2027-01-03'))[0]
+    check('week: the pages of the offer alone foretell those of the weeks before it within two points', max(abs(week.told(good, p[5:8])[0] - p.percent) for p in found if '2026-12-11T10' < p.at < '2026-12-22T11') < 2, True)
     check('week: what a session was for', [week.session(*x) for x in (('-tmp-upkeep-inventory-ab12x', ()), ('-home-user-fortress-transcripts-blinded--backup-new-talk-runs-2027-gain-empty', ()), ('-tmp-claude-0-s-9-scratchpad-batches-mend-empty', ()), ('-home-user-fortress', ()))],
           ['upkeep: inventory', 'upkeep: annotations', 'session: batches-mend', 'session: others'])
+
+
+def dated(root):
+    """The transcripts by the dates inside them, each answer once, also after a restore that gives every file the date of its day."""
+    def put(path, records, when):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'a') as f:
+            f.writelines(x if isinstance(x, str) else json.dumps(x) + '\n' for x in records)
+        os.utime(path, (when, when))
+    def one(n, minute, name=None, out=7):
+        return dict(type='assistant', uuid=uid(n), timestamp='2021-01-02T10:%02d:00.000Z' % minute, message=dict(id=name or 'msg_%d' % n, model='claude-opus-5-6', content=[], usage=dict(input_tokens=1, cache_creation_input_tokens=100, cache_read_input_tokens=1000, output_tokens=out)))
+    live, backup, probes = (root + x for x in ('/dated/live', '/dated/backup', '/dated/probes'))
+    at = lambda minute: week.seconds('2021-01-02T10:%02d:00.000Z' % minute)
+    main = live + '/-home-user-fortress/' + uid(1)
+    put(main + '.jsonl', [dict(type='mode', mode='auto'), one(1, 1, out=2), one(1, 1), one(2, 5)], at(5))
+    put(main + '/subagents/agent-a1.jsonl', [one(2, 5), one(3, 6)], at(6))                                  # a clone opens with the answer that launched it
+    put(main + '/subagents/agent-a1.meta.json', [dict(agentType='fork', isFork=True)], at(6))
+    put(main + '/subagents/workflows/wf_1/agent-a2.jsonl', [one(4, 8)], at(8))
+    put(live + '/-tmp-other/%s.jsonl' % uid(2), [one(5, 9), dict(type='mode', mode='auto')], at(9))         # claude -p, in a folder of its own; its last record has no time
+    put(live + '/-tmp-other/%s.jsonl' % uid(3), [one(5, 9), one(6, 20)], at(20))                            # the same, resumed under another name
+    put(backup + '/-tmp-lost/%s.jsonl' % uid(4), [one(7, 3)], at(3))
+    put(backup + '/-tmp-other/%s.jsonl' % uid(2), [one(5, 9)], at(9))
+    put(probes + '/-home-user-fortress/%s.jsonl' % uid(5), [one(8, 10)], at(10))
+    index = lambda: transcripts.Index(':memory:', (live, backup, probes))
+    span = '2021-01-02T10:05:00.000Z', '2021-01-02T10:15:00.000Z'
+    shown = lambda i: ([(t.first[14:16], t.last[14:16], t.where, t.name[:8]) for t in i.timeline()], sorted((x.ts[14:16], t.where, t.name[:8], x.output) for t, x in i.answers(*span, lambda t: 2 if t.name == 'a1' else 1)))
+    i = index()
+    kept = shown(i)
+    check('transcripts: the timeline of every kind, by the first record', kept[0], [('01', '05', 'here', uid(1)[:8]), ('03', '03', 'backup', uid(4)[:8]), ('05', '06', 'here', 'a1'), ('08', '08', 'here', 'a2'),
+                                                                                  ('09', '09', 'here', uid(2)[:8]), ('09', '20', 'here', uid(3)[:8]), ('10', '10', 'probe', uid(5)[:8])])
+    check('transcripts: each answer of a span once, with its last number, at the one who gave it', kept[1], [('05', 'here', uid(1)[:8], 7), ('06', 'here', 'a1', 7), ('08', 'here', 'a2', 7), ('09', 'here', uid(2)[:8], 7), ('10', 'probe', uid(5)[:8], 7)])
+    half = json.dumps(one(9, 11)) + '\n'
+    put(main + '.jsonl', [half[:90]], at(11))
+    i.answers(*span)
+    put(main + '.jsonl', [half[90:]], at(11))
+    check('transcripts: what is new in a file is read, also a line that was half there', [x.ts[14:16] for t, x in i.answers(*span) if t.name == uid(1)], ['05', '11'])
+    kept = shown(i)
+    for folder, _, files in os.walk(root + '/dated'):
+        for name in files:
+            os.utime(folder + '/' + name)
+    check('transcripts: after a restore, when every file has the date of its day, the same', (shown(i) == kept, shown(index()) == kept), (True, True))
 
 
 def asked(base, name):
@@ -694,10 +743,10 @@ QUERIES = (        # as somebody would ask a transcript; run as they stand on th
 def real(base):
     """The numbers of earlier studies, made again, and the filter against the raw transcripts beside BASE."""
     for line in w.__doc__.split('\n'):
-        m = re.match(r'  workbench\.py(.*?)(?: {4,}.*)?$', line)
+        m = re.match(r'  workbench\.py(.*?)(?: {2,}.*)?$', line)
         words = shlex.split(m.group(1).replace(' [PART...]', '').replace('[', '').replace(']', '')) if m else None
         if m and not {'--check', '--put', '--write'} & set(words):
-            more = [] if {'--raw', '--brief', '--inside', '--file-at', '--week'} & set(words) else ['--base', base]
+            more = [] if {'--raw', '--brief', '--inside', '--file-at', '--week', '--transcripts'} & set(words) else ['--base', base]
             got = subprocess.run([sys.executable, HERE + '/workbench.py'] + words + more, capture_output=True, text=True)
             check('the example "workbench.py%s"' % m.group(1), (got.returncode, bool(got.stdout), 'Traceback' in got.stderr), (0, True, False))
     span = [r for r in w.between(w.load('2026-10-28T05:56', '2026-11-16T13:36', base=base), '2026-10-28T05:56', '2026-11-16T13:36') if r['kind'] == 'curator' and r['via'] != 'page']

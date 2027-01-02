@@ -117,7 +117,7 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
     {"id": "8422ddb3-df3d", "at": [22, 117], "screen": "usage", "offer": 2, "offer_until": "Jan 4", "reset": "at 11:00", "all": 81, "fable": 7}
 
 - A screen has a fixed form, so a script reads it and no reader. 116 weekly screens, 82 of the context, 4 of credits, and 15 times a percent of the weekly limit told in a sentence, up to 25 December. Of the messages with a weekly screen it cannot read two, `fb19ba5e-6d13` and `cce96178-5c6e`: there the numbers of both limits stand together after both headings.
-- `workbench.py --week` rests on it. `week.py` sets each weekly screen beside what all sessions had spent until then, fits what a percent is, and says how much is used now. `week-points.tsv` holds these sums since September.
+- `workbench.py --week` rests on it. `week.py` sets each weekly screen beside what all sessions had spent until then, fits what a percent is, and says how much is used now. `week-points.tsv` holds these sums since September. `transcripts.py` gives it the answers, each once, from all raw transcripts by the dates inside them.
 
 **Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
 
