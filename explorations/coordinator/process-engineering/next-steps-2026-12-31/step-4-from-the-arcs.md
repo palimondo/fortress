@@ -1,3 +1,4 @@
+<!-- Replaced on 2 January 2027 by step-4-again.md beside it, which says what of this is out and why. -->
 <!-- Step 4 of PLAN's "The way to the next batch", as a proposal for the curator on the morning of 1 January 2027: what the skills, the role files and the batch's script need before the next batch, by the three arcs on FACTS, on what reaches a worker, and on orders when their texts are written anew. First the message that can go to the curator; under it, for each thing, what is tried now, on which step or point of an arc it rests and what speaks against it, whether it failed before, what can go for it, what will show that it worked, its cost and who does it. Nothing of it is begun but one piece: the reading list of each change stands in the batch record again, by his word of 2 January (`418429058f`), and left the message. -->
 
 # Step 4: what the next batch needs from the arcs
