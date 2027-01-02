@@ -139,25 +139,26 @@ On 2 January the coordinator looked through the fields of all lenses, the episod
 - **`id`** stands in a lens, and is the message that the line is about. That is so already. An episode, an arc and a section have their ID as the name of the file or of the section, so it is not written a second time.
 - **`title`** is the one line that says what something is about. Today it is called `episode` in an episode, `arc` in an arc and `what` in a section of an arc. Below `known`, at the end of an arc, `what` is not the title but the text.
 - **What the transcript has keeps the transcript's name.** You asked for that on 24 December: no "same information under different fields". The conversation and the lenses follow it: `timestamp` is the time of a message on every level, and `model`, `effort` and `usage` are called so too. [4205b4fa-469c, comment b7ff2f6d-ae3a]
-- **`start` and `end`** say over which days an episode, an arc or a section goes. That is no `timestamp`, which is one moment of one record, and the transcript has no field for a span of time. But the lens on the workers has one, and calls it `start` and `end`. Today the episodes and the arcs say it in one field `when`, as "2026-12-05 to 2026-12-07".
-- **A source has the name of the level to which it leads:** `points`, `episodes`, `arcs`, `commits`, `workers`, `docs`. Today the points stand in a field `from`. In the lens of the phases `from` is the point with which a phase begins. The field `arcs` is new. It names the sections of other arcs on which this one pushed, or which pushed on it.
+- **`from` and `to`** are the first and the last point of an episode or of a section, by their IDs. The lens on the phases has its ranges in this form already. The time is not written again, since each message has its `timestamp`, and the commands print the days beside the title. Today the episodes and the arcs have a field `when`, such as "2026-12-05 to 2026-12-07", which a script has to take apart. An arc needs no range of its own: it goes from its first section to its last. [comment 28765168-ef23]
+- **`answers`** is the earlier point to which a point goes back. The annotations call that `to` today, so the word would stand for two things.
+- **A source has the name of the level to which it leads:** `points`, `episodes`, `arcs`, `commits`, `workers`, `docs`. Today the points stand in a field `from` in the episodes and the arcs. The field `arcs` is new. It names the sections of other arcs on which this one pushed, or which pushed on it.
 - **`replaces`** names what something takes the place of. The annotations already use the word so, for a point that replaces an earlier one.
 - **`made`, `model`, `effort`, `by` and `on`** say when something was made, by which model at which effort, by which brief or program, and from which state of the levels below. Today `by` holds the model and the brief together, in words. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.
 - **`chain`** is for the points in the conversation that belong to one matter. The annotations call that `episode` today, so the word stands for two different levels.
 
 In a list of IDs a space stands between two of them, because the comma joins the numbers of one whole. Today some fields use one and some the other.
 
-What a lens found keeps its own names, such as `act` and `to` in the annotations. There the things differ, and one name for all would say less.
+What a lens found keeps its own names, such as `act` in the annotations. There the things differ, and one name for all would say less.
 
-**The change comes before the trial,** so that the new arcs are written in the new form. A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before. The commands that read them change in the same step, and so does the program that marks new conversation.
+**The change comes before the trial,** so that the new arcs are written in the new form. A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before. For the ranges the script takes the first and the last point of an episode within its days. That was tried on 2 January: it works for 215 of the 221 episodes, and for the other six somebody looks up the point. The commands that read the fields change in the same step, and so does the program that marks new conversation.
 
 ### The fields
 
 **The frame is fixed.** A script needs it.
 
-- **For an episode and for an arc:** `title`, `start`, `end`, `made`, `model`, `effort`, `by`, `on`, and the sources.
+- **For an episode and for an arc:** `title`, `made`, `model`, `effort`, `by`, `on`, and the sources. An episode has `from` and `to` as well.
 - **For an arc:** also its sections, and what we know now.
-- **For a section of an arc:** its name, which is its ID, `title`, `start`, `end`, `held`, which says whether it lasted, and its sources: `episodes`, `points`, `arcs`, and commits or reports where there are some.
+- **For a section of an arc:** its name, which is its ID, `title`, `from`, `to`, `held`, which says whether it lasted, and its sources: `episodes`, `points`, `arcs`, and commits or reports where there are some.
 
 **An arc is divided by topic, as the first ones were.** An episode tells one matter of a few days, so it needs no sections. An arc goes through months, so it has two parts. Each section in them has a name that says what it is about.
 
@@ -183,8 +184,8 @@ title: >-
   The boot reads FACTS by its first
   sentences, after a wrong cut was
   taken back
-start: 2026-12-05
-end: 2026-12-07
+from: 15c192df-793c.1
+to: c45bbd39-da84.1
 matter: >-
   The curator asked whether FACTS was
   not being loaded by its openings.
@@ -223,15 +224,13 @@ title: >-
   FACTS, what we have found out about
   Fortress, and how it reaches whoever
   needs it
-start: 2026-08-24
-end: 2026-12-31
 sections:
   first-sentences-as-an-index:
     title: >-
       The first sentences of FACTS as
       an index
-    start: 2026-11-30
-    end: 2026-12-07
+    from: 8e64d697-606f.1
+    to: c45bbd39-da84.1
     matter: >-
       FACTS took some 170K tokens when
       it was read whole. To shorten it
