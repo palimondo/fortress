@@ -1,6 +1,6 @@
 # The workbench
 
-The workbench is one ground for every study of how the revival works. A memory of the project, compressed in levels, is to grow on it one day. Its papers lie in `explorations/coordinator/process-engineering/workbench/`: `README.md`, how a study starts; `STUDIES.md`, the earlier studies; `REQUIREMENTS.md`, what the workbench is for; `DESIGN.md`, how it is built; `phases/PHASES.md`, what each lens holds, how sound it is and how far it reaches.
+The workbench is one ground for every study of how the revival works, and the project's memory grows on it, level by level. Its papers lie in `explorations/coordinator/process-engineering/workbench/`: `README.md`, how a study starts; `STUDIES.md`, the earlier studies; `REQUIREMENTS.md`, what the workbench is for; `DESIGN.md`, how it is built; `phases/PHASES.md`, what each lens holds, how sound it is and how far it reaches.
 
 **raw transcript**
 : File `GUID.jsonl` that Claude Code writes for a session. Nobody changes it. A worker has one of its own.
@@ -33,7 +33,7 @@ Kept, by readers:
 
 - `phases`: which aims and troubles followed each other, and what set each one off? `map.py --rounds`
 - `way`: what makes the curator question or object, what did he see, and what came of it? `map.py --moves`
-- `mistakes`: what did you get wrong? `agreements`: what became of the things that the two of you agreed? `map.py ID` shows both for an episode. Nothing lists them over all months yet.
+- `mistakes`: what did you get wrong? `agreements`: what became of the things that the two of you agreed? `map.py ID` shows both for a chain of messages. Nothing lists them over all months yet.
 - `pleased`: what did he say was good? `python3 explorations/coordinator/process-engineering/workbench/phases/pleased.py way FROM TO`
 - `annotations`: what does each point of a message do, what does it go back to, and what is it about? `glosses`: what does it say, in one sentence? `marks.py`
 
@@ -47,6 +47,11 @@ Kept, by script:
 Kept, by readers and a script, in the repository and not beside the conversation, so that every worker has it in its own tree:
 
 - `batches`: what did we change in Fortress, where in the code and why, and what came back to it later? `batches.py`, explained in `explorations/coordinator/process-engineering/workbench/batches/README.md`. It is tied to commits and rungs, and not to the talk.
+
+Made by readers from the lenses. They lie in `explorations/coordinator/process-engineering/workbench/`, beside `batches`. Each level is made from the ones below it: raw transcript, conversation, lenses, episodes, arcs. Each account names the pieces that it was made from, so it leads down to the messages.
+
+- `episodes`, in `accounts/episodes/`: what set off one trouble or piece of work of some days, how did it go, how was it done, and what came of it? `episode.py --list` prints them. For what came after the last one, ask the annotations.
+- `arcs`, in `arcs/SUBJECT/arc.yaml`: what was tried on one subject through all the months, what held, and why? `arc.py` lists them.
 
 On trial:
 
@@ -62,7 +67,7 @@ A line `!/NAME/` in the data's `workbench/.gitignore` makes a lens permanent.
 
 ## The machinery
 
-It is explained beside it. Read there before you run, change or mend a program: `.claude/skills/coordinator/scripts/annotate/README.md` for the marks, `DESIGN.md` for the rest. How a lens is added: `DESIGN.md`, section 4. What is not built, the levels of a memory among it: section 8.
+It is explained beside it. Read there before you run, change or mend a program: `.claude/skills/coordinator/scripts/annotate/README.md` for the marks, `DESIGN.md` for the rest. How a lens is added: `DESIGN.md`, section 4. For the levels above the lenses, read `arcs/DESIGN.md` there and not section 8.
 
 - The scripts lie in `.claude/skills/coordinator/scripts/`: `conversation.py`, `lenses.py`, `workbench.py`, which answers (`references/analysis.md`), and `grow.py`, which appends what is new to the data after each turn.
 - The data lie in `/home/user/fortress-transcripts-blinded`, a worktree of the branch `transcripts-blinded`, never on `main`: `projects/` with the raw transcripts, `workbench/` with `conversation/` and a folder for each lens. Nobody edits these files by hand. The branch is public, and in spite of its name the transcripts are whole.
