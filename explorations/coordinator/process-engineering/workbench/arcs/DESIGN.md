@@ -325,7 +325,7 @@ This works because the process of section 5 gives a writer all its material in o
 
 ### What stands already
 
-The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields and the look sideways. The three wrong sentences of the arc on FACTS are mended. For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of "Is every sentence grounded?".
+The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields and the look sideways. The three wrong sentences of the arc on FACTS are mended by hand, and the trial has the process do it again. For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of "Is every sentence grounded?".
 
 ## 5. How new talk becomes episodes and arcs by itself
 
@@ -457,20 +457,19 @@ The talk about FACTS and the arcs since 31 December is a good case. It has run o
 1. **The process writes the walkthrough of 25 December,** and is not shown any account of it. We hold the result against the one that you accepted. So we see whether a writer without tools is good enough, before it writes anything new.
 2. **The episode on FACTS and the arcs is written three times,** after each of the three parts, as if the process had run. Then it is written once more, in one go from everything. If the third version lacks something that the single one has, then writing again and again loses things.
 3. **We look for your feedback in it:** the style that you refused, the order of the reports, the doubt about what facts are worth, the page that you called a hodge podge, the weight of the whole record, an arc that is no report, the way down, the fields, the names as IDs. Each has to be there, with what it changed.
-4. **The arc on FACTS gets the episode,** in the state before the morning of 2 January. A clone then added the short start and the weight of all files by hand. The process has to find these two places by itself, and leave the other sections as they are.
-5. **The small model decides sixty old cases,** without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week. Where it decides otherwise than we did, somebody reads the talk and says who was right.
+4. **The small model decides sixty old cases,** without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week. Where it decides otherwise than we did, somebody reads the talk and says who was right.
+5. **Sonnet and Haiku check the sources,** each at low, medium and high effort, and Opus at low beside them. They get sheets whose faults we know. One is the arc on FACTS as it was first written, with its three wrong sentences and those that its checker found. The others are six episodes, the three that you accepted among them, in which we plant faults: a number changed, another actor, a "not" left out, a pointer taken away or led elsewhere. We count the faults that each reader finds, its false alarms, and what it costs. The cheapest that finds nearly all with few false alarms does the check from then on. The sheets come in the narrow width. For each fault that a reader misses, we look whether the wide one would have shown it.
+6. **The process mends the arc on FACTS, and nobody does it by hand.** The coordinator has corrected its faults by hand. That helps this one arc and shows nothing about the process. So the trial begins with the arc as it stood after its checks on 1 January, with the three wrong sentences and a wrong number in it. [6cd821de48] The reader chosen in step 5 goes through all sections. Where a sentence fails, the writer gets that section again with the passages, and a script puts the new one in. A section that passes stays as it is, to the letter. So the same arc should come out, without the faults. The arc that was mended by hand is only the answer key, and no writer sees it. If a fault is left, or a good section has changed, the process is mended and runs again, and not the arc. Your words: "shouldn't we just rerun the prompts on the sections with these checks we want to trial". [comment b1987b16-df4d]
+7. **This arc gets the episode of step 2.** On the morning of 2 January a clone added the short start and the weight of all files by hand. The process has to find these two places by itself, and leave the other sections as they are.
+8. **Six more writers are reawakened,** if you want it. Two were asked already. With all eight we would know how much the real context adds. It costs 1.5 million tokens, since their cache has run out, and it is not in the sum below.
 
-6. **Sonnet and Haiku check the sources,** each at low, medium and high effort, and Opus at low beside them. They get sheets whose faults we know. One is the arc on FACTS as it was first written, with its three wrong sentences and those that its checker found. The others are six episodes, the three that you accepted among them, in which we plant faults: a number changed, another actor, a "not" left out, a pointer taken away or led elsewhere. We count the faults that each reader finds, its false alarms, and what it costs. The cheapest that finds nearly all with few false alarms does the check from then on. The sheets come in the narrow width. For each fault that a reader misses, we look whether the wide one would have shown it.
-
-7. **Six more writers are reawakened,** if you want it. Two were asked already. With all eight we would know how much the real context adds. It costs 1.5 million tokens, since their cache has run out, and it is not in the sum below.
-
-There is some ground for the sixth already. In the trial of 24 December a cheap reader did well where the question was narrow and it needed only the points. It did badly as the first reader of a whole text that a larger one then corrected. And when episodes were read on 31 December, Haiku missed a passage that Sonnet found at medium and at high effort. So the coordinator expects Sonnet, and the trial decides. [reading-blocks/PILOT.md, accounts/README.md]
+There is some ground for the fifth step already. In the trial of 24 December a cheap reader did well where the question was narrow and it needed only the points. It did badly as the first reader of a whole text that a larger one then corrected. And when episodes were read on 31 December, Haiku missed a passage that Sonnet found at medium and at high effort. So the coordinator expects Sonnet, and the trial decides. [reading-blocks/PILOT.md, accounts/README.md]
 
 You hear the episode and see the changed sections of the arc. What you find goes into the briefs. After that the process is switched on.
 
 ### Then: FACTS once more, and the boot beside it
 
-FACTS, because there is a first arc and a report to compare with. The boot, because you missed it there, and because one arc alone cannot show whether two fit together.
+This arc on FACTS is written from the episodes by the new brief, and its writer gets no earlier arc. FACTS, because there is a first arc and a report to compare with. The boot, because you missed it there, and because one arc alone cannot show whether two fit together.
 
 1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
 2. **Both arcs together.** A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
@@ -480,12 +479,13 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 
 ### The cost of both
 
-Some 2.5 million tokens, or a little over half a percent of your week:
+Some 2.6 million tokens, or a little over half a percent of your week:
 
 - 0.1 for the new names of the fields
 - 0.4 to build the steps of section 5
 - 0.5 for the trial on the newest talk, with the sixty old cases
 - 0.2 for the check of the sources: the script, and the seven readers on the same sheets
+- 0.1 for the mending of the first arc on FACTS by the process
 - 0.4 for the two arcs with their check
 - 0.35 for the commands, those for writing included
 - 0.35 for the tests of the two arcs
