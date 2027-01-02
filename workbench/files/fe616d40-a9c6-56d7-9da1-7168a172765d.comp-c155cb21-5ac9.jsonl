@@ -104,3 +104,10 @@
 {"id": "fdc9e316-9faf", "file": "git log", "how": "searched", "part": "29-29", "words": "--grep=42c"}
 {"id": "25ac2434-e3d7", "file": "explorations/coordinator/PLAN.md", "version": "8f73a50d4bb9", "how": "read", "part": "part"}
 {"id": "25ac2434-e3d7", "file": "explorations/coordinator/tools/reports-unsaved.py", "version": "6834597f27a6", "how": "read", "part": "1-14, filtered"}
+{"id": "321fea9b-fc1b", "file": ".claude/skills/coordinator/references/delegating.md", "version": "37aa48469197", "at": "8ba00e9c91", "how": "read", "part": "part"}
+{"id": "321fea9b-fc1b", "file": ".claude/skills/coordinator/references/delegating.md", "version": "86f87b93a396", "at": "0a60cdf5d1", "how": "read", "part": "part"}
+{"id": "321fea9b-fc1b", "file": ".claude/skills/coordinator/references/delegating.md", "version": "88f1c7504055", "at": "HEAD", "how": "read", "part": "part"}
+{"id": "321fea9b-fc1b", "file": "explorations/coordinator/pages/skills-old-new/coordinator.txt", "version": "6895b31200d1", "how": "searched", "part": "17-17 400-401 406-406", "words": "token spend|update of a document|grow again"}
+{"id": "321fea9b-fc1b", "file": "explorations/coordinator/pages/skills-old-new/coordinator.txt", "version": "6895b31200d1", "how": "searched", "part": "17-17 400-401 406-406", "words": "case 6|token spend|watch.* token|growing update"}
+{"id": "321fea9b-fc1b", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/what-was-lost.md", "version": "a2fb7f71ee30", "how": "searched", "part": "62-62", "words": "case 6|token spend|watch.* token|growing update"}
+{"id": "5eeb56b8-eaed", "file": ".claude/skills/coordinator/references/delegating.md", "version": "86f87b93a396", "at": "0a60cdf5d1", "how": "read", "part": "part"}
