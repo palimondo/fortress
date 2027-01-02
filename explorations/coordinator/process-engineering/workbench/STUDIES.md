@@ -72,7 +72,7 @@ Read from the reports and scripts, 2026-12-24. "Needs" uses these letters:
 | `pe/boot-gap-2026-12-15.md` | Why a boot missed open questions | Promises against their homes at one commit | - | - | C G |
 | `pe/week-review-2026-12-18` | Does the record say what was said | Six windows, 107 findings | Findings without a common form | - | C G M |
 | `re/self-check-readers-2026-12-19.md` | Which reader checks best | Three readers on one window, against 19 checked problems | - | - | C G M |
-| `pe/text-spirals-2026-12-23` | What feeds a wall of text | 634 messages, 1,001 points, 798 tied to the text they answer; 22 scripts | Numbers of its own for each day; three test prompts taken for messages | Whether a text was read | C M |
+| `pe/text-spirals-2026-12-23` | What feeds a wall of text | 634 messages, 1,001 points, 798 tied to the text they answer; 22 scripts. Since 2 January 2027 `annotate/reading_back.py` asks the same of all the talk, from the readers' links: 129 stretches of reading back since 19 August | Numbers of its own for each day; three test prompts taken for messages | Whether a text was read | C M |
 | `pe/conversation-inventory-2026-12-23` | What is open | 663 points, joined to 290 in 45 topics; `inventory.py` | Pointers are minutes; 42 of 86 texts wrongly marked as folded | - | C W G M |
 | `re/copy-practice-2026-12-24.md` | Did copies save context | 46 copies, growth by source; `count.py` | Split by characters, about 10% off | Reasoning; the cause of a turn | T K W M |
 | `re/coordinator-failures-2026-12-24` (branch) | Which mistakes come back | Conversation, facts of a moment, case format | Its own numbering, `C0001` | Documents that a script printed | C T K G M |

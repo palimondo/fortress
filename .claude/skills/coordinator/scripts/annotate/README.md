@@ -151,6 +151,7 @@ Only this is not in the lenses: which points `cut` had looked at, and a claim th
     python3 $A/marks.py --kind standing           all points of a kind: here the standing rules. SCHEME.md has the kinds
     python3 $A/marks.py --kind request,question,suggest --who curator --in 2026-12-24T21:00 now      what the curator asked for since 21:00 UTC
     python3 $A/marks.py --offers                  every offer of the coordinator's, and what became of it
+    python3 $A/reading_back.py 2026-12-14         when the curator read back, the wall of text spiral: each stretch, and how far back he answered, from the readers' links
     python3 $A/marks.py --unanswered              offers and questions that the curator never reacted to
 
 An example of `--became`, shortened:
