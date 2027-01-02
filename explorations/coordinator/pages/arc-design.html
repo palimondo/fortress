@@ -145,7 +145,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <h3>One real way down</h3>
 <p>Question: why does the coordinator read only the first sentence of most facts?</p>
 <ol>
-<li><strong>The arc</strong> <code>facts</code> has a step for that, <code>first-sentences-as-an-index</code>. It says that FACTS had become too long to read, and that shortening it had failed.</li>
+<li><strong>The arc</strong> on FACTS has a step for that, <code>arc:facts.first-sentences-as-an-index</code>. It says that FACTS had become too long to read, and that shortening it had failed.</li>
 <li><strong>The episode</strong> <code>12-05-what-a-boot-reads</code> is named under that step. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.</li>
 <li><strong>The annotated points</strong> are named under that part of the episode. The point <code>2cd376aa-cc0d.1</code> is marked as &quot;takes back&quot;, and leads to the promise that it takes back, <code>cca6f58c-3f8d.3</code>. It answers your point <code>af85e8c2-94c8.1</code>.</li>
 <li><strong>The message</strong> <code>af85e8c2-94c8</code> has your words: &quot;I vaguely recall you arguing against this for the facts subset grounding the positions, before.&quot;</li>
@@ -222,20 +222,21 @@ section.item section.item h3 { font-size: 1.02rem; }
 </section>
 <section class="part item" id="arc-design-4-2">
 <h3>The IDs</h3>
-<p>Each level has IDs, and the ID of a part is the ID of the whole with a dot and the part.</p>
+<p>One sees from an ID to which level it belongs. The ID of a part is the ID of the whole with a dot and the part.</p>
 <ul>
-<li><strong>A message:</strong> <code>af85e8c2-94c8</code>. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.</li>
-<li><strong>A point in a message:</strong> <code>af85e8c2-94c8.1</code>.</li>
-<li><strong>An episode:</strong> <code>12-05-what-a-boot-reads</code>. A field of it: <code>12-05-what-a-boot-reads.course</code>.</li>
-<li><strong>An arc:</strong> <code>facts</code>. A step of it: <code>facts.first-sentences-as-an-index</code>.</li>
+<li><strong>A message</strong> is eight and four digits: <code>af85e8c2-94c8</code>. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.</li>
+<li><strong>A point in a message</strong> has its number behind it: <code>af85e8c2-94c8.1</code>.</li>
+<li><strong>An episode</strong> begins with its date: <code>12-05-what-a-boot-reads</code>. A field of it is <code>12-05-what-a-boot-reads.course</code>.</li>
+<li><strong>An arc</strong> begins with the word arc: <code>arc:facts</code>. A step of it is <code>arc:facts.first-sentences-as-an-index</code>. Until now the name of a step stood alone, and then it looks like a topic or an episode.</li>
 <li><strong>Things beside the conversation</strong> keep the IDs that they have: a fact <code>F-87</code>, a decision <code>P-48</code>, a gap <code>R-307</code>, a commit, a worker.</li>
 </ul>
-<p>Four rules hold for them:</p>
+<p>Five rules hold for them:</p>
 <ul>
 <li><strong>An ID never changes, and is never used again.</strong> The title of an episode or a step can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier &quot;we are free to rewrite the titles and contents freely&quot;.<span class="src" data-t=" [74e154d0-1ec3]"></span></li>
 <li><strong>If two episodes are joined or one is split,</strong> the new file names the old IDs in a field <code>was</code>, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.</li>
 <li><strong>A part points only downwards,</strong> or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.</li>
-<li><strong>A script refuses a file</strong> with an ID that leads nowhere.</li>
+<li><strong>No level is skipped.</strong> A text made from an arc names the step, and where its writer went further down, also the episode and the message. The report on FACTS names steps and messages and no episode, so there you could not see the level between them. Such a source would read: <code>arc:facts.a-cut-without-a-yes</code>, <code>11-24-facts-grew-back</code>, <code>41d5414f-5012.2</code>.</li>
+<li><strong>A script refuses a file</strong> with an ID that leads nowhere, and a source that skips a level.</li>
 </ul>
 </section>
 <section class="part item" id="arc-design-4-3">
@@ -252,7 +253,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <h3>One step as it would stand there</h3>
 <p>Written by hand from its two episodes, as an example:</p>
 <ul>
-<li><strong>ID:</strong> <code>facts.first-sentences-as-an-index</code></li>
+<li><strong>ID:</strong> <code>arc:facts.first-sentences-as-an-index</code></li>
 <li><strong>when:</strong> 30 November to 7 December</li>
 <li><strong>trouble:</strong> FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.</li>
 <li><strong>meant:</strong> The coordinator sees of every fact what it is about, and reads it whole before it acts on it.</li>
@@ -261,7 +262,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><strong>came:</strong> It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.</li>
 <li><strong>refused:</strong> To read only the first sentences of the facts under your decisions. You had that taken back.</li>
 <li><strong>held:</strong> yes</li>
-<li><strong>with:</strong> <code>boot.the-part-before-the-record</code>, since the boot stayed at 260K all the same.</li>
+<li><strong>with:</strong> <code>arc:boot.the-part-before-the-record</code>, since the boot stayed at 260K all the same.</li>
 <li><strong>episodes:</strong> <code>11-30-facts-by-openings</code>, <code>12-05-what-a-boot-reads</code></li>
 <li><strong>from:</strong> <code>15c192df-793c.2</code>, <code>af85e8c2-94c8.1</code></li>
 </ul>

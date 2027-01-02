@@ -28,7 +28,7 @@ Then the loop closes. Somebody uses an arc to decide something or to do a piece 
 
 Question: why does the coordinator read only the first sentence of most facts?
 
-1. **The arc** `facts` has a step for that, `first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
+1. **The arc** on FACTS has a step for that, `arc:facts.first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
 2. **The episode** `12-05-what-a-boot-reads` is named under that step. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.
 3. **The annotated points** are named under that part of the episode. The point `2cd376aa-cc0d.1` is marked as "takes back", and leads to the promise that it takes back, `cca6f58c-3f8d.3`. It answers your point `af85e8c2-94c8.1`.
 4. **The message** `af85e8c2-94c8` has your words: "I vaguely recall you arguing against this for the facts subset grounding the positions, before."
@@ -101,20 +101,21 @@ All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.ya
 
 ### The IDs
 
-Each level has IDs, and the ID of a part is the ID of the whole with a dot and the part.
+One sees from an ID to which level it belongs. The ID of a part is the ID of the whole with a dot and the part.
 
-- **A message:** `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.
-- **A point in a message:** `af85e8c2-94c8.1`.
-- **An episode:** `12-05-what-a-boot-reads`. A field of it: `12-05-what-a-boot-reads.course`.
-- **An arc:** `facts`. A step of it: `facts.first-sentences-as-an-index`.
+- **A message** is eight and four digits: `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.
+- **A point in a message** has its number behind it: `af85e8c2-94c8.1`.
+- **An episode** begins with its date: `12-05-what-a-boot-reads`. A field of it is `12-05-what-a-boot-reads.course`.
+- **An arc** begins with the word arc: `arc:facts`. A step of it is `arc:facts.first-sentences-as-an-index`. Until now the name of a step stood alone, and then it looks like a topic or an episode.
 - **Things beside the conversation** keep the IDs that they have: a fact `F-87`, a decision `P-48`, a gap `R-307`, a commit, a worker.
 
-Four rules hold for them:
+Five rules hold for them:
 
 - **An ID never changes, and is never used again.** The title of an episode or a step can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
 - **If two episodes are joined or one is split,** the new file names the old IDs in a field `was`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
 - **A part points only downwards,** or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.
-- **A script refuses a file** with an ID that leads nowhere.
+- **No level is skipped.** A text made from an arc names the step, and where its writer went further down, also the episode and the message. The report on FACTS names steps and messages and no episode, so there you could not see the level between them. Such a source would read: `arc:facts.a-cut-without-a-yes`, `11-24-facts-grew-back`, `41d5414f-5012.2`.
+- **A script refuses a file** with an ID that leads nowhere, and a source that skips a level.
 
 ### The fields
 
@@ -131,7 +132,7 @@ Four rules hold for them:
 
 Written by hand from its two episodes, as an example:
 
-- **ID:** `facts.first-sentences-as-an-index`
+- **ID:** `arc:facts.first-sentences-as-an-index`
 - **when:** 30 November to 7 December
 - **trouble:** FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.
 - **meant:** The coordinator sees of every fact what it is about, and reads it whole before it acts on it.
@@ -140,7 +141,7 @@ Written by hand from its two episodes, as an example:
 - **came:** It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.
 - **refused:** To read only the first sentences of the facts under your decisions. You had that taken back.
 - **held:** yes
-- **with:** `boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
+- **with:** `arc:boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
 - **episodes:** `11-30-facts-by-openings`, `12-05-what-a-boot-reads`
 - **from:** `15c192df-793c.2`, `af85e8c2-94c8.1`
 
