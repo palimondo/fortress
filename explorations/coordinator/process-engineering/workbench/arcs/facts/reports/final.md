@@ -17,7 +17,7 @@ I propose the question that this reviewer suggested: what would a worker see if 
 
 A worker describes a plan as if it had been built, or gives a list that looks complete and is not. The clarity workflow finds such sentences, because it holds each one against its source. On 25 December it read 16 facts on which your decisions rest, and 11 would have misled somebody. Then it read 26 facts from batch 46, and 14 would have. [walkthrough 18, 19]
 
-For new facts this is mended. The clarity workflow now reads them after each batch, before our other files are brought in line with the batch. Older facts are not covered. On 4 December the workflow went over the whole file for the last time. Of the 208 facts written since then, it has never read about 130. My second question is about them. [batch.md, "The landing", step 4; counted in FACTS-history.md]
+For new facts this is mended. The clarity workflow now reads them after each batch, before our other files are brought in line with the batch. Older facts are not covered. The workflow last went over the whole file on 4 December. Of the 208 facts written since then, it has never read about 130. My second question is about them. [batch.md, "The landing", step 4; counted in FACTS-history.md]
 
 ## Facts become false when the code changes
 
