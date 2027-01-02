@@ -92,6 +92,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 8. **Several arcs fit into one context together.** Your words: "they still fit your memory". [5130786c-2abe]
 9. **The subjects come out of the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". [f6f9f11b-7d50]
 10. **It is tested by using it,** one arc at a time, and you see the result before there is another one.
+11. **Every level is written, checked and read through its scripts.** A model supplies what is to be said. A script puts it into the file, in one form, and refuses what is wrong. So we keep control over the system, and no level depends on a model that types a file correctly. What a user still has to do by hand becomes the next command. The episodes have worked like this since 31 December, when you asked: "What writes the YAML? Is there a script the workers call?" [7d78b92f-11a3, e6f8ac1b-2858]
 
 ## 4. The technical design
 
@@ -186,7 +187,7 @@ Written by hand from its two episodes, as an example:
 2. **A script gathers** the episodes of the subject by the topics of their points, the ties between them, and the lenses that fit: how the file grew, what we had agreed, the mistakes. It also lists what else was changed in the record in the same weeks.
 3. **A writer reads the episodes whole,** in order of time. For each one it asks what changed the course of its subject. It puts episodes together where they belong to one step, and goes down to the messages for what somebody meant and for what you said later.
 4. **The writer looks sideways.** At each step: what else in the record pushed here, and what did this step push on? This question was forbidden in the first iteration.
-5. **A script checks** the frame and every ID.
+5. **The writer hands over each section,** and `arc.py put` writes it into the file and checks the frame and every ID. Nobody types in the file itself.
 6. **A second reader holds the steps against the episodes:** what is wrong, and what is essential and missing.
 
 The brief for the writer exists, `write.md`. It gets steps 3 and 4, the two new fields, and the plain style.
@@ -208,21 +209,32 @@ These are added:
 - **An arc as it stood on a day,** for tests.
 - **The context for a question:** from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.
 
-### The tools grow with their use
+### Every level goes through its scripts
 
-You asked on 2 January whether the writer of the report had used the tools that were built for it. The two writers worked differently.
+**How it came about with the episodes.** In the morning of 31 December the workers typed the files by hand. A script only looked afterwards whether the IDs led somewhere. You could not fit the lines on your phone, and asked what writes the YAML. Since then `episode.py` writes each file. The worker fills in the fields. The script wraps every line under 80 characters, compares that no word has changed, and checks the fields, the IDs, the commits and the paths. Later it got the commands for reading: the episodes on a subject, those of one kind, one episode whole, and its sources.
 
-- **The writer of the arc, who also wrote the first report, used them.** This writer could run nothing but the commands of the workbench and git. Two commands had been made for it that evening: one for the episodes on a subject, one for the growth of a file day by day. A script counted its calls. At the end it had to say what the workbench lacked, and named seven things. Five were built the same night, one was a word in the brief, and one was left out.
-- **The writer of the second report used them only in part.** The coordinator had launched it by hand, outside that process, and the brief named only the commands for episodes and for messages. It opened 26 episodes and 50 messages with them, but did the joining by hand. It read the arc as a plain file, and copied the names of its episodes and messages into loops of its own. It also cut the output off where it was too long, so the ends of four episodes stayed unseen. It opened no annotation. Nobody asked it what was missing, so nothing was built.
+**What the arcs have of that.**
 
-What the second writer did by hand becomes commands:
+- **For the form and the check: the same.** `arc.py --check` wraps the lines and checks an arc, as the script of the episodes does.
+- **For writing: nothing.** The three writers changed the text in the file directly, 251 times. On the morning of 2 January a clone added the part on the boot in the same way. No command puts one section in, and nothing would notice if another section changed with it.
+- **For reading: only in part.** The writer of the report that you liked read the arc as a plain file, and not through `arc.py`. It copied the names of 26 episodes and 50 messages into loops of its own. It cut the output off where it was too long, so the ends of four episodes stayed unseen. It opened no annotation.
+- **For the reports: nothing checks the sources.** A source in brackets can lead nowhere or skip a level, and no script says so.
 
-- **A step with everything under it:** `arc.py facts a-few-hundred-bytes-each --whole` prints the step, its episodes whole, and each message with its annotations and the talk around it.
+**The commands that are added for writing:**
+
+- **`arc.py put facts#a-limit-of-length FILE`** puts one section into an arc, a new one or one in place of the old. It writes in the one form, checks every ID, and adds the day, the episode and who wrote it. It refuses the text if any other section would change. The process of section 5 uses this command too.
+- **`episode.py put`** does the same for a field of an episode.
+- **The check runs before each commit of the folder.** A file that fails is not taken.
+- **A check for reports** looks up each source, and says which one leads nowhere or skips a level.
+
+**And for reading:**
+
+- **A step with everything under it:** `arc.py facts#a-few-hundred-bytes-each --whole` prints the step, its episodes whole, and each message with its annotations and the talk around it.
 - **Several messages at once.** Today `workbench.py` takes one ID, so each list of messages needed a loop.
 - **Long output in parts.** A command says how much is left and how to go on, so nothing falls off at the end without a word.
 - **The size of a file on given days,** a line for each.
 
-And so it goes on with each arc, episode and report. Every writer starts through the process, also the writer of a report. A script sorts its calls into three: commands of the workbench, files opened past them, and shell code of its own. What was done by hand more than once becomes a command or an option.
+**How we find what is still missing.** The writer of the first arc could run nothing but the commands of the workbench and git. A script counted its calls, and at the end it had to say what the workbench lacked. It named seven things, and five of them were built the same night. The coordinator launched the writer of the good report by hand, outside that process. So nobody asked, and nothing was built. From now on every writer starts through the process, also the writer of a report. A script sorts its calls into three: commands of the workbench, files opened past them, and shell code of its own. What was done by hand more than once becomes a command or an option.
 
 ### What stands already
 
@@ -334,18 +346,18 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 
 1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
 2. **Both arcs together.** A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
-3. **The calls of each writer are sorted.** What did it do by hand, and which command was missing?
+3. **The calls of each writer are sorted.** What did it do by hand, and which command was missing? No file of an arc may have been changed without the command.
 4. **Then the coordinator loads both,** and you talk with it.
 
 ### The cost of both
 
-Some 2 million tokens, or half a percent of your week:
+Some 2.1 million tokens, or half a percent of your week:
 
 - 0.1 for the new names of the fields
 - 0.4 to build the steps of section 5
 - 0.5 for the trial on the newest talk, with the sixty old cases
 - 0.4 for the two arcs with their check
-- 0.25 for the commands
+- 0.35 for the commands, those for writing included
 - 0.35 for the tests of the two arcs
 
 After that come the arcs on the rest of the record.
