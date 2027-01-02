@@ -93,6 +93,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 9. **The subjects come out of the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". [f6f9f11b-7d50]
 10. **It is tested by using it,** one arc at a time, and you see the result before there is another one.
 11. **Every level is written, checked and read through its scripts.** A model supplies what is to be said. A script puts it into the file, in one form, and refuses what is wrong. So we keep control over the system, and no level depends on a model that types a file correctly. What a user still has to do by hand becomes the next command. The episodes have worked like this since 31 December, when you asked: "What writes the YAML? Is there a script the workers call?" [7d78b92f-11a3, e6f8ac1b-2858]
+12. **Every sentence rests on something one level down, and that is proved.** A script checks that each pointer leads somewhere. Then a small model checks that the sentence can be found in what the pointers lead to. For that the script puts both side by side. [95e15255-be35]
 
 ## 4. The technical design
 
@@ -236,6 +237,42 @@ These are added:
 
 **How we find what is still missing.** The writer of the first arc could run nothing but the commands of the workbench and git. A script counted its calls, and at the end it had to say what the workbench lacked. It named seven things, and five of them were built the same night. The coordinator launched the writer of the good report by hand, outside that process. So nobody asked, and nothing was built. From now on every writer starts through the process, also the writer of a report. A script sorts its calls into three: commands of the workbench, files opened past them, and shell code of its own. What was done by hand more than once becomes a command or an option.
 
+### Is every sentence grounded?
+
+You asked whether our workflows had a step that checks an account against its sources. They had, and each in another way. [95e15255-be35]
+
+- **The annotations.** A script checks each answer of a model: the words that it marks have to stand in the message, and each pointer has to lead to a point. No second model looks at the marks each day. But for the ties between points that lie far apart there was just the step that you describe. A script put the words of both points side by side, and a model judged each of the 6,906 ties. Five in a hundred were wrong. [reading-blocks/ACROSS.md]
+- **The episodes.** In the first workflow, of 31 December, a second worker, Opus, went to each point that a field names and asked whether it carries the field. Then nearly all episodes were written anew. In that run the second worker held the account against the days, and nobody asked for it point by point any more.
+- **The arcs.** A checker took the sentences at the end one by one, those on what we know now. The steps were held against the history as a whole, and not sentence by sentence.
+
+So we never had it as a mechanical step. Each checker had to open the sources by itself.
+
+**That the pointers exist is solid.** The 221 episodes have 17,500 pointers to points, and none leads nowhere. The script that writes the files sees to that. Only 21 of their 1,208 fields name no point at all. [evidence/grounding-sizes.py]
+
+**That a sentence is true to its pointers is not.** The first arc on FACTS had three wrong sentences that got past all checks. They show the three things that can happen:
+
+1. **The source says something else.** The arc said: "In November the curator refused limits of length." The pointer below it leads to your words: "So the limit is soft, and when the entry requires it, it can go over the limit." Whoever puts the two side by side sees it at once.
+2. **The pointers don't tell it.** The arc said that the rewriting of 8 October "dropped the limit unnoticed". In truth it kept the words "a few lines" and dropped the number. None of the three pointers says anything about that day.
+3. **Something is said not to have happened.** The arc said that you were not told what the landing does. No single source can show that. One has to search, and a search would have found that you were told on 24 November.
+
+**The check, in four steps:**
+
+1. **A script looks, without a model.** Does each pointer lead somewhere? Does each field name a source? Does each quotation stand word for word in the source? Which numbers and dates of a sentence are not in the source?
+2. **The script puts the sheet together.** For each section it prints the sentences with a number, and below them what the pointers lead to: the words of each point, who said them and when, and the point that they answer. A bare "Yes" tells a reader nothing. Below a step of an arc also stand the fields of its episodes.
+3. **A small model answers one narrow question for each sentence:** which of these sources carries it, and does it carry all of it? It can say "all", "only this part", "the source says otherwise" or "nothing here". The script refuses an answer that names a source which isn't on the sheet. If all sentences are carried, the section has passed.
+4. **Only what did not pass is looked at again.** A model gets the sentence and the whole material that its writer had before it. It looks there for the place, and the script adds that pointer and asks step 3 once more. If the place isn't there either, the sentence goes back to the writer, who mends it or takes it out.
+
+This works because the process of section 5 gives a writer all its material in one piece. So we know what the writer had before it. For the episodes that stand, the script gathers the same material anew from their days.
+
+**What the form needs for that:**
+
+- **Each field names all its sources,** also the commits, the reports and what a worker was told. An episode names those once for the whole file today. So no script can say which sentence rests on a commit, and many quotations come from a brief.
+- **A sentence that draws a conclusion says so.** In an arc the writer may see what no episode says, such as that each cut failed for the same reason. Such a sentence names the steps from which it follows, and the question is whether it follows from them.
+
+**What it costs.** A field in the middle has nine sentences on six pointers. An episode in the middle with all words behind its pointers is some 17,000 characters, or 5,000 tokens. That is little beside the writing. All 221 episodes together are 3.9 million characters, about a million tokens for a small model.
+
+**What it can't find** is what is missing, and whether the account tells the matter rightly as a whole. For that the second reader stays. But that one need not open each source any more.
+
 ### What stands already
 
 The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.
@@ -266,11 +303,11 @@ And there is a leak, found on 2 January. **When a clone takes your comments on a
 ### The steps
 
 1. **The points are marked,** as today.
-2. **A small model joins the chains.** It gets the lines of the new chains, and for each one the last episodes on its subject, however old they are. It says which chains go on from an episode and which begin something new. What decides that stands below, under "When does new talk still belong to the last episode?"
+2. **A small model joins the chains.** It gets the lines of the new chains, and for each one the last three episodes on its subject, however old they are. It says which chains go on from an episode and which begin something new. What decides that stands below, under "When does new talk still belong to the last episode?"
 3. **A script gathers the material.** For each episode: the talk of its chains, the sentence on each point, what the workers of these hours were told and gave back, and the commits. The talk alone is some 52,000 characters for an episode in the middle, which is 14,000 tokens. So a writer can get it whole.
 4. **A strong model writes the episode,** from this material and with no tools. If the talk goes on from an episode, the writer also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
-5. **A second model holds the account against the same material,** and says what is wrong and what is missing. The writer mends it once. A script checks the form and every ID.
-6. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
+5. **The account is checked twice.** First sentence by sentence against its pointers, as section 4 says under "Is every sentence grounded?". Then a second model holds the whole account against the same material, and says what is missing and what is told wrongly. The writer mends it once.
+6. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. What was added is checked against its pointers too. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
 7. **All of it is committed and pushed,** with the annotations.
 
 An episode is written again only when something joins it, and then its step in an arc is written again too. Otherwise neither is touched. A new episode adds something below.
@@ -292,7 +329,11 @@ The draft before this one closed an episode after three days without news. That 
 
 So time says how likely it is, and it can't decide.
 
-**The rule from the data: an episode is never closed.** For each new chain the model asks two questions about the last episodes on its subject:
+**Do episodes on one subject overlap?** Yes, and that is why it is not enough to keep only the last one open. 101 pairs of episodes on one subject ran side by side for a while, in 39 of the 54 subjects. There were never more than three at once. From 30 November to 5 December there were three on FACTS: its first sentences became an index, the workflow after a batch was corrected, and the two of you settled what goes into the record at all. An arc has a wide subject, and an episode is one matter in it. Two episodes on the same matter don't exist, because those were joined.
+
+Then the coordinator counted to which episode the talk came back after a pause of more than six hours. That happened 317 times. In 90 percent it was the last one that had been talked about on its subject. In all 317 it was one of the last three. [95e15255-be35, evidence/episode-ends.py]
+
+**The rule from the data: the last three episodes on a subject stay open, and all older ones are closed.** No clock closes one. For each new chain the model asks two questions about these three:
 
 1. **Does the new talk go on from the episode?** It answers the last step, or carries out or takes up what stood open there. Then it joins, also after weeks.
 2. **Or does it have a new occasion and go its own way?** Then it is a new episode, also if it is the same subject and the same night. The arc ties the two together, and says when a trouble came back.
@@ -338,6 +379,10 @@ The talk about FACTS and the arcs since 31 December is a good case. It has run o
 4. **The arc on FACTS gets the episode,** in the state before the morning of 2 January. A clone then added the short start and the weight of all files by hand. The process has to find these two places by itself, and leave the other sections as they are.
 5. **The small model decides sixty old cases,** without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week. Where it decides otherwise than we did, somebody reads the talk and says who was right.
 
+6. **Sonnet and Haiku check the sources,** each at low, medium and high effort, and Opus at low beside them. They get sheets whose faults we know. One is the arc on FACTS as it was first written, with its three wrong sentences and those that its checker found. The others are six episodes, the three that you accepted among them, in which we plant faults: a number changed, another actor, a "not" left out, a pointer taken away or led elsewhere. We count the faults that each reader finds, its false alarms, and what it costs. The cheapest that finds nearly all with few false alarms does the check from then on.
+
+There is some ground for the sixth already. In the trial of 24 December a cheap reader did well where the question was narrow and it needed only the points. It did badly as the first reader of a whole text that a larger one then corrected. And when episodes were read on 31 December, Haiku missed a passage that Sonnet found at medium and at high effort. So the coordinator expects Sonnet, and the trial decides. [reading-blocks/PILOT.md, accounts/README.md]
+
 You hear the episode and see the changed sections of the arc. What you find goes into the briefs. After that the process is switched on.
 
 ### Then: FACTS once more, and the boot beside it
@@ -351,11 +396,12 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 
 ### The cost of both
 
-Some 2.1 million tokens, or half a percent of your week:
+Some 2.3 million tokens, or a little over half a percent of your week:
 
 - 0.1 for the new names of the fields
 - 0.4 to build the steps of section 5
 - 0.5 for the trial on the newest talk, with the sixty old cases
+- 0.2 for the check of the sources: the script, and the seven readers on the same sheets
 - 0.4 for the two arcs with their check
 - 0.35 for the commands, those for writing included
 - 0.35 for the tests of the two arcs

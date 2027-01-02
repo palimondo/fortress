@@ -68,3 +68,19 @@ for s, m, e, a, b in sorted(pauses, reverse=True)[:11]: print('   %4.1f days  %s
 cuts = [g for f in glob.glob(BENCH + 'accounts/rewrite/cuts/*.json') for g in json.load(open(f))['groups'] if g.get('why')]
 print('6. THE REASONS GIVEN FOR THE CUT: %d files or pieces kept apart, %d groups joined; %d of the first also say that both would not fit into one account'
       % (sum(len(g['files']) == 1 for g in cuts), sum(len(g['files']) > 1 for g in cuts), sum('not fit' in g['why'] for g in cuts if len(g['files']) == 1)))
+# Added at his question of 15:05 UTC (95e15255-be35): "do we have overlapping episodes? I mean, time-wise overlapping on the same topic?"
+print('7. SIDE BY SIDE ON ONE SUBJECT, AND WHICH EPISODE DID THE TALK COME BACK TO?')
+subjects = []
+for part in re.split(r'(?m)^## ', open(HERE + '/subjects/answer.md').read())[1:]:
+    if part.split('\n')[0] not in CHAINS_END: subjects.append([e for e in re.findall(r'(?m)^- `(\d\d-\d\d-[a-z0-9-]+)`', part) if e in times])
+meet = lambda a, b: times[a][0] < times[b][-1] and times[b][0] < times[a][-1]
+beside = {tuple(sorted((a, b))) for es in subjects for a in es for b in es if a != b and meet(a, b)}
+print('   %d pairs, in %d of the %d subjects; at most %d at the same time' % (len(beside), sum(any(a != b and meet(a, b) for a in es for b in es) for es in subjects), len(subjects),
+      max(sum(times[x][0] <= times[e][0] <= times[x][-1] for x in es) for es in subjects for e in es)))
+for h in (6, 24):
+    rank = {}                              # by the time of its last point before the silence; of an episode's subjects the one counts in which it stands nearest to the end
+    for es in subjects:
+        for e in es:
+            for a, b in zip(times[e], times[e][1:]):
+                if b - a > h * H: rank[e, a] = min(rank.get((e, a), 99), 1 + sum(times[x][0] < b and max(y for y in times[x] if y < b) > a for x in es if x != e))
+    n = collections.Counter(rank.values()); print('   came back after more than %2d hours, %d times: to the last one on its subject %s, to one of the last three %s' % (h, len(rank), share(n[1], len(rank)), share(n[1] + n[2] + n[3], len(rank))))
