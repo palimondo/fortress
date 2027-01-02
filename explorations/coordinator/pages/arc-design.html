@@ -117,7 +117,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><a href="#arc-design-2">2. What the first arc on FACTS lacked</a></li>
 <li><a href="#arc-design-3">3. The requirements</a>: <span class="tagged">changed</span></li>
 <li><a href="#arc-design-4">4. The technical design</a>
-<ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li></ul></li>
+<ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-8">The tools grow with their use</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-5">5. How new talk becomes episodes and arcs by itself</a>: <span class="tagged">new</span>
 <ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">When does new talk still belong to the last episode?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-8">What it costs</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-6">6. The trial</a>: <span class="tagged">new</span>
@@ -356,7 +356,23 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><strong>The context for a question:</strong> from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.</li>
 </ul>
 </section>
-<section class="part item" id="arc-design-4-8">
+<section class="part item fresh" id="arc-design-4-8">
+<h3>The tools grow with their use</h3>
+<p><span>You asked on 2 January whether the writer of the report had used the tools that were built for it.</span> <span>The two writers worked differently.</span></p>
+<ul>
+<li><span><strong>The writer of the arc, who also wrote the first report, used them.</strong></span> <span>This writer could run nothing but the commands of the workbench and git.</span> <span>Two commands had been made for it that evening: one for the episodes on a subject, one for the growth of a file day by day.</span> <span>A script counted its calls.</span> <span>At the end it had to say what the workbench lacked, and named seven things.</span> <span>Five were built the same night, one was a word in the brief, and one was left out.</span></li>
+<li><span><strong>The writer of the second report used them only in part.</strong></span> <span>The coordinator had launched it by hand, outside that process, and the brief named only the commands for episodes and for messages.</span> <span>It opened 26 episodes and 50 messages with them, but did the joining by hand.</span> <span>It read the arc as a plain file, and copied the names of its episodes and messages into loops of its own.</span> <span>It also cut the output off where it was too long, so the ends of four episodes stayed unseen.</span> <span>It opened no annotation.</span> <span>Nobody asked it what was missing, so nothing was built.</span></li>
+</ul>
+<p><span>What the second writer did by hand becomes commands:</span></p>
+<ul>
+<li><span><strong>A step with everything under it:</strong></span> <span><code>arc.py facts a-few-hundred-bytes-each --whole</code> prints the step, its episodes whole, and each message with its annotations and the talk around it.</span></li>
+<li><span><strong>Several messages at once.</strong></span> <span>Today <code>workbench.py</code> takes one ID, so each list of messages needed a loop.</span></li>
+<li><span><strong>Long output in parts.</strong></span> <span>A command says how much is left and how to go on, so nothing falls off at the end without a word.</span></li>
+<li><span><strong>The size of a file on given days,</strong> a line for each.</span></li>
+</ul>
+<p><span>And so it goes on with each arc, episode and report.</span> <span>Every writer starts through the process, also the writer of a report.</span> <span>A script sorts its calls into three: commands of the workbench, files opened past them, and shell code of its own.</span> <span>What was done by hand more than once becomes a command or an option.</span></p>
+</section>
+<section class="part item" id="arc-design-4-9">
 <h3>What stands already</h3>
 <details class="text"><summary data-name="Not changed"></summary><div class="words">
 <p>The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.</p>
@@ -467,6 +483,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <ol>
 <li><strong>The report from the arc alone.</strong> A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.</li>
 <li><strong>Both arcs together.</strong> <span>A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?</span></li>
+<li><span><strong>The calls of each writer are sorted.</strong></span> <span>What did it do by hand, and which command was missing?</span></li>
 <li><strong>Then the coordinator loads both,</strong> and you talk with it.</li>
 </ol>
 </section>

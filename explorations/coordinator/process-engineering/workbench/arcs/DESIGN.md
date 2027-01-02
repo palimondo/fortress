@@ -208,6 +208,22 @@ These are added:
 - **An arc as it stood on a day,** for tests.
 - **The context for a question:** from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.
 
+### The tools grow with their use
+
+You asked on 2 January whether the writer of the report had used the tools that were built for it. The two writers worked differently.
+
+- **The writer of the arc, who also wrote the first report, used them.** This writer could run nothing but the commands of the workbench and git. Two commands had been made for it that evening: one for the episodes on a subject, one for the growth of a file day by day. A script counted its calls. At the end it had to say what the workbench lacked, and named seven things. Five were built the same night, one was a word in the brief, and one was left out.
+- **The writer of the second report used them only in part.** The coordinator had launched it by hand, outside that process, and the brief named only the commands for episodes and for messages. It opened 26 episodes and 50 messages with them, but did the joining by hand. It read the arc as a plain file, and copied the names of its episodes and messages into loops of its own. It also cut the output off where it was too long, so the ends of four episodes stayed unseen. It opened no annotation. Nobody asked it what was missing, so nothing was built.
+
+What the second writer did by hand becomes commands:
+
+- **A step with everything under it:** `arc.py facts a-few-hundred-bytes-each --whole` prints the step, its episodes whole, and each message with its annotations and the talk around it.
+- **Several messages at once.** Today `workbench.py` takes one ID, so each list of messages needed a loop.
+- **Long output in parts.** A command says how much is left and how to go on, so nothing falls off at the end without a word.
+- **The size of a file on given days,** a line for each.
+
+And so it goes on with each arc, episode and report. Every writer starts through the process, also the writer of a report. A script sorts its calls into three: commands of the workbench, files opened past them, and shell code of its own. What was done by hand more than once becomes a command or an option.
+
 ### What stands already
 
 The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.
@@ -318,7 +334,8 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 
 1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
 2. **Both arcs together.** A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
-3. **Then the coordinator loads both,** and you talk with it.
+3. **The calls of each writer are sorted.** What did it do by hand, and which command was missing?
+4. **Then the coordinator loads both,** and you talk with it.
 
 ### The cost of both
 
