@@ -173,6 +173,15 @@ The items say how the skill reads now, and why. They don't say what came in and 
 @ analysis | Finding out what happened
 **Changed rule.** You asked on 31 December whether the skill says rightly when and how our tools for the past are used. Now there is an order. First come the earlier studies, then the marks that readers put on our talk, and a search for single words comes last. The commands are for the coordinator.
 
+## The episodes, the arcs and the lenses stand in the skill by name, with their commands
+@ SKILL |  | description
+@ SKILL | The parts | `references/analysis.md`; `references/workbench.md`
+@ workbench | The lenses | Made by readers; `episodes`; `arcs`
+@ analysis | Finding out what happened | arc; episode; chain; Begin at the level; One subject; One trouble
+@ delegating | What a worker has | It loads
+@ delegating | The facts | Paths start
+**Changed rule.** You asked on 2 January whether the skill opens its part on the workbench at words like conversation, annotations, episodes, arcs and lenses. It did not, and the commands for the episodes and the arcs stood nowhere in it. Now they do. A worker that is to read from these levels gets the whole section with the commands. Before, the coordinator named two commands from memory, and the worker did the rest by hand. "Episode" now means what you mean by it, and the older thing of that name is called a chain.
+
 ## A study starts from the lenses, and leaves its finds where the next one sees them
 @ workbench | A study
 @ workbench | The workbench

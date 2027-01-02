@@ -124,7 +124,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <header class="masthead">
 <p class="eyebrow">Fortress revival &middot; coordinator skill &middot; changes since the rewrite &middot; 2 January 2027</p>
 <h1>Changes since the rewrite</h1>
-<p class="standfirst">Where the coordinator skill of today differs from the text that the rewrite of 25 December 2026 left: 43 changes. All of them are in the skill. What the rewrite itself did stands on <a href="https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR">the page of both texts</a>, and the changes from before it on <a href="https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr">the frozen page</a>. What changed for the workers on 2 January 2027 stands on <a href="https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm">a page of its own</a>.</p>
+<p class="standfirst">Where the coordinator skill of today differs from the text that the rewrite of 25 December 2026 left: 44 changes. All of them are in the skill. What the rewrite itself did stands on <a href="https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR">the page of both texts</a>, and the changes from before it on <a href="https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr">the frozen page</a>. What changed for the workers on 2 January 2027 stands on <a href="https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm">a page of its own</a>.</p>
 </header>
 <nav class="parts" aria-label="Sections">
 <h2>Sections</h2>
@@ -171,16 +171,17 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l293">293 &middot; A change of a skill is written on a branch and lands after a fresh reader</a></li>
 <li><a href="#l294">294 &middot; A text written anew is held against what you ordered</a></li>
 <li><a href="#l295">295 &middot; How a question on our own past is answered</a></li>
-<li><a href="#l296">296 &middot; A study starts from the lenses, and leaves its finds where the next one sees them</a></li>
-<li><a href="#l297">297 &middot; A new fact goes in only if nothing else would tell a worker</a></li>
+<li><a href="#l296">296 &middot; The episodes, the arcs and the lenses stand in the skill by name, with their commands</a></li>
+<li><a href="#l297">297 &middot; A study starts from the lenses, and leaves its finds where the next one sees them</a></li>
+<li><a href="#l298">298 &middot; A new fact goes in only if nothing else would tell a worker</a></li>
 </ul>
 <h3>No rule changed</h3>
 <ul>
-<li><a href="#l298">298 &middot; What the checker count and the distance count</a></li>
-<li><a href="#l299">299 &middot; Where the page for your reviews is made</a></li>
-<li><a href="#l300">300 &middot; Each new rule from a landing goes to the skill writer</a></li>
-<li><a href="#l301">301 &middot; The list of the skill’s parts says more exactly when each one is opened</a></li>
-<li><a href="#l302">302 &middot; Sentences that went because the same stands elsewhere, and pointers that follow</a></li>
+<li><a href="#l299">299 &middot; What the checker count and the distance count</a></li>
+<li><a href="#l300">300 &middot; Where the page for your reviews is made</a></li>
+<li><a href="#l301">301 &middot; Each new rule from a landing goes to the skill writer</a></li>
+<li><a href="#l302">302 &middot; The list of the skill’s parts says more exactly when each one is opened</a></li>
+<li><a href="#l303">303 &middot; Sentences that went because the same stands elsewhere, and pointers that follow</a></li>
 </ul>
 </nav>
 <section id="s1" class="part">
@@ -565,39 +566,50 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">references/analysis.md, “Measuring, and finding out what happened”</p>
 <p>Ask the <span class="cut">one tool,</span> <span class="add">tools that are there,</span> and let nobody write the next one. <code>workbench.py</code> <span class="cut">answers questions about the past.</span> <span class="add">reads the transcripts. <code>marks.py</code> and <code>map.py</code> answer from what readers marked in them.</span> 59 scripts in the tree read the transcripts, each in its own way, and several gave wrong answers. A transcript has traps that do not show, such as records that are repeated after a resume, or tokens that count twice. One script missed 477 of 498 messages and said nothing. <span class="cut">The tool</span> <span class="add"><code>workbench.py</code></span> has these traps solved and tested. ...</p>
 <p class="where-in">references/analysis.md, “Finding out what happened”</p>
-<details class="prior"><summary>The changed text, 1497 words</summary><div><p><span class="cut"><code>workbench.py</code> prints what the curator and you wrote in every session since August 2026, the work between two messages, the state at a moment, and what the workers did. Times are UTC. Without arguments it prints an overview, and with <code>--help</code> every form.</span></p>
+<details class="prior"><summary>The changed text, 1663 words</summary><div><p><span class="cut"><code>workbench.py</code> prints what the curator and you wrote in every session since August 2026, the work between two messages, the state at a moment, and what the workers did. Times are UTC. Without arguments it prints an overview, and with <code>--help</code> every form.</span></p>
 <p><span class="add">This is for a question on how we work and what we did. What was found out about Fortress itself stands in FACTS and the gap ledger. What we changed in Fortress, when and why, is a third kind of question, with a way of its own (<code>batches.py</code>, below).</span></p>
 <p><span class="add"><strong>What earlier studies found comes first, and you look there yourself.</strong> It takes seconds. In one week of December, all nine findings on how we work already stood in earlier reports.</span></p>
 <p><span class="add"><code>explorations/coordinator/process-engineering/workbench/STUDIES.md</code>, “By what one asks”: what the studies found, and the timeline of our attempts to work better.</span></p>
 <p><span class="add"><code>explorations/coordinator/INDEX.md</code>, by several words for the same thing. A report’s line there seldom names each of its findings.</span></p>
-<p><span class="add"><strong>The coordinating session gives the way down through the talk to somebody else,</strong> so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single question it asks itself: on a message, to the marks, or on the way of one sentence, report, file or commit.</span></p>
-<p><span class="add"><strong>Begin at the level of the question, and go down.</strong> The commands below stand by level. Each answer gives the numbers or the IDs that the next level takes, and at the bottom stand the messages. Go by the message: the readers who marked the talk were right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.</span></p>
+<p><span class="add"><strong>The coordinating session gives the way down through the talk to somebody else,</strong> so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single question it asks itself.</span></p>
 <p><span class="add"><strong>phase</strong></span></p>
 <p><span class="add">Stretch of the talk with one aim or one trouble, in the words of <code>map.py</code>. PLAN’s phases are another thing.</span></p>
-<p><span class="add"><strong>episode</strong></span></p>
-<p><span class="add">Messages that belong to one thing, up to a compaction at most.</span></p>
+<p><span class="add">Account of one subject through all the months: what was tried, what held and why. Each step has a name, such as <code>first-sentences-as-an-index</code> in the arc <code>facts</code>, and names its episodes.</span></p>
+<p><span class="add">Account of one trouble or piece of work of some days: what set it off, how it went, and what came of it. Its name begins with the day on which it starts: <code>12-05-what-a-boot-reads</code>.</span></p>
+<p><span class="add">Messages that belong to one thing, up to a compaction at most. <code>map.py</code> prints it as “episode”, and lists the chains of a phase with the flag <code>--episodes</code>.</span></p>
 <p><span class="add"><strong>point</strong></span></p>
 <p><span class="add">Piece of a message that does one thing, such as an ask or a promise. It has the message’s ID with a number: <code>c2622ea3-8415.2</code>.</span></p>
 <p>... The first eight are enough to ask the <span class="cut">tool.</span> <span class="add">tools.</span> In a file, write all twelve.</p>
 <p><span class="cut">A time below can be a day, a minute, or <code>now</code>. Two of them give a span.</span></p>
 <pre><span class="cut">W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py      set in each Bash call</span></pre>
 <p>... The <span class="cut">tool calls</span> <span class="add">tools call</span> it a part.</p>
-<p><span class="add">Set these in each Bash call. <code>W</code> runs by itself, <code>M</code>, <code>K</code> and <code>B</code> run with <code>python3</code>. <code>--help</code> prints every form. A time below is a day or a minute in UTC. For <code>W</code> it can be <code>now</code>, and for <code>--moves</code> a month. Two times give a span. <code>--rounds</code>, <code>--topic</code>, and <code>--find</code> or <code>--moves</code> with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.</span></p>
+<p><span class="add">Set these in each Bash call. <code>W</code> runs by itself, the others run with <code>python3</code>. <code>--help</code> prints every form. A time below is a day or a minute in UTC. For <code>W</code> it can be <code>now</code>, and for <code>--moves</code> a month. Two times give a span. <code>--rounds</code>, <code>--topic</code>, and <code>--find</code> or <code>--moves</code> with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.</span></p>
 <pre><span class="add">W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py</span>
 <span class="add">M=/home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py</span>
 <span class="add">K=/home/user/fortress/.claude/skills/coordinator/scripts/annotate/marks.py</span>
-<span class="add">B=/home/user/fortress/explorations/coordinator/process-engineering/workbench/batches/batches.py</span></pre>
+<span class="add">B=/home/user/fortress/explorations/coordinator/process-engineering/workbench/batches/batches.py</span>
+<span class="add">A=/home/user/fortress/explorations/coordinator/process-engineering/workbench/arcs/arc.py</span>
+<span class="add">E=/home/user/fortress/explorations/coordinator/process-engineering/workbench/accounts/episode.py</span>
+<span class="add">python3 $A                                the arcs, a line each, and what has come on each subject since its arc was made</span>
+<span class="add">python3 $A facts                          an arc whole</span>
+<span class="add">python3 $A facts NAME                     one step, and below it its episodes and messages, a sentence each</span>
+<span class="add">python3 $A --steps 'came back'            across all arcs, the steps with one outcome: 'held', 'came back', 'in part' or 'nobody looked'</span>
+<span class="add">python3 $A --of ID                        up from a message, an episode, a commit or a file to the arcs and steps that name it</span>
+<span class="add">python3 $E --on 'WORDS' [PATH]            the episodes of a subject, in the order of the days; with PATH, also by the commits on that file</span>
+<span class="add">python3 $E --text NAME                    an episode whole</span>
+<span class="add">python3 $E --sources NAME                 the points, commits, workers and reports under it</span>
+<span class="add">grep -l ID ${E%episode.py}episodes/*      up from a message or a commit to the episodes that rest on it</span></pre>
 <p><span class="add">A period, or how a way of working came about:</span></p>
 <pre><span class="add">python3 $M --rounds                       the longest stretches: what was built, and how we mended our way of working</span>
 <span class="add">python3 $M                                all phases, numbered, a line each</span>
 <span class="add">python3 $M 70                             one of them: what set it off, where it changed direction, how it ended, in the curator's words</span>
-<span class="add">python3 $M 70 --episodes                  the episodes under it</span>
+<span class="add">python3 $M 70 --episodes                  the chains under it</span>
 <span class="add">python3 $M --ends content                 the stretches that ended with him content, with his closing words</span></pre>
-<p><span class="add">One episode:</span></p>
-<pre><span class="add">python3 $M --find 'WORDS' FROM TO         episodes and phases, by what readers wrote of them in plain words</span>
-<span class="add">python3 $M --at TIME                      the phases and episodes of a moment</span>
-<span class="add">python3 $M ID                             the episode of a message: what was agreed, went wrong, was launched and committed</span>
-<span class="add">python3 $M ID --chain                     the episodes tied to it, over all weeks</span></pre>
+<p><span class="add">One chain:</span></p>
+<pre><span class="add">python3 $M --find 'WORDS' FROM TO         chains and phases, by what readers wrote of them in plain words</span>
+<span class="add">python3 $M --at TIME                      the phases and chains of a moment</span>
+<span class="add">python3 $M ID                             the chain of a message: what was agreed, went wrong, was launched and committed</span>
+<span class="add">python3 $M ID --chain                     the other chains tied to it, over all weeks</span></pre>
 <p><span class="add">What was said again and again, or in passing, which lies in no phase:</span></p>
 <pre><span class="add">python3 $M --moves                        what makes the curator question or object, by kind and month</span>
 <span class="add">python3 $M --moves 'comes back as new' 2026-12     the places of one kind since then: what he saw, asked for and got</span>
@@ -627,7 +639,8 @@ section.part.group > details.beside { margin-top: 22px; }
 <span class="add">$W --up 'WORDS'                           from text to text: the nearest text that the writer had in hand, that one's writer, and so on, as from a number in a summary to the worker's report behind it</span>
 <span class="add">$W --up ID, or a worker or a commit       the launches above it, and the curator's last message before them</span>
 <span class="add">$W --down 'WORDS', or any of these        who received it</span>
-<span class="add">$W --touched FILE, or a commit            who wrote it, and who read it afterwards</span></pre>
+<span class="add">$W --touched FILE, or a commit            who wrote it, and who read it afterwards</span>
+<span class="add">$W --trail PATH FROM TO                   how a file grew and shrank day by day, and the curator's messages that name it</span></pre>
 <p><span class="add">The answer is shortened, and <code>--all</code> prints it whole, also with <code>--agent</code>. “inferred” marks a link that rests on equal words or on the time alone, as the nearest text and the curator’s last message always do. Every other link is recorded. The answer cannot tell:</span></p>
 <p><span class="add">whether the curator was told in other words, or read a linked file: “never, in the chat” means these words only;</span></p>
 <p><span class="add">why somebody wrote something. Look at the share of the words that is printed beside the nearest text: below some 60 % it is mostly chance;</span></p>
@@ -651,27 +664,55 @@ section.part.group > details.beside { margin-top: 22px; }
 <span class="cut">$W --file-at PATH TIME                    a file as main held it then</span>
 <span class="cut">$W --rows FROM TO                         the lines of a span in the transcript's own fields, for jq</span></pre>
 <p><span class="add">A tie that <code>--became</code> shows between two weeks is right in six of ten cases and half right in most others, so read both messages.</span></p>
-<p><span class="add">The finds lie in folders, the lenses (<code>references/workbench.md</code>). <code>annotations</code>, <code>glosses</code> and the lenses of a script grow with the talk. The others end at their readers’ last run, and <code>explorations/coordinator/process-engineering/workbench/phases/PHASES.md</code>, “All lenses, and what each answers”, has the dates. If <code>map.py</code> shows nothing for the last days, that means nothing.</span></p>
+<p><span class="add">The finds lie in folders, the lenses (<code>references/workbench.md</code>). <code>annotations</code>, <code>glosses</code> and the lenses of a script grow with the talk. The other lenses, the episodes and the arcs end at their readers’ last run. <code>explorations/coordinator/process-engineering/workbench/phases/PHASES.md</code>, “All lenses, and what each answers”, has the dates of the lenses. If <code>map.py</code>, <code>episode.py</code> or <code>arc.py</code> shows nothing for the last days, their readers have not come that far.</span></p>
 <p><span class="cut">A study that reads much of the talk: <code>references/workbench.md</code>.</span></p></div></details>
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> You asked on 31 December whether the skill says rightly when and how our tools for the past are used. Now there is an order. First come the earlier studies, then the marks that readers put on our talk, and a search for single words comes last. The commands are for the coordinator.</p></div>
 </section>
 <section id="l296" class="part item">
-<h3><span class="num">Change 296</span>A study starts from the lenses, and leaves its finds where the next one sees them</h3>
+<h3><span class="num">Change 296</span>The episodes, the arcs and the lenses stand in the skill by name, with their commands</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">SKILL.md, “”</p>
+<p>... Load it before briefing, launching, resuming or relaunching agents, picking a tier, estimating tokens, <span class="add">searching past talk on the workbench (conversation, annotations, lenses, episodes, arcs),</span> or editing FACTS, POSITIONS, PLAN, the review queue, boot note or held list. Not for workers, build/test work (fortress-repo), container or hook faults (cloud-container), or generic multi-agent or ADR questions.”</p>
+<p class="where-in">SKILL.md, “The parts”</p>
+<p><span class="cut"><code>references/analysis.md</code>: what something cost, what happened and why, what you still owe him or he agreed to.</span></p>
+<p><span class="cut"><code>references/workbench.md</code>: a study of the past talk, a new way to mark it, or work on the project’s memory.</span></p>
+<p><span class="add"><code>references/analysis.md</code>: a question on how we work and what we did, a small one too. It has the commands for asking the conversation, the annotations and the other lenses, the episodes and the arcs. Also what something cost, and what you still owe him or he agreed to.</span></p>
+<p><span class="add"><code>references/workbench.md</code>: a lens is to be made or changed, a study is to read much of the past talk, or the project’s memory is the subject. It also says which question each lens answers: <code>phases</code>, <code>way</code>, <code>mistakes</code>, <code>agreements</code>, <code>pleased</code>, <code>annotations</code>, <code>glosses</code>, <code>files</code>, <code>commits</code>, <code>runs</code>, <code>workers</code>, <code>batches</code>, <code>across</code>, <code>entries</code>, <code>screens</code>, and above them the episodes and the arcs.</span></p>
+<p class="where-in">references/delegating.md, “The facts”</p>
+<p>... <code>workbench.py</code> is <code>/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py</code>. <span class="cut">Give a worker this whole path if it looks into past talk or costs.</span> </p>
+<p class="where-in">references/delegating.md, “What a worker has”</p>
+<p>It loads <code>fortress-repo</code> by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its <span class="cut">path, such as <code>.claude/skills/coordinator/references/analysis.md</code> for a study.</span> <span class="add">path. A worker that is to read the conversation, its lenses, the episodes or the arcs gets <code>.claude/skills/coordinator/references/analysis.md</code>, “Finding out what happened”. Put no single commands into the brief: the worker thinks that there are no others, and searches by hand.</span></p>
+<p class="where-in">references/analysis.md, “Finding out what happened”</p>
+<p><span class="add"><strong>Begin at the level of the question, and go down.</strong> An arc leads to its episodes, a phase to its chains, and both to the messages: each answer gives the names, numbers or IDs that the next command takes. Go by the message: the marks, the episodes and the arcs are right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.</span></p>
+<p><span class="add"><strong>arc</strong></span></p>
+<p><span class="add"><strong>episode</strong></span></p>
+<p><span class="add"><strong>chain</strong></span></p>
+<p><span class="add">One subject through all the months, an arc:</span></p>
+<p><span class="add">One trouble or piece of work of some days, an episode:</span></p>
+<p class="where-in">references/workbench.md, “The lenses”</p>
+<p><span class="add">Made by readers from the lenses. They lie in <code>explorations/coordinator/process-engineering/workbench/</code>, beside <code>batches</code>. Each level is made from the ones below it: raw transcript, conversation, lenses, episodes, arcs. Each account names the pieces that it was made from, so it leads down to the messages.</span></p>
+<p><span class="add"><code>episodes</code>, in <code>accounts/episodes/</code>: what set off one trouble or piece of work of some days, how did it go, how was it done, and what came of it? <code>episode.py --list</code> prints them. For what came after the last one, ask the annotations.</span></p>
+<p><span class="add"><code>arcs</code>, in <code>arcs/SUBJECT/arc.yaml</code>: what was tried on one subject through all the months, what held, and why? <code>arc.py</code> lists them.</span></p>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> You asked on 2 January whether the skill opens its part on the workbench at words like conversation, annotations, episodes, arcs and lenses. It did not, and the commands for the episodes and the arcs stood nowhere in it. Now they do. A worker that is to read from these levels gets the whole section with the commands. Before, the coordinator named two commands from memory, and the worker did the rest by hand. “Episode” now means what you mean by it, and the older thing of that name is called a chain.</p></div>
+</section>
+<section id="l297" class="part item">
+<h3><span class="num">Change 297</span>A study starts from the lenses, and leaves its finds where the next one sees them</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/workbench.md, “The workbench”</p>
-<p>... <code>README.md</code>, how a study starts; <code>STUDIES.md</code>, the earlier studies; <code>REQUIREMENTS.md</code>, what the workbench is for; <code>DESIGN.md</code>, how it is <span class="cut">built.</span> <span class="add">built; <code>phases/PHASES.md</code>, what each lens holds, how sound it is and how far it reaches.</span></p>
+<p>The workbench is one ground for every study of how the revival <span class="cut">works. A memory of the project, compressed in levels, is to grow on it one day.</span> <span class="add">works, and the project’s memory grows on it, level by level.</span> Its papers lie in <code>explorations/coordinator/process-engineering/workbench/</code>: <code>README.md</code>, how a study starts; <code>STUDIES.md</code>, the earlier studies; <code>REQUIREMENTS.md</code>, what the workbench is for; <code>DESIGN.md</code>, how it is <span class="cut">built.</span> <span class="add">built; <code>phases/PHASES.md</code>, what each lens holds, how sound it is and how far it reaches.</span></p>
 <p>: Folder of <span class="cut">finds</span> <span class="add">finds, and the step that fills it. The finds are</span> about the talk, tied to its records by their IDs, and <span class="cut">the step that fills it.</span> <span class="add">in one lens, <code>batches</code>, about the building work.</span> A script makes some lenses, readers make others.</p>
 <p class="where-in">references/workbench.md, “A study”</p>
 <p>... Before the workbench each study dug through the same transcripts, and its finds stayed in its report. <span class="cut">So look first which lens holds what you ask for, and cut</span> <span class="add">Look first what the earlier studies found (<code>references/analysis.md</code>, “Finding out what happened”). Then look which lens answers a part of your question (“The lenses”, below). Cut</span> the study so that its reading leaves a lens of use beyond its own question. <code>README.md</code> has the five steps of a start.</p>
 <p><span class="cut">What you owe him, or what he agreed to, is asked from the lenses that hold the readers’ marks: <code>references/analysis.md</code>, “Asking what is owed”.</span></p>
 <p>A study ends in something that is done <span class="cut">differently.</span> <span class="add">differently, and the next one can find it.</span> What it found goes into a skill or a tool, and the held points that it settles leave their list. A line in PLAN says when somebody looks whether it helped. <span class="add">Its finds lie on the workbench as a lens. <code>STUDIES.md</code> has a line on it under each question that it answers, and its report has a line in INDEX.</span></p>
 <p class="where-in">references/workbench.md, “The lenses”</p>
-<details class="prior"><summary>The changed text, 409 words</summary><div><p><span class="add">Pick a lens by the question that it answers. <code>references/analysis.md</code>, “Finding out what happened”, has the paths of the programs, and says how far the lenses reach.</span></p>
+<details class="prior"><summary>The changed text, 411 words</summary><div><p><span class="add">Pick a lens by the question that it answers. <code>references/analysis.md</code>, “Finding out what happened”, has the paths of the programs, and says how far the lenses reach.</span></p>
 <p><span class="add">Kept, by readers:</span></p>
 <p><span class="add"><code>phases</code>: which aims and troubles followed each other, and what set each one off? <code>map.py --rounds</code></span></p>
 <p><span class="add"><code>way</code>: what makes the curator question or object, what did he see, and what came of it? <code>map.py --moves</code></span></p>
-<p><span class="add"><code>mistakes</code>: what did you get wrong? <code>agreements</code>: what became of the things that the two of you agreed? <code>map.py ID</code> shows both for an episode. Nothing lists them over all months yet.</span></p>
+<p><span class="add"><code>mistakes</code>: what did you get wrong? <code>agreements</code>: what became of the things that the two of you agreed? <code>map.py ID</code> shows both for a chain of messages. Nothing lists them over all months yet.</span></p>
 <p><span class="add"><code>pleased</code>: what did he say was good? <code>python3 explorations/coordinator/process-engineering/workbench/phases/pleased.py way FROM TO</code></span></p>
 <p><span class="add"><code>annotations</code>: what does each point of a message do, what does it go back to, and what is it about? <code>glosses</code>: what does it say, in one sentence? <code>marks.py</code></span></p>
 <p><span class="add">Kept, by script:</span></p>
@@ -689,13 +730,14 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="add">When a lens is finished, the skill writer adds its line here, with its command, before its branch lands on <code>main</code>. A lens without a line here is not found.</span></p>
 <p><span class="add">A line <code>!/NAME/</code> in the data’s <code>workbench/.gitignore</code> makes a lens permanent.</span></p></div></details>
 <p class="where-in">references/workbench.md, “The machinery”</p>
+<p>... <code>DESIGN.md</code>, section 4. <span class="cut">What is not built, the levels of a memory among it:</span> <span class="add">For the levels above the lenses, read <code>arcs/DESIGN.md</code> there and not</span> section 8.</p>
 <p><span class="cut">The lenses that are kept are listed in <code>workbench/.gitignore</code>: <code>!/NAME/</code> there makes one permanent. By script: <code>files</code>, which file’s text came into the context; <code>commits</code>, those that a message names; <code>runs</code>, which run was which batch; <code>workers</code>, a line for each one that ended. By readers: <code>annotations</code>, the points of each message, with what each goes back to; <code>glosses</code>, a sentence on each point. On trial are three. <code>entries</code>, by script: each place that names an entry of the record. <code>workbench.py --named</code> uses it. <code>screens</code>, by script: each usage and context screen that the curator pasted, with its numbers. <code>workbench.py --week</code> rests on it. <code>across</code>, by readers: which points of different weeks say the same again, take each other’s place, or finish a thing. <code>marks.py --became</code> uses it.</span></p>
 <p>The files of a study, its plan, prompts, counting script and report, lie in a folder of its own beside <code>README.md</code> <span class="cut">, with one line in INDEX.</span> <span class="add">.</span></p>
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> A lens is a collection of finds from our talk, such as your objections. You asked on 31 December that the lenses be documented, so that the coordinator finds them. Each now stands in a list by the question that it answers, with its command.</p></div>
 </section>
-<section id="l297" class="part item">
-<h3><span class="num">Change 297</span>A new fact goes in only if nothing else would tell a worker</h3>
+<section id="l298" class="part item">
+<h3><span class="num">Change 298</span>A new fact goes in only if nothing else would tell a worker</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/record.md, “The pass”</p>
 <p><span class="cut">Read the report, and not only the draft.</span></p>
@@ -706,16 +748,16 @@ section.part.group > details.beside { margin-top: 22px; }
 </section>
 <section id="s2" class="part">
 <h2>No rule changed</h2>
-<section id="l298" class="part item">
-<h3><span class="num">Change 298</span>What the checker count and the distance count</h3>
+<section id="l299" class="part item">
+<h3><span class="num">Change 299</span>What the checker count and the distance count</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/batch.md, “The checker count and the distance”</p>
 <p>Both count errors of the compiled checker on the interpreter’s library, and F-53 has their values. The checker count <span class="cut">looks at the component <code>FortressLibrary</code> and stops in each unit at the first stage that fails.</span> <span class="add">is the number of errors that a programmer is shown of the component <code>FortressLibrary</code>.</span> The distance counts every error over fourteen components, <span class="add">also one that only follows from another,</span> and has to be 0 before the <span class="cut">switch-over, the move of the compiled path onto the interpreter’s library.</span> <span class="add">switch-over.</span> Until then each gate reports both. ... The stage of the count turns the gate red in <span class="cut">three</span> <span class="add">two</span> cases: a crash that no rung announced, <span class="cut">a table without a sum, and an instrumented copy of the checker that no longer matches the source.</span> <span class="add">and a table without a sum.</span></p>
 </div></div>
 <div class="note"><p><strong>Corrected fact.</strong> Since batch 46 the checker goes on after an error. So the checker count is now the number of all errors that a programmer would see in the main component of the library.</p></div>
 </section>
-<section id="l299" class="part item">
-<h3><span class="num">Change 299</span>Where the page for your reviews is made</h3>
+<section id="l300" class="part item">
+<h3><span class="num">Change 300</span>Where the page for your reviews is made</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/skill-rewrite.md, “Changing a skill”</p>
 <p>... It stands on the page of skill drafts, under <span class="cut">“Proposed changes”.</span> <span class="add">“Waiting for your yes”.</span></p>
@@ -724,16 +766,16 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>Corrected fact.</strong> The page of before the rewrite is frozen. This page has its own source.</p></div>
 </section>
-<section id="l300" class="part item">
-<h3><span class="num">Change 300</span>Each new rule from a landing goes to the skill writer</h3>
+<section id="l301" class="part item">
+<h3><span class="num">Change 301</span>Each new rule from a landing goes to the skill writer</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/batch.md, “What the record landing leaves to you”</p>
 <p>... What you take goes to your own skill <span class="cut">writer, and lands after its cold read and the writer’s fixes</span> <span class="add">writer</span> (<code>references/skill-rewrite.md</code>). What you drop, you name with the reason, in one line of the message that carries <code>line</code>.</p>
 </div></div>
 <div class="note"><p><strong>No new rule.</strong> The half sentence on how such a rule lands went. The part on skills says it.</p></div>
 </section>
-<section id="l301" class="part item">
-<h3><span class="num">Change 301</span>The list of the skill’s parts says more exactly when each one is opened</h3>
+<section id="l302" class="part item">
+<h3><span class="num">Change 302</span>The list of the skill’s parts says more exactly when each one is opened</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">SKILL.md, “The parts”</p>
 <p>Load a part before the work that it is for. <span class="cut">The boot loads the first two.</span> </p>
@@ -741,13 +783,11 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="cut"><code>references/consolidation.md</code>: many entries or rows are to be rewritten, traced or sorted.</span></p>
 <p><span class="add"><code>references/consolidation.md</code>: a workflow is to rewrite, trace or sort entries or rows.</span></p>
 <p><code>references/skill-rewrite.md</code>: a <span class="cut">skill</span> <span class="add">skill, a role’s file or another text that steers work</span> is to change.</p>
-<p><code>references/analysis.md</code>: <span class="cut">what something cost, what happened and why,</span> <span class="add">a question on how we work and what we did, a small one too. Also what something cost, and</span> what you still owe him or he agreed to.</p>
-<p><code>references/workbench.md</code>: a study <span class="add">that reads much</span> of the past talk, a new way to mark it, or work on the project’s memory.</p>
 </div></div>
 <div class="note"><p><strong>No new rule.</strong> The part on rewriting entries also serves for a few of them. The part on skills also serves for other texts that steer workers. The part on analysis serves for every question on how we worked.</p></div>
 </section>
-<section id="l302" class="part item">
-<h3><span class="num">Change 302</span>Sentences that went because the same stands elsewhere, and pointers that follow</h3>
+<section id="l303" class="part item">
+<h3><span class="num">Change 303</span>Sentences that went because the same stands elsewhere, and pointers that follow</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">SKILL.md, “An ask”</p>
 <p>... Why the thing exists has been looked <span class="cut">up, and a leftover makes no question.</span> <span class="add">up.</span> Then say whether the path to PLAN’s next target needs the answer. For microGPT, say which of its lines change and how fast it runs under each option.</p>
@@ -766,7 +806,6 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">references/delegating.md, “Ways to start a worker”</p>
 <p><code>SendMessage</code> with its ID reaches it while it runs, and wakes it after it has finished. <span class="cut">Its cache lives five minutes, so a later question pays for its whole context once more.</span> </p>
 <p class="where-in">references/delegating.md, “What a worker has”</p>
-<p>It loads <code>fortress-repo</code> by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as <code>.claude/skills/coordinator/references/analysis.md</code> for a <span class="cut">study.</span> <span class="add">question on how we work.</span></p>
 <p>A probe puts its report, patch and programs into the <code>probes/</code> folder that its brief names. <span class="cut">A report that only feeds another report goes into an <code>evidence/</code> folder beside it, with no line in the index, so that a study has one line there.</span> </p>
 <p class="where-in">references/delegating.md, “What exists already”</p>
 <p>Workflows, each with a README that gives the call and what to do afterwards: <code>record-clarity/</code><span class="add">, the clarity workflow,</span> rewrites entries of the record, <code>ledger-clarity/</code> and <code>ledger-pass/</code> rows of the gap ledger, <code>orientation/</code> the chapter on how the revived language differs, <code>record-landing/</code> brings the record in line after a batch. <span class="cut">The batch has <code>references/batch.md</code></span> <span class="add">More on each: <code>references/consolidation.md</code></span>.</p>
