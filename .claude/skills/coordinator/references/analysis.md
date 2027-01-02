@@ -17,7 +17,8 @@
 - What a day, a context or a kind of worker spent: `workbench.py --sum`. A worker that runs has no line in it yet, nor in `--workers`, and one that was killed gets it after three hours. `spend.py` counts the transcripts in a folder, also of those that still run (`references/delegating.md`, "Watching a run").
 - The spend of a batch: its own record, `explorations/coordinator/CLIMB-BATCH-<N>.md`, and its post-batch review. How it is split by role and kind of work: `explorations/coordinator/tools/transcript-study/README.md`.
 - What filled your context, turn by turn, since the last compaction: `python3 explorations/coordinator/tools/turn-spend.py --short`, with `--since` and `--until` for a span.
-- A token is 2.5 to 3 bytes of a file. So the cost of a boot is reckoned from the sizes of its files. `/context` shows what the last call held.
+- What a boot cost, and which part of it how much, for each boot since September: `python3 .claude/skills/coordinator/scripts/boots.py`.
+- A token is 2.5 to 3 bytes of a file. `/context` shows what the last call held.
 
 ## Finding out what happened
 

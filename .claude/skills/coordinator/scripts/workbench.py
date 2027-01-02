@@ -428,7 +428,7 @@ def files_until(c, moment, base=None, programs=False):
     path = lenses.lens_file(os.path.join(BACKUP, 'workbench') if base is None else base, 'files', part.name)
     found = lenses.lines(path)[1:] if os.path.exists(path) and (part.path and not part.open or base) else lenses.files_of(raw_details(part, following, base), history())
     time = {r['id']: r['ts'] for r in c if r['kind'] == 'call'}
-    found = [dict(r, timestamp=r.get('timestamp') or time[r['id']]) for r in found]
+    found = [dict(r, timestamp=r.get('timestamp') or time[r['id']]) for r in found if r.get('timestamp') or r['id'] in time]     # the live transcript can have grown since c was read
     if programs:
         found = sorted(found + [dict(id=r['id'], timestamp=r['ts'], file=None, how='program') for r in raw_details(part, following, base) if r['kind'] == 'call' and lenses.hidden(r, history())], key=lambda r: r['timestamp'])
     return [r for r in found if r['timestamp'] <= moment]
