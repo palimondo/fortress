@@ -1,4 +1,4 @@
-<!-- Step 4 of PLAN's "The way to the next batch", as a proposal for the curator on the morning of 1 January 2027: what the skills, the role files and the batch's script need before the next batch, by the three arcs on FACTS, on what reaches a worker, and on orders when their texts are written anew. First the message that can go to the curator; under it, for each thing, what is tried now, on which step or point of an arc it rests and what speaks against it, whether it failed before, what can go for it, what will show that it worked, its cost and who does it. Nothing of it is begun. -->
+<!-- Step 4 of PLAN's "The way to the next batch", as a proposal for the curator on the morning of 1 January 2027: what the skills, the role files and the batch's script need before the next batch, by the three arcs on FACTS, on what reaches a worker, and on orders when their texts are written anew. First the message that can go to the curator; under it, for each thing, what is tried now, on which step or point of an arc it rests and what speaks against it, whether it failed before, what can go for it, what will show that it worked, its cost and who does it. Nothing of it is begun but one piece: the reading list of each change stands in the batch record again, by his word of 2 January (`418429058f`), and left the message. -->
 
 # Step 4: what the next batch needs from the arcs
 
@@ -18,7 +18,7 @@ Prepared at 04:30 UTC on 1 January 2027 by a clone of the coordinator. The propo
 > **What gets built**
 > 1. **No rewritten text lands unchecked.** The script that starts the writer of a skill also starts two fresh readers. One holds the new text against the whole old one. The other holds it against your own orders, since the old text can't show what it had lost already. Each loss needs an answer before the text lands. One part of the workers' skill has been compared with its old text at 29 landings, and something was wrong 25 times.
 > 2. **Before each launch, a script shows what the workers are told now and weren't told last time, and what is gone.** You get the few lines that matter together with my question for your go. Nobody has done this before a launch yet. In October it would have shown that the facts had fallen out.
-> 3. **The plan shows each change's reading list again,** with the reason for each entry, where you can read it. And each change names the rule that it builds and where in the language that rule has to hold. Worker and skeptic both get this, and the skeptic starts from the rule.
+> 3. **Each change names the rule that it builds** and where in the language that rule has to hold. Worker and skeptic both get this, and the skeptic starts from the rule.
 > 4. **The plan's reviewer checks what each change rests on.** Three times, a wrong sentence in our record sent a batch in a direction that you didn't want.
 > 5. **After the batch,** a script names the facts whose method no longer exists, and the review gives every remedy whose test is due an answer.
 >
@@ -82,11 +82,8 @@ So it can be told him as above, and not as "sentences don't work".
 - **Proposal:** the typed part shrinks to four entries that `planner.md` names: the target, the review of the code, the probes' reports, the last review. Nothing else is typed.
 - **Shown by:** the facts for each change, from the count of point 2, beside the 1.7 of batch 46.
 
-**The reading list.**
-- **Now:** in a file of its own, `plan-N/manifest/listsN.py`, since batch 43. Before, in batches 27 to 42, the record had it with its reasons (`the-open-gaps-of-a-file`). It fell out at the word "shorter", and he heard of it a week later.
-- **Proposal:** the list stands in the batch's record, under each change. The program that writes the script's block takes it from there and from nowhere else, so it cannot fall out of the record without the batch losing it. That program and its check are written anew for each batch today (`gen46.py`, `check46.js`) and become one for all.
-- **Goes:** `listsN.py`.
-- **Shown by:** he can read it in the plan that he is asked to agree to.
+**The reading list. Done** on 2 January 2027 at his word, "Bring back all six rules" (`30a17ecb-775d`; `418429058f`): the batch record has under each rung the list with its reasons, by `batch-roles/planner.md`. Before, in batches 27 to 42, it had stood there (`the-open-gaps-of-a-file`), and since batch 43 only in `plan-N/manifest/listsN.py`.
+- **Left of it:** the program that writes the script's block takes the list from the record and from nowhere else, so it cannot fall out of the record without the batch losing it. That program and its check are written anew for each batch today (`gen46.py`, `check46.js`) and become one for all. `listsN.py` goes.
 
 **The worker.**
 - **Known gaps in the files it edits:** item 727, which waits for him and has its own message (`two-asks.md`, 1). If he takes its first option, the script asks for an answer to each gap. The rule was lost twice as a sentence (`a-rule-that-lives-in-plans`).

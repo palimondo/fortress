@@ -4,7 +4,7 @@
 
 "He" is the curator. Words in quotation marks are his, unless a text of ours is named. `workbench.py CODE` prints a message. Times are UTC.
 
-**The count.** 35 rules fell out and work went on without them. 20 of them were his orders, or had his yes. 28 stand again today. Seven do not, and one of these seven is his order. Beside these, about ten small conditions of the role files stayed out after a weighing (A8).
+**The count.** 35 rules fell out and work went on without them. 20 of them were his orders, or had his yes. 28 stood again when this was looked up, and the other seven stand again since 01:20 UTC on 2 January 2027 (`418429058f`, A). One of these seven is his order. Beside these, about ten small conditions of the role files stayed out after a weighing (A8).
 
 **Not in this count:**
 - The three about FACTS that he knows already: the number of bytes for a new fact, the facts on the workers' lists, the sentence that says when the clarity workflow runs. Nor his order to clean up FACTS before each batch, which another step replaced on 2 November.
@@ -12,19 +12,28 @@
 - Rules that were turned into something else (D), and orders that never got into a text at all (E).
 - **65 more rules that the writers of 25 December left out on purpose,** 50 from the coordinator's skill and 15 from the workers', each marked "Left out" on the two pages old against new, often with a reason. He was told in the chat on 25 December, 10:20, that the pages say "what got lost, what shifted, and what's new" (`d31a0a21-af37`). That rules were left out on purpose was not said, and by 31 December there was no comment of his on these pages. I read all 65 lines. A1 and A3 to A7 are the ones among them where nothing took the place of the rule, or where it was his order. The others are covered elsewhere by the page's own account, which I did not check one by one.
 
-## A. Still gone today
+## A. Still gone on 2 January 2027, and back since 01:20 UTC that day
+
+1 came back as his order, and 2 to 7 at his word, "Bring back all six rules" (01:16 UTC, `30a17ecb-775d`), all in `418429058f`. 8 is as it was.
 
 1. **The ban on fancy style in what the coordinator writes to him. His order.** "Use no metaphor, no flourish, no closing line that sums up, and no coda after a semicolon", and "active voice, one word for one thing".
    - His words: "Drop the smart Alec essayist register before I blow a fuse!!! Restate advice in plain English." (15 September, `aa2a31f3-639b`). An hour later: "Register's slipping again. Plain English, no essayistic livery flourishes!" (`cef71c57-bcd3`).
    - It stood in the record since 15 September (`cc1dd66a49`) and in the coordinator's skill since 13 October (`7b434aae52`).
    - It went on 25 December with the rewriting of both skills (`91fccf8516`). In its place stands a description of the habit: "Your habit is to press a thought into a phrase that sounds finished, and he cannot tell what is meant." "Plain, short, literal sentences, halfway to ASD-STE100" stayed.
    - The page old against new lists it as "Left out". Nobody told him. The check of 31 December against his orders did not bring it back. On 1 January he stopped at just this style: "This writing style full of Claudisms, I cannot stomach this."
+   - **Back** in `418429058f`: `SKILL.md` of the coordinator, "Talking to the curator", first paragraph.
 2. **The reading list of each change, in the batch's plan where he can read it.** The numbers of the facts, decisions and gaps that the worker reads first, each with its reason. Our practice since 6 November, no order of his. It went with the short plan of climb batch 43 on 23 December (`64b86bac61`). A clone found it on 30 December. The workers still get the list, but it stands only in a program's file. The proposal for step 4 brings it back.
+   - **Back** in `418429058f`: `batch-roles/planner.md`, "Each rung's briefing".
 3. **All workers are switched to Fable only at his word.** Ours, of 16 November (`a0535eb9a8`). Left out on 25 December. Today the text says only what the switch is for: "for a week in which he wants the Fable budget used".
+   - **Back** in `418429058f`: `references/delegating.md`, "Which tier runs what".
 4. **He hears before the launch if something that he wants in a brief would spoil a comparison of models.** Ours, of 13 December. Left out on 25 December.
+   - **Back** in `418429058f`: `references/delegating.md`, "When you send for a judgement".
 5. **When he replaces a decision, its entry in POSITIONS is gone over whole.** Ours, older than 13 October. Left out on 25 December. The page says itself that for this case "nothing is said".
+   - **Back** in `418429058f`: `references/record.md`, "The pass".
 6. **When his memory and a report differ, he also hears what each side got right.** Ours, of 5 November. Left out on 25 December. That the source is looked up and its words are given to him stayed.
+   - **Back** in `418429058f`: `SKILL.md`, "Be a partner".
 7. **A job of several steps goes to one worker whole.** Ours, of 22 December (`5cec424377`). Gone on 25 December. The page says: "the sentence is missing".
+   - **Back** in `418429058f`: `references/delegating.md`, "Cut the job where the judgement changes".
 8. **About ten small conditions in the files for the workers of a batch.** Some twenty had fallen out on 23 December while long sentences were shortened (`e26f6a9bd4`). All came back that evening (`b9a9881afb`). He asked why they had been cut and whether bringing them back undoes the shortening (`a798d2ff-eeb8`). Then each was weighed by the wrong outcome that it stops, and about half went out again (`bdae203f2c`). He knew the number and not the sentences. They stand in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 3.
 
 ## B. Fell out, was missed, and stands again
