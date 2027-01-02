@@ -167,6 +167,18 @@ They were found after his question "What else was lost in the writing?" (2 Janua
 - `references/record.md`, "The pass": a decision that he replaces gets the pass over its whole entry. It had come back on 25 December and was struck the same day, since "A premise that he corrects" in `SKILL.md` was held to cover it.
 - The seventh, each rung's reading list in the batch record, stands outside the skill: `explorations/coordinator/batch-roles/planner.md`, "Each rung's briefing".
 
+## Changes that the rewriting had cut, back again, 2027-01-02
+
+A reader held the 111 changes of the page of skill drafts, 103 to 253, against the texts of 2 January (`explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/approved-changes.md`, whose numbers stand in brackets). The curator takes them for the way we work: "I assume these all did survive the principled rewrite of the skills" (2 January, 01:47 UTC, on the page). What had his word or his yes is back; of the rest, what somebody acts by.
+
+- `references/batch.md`, "The workflow" and "The landing", and `SKILL.md`, "A commit holds what you wrote" (227): a step against a decision of his, or one that cannot be undone, waits for his go before it reaches `main`. His choice of 7 November, `fe9b7824-ac1c`: "Lift it once the review finds nothing against the push. I push without asking you again. If the review finds something, I bring it to you first." That no push is held for any reason was the coordinator's step of 28 December (`2690c2f0-13d0`), and he had not answered it. Every other push goes at once, by his order of that day (`ea18ec58-cb7c`). That the wait comes before the gather is the coordinator's reading: since 28 December the gather's push is the first on `main`.
+- `SKILL.md`, "What matters reaches the curator" (149): "a line of its three programs, its speed or its readability", as it stood until 31 December. His words of 8 December: "all the same things should apply" (`7be91ca3-2f65`).
+- `SKILL.md`, "A question or an order of work" (140): the boot note's next question, in the sense of draft 202, which he approved on 22 December.
+- `references/delegating.md`, "A judge is somebody who did not make the thing" (228): when two designs are built. His words of 23 December, 15:16 UTC: "that should go to a different worker after both are done to compare those designs and prepare the report".
+- `references/delegating.md`, "Take past words" (236): a small fetch goes to a clone. "Look it up in your clone." (`e85a693c-fc18`)
+- `references/delegating.md`, "When you send for a judgement" (153) and "The worker finishes its own work" (215), and `references/skill-rewrite.md`, "The method", step 3 (108): the coordinator's own rules.
+- Left out, and why: that list of changes, under each.
+
 # The text up to `8ba00e9c91`
 
 The skill was written from scratch on 2026-10-13 by the skill writer, from the writer's task `explorations/coordinator/process-engineering/coordinator-writer-task.md`. Entries are cited by number (`facts-extract.sh P-143`). "HELD n" is line n of `explorations/coordinator/HELD.md` at `55847bd34`. "Protocol" is `explorations/protocol.md` and "README" is `explorations/coordinator/README.md` at `fb1aa7c7b`. "Settled by the coordinator" marks a default that the coordinator took in the writer's task, section 4, on 2026-10-13.

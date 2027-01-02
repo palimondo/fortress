@@ -24,7 +24,7 @@
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
 // message and change the order only between rungs, so they may differ at a resume (trials/trial-lanes.js there: 3 lanes,
-// then 1). args.mended and args.gatherAnyway act after the last rung, and args.mended changes the gather's message and those
+// then 1). args.mended, args.answered and args.gatherAnyway act after the last rung, and args.mended changes the gather's message and those
 // after it, of agents that had not started. args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
@@ -863,6 +863,9 @@ const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.la
 // coordinator has had mended on their branches since: they count as approved. args.gatherAnyway: the approved rungs go on alone.
 const MENDED = (args && Array.isArray(args.mended)) ? args.mended : []
 const GATHER_ANYWAY = !!(args && args.gatherAnyway)
+// args.answered: ids of rungs whose open steps the curator has answered, or that were mended since. They no longer hold the gather.
+const ANSWERED = (args && Array.isArray(args.answered)) ? args.answered : []
+ANSWERED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.answered names no rung of this run: ' + id) })
 MENDED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.mended names no rung of this run: ' + id) })
 
 const BATCH_DIR = 'explorations/compile-ladder/climb-batch-' + BATCH
@@ -1252,10 +1255,11 @@ function runsAgain(repair, others, red, decision) {
 }
 function stepOfRun(r) { return r ? (r.how === 'stage' ? STAGE_STEP[r.test] : RUN_STEP[r.how]) : undefined }
 
-// Nothing holds the push: every commit of the batch is on GitHub before the landing, since whoever commits pushes (the
-// curator's rule); that the hold is gone with it is the coordinator's step, 2026-12-28. A step taken that
-// cannot be undone, or that still acts against a decision on record after the repairs, stands open: the landing writes it
-// into the record, and the result names it for the coordinator, who puts it to the curator. The points
+// Whoever commits pushes at once (the curator's rule of August, and of 2026-12-28). The one exception is the curator's choice
+// of 2026-11-07, fe9b7824-ac1c: a step that cannot be undone, or that acts against a decision on record, goes out only after
+// the curator's go. So one that a rung reports ends the run before the gather, whose push is the first on main, until
+// args.answered names the rung. One that the review or a repair reports later stands open, since the merged code is pushed by then: the landing
+// writes it into the record, and the result names it for the coordinator, who puts it to the curator at once. The points
 // are read from each landed rung's last worker and its skeptic, the review, and the repairs on the
 // merged tree; an entry that is not an object with a boolean staysOpen stays open too. Each repair on the
 // merged tree, in order, is given the points that are still open and can be undone (cannotBeUndone
@@ -1268,7 +1272,7 @@ function openState(landed, review, repairs) {
   const points = []
   const add = (fromOf, list) => [].concat(list === undefined || list === null ? [] : list).filter(isOpen)
     .forEach(s => points.push({ id: 'open.' + (points.length + 1), from: fromOf(s), s }))
-  landed.forEach(r => add(() => r.rung, [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || [])))
+  landed.filter(r => !ANSWERED.includes(r.rung)).forEach(r => add(() => r.rung, [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || [])))
   if (review) add(s => (s && s.rung) || 'review', review.pointsReached)
   for (const k of Object.keys(repairs || {})) {
     const rp = repairs[k]
@@ -1657,6 +1661,13 @@ if (withheld.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
 if (approved.length === 0) {
   log('No rung approved; nothing to gather. ' + rungs.map(r => r.rung + ': ' + r.state).join(', '))
   return finish({ landed: false, reason: 'no rung approved' })
+}
+const heldBy = openState(approved, null, {})
+if (heldBy.length) {
+  const held = heldBy.map(h => h.from).filter((id, i, all) => all.indexOf(id) === i)
+  log('The run stops before the gather, with every branch pushed: ' + heldBy.length + ' step(s) that cannot be undone or act against a decision on record wait for the curator: ' + heldBy.map(openLine).join('; ')
+    + '. After the curator\'s go, or once the rung is mended on its branch, resume with args.answered ' + JSON.stringify(held) + ' beside the launch\'s args')
+  return finish({ landed: false, reason: 'waits for the curator: ' + held.join(', '), heldBy: heldBy.map(openLine) })
 }
 log('Approved: ' + approved.map(r => r.rung + ' (' + r.state + ')').join(', ')
     + (notLanded.length ? '. Not landed, findings folded anyway: ' + notLanded.map(r => r.rung + ' (' + r.state + ')').join(', ') : '')

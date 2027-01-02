@@ -8,7 +8,7 @@ Your message gives the values of this run, and your role's file says what the ro
 
 The rule stands in the skill's `exploring.md`, "The choices that are yours". In a batch, what you return has these forms.
 
-Two kinds of step nobody takes: one that cannot be undone, and one that acts against a decision on record. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing. If no repair mends it, it goes to the curator as a question after the landing.
+Two kinds of step nobody takes: one that cannot be undone, and one that acts against a decision on record. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. The curator decides it: the run waits before the gather for what is known by then, and what shows later goes to him at once, if no repair mends it.
 
 - **A point to report** is a change of a kind that the rung's list names, such as a value that programs now print otherwise. It lands and holds nothing. List it with its evidence.
 - **An item for the curator**, the person who directs the project, goes in `forCurator`, and opens with its kind. A *fork*: the sources leave two answers. An *ask*: the answer would reverse or reread a decision on record. A *settled fix*: one answer remains, but the work is not your role's; say what settles it. A *form* item: a question about the form of the record.
