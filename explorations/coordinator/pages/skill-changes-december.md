@@ -187,6 +187,7 @@ The reviewer also looks at open points, at known gaps that were left, and at our
 - **25 December, the coordinator's rule.** The reviewer looks whether our last remedies worked, because nobody had looked before.
 - **28 December.** What a batch leaves open goes to this reviewer. Only what goes against a decision of yours, or cannot be undone, comes to you.
 - **31 December, from your words.** On 29 December you had asked for "a special note in the review" if somebody rewrites a method and leaves a known gap in it. The reviewer now names each one, and who left it and why.
+- **January.** The reviewer also answers each review point whose time has come: change 256 above.
 
 ## references/batch.md | What the record landing leaves to you
 What the message to you holds is now told in one place
