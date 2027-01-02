@@ -1,4 +1,4 @@
-<!-- The brief for the synthesis of the two reports on FACTS, ordered by the curator on 1 January 2027 (c86b0554-8fc5, 2e8a25a0-6b2c). Written by the coordinator on 2 January 2027, 04:45 UTC. -->
+<!-- The brief for the synthesis of the two reports on FACTS, ordered by the curator on 1 January 2027 (c86b0554-8fc5, 2e8a25a0-6b2c). Written by the coordinator on 2 January 2027, 04:36 UTC. -->
 
 # Bring the two reports on FACTS together
 
