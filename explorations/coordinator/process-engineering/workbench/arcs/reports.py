@@ -13,7 +13,7 @@
 import html, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE.split('/explorations/')[0]
 PAGE = {'facts': 'https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke'}
-TEXTS = {'arc-design': dict(url='', path='explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md', title='The arc, second iteration',
+TEXTS = {'arc-design': dict(url='https://claude.ai/artifact/XB2kGpjQCUs1nfjo56VUtY', path='explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md', title='The arc, second iteration',
     made='What went wrong, the requirements and the design', eyebrow='Fortress revival &middot; the workbench &middot; 2 January 2027',
     search='The design of a level of memory above the episodes of a long project: one topic followed through all its months. Why the first try failed, eleven requirements, the technical design and a trial by real questions. A reader selects a section to have it read aloud and comments on it. One reading column. Also called a topic map, a semantic index or a hierarchical memory.'),
   'long-context': dict(url='https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8', path='explorations/coordinator/process-engineering/long-context-2027-01-01/WALKTHROUGH.md', title='Your words on the dumb zone',
