@@ -1,3 +1,4 @@
+<!-- Points 1 to 3 have his go since 2 January 2027 ("And start 1 to 3."). Point 4, the comparison before a launch, is out at his word of the same hour: "I still don't see the point of your point 4. We fix our process. This will serve no purpose. I don't understand your motivation there." What stands below is the proposal as it went to him. -->
 <!-- Step 4 of PLAN's "The way to the next batch", written anew by the coordinator at 04:55 UTC on 2 January 2027 from the synthesis of the two reports on FACTS (workbench/arcs/facts/reports/final.md). It replaces step-4-from-the-arcs.md. First the message for the curator, then what it rests on and what of the old proposal is out. It waits for his go; nothing of it is begun. -->
 
 # Step 4 again: the mending of the skills and prompts before the next batch

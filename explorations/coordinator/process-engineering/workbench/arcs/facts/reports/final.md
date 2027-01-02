@@ -43,6 +43,8 @@ On 8 October the facts fell off the lists in this way. On 5 November another rew
 
 I propose a step before each launch. A program puts two things side by side: what the planner and the workers are told now, with their lists, and what they were told in the batch before. A fresh reader says where somebody would now act in another way. You get these few lines together with the question for your go. The reader does not report each missing sentence. You looked at several such alarms on 2 January, and most were false: the new text covered the case, or the old reason was gone. By the coordinator's estimate this costs 400,000 tokens to build and 100,000 for each launch. The step does not cover the coordinator's own skill. Today the planner's file and the manual for a batch both say what belongs on a worker's list. I would keep that in the planner's file alone. [step-4-from-the-arcs.md, 2; what-was-lost.md, B19 to B23]
 
+You refused this step on 2 January 2027: "We fix our process. This will serve no purpose." It is not built. [8b41b991-3fed]
+
 ## What the next batch has to show
 
 Only the next batch can show three things: whether fewer needless facts come in, whether the planner gives each worker the right ones, and whether the reader before the launch finds what has changed. The review after the batch has to answer this, and the coordinator has to tell you. Once it did not do so. On 5 December it told you that the next batch would test a new rule against the growth of FACTS. Two days later the file had grown, and you were not told. [walkthrough 01]
