@@ -119,7 +119,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><a href="#arc-design-4">4. The technical design</a>
 <ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-6">How an arc is written</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-8">Every level goes through its scripts</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-9">The annotations bring each model its context</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-10">Is every sentence grounded?</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-5">5. How new talk becomes episodes and arcs by itself</a>: <span class="tagged">new</span>
-<ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">The writer gives something back</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">When does new talk still belong to the last episode?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-8">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-9">What it costs</a>: <span class="tagged">new</span></li></ul></li>
+<ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">The writer gives something back</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">What stands open helps the marking</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">When does new talk still belong to the last episode?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-8">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-9">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-10">What it costs</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-6">6. The trial</a>: <span class="tagged">new</span>
 <ul><li><a href="#arc-design-6-1">First: the newest talk</a>: <span class="tagged">new</span></li><li><a href="#arc-design-6-2">Then: FACTS once more, and the boot beside it</a>: <span class="tagged">new</span></li><li><a href="#arc-design-6-3">The cost of both</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-7">7. What is open</a>: <span class="tagged">new</span></li>
@@ -511,6 +511,12 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <p><span><strong>What the writer is not asked:</strong> whether a role is wrong.</span> <span>Most of its objections fell on words that our scheme means otherwise.</span> <span>A complaint is marked as a no there, for example.</span></p>
 </section>
 <section class="part item fresh" id="arc-design-5-5">
+<h3>What stands open helps the marking</h3>
+<p><span>The model that marks new talk sees only the last points before it.</span> <span>So it can't tie a message of today to an order of three weeks ago.</span> <span>What stands open could help it, and that list exists:</span> <span><code>marks.py --owed</code>, built on the annotations at your word of 24 December (&quot;You know, the open points&quot;).</span> <span>Each open matter in it is a point with an ID already, so nothing in the episodes has to be marked for this.<span class="src" data-t=" [ed63b51f-05b0]"></span></span></p>
+<p><span>Today the list is far too long, 2,248 matters with 9,796 entries.</span> <span>Most of them are done, and no tie says so.</span> <span>Of the ties that the trial above found missing, half say just that.</span> <span>So the two belong together: the writer's second question closes what is done, and what is left is short enough to be given to the model that marks, for the topics of the new talk.</span> <span>The Sonnet inventory stays beside it: it reads the last stretch whole and holds it against the files, which the marks can't do.</span></p>
+<p><span>To be tried: ties over long distances that are known, once with the open matters of the topic and once without.</span></p>
+</section>
+<section class="part item fresh" id="arc-design-5-6">
 <h3>When does new talk still belong to the last episode?</h3>
 <p><span>The draft before this one closed an episode after three days without news.</span> <span>That number was a guess of the coordinator's.</span> <span>You asked what the episodes that we have say about it.<span class="src" data-t=" [ac726435-8f74, evidence/episode-ends.py]"></span></span></p>
 <p><span><strong>How we split them on 31 December.</strong></span> <span>No clock was used.</span> <span>First a writer had made a file for each fault, and that tore one talk into several files.</span> <span>So for each stretch of the talk one worker read all files and decided anew which of them are one talk.</span> <span>The question was whether one message led to the next. 78 accounts were joined from several files that way, and 62 files or parts were kept apart, each with its reason.</span></p>
@@ -536,17 +542,17 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <p><span>A script gives the model what it can find: what stood open in the episode, how long it has been silent, and whether a point of the new talk is linked to one of its points.</span> <span>Such a link helps and does not decide either.</span> <span>It was there in 47 percent of the cases where the matter came back after more than a day, and in 24 percent of the new episodes within a week.</span></p>
 <p><span><strong>What this data can't tell.</strong></span> <span>It shows how one reader for each stretch cut the talk, and the coordinator had chosen the stretches before.</span> <span>You accepted three accounts and did not look at the cuts.</span></p>
 </section>
-<section class="part item fresh" id="arc-design-5-6">
+<section class="part item fresh" id="arc-design-5-7">
 <h3>When it runs</h3>
 <p><span><strong>When a part of the talk ends,</strong> by a compaction or a <code>/clear</code>, and after a pause of three hours.</span> <span>At these moments the coordinator loses its own view of the talk.</span> <span>After each turn would be too often, because an episode would then be written ten times a day.</span></p>
 <p><span>It takes some minutes until the last talk is marked and the episodes are written.</span> <span>The boot does not wait for that.</span> <span>For the last hours the coordinator has the summary and the inventory.</span></p>
 </section>
-<section class="part item fresh" id="arc-design-5-7">
+<section class="part item fresh" id="arc-design-5-8">
 <h3>Where episodes and arcs lie</h3>
 <p><span><strong>The annotations go with the backup of the transcripts. The episodes and the arcs do not.</strong></span> <span>They lie on <code>main</code>, and somebody commits them by hand.</span></p>
 <p><span>They move to the other lenses, into the folder of the workbench that the backup commits and pushes.</span> <span>You agreed to this and to the pause of three hours.<span class="src" data-t=" [ac726435-8f74]"></span> A step that runs by itself can't write to <code>main</code>: while a batch is gathered there, nobody may commit.</span> <span>In the workbench's folder one lock and one commit serve all levels.</span> <span>The briefs and the programs stay on <code>main</code>.</span> <span>Links from our reports to an episode have to be changed once.</span></p>
 </section>
-<section class="part item fresh" id="arc-design-5-8">
+<section class="part item fresh" id="arc-design-5-9">
 <h3>What keeps it safe</h3>
 <ul>
 <li><span>The models get no tools, so they can change nothing.</span> <span>A script writes the files.</span></li>
@@ -555,7 +561,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><span>Each episode says that it was written by this process, until a person has looked at it.</span></li>
 </ul>
 </section>
-<section class="part item fresh" id="arc-design-5-9">
+<section class="part item fresh" id="arc-design-5-10">
 <h3>What it costs</h3>
 <p><span>Some 0.1 million tokens each time an episode is written, with its check and its arcs, in place of 0.4.</span> <span>With two episodes a day, each written twice on average, that is some 2.8 million tokens a week, or 0.7 percent of your week.</span> <span>These are estimates, and the trial counts them.</span></p>
 <p><span><strong>What the upkeep really costs is counted by itself,</strong> as you asked on 2 January.</span> <span>The command <code>workbench.py --week FROM TO</code> says what each day of the workbench took of your week, apart from the talk, the clones and the batches.</span> <span>Each step that runs by itself works in a folder with its own name, and by that name a script counts it.</span> <span>So the episodes and the arcs will show up there from their first run.</span></p>
