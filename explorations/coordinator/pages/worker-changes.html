@@ -124,12 +124,13 @@ section.part.group > details.beside { margin-top: 22px; }
 <header class="masthead">
 <p class="eyebrow">Fortress revival &middot; the workers’ texts &middot; 2 January 2027</p>
 <h1>Changes for the workers</h1>
-<p class="standfirst">What changed before the next batch, at your word of 2 January 2027, “And start 1 to 3.”: 5 changes in the workers’ skill, in the files of the batch’s roles and in the manual. What changed in the coordinator skill by the same word stands on <a href="https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC">its own page</a>.</p>
+<p class="standfirst">What changed before the next batch, at your word of 2 January 2027, “And start 1 to 3.”: 6 changes in the workers’ skill, in the files of the batch’s roles and in the manual. What changed in the coordinator skill by the same word stands on <a href="https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC">its own page</a>.</p>
 </header>
 <nav class="parts" aria-label="Sections">
 <h2>Sections</h2>
 <ul>
 <li><a href="#s1">Changed rules</a></li>
+<li><a href="#s2">No rule changed</a></li>
 <li><a href="#words">Words used on this page</a></li>
 </ul>
 <h3>Changed rules</h3>
@@ -140,6 +141,10 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l4">4 &middot; The review of a batch’s plan has its instructions in a file</a></li>
 <li><a href="#l5">5 &middot; The review after the batch has its instructions in a file</a></li>
 </ul>
+<h3>No rule changed</h3>
+<ul>
+<li><a href="#l6">6 &middot; Which step 7 is meant</a></li>
+</ul>
 </nav>
 <section id="s1" class="part">
 <h2>Changed rules</h2>
@@ -148,24 +153,25 @@ section.part.group > details.beside { margin-top: 22px; }
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">.claude/skills/fortress-repo/references/records.md, “Writing to the record”</p>
 <p>FACTS holds what is true of Fortress and changes what a later worker does. Whoever writes an entry asks what a later worker <span class="cut">would get wrong without it.</span> <span class="add">or planner would see if it were missing. If a test that fails, a message, or a comment at that place in the code would tell them, FACTS does not need it. It holds what nothing else would tell them in time.</span></p>
+<p>If your brief lets you write FACTS, each fact <span class="add">that nothing else would tell in time</span> is a new entry in the section of its topic, in the commit that establishes it. <span class="add">Your report names the others, with what tells them.</span> Its detail is in a section of your report: the file:line citations, the commands with their output, and the measured numbers. ...</p>
 <p><span class="cut">  If you know what a later worker would get wrong without the fact, add a clause on it. If you know of nothing, hand the fact over all the same.</span></p>
 <p><span class="add">  Add in a clause what would tell a later worker the same if FACTS did not: the test that fails, the message, the comment, or nothing that you know of. Hand the fact over in each case.</span></p>
 <p class="where-in">explorations/coordinator/batch-roles/record.md, “The pass over FACTS”</p>
 <p><span class="cut">Ask of each draft first whether a later worker or planner would do something wrong without it. If a repair has only made Fortress do what anybody expects, its test and the closed row hold that, and the draft does not go in. The same question goes to an entry whose row this batch closes: if nothing in it is needed any more, move it into its history with <code>record.py remove</code>, and say why.</span></p>
-<p><span class="add">Ask of each draft first what a later worker or planner would see if it were missing. A test that fails, a message, or a comment at that place in the code tells them by itself, and then the draft does not go in. It goes in only if nothing would tell them in time. So a repair that only makes Fortress do what anybody expects gives no entry: its test and the closed row hold that. Name the test or the comment itself. That somebody might make a mistake is no answer, since one can think of a mistake for every draft. Your answer stands in <code>RECORD.md</code>, and not in the entry.</span></p>
+<p><span class="add">Ask of each draft first what a later worker or planner would see if it were missing. A test that fails, a message, or a comment at that place in the code tells them by itself, and then the draft does not go in. It goes in only if nothing would tell them in time. So a repair that only makes Fortress do what anybody expects gives no entry: its test and the closed row hold that. Name the test or the comment itself. That somebody might make a mistake is no answer, since one can think of a mistake for every draft. Your answer stands in <code>RECORD.md</code>, and not in the entry. The question is for what is new. An entry on file that the batch made false is corrected or removed in any case, since it misleads whoever reads it.</span></p>
 <p><span class="add">An entry whose row this batch closes is looked at too: if nothing in it is needed any more, move it into its history with <code>record.py remove</code>, and say why.</span></p>
 <p>In <code>RECORD.md</code>, under “The pass”: a line for each <span class="cut">draft that stayed out and</span> <span class="add">draft, with what would tell a worker the same, or that nothing would, and whether it went in; a line for</span> each entry that left; each entry that you wrote or changed; each sentence of your own in it, with the question that keeps it; each rule of work and each unknown term that you met, for the skill writer.</p>
 </div></div>
-<div class="note"><p><strong>Changed rule,</strong> point 1. Before, the question was what a later worker would get wrong without the fact. For that one, everybody finds an answer: at the last batch the question kept out one fact of 15. Now the worker who enters the facts has to name the test, the message or the comment that would tell a worker the same, or say that nothing would. What makes an old fact leave is unchanged.</p></div>
+<div class="note"><p><strong>Changed rule,</strong> point 1. Before, the question was what a later worker would get wrong without the fact. For that one, everybody finds an answer: at the last batch the question kept out one fact of 15. Now the worker who enters the facts has to name the test, the message or the comment that would tell a worker the same, or say that nothing would. An entry on file that a batch made false is corrected in any case. What makes an old fact leave is unchanged.</p></div>
 </section>
 <section id="l2" class="part item">
 <h3><span class="num">Change 2</span>Programs look for names that are gone and for line numbers</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">.claude/skills/fortress-repo/references/records.md, “Writing to the record”</p>
-<p>An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself. <span class="add">In FACTS it names the method, the class or the section, since the next edit of a file makes a line number false. <code>record.py</code> refuses one.</span></p>
+<p>An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself. <span class="add">In FACTS it names the method, the class or the section, since the next edit of a file makes a line number false. <code>record.py</code> refuses one in a text that still changes.</span></p>
 <p class="where-in">explorations/coordinator/batch-roles/record.md, “The record”</p>
 <p><span class="cut"><strong>Cited lines that moved.</strong> An entry cites a place by its name, which stays true when the file changes. So look at each file that <code>git diff --name-only $BASE HEAD</code> prints. Where FACTS cites a line of it that has moved, put the method’s name in place of the number, through <code>python3 explorations/coordinator/tools/record.py set</code>. For code that is in no method, name the class, and in the specification the section.</span></p>
-<p><span class="add"><strong>Names that are gone.</strong> An entry of FACTS cites a place by its name: the method, for code in no method the class, in the specification the section. So a rung that renames or removes something makes entries false that no report names. <code>python3 explorations/coordinator/tools/names-gone.py --now $BASE HEAD</code> lists the entries, as they stand now, that name something which <code>$BASE</code> had and <code>HEAD</code> has not. Put the name of today into each, or correct the sentence that no longer holds, through <code>python3 explorations/coordinator/tools/record.py set</code>. Run it again at the end. An entry that it still lists names the old thing on purpose, and <code>RECORD.md</code> says why. The head of the script says which names it does not see.</span></p>
+<p><span class="add"><strong>Names that are gone.</strong> An entry of FACTS cites a place by its name: the method, for code in no method the class, in the specification the section. So a rung that renames or removes something makes entries false that no report names. <code>python3 explorations/coordinator/tools/names-gone.py --now $BASE HEAD</code> lists the entries, as they stand now, that name something which <code>$BASE</code> had and <code>HEAD</code> has not. Put the name of today into each, or correct the sentence that no longer holds, through <code>python3 explorations/coordinator/tools/record.py set</code>. Run it again at the end. An entry that it still lists names the old thing on purpose, and <code>RECORD.md</code> says why. The script reads the code alone, and its head says which names it does not see. A heading of the specification that is gone stands among the lines that <code>record.py check</code> reports under <code>section</code>.</span></p>
 </div></div>
 <div class="note"><p><strong>Changed rule,</strong> point 2. The worker who enters the facts runs a program that lists the facts which name something that the batch has removed or renamed. The program that writes FACTS refuses a line number. The 45 facts that still had one now name the method, the object or the section. The search for moved lines by hand is gone.</p></div>
 </section>
@@ -188,9 +194,10 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">explorations/coordinator/batch-roles/planner.md, “What you get, and what you give back”</p>
 <p><span class="add">Your brief has what holds for this batch alone:</span></p>
 <p><span class="add">its target, and the curator’s words that bear on it;</span></p>
-<p><span class="cut">Your brief names the target of the batch. It also names</span> what was prepared for you: the review of the code that has to change, the probes’ <span class="cut">reports,</span> <span class="add">reports and finished patches with their branches,</span> and the post-batch review of the batch <span class="cut">before.</span> <span class="add">before;</span></p>
+<p><span class="cut">Your brief names the target of the batch. It also names</span> what was prepared for you: the review of the code that has to change, the probes’ <span class="cut">reports, and</span> <span class="add">reports and finished patches with their branches,</span> the post-batch review of the batch <span class="cut">before.</span> <span class="add">before, and a build that stands;</span></p>
 <p><span class="add">what stays out of it, and why.</span></p>
-<p><span class="add">Work on a branch of your own, <code>wip/plan-&lt;N&gt;</code> from <code>origin/main</code>, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. Commit by named paths, and push the branch as you finish a part.</span></p>
+<p><span class="add">Work on a branch of your own, <code>wip/plan-&lt;N&gt;</code> from <code>origin/main</code>, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. The reproducers of a row that you split run against a build that stands already, which your brief names. Commit by named paths, and push the branch as you finish a part.</span></p>
+<p><span class="add">First bring your choice, and end your turn with it: the rungs in a line each, why these and not others, and what you left out. The curator can still have a say then. When the coordinator sends you on, work out the record.</span></p>
 <p>You give back the batch record, <code>explorations/coordinator/CLIMB-BATCH-&lt;N&gt;.md</code>, with the fields of each rung. The <span class="cut">manual</span> <span class="add">manual, <code>explorations/coordinator/climb-batch-workflow.md</code>,</span> says what they hold, in <span class="cut">the section above</span> <span class="add">“Preparing a batch record”</span> and in “The manifest and the scatter”. <code>explorations/coordinator/batch-roles/every-role.md</code>, “What you may decide”, tells a question for the curator from one that the sources settle.</p>
 <p><span class="add">Your final message, at most 4,000 characters in plain words, has:</span></p>
 <p><span class="add">each rung in one line, with what a Fortress programmer or the next step gains by it;</span></p>
@@ -199,7 +206,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="add">the estimate in tokens, from what the last runs wrote;</span></p>
 <p><span class="add">every decision that you took and that the curator might want to take.</span></p>
 </div></div>
-<div class="note"><p><strong>Changed rule,</strong> point 3. The planner’s instructions stood in four places, and one of them was typed anew for each batch. Now they stand in this file, and only what holds for one batch is typed. The list of what a worker reads first came over from the manual.</p></div>
+<div class="note"><p><strong>Changed rule,</strong> point 3. The planner’s instructions stood in four places, and one of them was typed anew for each batch. Now they stand in this file, and only what holds for one batch is typed. The list of what a worker reads first came over from the manual. New in this file: the planner brings its choice of changes first and stops, so that you can have a say before it is worked out. The coordinator’s skill asked for that already, and the planner was never told.</p></div>
 </section>
 <section id="l4" class="part item">
 <h3><span class="num">Change 4</span>The review of a batch’s plan has its instructions in a file</h3>
@@ -208,7 +215,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="add">A batch is planned and not launched. Its plan is the batch record, and the curator, who directs the project, does not read it whole: you read it in the curator’s place. A worker takes its section for true. So what is wrong there costs hours, and is often seen only when it has landed.</span></p>
 <p><span class="add">Load <code>fortress-repo</code> first. Your message gives the record, its branch and worktree, the target that the batch is planned for, and the curator’s words that bear on it.</span></p>
 <p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “First: is it the right batch?”</p>
-<p><span class="add">Hold the record against the target and the curator’s words, and not against its own account of them. What brings the project nearer to the target, and what is only easy to take up? What did the curator ask for that is not in it?</span></p>
+<p><span class="add">Hold the record against the target and the curator’s words, and not against its own account of them. What brings the project nearer to the target, and what is only easy to take up? What did the curator ask for that is not in it? What makes a good batch and a good rung stands in <code>.claude/skills/coordinator/references/batch.md</code>, “Planning it”.</span></p>
 <p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “Then each rung”</p>
 <p><span class="add">Judge with the code and the specification in front of you, not from the record’s words. Look hardest at the steps that somebody read and nobody tried.</span></p>
 <p><span class="add">Is what it calls wrong really wrong? Is what it calls right settled by the text that it cites?</span></p>
@@ -241,7 +248,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="add">The landed changes against the decisions on record and the library’s own way.</span></p>
 <p><span class="add">Of each open point that your message gives, what speaks against it, or that nothing does.</span></p>
 <p><span class="add">What the agents missed, by kind, and what was measured twice.</span></p>
-<p><span class="add"><strong>What was on record and did not reach a worker.</strong> Take each fault that a skeptic, a judge, the gate or you found, and each wrong way that a worker went. Did an entry of FACTS already say it? Name the entry, and who should have found it: the planner, who gives each worker a list to read first, or the worker, which also searches the record by itself. If it stood on the list and was not used, say that.</span></p>
+<p><span class="add"><strong>What was on record and did not reach a worker.</strong> Take each fault that a skeptic, a judge, the gate or you found, and each wrong way that a worker went. Did an entry of FACTS already say it when the batch started? <code>git show COMMIT:explorations/coordinator/FACTS.md</code>, with the commit from which the batch started, has the text of that day. Name the entry, and who should have found it: the planner, who gives each worker a list to read first, or the worker, which also searches the record by itself. If it stood on the list and was not used, say that.</span></p>
 <p><span class="add">Under a heading of its own, the open rows whose fault lies in a method that the batch changed, each with who kept it and why, or, if nobody looked, who should have brought it: the plan, the briefing or the worker.</span></p>
 <p><span class="add">Each place in which a rung decides something that the compiler already decides elsewhere: how a value is represented or boxed, a mangled name, a dispatch arm, a rewrite by the class loader, the code for a <code>builtinPrimitive</code> binding. It is work for the next batch.</span></p>
 <p><span class="add">The faults that the review of the merged change found and the repair left.</span></p>
@@ -257,6 +264,17 @@ section.part.group > details.beside { margin-top: 22px; }
 <p><span class="add">Commit both files by their paths on <code>main</code> and push. Others commit text there too, so fetch first and never force. Your final message is the short form, under 500 words, with the commit.</span></p>
 </div></div>
 <div class="note"><p><strong>New file,</strong> point 3. The list came over from the coordinator skill, and the rest was typed for climb batches 45 and 46. One question is new: which fact on file did not reach a worker, and who should have found it, the planner or the worker. It takes the place of the question how many workers opened their list.</p></div>
+</section>
+</section>
+<section id="s2" class="part">
+<h2>No rule changed</h2>
+<section id="l6" class="part item">
+<h3><span class="num">Change 6</span>Which step 7 is meant</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">explorations/coordinator/batch-roles/record.md, “The record”</p>
+<p>The gate runs beside you on this same tree, for an hour or more. Write only under <code>explorations/</code> and <code>Specification/</code>, and there nothing that the gate reads (<code>main-tree.md</code>): not <code>explorations/coordinator/tools/</code>, and not the list of <span class="cut">step 7.</span> <span class="add">the gate’s step 7, <code>suite-compiled.tsv</code>.</span> Writing the record never changes code: a fault that you see becomes a row, or a line for the next planning.</p>
+</div></div>
+<div class="note"><p>The file now has a step 7 of its own about a list, so this sentence names the gate’s.</p></div>
 </section>
 </section>
 <section id="words" class="part">

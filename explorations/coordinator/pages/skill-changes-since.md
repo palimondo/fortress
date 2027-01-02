@@ -181,7 +181,7 @@ The items say how the skill reads now, and why. They don't say what came in and 
 **Changed rule.** A lens is a collection of finds from our talk, such as your objections. You asked on 31 December that the lenses be documented, so that the coordinator finds them. Each now stands in a list by the question that it answers, with its command.
 
 ## A new fact goes in only if nothing else would tell a worker
-@ record | The pass | Ask of a draft first; Read the report
+@ record | The pass | Ask of a new fact first; Read the report
 **Changed rule.** Your word of 2 January: "And start 1 to 3." This place is for facts from probes and reviews, outside a batch. The same question stands in the workers' texts for the facts of a batch.
 
 # No rule changed

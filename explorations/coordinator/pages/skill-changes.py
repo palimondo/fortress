@@ -26,7 +26,7 @@ import difflib, html, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE + '/../../..'; SKILL = '.claude/skills/coordinator/'
 WORKERS = sys.argv[1:2] == ['workers']; ARGS = sys.argv[1 + WORKERS:]
 PAGE, ITEMS, DRAFTS = (HERE + ('/worker-changes' if WORKERS else '/skill-changes') + x for x in ('.html', '-since.md', '-drafts.html')); OLD = HERE + '/skill-changes-before-rewrite.html'
-WORKERS_URL = ''                            # the page of the workers' texts: empty until it is published, and then its link
+WORKERS_URL = 'https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm'   # the page of the workers' texts
 PAGE_URL = WORKERS_URL if WORKERS else 'https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC'
 OLD_URL = 'https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr'
 REWRITE_URL = 'https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR'

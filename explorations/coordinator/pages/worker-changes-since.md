@@ -3,9 +3,9 @@
 # Changed rules
 
 ## A fact goes in only if nothing else would tell a worker
-@ records | Writing to the record | FACTS holds what is true; Add in a clause; If you know what a later worker
+@ records | Writing to the record | FACTS holds what is true; Add in a clause; If you know what a later worker; If your brief lets you write FACTS, each
 @ record | The pass over FACTS | Ask of each draft first; An entry whose row; In `RECORD.md`, under "The pass"
-**Changed rule,** point 1. Before, the question was what a later worker would get wrong without the fact. For that one, everybody finds an answer: at the last batch the question kept out one fact of 15. Now the worker who enters the facts has to name the test, the message or the comment that would tell a worker the same, or say that nothing would. What makes an old fact leave is unchanged.
+**Changed rule,** point 1. Before, the question was what a later worker would get wrong without the fact. For that one, everybody finds an answer: at the last batch the question kept out one fact of 15. Now the worker who enters the facts has to name the test, the message or the comment that would tell a worker the same, or say that nothing would. An entry on file that a batch made false is corrected in any case. What makes an old fact leave is unchanged.
 
 ## Programs look for names that are gone and for line numbers
 @ records | Writing to the record | An entry cites the code
@@ -16,7 +16,7 @@
 @ planner | What you do with it
 @ planner | What you get, and what you give back
 @ manual | Preparing a batch record
-**Changed rule,** point 3. The planner's instructions stood in four places, and one of them was typed anew for each batch. Now they stand in this file, and only what holds for one batch is typed. The list of what a worker reads first came over from the manual.
+**Changed rule,** point 3. The planner's instructions stood in four places, and one of them was typed anew for each batch. Now they stand in this file, and only what holds for one batch is typed. The list of what a worker reads first came over from the manual. New in this file: the planner brings its choice of changes first and stops, so that you can have a say before it is worked out. The coordinator's skill asked for that already, and the planner was never told.
 
 ## The review of a batch's plan has its instructions in a file
 @ plan-review | The reviewer of a batch's plan
@@ -31,3 +31,9 @@
 @ after-the-batch | What to look at
 @ after-the-batch | What you give back
 **New file,** point 3. The list came over from the coordinator skill, and the rest was typed for climb batches 45 and 46. One question is new: which fact on file did not reach a worker, and who should have found it, the planner or the worker. It takes the place of the question how many workers opened their list.
+
+# No rule changed
+
+## Which step 7 is meant
+@ record | The record | The gate runs beside you
+The file now has a step 7 of its own about a list, so this sentence names the gate's.
