@@ -1138,3 +1138,7 @@ The curator, `5d99a077-0a69`, as the coordinator's task quotes it: "if you want 
 ## The hook that tells when he reads back, 2027-01-02
 
 - `SKILL.md`, "The facts", "Your session": the hook `reads-back.py`. The curator, 2 January 2027, 03:53 UTC, on the page old against new, thread `627a66af-055b`: "Turn on the hook." He had wanted the measure on 23 December 2026 (`a2c29a11-b6d8`) and a study of the pattern on 24 December (`3d637d92-a077`). Tried on his 1,317 chat messages since 11 December: it asks for the sign 27 times, 26 of them rightly. What it does not see stands in its head.
+
+## Comments on a page and the wall of text are two things, 2027-01-02
+
+- `SKILL.md`, "When he reads back", the last paragraph, and "Your session", the hook `reads-back.py`: the curator in chat, 2 January 2027, 03:58 UTC (`06be5757-da9b`): "Yes, comments on the pages aren't relevant for detecting wal[l] of text. They are a separate mechanism." In place of "the same thing in another place", of 25 December 2026, and of the half sentence that the coordinator has to notice him itself when he comments on a page. That an open question goes to him in the chat and his answer to the clone: the cold read, upheld.
