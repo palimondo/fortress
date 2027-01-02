@@ -75,7 +75,7 @@ So there are three pages, each with one purpose:
 - "The guiding principle of the rewrite is sharpening the principle, not adding if-else rules". No new boxes and no new names.
 - A condition that he sets on a proposal is checked before you say that it is met.
 
-For the skill writer's next task, all on the held list: loading both skills before a compaction that he asks for; an answer that stands before a Stop hook is not repeated; the agents that get his messages; four rules from the study of the unused code; the lenses of episodes and arcs and `--trail` in the skill's list.
+For the skill writer's next task, all on the held list: loading both skills before a compaction that he asks for; an answer that stands before a Stop hook is not repeated; the agents that get his messages; four rules from the study of the unused code.
 
 ## 4. The next batch
 
