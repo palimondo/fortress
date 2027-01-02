@@ -1,6 +1,8 @@
-<!-- The seventeen rules that the coordinator put back on 2 January 2027 (418429058f and f5620febdf), each judged as the curator judges the flagged cases on the page old against new: what the rule was for, what the rewritten text says around its place, and whether somebody with sound judgement goes wrong without it. Which are needed, which are not, and which want a word in a principle. Made by one fresh reader, and nobody has checked it. Nothing was changed by it. -->
+<!-- The seventeen rules that the coordinator put back on 2 January 2027 (418429058f and f5620febdf), each judged as the curator judges the flagged cases on the page old against new: what the rule was for, what the rewritten text says around its place, and whether somebody with sound judgement goes wrong without it. Which are needed, which are not, and which want a word in a principle. Made by one fresh reader, and nobody has checked it. Carried out on 2 January 2027, 04:30 UTC, at the curator's word. -->
 
 # The seventeen restored rules, judged
+
+**Carried out,** 2 January 2027, 04:30 UTC. Asked at 03:00 UTC, he wrote at 04:27: "just do it" (`e24892f6-7ca2`). The two needed ones stay, four stand as words of a principle, and ten of the eleven others are out. The list of style in `SKILL.md` stays, by the coordinator's judgement against this reader's. The stop in the batch script still holds all rungs for the step of one: that waits for another answer of his.
 
 "He" is the curator. "The text before today" is the tree before `418429058f`, 2 January 2027, 01:18 UTC. "Ours" is a rule of the coordinator's. Words in quotation marks are his, unless a text is named. `workbench.py ID` prints a message. Numbers in brackets are those of `approved-changes.md`.
 

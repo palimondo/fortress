@@ -6,7 +6,7 @@
 
 **The count.** The page holds 111 changes. 93 stand. 13 stand in part. Four were replaced at your word. One is gone, and that was not your word.
 
-**Since then,** on the same day: ten of these 14 are back in the texts, and four are left as they are, each with its reason. The line below each says which. That was the coordinator's judgement, by your words first.
+**Since then,** on the same day: ten of these 14 are back in the texts, and four are left as they are, each with its reason. The line below each says which. That was the coordinator's judgement, by your words first. At 04:30 UTC, at your word of 04:27 ("just do it"), nine of the ten were changed once more: 149, 140, 228, 215 and 108 are out again, since the rewritten text covers them or they went against it, and 236, 153, 152 and 158 stand as a few words of a principle. So a line "Mended" below says for these nine what stood from 02:10 to 04:30 UTC. The reasons: `restored-rules-judged.md`.
 
 **How it was judged.** By what somebody does who has only today's text, and not by whether a like word occurs. So a change stands if another sentence leads to the same act. The texts: the three skills with their parts, the files of the batch's roles, the batch's manual, and the briefs under `tools/`. Each quotation under D was compared with its file by a script. Whether a sentence asks for the same is one reader's judgement, and nobody has checked it a second time.
 

@@ -86,8 +86,6 @@ The body does not repeat the opening. It has these parts, in this order, and onl
 4. If a cut text named an item of PLAN or the review queue, see that the item names the entry.
 5. Report each sentence that you added, with the question that keeps it, for whoever judges the pass; the rules of work that no skill has yet, for the skill writer; and the terms that a reader would lack, for the orientation workflow, which brings them into `fortress-repo`.
 
-When the curator replaces a decision, run the same pass over its whole entry in POSITIONS.
-
 ## Reading and writing
 
 A script without a path lies in `explorations/coordinator/tools/`.
