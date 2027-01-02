@@ -1,81 +1,47 @@
 #!/usr/bin/env python3
-# Makes the page of skill drafts, skill-changes.html: the page on which the curator reviews each change of the coordinator skill, from 2 January 2027 on. His words
-# that day: "the page where I commented before a moment was the frozen one. That is supposed to hold the be[fore] rewrite state of changes. We need a new version of
-# the same, for current reviews." The page before it, skill-changes-before-rewrite.html, is frozen, and no script and no worker writes to it.
+# Makes skill-changes.html, the page on which the curator reviews the coordinator skill. His words on 2 January 2027: a new review page is to have "the same review
+# format as in the old frozen one, with just the delta/diff of changes after the rewrite. It should have been small." So it shows one thing: where the skill of
+# today differs from the text that the rewrite of 25 December 2026 left (FROM), the old sentences against the new, each change with its reason.
 #
 #   python3 skill-changes.py           writes the page anew and prints its counts
 #   python3 skill-changes.py --check   writes nothing, and fails if the page is not what its sources say
-# Then publish skill-changes.html with the Artifact tool and url = PAGE_URL below. A publish without the URL makes a second page.
+#   python3 skill-changes.py --places  prints each changed paragraph, with the item that takes it
+# Then publish skill-changes.html with the Artifact tool and url = PAGE_URL. A publish without the URL makes a second page.
 #
-# What stands on it, and where a worker writes:
-# 1. The changes up to 24 December 2026, each with what the rewriting of 25 December made of it. Source:
-#    ../process-engineering/workbench/arcs/rewritten-texts/evidence/approved-changes.md. When one of its sections A or B is mended, its bullet stays where it
-#    stands. Its first line says what was lost, the line **What that meant:** what came of that for him. Below them comes   - **Mended:** `batch.md`, "The landing": "today's sentence" (commit)     or, with its reason:   - **Left as it is, DAY:** ...
-# 2. The changes since then that the curator has not read: skill-changes-2027.html, items 250 and on. Each new change gets its item there, by hand, in the form of
-#    those that stand there, with the next number, which the script prints.
-# 3. What changed from 25 to 31 December and came onto no page: taken from git between FROM and TO, section by section, with the titles and the reasons
-#    from skill-changes-december.md, one for each place.
-# 4. What he can still decide: ASKS below, shown at the head. A line goes when he has answered.
-# 5. Drafts that wait for his yes: skill-changes-drafts.html, if the file is there, items in the same form.
+# What belongs on the page:
+# - The items stand in skill-changes-since.md, whose head says how one is written. The sentences come from git, FROM against HEAD, so commit the skill first.
+# - After a change of the skill, run the script. It stops at each changed paragraph that no item takes, and at each item whose place has not changed. Give the
+#   paragraph to the item that it belongs to, or write a new item. What came in and went out again since FROM is on no page.
+# - No question stands here, no list of what is lost, and no story of how a change was found. A question goes to the curator in the chat.
+# - Drafts that wait for his yes: skill-changes-drafts.html, if the file is there, in the form of an item, under "Waiting for your yes".
+# - When he has read the page, set FROM to the commit that he read, and empty skill-changes-since.md below its two headings.
+# The other two pages have purposes of their own, and no script writes to them from here:
+# - OLD_URL, frozen: the changes as they read before the rewrite (skill-changes-before-rewrite.html, from which the look is taken).
+# - REWRITE_URL: what the rewrite did, both texts side by side (skills-old-new/).
+# Numbers: 260 and on, in the order of the page. 250 to 259 stood on a first version of this page on 2 January 2027 and mean other changes.
 import difflib, html, os, re, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); PAGE = HERE + '/skill-changes.html'; OLD = HERE + '/skill-changes-before-rewrite.html'
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE + '/../../..'; SKILL = '.claude/skills/coordinator/'
+PAGE, OLD, ITEMS, DRAFTS = (HERE + '/skill-changes' + x for x in ('.html', '-before-rewrite.html', '-since.md', '-drafts.html'))
 PAGE_URL = 'https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC'
 OLD_URL = 'https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr'
-FILE = HERE + '/../process-engineering/workbench/arcs/rewritten-texts/evidence/approved-changes.md'
-STATES = {'A': ('gone', 'Gone, and not at your word'), 'B': ('part', 'Stands in part'), 'C': ('replaced', 'Replaced at your word'), 'D': ('stands', 'It stands')}
-ID = r'`[0-9a-f]{8}-[0-9a-f]{4}`'; COMMIT = r'`[0-9a-f]{10}`'
-
-def inline(t):                             # the little Markdown of the file; message IDs, commits and places are shown, but not taken into a selection
+REWRITE_URL = 'https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR'
+FROM, FIRST = '0a60cdf5d1', 260
+PARTS = ['SKILL'] + 'delegating record batch road consolidation skill-rewrite pages analysis workbench'.split()
+NAME = lambda p: 'SKILL.md' if p == 'SKILL' else 'references/%s.md' % p
+LONG = 1800                                 # a place with more new text than this is folded, as the lists of commands are
+def git(*a): return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, check=True).stdout
+def inline(t):
     keep = []
     def hold(s): keep.append(s); return '\0%d\0' % (len(keep) - 1)
-    def esc(s): return html.escape(s, quote=False)
-    t = re.sub(r'(`[^`]+`, "[^"]+"): (?=")', lambda m: hold('<span class="ref">' + inline(m[1]) + ':</span>') + ' ', t)
-    t = re.sub(r' \((?:%s|%s)((?:, (?:%s|%s))*)\)' % (ID, COMMIT, ID, COMMIT), lambda m: hold('<span class="ref"> ' + esc(m[0].strip().replace('`', '')) + '</span>'), t)
-    t = re.sub(r'%s(, )?' % ID, lambda m: hold('<span class="ref">' + esc(m[0].replace('`', '')) + '</span>'), t)
-    t = re.sub(r'`([^`]+)`', lambda m: hold('<code>' + esc(m[1]) + '</code>'), t)
-    t = esc(t)
+    t = re.sub(r'`([^`]+)`', lambda m: hold('<code>%s</code>' % html.escape(m[1], quote=False)), t)
+    t = html.escape(t, quote=False)
     t = re.sub(r'(^|[\s(\u201c])"', '\\1\u201c', t).replace('"', '\u201d').replace("'", '\u2019')
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
-    while '\0' in t: t = re.sub('\0(\\d+)\0', lambda m: keep[int(m[1])], t)
-    return t
+    return re.sub('\0(\\d+)\0', lambda m: keep[int(m[1])], t)
+bare = lambda l: re.sub(r'^\s*(?:[-*]|\d+\.) +', '', l)
+key = lambda l: bare(l).replace('**', '').strip()
 
-def changes():
-    out, part, cur = {}, '', None
-    for line in open(FILE, encoding='utf-8').read().split('\n'):
-        if m := re.match(r'## ([A-D])\. ', line): part, cur = m[1], None; continue
-        if line.startswith('## '): part, cur = '', None; continue
-        if part and (m := re.match(r'- \*\*(\d+), (.+?)\*\* ?(.*)', line)): cur = out[int(m[1])] = dict(part=part, name=m[2].rstrip('.'), text=m[3], more=[])
-        elif cur and line.startswith('  - '): cur['more'].append(line[4:])
-        elif cur and line.strip(): sys.exit('approved-changes.md has a line that no change takes: ' + line)
-    return out
-
-def block(c):
-    cls, label = STATES[c['part']]; mended = [m for m in c['more'] if m.startswith('**Mended:**')]
-    left = [m for m in c['more'] if m.startswith('**Left as it is')]
-    if mended: cls, label = 'stands', 'This was lost, and it is back since 2 January. You have nothing to decide'
-    elif left and 'you read it' in left[0]: cls, label = 'stands', 'The old rule is not back in the skill. You have read this, and it stays so. You have nothing to decide'
-    elif left: label = 'This is not back in the skill, and the reason stands below. ' + ('You can decide it' if 'say so' in left[0] else 'You have nothing to decide')
-    first = [m for m in c['more'] if m.startswith('**What that meant:**')]
-    rest = [m for m in c['more'] if m not in first and m not in mended and m not in left]
-    text = c['text'] or next((m for m in rest if m.startswith('Today, ')), ''); rest = [m for m in rest if m != text]
-    shown = [text] + first + [m.replace('**Mended:**', '**What stands now:**') for m in mended] + [re.sub(r'^\*\*Left as it is[^*]*\*\*', '**Why it is left so:**', m) for m in left]
-    r = ['<aside class="fate %s">' % cls, '<p class="state">%s.</p>' % (label if mended or left else 'Today: ' + label[0].lower() + label[1:])] + ['<p>%s</p>' % inline(p) for p in shown if p]
-    if rest: r.append('<details><summary>%s</summary>%s</details>' % ('How it came about', ''.join('<p>%s</p>' % inline(p) for p in rest if p)))
-    return '\n'.join(r + ['</aside>'])
-
-# The skill between two commits, section by section
-ROOT = HERE + '/../../..'; SKILL = '.claude/skills/coordinator/'; FROM, TO = '0a60cdf5d1', '82d8a25324'
-DECEMBER = HERE + '/skill-changes-december.md'
-def whys():                                # our words on each place of 25 to 31 December: its title and its reasons
-    out = {}
-    for part in re.split(r'^## ', open(DECEMBER, encoding='utf-8').read(), flags=re.M)[1:]:
-        head, title, *lines = [l for l in part.split('\n') if l.strip()]; out[tuple(head.split(' | '))] = (title, [l[2:] for l in lines])
-    return out
-ASKS = [('l171', 'Do you want the exact words of a proposed change in the chat too, or only on this page?'),
-    ('d-skill-the-curator-s-role-and-decisions', 'From what size on does a run outside a batch wait for your go?'),
-    ('d-delegating-ways-to-start-a-worker', 'Does a change of a file that tells a workflow\'s workers what to do need your yes?'),
-    ('d-batch-the-landing', 'The clarity workflow takes only facts with at least 40 changed words. Do you want another number?')]
-def git(*a): return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True).stdout
+# The changed paragraphs
 def sections(text):
     out, h, code = {}, '', False
     for l in text.split('\n'):
@@ -83,7 +49,51 @@ def sections(text):
         if not code and (m := re.match(r'#{1,4} (.+)', l)): h = m[1]; continue
         if l.strip(): out.setdefault(h, []).append(l)
     return out
-def marks(a, b):                           # one paragraph, old against new, word by word
+def pairs(a, b):                            # (old, new) for each paragraph that differs, in the order of the text; one of the two can be empty
+    out = []; took, gave = set(), {}
+    ops = [(a[i:j], b[k:l]) for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != 'equal']
+    left = [o for old, _ in ops for o in old]
+    for new in (n for _, ns in ops for n in ns):
+        best = max(((difflib.SequenceMatcher(None, o.split(), new.split(), autojunk=False).ratio(), x) for x, o in enumerate(left) if x not in took), default=(0, -1))
+        if best[0] > .5 and not new.startswith(('|', '    ')): took.add(best[1]); gave[new] = left[best[1]]
+    went = {o for x, o in enumerate(left) if x not in took}
+    for old, new in ops: out += [(o, '') for o in old if o in went] + [(gave.get(n, ''), n) for n in new if n != gave.get(n)]
+    return [(o, n) for o, n in out if key(o) != key(n)]
+def places():
+    out = []
+    for p in PARTS:
+        a, b = (sections(git('show', '%s:%s%s' % (c, SKILL, NAME(p)))) for c in (FROM, 'HEAD'))
+        for h in list(b) + [h for h in a if h not in b]: out += [dict(part=p, head=h, old=o, new=n, item=None) for o, n in pairs(a.get(h, []), b.get(h, []))]
+    return out
+
+# The items
+def items():
+    out, part = [], 0
+    for block in re.split(r'^(?=#{1,2} )', re.sub(r'<!--.*?-->', '', open(ITEMS, encoding='utf-8').read(), flags=re.S), flags=re.M):
+        lines = [l for l in block.split('\n') if l.strip()]
+        if not lines: continue
+        if lines[0].startswith('# '): part += 1; continue
+        out.append(dict(part=part, title=lines[0][3:], at=[[x.strip() for x in l[2:].split(' | ', 2)] for l in lines if l.startswith('@ ')], why=[l for l in lines[1:] if not l.startswith('@ ')]))
+    return out
+def assign(its, ps):
+    bad = []
+    for named in (True, False):             # first the places with opening words, then those that take the rest of a heading
+        for it in its:
+            for at in it['at']:
+                if (len(at) == 3) != named: continue
+                for w in ([x.strip() for x in at[2].split('; ')] if named else ['']):
+                    hit = [p for p in ps if p['part'] == at[0] and p['head'] == at[1] and p['item'] is None and any(t and key(t).startswith(w) for t in (p['new'], p['old']))]
+                    if not hit: bad.append('No changed paragraph for "%s": %s' % (it['title'], ' | '.join(at[:2] + [w])))
+                    for p in hit: p['item'] = it
+    return bad + ['No item takes: %s | %s | %s' % (p['part'], p['head'], key(p['new'] or p['old'])[:80]) for p in ps if p['item'] is None]
+
+# The look of a change: old against new, word by word, and of what stayed only the sentence around a change
+def short(t, first, last):
+    s = re.split(r'(?<=[.:?!]) +(?=["(*`A-Z])', t.strip())
+    if first: return t if len(s) < 3 else '... ' + s[-1]
+    if last: return t if len(s) < 3 else s[0] + ' ...'
+    return t if len(s) < 4 else s[0] + ' ... ' + s[-1]
+def marks(a, b):
     ta, tb = (re.findall(r'`[^`]+`|[^\s`]+|\s+|`', x.replace('**', '')) for x in (a, b)); r = []
     for op, i, j, k, l in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
         old, new = ''.join(ta[i:j]), ''.join(tb[k:l])
@@ -91,111 +101,74 @@ def marks(a, b):                           # one paragraph, old against new, wor
         if old.strip(): r.append(('cut', old))
         if new.strip(): r.append(('add', new))
         elif new: r.append(('', new))
-    out = []                               # a word that stays between two changes joins them, so that the marks can be read
-    for n, (kind, t) in enumerate(r):
-        if kind == '' and len(t.split()) < 5 and 0 < n < len(r) - 1 and t.strip(): out.append(('both', t))
-        else: out.append((kind, t))
-    runs, cut, add = [], '', ''
+    runs, cut, add = [], '', ''             # words that stay between two changes join them, so that the marks can be read
     def flush():
         nonlocal cut, add
-        if cut.strip(): runs.append('<span class="cut">%s</span> ' % inline(cut.strip()))
-        if add.strip(): runs.append('<span class="add">%s</span> ' % inline(add.strip()))
+        if cut.strip() or add.strip(): runs.append(('cut', cut)); runs.append(('add', add))
+        elif add: runs.append(('', add))
         cut = add = ''
-    for kind, t in out:
-        if kind == 'cut': cut += t
+    for n, (kind, t) in enumerate(r):
+        if kind == '' and (not t.strip() or len(t.split()) < 5 and 0 < n < len(r) - 1): cut += t; add += t
+        elif kind == 'cut': cut += t
         elif kind == 'add': add += t
-        elif kind == 'both': cut += t; add += t
-        else: flush(); runs.append(inline(t.strip()) + ' ' if t.strip() else '')
-    flush(); return ''.join(runs)
-def strip(l): return re.sub(r'^\s*(?:[-*:]|\d+\.) +', '', l)
-def para(l, cls):
-    if l.startswith(('|', '    ', '```')): return '<pre>%s</pre>' % (('<span class="%s">%s</span>' % (cls, html.escape(l.strip(), quote=False))) if cls else html.escape(l.strip(), quote=False))
-    return '<p><span class="%s">%s</span></p>' % (cls, inline(strip(l)))
-def compared(a, b):                        # the paragraphs of a section that differ
-    out = []
-    for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == 'equal': continue
-        old, new = a[i:j], b[k:l]; used = set(); at = len(out)
-        for n in new:
-            best = max(((difflib.SequenceMatcher(None, o.split(), n.split(), autojunk=False).ratio(), x) for x, o in enumerate(old) if x not in used), default=(0, -1))
-            if best[0] > .62 and not n.startswith(('|', '    ')): used.add(best[1]); out.append('<p>%s</p>' % marks(strip(old[best[1]]), strip(n)))
-            else: out.append(para(n, 'add'))
-        out[at:at] = [para(o, 'cut') for x, o in enumerate(old) if x not in used]     # what went stands before what came
-    return '\n'.join(out).replace('</pre>\n<pre>', '\n')
-def since():
-    items = []; why = whys()
-    for f in ['SKILL.md'] + ['references/%s.md' % n for n in 'delegating record batch road consolidation skill-rewrite pages analysis workbench'.split()]:
-        a, b, now = (sections(git('show', '%s:%s%s' % (c, SKILL, f))) for c in (FROM, TO, 'HEAD'))
-        for h in list(b) + [h for h in a if h not in b]:
-            if a.get(h) == b.get(h): continue
-            late = [p for p in b.get(h, []) if p not in a.get(h, []) and p not in now.get(h, [])]
-            if (f, h) not in why: sys.exit('skill-changes-december.md has no words on the place %s | %s' % (f, h))
-            title, reasons = why.pop((f, h))
-            if late and not any(x.startswith('**January.**') for x in reasons): sys.exit('This place has changed again since, and its words have no line **January.**: %s | %s' % (f, h))
-            items.append((f, h, compared(a.get(h, []), b.get(h, [])), title, reasons))
-    if why: sys.exit('skill-changes-december.md speaks of places that did not change: %s' % list(why))
-    return items
+        else: flush(); runs.append(('', t))
+    flush()
+    out = ''
+    for n, (k, t) in enumerate(runs):
+        lead, t, tail = re.match(r'(\s*)(.*?)(\s*)$', t, re.S).groups()
+        if not t: out += lead if k != 'cut' else ''; continue
+        if k == '': out += lead + inline(short(t, n == 0, n == len(runs) - 1)) + tail
+        else: out += ('' if out.endswith(' ') or not out else ' ' if lead or k == 'cut' or out.endswith('</span>') else '') + '<span class="%s">%s</span>' % (k, inline(t)) + (' ' if tail or k == 'cut' else '')
+    return re.sub(r'  +', ' ', out)
+def shown(p):
+    o, n = p['old'], p['new']; t, cls = (n, 'add') if n else (o, 'cut')
+    if o and n: return '<p>%s</p>' % marks(bare(o), bare(n))
+    if t.startswith(('|', '    ')): return '<pre><span class="%s">%s</span></pre>' % (cls, html.escape(t.strip(), quote=False))
+    return '<p><span class="%s">%s</span></p>' % (cls, inline(re.sub(r'^: ', '', bare(t))))
+def change(it, ps):
+    out, mine = [], [p for p in ps if p['item'] is it]
+    for where in dict.fromkeys((p['part'], p['head']) for p in mine):
+        here = [p for p in mine if (p['part'], p['head']) == where]
+        out.append('<p class="where-in">%s, %s</p>' % (NAME(where[0]), inline('"%s"' % where[1])))
+        text = '\n'.join(shown(p) for p in here).replace('</pre>\n<pre>', '\n')
+        if sum(len(p['new']) for p in here) > LONG and any(p['new'].startswith('    ') or p['head'] == 'The lenses' for p in here): text = '<details class="prior"><summary>The changed text, %d words</summary><div>%s</div></details>' % (sum(len(p['new'].split()) for p in here), text)
+        out.append(text)
+    return '<div class="change solo"><div><span class="side legend"></span>\n%s\n</div></div>' % '\n'.join(out)
 
-CARD = '<section id="%s" class="part item">\n<h3><span class="num">%s</span>%s</h3>\n%s\n</section>\n'
+WORDS = [('coordinator', 'Coordinating session. The skill speaks to it, so in a sentence of the skill "you" is the coordinator, and "he" or "the curator" is you.'),
+    ('clone', 'Copy of the coordinator that starts with the whole conversation.'), ('skill writer', 'Session of its own that makes the edits of a skill.'),
+    ('cold read', 'Reading of a change by a worker that was not in the talk, which flags each passage that would send a reader wrong.'),
+    ('inventory', 'List of what stands open in the talk and in the workers\' reports.'), ('hook', 'Command that Claude Code runs at a fixed point of a session, such as the arrival of a message.'),
+    ('FACTS, POSITIONS, gap ledger', 'Three files of the record: the facts of the tree, your decisions, and the known gaps, a row each.'),
+    ('clarity workflow', 'Workflow that rewrites an entry of the record so that it reads on its own.'), ('batch, rung', 'Set of changes to the tree that are planned together; and one change of a batch.'),
+    ('gather, gate', 'Stage of a batch that merges the rungs; and full check of the merged tree.'), ('record landing', 'Workflow that brings the record and the workers\' skill in line after a batch.'),
+    ('lens', 'Collection of finds from our talk, such as your objections or our agreements.')]
+CARD = '<section id="l%d" class="part item">\n<h3><span class="num">Change %d</span>%s</h3>\n%s\n<div class="note">%s</div>\n</section>\n'
 def page():
-    old = open(OLD, encoding='utf-8').read(); cs = changes()
-    body = {int(n): (t.strip(), b.strip()) for n, t, b in re.findall(r'<section id="l(\d+)" class="part item">\n<h3><span class="num">.*?</span>(.*?)</h3>(.*?)</section>', old, re.S)}
-    new = open(HERE + '/skill-changes-2027.html', encoding='utf-8').read(); names = {int(n): t.strip() for n, t in re.findall(r'<section id="l(\d+)" class="part item">\n<h3><span class="num">.*?</span>(.*?)</h3>', new)}
-    drafts = HERE + '/skill-changes-drafts.html'; drafts = open(drafts, encoding='utf-8').read() if os.path.exists(drafts) else ''
-    cs = {n: c for n, c in cs.items() if n in body}
-    if set(body) != set(cs): sys.exit('On the frozen page and not in approved-changes.md: %s' % sorted(set(body) - set(cs)))
-    back = lambda n: any(m.startswith('**Mended:**') for m in cs[n]['more'])
-    of = lambda p: [n for n in cs if cs[n]['part'] == p]
-    first = of('A') + of('B'); repl = sorted(of('C')); stand = sorted(of('D')); open_, mended = [n for n in first if not back(n)], [n for n in first if back(n)]
-    name = lambda n: inline(cs[n]['name']) if cs[n]['part'] in 'AB' else body[n][0]     # what was lost has a title of its own, for his ear
-    def item(n): return CARD % ('l%d' % n, 'Change %d' % n, name(n), block(cs[n]) + '\n<details class="prior"><summary>The change as it was made, before the rewrite</summary><div>%s</div></details>' % body[n][1])
-    dec = since(); did = []
-    for f, h, text, title, reasons in dec:
-        sid = 'd-' + re.sub(r'\W+', '-', (f.split('/')[-1][:-3] + '-' + h).lower()).strip('-')
-        where = '<p class="where-in">%s, %s</p>\n' % (f, inline('"%s"' % h))
-        did.append((sid, f, inline(title), where + text, ''.join('<p>%s</p>' % inline(x) for x in reasons)))
-    li = lambda a, t: '<li><a href="#%s">%s</a></li>' % (a, t); ul = lambda ns: '<ul>%s</ul>' % ''.join(li('l%d' % n, '%d &middot; %s' % (n, name(n))) for n in ns)
-    nxt = max(list(names) + [int(x) for x in re.findall(r'id="p?l?(\d+)"', drafts)]) + 1
-    css = old[old.index('<link rel="preconnect"'):old.index('<div class="page">')]; words = old[old.index('<section id="words"'):]; words = words[:words.index('</section>') + 10]; js = old[old.rindex('<script>'):].split('</script>')[0] + '</script>\n'
-    left = [n for n in open_ if any(m.startswith('**Left as it is') for m in cs[n]['more'])]; wait = len(open_) - len(left)
-    be = lambda n: 'is' if n == 1 else 'are'
-    counts = 'The frozen page has %d changes. %d of them are in the skill as before, and %d %s replaced at your word. %d had been lost, whole or in part.' % (len(cs), len(stand), len(repl), 'was' if len(repl) == 1 else 'were', len(first))
-    if mended: counts += ' %d of these %s back in the skill since 2 January.' % (len(mended), be(len(mended)))
-    if left: counts += ' %d %s not back, and the reason stands with each.' % (len(left), be(len(left)))
-    if wait: counts += ' %d %s still to be mended.' % (wait, be(wait))
-    asks = '' if not ASKS else ' %s</p>\n<ul>%s</ul>' % ('One question is open:' if len(ASKS) == 1 else 'These %d questions are open, and each leads to its place:' % len(ASKS), ''.join(li(a, inline(q)) for a, q in ASKS))
-    out = ['<title>Skill drafts</title>\n<meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. It begins with what a rewriting of the skill made of the earlier changes. It looks like a change log or a tracked-changes review, with a glossary at the end.">\n<meta name="claude:viewport-fit-sides" content="cover">\n', css, CSS,
-        '<div class="page">\n<header class="masthead">\n<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; begun on 2 January 2027</p>\n<h1>Changes of the coordinator skill, since the rewrite</h1>\n',
-        '<p class="standfirst">On this page you review the changes of the coordinator skill from 2 January 2027 on. Each new change gets an item here. The older changes, as they read before the rewrite of 25 December, stand on <a href="%s">the frozen page</a>, with your comments.</p>\n' % OLD_URL,
-        '<div class="note"><p><strong>What became of the older changes.</strong> %s</p>\n' % counts,
-        '<p><strong>Who is meant.</strong> The skill speaks to the coordinator. So in a sentence of the skill, &ldquo;you&rdquo; is the coordinator, and &ldquo;he&rdquo; or &ldquo;the curator&rdquo; is you. Beside these sentences we speak to you.</p>\n',
-        '<p><strong>What you can decide.</strong> All that stands here is in the skill already, and you can have any of it changed.%s%s\n</div>\n' % (asks, '' if asks else '</p>'),
-        '</header>\n<nav class="parts" aria-label="Sections">\n<h2>Sections</h2>\n<ul>', li('lost', 'Lost, whole or in part: %d' % len(first)), li('new', 'New in January: %d' % len(names)), li('december', '25 to 31 December, never on a page: %d places' % len(did)), li('drafts', 'Waiting for your yes'), li('stand', 'The %d that stand or were replaced' % (len(repl) + len(stand))), li('words', 'Words used on this page'), '</ul>\n',
-        '<h3>Lost, whole or in part</h3>\n', ul(first), '<h3>January</h3>\n<ul>', ''.join(li('l%d' % n, '%d &middot; %s' % (n, t)) for n, t in names.items()), '</ul>\n<h3>25 to 31 December</h3>\n<ul>', ''.join(li(a, t) for a, f, t, _, _ in did), '</ul>\n</nav>\n',
-        '<section id="lost" class="part">\n<h2>Lost, whole or in part</h2>\n<p>These changes had been in the skill, and then all or a part of each was gone. Most went with the rewrite of 25 December. The weightiest come first. Each item says what was lost, what that meant, and what stands now.</p>\n', ''.join(item(n) for n in first), '</section>\n',
-        '<section id="new" class="part">\n<h2>New in January</h2>\n<p>All of these are in the skill already.</p>\n', new, '</section>\n',
-        '<section id="december" class="part">\n<h2>25 to 31 December, never on a page</h2>\n<p>These places of the skill changed after the rewrite of 25 December, and no page showed it to you. They stand in the order of the skill. Each title says what changed. Then come the sentences. What the rewrite had is struck through, and what came in by 31 December is underlined. Why it changed stands below them.</p>\n',
-        ''.join(CARD % (a, 'Place %d of %d' % (k, len(did)), t, '<div class="change solo"><div><span class="side legend"></span>\n%s\n</div></div>\n<div class="note">%s</div>' % (x, w)) for k, (a, f, t, x, w) in enumerate(did, 1)), '</section>\n',
-        '<section id="drafts" class="part">\n<h2>Waiting for your yes</h2>\n', drafts or '<p>No draft is on the page.</p>\n', '</section>\n',
-        '<section id="stand" class="part">\n<h2>The ones that stand, or were replaced at your word</h2>\n<p>You have nothing to decide here. First come the %d that were replaced at your word, then the %d that stand, in the order of the frozen page. With each that stands, you hear the sentence of today&rsquo;s skill that asks for the same.</p>\n' % (len(repl), len(stand)), ''.join(item(n) for n in repl + stand), '</section>\n', words, '\n</div>\n', js]
-    for a, _ in ASKS:
-        if 'id="%s"' % a not in ''.join(out): sys.exit('ASKS leads to no place: ' + a)
-    return ''.join(out), 'lost or bent %d (mended %d), January %d, December %d places, replaced %d, stand %d; the next number is %d' % (len(first), len(mended), len(names), len(did), len(repl), len(stand), nxt)
-
-CSS = '''<style>
-aside.fate { border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: .5rem .75rem; margin: .2rem 0 .4rem; max-width: 65ch; }
-aside.fate.part { border-left-color: var(--note-rule); background: var(--note-bg); }
-aside.fate.gone { border-left-color: var(--cut-rule); background: var(--cut-bg); }
-aside.fate.replaced { border-left-color: var(--muted); }
-aside.fate p { margin: 0 0 .35rem; font-size: .95rem; }
-aside.fate .state { font-weight: 700; }
-aside.fate summary { cursor: pointer; font-family: var(--mono); font-size: .74rem; font-weight: 600; color: var(--accent); padding: .3rem 0; }
-aside.fate .ref, .fate-head .ref { font-size: .82rem; color: var(--muted); -webkit-user-select: none; user-select: none; overflow-wrap: anywhere; }
-.fate-head ul { margin-bottom: .5rem; }
-</style>
-'''
+    its, ps = items(), places()
+    if bad := assign(its, ps): sys.exit('\n'.join(bad))
+    for n, it in enumerate(its, FIRST): it['n'] = n
+    old = open(OLD, encoding='utf-8').read(); css = old[old.index('<link rel="preconnect"'):old.index('<div class="page">')]; js = old[old.rindex('<script>'):].split('</script>')[0] + '</script>\n'
+    css = css.replace('Struck: cut. Underlined: added. Dashed bar: a later change.', 'Struck: cut. Underlined: added.')
+    drafts = open(DRAFTS, encoding='utf-8').read() if os.path.exists(DRAFTS) else ''
+    groups = [('s%d' % k, t, [i for i in its if i['part'] == k]) for k, t in ((1, 'Changed rules'), (2, 'No rule changed'))]
+    lists = ''.join('<h3>%s</h3>\n<ul>\n%s</ul>\n' % (t, ''.join('<li><a href="#l%d">%d &middot; %s</a></li>\n' % (i['n'], i['n'], inline(i['title'])) for i in g)) for _, t, g in groups)
+    links = ''.join('<li><a href="#%s">%s</a></li>\n' % x for x in [(a, t) for a, t, _ in groups] + ([('drafts', 'Waiting for your yes')] if drafts else []) + [('words', 'Words used on this page')])
+    day = git('log', '-1', '--format=%cd', '--date=format:%-d %B %Y', 'HEAD', '--', *(SKILL + NAME(p) for p in PARTS)).strip()
+    out = ['<title>Changes since the rewrite</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="description" content="The coordinator skill since the rewrite of 25 December 2026: the sentences that differ, old against new, each change with its reason.">\n', css,
+        '<div class="page">\n<header class="masthead">\n<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; changes since the rewrite &middot; %s</p>\n<h1>Changes since the rewrite</h1>\n' % day,
+        '<p class="standfirst">Where the coordinator skill of today differs from the text that the rewrite of 25 December 2026 left: %d changes. All of them are in the skill. What the rewrite itself did stands on <a href="%s">the page of both texts</a>, and the changes from before it on <a href="%s">the frozen page</a>.</p>\n</header>\n' % (len(its), REWRITE_URL, OLD_URL),
+        '<nav class="parts" aria-label="Sections">\n<h2>Sections</h2>\n<ul>\n', links, '</ul>\n', lists, '</nav>\n']
+    for a, t, g in groups: out += ['<section id="%s" class="part">\n<h2>%s</h2>\n' % (a, t), ''.join(CARD % (i['n'], i['n'], inline(i['title']), change(i, ps), ''.join('<p>%s</p>' % inline(w) for w in i['why'])) for i in g), '</section>\n']
+    if drafts: out.append('<section id="drafts" class="part">\n<h2>Waiting for your yes</h2>\n%s</section>\n' % drafts)
+    out.append('<section id="words" class="part">\n<h2>Words used on this page</h2>\n<dl class="gloss">\n%s</dl>\n</section>\n</div>\n' % ''.join('<dt>%s</dt><dd>%s</dd>\n' % (w, inline(m)) for w, m in WORDS))
+    return ''.join(out) + js, '%d changes, %d of them without a changed rule, in %d paragraphs; the numbers go from %d to %d' % (len(its), len(groups[1][2]), len(ps), FIRST, FIRST + len(its) - 1)
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--places']:
+        its, ps = items(), places(); bad = assign(its, ps)
+        for p in ps: print('%s | %s | %s%s  ->  %s' % (p['part'], p['head'], '' if p['old'] and p['new'] else '+ ' if p['new'] else '- ', key(p['new'] or p['old'])[:60], p['item'] and p['item']['title']))
+        sys.exit('\n'.join(bad))
     text, said = page(); print(said)
     if sys.argv[1:] == ['--check']: sys.exit(0 if os.path.exists(PAGE) and open(PAGE, encoding='utf-8').read() == text else 'The page is not what its sources say: run skill-changes.py')
     open(PAGE, 'w', encoding='utf-8').write(text)
