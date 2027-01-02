@@ -44,7 +44,9 @@ LIVING = [CO + n for n in ('FACTS.md', 'FACTS-history.md', 'POSITIONS.md', 'POSI
     'review-queue.md', 'review-queue-history.md')] + [R.ROOT + '/explorations/fortress-gap-ledger.md', R.ROOT + '/explorations/fortress-gap-ledger-history.md']     # the record itself is no report
 LENGTH = {'control': 2900, 'lens': 1500, 'final': 2200}            # words of a report, somewhat above what its brief asks for
 def text(p): return open(p, encoding='utf-8').read()
-def told(p): return re.sub(r'<!--.*?-->\s*', '', text(p), flags=re.S).strip()                          # a brief without the line on top, which speaks of the whole
+def told(p):                               # a brief without the line on top, which speaks of the whole; with the style of plain.md, where it says so, since its worker can't open that file
+    t = re.sub(r'<!--.*?-->\s*', '', text(p), flags=re.S).strip()
+    return t + '\n\n' + re.search(r'^\*\*How to write it\.\*\*.*$', text(HERE + '/plain.md'), re.M).group(0) if 'The style stands at the end of this brief' in t else t
 def done(k): return 'end' in R.state.get(k, {}).get('steps', {})
 def until(): return 'The name of the subject for the commands: %s. ' % SUBJECT + 'For you the talk ends at %s UTC: give this time, or a day before it, as the end of every search in the talk.' % ABOUT['until']
 def trail_of(): return 'The file, or the files: %s. The words for the search: \'%s\'. %s' % (ABOUT['file'], ABOUT['words'], until())

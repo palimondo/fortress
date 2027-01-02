@@ -20,6 +20,8 @@ Read this before you plan anything. It costs about 200K tokens. A search cannot 
 
 **Each rung's briefing.** It holds facts, decisions, rows of the gap ledger, sections of the specification and code of the library. The manual, `explorations/coordinator/climb-batch-workflow.md`, "Preparing a batch record", has the whole list. For the facts, go through the openings with the rung's task in mind. Pick those without which its worker would go wrong, for example by building on a form that does not run. Read each of them whole, since an opening leaves out the limits, and give by number those that still belong there.
 
+The batch record holds the whole list under the rung's section, where the curator can read it before his go: each key with one line on why it is there, and with "(check)" those that the skeptic reads too.
+
 The briefing is there to help the worker. It need not show how much you have read. An item that changes nothing in the rung's work takes attention from the one that does.
 
 ## What you get, and what you give back

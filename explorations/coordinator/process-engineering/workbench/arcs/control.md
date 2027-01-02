@@ -23,7 +23,7 @@ The project studies how it works, and has written down what it found, in some hu
 - Weigh each report by who says it, when, and from what. A plan is not yet a thing that was built, and a rule that was written is not yet one that was followed. A report that looks back gives its maker's view of the causes, and something that was measured later counts more.
 - Write early, save often, and mend: a stop can come at any time.
 
-**How it is written.** Plain, literal sentences that one understands on hearing them once, in full and not pressed together. Everybody in it is named by role, and there is no I or we. Nobody is praised or blamed. A name that only insiders know is explained where it first comes up. Few numbers, each with what it means. Some 2,500 words in all, without the list of sources, and of these no more than a third for the last question.
+**How it is written.** Plain, literal sentences that one understands on hearing them once, in full and not pressed together. The style stands at the end of this brief, under "How to write it". Everybody in it is named by role, and there is no I or we. Nobody is praised or blamed. A name that only insiders know is explained where it first comes up. Few numbers, each with what it means. Some 2,500 words in all, without the list of sources, and of these no more than a third for the last question.
 
 Each sentence that says what happened names its source, as a number in square brackets at its end, such as [3], or [3, 7]. Under the heading `## Sources` at the foot, a numbered list says what each is: the path of the report, with the section where that helps to find the place.
 

@@ -40,7 +40,7 @@ Everything that a batch changes stands between the script's `MANIFEST` and `END 
 - `blurb`, one line for the table that every agent reads;
 - `section`, the rung's section of the batch's record word for word, which every role on the rung reads;
 - `pointsToReport`, the kinds of change that the curator reviews after the landing;
-- `briefing`, the `facts-extract.sh` keys that the worker reads first, with `reasons`, one line for each key;
+- `briefing`, the `facts-extract.sh` keys that the worker reads first, with `reasons`, one line for each key, both as the batch's record has them (`batch-roles/planner.md`, "Each rung's briefing");
 - `checks`, the part of the briefing that the skeptic, a judge and a round of repair read;
 - `expectedMinutes`, which only orders the scatter: the longest worker starts first;
 - `finishedPatch: true` for a rung that applies a finished patch ("Preparing a batch record");

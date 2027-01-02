@@ -14,6 +14,6 @@ The curator wants such a report "for process improvement of how we handle facts 
 
 Every source is open to you: open what you build on. Nothing stands in your report as known that the check found only said or wrong, unless you found what shows it. The arc is printed by `python3 explorations/coordinator/process-engineering/workbench/arcs/arc.py FILE`, and with the name of a step or a point behind it, that part with what it rests on, down to the messages.
 
-It is in plain, literal sentences that one understands on hearing them once, for the curator has it read aloud. It opens with what follows from all this, in three sentences. Each claim names its place at the end of the sentence or the point: a step or point of the arc, a report, a message ID, a commit. What somebody proposed is marked as theirs.
+It is in plain, literal sentences that one understands on hearing them once, for the curator has it read aloud. The style is the one of `plain.md` beside this brief, "How to write it". It opens with what follows from all this, in three sentences. Each claim names its place at the end of the sentence or the point: a step or point of the arc, a report, a message ID, a commit. What somebody proposed is marked as theirs.
 
 Commit nothing. Save as you go. Your last message, in eight lines at most: the holes in the order in which you would plug them, and what you are least sure of.

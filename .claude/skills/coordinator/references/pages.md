@@ -2,7 +2,7 @@
 
 A page is a text that the curator reads on his phone, or has read aloud to him, and comments on. An Opus worker builds it. Its brief names this part.
 
-**He hears a piece from its start to its end.** He starts the reading with a button, for just the piece that he wants. So each piece makes sense when it is only heard: the matter, then why. Sources, numbers and pointers stand at the end of the section, where no button takes them in.
+**He hears a piece from its start to its end.** He starts the reading with a button, for just the piece that he wants. So each piece makes sense when it is only heard: the matter, then why. Its sentences keep to the style in the coordinator skill's `SKILL.md`, "Talking to the curator", first paragraph. Sources, numbers and pointers stand at the end of the section, where no button takes them in.
 
 **What he finds there is what he needs, and nothing of how it came about.** On a page of changes that is the difference and the reason, in plain facts. What a reader flagged, how a fault was found and what the makers call things is noise for him.
 

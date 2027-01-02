@@ -157,6 +157,16 @@ The curator's worry that the additions above were exemptions in place of sharper
 - `references/delegating.md`: the update of a document is struck ("The brief keeps the job" says it), the token spend ("An estimate tells you when to look"), and the report that was not written ("look at the commit and not only at the message").
 - `references/record.md`, "The pass", step 2: a replaced decision is struck. `SKILL.md`, "A premise that he corrects", has it.
 
+## Seven rules that the rewriting of 25 December had lost, 2027-01-02
+
+They were found after his question "What else was lost in the writing?" (2 January, 01:04 UTC, `ed1c7c5d-745b`), and stand in `explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/what-was-lost.md`, A1 to A7. The first is his own order. Of the other six he said: "Bring back all six rules" (2 January, 01:16 UTC, `30a17ecb-775d`). They are in their last wording in git, `8ba00e9c91` for those of this skill, where it still fits.
+
+- `SKILL.md`, "He understands a message": "active voice, one word for one thing" and "Use no metaphor, no flourish, no closing line that sums up, and no coda after a semicolon", word for word. His words of 15 September 2026: "Drop the smart Alec essayist register before I blow a fuse!!! Restate advice in plain English." (`aa2a31f3-639b`), and "Register's slipping again. Plain English, no essayistic livery flourishes!" (`cef71c57-bcd3`). "When a point is made, stop", which had taken its place, went. `references/pages.md` and `references/skill-rewrite.md` point there.
+- `SKILL.md`, "Be a partner": what each side got right.
+- `references/delegating.md`: a loop of several steps goes to one worker whole ("Cut the job"); he hears before the launch of a context that would bias a comparison ("When you send for a judgement"); `tier-mode.sh` is switched only at his word, and a use of Fable that has a go in advance does not cover that.
+- `references/record.md`, "The pass": a decision that he replaces gets the pass over its whole entry. It had come back on 25 December and was struck the same day, since "A premise that he corrects" in `SKILL.md` was held to cover it.
+- The seventh, each rung's reading list in the batch record, stands outside the skill: `explorations/coordinator/batch-roles/planner.md`, "Each rung's briefing".
+
 # The text up to `8ba00e9c91`
 
 The skill was written from scratch on 2026-10-13 by the skill writer, from the writer's task `explorations/coordinator/process-engineering/coordinator-writer-task.md`. Entries are cited by number (`facts-extract.sh P-143`). "HELD n" is line n of `explorations/coordinator/HELD.md` at `55847bd34`. "Protocol" is `explorations/protocol.md` and "README" is `explorations/coordinator/README.md` at `fb1aa7c7b`. "Settled by the coordinator" marks a default that the coordinator took in the writer's task, section 4, on 2026-10-13.
