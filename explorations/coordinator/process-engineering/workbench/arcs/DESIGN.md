@@ -1,186 +1,203 @@
-<!-- The arc in its second iteration, for the curator and for whoever builds it: first what went wrong in the first iteration, step by step, and what of it stays; then the requirements, each with his words, the failure that it ends and the test that shows it met; the technical design; the design held against each failure; the trial; and what is open. By his messages of 2 January 2027, 10:21 to 10:31 UTC (4411bab7-bcea, 639fd31e-3f66, 5130786c-2abe, b99841e6-3848). A proposal: nothing of it is built but the sample and the counts (evidence/sample-boot.yaml, evidence/counts.py). His words on the arc in order of time: evidence/his-words.md. -->
+<!-- The arc as a level of the workbench, for the curator and for whoever builds it: how the levels build on each other, with one real way from an arc down to the transcript; what the first arc on FACTS lacked, held against the report that was made from it; the requirements; the technical design with the IDs; the trial; and what is open. The third draft, of 2 January 2027, by his messages of that day (his words: evidence/his-words.md); the second is 9ef2f33fd4, and its analysis of the first iteration stands in evidence/first-iteration.md. A proposal: nothing of it is built but what "What stands already" names. -->
 
 # The arc, second iteration
 
-An arc follows one topic of our work through all the months, such as the boot or FACTS. It lies above the episodes. This text begins with what went wrong in the first iteration. The requirements and the design follow from that. At the end stands the trial. All times are UTC.
+The workbench is the memory of our work. It has levels, and each level is made from the ones below it. The arc is the highest so far. This text first shows how the levels build on each other, because the arc follows from that. Then it says what the first arc on FACTS lacked, what an arc has to do, and how it is built.
 
-## 1. What went wrong the first time
+## 1. How the workbench builds up what we know
 
-### Step by step
+### The levels, from the bottom
 
-- **24 December.** You described a level above the annotations: topics, "the connections between them", "like an index". It was to bring a worker the right context "through mostly mechanical manners". The coordinator wrote that into the requirements of the workbench, as numbers 21 to 23. [0d8252c0-b828, ef5c212a-3f73]
-- **31 December, 07:48.** You asked for a "map that extracts chains of messages". The coordinator gave an example that was right: your order to mend the gaps as we go, followed over five weeks. Nobody built it. Our work went into the episodes, which tell a few days each. [930175b2-8260, 0c0af977-bcd7]
-- **31 December, 16:47.** You asked where the layer above the episodes was, because it was to feed the rewrite of the skills. Here the idea changed. The coordinator proposed a file for each topic that ends with what works and what doesn't. That is a verdict for the skills, and no map. You did not answer this proposal. Your next message was about the cost. [03c24e58-d13b, ff307d25-5c52]
-- **31 December, 22:07 to 22:31.** The coordinator planned the layer with you. It looked up its own proposal of the afternoon, and not your words of 24 December. It made up six "handovers", and you threw them out. Then it went back to its proposal and took that for agreed. [d2c6e4ff-db93, 1ba50663-c324]
-- **1 January, 01:39.** You wrote that an arc is a lens and "not an exercise in report writing". The coordinator answered that an arc is data. But it kept the purpose, and only cut the report into fields: trouble, done, came, held. [fbb31153-8646, ce20d480-a5eb]
-- **1 January, 01:44.** A reader who knew nothing of our lists had sorted 209 of the 221 episodes under 54 topics that come back, in order of time. That was the map. The coordinator used it only to choose the next topic. [76d3f287-0ab8]
-- **The cut.** The coordinator wrote what belongs to the arc on FACTS. The other files of the record belonged to it "only where the way of a fact leads through them". So nobody told how FACTS, the boot and your decisions act on each other.
-- **The writing.** One writer had 2,500 words for everything. All three writers say that they cut things which mattered.
-- **The checks.** Readers held each arc against git and your messages, and found four, five and three claims that would have misled somebody. They asked whether the arc is true. Nobody asked it a real question to see whether it helps.
-- **The same night.** The second arc began 17 minutes after the first was done, and the third right after the second. Neither you nor the coordinator had looked at the first.
-- **1 January, 07:52.** You met the arcs as a page to read from top to bottom. You called it an "incoherent hodge podge".
+1. **The transcript.** The app writes down everything: what you and the coordinator say, each call of a tool, each result, and the work of every worker. It is far too large to read.
+2. **The conversation.** A script cuts out of the transcript what you and the coordinator said to each other. That is some 17,000 messages with 11.8 million characters.
+3. **The lenses.** A lens adds one kind of knowledge to the conversation, in a file of its own. Nothing in the conversation is changed. Some lenses are made by scripts: which files were touched, which commits were made, which workers ran, how a file grew day by day. The annotations are made by a small model. It marks the points of each message, 63,800 by now. For each point it says what the point does, such as ask, promise or refuse, which earlier point it answers, which one it takes back, and what its topic is.
+4. **The episodes.** A strong model gets a stretch of the conversation together with its lenses. It writes down one matter of a few days: what brought it up, how it went, how it was done, and what came of it. There are 221 episodes with 1.3 million characters.
+5. **The arcs.** A strong model gets all episodes on one subject, together with the lenses. It writes down how the subject went through all the months: what went wrong, what we tried, what came of it, and why.
 
-### Why nobody noticed
+### From one level to the next the same thing happens
 
-- **Each step looked at the step before it, and none at your first words.** Between 24 and 31 December the coordinator was compacted more than ten times. After that it had its own version of what you wanted.
-- **Your short answers were taken for more than they said.** You agreed with the example on FACTS. You never agreed with the form.
-- **Every check asked whether the text is true.** None asked what it is for.
+- **A script gathers** the right pieces from the levels below.
+- **A model reads them and writes a shorter account.** It keeps what matters for its own unit. For an episode that is one matter. For an arc it is one subject.
+- **Each part of the account names the pieces that it was made from.** So what was left out is not lost. It stands one step further down.
 
-### The failures, by number
+Each of these steps makes the text some eight times shorter. The first arc on FACTS has 17,000 characters. The 23 episodes under it have some 140,000.
 
-1. It was no trial. Three arcs were made before anybody had looked at one.
-2. It was designed from memory. Your words and our own requirements were on file, and nobody asked for them.
-3. It had the wrong purpose, a verdict for the skills.
-4. The coordinator cut the topic, and left out what you missed.
-5. One length limit took out things that mattered.
-6. It stood still. All three end on 31 December, and nothing adds to them.
-7. It was tested for truth and never for use.
-8. You got it as a page to read, and not as something to ask.
-9. It turned a missing count into a doubt about what you had seen yourself.
+Then the loop closes. Somebody uses an arc to decide something or to do a piece of work. That is new conversation. It comes in at the bottom, gets its lenses, becomes an episode, and the episode goes into the arcs that it belongs to.
 
-On 2 January the coordinator began to repeat the first two. It proposed one timeline for everything without looking up your words. Then it began this design without an analysis of the first one, until you asked for that.
+### One real way down
 
-### What worked, and stays
+Question: why does the coordinator read only the first sentence of most facts?
 
-- **The episodes as the way in.** They tell what was done and why, and each leads down to its messages.
-- **The sources under each part,** checked by a script.
-- **The reader who does not know our lists.** This reader found topics that were on no list of ours, such as orders that fall out when a text is written anew.
-- **The reader who goes through the raw messages first.** This reader found claims that would have misled somebody.
-- **The commands that were built on the way:** the episodes on a topic, the growth of a file day by day, and the cost of each boot.
+1. **The arc** `facts` has a step for that, `first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
+2. **The episode** `12-05-what-a-boot-reads` is named under that step. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.
+3. **The annotated points** are named under that part of the episode. The point `2cd376aa-cc0d.1` is marked as "takes back", and leads to the promise that it takes back, `cca6f58c-3f8d.3`. It answers your point `af85e8c2-94c8.1`.
+4. **The message** `af85e8c2-94c8` has your words: "I vaguely recall you arguing against this for the facts subset grounding the positions, before."
+5. **The transcript** has the same message under the same ID. After it stands each file that the coordinator looked at before it answered.
 
-## 2. The requirements
+It works upwards too. From your message one finds the episode, and from the episode the arcs.
 
-Each one says which failure it ends and how we see that it is met.
+### What goes from an episode into an arc
 
-1. **An arc tells the whole story of its topic.** For each episode it says what went wrong, what we tried, what came of it, and why it worked or didn't. Your words: "So that you have the full picture instead of partial understanding of the topic." It ends failure 3. It is met when a reader who has only the arc can say these four things for each link. [5130786c-2abe]
-2. **All arcs on the record fit into the coordinator's context together, beside the boot.** Your words: "they still fit your memory". The limit is 30,000 tokens. It ends failure 5, because the size is set for all arcs together and no longer forces a single writer to drop things. It is met when a script counts it. [5130786c-2abe]
-3. **Arcs that are read together show how the parts of the record act on each other.** It ends failure 4. It is met when the arcs on FACTS and on the boot answer what you missed this morning: what everything together cost the coordinator at each boot, and how a change in one file moved the load to another. [db934507-2a1e]
-4. **One goes down in single steps,** from the arc to an episode, from there to the conversation with its annotations, and then to the raw transcript. The other lenses can be called at each step. It ends failure 8. It is met when each step is one command, and its answer leads to the next one. [3d62365d-3f49]
-5. **It is added to, and never finished.** A new episode brings a new link, and the old links stay. Between two episodes the arc shows what has been said on its topic since. It ends failure 6. It is met when an episode that was held back finds its place. [3d62365d-3f49]
-6. **The topics come from the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". The coordinator does not write what belongs to a topic. Whoever asks can see which episodes lie near and were left out. It ends failure 4. [f6f9f11b-7d50]
-7. **A script brings the right context for a decision.** One gives it a question or a message, and gets the fitting arcs, their episodes and your own words on the matter. Your words: a "quick mechanical way to build the correct context. For doing informed decisions." It ends failure 2. It is met when your message of 31 December, 16:47, brings up your words of 24 December. [3d62365d-3f49]
-8. **The arc gives no verdict on the skills.** It gives the picture, with the reasons as they were seen at the time. From this picture the coordinator writes the improvements to the skills. What you have seen yourself counts as evidence. It ends failures 3 and 9. [b99841e6-3848, 30769b94-8a8e]
-9. **It is tested by use, one arc at a time.** Real questions of yours are put to it, and you see the result before there is another arc. It ends failures 1 and 7.
-10. **It is a building block.** It is a plain file that any script, worker or later lens can use. Nothing that stands in a lens is copied into it. Your words: "leaving behind useful reusable building blocks for others". [fbb31153-8646]
-11. **It costs little.** A script does what a script can, and a model reads each episode once for each arc. The first arc cost 2.7 million tokens, with its control sample and reports, and the two others 1.6 and 1.4. An arc of the new form should cost some 0.15 million, with its check.
+An arc takes from an episode only what matters for its own subject. So one episode gives different things to different arcs. The episode of 5 December is a good example:
 
-## 3. The technical design
+- **The arc on FACTS takes:** the first sentences became an index that is read at each boot. The facts under your decisions are still read whole.
+- **The arc on the boot takes:** the boot stayed at 260K tokens. 108K of them were there before anything was read.
+- **The arc on the held list takes:** half of its points had been carried out, and nobody had taken them off.
+- **The arc on fresh readers takes:** a reader passed the wrong cut, because the brief did not name your two orders.
 
-### The file
+That is the work of the model that writes the arc. It reads the episode whole and asks: what of this changed the course of my subject? Everything else stays in the episode.
 
-Each arc is one file, `arcs/NAME.yaml`, in the repository, so that each worker has it too. It has four parts.
+And an arc is more than its episodes one after the other. Only across several of them one sees that a trouble came back, or that each cut of FACTS failed for the same reason. No episode can tell that, since each one ends with its days.
 
-- **`arc`:** the topic, in the words that somebody would search for.
-- **`matters`:** the groups of topics from the annotations that belong to it. By these a script finds new points and new episodes.
-- **`now`:** where the topic stands today, in four sentences at most, with a date. Only this part is written anew.
-- **`chain`:** a link for each episode, in order of time.
+## 2. What the first arc on FACTS lacked
 
-A link has two fields:
+### How the report became good
 
-- **`told`:** two to five sentences. What went wrong, what was tried, what came of it, and why. There are no separate fields for these. On 31 December you found that the timeline had been pressed into the form that its writer was given. [87435225-5e1d]
-- **`how`:** how this episode follows from an earlier one, which is named. There are five words for it: begins, goes on, came back, replaces, ends. The earlier episode can belong to another arc.
+You asked whether the report was shaped by prompts afterwards, or whether the way of writing arcs had become better. It was shaped afterwards.
 
-**Whether something held is not written down as a judgement.** One reads it from the chain. A remedy held until a later link says that the trouble came back. So a new link corrects the picture, and nobody has to change an old one.
+- **The first report** was written from the arc in the night of 1 January. You could not stomach its style.
+- **A new writer wrote it again** with a better brief. This writer had the arc, opened the episodes under it and read some 50 of our messages.
+- **On 2 January the part on the boot was added,** after your comment.
+- **Nothing of this went back into the brief by which arcs are written,** but a pointer to the style. So the next arc would have had the same faults.
 
-### A real one
+### What the report took from the arc, and what it had to fetch
 
-To see how long such links are, the coordinator wrote the arc on the boot by hand, from its twelve episodes. Three of the links, as they stand there:
+The arc and the report are two things. The arc is the material that a model works from. The report is one text made from it for you. So the two can be held against each other, and the difference shows what the arc lacked.
 
-- **29 September to 2 October.** The context stood at 323K right after a boot. Two clean-ups of FACTS brought little, because they took out what was old, and nearly all was current. A count by commit showed the cause: each worker of a batch wrote its whole finding into FACTS. Entries of a few hundred bytes brought the boot from 285K to 250K. The next batch kept to that length only by half. (It came back after 24 September.)
-- **5 to 7 December.** FACTS had been rewritten so that its first sentences serve as an index, but nobody had told the boot to read them. The coordinator then cut the wrong part, the facts under the decisions, because it had not looked up why they are read whole. The curator had it taken back within hours. Now the boot reads all first sentences, and the cited facts whole. It stayed at 260K: 108K stand there before the first step, and no cut in the record reaches them. (It goes on from an episode of the arc on FACTS.)
-- **17 and 18 December.** Measured alone, a boot took 290K, some 35K more than twelve days before. Each new decision brings the facts that it cites in whole, 63 in place of 49, and the held list had grown. The coordinator offered smaller forms, one of them the cut of 5 December that had been taken back, and did not say so. The curator refused them all. Nothing was done about the causes, so they went on. (It came back after 5 December.)
+**From the arc came nearly everything:** the order of the story and all of its sections. Of the arc's thirteen steps twelve are in the story, and the last one is in the advice. So its form with named steps and fields was sound.
 
-The whole arc has 5,600 characters. The first arc on FACTS has 21,000. [evidence/sample-boot.yaml]
+**The writer had to fetch these:**
 
-Two sample links that the coordinator gave you today were wrong, because it had written them without the episodes. One put the reading by first sentences at 30 November, and the other said that it made the boot smaller. It began on 5 December, and the boot stayed as large. So a link is written only with the whole episode in hand.
+- **What somebody had meant.** On 8 October only facts on our test tools were to leave the workers' lists. The arc said only that the facts were gone.
+- **What you said about it later.** You accepted that clearer facts are longer. You wrote that a limit has to be soft. The arc lacked the one and had the other wrong.
+- **An example.** The arc said that a repair brings a fact even when Fortress then does what everybody expects. The report names one: whole arrays print.
+- **Three sentences of the arc were wrong,** all three on what you had said or had been told.
+- **What FACTS did to the rest.** The coordinator carried the whole record in its context, and all its files together were too much. The arc had this only in pieces, because the coordinator had told its writer to leave the other files out.
 
-### How large they get
+The last one is what you missed, and it weighs most.
 
-193 links would be enough for the whole record, if an episode belongs to each part of the record that its first line names. At the length of the sample links that is 82,000 characters, or some 28,000 tokens. That is about as much as the first sentences of all facts take at a boot. [evidence/counts.py]
+### What the draft of this morning got wrong
 
-These arcs would grow by some 6,000 tokens a month at the pace since August, so they reach the limit within weeks. Then a writer tells several old links of one round in a single link above them. The old ones stay in the file, one step further down. So nothing gets lost, and the coordinator still reads the whole story.
+It threw the fields out. The reason was the page of 1 January that you called a "hodge podge". But on that page a script had printed the fields without their names. The fault lay in the print, and not in the fields. The draft was also built for a single use, and it put one line for each episode where the arc has to compress. [evidence/first-iteration.md has the whole analysis.]
 
-### What the arcs are built on
+## 3. The requirements
 
-Most of it is there and was not used.
+1. **Each level is made from the levels below it.** An arc is made from episodes and lenses. Its writer goes down to the conversation where an episode is silent.
+2. **An arc keeps what is essential for its subject.** What went wrong, what was meant, what was tried, what came of it, why it worked or didn't, and what you said about it. Your words: "So that you have the full picture instead of partial understanding of the topic." [5130786c-2abe]
+3. **Everything has an ID that never changes,** and each part names the IDs that it was made from. So one gets from any level to any other by a command.
+4. **A subject is seen together with the others.** Where one part of the record pushes on another, both arcs say so and name each other's step.
+5. **The form has a fixed frame and room for more.** A script needs some fields to work. A writer needs to add a field where the matter asks for one, as in the episodes.
+6. **An arc grows with the episodes.** A new episode adds to it. What stands there stays.
+7. **It serves any use.** The coordinator before a decision, a planner, a worker with a design question, a report for you, the improvements to the skills: each takes from the same arcs what it needs. No use shapes the form.
+8. **Several arcs fit into one context together.** Your words: "they still fit your memory". [5130786c-2abe]
+9. **The subjects come out of the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". [f6f9f11b-7d50]
+10. **It is tested by using it,** one arc at a time, and you see the result before there is another one.
 
-- **The annotations** have 63,800 marked points with 1,583 topics.
-- **A list of 25 December** says which of these topics belong together. It has 261 groups, and holds 97 percent of all points. 230 of the groups join two episodes or more. For the boot, one group holds eleven of the twelve episodes that the reader had named, for FACTS nine of twelve. So the topics that are things, such as FACTS, PLAN or the held list, can come from here.
-- **The reader's 54 topics** are mostly troubles that come back in many places, such as orders that get lost. The groups miss these. So both are needed.
-- **The ties between episodes** are mostly on file too: a message, a commit or a find in both, or a mark that one point repeats or replaces another. Of 371 links to earlier episodes, 281 have such a tie. A script shows them to the writer, who chooses.
+## 4. The technical design
 
-### Building one
+### The folder
 
-1. **A script gathers.** It takes the topic groups, and lists the episodes that have points on them, with the ties between them. It adds the reader's episodes, and shows what lies near.
-2. **A writer, Opus,** reads these episodes whole, leaves out those that don't belong, and writes the links and `now`.
-3. **A script checks** that each episode exists, that the order is right, that each `how` names an earlier episode, and whether a tie is on file for it.
-4. **A second reader, Opus,** holds each link against its episode with the four questions of requirement 1, and says what the episode has that matters for this topic and the link lacks.
-5. **Then it is used,** as the trial below says.
+All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.yaml`, `boot.yaml`, `held-list.yaml`. The episodes stand in `accounts/episodes/` in the same way. Briefs, checks and reports stand elsewhere.
 
-### The way down
+### The IDs
 
-- `arc` prints all arcs, each with its `now`. This is the top level, and it is to become as dense as the memory that the Claude app keeps.
-- `arc boot` prints one arc. `arc boot facts` prints two together in order of time, and an episode that stands in both only once, with both links.
-- `arc boot 12-05` prints the episode. With `--talk` come the messages on which it rests, with their annotations.
-- `arc boot --until 2026-12-17` prints the arc as it stood on a day. The trial needs that.
-- `arc boot --since` prints what has been said on the topic after the last episode.
-- `arc boot --near` prints the episodes that lie near and are not in the arc.
-- `arc boot --with sizes` puts another lens between the links, such as the sizes of the boots, the commits, what we had agreed, or the coordinator's mistakes.
-- `arc --for` takes a question or the ID of a message, and prints the context for it up to a given length.
+Each level has IDs, and the ID of a part is the ID of the whole with a dot and the part.
+
+- **A message:** `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.
+- **A point in a message:** `af85e8c2-94c8.1`.
+- **An episode:** `12-05-what-a-boot-reads`. A field of it: `12-05-what-a-boot-reads.course`.
+- **An arc:** `facts`. A step of it: `facts.first-sentences-as-an-index`.
+- **Things beside the conversation** keep the IDs that they have: a fact `F-87`, a decision `P-48`, a gap `R-307`, a commit, a worker.
+
+Four rules hold for them:
+
+- **An ID never changes, and is never used again.** The title of an episode or a step can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
+- **If two episodes are joined or one is split,** the new file names the old IDs in a field `was`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
+- **A part points only downwards,** or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.
+- **A script refuses a file** with an ID that leads nowhere.
+
+### The fields
+
+**The frame is fixed.** A script needs it.
+
+- For the arc: its subject, its time, up to where the conversation was read, the steps, and what we know now.
+- For a step: its ID, when, a title, whether it held, the episodes and points under it, and `with`, the steps of other arcs that it pushed on or was pushed by.
+
+**The story of a step stands in fields that the writer chooses.** Most steps have `trouble`, `done`, `came` and `why`. From the comparison above come `meant`, what somebody wanted to reach, and `curator`, what you said about it later. Where a step needs more, the writer adds a field, such as `method`, `measured`, `example` or `refused`. The episodes work like this: all 221 tell the matter, the course, the outcome and what stood open. Some eighty other fields stand only where a matter needed them.
+
+**What we know now** stands at the end: what works, what doesn't, and by what one sees that. It says only what the steps show. What you have seen yourself counts as seen.
+
+### One step as it would stand there
+
+Written by hand from its two episodes, as an example:
+
+- **ID:** `facts.first-sentences-as-an-index`
+- **when:** 30 November to 7 December
+- **trouble:** FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.
+- **meant:** The coordinator sees of every fact what it is about, and reads it whole before it acts on it.
+- **done:** Each fact was brought to one subject, with a first sentence that serves as an index.
+- **why:** In 19 of 30 long facts the rest changes what a reader would do. So the first sentence can only show that a fact matters now.
+- **came:** It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.
+- **refused:** To read only the first sentences of the facts under your decisions. You had that taken back.
+- **held:** yes
+- **with:** `boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
+- **episodes:** `11-30-facts-by-openings`, `12-05-what-a-boot-reads`
+- **from:** `15c192df-793c.2`, `af85e8c2-94c8.1`
+
+### How an arc is written
+
+1. **The subject.** The annotations have topics, and a list joins those that belong together. A reader who knew nothing of our lists has also sorted the episodes under 54 subjects. The subjects come from these two.
+2. **A script gathers** the episodes of the subject by the topics of their points, the ties between them, and the lenses that fit: how the file grew, what we had agreed, the mistakes. It also lists what else was changed in the record in the same weeks.
+3. **A writer reads the episodes whole,** in order of time. For each one it asks what changed the course of its subject. It puts episodes together where they belong to one step, and goes down to the messages for what somebody meant and for what you said later.
+4. **The writer looks sideways.** At each step: what else in the record pushed here, and what did this step push on? This question was forbidden in the first iteration.
+5. **A script checks** the frame and every ID.
+6. **A second reader holds the steps against the episodes:** what is wrong, and what is essential and missing.
+
+The brief for the writer exists, `write.md`. It gets steps 3 and 4, the two new fields, and the plain style.
 
 ### How it grows
 
-1. **New talk is annotated by itself,** as today. Its points show up under `--since` at once, without a model.
-2. **New topics go into the groups.** 89 topics have come since 25 December. One small reading sorts them.
-3. **New episodes get written.** This step stands still since 31 December. An episode costs some 0.4 million tokens by the way of that day, and we had 1.7 a day. That would be over one percent of your week, each week.
-4. **A reader gets the new episode and the list of all arcs,** names the arcs to which it belongs, and writes the link for each. If it belongs to none, it waits. When a second episode on the same topic comes, a new arc begins.
+1. **New conversation gets its lenses by itself,** as today.
+2. **A new episode is written** from the conversation and the lenses.
+3. **A script names the arcs that it may belong to,** by its topics. A model reads the episode with these arcs, and adds to each what is essential there: a new step, or a word to the last one, that the trouble came back or that it held.
+4. **Where no arc fits,** the episode waits. When a second one on the same subject comes, a new arc begins.
 
-### Your messages and the arcs
+### The commands
 
-Later a hook can do this at each message of yours: it looks whether the topic has come up before, and shows the coordinator the arc. That is your associative memory of 24 December. Two counts say how:
+These exist since 1 January, and work:
 
-- **A script alone is not enough.** For 317 times when a topic came back, it was given only your first message on it. It had the right topic among its first three in 57 percent, and among its first ten in 80 percent. For your short message of this morning, 07:08, it found nothing of use.
-- **A small model has to read the message with the list of all arcs,** and name the ones that fit. You had described it so on 24 December. [73d7007a-2528]
+- `arc.py facts` prints an arc. `arc.py facts first-sentences-as-an-index` prints a step, and below it its episodes and points, a sentence for each.
+- `arc.py --of ID` goes up: to which arcs and steps does this message, episode, commit or file belong?
+- `arc.py --steps 'came back'` asks across all arcs.
+- `arc.py --stale` shows what was said on the subject since the arc was written.
 
-It comes after the arcs have shown their worth, and only with your yes.
+These are added:
 
-## 4. Would it fail again?
+- **A print with the names of the fields,** so that one hears what is what.
+- **Several arcs together,** in one order of time: `arc.py facts boot`. A step that stands in `with` is printed beside its partner.
+- **A choice of fields.** With the story alone the arc on FACTS has some 9,500 characters in place of 17,000. Twelve arcs of that size would take some 40K tokens together, and most subjects are smaller than FACTS. The rest stays one call away. So the size is settled when one prints, and the writer need not leave out what matters.
+- **An arc as it stood on a day,** for tests.
+- **The context for a question:** from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.
 
-1. **No trial.** One arc is made, and the next one waits until you have seen the result.
-2. **From memory.** This design starts from your words, and they stand in a file with their places. The command `arc --for` is there so that looking them up is one step. But until the hook runs, the coordinator still has to think of it.
-3. **The wrong purpose.** The arc has no part for a verdict. The danger is now in `now`, where one could slip in. So it holds only the state and what is open, and the second reader checks that.
-4. **The cut.** Topics come from the annotations and from a reader, and `--near` shows what was left out. The writer still chooses, and can choose wrongly. The talk with you is the last test of that.
-5. **The length.** Nobody has to drop an episode for length. But a link of five sentences leaves things out too. The second reader looks for what matters and is missing, and the episode is one step away.
-6. **Standing still.** `--since` works without a model. The links still depend on new episodes, and nobody writes them yet. This failure is not ended until that step runs.
-7. **Truth and no use.** The trial is a test of use.
-8. **A page to read.** The coordinator loads the arcs, and you talk with it. A page for you would unfold from the arc to the episode, and comes only if you want one.
-9. **The doubt.** A link says what people saw at the time. It asks for no count.
+### What stands already
+
+The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.
 
 ## 5. The trial
 
-**The first arc is the boot.** You missed it in the arc on FACTS, and the sample exists.
+**FACTS once more, and the boot beside it.** FACTS, because there is a first arc and a report to compare with. The boot, because you missed it there, and because one arc alone cannot show whether two fit together.
 
-**It is tested with four real questions of yours,** whose right answers we know. For each one the arc is cut at the day before the question. A fresh session answers from the arc. Another one answers from what the record offers without arcs. A third compares both with what we know now, and is not told which is which.
+1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
+2. **Both arcs together.** A fresh session gets them and your question of this morning: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
+3. **An episode that was held back** is added at the end. Does it find its place by the script?
+4. **Then the coordinator loads both,** and you talk with it.
 
-1. **5 December:** isn't FACTS loaded by its openings? The coordinator cut the wrong part then.
-2. **17 December:** why has the boot grown? The coordinator offered a cut then that you had had taken back twelve days before.
-3. **25 December:** how did this way of working come about?
-4. **2 January:** what did the whole record cost the coordinator at each boot, and how did the parts act on each other?
+I estimate one million tokens, a quarter of a percent of your week: 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.
 
-**Then comes the test that counts:** the coordinator loads the arc, and you talk with it about the boot.
-
-**The cost** is some 0.9 million tokens, a quarter of a percent of your week: 0.3 for the commands, 0.15 for the arc and its check, and 0.4 for the questions. These are estimates.
-
-**After that,** as the coordinator reads your words of 10:31:
-
-1. The arc on FACTS, and both together on the fourth question.
-2. The arcs on the rest of the record, some 1.5 million tokens.
-3. The coordinator loads them all, and you talk until you see that it has the full picture.
-4. From there it writes the improvements to the skills.
-5. Then the batch is planned.
+After that come the arcs on the rest of the record.
 
 ## 6. What is open
 
-- **New episodes.** Without them nothing is added. The question is how often they are written, and whether a cheaper way is good enough. The trial does not need the answer.
-- **Topics of the language,** such as numerals or arrays. Most days of plain work on Fortress have no episodes. Another lens tells what each batch changed there, and a chain could take its entries as links. This design leaves the way open and does not build it.
-- **The first three arcs.** They stay on file as studies, and nothing is added to them.
+- **New episodes.** None has been written since 31 December, so nothing flows up into the arcs yet. By the way of that day it would take over one percent of your week, each week. The trial can do without them, and the workbench can't.
+- **Arcs on Fortress itself,** such as numerals or dispatch. The form fits them. But most days of plain work on Fortress have no episodes, and an arc can't be made from what is not there.
+- **The names of the episodes.** They stay as they are from now on. For the 119 that went, the lists of 1 January say what became of each, and a script can fill in `was`.

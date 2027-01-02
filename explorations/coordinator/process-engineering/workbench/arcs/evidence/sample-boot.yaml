@@ -1,4 +1,4 @@
-# A sample of the second form of an arc (../DESIGN.md), on the boot: written by hand on 2 January 2027 from the twelve episodes that the blind reader had put under
+# Out of use: the form of the second draft of the design (9ef2f33fd4), which the third one gave up. A sample of that form, on the boot: written by hand on 2 January 2027 from the twelve episodes that the blind reader had put under
 # "What the coordinator reads at each start", to count how long a link is that tells by itself what was wrong, what was tried, what came of it and why.
 # No writer, no check and no test of use has gone over it yet, so nothing is decided by it.
 arc: The boot, what the coordinator reads at its start and after each compaction, and how large it is
