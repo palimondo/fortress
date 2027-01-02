@@ -124,7 +124,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <header class="masthead">
 <p class="eyebrow">Fortress revival &middot; the workers’ texts &middot; 2 January 2027</p>
 <h1>Changes for the workers</h1>
-<p class="standfirst">What changed before the next batch, at your word of 2 January 2027, “And start 1 to 3.”: 6 changes in the workers’ skill, in the files of the batch’s roles and in the manual. What changed in the coordinator skill by the same word stands on <a href="https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC">its own page</a>.</p>
+<p class="standfirst">What changed before the next batch, at your word of 2 January 2027, “And start 1 to 3.”: 7 changes in the workers’ skill, in the files of the batch’s roles and in the manual. What changed in the coordinator skill by the same word stands on <a href="https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC">its own page</a>.</p>
 </header>
 <nav class="parts" aria-label="Sections">
 <h2>Sections</h2>
@@ -140,10 +140,11 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l3">3 &middot; What the planner gets, and what a worker’s reading list holds</a></li>
 <li><a href="#l4">4 &middot; The review of a batch’s plan has its instructions in a file</a></li>
 <li><a href="#l5">5 &middot; The review after the batch has its instructions in a file</a></li>
+<li><a href="#l6">6 &middot; A change that waits for you holds only itself</a></li>
 </ul>
 <h3>No rule changed</h3>
 <ul>
-<li><a href="#l6">6 &middot; Which step 7 is meant</a></li>
+<li><a href="#l7">7 &middot; Which step 7 is meant</a></li>
 </ul>
 </nav>
 <section id="s1" class="part">
@@ -265,11 +266,24 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>New file,</strong> point 3. The list came over from the coordinator skill, and the rest was typed for climb batches 45 and 46. One question is new: which fact on file did not reach a worker, and who should have found it, the planner or the worker. It takes the place of the question how many workers opened their list.</p></div>
 </section>
+<section id="l6" class="part item">
+<h3><span class="num">Change 6</span>A change that waits for you holds only itself</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">explorations/coordinator/climb-batch-workflow.md, “A step that waits for the curator”</p>
+<p><span class="cut">After his go, or after a no once the rung is mended on its branch:</span></p>
+<p>A rung can hold a step that cannot be undone, or that acts against a decision on record (<code>staysOpen</code>). Whoever works last on the rung says so, its skeptic or the worker of its repair round. <span class="add">Or the rung stopped before the step, and its judge says so (<code>curatorsStep</code>).</span> Then the rung’s state is <code>waits-for-curator</code>. ...</p>
+<p><span class="add">A yes goes into <code>POSITIONS.md</code> first, since the review reads there what is decided. Have the rung brought in line with his answer on its branch, where it is not yet. Then:</span></p>
+<p>The gather has not begun, or the run ended before it: <span class="add">stop the run with <code>TaskStop</code> if it still goes, and</span> resume with <code>answered: ['&lt;id&gt;']</code> beside the launch’s <span class="cut">args.</span> <span class="add">args, and so at every later resume.</span> The steps of these rungs count as settled, and they are gathered with the others. No message of an agent that has finished changes.</p>
+<p class="where-in">explorations/coordinator/climb-batch-workflow.md, “While the merged tree is worked on”</p>
+<p>... A batch stops only where a judge rules that the curator has to <span class="cut">decide,</span> <span class="add">decide what the language or the project should be,</span> or drops a rung, or after eight rounds, which are there for a repair that goes round in circles. ...</p>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> You said yes to the correction on 2 January: only the change that cannot be undone, or that goes against your word, waits, and the rest of the batch lands. A fresh reader found that this did not work yet where the worker had stopped before such a step, as it is told to. Now that change waits too, and the others land.</p></div>
+</section>
 </section>
 <section id="s2" class="part">
 <h2>No rule changed</h2>
-<section id="l6" class="part item">
-<h3><span class="num">Change 6</span>Which step 7 is meant</h3>
+<section id="l7" class="part item">
+<h3><span class="num">Change 7</span>Which step 7 is meant</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">explorations/coordinator/batch-roles/record.md, “The record”</p>
 <p>The gate runs beside you on this same tree, for an hour or more. Write only under <code>explorations/</code> and <code>Specification/</code>, and there nothing that the gate reads (<code>main-tree.md</code>): not <code>explorations/coordinator/tools/</code>, and not the list of <span class="cut">step 7.</span> <span class="add">the gate’s step 7, <code>suite-compiled.tsv</code>.</span> Writing the record never changes code: a fault that you see becomes a row, or a line for the next planning.</p>

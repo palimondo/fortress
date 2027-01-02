@@ -32,6 +32,11 @@
 @ after-the-batch | What you give back
 **New file,** point 3. The list came over from the coordinator skill, and the rest was typed for climb batches 45 and 46. One question is new: which fact on file did not reach a worker, and who should have found it, the planner or the worker. It takes the place of the question how many workers opened their list.
 
+## A change that waits for you holds only itself
+@ manual | A step that waits for the curator | After his go; A rung can hold a step; A yes goes into; The gather has not begun
+@ manual | While the merged tree is worked on | A red line goes to a judge
+**Changed rule.** You said yes to the correction on 2 January: only the change that cannot be undone, or that goes against your word, waits, and the rest of the batch lands. A fresh reader found that this did not work yet where the worker had stopped before such a step, as it is told to. Now that change waits too, and the others land.
+
 # No rule changed
 
 ## Which step 7 is meant
