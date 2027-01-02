@@ -14,7 +14,7 @@ An episode is some days in which the curator and the coordinator worked one topi
 
 **It ends with its days.** What became of the matter in later weeks is seen only across episodes, and the level above them will say it. In a single account it would judge people by what they could not know. So nothing looks beyond `when`, and the account does not speak of how it was made. What you come upon about later days goes into your answer, with the day and the IDs, for `later.yaml`.
 
-**It is memory and no message.** There is no I, we, you or our in it, and everybody in it is named by role, and by the model where that matters. The sentences are plain and literal, and one hearing is enough, since the curator has the file read aloud. A name that the project's skills don't explain is explained here.
+**It is memory and no message.** There is no I, we, you or our in it, and everybody in it is named by role, and by the model where that matters. The sentences are plain and literal, and one hearing is enough, since the curator has the file read aloud. No term is defined here: what the project's skills define is used as it is. For a thing that no skill names, take plain words, and name it in your last message if it needs a term.
 
 **The form is YAML:**
 - `episode` is the line by which the file is found, among hundreds. It begins with the thing that was the matter, under the name that a question would use, such as FACTS, the held list or climb batch 37, and says what happened with it. It stays under some 200 characters. Write it last.
