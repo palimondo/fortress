@@ -111,3 +111,8 @@
 {"id": "321fea9b-fc1b", "file": "explorations/coordinator/pages/skills-old-new/coordinator.txt", "version": "6895b31200d1", "how": "searched", "part": "17-17 400-401 406-406", "words": "case 6|token spend|watch.* token|growing update"}
 {"id": "321fea9b-fc1b", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/what-was-lost.md", "version": "a2fb7f71ee30", "how": "searched", "part": "62-62", "words": "case 6|token spend|watch.* token|growing update"}
 {"id": "5eeb56b8-eaed", "file": ".claude/skills/coordinator/references/delegating.md", "version": "86f87b93a396", "at": "0a60cdf5d1", "how": "read", "part": "part"}
+{"id": "27b9dcb7-683d", "file": ".claude/skills/coordinator/references/consolidation.md", "version": "5a3f0e6c4f63", "how": "searched", "part": "15-15, filtered", "words": "health|famil(y|ies)('s)? |at home"}
+{"id": "27b9dcb7-683d", "file": ".claude/skills/coordinator/SKILL.md", "version": "adc955cb7bc4", "how": "searched", "part": "77-77, filtered", "words": "health|famil(y|ies)('s)? |at home"}
+{"id": "27b9dcb7-683d", "file": ".claude/skills/coordinator/scripts/inventory/reader.md", "version": "ba145bae5a84", "how": "searched", "part": "19-19, filtered", "words": "health|famil(y|ies)('s)? |at home"}
+{"id": "27b9dcb7-683d", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "efa0e206d8a2", "how": "searched", "part": "58-58 153-153, filtered", "words": "health|famil(y|ies)('s)? |at home"}
+{"id": "27b9dcb7-683d", "file": ".claude/skills/fortress-repo/references/library.md", "version": "1b162d4642b9", "how": "searched", "part": "63-63, filtered", "words": "health|famil(y|ies)('s)? |at home"}
