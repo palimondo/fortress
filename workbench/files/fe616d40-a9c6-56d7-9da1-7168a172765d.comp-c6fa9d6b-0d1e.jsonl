@@ -123,3 +123,8 @@
 {"id": "ecdd5e0f-7f8c", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-workflow/chunks/pilot-1/cold-read.md", "version": "279d0e89b92f", "how": "searched", "part": "50-50", "words": "-Sabout a twentieth"}
 {"id": "ecdd5e0f-7f8c", "file": "explorations/coordinator/PLAN-history.md", "version": "14df25587508", "how": "searched", "part": "3629-3629 3778-3778 3859-3859, filtered", "words": "-Sabout a twentieth"}
 {"id": "ecdd5e0f-7f8c", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/evidence/PILOT-PLAN.md", "version": "371b0105ad88", "how": "searched", "part": "40-40 78-78", "words": "-Sabout a twentieth"}
+{"id": "88badd35-1596", "file": "explorations/coordinator/PLAN.md", "version": "eeadb0376e8c", "how": "read", "part": "part, filtered"}
+{"id": "88badd35-1596", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "bad09a362e7e", "how": "searched", "part": "7-7 52-52 83-83 100-100 422-422 543-543 545-545 547-547 549-556 558-558 560-560 562-562 564-564 566-570 572-572 574-574 576-584 586-586 588-588, filtered", "words": "^## "}
+{"id": "88badd35-1596", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "bad09a362e7e", "how": "read", "part": "part, filtered"}
+{"id": "ba1f2eaa-0bf6", "file": "explorations/coordinator/HELD.md", "version": "a3ff71a49776", "how": "read", "part": "part, filtered"}
+{"id": "ba1f2eaa-0bf6", "file": "explorations/coordinator/BOOT.md", "version": "a57a49bfc419", "how": "read", "part": "part, filtered"}
