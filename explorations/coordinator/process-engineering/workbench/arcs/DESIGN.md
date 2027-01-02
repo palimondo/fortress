@@ -100,7 +100,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 
 ### The folder
 
-All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.yaml`, `boot.yaml`, `held-list.yaml`. The episodes stand in `accounts/episodes/` in the same way. Briefs, checks and reports stand elsewhere.
+All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.yaml`, `boot.yaml`, `held-list.yaml`. The episodes stand beside them in the same way, with a folder for each year: `episodes/2026/12-05-what-a-boot-reads.yaml`. Briefs, checks and reports stand elsewhere.
 
 ### The IDs
 
@@ -125,7 +125,7 @@ These rules hold for all of them:
 
 - **An ID never changes, and is never used again,** also where it is a name. What one wants to say better goes into the title, which can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
 - **If two episodes are joined or one is split,** the new file names the old IDs in the field `replaces`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
-- **New episodes have the year in front,** such as `27-01-12-` and a name. Without it an episode of this January looks like one of the next. The 221 old ones keep their IDs.
+- **The year of an episode is its folder,** and its name begins with the month and the day, as it does now. That was your idea, and it is simpler than a year in the name: all episodes have one form, and no ID changes. The name alone stays the ID. So a script refuses a new name that stands in another year already, and the commands look in all years. [comment d384a17b-c980]
 - **From an ID one knows the file.** `arc:facts` is the file `arcs/facts.yaml`. Inside its own file a section is named without the arc, as the annotations name a point by its number alone.
 - **A part points only downwards,** or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.
 - **No level is skipped.** A text made from an arc names the section, and where its writer went further down, also the episode and the message. The report on FACTS names sections and messages and no episode, so there you could not see the level between them.
@@ -431,7 +431,7 @@ It takes some minutes until the last talk is marked and the episodes are written
 
 **The annotations go with the backup of the transcripts. The episodes and the arcs do not.** They lie on `main`, and somebody commits them by hand.
 
-They move to the other lenses, into the folder of the workbench that the backup commits and pushes. You agreed to this and to the pause of three hours. [ac726435-8f74] A step that runs by itself can't write to `main`: while a batch is gathered there, nobody may commit. In the workbench's folder one lock and one commit serve all levels. The briefs and the programs stay on `main`. Links from our reports to an episode have to be changed once.
+They move to the other lenses, into the folder of the workbench that the backup commits and pushes. You agreed to this and to the pause of three hours. [ac726435-8f74] A step that runs by itself can't write to `main`: while a batch is gathered there, nobody may commit. In the workbench's folder one lock and one commit serve all levels. The briefs and the programs stay on `main`. In the same move the 221 episodes go into the folder `2026`. So the links from our reports to an episode have to be changed only once.
 
 ### What keeps it safe
 
