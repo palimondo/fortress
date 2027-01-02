@@ -58,7 +58,7 @@ The items say how the skill reads now, and why. They don't say what came in and 
 ## The sign for the wall of text, and no compaction while you read back
 @ SKILL | When he reads back | Holding helps him; What he answers
 @ SKILL | The facts | When he quotes
-**New rule.** You wanted the coordinator to write the sign when it notices that you are reading back, and you turned on the hook that helps it notice, on 2 January. On the compaction you said on 11 December: "But you will not know what I'm reacting to, so we should not compact now yet."
+**New rule.** You wanted the coordinator to write the sign when it notices that you are reading back, and you turned on the hook that helps it notice, on 2 January. The same day you said that it is "a marker for when you enter the holding pattern, emitted once." On the compaction you said on 11 December: "But you will not know what I'm reacting to, so we should not compact now yet."
 
 ## A clone takes your comments on a page
 @ SKILL | When he reads back | Comments on a page

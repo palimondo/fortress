@@ -30,7 +30,7 @@ To switch it off: take out its command in UserPromptSubmit of .claude/settings.j
 import datetime, importlib.util, json, os, re, sys
 
 PLACE = "With the lines that he quotes he answers your text of {at}, {back} of his messages back; {k}K characters of yours stand below it. So this is no answer to what you asked after it. "
-START = ("He has gone back more than once within the hour: he is reading back, the wall of text spiral. Write 🧱📚🌀 in this reply, and hold "
+START = ("He has gone back more than once within the hour: he is reading back, the wall of text spiral. Write 🧱📚🌀 in this reply, unless you wrote it already since you began to hold, and hold "
          "until he says that he is done, as your skill says under \"When he reads back\": do at once what he orders, stops or sets right, give each "
          "point a line, or five where he needs an answer, and open nothing new.")
 FAR, HOUR, STRETCH = 2, 3600, 5400      # from how far back it speaks; the time between two that go back; the pause that ends a stretch

@@ -1135,7 +1135,7 @@ The curator, `5d99a077-0a69`, as the coordinator's task quotes it: "if you want 
 
 ## The sign of the wall of text, 2027-01-02
 
-- `SKILL.md`, "When he reads back": the coordinator writes the sign, and the curator does not have to. His words: "This should indicate to you whether you should activate the holding pattern to help me recover from wall of text spiral" (`a2c29a11-b6d8`, 23 December 2026), and "The hope was that you write this as you detect this failure mode of mine and will help me recover." (2 January 2027, 03:39 UTC, on the page old against new, thread `627a66af-055b`). The coordinator had turned it round the same day: "I'll read 🧱📚🌀 as 'hold until I say I'm done'" (`34cec61e-64f7`). "That he is reading back", in place of "it": the cold read, upheld.
+- `SKILL.md`, "When he reads back": the coordinator writes the sign, and the curator does not have to. His words: "This should indicate to you whether you should activate the holding pattern to help me recover from wall of text spiral" (`a2c29a11-b6d8`, 23 December 2026), and "The hope was that you write this as you detect this failure mode of mine and will help me recover." (2 January 2027, 03:39 UTC, on the page old against new, thread `627a66af-055b`). The coordinator had turned it round the same day: "I'll read 🧱📚🌀 as 'hold until I say I'm done'" (`34cec61e-64f7`). "That he is reading back", in place of "it": the cold read, upheld. Once, in the reply that begins the hold, and not again until he is done: "Jesus, don't spam these emoji everywhere. It was supposed to be a marker for when you enter the holding pattern, emitted once." (2 January 2027, 04:21 UTC); the hook's words say the same.
 
 ## Comments on a page go to a clone, 2027-01-02
 
