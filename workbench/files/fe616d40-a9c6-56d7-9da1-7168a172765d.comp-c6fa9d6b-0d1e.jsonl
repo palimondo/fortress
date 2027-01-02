@@ -76,3 +76,5 @@
 {"id": "13ab5828-1752", "file": "explorations/coordinator/process-engineering/workbench/arcs/evidence/sample-boot.yaml", "version": "b4a891720397", "how": "read"}
 {"id": "2c6b68d7-b912", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "2c06854aba9b", "how": "read"}
 {"id": "3775dac4-2c8f", "file": "explorations/coordinator/process-engineering/workbench/arcs/reports.py", "version": "8187cd3e8c45", "how": "searched", "part": "16-20", "words": "arc-design\\|TEXTS = "}
+{"id": "b58ddc23-8e2a", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/arc.yaml", "version": "a00ec792bb85", "how": "searched", "part": "132-160 412-426", "words": "a-few-hundred-bytes-each"}
+{"id": "b58ddc23-8e2a", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-29-boot-size.yaml", "version": "31333a3b02ac", "how": "read", "part": "1-12"}

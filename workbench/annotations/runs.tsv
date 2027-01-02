@@ -1,4 +1,5 @@
 started	minutes	result	dollars	characters	messages	points	talk from	talk to	first	last	by step
+2027-01-02T10:53	4.7	stored	0.54	27415	18	191	2027-01-02T04:22	2027-01-02T10:37	0427d895-c31a	eb822f48-6be0	again 0.109, claims 0.002, cut 0.005, extras 0.021, read 0.276, topics 0.127
 2027-01-02T04:23	2.0	stored	0.24	3884	4	41	2027-01-02T04:01	2027-01-02T04:21	b1c2edbc-38f8	d366db65-d8da	again 0.039, claims 0.001, cut 0.002, extras 0.004, read 0.081, topics 0.116
 2027-01-02T04:15	2.1	stored; 7 lines refused	0.26	27347	27	177	2027-01-02T01:02	2027-01-02T04:01	34658d5e-78df	87de0915-589e	again 0.100, claims 0.003, cut 0.000, extras 0.017, read 0.000, topics 0.136
 2027-01-02T04:02		failed: it was cut off in the step "extras"; the answers that it had are kept	0.35	27347					34658d5e-78df		
