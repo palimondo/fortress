@@ -1,0 +1,242 @@
+[
+[
+"07866163-bf03.5",
+"writer",
+"reports a fault found in P-33's history block; takes back nothing the coordinator had said",
+"half"
+],
+[
+"1ec84702-c565.1",
+"writer",
+"admits the wording was unreadable; does not take back the question or the recommendation",
+"half"
+],
+[
+"3e7eca8c-b9f9.4",
+"writer",
+"complains about the token cost; refuses or rejects nothing",
+"right"
+],
+[
+"3e7eca8c-b9f9.4",
+"points-opus",
+"complains about high token use; rejects no proposal",
+"right"
+],
+[
+"3e7eca8c-b9f9.4",
+"points-sonnet",
+"a complaint about token use; it rejects no proposal or work",
+"right"
+],
+[
+"57de36e4-6b07.1",
+"writer",
+"reports that batch 11 has already started; promises nothing",
+"right"
+],
+[
+"57de36e4-6b07.1",
+"points-opus",
+"reports that batch 11 has started; promises nothing",
+"right"
+],
+[
+"58d9eae4-8712.2",
+"writer",
+"corrects a mistaken premise about what stopped the run; refuses nothing",
+"right"
+],
+[
+"640306fd-7a39.3",
+"writer",
+"reports a flaw in the batch's timings; takes nothing back, the conclusions stand",
+"right"
+],
+[
+"640306fd-7a39.4",
+"writer",
+"calls it a proposal, but the lock was already being written into the workers' skill as a rule in force",
+"wrong"
+],
+[
+"711f7a61-3c52.6",
+"points-opus",
+"reminds the curator of four explainers still awaiting an answer; answers no question",
+"wrong"
+],
+[
+"76d8620b-2610.1",
+"writer",
+"voices unease and reproach at the unasked edit; refuses nothing yet, an explanation may settle it",
+"half"
+],
+[
+"7f35271c-39d6.1",
+"points-sonnet",
+"admits acting without asking; withdraws nothing",
+"right"
+],
+[
+"93a00a58-4a66.4",
+"writer",
+"voices a worry about the lossy process; refuses nothing",
+"right"
+],
+[
+"94518a83-7812.3",
+"writer",
+"approves the edit and its initiative; only says the surprise was scary",
+"right"
+],
+[
+"94518a83-7812.3",
+"points-opus",
+"approves the edit, only chiding that it was made unasked",
+"right"
+],
+[
+"94518a83-7812.3",
+"points-sonnet",
+"approves the edit, objecting only to the unasked initiative",
+"right"
+],
+[
+"a22a3e04-2c62.6",
+"writer",
+"reports a gap that M's second pass found; takes back no earlier statement",
+"right"
+],
+[
+"a22a3e04-2c62.6",
+"points-sonnet",
+"reports a Java site the brief had missed and a worker later found; takes back no earlier claim",
+"right"
+],
+[
+"abf41e4d-3904.1",
+"points-opus",
+"reports that work was done without authorisation, a breach, not a success in execution",
+"right"
+],
+[
+"ae163f4e-930e.7",
+"writer",
+"reports that the audit is already running, promises nothing",
+"right"
+],
+[
+"af67c19e-fd90.6",
+"points-opus",
+"names a question still open that the plan needs answered first; promises nothing",
+"half"
+],
+[
+"af85e8c2-94c8.1",
+"writer",
+"objects to the landed boot change, with a doubt from memory",
+"half"
+],
+[
+"ce999514-902a.16",
+"writer",
+"lists an option but advises against it: costs more, and is not among its picks",
+"right"
+],
+[
+"e44fbf2f-89d1.3",
+"points-sonnet",
+"owns the move and wording as own choices; takes nothing back",
+"right"
+],
+[
+"ef451e47-0431.2",
+"writer",
+"explains the cause of the Fable launches; takes nothing back",
+"right"
+],
+[
+"ef451e47-0431.2",
+"points-opus",
+"admits the cause of a slip; takes back no earlier statement",
+"right"
+],
+[
+"ef451e47-0431.2",
+"points-sonnet",
+"admits the cause of the error; takes nothing back",
+"right"
+],
+[
+"f01107e3-9749.6",
+"points-sonnet",
+"admits changes lacked approval; does not withdraw them",
+"right"
+],
+[
+"f14339fc-a9af.3",
+"writer",
+"reports a default the worker chose, for the curator to know; not a decision by the coordinator",
+"right"
+],
+[
+"f14339fc-a9af.3",
+"points-opus",
+"reports a default the worker chose; not a ruling by the coordinator",
+"right"
+],
+[
+"f1900822-d943.2",
+"writer",
+"complains of the two-name duality as a self-made problem; refuses no proposal",
+"right"
+],
+[
+"f6a0ce6e-7f3f.8",
+"writer",
+"remarks bitterly that the earlier doubts came true; rejects no proposal",
+"right"
+],
+[
+"f6a0ce6e-7f3f.8",
+"points-opus",
+"complains that earlier doubts came true; refuses nothing",
+"right"
+],
+[
+"f6a0ce6e-7f3f.8",
+"points-sonnet",
+"complains that his earlier doubt has come true; rejects no proposal",
+"right"
+],
+[
+"15c192df-793c.1",
+"awake",
+"voices doubt about the size of the context; refuses nothing",
+"right"
+],
+[
+"ae163f4e-930e.7",
+"awake",
+"reports that a worker is already running the audit; no promise",
+"right"
+],
+[
+"cca6f58c-3f8d.3",
+"awake",
+"proposes a change, to hold unless the curator objects; no promise of something agreed",
+"right"
+],
+[
+"d6c8d9a7-1b08.2",
+"awake",
+"complains of a gap that the boot change left; the change itself was accepted as necessary",
+"half"
+],
+[
+"ef451e47-0431.2",
+"awake",
+"gives the cause of the mistake, takes nothing back",
+"right"
+]
+]

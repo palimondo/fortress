@@ -357,10 +357,29 @@ And there is a leak, found on 2 January. **When a clone takes your comments on a
 3. **A script gathers the material.** For each episode: the talk of its chains, the role of each point with the last word on it, the sentence on each point, what the workers of these hours were told and gave back, and the commits. The talk alone is some 52,000 characters for an episode in the middle, which is 14,000 tokens. So a writer can get it whole.
 4. **A strong model writes the episode,** from this material and with no tools. If the talk goes on from an episode, the writer also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
 5. **The account is checked twice.** First sentence by sentence against its pointers, as section 4 says under "Is every sentence grounded?". Then a second model holds the whole account against the same material, and says what is missing and what is told wrongly. The writer mends it once.
-6. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. What was added is checked against its pointers too. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
-7. **All of it is committed and pushed,** with the annotations.
+6. **The writer gets one more question,** in the same session: which ties between the points of this episode are missing? What it names goes back into the annotations. That stands below, under "The writer gives something back".
+7. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. What was added is checked against its pointers too. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
+8. **All of it is committed and pushed,** with the annotations.
 
 An episode is written again only when something joins it, and then its step in an arc is written again too. Otherwise neither is touched. A new episode adds something below.
+
+### The writer gives something back
+
+You asked whether the writer of an episode, who has the whole matter before it, can take a second turn and mend the annotations. [4332aafb-7167, 8926e4c3-7d85, 55a31fce-5cc6]
+
+**Yes, and it is worth it.** The coordinator counted first, and then tried it. [evidence/ties-from-the-episodes/README.md]
+
+**Where the annotations break: at the compactions.** A reader of the annotations sees one stretch of the talk at a time. Within one part of the talk, 84 percent of the messages of an episode lead back to an earlier one of it. But an episode goes on after a compaction 822 times, and in 73 percent of these no tie at all leads back over it. The lens that was to close this gap has read 80 of 261 subjects.
+
+**What comes for nothing.** An episode names all its points, on both sides of a compaction. So a script can go from a point up to its episode, and from there to all its other points. That closes the gap as far as what belongs together. No model has to read anything for it.
+
+**What the writer adds** is how two points hang together: it says the same again, it takes the place of the other, it shows that the other was not kept, or it says that the thing is done. In the trial, eight episodes had 364 such ties on file. Readers with the talk and the account before them found 87 more that a judge called right, and 3 that were wrong. 34 were a matter of view.
+
+**With the real writers:** the sessions that wrote two of these episodes on 31 December were reawakened, each with the context that it had then. They found 27 right ties in these two. A reader who got only the points found 19. So what the writer knows does help.
+
+**So the writer is asked right after the episode is written.** Its context is still in the cache then, and the answer has 3,000 to 5,000 tokens. The script refuses a tie that leads nowhere or is on file already. The second model of step 5 says of each whether it is right, half right or wrong. Then they go into the lens for ties over long distances, with the name of the episode from which they came. The marks of the readers stay as they are.
+
+**What the writer is not asked:** whether a role is wrong. Most of its objections fell on words that our scheme means otherwise. A complaint is marked as a no there, for example.
 
 ### When does new talk still belong to the last episode?
 
@@ -430,6 +449,8 @@ The talk about FACTS and the arcs since 31 December is a good case. It has run o
 5. **The small model decides sixty old cases,** without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week. Where it decides otherwise than we did, somebody reads the talk and says who was right.
 
 6. **Sonnet and Haiku check the sources,** each at low, medium and high effort, and Opus at low beside them. They get sheets whose faults we know. One is the arc on FACTS as it was first written, with its three wrong sentences and those that its checker found. The others are six episodes, the three that you accepted among them, in which we plant faults: a number changed, another actor, a "not" left out, a pointer taken away or led elsewhere. We count the faults that each reader finds, its false alarms, and what it costs. The cheapest that finds nearly all with few false alarms does the check from then on. The sheets come in the narrow width. For each fault that a reader misses, we look whether the wide one would have shown it.
+
+7. **Six more writers are reawakened,** if you want it. Two were asked already. With all eight we would know how much the real context adds. It costs 1.5 million tokens, since their cache has run out, and it is not in the sum below.
 
 There is some ground for the sixth already. In the trial of 24 December a cheap reader did well where the question was narrow and it needed only the points. It did badly as the first reader of a whole text that a larger one then corrected. And when episodes were read on 31 December, Haiku missed a passage that Sonnet found at medium and at high effort. So the coordinator expects Sonnet, and the trial decides. [reading-blocks/PILOT.md, accounts/README.md]
 
