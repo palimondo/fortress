@@ -1,128 +1,64 @@
-<!-- Out of date since 1 January 2027: some of its sentences rest on faults of the first report and of the arc, which are mended now. It is written anew after the curator has read the two reports beside it, and stands on no page. -->
-<!-- How the project handles FACTS, where a fact gets lost, and what should plug each hole before the next batch: out of the arc and the control sample. Proposals of 1 January 2027. -->
+<!-- The synthesis of the two reports on FACTS, workbench.md (from the talk) and control.md (from the reports on file), by the curator's order of 1 January 2027 (c86b0554-8fc5, 2e8a25a0-6b2c): where facts go wrong in our process, what stands today, four proposals before the next batch is planned, how the two ways compare, and three questions for the curator. Written anew on 2 January 2027 from the sources; it replaces the text of 1 January. -->
+# FACTS: what goes wrong in our process, and what to change
 
-# FACTS: how we handle them, and where we plug the holes
+This text brings two reports on FACTS together. One was written from the talk between you and the coordinator, the other from our reports on file. I checked both at their sources and read today's instructions. The proposals are mine, and you have decided on none of them.
 
-Orders of the curator's get lost when an instruction is rewritten, and the next rewriting comes before the next batch, so the first plug belongs there. What a fixed step or a script does has held, and what a text only asks for mostly has not.
+Most of the faults were mended in the last week of December. No batch has been planned since then, so only the next one can show whether that helps. Some faults are still there. For these I propose four changes before the batch is planned.
 
-FACTS is the file of what we know about Fortress and its tree. A batch is a set of changes built side by side, and each change is a rung. All dates are of 2026. What stands in square brackets is explained under "Sources".
+## Workers hand in facts that nobody needs
 
-## 1. How a fact travels today, and where it leaks
+Since 17 September the coordinator told each worker of a batch to hand in the fact that the change "earns". You later read this word as a condition. The workers had read it as a duty: in 288 pieces of work, none had handed in nothing. So the file grew with every batch, also after each clean-up. In October a large clean-up brought it down to 90,000 characters. Today it has 992,000. [97044892-6ca5; walkthrough 14, a file in question-walkthrough-2026-12-25/evidence; git]
 
-**From the work to the file.** Until 25 December each rung was asked for a fact, and nobody asked whether it was needed. Of 288 pieces of work none handed in nothing [97044892-6ca5]. Now a worker may write "none", and the writer of the batch's record judges each fact. No batch has worked by this from its start [check 4].
+Since 25 December a worker who found out nothing writes "none". Another worker enters the facts of the batch, and now asks of each one whether somebody would go wrong without it. Still only one of the 15 new facts of batch 46 was refused, as in the batch before. Most had been written under the old instruction, and each came with a sentence that answered the question. The reviewer of the batch found four of them needless. One warns of a mistake that a test reports anyway. [batch-46-review.md, section 8]
 
-**In the file.**
+I propose the question that this reviewer suggested: what would a worker see if the fact were missing? It can be a failing test, a comment in the code, or nothing. The fact goes in only if the answer is "nothing". This takes the place of today's question, also for facts from probes and reviews. Each fact that stays out also saves the check at its source, which costs some 200,000 tokens. [batch-roles/record.md, "The pass over FACTS"; records.md]
 
-- Sentences mislead. In December 11 of 16 facts and then 14 of 26 held such a sentence, by one reader's judgement each time [check 6]. In September a false fact had a batch started anew [arc: clean-ups-by-what-is-old].
-- Line numbers go out of date. They were cut out, and three weeks later 108 entries had them again. Today 54 do [my count].
-- Facts hardly left. Until 25 December nobody asked, when a gap was closed, whether its fact was still needed [c60274bf-42c7].
+## Facts say more than anybody has seen
 
-**From the file to the worker.** A planner lists facts by number for each rung, and a script prints them as the worker's first reading.
+A worker describes a plan as if it had been built, or gives a list that looks complete and is not. The clarity workflow finds such sentences, because it holds each one against its source. On 25 December it read 16 facts on which your decisions rest, and 11 would have misled somebody. Then it read 26 facts from batch 46, and 14 would have. [walkthrough 18, 19]
 
-- On 8 October the planner's instruction was rewritten without the facts. A rung had got 8.5 on average, and then got 1.5. The curator learned it on 25 December [report, section 2].
-- What is on the list is read, and not always used. In September 5 of 17 oversights concerned something on the worker's own list. The skeptic, who attacks each change, caught four of them [process-review-6b-7-7R].
+For new facts this is mended. The clarity workflow now reads them after each batch, before our other files are brought in line with the batch. Older facts are not covered. On 4 December the workflow went over the whole file for the last time. Of the 208 facts written since then, it has never read about 130. My second question is about them. [batch.md, "The landing", step 4; counted in FACTS-history.md]
 
-**From the file to the coordinator.** A search finds only what somebody thinks of. In 398 messages the curator had to correct 19 times what a look would have shown. With FACTS and the decisions read whole it was 2 times in 202 [check 7].
+## Facts become false when the code changes
 
-**Around all of this, orders get lost when an instruction is rewritten.** Two counts find 13 and 20 such losses since August, of all kinds [lost-orders.md]. Beside the planner's list, three concern facts:
+After each batch a workflow looks for facts that the batch has made false. It does not look whether the methods and tests that a fact names still exist. Since 1 January we have a small program that does, but no step runs it. I ran it on the code of the probes that waits for the next batch. Thirty facts name something that is gone there, and for six of them the notes of the probes don't say so. [names-gone.py on probe/together-2, 6e3a9ba056]
 
-- On 8 October the limit of length for a new fact went too [e020159857].
-- On 2 November the record landing took the place of the order to consolidate what the last batch had added. It was not built for that, and until 25 December no step did it [c2511074-b44d, 3f9b2a73-f8b6, 2c91720c6b].
-- On 5 November the sentence went that said when to run the clarity workflow, which holds a fact against its sources. The curator had approved that page whole [f898915bce].
+Line numbers go out of date in the same way. They were taken out in October and in December, and came back each time. Since 25 December the instruction asks for the name of the method in place of the number. Then 93 facts had a line number, and today 54 do. [record-consolidations-2026-12-23/REPORT.md; a74b8bbc1f; my count]
 
-## 2. What plugs each hole
+I propose that programs do both. The worker who enters the facts of a batch runs the one that finds the missing names. The program that writes FACTS refuses a line number. Then this worker no longer has to search for moved lines by hand. [batch-roles/record.md, step 7; record.py]
 
-First comes what the next batch would lose the most without. If not all can be done, take the first two: what they guard against comes with this batch. Where nobody is named, the proposal is mine.
+One order of yours was never carried out. On 24 November you said that the names of tests should leave a fact if its report names them. First you wanted to know how workers use them. That was counted the same day: of 450 tests that workers ran, 10 came from a fact. Then the matter was dropped. The reports of a batch name their tests, so new facts can leave them out. [2eb68b05-8293; walkthrough 20, gap 7]
 
-### First: hold a rewritten instruction against the orders
+## Facts did not reach the workers
 
-- **Tried:** On 25 December a reader with the curator's marked orders in hand found eleven gaps in five minutes [12-25-orders-lost-from-the-texts]. A program found only two of eight known losses in the end [22-where-his-word-gets-lost]. A reminder hardly helps: one came 116 times in six days, and the coordinator looked six times [lost-orders.md, first answer, point 8].
-- **Today:** `skill-rewrite.md`, "Writing a part or a skill anew", says what was learned [4652d9800e], but somebody has to remember it.
-- **Proposal:** `skill-writer.sh`, the script that starts a skill's writer, then starts a fresh reader too. The reader holds the new text against the marked orders and the old text. Would somebody who works by it do what was ordered? Only then does it land. The roles' files and the manual go the same way. A page for the curator's approval names what it leaves out.
-- **What has to survive for facts:** The planner reads the record first, and lists facts for each rung. A worker may write "none". The record's writer asks who needs the fact. The clarity workflow runs before the record landing.
-- **What must not come back:** a limit of length, and a cut because a skill says the same [41d5414f-5012]. The skill is written from the facts, and never the other way. Only a rule of work leaves FACTS for a skill [997a929c-7d80, 0466d550-9bcc].
-- **Sign:** the next batch's review finds no lost order.
+The planner, who prepares a batch, writes a list for each worker: the facts, decisions and known gaps to read first. The workers do read what stands there. But on 8 October the instructions for a batch were written anew to save tokens, and the new text no longer named facts as a part of the list. The reason was a study of four workers with 34 facts on their lists. They had mentioned none of them before their first repair, and eight by the end. The coordinator told you only the first number. Before 8 October a list had held eight or nine facts on average, and afterwards one or two. Nobody noticed until you asked on 25 December what a fact is for. [walkthrough 10, 16]
 
-### Second: notice when the code moves away from a fact
+Today the planner first reads all your decisions and the first sentence of every fact, and then picks the facts for each worker. The plan shows you each list with its reasons before your go. [batch-roles/planner.md]
 
-- **Tried:** Step 7 of `batch-roles/record.md` puts the method's name in place of a line number. But nobody notices a renamed method [check 18].
-- **Why now:** The next batch is planned from probes, and these rename much. On the branch that joins three of them, 30 facts name something that is gone. The probes correct 24, and not F-147, F-406, F-563, F-584, F-646 and F-667 [names-gone.py].
-- **Proposal:** Step 7 runs the small script that showed this. `record.py check` fails if a new or changed entry holds a line number, as a report of 23 December proposed [report, section 5].
-- **Sign:** both counts are zero after the landing. But the script doesn't see a method that keeps its name and does something else.
+The review after a batch still asks only how many workers opened their list, so it cannot notice such a loss. I propose that it asks instead which fact on file a worker lacked, and who should have found it, the planner or the worker. It already asks this about known gaps. [batch.md, "What the post-batch review is asked"]
 
-### Third: no rung without facts, unless the planner says why
+## Your orders fall out when an instruction is written anew
 
-- **Why:** The curator wants the facts at hand when a batch is planned [566e1f6e-2cfd].
-- **Today:** `planner.md` says what was learned, and no planner has worked by it. The batch script accepts a list without a fact [climb-batch-workflow.js, "The manifest, checked at load"]. In batch 46 nine rungs had 15 facts, and one had none [my count].
-- **Proposal:** The batch script refuses a rung without a fact, unless a field gives the reason. In the manual, "Preparing a batch record", the sentence on the skeptic's list names facts too.
-- **Sign:** at the launch, the facts for each rung.
+On 8 October the facts fell off the lists in this way. On 5 November another rewriting dropped the sentence that says when the clarity workflow runs. The workflow was forgotten until you sent the coordinator to search for it on 25 December. Nobody had held the new texts against your orders. Since 31 December the coordinator's skill asks for that, but somebody has to remember it. [walkthrough 13; skill-rewrite.md]
 
-### Fourth: count what comes in, what grows and what leaves
+I propose a step before each launch. A program puts two things side by side: what the planner and the workers are told now, with their lists, and what they were told in the batch before. A fresh reader says where somebody would now act in another way. You get these few lines together with the question for your go. The reader does not report each missing sentence. You looked at several such alarms on 2 January, and the new text covered most of the cases. By the coordinator's estimate this costs 400,000 tokens to build and 100,000 for each launch. Today the planner's file and the manual for a batch both say what belongs on a worker's list. The passage in the manual can go. [step-4-from-the-arcs.md, 2; what-was-lost.md, B19 to B23]
 
-- **Tried:** In batch 46 the record's writer refused one of 15 drafts, but most were older than the question [batch-46-review, section 8].
-- **Today:** The roles' files put the question, but the writer returns no field on facts [climb-batch-workflow.js, RECORD_SCHEMA].
-- **Proposal:** A required field says what entered, what was refused, what left, and by how much old facts grew. Refusals alone would mislead, since the probes bring three new facts and change 75 old ones [my count]. The review of batch 46 would let in only what no test and no comment tells a worker. That is undecided, so the field only notes it.
-- **Sign:** these numbers, at the landing.
+## What the next batch has to show
 
-### Two smaller ones
+Only the next batch can show three things: whether fewer needless facts come in, whether the planner gives each worker the right ones, and whether the reader before the launch finds what has changed. The review after the batch has to answer this, and the coordinator has to tell you. Once it did not. On 5 December it told you that the next batch would test a new rule against the growth of FACTS. Two days later the file had grown, and you were not told. [walkthrough 01]
 
-- **Name the price of the clarity workflow before the go.** It finds misleading sentences, so keep it [check 6]. But `batch.md`, "The landing", step 4, names the estimate only when it starts. At 203K tokens a fact, all 78 would cost some 16M, and the whole run of batch 46 wrote 12M [PLAN]. The script that picks them will take fewer. Afterwards, compare the estimate with the cost.
-- **Give each look its moment.** A commit that changes how we work names what will show whether it helped [0bbfb4d5ef]. Some 20 such lines wait for one reviewer after the next batch [my count]. Whoever reviews the plan should take those on planning. In the end each has an answer.
+## How the two ways compare
 
-### For the curator to settle
+Both reports found the main causes: the duty to hand in a fact, the rewriting of 8 October, and clean-ups that do not last because new facts keep coming.
 
-- Which start is the coordinator's rule? The long one takes some 350K tokens, and the short one of 29 December 242K [HELD, 31 December]. Nobody has checked what the short one misses [check 13].
-- When does a full pass over all facts run? On 24 November the curator wanted the clarity workflow and the landing as one process, and asked whether it needs a second mode for everything [2a0efcef-38d4, f70c9cb7-9325]. Today these are two workflows, and no text gives a full pass its moment.
-- Who decides that a fact has ended? For now it is the record's writer [97044892-6ca5].
+Only the talk shows what you wanted. The report from our files says that you set a limit of a few hundred bytes for a fact, and that a rewriting lost it. Whoever reads only this would bring the limit back. But in November you said that a long fact is no problem in itself, and that a limit has to be soft. [41d5414f-5012; 5713c0ea-260e]
 
-### What can go
+Only our files show why some things happened, such as the half of the study that you were not told. They also have the careful counts.
 
-- The printed list of long entries. 508 of 529 are on it, and nobody acts on it [check 12].
-- The manual's pointer to F-415, a fact that is gone [check 10].
-- The fixed order of eight parts in a fact, since no result of it is known [check, "What is in force"].
-- Not yet the landing's own writer and checker of facts. One process would make them needless, but on 25 December the curator let nothing be taken out of the landing yet [7e81fced-b705].
+So neither can take the place of the other. But two reports are not needed each time. One writer can begin with the talk and then look up causes and counts in our reports.
 
-## 3. How the two ways compare
+## Three questions for you
 
-One way made the arc, a file of steps and lessons that can be asked, out of the talk. The other, the control sample, wrote a report out of the reports on file.
-
-**What only the talk showed.** It has the words behind a fault. Each rung was asked for the fact that it "earns": the curator read a condition, and the workers a duty. It also has what was taken back. Reports still say that eleven workers had never opened the facts, and the coordinator had corrected that to four at once [c11448d5-e9a6].
-
-**What only the reports showed.** They have careful counts, with the limits of each. They also warned against the limit of length, which the first arc listed as a remedy that works [check 2].
-
-**What neither showed.** Both missed what the curator said on 28 October about the order to consolidate, and what the probes will bring.
-
-**Which way for which question.**
-
-- How much, how often, at what price: the reports.
-- Why a remedy came, how it was lost, what the curator wants: the talk.
-- Whether a remedy may be tried again: both. Reader 1 finds the arc enough for why something was refused. Reader 2 wants neither alone, and I agree, since the first arc lacked the refused cut of November.
-- On a subject that nobody has studied, the reports give far less [reader 2].
-
-**What it cost, in tokens written.** The arc took 0.61M with its mending, the report 0.68M, the first two readers 0.64M and the check 0.26M. The arc also rests on the episodes, 91M once for all subjects.
-
-**What the workbench lacked.** It held most of what the first arc left out, and the writer had passed it over [reader 1]. Worth building are three things that its writer proposed: a list of the episodes that an arc leaves out, a field for the file that holds a remedy today, and a count of a pattern in a file over time [what-the-workbench-lacked].
-
-**What the next arc should do in another way.**
-
-- Search the curator's later word on each order that seems lost.
-- Take figures from the reports, and leave out the full second report. I judge this from one subject.
-- Keep the check claim by claim. Four claims would have misled somebody.
-- Use one reader, since both found the same four main gaps. Let that reader look again at the end. Here it found mistakes of mine.
-- End with what the next batch will do to the text.
-
-## What I am least sure of
-
-- Whether a reader finds the lost orders again, since this was done once.
-- My counts on the probes' branches, which still change.
-
-## Sources
-
-- **arc: NAME** is a step or a point of `explorations/coordinator/process-engineering/workbench/arcs/facts/arc.yaml`.
-- **report**, **reader 1**, **reader 2**, **check N** and **what-the-workbench-lacked** lie beside it, in `reports/control.md` and in `evidence/`. N is the number of the claim in `ends.md`.
-- **A code such as c60274bf-42c7** is a message: `python3 .claude/skills/coordinator/scripts/workbench.py CODE`. One such as e020159857 is a commit.
-- **12-25-orders-lost-from-the-texts** is an episode, in `explorations/coordinator/process-engineering/workbench/accounts/episodes/`.
-- **22-where-his-word-gets-lost** lies in `explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/`, and **lost-orders.md** in `explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/`.
-- **HELD**, **PLAN** ("The way to the next batch") and **climb-batch-workflow.js** lie in `explorations/coordinator/`. The manual is `climb-batch-workflow.md` there, and the roles' files are in `batch-roles/`. `skill-writer.sh` and `record.py` are in `tools/` there. `skill-rewrite.md` and `batch.md` are parts of the coordinator skill. **batch-46-review** and **process-review-6b-7-7R** are in `explorations/reviews/`.
-- **my count** is of 1 January 2027. Line numbers: entries of FACTS that cite a file with a line, at the commits of 5, 25 and 31 December. Batch 46: the keys that begin with `F-` in the script's lists. The probes: the numbers in the sections on facts of four `record.md` files, those of `takes`, `members` and `dispatch` on `origin/probe/together-2` (`097a478fa5`) and that of `origin/probe/test-tracks` (`b359e15ccb`). The open tests: `git log --grep '^Remedy-test:'` since 26 December, 00:20 UTC.
-- **names-gone.py** lies in `explorations/coordinator/tools/`. Its docstring has the call. No step runs it yet.
+1. **Shall the short start be the rule for the coordinator?** You have ordered it four times since 29 December. The coordinator then reads only the titles of your decisions and the first sentences of the facts. Its skill still asks for your decisions whole, with the facts under them, some 75,000 tokens more. There is a risk. In autumn the coordinator began without both files and promised to look things up. You had to correct it 19 times in 398 messages on things that a look would have shown, and only twice in 202 when it had read them. But now it at least knows that a decision exists, and the planner reads all of them whole. I would make it the rule. [5c378e72-43fd; postmortem-2026-11-16-light-boot/ANALYSIS.md]
+2. **When does the clarity workflow go over the whole file again?** You want one process with two forms, a small one after each batch and a full one. No text says when the full one runs. By my estimate it takes some 106 million tokens, about 30 percent of your week. Before the launch I would have it read only those facts that the planner puts on a list and that it has never read. By my guess that is 20 to 40 facts, for one or two percent. The full one I would run once a batch has shown that fewer needless facts come in. Otherwise the file fills up again. [b4bc5d41-b37a; walkthrough 19]
+3. **Does the new question also decide which facts leave?** Today the worker who enters the facts of a batch judges that, when a gap is closed. The coordinator chose this on 25 December and told you. In batch 46 two facts left in this way. And what about facts on Java alone, such as how a coming version stores arrays? They say nothing about Fortress, but some of them help to make microGPT fast. I would use the one question for both. [97044892-6ca5; da25b3bb-219c]
