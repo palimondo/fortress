@@ -61,6 +61,7 @@ So there are three pages, each with one purpose:
 - "Thought we would first talk about this before we jump to action." A guess of yours about a cause is talked through before anything is started on it.
 - **One clone gets the fixed sentence and nothing else:** "You are a clone. Finish the ask and inform the main coordinator." A question of its own is "for splitting one prompt of mine into several clones only" (03:50 UTC).
 - While he comments on a page, one clone takes the comments and answers there, and the chat gets only ".". Comments on a page are no sign of the wall of text.
+- The sign for the wall of text is written once, when you begin to hold, and not again until he is done and it begins anew: "It was supposed to be a marker for when you enter the holding pattern, emitted once." (04:22 UTC, 2 January). The hook `reads-back.py` may ask for it again; then leave it out, and have the hook and the skill's sentence say "once".
 - What he has answered himself is not handed back to him as a choice: "Not helpful. Use logic!"
 - No message and no page says that nothing waits for him, that no work needs his answer, or that he need not read.
 - His style, for everything that he hears: `process-engineering/workbench/arcs/plain.md` shows what he refuses. Don't order a worker's whole text back into your context.
