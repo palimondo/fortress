@@ -71,6 +71,7 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 **22. A topic map joins the episodes.** It says what each is about, which earlier one it goes on from, and what it overturned. A cheap worker makes it, with one fixed vocabulary. So all places on a topic can be found without guessing which words were used.
 *Met when* it finds the answers to 28 real questions of the past. For 25 of them the answer existed when the question was asked.
+*Worked out since:* the topics as chains of episodes, the arcs, with requirements of their own (`arcs/DESIGN.md`, 2 January 2027, a proposal).
 
 **23. At the top is a dense memory of the project.** Your example is the memory that the Claude app keeps on you: a few lines that put a new session into the right frame. From each level, one step leads to the level below, down to the raw transcript.
 *Met when* a fresh session that reads only this asks the right questions.

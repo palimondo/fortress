@@ -1,0 +1,359 @@
+<title>The arc, second iteration</title>
+<meta name="claude:search" content="The design of a level of memory above the episodes of a long project: one topic followed through all its months. Why the first try failed, eleven requirements, the technical design and a trial by real questions. A reader selects a section to have it read aloud and comments on it. One reading column. Also called a topic map, a semantic index or a hierarchical memory.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* House style: the CSS of the plan's page and of the two pages of skill changes. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; --same: #7b8681;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li, dd { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px 6px; }
+.first li { margin-bottom: .8rem; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts > ol { margin: 0; list-style: none; padding-left: 0; }
+nav.parts > ol > li { margin-bottom: .8rem; }
+nav.parts ul { list-style: none; margin: 0; padding-left: 0; }
+nav.parts ul li { margin: 0; }
+nav.parts a { display: inline-block; padding-block: .3rem; }
+nav.parts a.p { font-weight: 700; }
+.tag { font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: .05em .4em; margin-left: .15rem; white-space: nowrap; }
+.tag.L { color: var(--cut-rule); border-color: var(--cut-rule); font-weight: 600; }
+.tag.S { color: var(--fg); border-color: var(--note-rule); }
+
+section.part { min-width: 0; }
+.page > section.part:not(.intro) { border-top: 1px solid var(--rule); padding-top: 18px; }
+section.part.item { border-top: 1px dashed var(--rule); margin-top: 24px; padding-top: 18px; }
+h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.label { font-weight: 700; margin: .7rem 0 .15rem; }
+.label.L { color: var(--cut-rule); }
+.label.G, .label.K { color: var(--muted); }
+.label.A { color: var(--accent); }
+.say > p { margin-bottom: .5rem; }
+.say ul { margin-bottom: .5rem; }
+q { quotes: "\201C" "\201D"; border-radius: 3px; padding: .05em .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+q.was { background: var(--cut-bg); }
+q.now { background: var(--add-bg); }
+
+/* Both texts, whole, each in a fold. What a closed fold shows is generated content, so the reading voice leaves it out. */
+details.text { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; margin-top: .5rem; min-width: 0; }
+details.text > summary { cursor: pointer; padding: .7rem .8rem; font-size: .92rem; font-weight: 700; color: var(--accent); }
+details.text > summary::after { content: attr(data-name); }
+details.text[open] > summary { border-bottom: 1px solid var(--rule); }
+.words { padding: .7rem .8rem .2rem; }
+.words p, .words li { font-size: .95rem; max-width: none; }
+.words p { margin-bottom: .55rem; }
+.words .head { font-weight: 700; margin-top: .8rem; }
+.words .from { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .2rem 0 .3rem; }
+.words .same { color: var(--same); }
+.words pre { font-family: var(--mono); font-size: .78rem; line-height: 1.5; background: var(--code-bg); border-radius: 4px; padding: .45rem .6rem; margin: 0 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.none { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; }
+.none::after { content: attr(data-text); }
+
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.2em; }
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1.4rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ul { margin: 0 0 .5rem; padding-left: 0; list-style: none; }
+.refs li { margin-bottom: .3rem; max-width: none; overflow-wrap: anywhere; }
+.refs code { background: none; padding: 0; }
+button.sel { font-family: var(--mono); font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: .45em .8em; margin-left: .5rem; vertical-align: .12em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+.words > button.sel { margin: 0 0 .6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.src::after { content: attr(data-t); font-family: var(--mono); font-size: .7em; color: var(--muted); overflow-wrap: anywhere; }
+a.src { text-decoration: none; }
+a.src::after { color: var(--accent); }
+h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-bottom: .2rem; }
+section.item section.item h3 { font-size: 1.02rem; }
+.refs ol { margin: 0 0 .5rem; padding-left: 1.8rem; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; the workbench &middot; 2 January 2027</p>
+<h1>The arc, second iteration</h1>
+</header>
+
+<nav class="parts" aria-label="Parts"><h2>Parts</h2><ol>
+<li><a href="#arc-design-1">1. What went wrong the first time</a></li>
+<li><a href="#arc-design-2">2. The requirements</a></li>
+<li><a href="#arc-design-3">3. The technical design</a></li>
+<li><a href="#arc-design-4">4. Would it fail again?</a></li>
+<li><a href="#arc-design-5">5. The trial</a></li>
+<li><a href="#arc-design-6">6. What is open</a></li>
+</ol></nav>
+
+<section class="part" id="arc-design">
+<h2><span class="num">What went wrong, the requirements and the design</span>The arc, second iteration</h2>
+<p>An arc follows one topic of our work through all the months, such as the boot or FACTS. It lies above the episodes. This text begins with what went wrong in the first iteration. The requirements and the design follow from that. At the end stands the trial. All times are UTC.</p>
+<section class="part item" id="arc-design-1">
+<h3>1. What went wrong the first time</h3>
+
+<section class="part item" id="arc-design-1-1">
+<h3>Step by step</h3>
+<ul>
+<li><strong>24 December.</strong> You described a level above the annotations: topics, &quot;the connections between them&quot;, &quot;like an index&quot;. It was to bring a worker the right context &quot;through mostly mechanical manners&quot;. The coordinator wrote that into the requirements of the workbench, as numbers 21 to 23.<span class="src" data-t=" [0d8252c0-b828, ef5c212a-3f73]"></span></li>
+<li><strong>31 December, 07:48.</strong> You asked for a &quot;map that extracts chains of messages&quot;. The coordinator gave an example that was right: your order to mend the gaps as we go, followed over five weeks. Nobody built it. Our work went into the episodes, which tell a few days each.<span class="src" data-t=" [930175b2-8260, 0c0af977-bcd7]"></span></li>
+<li><strong>31 December, 16:47.</strong> You asked where the layer above the episodes was, because it was to feed the rewrite of the skills. Here the idea changed. The coordinator proposed a file for each topic that ends with what works and what doesn't. That is a verdict for the skills, and no map. You did not answer this proposal. Your next message was about the cost.<span class="src" data-t=" [03c24e58-d13b, ff307d25-5c52]"></span></li>
+<li><strong>31 December, 22:07 to 22:31.</strong> The coordinator planned the layer with you. It looked up its own proposal of the afternoon, and not your words of 24 December. It made up six &quot;handovers&quot;, and you threw them out. Then it went back to its proposal and took that for agreed.<span class="src" data-t=" [d2c6e4ff-db93, 1ba50663-c324]"></span></li>
+<li><strong>1 January, 01:39.</strong> You wrote that an arc is a lens and &quot;not an exercise in report writing&quot;. The coordinator answered that an arc is data. But it kept the purpose, and only cut the report into fields: trouble, done, came, held.<span class="src" data-t=" [fbb31153-8646, ce20d480-a5eb]"></span></li>
+<li><strong>1 January, 01:44.</strong> A reader who knew nothing of our lists had sorted 209 of the 221 episodes under 54 topics that come back, in order of time. That was the map. The coordinator used it only to choose the next topic.<span class="src" data-t=" [76d3f287-0ab8]"></span></li>
+<li><strong>The cut.</strong> The coordinator wrote what belongs to the arc on FACTS. The other files of the record belonged to it &quot;only where the way of a fact leads through them&quot;. So nobody told how FACTS, the boot and your decisions act on each other.</li>
+<li><strong>The writing.</strong> One writer had 2,500 words for everything. All three writers say that they cut things which mattered.</li>
+<li><strong>The checks.</strong> Readers held each arc against git and your messages, and found four, five and three claims that would have misled somebody. They asked whether the arc is true. Nobody asked it a real question to see whether it helps.</li>
+<li><strong>The same night.</strong> The second arc began 17 minutes after the first was done, and the third right after the second. Neither you nor the coordinator had looked at the first.</li>
+<li><strong>1 January, 07:52.</strong> You met the arcs as a page to read from top to bottom. You called it an &quot;incoherent hodge podge&quot;.</li>
+</ul>
+</section>
+<section class="part item" id="arc-design-1-2">
+<h3>Why nobody noticed</h3>
+<ul>
+<li><strong>Each step looked at the step before it, and none at your first words.</strong> Between 24 and 31 December the coordinator was compacted more than ten times. After that it had its own version of what you wanted.</li>
+<li><strong>Your short answers were taken for more than they said.</strong> You agreed with the example on FACTS. You never agreed with the form.</li>
+<li><strong>Every check asked whether the text is true.</strong> None asked what it is for.</li>
+</ul>
+</section>
+<section class="part item" id="arc-design-1-3">
+<h3>The failures, by number</h3>
+<ol>
+<li>It was no trial. Three arcs were made before anybody had looked at one.</li>
+<li>It was designed from memory. Your words and our own requirements were on file, and nobody asked for them.</li>
+<li>It had the wrong purpose, a verdict for the skills.</li>
+<li>The coordinator cut the topic, and left out what you missed.</li>
+<li>One length limit took out things that mattered.</li>
+<li>It stood still. All three end on 31 December, and nothing adds to them.</li>
+<li>It was tested for truth and never for use.</li>
+<li>You got it as a page to read, and not as something to ask.</li>
+<li>It turned a missing count into a doubt about what you had seen yourself.</li>
+</ol>
+<p>On 2 January the coordinator began to repeat the first two. It proposed one timeline for everything without looking up your words. Then it began this design without an analysis of the first one, until you asked for that.</p>
+</section>
+<section class="part item" id="arc-design-1-4">
+<h3>What worked, and stays</h3>
+<ul>
+<li><strong>The episodes as the way in.</strong> They tell what was done and why, and each leads down to its messages.</li>
+<li><strong>The sources under each part,</strong> checked by a script.</li>
+<li><strong>The reader who does not know our lists.</strong> This reader found topics that were on no list of ours, such as orders that fall out when a text is written anew.</li>
+<li><strong>The reader who goes through the raw messages first.</strong> This reader found claims that would have misled somebody.</li>
+<li><strong>The commands that were built on the way:</strong> the episodes on a topic, the growth of a file day by day, and the cost of each boot.</li>
+</ul>
+</section>
+</section>
+<section class="part item" id="arc-design-2">
+<h3>2. The requirements</h3>
+<p>Each one says which failure it ends and how we see that it is met.</p>
+<ol>
+<li><strong>An arc tells the whole story of its topic.</strong> For each episode it says what went wrong, what we tried, what came of it, and why it worked or didn't. Your words: &quot;So that you have the full picture instead of partial understanding of the topic.&quot; It ends failure 3. It is met when a reader who has only the arc can say these four things for each link.<span class="src" data-t=" [5130786c-2abe]"></span></li>
+<li><strong>All arcs on the record fit into the coordinator's context together, beside the boot.</strong> Your words: &quot;they still fit your memory&quot;. The limit is 30,000 tokens. It ends failure 5, because the size is set for all arcs together and no longer forces a single writer to drop things. It is met when a script counts it.<span class="src" data-t=" [5130786c-2abe]"></span></li>
+<li><strong>Arcs that are read together show how the parts of the record act on each other.</strong> It ends failure 4. It is met when the arcs on FACTS and on the boot answer what you missed this morning: what everything together cost the coordinator at each boot, and how a change in one file moved the load to another.<span class="src" data-t=" [db934507-2a1e]"></span></li>
+<li><strong>One goes down in single steps,</strong> from the arc to an episode, from there to the conversation with its annotations, and then to the raw transcript. The other lenses can be called at each step. It ends failure 8. It is met when each step is one command, and its answer leads to the next one.<span class="src" data-t=" [3d62365d-3f49]"></span></li>
+<li><strong>It is added to, and never finished.</strong> A new episode brings a new link, and the old links stay. Between two episodes the arc shows what has been said on its topic since. It ends failure 6. It is met when an episode that was held back finds its place.<span class="src" data-t=" [3d62365d-3f49]"></span></li>
+<li><strong>The topics come from the workbench.</strong> Your words: &quot;These things should come up as arcs unprompted if that workbench lens works well&quot;. The coordinator does not write what belongs to a topic. Whoever asks can see which episodes lie near and were left out. It ends failure 4.<span class="src" data-t=" [f6f9f11b-7d50]"></span></li>
+<li><strong>A script brings the right context for a decision.</strong> One gives it a question or a message, and gets the fitting arcs, their episodes and your own words on the matter. Your words: a &quot;quick mechanical way to build the correct context. For doing informed decisions.&quot; It ends failure 2. It is met when your message of 31 December, 16:47, brings up your words of 24 December.<span class="src" data-t=" [3d62365d-3f49]"></span></li>
+<li><strong>The arc gives no verdict on the skills.</strong> It gives the picture, with the reasons as they were seen at the time. From this picture the coordinator writes the improvements to the skills. What you have seen yourself counts as evidence. It ends failures 3 and 9.<span class="src" data-t=" [b99841e6-3848, 30769b94-8a8e]"></span></li>
+<li><strong>It is tested by use, one arc at a time.</strong> Real questions of yours are put to it, and you see the result before there is another arc. It ends failures 1 and 7.</li>
+<li><strong>It is a building block.</strong> It is a plain file that any script, worker or later lens can use. Nothing that stands in a lens is copied into it. Your words: &quot;leaving behind useful reusable building blocks for others&quot;.<span class="src" data-t=" [fbb31153-8646]"></span></li>
+<li><strong>It costs little.</strong> A script does what a script can, and a model reads each episode once for each arc. The first arc cost 2.7 million tokens, with its control sample and reports, and the two others 1.6 and 1.4. An arc of the new form should cost some 0.15 million, with its check.</li>
+</ol>
+</section>
+<section class="part item" id="arc-design-3">
+<h3>3. The technical design</h3>
+
+<section class="part item" id="arc-design-3-1">
+<h3>The file</h3>
+<p>Each arc is one file, <code>arcs/NAME.yaml</code>, in the repository, so that each worker has it too. It has four parts.</p>
+<ul>
+<li><strong><code>arc</code>:</strong> the topic, in the words that somebody would search for.</li>
+<li><strong><code>matters</code>:</strong> the groups of topics from the annotations that belong to it. By these a script finds new points and new episodes.</li>
+<li><strong><code>now</code>:</strong> where the topic stands today, in four sentences at most, with a date. Only this part is written anew.</li>
+<li><strong><code>chain</code>:</strong> a link for each episode, in order of time.</li>
+</ul>
+<p>A link has two fields:</p>
+<ul>
+<li><strong><code>told</code>:</strong> two to five sentences. What went wrong, what was tried, what came of it, and why. There are no separate fields for these. On 31 December you found that the timeline had been pressed into the form that its writer was given.<span class="src" data-t=" [87435225-5e1d]"></span></li>
+<li><strong><code>how</code>:</strong> how this episode follows from an earlier one, which is named. There are five words for it: begins, goes on, came back, replaces, ends. The earlier episode can belong to another arc.</li>
+</ul>
+<p><strong>Whether something held is not written down as a judgement.</strong> One reads it from the chain. A remedy held until a later link says that the trouble came back. So a new link corrects the picture, and nobody has to change an old one.</p>
+</section>
+<section class="part item" id="arc-design-3-2">
+<h3>A real one</h3>
+<p>To see how long such links are, the coordinator wrote the arc on the boot by hand, from its twelve episodes. Three of the links, as they stand there:</p>
+<ul>
+<li><strong>29 September to 2 October.</strong> The context stood at 323K right after a boot. Two clean-ups of FACTS brought little, because they took out what was old, and nearly all was current. A count by commit showed the cause: each worker of a batch wrote its whole finding into FACTS. Entries of a few hundred bytes brought the boot from 285K to 250K. The next batch kept to that length only by half. (It came back after 24 September.)</li>
+<li><strong>5 to 7 December.</strong> FACTS had been rewritten so that its first sentences serve as an index, but nobody had told the boot to read them. The coordinator then cut the wrong part, the facts under the decisions, because it had not looked up why they are read whole. The curator had it taken back within hours. Now the boot reads all first sentences, and the cited facts whole. It stayed at 260K: 108K stand there before the first step, and no cut in the record reaches them. (It goes on from an episode of the arc on FACTS.)</li>
+<li><strong>17 and 18 December.</strong> Measured alone, a boot took 290K, some 35K more than twelve days before. Each new decision brings the facts that it cites in whole, 63 in place of 49, and the held list had grown. The coordinator offered smaller forms, one of them the cut of 5 December that had been taken back, and did not say so. The curator refused them all. Nothing was done about the causes, so they went on. (It came back after 5 December.)</li>
+</ul>
+<p>The whole arc has 5,600 characters. The first arc on FACTS has 21,000.<span class="src" data-t=" [evidence/sample-boot.yaml]"></span></p>
+<p>Two sample links that the coordinator gave you today were wrong, because it had written them without the episodes. One put the reading by first sentences at 30 November, and the other said that it made the boot smaller. It began on 5 December, and the boot stayed as large. So a link is written only with the whole episode in hand.</p>
+</section>
+<section class="part item" id="arc-design-3-3">
+<h3>How large they get</h3>
+<p>193 links would be enough for the whole record, if an episode belongs to each part of the record that its first line names. At the length of the sample links that is 82,000 characters, or some 28,000 tokens. That is about as much as the first sentences of all facts take at a boot.<span class="src" data-t=" [evidence/counts.py]"></span></p>
+<p>These arcs would grow by some 6,000 tokens a month at the pace since August, so they reach the limit within weeks. Then a writer tells several old links of one round in a single link above them. The old ones stay in the file, one step further down. So nothing gets lost, and the coordinator still reads the whole story.</p>
+</section>
+<section class="part item" id="arc-design-3-4">
+<h3>What the arcs are built on</h3>
+<p>Most of it is there and was not used.</p>
+<ul>
+<li><strong>The annotations</strong> have 63,800 marked points with 1,583 topics.</li>
+<li><strong>A list of 25 December</strong> says which of these topics belong together. It has 261 groups, and holds 97 percent of all points. 230 of the groups join two episodes or more. For the boot, one group holds eleven of the twelve episodes that the reader had named, for FACTS nine of twelve. So the topics that are things, such as FACTS, PLAN or the held list, can come from here.</li>
+<li><strong>The reader's 54 topics</strong> are mostly troubles that come back in many places, such as orders that get lost. The groups miss these. So both are needed.</li>
+<li><strong>The ties between episodes</strong> are mostly on file too: a message, a commit or a find in both, or a mark that one point repeats or replaces another. Of 371 links to earlier episodes, 281 have such a tie. A script shows them to the writer, who chooses.</li>
+</ul>
+</section>
+<section class="part item" id="arc-design-3-5">
+<h3>Building one</h3>
+<ol>
+<li><strong>A script gathers.</strong> It takes the topic groups, and lists the episodes that have points on them, with the ties between them. It adds the reader's episodes, and shows what lies near.</li>
+<li><strong>A writer, Opus,</strong> reads these episodes whole, leaves out those that don't belong, and writes the links and <code>now</code>.</li>
+<li><strong>A script checks</strong> that each episode exists, that the order is right, that each <code>how</code> names an earlier episode, and whether a tie is on file for it.</li>
+<li><strong>A second reader, Opus,</strong> holds each link against its episode with the four questions of requirement 1, and says what the episode has that matters for this topic and the link lacks.</li>
+<li><strong>Then it is used,</strong> as the trial below says.</li>
+</ol>
+</section>
+<section class="part item" id="arc-design-3-6">
+<h3>The way down</h3>
+<ul>
+<li><code>arc</code> prints all arcs, each with its <code>now</code>. This is the top level, and it is to become as dense as the memory that the Claude app keeps.</li>
+<li><code>arc boot</code> prints one arc. <code>arc boot facts</code> prints two together in order of time, and an episode that stands in both only once, with both links.</li>
+<li><code>arc boot 12-05</code> prints the episode. With <code>--talk</code> come the messages on which it rests, with their annotations.</li>
+<li><code>arc boot --until 2026-12-17</code> prints the arc as it stood on a day. The trial needs that.</li>
+<li><code>arc boot --since</code> prints what has been said on the topic after the last episode.</li>
+<li><code>arc boot --near</code> prints the episodes that lie near and are not in the arc.</li>
+<li><code>arc boot --with sizes</code> puts another lens between the links, such as the sizes of the boots, the commits, what we had agreed, or the coordinator's mistakes.</li>
+<li><code>arc --for</code> takes a question or the ID of a message, and prints the context for it up to a given length.</li>
+</ul>
+</section>
+<section class="part item" id="arc-design-3-7">
+<h3>How it grows</h3>
+<ol>
+<li><strong>New talk is annotated by itself,</strong> as today. Its points show up under <code>--since</code> at once, without a model.</li>
+<li><strong>New topics go into the groups.</strong> 89 topics have come since 25 December. One small reading sorts them.</li>
+<li><strong>New episodes get written.</strong> This step stands still since 31 December. An episode costs some 0.4 million tokens by the way of that day, and we had 1.7 a day. That would be over one percent of your week, each week.</li>
+<li><strong>A reader gets the new episode and the list of all arcs,</strong> names the arcs to which it belongs, and writes the link for each. If it belongs to none, it waits. When a second episode on the same topic comes, a new arc begins.</li>
+</ol>
+</section>
+<section class="part item" id="arc-design-3-8">
+<h3>Your messages and the arcs</h3>
+<p>Later a hook can do this at each message of yours: it looks whether the topic has come up before, and shows the coordinator the arc. That is your associative memory of 24 December. Two counts say how:</p>
+<ul>
+<li><strong>A script alone is not enough.</strong> For 317 times when a topic came back, it was given only your first message on it. It had the right topic among its first three in 57 percent, and among its first ten in 80 percent. For your short message of this morning, 07:08, it found nothing of use.</li>
+<li><strong>A small model has to read the message with the list of all arcs,</strong> and name the ones that fit. You had described it so on 24 December.<span class="src" data-t=" [73d7007a-2528]"></span></li>
+</ul>
+<p>It comes after the arcs have shown their worth, and only with your yes.</p>
+</section>
+</section>
+<section class="part item" id="arc-design-4">
+<h3>4. Would it fail again?</h3>
+<ol>
+<li><strong>No trial.</strong> One arc is made, and the next one waits until you have seen the result.</li>
+<li><strong>From memory.</strong> This design starts from your words, and they stand in a file with their places. The command <code>arc --for</code> is there so that looking them up is one step. But until the hook runs, the coordinator still has to think of it.</li>
+<li><strong>The wrong purpose.</strong> The arc has no part for a verdict. The danger is now in <code>now</code>, where one could slip in. So it holds only the state and what is open, and the second reader checks that.</li>
+<li><strong>The cut.</strong> Topics come from the annotations and from a reader, and <code>--near</code> shows what was left out. The writer still chooses, and can choose wrongly. The talk with you is the last test of that.</li>
+<li><strong>The length.</strong> Nobody has to drop an episode for length. But a link of five sentences leaves things out too. The second reader looks for what matters and is missing, and the episode is one step away.</li>
+<li><strong>Standing still.</strong> <code>--since</code> works without a model. The links still depend on new episodes, and nobody writes them yet. This failure is not ended until that step runs.</li>
+<li><strong>Truth and no use.</strong> The trial is a test of use.</li>
+<li><strong>A page to read.</strong> The coordinator loads the arcs, and you talk with it. A page for you would unfold from the arc to the episode, and comes only if you want one.</li>
+<li><strong>The doubt.</strong> A link says what people saw at the time. It asks for no count.</li>
+</ol>
+</section>
+<section class="part item" id="arc-design-5">
+<h3>5. The trial</h3>
+<p><strong>The first arc is the boot.</strong> You missed it in the arc on FACTS, and the sample exists.</p>
+<p><strong>It is tested with four real questions of yours,</strong> whose right answers we know. For each one the arc is cut at the day before the question. A fresh session answers from the arc. Another one answers from what the record offers without arcs. A third compares both with what we know now, and is not told which is which.</p>
+<ol>
+<li><strong>5 December:</strong> isn't FACTS loaded by its openings? The coordinator cut the wrong part then.</li>
+<li><strong>17 December:</strong> why has the boot grown? The coordinator offered a cut then that you had had taken back twelve days before.</li>
+<li><strong>25 December:</strong> how did this way of working come about?</li>
+<li><strong>2 January:</strong> what did the whole record cost the coordinator at each boot, and how did the parts act on each other?</li>
+</ol>
+<p><strong>Then comes the test that counts:</strong> the coordinator loads the arc, and you talk with it about the boot.</p>
+<p><strong>The cost</strong> is some 0.9 million tokens, a quarter of a percent of your week: 0.3 for the commands, 0.15 for the arc and its check, and 0.4 for the questions. These are estimates.</p>
+<p><strong>After that,</strong> as the coordinator reads your words of 10:31:</p>
+<ol>
+<li>The arc on FACTS, and both together on the fourth question.</li>
+<li>The arcs on the rest of the record, some 1.5 million tokens.</li>
+<li>The coordinator loads them all, and you talk until you see that it has the full picture.</li>
+<li>From there it writes the improvements to the skills.</li>
+<li>Then the batch is planned.</li>
+</ol>
+</section>
+<section class="part item" id="arc-design-6">
+<h3>6. What is open</h3>
+<ul>
+<li><strong>New episodes.</strong> Without them nothing is added. The question is how often they are written, and whether a cheaper way is good enough. The trial does not need the answer.</li>
+<li><strong>Topics of the language,</strong> such as numerals or arrays. Most days of plain work on Fortress have no episodes. Another lens tells what each batch changed there, and a chain could take its entries as links. This design leaves the way open and does not build it.</li>
+<li><strong>The first three arcs.</strong> They stay on file as studies, and nothing is added to them.</li>
+</ul>
+</section>
+
+</section>
+</div>
+<script>
+{
+  // A button selects a text for the reading voice. A section's button takes what is said about it, and stops before the
+  // two folds. A part's button takes in its sections, and stops before the references. An open fold has its own button.
+  const button = (label, from, start, end) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      const r = document.createRange();
+      r.setStart(start, 0);
+      const last = end();
+      if (last) r.setEndBefore(last); else r.setEnd(from, from.childNodes.length);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    });
+    return b;
+  };
+  document.querySelectorAll('section.part').forEach(sec => {
+    const h = sec.querySelector(':scope > h2, :scope > h3');
+    if (!h) return;
+    const item = sec.classList.contains('item');
+    h.appendChild(button(item ? 'Select what is said about this section' : 'Select this part to have it read aloud', sec, h,
+      () => sec.querySelector(item ? ':scope > details, :scope > .none' : ':scope > .refs')));
+  });
+  document.querySelectorAll('details.text').forEach(d => {
+    const w = d.querySelector('.words');
+    d.addEventListener('toggle', () => {
+      if (d.open && !w.querySelector(':scope > .sel')) w.prepend(button('Select this text to have it read aloud', w, w.children[0], () => null));
+    });
+  });
+}
+</script>

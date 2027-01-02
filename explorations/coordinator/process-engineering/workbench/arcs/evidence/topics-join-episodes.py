@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Which episodes hang together on a topic, by the annotations alone, without a model: each episode names the points of the talk on which it rests, each point has a
-# topic, and so each episode has topics. A trial of 2 January 2027 for the design of the arcs (../design.md), and no tool yet.
+# topic, and so each episode has topics. A trial of 2 January 2027 for the design of the arcs (../DESIGN.md), and no tool yet. counts.py beside it has the counts that the design rests on.
 #   python3 topics-join-episodes.py WORDS        the episodes, in order of time, with how many of their points are on a topic that fits WORDS (a pattern)
 #   python3 topics-join-episodes.py WORDS NAME   the same, held against the episodes that the blind reader put under the subject that begins with NAME (subjects/answer.md)
 import collections, glob, json, os, re, sys

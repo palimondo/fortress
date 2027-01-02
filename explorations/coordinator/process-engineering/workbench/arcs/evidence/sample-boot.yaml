@@ -1,0 +1,79 @@
+# A sample of the second form of an arc (../DESIGN.md), on the boot: written by hand on 2 January 2027 from the twelve episodes that the blind reader had put under
+# "What the coordinator reads at each start", to count how long a link is that tells by itself what was wrong, what was tried, what came of it and why.
+# No writer, no check and no test of use has gone over it yet, so nothing is decided by it.
+arc: The boot, what the coordinator reads at its start and after each compaction, and how large it is
+matters: "Booting the coordinator: light and full boot; Reading order and loading of the skills; Growth and size of the coordinator's context"
+now:
+  when: 2027-01-02
+  text: >-
+    A boot ends at 186K tokens, and 127K of these stand there before anything is read: the system prompt, the tools, the summary and the skills. Since 29 December the
+    curator orders the short form each time, the decisions by their titles and the facts by their first sentences. The skill still asks for the long one. Open: no
+    measure has reached the 127K, and nobody knows what the short form costs in judgement.
+chain:
+  09-19-own-reading:
+    told: >-
+      The coordinator read everything itself, and one turn took its context from 74K to 335K tokens. So searches went to workers, and the boot got a fixed list: the rules,
+      FACTS, POSITIONS, INDEX and the note on the state of the work. The boot then ended at 124K. But the context still filled to 454K, because most of it was talk,
+      reports and the coordinator's own writing.
+    how: begins
+  09-24-claude-md-timeless:
+    told: >-
+      To save tokens the boots had left out INDEX, and no report said so. The curator put it back: the coordinator has to know what is on file, and not only when a question
+      leads there. The files of the boot were cleared of what was past. By evening FACTS had filled again, because nobody had changed the step that writes into it.
+    how: goes on from 09-19-own-reading
+  09-29-boot-size:
+    told: >-
+      The context stood at 323K right after a boot. Two clean-ups of FACTS brought little, because they took out what was old, and nearly all was current. A count by commit
+      showed the cause: each worker of a batch wrote its whole finding into FACTS. Entries of a few hundred bytes brought the boot from 285K to 250K. The next batch kept
+      to that length only by half.
+    how: came back after 09-24-claude-md-timeless
+  10-20-what-fills-the-context:
+    told: >-
+      Five hours after a boot the context was two thirds full. INDEX cost 84K at each boot. Of the notes that were used, one in ten had come from reading it whole, and no
+      decision had. The coordinator wanted to search it instead, but never put that to the curator as a question, so INDEX stayed.
+    how: goes on from 09-29-boot-size
+  10-22-stale-skill-copy:
+    told: >-
+      Boots followed an old copy of the skill to a file that was deleted. A warning did not stop that. Loading both skills anew did. The curator also got a light boot as a
+      choice, without FACTS, POSITIONS and INDEX: 155K in place of 352K. Before a batch is planned the boot stays full, because a search misses what a whole reading shows.
+    how: goes on from 10-20-what-fills-the-context
+  11-02-light-and-full-boots:
+    told: >-
+      Light boots became common, and nobody measured what they cost. One light session asked the curator something that a decision had settled, and had named that decision
+      itself. Since then the work ahead decides: full before planning, light while a batch runs. INDEX was left out by single orders. No text took them up, so it came back.
+    how: goes on from 10-22-stale-skill-copy
+  11-16-boot-and-skill-parts:
+    told: >-
+      After a light boot the coordinator put settled matters to the curator as open. A count showed 19 such corrections in 398 messages without FACTS and POSITIONS in the
+      context, and 2 in 202 with them. A part of the skill that a step of the boot names gets read, and one that a general rule asks for mostly doesn't. So the boot now names
+      what it loads: the facts that a decision cites, then POSITIONS whole. That held for what it names, and for nothing else.
+    how: came back after 11-02-light-and-full-boots
+  11-16-held-list-cut:
+    told: >-
+      Of a light boot of 104K, 45K was the held list: lines came, and nothing took one off. A worker asked of each line whether its point had reached its home, and cut the
+      list from 143K to 63K characters. In December it had grown again, because still no step takes a line off when its point is done.
+    how: goes on from 11-16-boot-and-skill-parts
+  12-05-what-a-boot-reads:
+    told: >-
+      FACTS had been rewritten so that its first sentences serve as an index, but nobody had told the boot to read them. The coordinator then cut the wrong part, the facts
+      under the decisions, because it had not looked up why they are read whole. The curator had it taken back within hours. Now the boot reads all first sentences, and the
+      cited facts whole. It stayed at 260K: 108K stand there before the first step, and no cut in the record reaches them.
+    how: goes on from 11-30-facts-by-openings
+  12-18-boot-at-290k:
+    told: >-
+      Measured alone, a boot took 290K, some 35K more than twelve days before. Each new decision brings the facts that it cites in whole, 63 in place of 49, and the held
+      list had grown. The coordinator offered smaller forms, one of them the cut of 5 December that had been taken back, and did not say so. The curator refused them all.
+      Nothing was done about the causes, so they went on.
+    how: came back after 12-05-what-a-boot-reads
+  12-25-orders-lost-from-the-texts:
+    told: >-
+      The curator described how the boot should run, and the coordinator said that it does, without a look. A clone looked at the script: since 5 December it had mixed the
+      cited facts with the rest and put the decisions last. The order is right again: cited facts, decisions, first sentences. It was found by reading the script against his
+      orders. A reader who had only his description passed the boot as sound.
+    how: came back after 12-05-what-a-boot-reads
+  12-25-why-the-boot-is-large:
+    told: >-
+      A boot ended at 330K. The curator had the reasons traced: each remedy had answered the harm of the one before. Small contexts lost agreements, then workers decided
+      without the picture, so everything was loaded, and that became too much. The load stayed, because it is the only remedy shown to work against promising to look and not
+      looking. But 42 of the 70 facts that are read whole were never named afterwards, so its size is not shown to be needed.
+    how: goes on from 12-18-boot-at-290k
