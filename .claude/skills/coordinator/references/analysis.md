@@ -36,8 +36,14 @@ This is for a question on how we work and what we did. What was found out about 
 **phase**
 : Stretch of the talk with one aim or one trouble, in the words of `map.py`. PLAN's phases are another thing.
 
+**arc**
+: Account of one subject through all the months: what was tried, what held and why. Each step has a name, such as `first-sentences-as-an-index` in the arc `facts`, and names its episodes.
+
 **episode**
-: Messages that belong to one thing, up to a compaction at most.
+: Account of one trouble or piece of work of some days: what set it off, how it went, and what came of it. Its ID is its name, which begins with the day on which it starts: `12-05-what-a-boot-reads`.
+
+**chain**
+: Messages that belong to one thing, up to a compaction at most. `map.py` still prints it as "episode", and lists the chains of a phase with the flag `--episodes`.
 
 **point**
 : Piece of a message that does one thing, such as an ask or a promise. It has the message's ID with a number: `c2622ea3-8415.2`.
@@ -48,27 +54,43 @@ This is for a question on how we work and what we did. What was found out about 
 **context**
 : Stretch of a session from its start, a compaction or a `/clear` to the next one. The tools call it a part.
 
-Set these in each Bash call. `W` runs by itself, `M`, `K` and `B` run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC. For `W` it can be `now`, and for `--moves` a month. Two times give a span. `--rounds`, `--topic`, and `--find` or `--moves` with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.
+Set these in each Bash call. `W` runs by itself, the others run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC. For `W` it can be `now`, and for `--moves` a month. Two times give a span. `--rounds`, `--topic`, and `--find` or `--moves` with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.
 
     W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py
     M=/home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py
     K=/home/user/fortress/.claude/skills/coordinator/scripts/annotate/marks.py
     B=/home/user/fortress/explorations/coordinator/process-engineering/workbench/batches/batches.py
+    A=/home/user/fortress/explorations/coordinator/process-engineering/workbench/arcs/arc.py
+    E=/home/user/fortress/explorations/coordinator/process-engineering/workbench/accounts/episode.py
+
+One subject through all the months, an arc:
+
+    python3 $A                                the arcs, a line each, and what has come on each subject since it was made
+    python3 $A facts                          an arc whole
+    python3 $A facts NAME                     one step, and below it its episodes and messages, a sentence each
+    python3 $A --steps 'came back'            what was tried and came back, across all arcs; without the words, all that was tried
+    python3 $A --of ID                        up from a message, an episode, a commit or a file to the arcs and steps that name it
+
+One trouble or piece of work of some days, an episode:
+
+    python3 $E --on 'WORDS' [PATH]            the episodes of a subject, in the order of the days; with PATH also those that name a commit which changed that file
+    python3 $E --text NAME                    an episode whole
+    python3 $E --sources NAME                 the points, commits, workers and reports under it
 
 A period, or how a way of working came about:
 
     python3 $M --rounds                       the longest stretches: what was built, and how we mended our way of working
     python3 $M                                all phases, numbered, a line each
     python3 $M 70                             one of them: what set it off, where it changed direction, how it ended, in the curator's words
-    python3 $M 70 --episodes                  the episodes under it
+    python3 $M 70 --episodes                  the chains under it
     python3 $M --ends content                 the stretches that ended with him content, with his closing words
 
-One episode:
+One chain:
 
-    python3 $M --find 'WORDS' FROM TO         episodes and phases, by what readers wrote of them in plain words
-    python3 $M --at TIME                      the phases and episodes of a moment
-    python3 $M ID                             the episode of a message: what was agreed, went wrong, was launched and committed
-    python3 $M ID --chain                     the episodes tied to it, over all weeks
+    python3 $M --find 'WORDS' FROM TO         chains and phases, by what readers wrote of them in plain words
+    python3 $M --at TIME                      the phases and chains of a moment
+    python3 $M ID                             the chain of a message: what was agreed, went wrong, was launched and committed
+    python3 $M ID --chain                     the other chains tied to it, over all weeks
 
 What was said again and again, or in passing, which lies in no phase:
 
@@ -110,6 +132,7 @@ Where one sentence, report, file or commit came from, and who got it. A sentence
     $W --up ID, or a worker or a commit       the launches above it, and the curator's last message before them
     $W --down 'WORDS', or any of these        who received it
     $W --touched FILE, or a commit            who wrote it, and who read it afterwards
+    $W --trail PATH FROM TO                   how a file grew and shrank day by day, and the curator's messages that name it
 
 The answer is shortened, and `--all` prints it whole, also with `--agent`. "inferred" marks a link that rests on equal words or on the time alone, as the nearest text and the curator's last message always do. Every other link is recorded. The answer cannot tell:
 
@@ -130,7 +153,7 @@ Last, the words of the messages between the two of you, for a sentence that you 
     $W --who curator ...                      only his, with a time, a span or --grep
 
 - A tie that `--became` shows between two weeks is right in six of ten cases and half right in most others, so read both messages.
-- The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The others end at their readers' last run, and `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates. If `map.py` shows nothing for the last days, that means nothing.
+- The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The other lenses, the episodes and the arcs end at their readers' last run. `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates of the lenses. If `map.py`, `episode.py` or `arc.py` shows nothing for the last days, that means nothing.
 - The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again.
 - `explorations/coordinator/tools/journal-text.py [--journal PATH] --out FILE FIELD LABEL...` copies a field of an agent's result out of a workflow run's journal.
 
