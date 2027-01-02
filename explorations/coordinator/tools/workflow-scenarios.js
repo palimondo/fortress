@@ -278,7 +278,7 @@ const SCEN = [
     after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'dropped' } },
   { name: 'S1 a worker that stops, the judge rules it no stop, the continuation lands', over: { 'rung:R1': worker({ stopped: true, stopReason: 'stub' }), 'judge:R1:stop': judge('repair') },
     agentsHas: ['judge:R1:stop', 'resume:R1', 'skeptic:R1'], after: 'gather, gate, record, review, commit', landed: true, states: { R1: 'approved' } },
-  { name: 'S2 a worker that stops on a step that cannot be undone', over: { 'rung:R1': worker({ stopped: true, stopReason: 'stub' }), 'judge:R1:stop': judge('stop', { forCurator: ['the fork'] }) },
+  { name: 'S2 a worker that stops, and the judge stops the rung for another reason than a step that is the curator\'s', over: { 'rung:R1': worker({ stopped: true, stopReason: 'stub' }), 'judge:R1:stop': judge('stop', { forCurator: ['the fork'] }) },
     after: 'gather, gate, record, review, commit', landed: true, states: { R1: 'stopped' }, items: ['R1.judge-stop.1'] },
   { name: 'A3 every rung dropped: nothing to gather', over: Object.fromEntries(IDS.map(id => ['skeptic:' + id, refused]).concat(IDS.map(id => ['judge:' + id, judge('drop')]))),
     after: '', landed: false },
@@ -303,7 +303,7 @@ const SCEN = [
   { name: 'H1 a rung took a step that cannot be undone: it waits for the curator, and the others land', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
     after: 'gather, gate, record, review, commit', landed: true, open: false, states: { R0: 'waits-for-curator' } },
   { name: 'H1b a worker took such a step, and its skeptic took it back: nothing waits', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
-    after: 'gather, gate, record, review, commit', landed: true, open: false, states: { R0: 'approved' } },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, states: { R0: 'approved' }, promptLacks: { gather: ['a test deleted'], record: ['a test deleted'] } },
   { name: 'H2 a reversible point to report: listed', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a value walk prints changed', evidence: 'x:1', staysOpen: false }] }) },
     after: 'gather, gate, record, review, commit', landed: true, open: false },
   { name: 'H3 a malformed point stands open', over: { review: review({ pointsReached: ['not an object'] }) },
@@ -328,6 +328,10 @@ const SCEN = [
     promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`'], 'repair:review': ['## What runs again after you'] } },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
     after: 'gather, gate, record, review, judge:gate', landed: false, items: ['judge-gate.1'] },
+  { name: 'A5b the gate\'s judge stops for a step that is the curator\'s: the merged code is pushed, so the batch lands and the step stands open', over: { gate: red(), 'judge:gate': judge('stop', { curatorsStep: true, summary: 'a step against a decision' }) },
+    after: 'gather, gate, record, review, judge:gate, commit', landed: true, open: true, logHas: 'a step against a decision' },
+  { name: 'A5c the review\'s judge stops for such a step: the same', over: { review: review({ approved: false, blockingCode: ['stub code finding'] }), 'judge:review': judge('stop', { curatorsStep: true, summary: 'a step against a decision' }) },
+    after: 'gather, gate, record, review, judge:review, commit', landed: true, open: true, logHas: 'a step against a decision' },
   { name: 'A6 a red gate whose judge returns nothing three times: the run stops', over: { gate: red(), 'judge:gate': nul },
     after: 'gather, gate, record, review, judge:gate, judge:gate:attempt2, judge:gate:attempt3', halts: 'judge:gate' },
   { name: 'A7 a code finding whose repair turns the gate red; the gate repair fixes code; the second gate is green', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]), 'gate:after-review': red(['CompilerJUTest: Foo failed']), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK]) }),
@@ -800,6 +804,15 @@ function check(sc, out) {
     for (const x of ['FA', 'FB']) all['skeptic:' + x] = skeptic({ pointsReached: [OPEN] })
     const o14 = await run({ name: 'ST14', over: all }, null, null, five)
     say(o14.result && o14.result.landed === false && /every approved rung waits for the curator/.test(o14.result.reason) && o14.result.heldBy.length === 2 && !o14.calls.some(c => c.label === 'gather'), 'ST14 nothing is left that could land: the run ends before the gather, and names both steps')
+    // ST15 to ST17: a worker stops before such a step, and the judge rules that it is the curator's.
+    const before = (x) => ({ 'rung:FB': worker({ stopped: true, landed: false, stopReason: 'stub' }), 'judge:FB:stop': judge('stop', x) }), stops = new Map()
+    const o15 = await run({ name: 'ST15', over: before({ curatorsStep: true }) }, stops, null, five)
+    say(o15.result && o15.result.landed && states(o15).FB === 'waits-for-curator' && states(o15).FE === 'withheld' && states(o15).FA === 'approved' && (o15.result.heldBy || []).length === 1 && o15.logs.some(l => l.includes('args.answered ["FB"]')),
+      'ST15 a rung that stopped before such a step waits like one that took it, and the one that is left lands: ' + JSON.stringify(states(o15)))
+    const o16 = await run({ name: 'ST16', over: before({ curatorsStep: false }) }, null, null, five)
+    say(o16.result && o16.result.landed === false && states(o16).FB === 'stopped' && !o16.result.heldBy, 'ST16 a judge stops it for another reason: it counts as fallen, and the run ends before the gather: ' + JSON.stringify(states(o16)))
+    const o17 = await run({ name: 'ST17', over: before({ curatorsStep: true }), args: args({ answered: ['FB'] }) }, null, stops, five)
+    say(o17.result && o17.result.landed && live(o17)[0] === 'gather' && states(o17).FB === 'approved-after-repair' && states(o17).FE === 'approved' && !o17.result.heldBy, 'ST17 resumed with args.answered, its work finished on its branch: all five land: ' + JSON.stringify(states(o17)))
     const o12 = await run({ name: 'ST12', over: {}, args: args({ answered: ['FX'] }) }, null, null, five)
     say(!!o12.threw && /args.answered names no rung/.test(o12.threw.message) && !o12.calls.length, 'ST12 args.answered with a rung that the run does not have: the script refuses to start')
   }

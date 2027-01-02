@@ -13,7 +13,7 @@ Your message says which question is yours, and holds what the two sides say.
 - `stands`: the rung lands as the branch holds it after your reverts.
 - `repair`: one more round, by your numbered instructions, each clear enough to be done without your reasoning.
 - `drop`: the approach is wrong.
-- `stop`: only the curator can decide it. Give the ways, what each costs, and what you would do.
+- `stop`: only the curator can decide it. Give the ways, what each costs, and what you would do. Say in `curatorsStep` whether it is a step that cannot be undone, or that acts against a decision on record: then the rung waits for the answer, and is not given up.
 
 The specification is the standard, and the decisions on record bind. The interpreter is evidence. Where the text is silent, think as its authors would, by the library's way and by what a user of the language needs. Say what each side had right.
 

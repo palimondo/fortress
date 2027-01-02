@@ -144,7 +144,7 @@ The items say how the skill reads now, and why. They don't say what came in and 
 ## Only the rung that goes against your word waits, and the rest of the batch lands
 @ batch | The workflow
 @ batch | The landing
-**Changed rule.** By your yes of 2 January. In the rewrite, a step that cannot be undone, or that goes against a decision of yours, held the push of the whole batch. Now only its rung waits for your go, with the rungs that land only with it. If it is found after the merge, the batch has landed with it. You hear of it at once, and the next commit repairs it. The merged code is pushed right after the merge, and no longer at the end. That moment is the coordinator's choice.
+**Changed rule.** By your yes of 2 January. In the rewrite, a step that cannot be undone, or that goes against a decision of yours, held the push of the whole batch. Now only its rung waits for your go, with the rungs that land only with it. That a rung waits too if it stopped before the step is the coordinator's addition. If it is found after the merge, the batch lands with it. You hear of it at once, and the run or the next commit repairs it. The merged code is pushed right after the merge, and no longer at the end. That moment is the coordinator's choice.
 
 ## During a batch, the main tree is closed only while the changes are merged
 @ batch | While it runs | The main tree is closed; While a gate runs; From the gather's start

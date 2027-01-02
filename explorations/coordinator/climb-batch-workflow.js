@@ -863,7 +863,7 @@ const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.la
 // coordinator has had mended on their branches since: they count as approved. args.gatherAnyway: the approved rungs go on alone.
 const MENDED = (args && Array.isArray(args.mended)) ? args.mended : []
 const GATHER_ANYWAY = !!(args && args.gatherAnyway)
-// args.answered: ids of rungs whose open steps the curator has answered, or that were mended since. They no longer keep their rung back.
+// args.answered: ids of rungs that waited for the curator, each in line with his answer on its branch: they wait no longer.
 const ANSWERED = (args && Array.isArray(args.answered)) ? args.answered : []
 ANSWERED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.answered names no rung of this run: ' + id) })
 MENDED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.mended names no rung of this run: ' + id) })
@@ -1013,7 +1013,7 @@ const approvedPart = (approved) => ['The approved rungs', json(approved.map(r =>
     rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], pointsToReport: (RUNGS.find(m => m.id === r.rung) || {}).pointsToReport || [],
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
-    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) }, r.mendedByHand ? { mendedByHand: r.mendedByHand } : {})))]
+    pointsReached: lastOn(r).pointsReached || [] }, r.mendedByHand ? { mendedByHand: r.mendedByHand } : {})))]
 // The stack as the launch had it, with those of its rungs that were not approved, for the gather alone.
 const stackOf = (approved) => RUNGS.filter(m => m.stackedOn || RUNGS.some(o => o.stackedOn && o.stackedOn.rungs.includes(m.id)))
   .map(m => m.id + ', ' + m.branch + ', starts at ' + (m.stackedOn ? m.stackedOn.start : BASE) + (approved.some(r => r.rung === m.id) ? '' : ': NOT APPROVED, it stays out'))
@@ -1094,7 +1094,8 @@ const SKEPTIC_SCHEMA = OF({
 
 const judgeSchema = (decisions, more) => OF(Object.assign({
   decision: ENUM(decisions), instructions: LIST('numbered steps, each with what it rests on: for the repair, or for the next batch on land; else empty'),
-  ruling: TEXT('what is really the case, and what each side had right'), forCurator: FOR_CURATOR, summary: TEXT('at most 10 lines') }, more), ['decision', 'instructions', 'ruling', 'summary'])
+  ruling: TEXT('what is really the case, and what each side had right'), forCurator: FOR_CURATOR, summary: TEXT('at most 10 lines'),
+  curatorsStep: FLAG('with stop: the question is a step that cannot be undone, or that acts against a decision on record; else false') }, more), ['decision', 'instructions', 'ruling', 'summary', 'curatorsStep'])
 const JUDGE_SCHEMA = judgeSchema(['stands', 'repair', 'drop', 'stop'], { rulings: LIST_OF('on contested repairs, one for each', { commit: TEXT(), ruling: ENUM(['uphold', 'revert']), revertCommit: TEXT('empty if upheld'), why: TEXT() }, ['commit', 'ruling', 'why']) })
 // The steps of the gate that can stand after a repair, each by the name of its log. After a repair of code the judge says of
 // each whether the repair can reach it, and only those run again (the curator, 2026-12-24: "make the judge use common sense
@@ -1271,7 +1272,8 @@ const isOpen = (s) => !(s && typeof s === 'object' && typeof s.staysOpen === 'bo
 const undoable = (s) => !!(s && typeof s === 'object' && s.cannotBeUndone === false)
 // What a rung reported that still stands: who worked last on it lists that whole (every-role.md, "What you may decide").
 // After a repair round that is its worker, else its skeptic.
-const standingIn = (r) => ANSWERED.includes(r.rung) ? [] : [].concat((((r.repaired || !r.verdict) ? r.worker : r.verdict) || {}).pointsReached || []).filter(isOpen)
+const lastOn = (r) => ((r.repaired || !r.verdict) ? r.worker : r.verdict) || {}
+const standingIn = (r) => ANSWERED.includes(r.rung) ? [] : [].concat(lastOn(r).pointsReached || []).filter(isOpen)
 function openState(review, repairs) {
   const points = []
   const add = (fromOf, list) => [].concat(list === undefined || list === null ? [] : list).filter(isOpen)
@@ -1599,14 +1601,18 @@ function applyLandsOnlyWith(rungs, manifest) {
   }
 }
 
-for (const id of MENDED) if (byId[id] && !isApproved(byId[id]))
+// A rung that stopped before such a step has a judge's stop that says so. Its work is finished on its branch once he has answered.
+const isCuratorsStop = (d) => !!d && d.decision === 'stop' && d.curatorsStep === true
+const stoppedForHim = (r) => r.state === 'stopped' && isCuratorsStop(r.judge)
+for (const id of MENDED.concat(ANSWERED.filter(id => byId[id] && stoppedForHim(byId[id])))) if (byId[id] && !isApproved(byId[id]))
   byId[id] = Object.assign({}, byId[id], { state: 'approved-after-repair', mendedByHand: 'it was ' + byId[id].state + ' in this run, and was mended on its branch before the run went on' })
 const reported = RUNGS.map(r => byId[r.id]).filter(Boolean)
 // A rung with a step that waits for the curator stays on its branch, and applyLandsOnlyWith takes along what lands only with it.
-const waitsOnHim = (r) => isApproved(r) && standingIn(r).length > 0
+const waitingIn = (r) => isApproved(r) ? standingIn(r).map(s => openLine({ from: r.rung, s })) : stoppedForHim(r) ? [r.rung + ': ' + r.judge.summary] : []
+const waitsOnHim = (r) => waitingIn(r).length > 0
 const rungs = applyLandsOnlyWith(reported.map(r => waitsOnHim(r) ? Object.assign({}, r, { state: 'waits-for-curator', approvedAs: r.state,
-  withheldReason: 'waits for the curator: ' + standingIn(r).map(s => openLine({ from: r.rung, s })).join('; ') }) : r), RUNGS)
-const heldBy = [].concat.apply([], reported.filter(waitsOnHim).map(r => standingIn(r).map(s => openLine({ from: r.rung, s }))))
+  withheldReason: 'waits for the curator: ' + waitingIn(r).join('; ') }) : r), RUNGS)
+const heldBy = [].concat.apply([], reported.map(waitingIn))
 const approved = rungs.filter(isApproved)
 const notLanded = rungs.filter(r => !isApproved(r))
 const withheld = rungs.filter(r => r.state === 'withheld')
@@ -1665,7 +1671,7 @@ const finish = (extra) => Object.assign(report, { forCurator: curatorStatus() },
 // Where rungs stand one on another, one that is dropped near the bottom takes most of the run along. The gate, the record and
 // the landing would then be paid for the few beneath it. So the run ends here, with every branch pushed. A rung that waits for
 // the curator ends no run, however many it takes along: the rest lands (his yes of 2027-01-02).
-const withoutWaiting = applyLandsOnlyWith(reported, RUNGS)
+const withoutWaiting = applyLandsOnlyWith(reported.map(r => waitsOnHim(r) ? Object.assign({}, r, { state: 'approved' }) : r), RUNGS)
 const takenAlong = withoutWaiting.filter(r => r.state === 'withheld')
 if (takenAlong.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
   const fallen = RUNGS.map(m => withoutWaiting.find(r => r.rung === m.id) || { rung: m.id, state: 'did not report' }).filter(r => r.state !== 'withheld' && !isApproved(r))
@@ -1741,6 +1747,15 @@ if (routedFindings.length) {
   report.reviewRouted = { findings: routedFindings }
   mergedItems.push(...numbered('review-routed', routedFindings))
 }
+// A judge of the merged tree that stops for a step that is the curator's stops no landing, since the code is pushed: the step
+// stands open, and he hears of it at once.
+const stoodOver = []
+function landsOver(kind, d) {
+  if (!isCuratorsStop(d)) return d
+  stoodOver.push('judge:' + kind + ': ' + d.summary)
+  log('For the curator, at once: ' + stoodOver[stoodOver.length - 1] + '. The batch lands with it')
+  return Object.assign({}, d, { decision: 'land' })
+}
 const reviewBlocks = !!(review && strings(review.blockingCode).length)
 let reviewDecision = null
 if (reviewBlocks) {
@@ -1783,7 +1798,7 @@ const standBeside = (kind, r, what) => afterGate.push({ kind, commits: commitsOf
 
 let part = null      // what of the gate runs again after the review's repair, where not everything does
 if (reviewBlocks) {
-  const decision = reviewDecision
+  const decision = landsOver('review', reviewDecision)
   if (decision && decision.decision === 'land') {
     log('The review\'s judge ruled land: its ' + strings(decision.instructions).length + ' step(s) of tests and records go to the next batch, listed for the curator (' + BATCH_DIR + '/JUDGE-review.md); no repair runs')
     report.reviewRouted = { findings: routedFindings.concat(strings(review.blockingCode)), instructions: strings(decision.instructions), ruling: BATCH_DIR + '/JUDGE-review.md' }
@@ -1850,7 +1865,7 @@ for (let round = 1; red.length; round++) {
   const kind = 'gate' + (round > 1 ? round : ''), next = 'gate' + (round + 1)
   if (round > GATE_ROUNDS) return finish({ landed: false, reason: 'the gate is still red after ' + GATE_ROUNDS + ' rounds of repair' })
   log('Gate red on ' + red.length + ' line(s)' + (round > 1 ? ' after ' + (round - 1) + ' round(s) of repair' : '') + '; the judge looks what is really the case')
-  const decision = await callAgent(judgeTreeBrief(kind, gate, red, repairsBefore()), Object.assign({ label: 'judge:' + kind, phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(ruled)), true)
+  const decision = landsOver(kind, await callAgent(judgeTreeBrief(kind, gate, red, repairsBefore()), Object.assign({ label: 'judge:' + kind, phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(ruled)), true))
   ruled = decision
   report[kind + 'Judge'] = decision
   mergedItems.push(...numbered('judge-' + kind, decision.forCurator))
@@ -1886,7 +1901,7 @@ if (notInPlan.length) log('Items for the curator not in PLAN.md, for the coordin
     + ((Array.isArray(record.curatorUnrouted) && record.curatorUnrouted.length) ? '; the record\'s writer says why: ' + record.curatorUnrouted.map(u => u && (u.id + ': ' + u.why)).join('; ') : ''))
 
 const mergedRepairs = byLabel()
-const openPoints = openAfter(review, mergedRepairs).concat(noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
+const openPoints = openAfter(review, mergedRepairs).concat(stoodOver, noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
 const openSettled = openSettledBy(review, mergedRepairs)
 if (openSettled.length) log('Settled by a repair on the merged tree: ' + openSettled.join('; '))
 if (openPoints.length) log('Open after the landing: ' + openPoints.length + ' step(s) that cannot be undone or still act against a decision on record, for the curator: ' + openPoints.join('; '))
