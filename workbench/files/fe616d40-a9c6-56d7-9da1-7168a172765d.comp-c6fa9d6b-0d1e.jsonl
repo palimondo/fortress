@@ -100,3 +100,6 @@
 {"id": "3faa29f2-6fa6", "file": "explorations/coordinator/process-engineering/workbench/arcs/evidence/context-by-marks.py", "version": "c5296438ce2b", "how": "searched", "part": "7-7 9-9 24-24 62-62 70-70", "words": "refus\\|re.compile\\|WORDS"}
 {"id": "1e31923c-31d5", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "bc88a0e819b4", "how": "searched", "part": "13-13 95-95 132-132 159-159 180-180 227-227 247-247 271-271 276-276 284-284 302-302 308-308 310-310 361-361 380-380 447-447, filtered", "words": "word.*role\\|refus\\|141\\|131"}
 {"id": "f8fc7802-00a7", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "bc88a0e819b4", "how": "read", "part": "245-249"}
+{"id": "86035297-3f07", "file": ".claude/skills/coordinator/scripts/inventory/inventory.py", "version": "0d3abe94dc12", "how": "read", "part": "1-45, filtered"}
+{"id": "86035297-3f07", "file": ".claude/skills/coordinator/references/analysis.md", "version": "2f5f08d64cb5", "how": "searched", "part": "3-3 163-163 165-165 167-167 169-170 177-177, filtered", "words": "owed\\|inventory"}
+{"id": "3f967019-318e", "file": ".claude/skills/coordinator/SKILL.md", "version": "df0099372075", "how": "searched", "part": "269-270", "words": "references/analysis.md\\`:\\|references/workbench.md\\`:"}
