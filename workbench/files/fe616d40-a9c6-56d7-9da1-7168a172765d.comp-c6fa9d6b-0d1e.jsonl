@@ -96,3 +96,4 @@
 {"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/references/analysis.md", "version": "1bfd9c73825a", "how": "read", "part": "38-42"}
 {"id": "5a780adc-0ed1", "file": ".claude/skills/coordinator/SKILL.md", "version": "8cc86b66d664", "how": "read", "part": "1-4, filtered"}
 {"id": "8209a6e3-8424", "file": "explorations/coordinator/BOOT.md", "version": "f3e9163f8299", "how": "read", "part": "78-78"}
+{"id": "2897391d-2712", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/evidence/arc-as-first-written.yaml", "version": "73c341511654", "how": "searched", "part": "487-496", "words": "refused limits\\|limits of length\\|refuses"}
