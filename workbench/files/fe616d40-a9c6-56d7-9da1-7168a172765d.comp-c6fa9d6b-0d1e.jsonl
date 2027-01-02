@@ -69,3 +69,6 @@
 {"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/sources.md", "version": "df7a9417c5d8", "how": "searched", "part": "486-486 488-488 491-491 495-495 497-497 504-504 560-560 614-614 800-800, filtered", "words": "only at the curator's yes"}
 {"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "d5771c5ef37d", "how": "searched", "part": "35-35 37-37, filtered", "words": "fortress-repo changes\\|page of .fortress-repo"}
 {"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/sources.md", "version": "df7a9417c5d8", "how": "searched", "part": "486-486 488-488 491-491 495-495 497-497 504-504 560-560 614-614 800-800, filtered", "words": "fortress-repo changes\\|page of .fortress-repo"}
+{"id": "a45afd9b-b561", "file": "explorations/coordinator/process-engineering/workbench/arcs/design.md", "version": "4b58a710b0c8", "how": "read"}
+{"id": "785fd8c1-7bc7", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "2946a35eedf6", "how": "read", "part": "part, filtered"}
+{"id": "785fd8c1-7bc7", "file": "explorations/coordinator/process-engineering/workbench/arcs/evidence/subjects/answer.md", "version": "b0410caea01f", "how": "read", "part": "1-2500 bytes"}
