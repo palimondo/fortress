@@ -102,3 +102,5 @@
 {"id": "f5238ce8-92fa", "file": ".claude/skills/coordinator/references/sources.md", "version": "c9b5c59e264b", "how": "searched", "part": "155-155, filtered", "words": "stop button hit"}
 {"id": "fdc9e316-9faf", "file": "explorations/coordinator/process-engineering/workbench/arcs/rewritten-texts/evidence/restored-rules-judged.md", "version": "d97553b7801c", "how": "searched", "part": "29-29", "words": "42c"}
 {"id": "fdc9e316-9faf", "file": "git log", "how": "searched", "part": "29-29", "words": "--grep=42c"}
+{"id": "25ac2434-e3d7", "file": "explorations/coordinator/PLAN.md", "version": "8f73a50d4bb9", "how": "read", "part": "part"}
+{"id": "25ac2434-e3d7", "file": "explorations/coordinator/tools/reports-unsaved.py", "version": "6834597f27a6", "how": "read", "part": "1-14, filtered"}
