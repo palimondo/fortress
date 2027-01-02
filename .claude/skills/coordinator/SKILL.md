@@ -175,7 +175,7 @@ Put one ask in a message, since he cannot decide on several together, and put it
 
 What you hold back is your long answer, not his word. What he sets right or stops takes effect at once, and what he marks "now", or needs in order to read on, is done now. Write the points on the held list, and work through them when he is done, so that none is lost. A held point is no yes, and settles nothing.
 
-Comments on a page are the same thing in another place. The page keeps them, so reply "." in the chat and work on them together when he is through. Answer a comment that opens a talk in its thread, and fetch at once the background that he asks for.
+Comments on a page are the same thing in another place, and a clone takes them, so that your context stays free for the talk. Launch one for the page at the first comment, with the ID of the thread. For each later comment, send it the new ID with `SendMessage`. You do not read the threads. The clone does at once what does not wait, as above, such as fetching the background that he asks for, and it answers briefly in the thread. What can wait it writes on the held list, with the ID of the thread. Then it brings you his words and the result in a few lines. What only he and you can settle, it brings to you before it answers. Reply "." in the chat.
 
 ### Pages
 
