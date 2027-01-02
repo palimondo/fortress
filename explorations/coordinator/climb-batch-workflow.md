@@ -121,7 +121,12 @@ More args: `lanes: <n>`, and `holdSkeptics: true`, which ends the run once every
 
 ### A step that waits for the curator
 
-If a worker or a skeptic of an approved rung reports a step that cannot be undone, or that acts against a decision on record (`staysOpen`), the run ends before the gather. Every branch is pushed, and `heldBy` in the result names each step with its rung. The coordinator puts it to the curator, unless the skeptic has taken the step back already. After the curator's go, or after a no once the rung is mended on its branch, resume with `answered: ['<id>']` beside the launch's args: the steps of these rungs count as settled, and the run goes on with the gather. No message of an agent that has finished changes.
+A rung can hold a step that cannot be undone, or that acts against a decision on record (`staysOpen`). Whoever works last on the rung says so, its skeptic or the worker of its repair round. Then the rung's state is `waits-for-curator`. It stays on its pushed branch, the rungs that land only with it are withheld, and all others are gathered and land, however few they are. Only if no approved rung is left does the run end before the gather. `tools/run-status.sh` names the step at the next check-in, the log when the last rung has returned, and the result in `heldBy`. The coordinator puts it to the curator at once.
+
+After his go, or after a no once the rung is mended on its branch:
+
+- **The gather has not begun,** or the run ended before it: resume with `answered: ['<id>']` beside the launch's args. The steps of these rungs count as settled, and they are gathered with the others. No message of an agent that has finished changes.
+- **The gather has begun:** the rung and those that wait for it land with the next run, as finished patches. Never add `answered` then: it would change the gather's message, and the gather would start again on a tree that holds its merges.
 
 ### A resume
 
@@ -154,7 +159,7 @@ Anything else that the gate reads, such as the compiler or the library, needs th
 
 **The pushes.** The gather pushes `main` once the merged code builds. Each role after it pushes its commits at once, and the landing pushes last what it made itself. If the gather ends without a tree that builds, it pushes nothing, and the main tree stays closed until the coordinator has dealt with what lies there.
 
-**Points that stand open** after the gather stop no push, since the merged code is on GitHub by then; what a rung reported before it has waited there ("A step that waits for the curator"). They are a step that cannot be undone, or that still acts against a decision on record after the repairs; a red line that the judge let pass without a word on it; and code that changed after the gate's run and that no run answers for. The review and the repairs report such a step with `staysOpen`. A repair can settle one with its evidence, in `openSettled`, unless it cannot be undone. The landing writes the others into `RECORD.md`, "Open after the landing.". The run's result has them in `openPoints`. The first kind goes to the curator at once, and the record landing waits for the answer. The others go to the post-batch review (the `coordinator` skill's `references/batch.md`, "The landing").
+**Points that stand open** after the gather hold nothing, since the merged code is on GitHub by then. A rung that reported such a step before it was not gathered ("A step that waits for the curator"). They are a step that cannot be undone, or that still acts against a decision on record after the repairs; a red line that the judge let pass without a word on it; and code that changed after the gate's run and that no run answers for. The review and the repairs report such a step with `staysOpen`. A repair can settle one with its evidence, in `openSettled`, unless it cannot be undone. The landing writes the others into `RECORD.md`, "Open after the landing.". The run's result has them in `openPoints`. The curator is told of the first kind at once, and the next commit repairs it. Nothing waits for that, the record landing neither. The others go to the post-batch review (the `coordinator` skill's `references/batch.md`, "The landing").
 
 **Items for the curator** are returned by each role and placed in `PLAN.md` by the record's writer. The result lists those that are placed nowhere.
 

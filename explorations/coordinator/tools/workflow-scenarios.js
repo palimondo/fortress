@@ -300,8 +300,10 @@ const SCEN = [
   { name: 'G1 the rung that brings testSpecData lands: the gate runs it', over: {}, after: 'gather, gate, record, review, commit', landed: true, specData: true },
   { name: 'G2 the rung that brings testSpecData is dropped: the gate runs it only if the landed summary has it', over: JOINS.length ? { ['skeptic:' + JOINS[0]]: refused, ['judge:' + JOINS[0]]: judge('drop') } : {},
     after: 'gather, gate, record, review, commit', landed: true, specData: false },
-  { name: 'H1 a worker took a step that cannot be undone: the run stops before the gather, and waits for the curator', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
-    after: '', landed: false },
+  { name: 'H1 a rung took a step that cannot be undone: it waits for the curator, and the others land', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, states: { R0: 'waits-for-curator' } },
+  { name: 'H1b a worker took such a step, and its skeptic took it back: nothing waits', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, states: { R0: 'approved' } },
   { name: 'H2 a reversible point to report: listed', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a value walk prints changed', evidence: 'x:1', staysOpen: false }] }) },
     after: 'gather, gate, record, review, commit', landed: true, open: false },
   { name: 'H3 a malformed point stands open', over: { review: review({ pointsReached: ['not an object'] }) },
@@ -783,13 +785,21 @@ function check(sc, out) {
     say(o8.result && o8.result.landed && live(o8)[0] === 'gather' && states(o8).FE === 'withheld', 'ST8 resumed with args.gatherAnyway: the approved rung goes on alone: ' + JSON.stringify(states(o8)))
     const o9 = await run({ name: 'ST9', over: {}, args: args({ mended: ['FX'] }) }, null, null, five)
     say(!!o9.threw && /args.mended names no rung/.test(o9.threw.message) && !o9.calls.length, 'ST9 args.mended with a rung that the run does not have: the script refuses to start')
-    // ST10 to ST12: a skeptic reports a step against a decision. The run waits for the curator before the gather, whose push is the first on main.
-    const against = { 'skeptic:FA': skeptic({ pointsReached: [OPEN] }) }, waits = new Map()
+    // ST10 to ST14: a skeptic reports a step against a decision. That rung waits for the curator with what lands only with it, and the others land.
+    const against = { 'skeptic:FD': skeptic({ pointsReached: [OPEN] }) }, waits = new Map()
     const o10 = await run({ name: 'ST10', over: against }, waits, null, five)
-    say(o10.result && o10.result.landed === false && /waits for the curator: FA/.test(o10.result.reason) && (o10.result.heldBy || []).length === 1 && !o10.calls.some(c => c.label === 'gather') && o10.logs.some(l => l.includes('args.answered ["FA"]')),
-      'ST10 a rung\'s step against a decision: the run ends before the gather, names the step, and its log says how to go on')
-    const o11 = await run({ name: 'ST11', over: against, args: args({ answered: ['FA'] }) }, null, waits, five)
-    say(o11.result && o11.result.landed && live(o11)[0] === 'gather' && !(o11.result.openPoints || []).length, 'ST11 resumed with args.answered: no rung works again, the batch lands, and the step is not put to the curator a second time')
+    say(o10.result && o10.result.landed && states(o10).FD === 'waits-for-curator' && states(o10).FE === 'withheld' && ['FA', 'FB', 'FC'].every(x => states(o10)[x] === 'approved') && (o10.result.heldBy || []).length === 1 && !(o10.result.openPoints || []).length && o10.logs.some(l => l.includes('args.answered ["FD"]')),
+      'ST10 a rung\'s step against a decision: it stays on its branch with the rung above it, the other three land, and the result and the log name the step: ' + JSON.stringify(states(o10)))
+    const g10 = o10.calls.find(c => c.label === 'gather')
+    say(!!g10 && !/"rung": ?"F[DE]"/.test(g10.prompt) && /"rung": ?"FC"/.test(g10.prompt), 'ST10 the gather is given the three rungs that land, and not the two that wait')
+    const o11 = await run({ name: 'ST11', over: against, args: args({ answered: ['FD'] }) }, null, waits, five)
+    say(o11.result && o11.result.landed && live(o11)[0] === 'gather' && states(o11).FD === 'approved' && states(o11).FE === 'approved' && !o11.result.heldBy, 'ST11 resumed with args.answered: no rung works again, all five land, and the step is not put to the curator a second time')
+    const o13 = await run({ name: 'ST13', over: { 'skeptic:FB': skeptic({ pointsReached: [OPEN] }) } }, null, null, five)
+    say(o13.result && o13.result.landed && states(o13).FB === 'waits-for-curator' && states(o13).FE === 'withheld' && states(o13).FA === 'approved', 'ST13 a rung that waits takes more than half of the run along: the one that is left lands all the same: ' + JSON.stringify(states(o13)))
+    const all = {}
+    for (const x of ['FA', 'FB']) all['skeptic:' + x] = skeptic({ pointsReached: [OPEN] })
+    const o14 = await run({ name: 'ST14', over: all }, null, null, five)
+    say(o14.result && o14.result.landed === false && /every approved rung waits for the curator/.test(o14.result.reason) && o14.result.heldBy.length === 2 && !o14.calls.some(c => c.label === 'gather'), 'ST14 nothing is left that could land: the run ends before the gather, and names both steps')
     const o12 = await run({ name: 'ST12', over: {}, args: args({ answered: ['FX'] }) }, null, null, five)
     say(!!o12.threw && /args.answered names no rung/.test(o12.threw.message) && !o12.calls.length, 'ST12 args.answered with a rung that the run does not have: the script refuses to start')
   }

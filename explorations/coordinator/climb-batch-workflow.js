@@ -863,7 +863,7 @@ const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.la
 // coordinator has had mended on their branches since: they count as approved. args.gatherAnyway: the approved rungs go on alone.
 const MENDED = (args && Array.isArray(args.mended)) ? args.mended : []
 const GATHER_ANYWAY = !!(args && args.gatherAnyway)
-// args.answered: ids of rungs whose open steps the curator has answered, or that were mended since. They no longer hold the gather.
+// args.answered: ids of rungs whose open steps the curator has answered, or that were mended since. They no longer keep their rung back.
 const ANSWERED = (args && Array.isArray(args.answered)) ? args.answered : []
 ANSWERED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.answered names no rung of this run: ' + id) })
 MENDED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.mended names no rung of this run: ' + id) })
@@ -1255,12 +1255,13 @@ function runsAgain(repair, others, red, decision) {
 }
 function stepOfRun(r) { return r ? (r.how === 'stage' ? STAGE_STEP[r.test] : RUN_STEP[r.how]) : undefined }
 
-// Whoever commits pushes at once (the curator's rule of August, and of 2026-12-28). The one exception is the curator's choice
-// of 2026-11-07, fe9b7824-ac1c: a step that cannot be undone, or that acts against a decision on record, goes out only after
-// the curator's go. So one that a rung reports ends the run before the gather, whose push is the first on main, until
-// args.answered names the rung. One that the review or a repair reports later stands open, since the merged code is pushed by then: the landing
-// writes it into the record, and the result names it for the coordinator, who puts it to the curator at once. The points
-// are read from each landed rung's last worker and its skeptic, the review, and the repairs on the
+// Whoever commits pushes at once (the curator's rule of August, and of 2026-12-28), and a batch lands and is repaired
+// afterwards (5b86db56-5aab, 2026-09-29). One thing waits for his go, by the text that he approved on 2026-11-07
+// (761870a5-4a17): a step that cannot be undone, or that acts against a decision on record. What waits is the rung that took
+// it, on its pushed branch, with the rungs that land only with it (waitsOnHim, below). All others land (his yes of
+// 2027-01-02). One that the review or a repair reports later stands open and holds nothing, since the merged code is pushed
+// by then: the landing writes it into the record, and the result names it for the coordinator, who tells the curator at
+// once and has it repaired by the next commit. These points are read from the review and the repairs on the
 // merged tree; an entry that is not an object with a boolean staysOpen stays open too. Each repair on the
 // merged tree, in order, is given the points that are still open and can be undone (cannotBeUndone
 // false), each by its id, and returns in openSettled whether it settled each, with the evidence: a
@@ -1268,11 +1269,13 @@ function stepOfRun(r) { return r ? (r.how === 'stage' ? STAGE_STEP[r.test] : RUN
 // marked false, is never dropped.
 const isOpen = (s) => !(s && typeof s === 'object' && typeof s.staysOpen === 'boolean') || s.staysOpen
 const undoable = (s) => !!(s && typeof s === 'object' && s.cannotBeUndone === false)
-function openState(landed, review, repairs) {
+// What a rung reported that still stands: who worked last on it lists that whole (every-role.md, "What you may decide").
+// After a repair round that is its worker, else its skeptic.
+const standingIn = (r) => ANSWERED.includes(r.rung) ? [] : [].concat((((r.repaired || !r.verdict) ? r.worker : r.verdict) || {}).pointsReached || []).filter(isOpen)
+function openState(review, repairs) {
   const points = []
   const add = (fromOf, list) => [].concat(list === undefined || list === null ? [] : list).filter(isOpen)
     .forEach(s => points.push({ id: 'open.' + (points.length + 1), from: fromOf(s), s }))
-  landed.filter(r => !ANSWERED.includes(r.rung)).forEach(r => add(() => r.rung, [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || [])))
   if (review) add(s => (s && s.rung) || 'review', review.pointsReached)
   for (const k of Object.keys(repairs || {})) {
     const rp = repairs[k]
@@ -1288,11 +1291,9 @@ function openState(landed, review, repairs) {
 }
 const openLine = (h) => h.from + ': ' + ((h.s && h.s.point) || String(h.s)) + ((h.s && h.s.evidence) ? ' (' + h.s.evidence + ')' : '')
 // The points a repair on the merged tree is given: those that are open before it and can be undone.
-const settleable = (landed, review, repairs) => openState(landed, review, repairs).filter(h => !h.settledBy && undoable(h.s))
-function openAfter(landed, review, repairs) {
-  return openState(landed, review, repairs).filter(h => !h.settledBy).map(openLine)
-}
-const openSettledBy = (landed, review, repairs) => openState(landed, review, repairs).filter(h => h.settledBy)
+const settleable = (review, repairs) => openState(review, repairs).filter(h => !h.settledBy && undoable(h.s))
+const openAfter = (review, repairs) => openState(review, repairs).filter(h => !h.settledBy).map(openLine)
+const openSettledBy = (review, repairs) => openState(review, repairs).filter(h => h.settledBy)
   .map(h => openLine(h) + ', settled by ' + h.settledBy + ': ' + h.settledEvidence)
 
 // ---------------------------------------------------------------------------
@@ -1600,7 +1601,12 @@ function applyLandsOnlyWith(rungs, manifest) {
 
 for (const id of MENDED) if (byId[id] && !isApproved(byId[id]))
   byId[id] = Object.assign({}, byId[id], { state: 'approved-after-repair', mendedByHand: 'it was ' + byId[id].state + ' in this run, and was mended on its branch before the run went on' })
-const rungs = applyLandsOnlyWith(RUNGS.map(r => byId[r.id]).filter(Boolean), RUNGS)
+const reported = RUNGS.map(r => byId[r.id]).filter(Boolean)
+// A rung with a step that waits for the curator stays on its branch, and applyLandsOnlyWith takes along what lands only with it.
+const waitsOnHim = (r) => isApproved(r) && standingIn(r).length > 0
+const rungs = applyLandsOnlyWith(reported.map(r => waitsOnHim(r) ? Object.assign({}, r, { state: 'waits-for-curator', approvedAs: r.state,
+  withheldReason: 'waits for the curator: ' + standingIn(r).map(s => openLine({ from: r.rung, s })).join('; ') }) : r), RUNGS)
+const heldBy = [].concat.apply([], reported.filter(waitsOnHim).map(r => standingIn(r).map(s => openLine({ from: r.rung, s }))))
 const approved = rungs.filter(isApproved)
 const notLanded = rungs.filter(r => !isApproved(r))
 const withheld = rungs.filter(r => r.state === 'withheld')
@@ -1640,6 +1646,12 @@ for (const r of rungs) {
   }
 }
 const report = { batch: BATCH, base: BASE, rungs, checking, killedBySystem: killsSeen.stages }
+if (heldBy.length) {
+  const ids = reported.filter(waitsOnHim).map(r => r.rung)
+  report.heldBy = heldBy
+  log('For the curator, at once: ' + ids.join(', ') + ' and what lands only with it stay on their pushed branches, for ' + heldBy.length + ' step(s) that cannot be undone or act against a decision on record: ' + heldBy.join('; ')
+    + '. The other rungs land. Once he has answered, a resume before the gather takes args.answered ' + JSON.stringify(ids) + '; later the branch lands with the next run')
+}
 
 const rungItems = [].concat.apply([], rungs.map(curatorItemsOf))
 const routers = []
@@ -1651,23 +1663,19 @@ function curatorStatus() {
 const finish = (extra) => Object.assign(report, { forCurator: curatorStatus() }, extra)
 
 // Where rungs stand one on another, one that is dropped near the bottom takes most of the run along. The gate, the record and
-// the landing would then be paid for the few beneath it. So the run ends here, with every branch pushed.
-if (withheld.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
-  const fallen = RUNGS.map(m => rungs.find(r => r.rung === m.id) || { rung: m.id, state: 'did not report' }).filter(r => r.state !== 'withheld' && !isApproved(r))
-  log(withheld.length + ' of ' + RUNGS.length + ' rungs are withheld, by ' + fallen.map(r => r.rung + ' (' + r.state + ')').join(', ') + '. The run stops before the gather. Mend that rung on its branch, then resume with args.mended ' + JSON.stringify(fallen.map(r => r.rung))
+// the landing would then be paid for the few beneath it. So the run ends here, with every branch pushed. A rung that waits for
+// the curator ends no run, however many it takes along: the rest lands (his yes of 2027-01-02).
+const withoutWaiting = applyLandsOnlyWith(reported, RUNGS)
+const takenAlong = withoutWaiting.filter(r => r.state === 'withheld')
+if (takenAlong.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
+  const fallen = RUNGS.map(m => withoutWaiting.find(r => r.rung === m.id) || { rung: m.id, state: 'did not report' }).filter(r => r.state !== 'withheld' && !isApproved(r))
+  log(takenAlong.length + ' of ' + RUNGS.length + ' rungs are withheld, by ' + fallen.map(r => r.rung + ' (' + r.state + ')').join(', ') + '. The run stops before the gather. Mend that rung on its branch, then resume with args.mended ' + JSON.stringify(fallen.map(r => r.rung))
     + ' beside the launch\'s args' + (approved.length ? '; or land ' + approved.map(r => r.rung).join(', ') + ' alone, with args.gatherAnyway' : ''))
   return finish({ landed: false, reason: 'more than half of the rungs are withheld by ' + fallen.map(r => r.rung).join(', ') })
 }
 if (approved.length === 0) {
   log('No rung approved; nothing to gather. ' + rungs.map(r => r.rung + ': ' + r.state).join(', '))
-  return finish({ landed: false, reason: 'no rung approved' })
-}
-const heldBy = openState(approved, null, {})
-if (heldBy.length) {
-  const held = heldBy.map(h => h.from).filter((id, i, all) => all.indexOf(id) === i)
-  log('The run stops before the gather, with every branch pushed: ' + heldBy.length + ' step(s) that cannot be undone or act against a decision on record wait for the curator: ' + heldBy.map(openLine).join('; ')
-    + '. After the curator\'s go, or once the rung is mended on its branch, resume with args.answered ' + JSON.stringify(held) + ' beside the launch\'s args')
-  return finish({ landed: false, reason: 'waits for the curator: ' + held.join(', '), heldBy: heldBy.map(openLine) })
+  return finish({ landed: false, reason: heldBy.length ? 'every approved rung waits for the curator' : 'no rung approved' })
 }
 log('Approved: ' + approved.map(r => r.rung + ' (' + r.state + ')').join(', ')
     + (notLanded.length ? '. Not landed, findings folded anyway: ' + notLanded.map(r => r.rung + ' (' + r.state + ')').join(', ') : '')
@@ -1783,7 +1791,7 @@ if (reviewBlocks) {
   } else if (!decision || decision.decision !== 'repair') {
     return finish({ landed: false, reason: 'review blocking, judge did not order a repair' })
   } else {
-    const rr = await callAgent(repairBrief('review', decision, red, settleable(approved, review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
+    const rr = await callAgent(repairBrief('review', decision, red, settleable(review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
     report.repairReview = rr
     routers.push(rr)
     if (!rr || rr.stopped || rr.landed === false) {
@@ -1851,7 +1859,7 @@ for (let round = 1; red.length; round++) {
   red = clearBy(decision, red)
   if (cleared.length > before) log('The judge cleared ' + (cleared.length - before) + ' red line(s), with proof: ' + cleared.slice(before).map(c => c.line).join('; '))
   if (decision.decision === 'land') break
-  const rg = await callAgent(repairBrief(kind, decision, red, settleable(approved, review, byLabel())), { label: 'repair:' + kind, phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
+  const rg = await callAgent(repairBrief(kind, decision, red, settleable(review, byLabel())), { label: 'repair:' + kind, phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
   report['repairG' + kind.slice(1)] = rg
   if (rg) treeRepairs[kind] = rg
   routers.push(rg)
@@ -1878,8 +1886,8 @@ if (notInPlan.length) log('Items for the curator not in PLAN.md, for the coordin
     + ((Array.isArray(record.curatorUnrouted) && record.curatorUnrouted.length) ? '; the record\'s writer says why: ' + record.curatorUnrouted.map(u => u && (u.id + ': ' + u.why)).join('; ') : ''))
 
 const mergedRepairs = byLabel()
-const openPoints = openAfter(approved, review, mergedRepairs).concat(noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
-const openSettled = openSettledBy(approved, review, mergedRepairs)
+const openPoints = openAfter(review, mergedRepairs).concat(noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
+const openSettled = openSettledBy(review, mergedRepairs)
 if (openSettled.length) log('Settled by a repair on the merged tree: ' + openSettled.join('; '))
 if (openPoints.length) log('Open after the landing: ' + openPoints.length + ' step(s) that cannot be undone or still act against a decision on record, for the curator: ' + openPoints.join('; '))
 const commit = await callAgent(landingBrief(gather, record, gate, openPoints, afterGate, treeRepairs, cleared), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS })

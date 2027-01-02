@@ -19,6 +19,7 @@
   - **Mended:** `batch.md`, "The workflow": "If a rung's worker or skeptic reports a step that cannot be undone, or that acts against a decision of his, the run ends before the gather." (`f5620febdf`) So the coordinator asks you before such a step reaches `main`. A later review can still find one when the code is on GitHub already. Then you hear of it at once, and the work on the record waits for your answer.
   - The option that you took on 7 November (`fe9b7824-ac1c`) was: "Lift it once the review finds nothing against the push. I push without asking you again. If the review finds something, I bring it to you first." You answered: "This is my choice."
   - On 28 December you ordered that everybody pushes at once: "do as I told you the first time" (`ea18ec58-cb7c`). The coordinator went further and decided that no batch is held for any reason. It told you so that day at 10:15: "This part was our decision, not yours" (`2690c2f0-13d0`). No answer of yours was found. The change was `87e8b75d30`.
+  - **Corrected on 2 January, at your "Yes" of 04:31 UTC (`73c61bdc-c717`):** the line "Mended" above made one such step stop the whole batch, and it took "This is my choice." for a wish to hold, which it was not. Now only the rung that holds the step waits on its branch, with what lands only with it, and the rest lands. What shows after the merge holds nothing: you hear of it at once, and the next commit repairs it. Your words in their order: `sources.md` of the coordinator skill, change 227.
 
 ## B. In part, the weightiest first
 
