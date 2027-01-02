@@ -117,7 +117,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><a href="#arc-design-2">2. What the first arc on FACTS lacked</a></li>
 <li><a href="#arc-design-3">3. The requirements</a>: <span class="tagged">changed</span></li>
 <li><a href="#arc-design-4">4. The technical design</a>
-<ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-6">How an arc is written</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-8">Every level goes through its scripts</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-9">The annotations bring each model its context</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-10">Is every sentence grounded?</a>: <span class="tagged">new</span></li></ul></li>
+<ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-6">How an arc is written</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-8">Every level goes through its scripts</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-9">The annotations bring each model its context</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-10">Is every sentence grounded?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-11">What stands already</a>: <span class="tagged">changed</span></li></ul></li>
 <li><a href="#arc-design-5">5. How new talk becomes episodes and arcs by itself</a>: <span class="tagged">new</span>
 <ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">The writer gives something back</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">What stands open helps the marking</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">When does new talk still belong to the last episode?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-8">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-9">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-10">What it costs</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-6">6. The trial</a>: <span class="tagged">new</span>
@@ -236,7 +236,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><strong>The subjects come out of the workbench.</strong> Your words: &quot;These things should come up as arcs unprompted if that workbench lens works well&quot;.<span class="src" data-t=" [f6f9f11b-7d50]"></span></li>
 <li><strong>It is tested by using it,</strong> one arc at a time, and you see the result before there is another one.</li>
 <li><span class="add"><strong>Every level is written, checked and read through its scripts.</strong></span> <span class="add">A model supplies what is to be said.</span> <span class="add">A script puts it into the file, in one form, and refuses what is wrong.</span> <span class="add">So we keep control over the system, and no level depends on a model that types a file correctly.</span> <span class="add">What a user still has to do by hand becomes the next command.</span> <span class="add">The episodes have worked like this since 31 December, when you asked:</span> <span class="add">&quot;What writes the YAML?</span> <span class="add">Is there a script the workers call?&quot;<span class="src" data-t=" [7d78b92f-11a3, e6f8ac1b-2858]"></span></span></li>
-<li><span class="add"><strong>Every sentence rests on something one level down, and that is proved.</strong></span> <span class="add">A script checks that each pointer leads somewhere.</span> <span class="add">Then a small model checks that the sentence can be found in what the pointers lead to.</span> <span class="add">For that the script puts both side by side.<span class="src" data-t=" [95e15255-be35]"></span></span></li>
+<li><span class="add"><strong>Every sentence rests on something one level down, and that is proved.</strong></span> <span class="add">A script checks that each pointer leads somewhere.</span> <span class="add">Then a small model checks that the sentence can be found in what the pointers lead to.</span> <span class="add">For that the script puts both side by side.</span> <span class="add">Your words on the arc:</span> <span class="add">&quot;it's the high-level summary which must be rock solid.&quot;<span class="src" data-t=" [95e15255-be35, comment b1987b16-df4d]"></span></span></li>
 <li><span class="add"><strong>Scripts put the right context before each model,</strong> so that none has to search for it.</span> <span class="add">The annotations say what each passage does, what it goes back to, and what took its place later.</span> <span class="add">Every writer and every reader of the levels above gets material that is drawn by these marks.</span> Your words: <span class="add">&quot;we should mechanize as much as possible of getting the right context in front of a model doing the whatever work&quot;.<span class="src" data-t=" [7b42ae99-2863]"></span></span></li>
 </ol>
 </section>
@@ -458,9 +458,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 </section>
 <section class="part item" id="arc-design-4-11">
 <h3>What stands already</h3>
-<details class="text"><summary data-name="Not changed"></summary><div class="words">
-<p>The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.</p>
-</div></details>
+<p>The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. <span class="add">What they need is the new fields and the look sideways.</span> <span class="add">The three wrong sentences of the arc on FACTS are mended.</span> <span class="add">For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of &quot;Is every sentence grounded?&quot;.</span></p>
 </section>
 </section>
 <section class="part item fresh" id="arc-design-5">
@@ -597,12 +595,13 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><strong>The report from the arc alone.</strong> A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.</li>
 <li><strong>Both arcs together.</strong> <span>A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?</span></li>
 <li><span><strong>The calls of each writer are sorted.</strong></span> <span>What did it do by hand, and which command was missing?</span> <span>No file of an arc may have been changed without the command.</span></li>
+<li><span><strong>What is still wrong gets counted.</strong></span> <span>An Opus that had no part in the writing or in the check takes both arcs, sentence by sentence, to the talk itself, and not only to the pointers.</span> <span>What it finds has got past the check, as the three sentences did on 1 January.</span> <span>Each fault is mended, and the step that should have caught it too.</span> <span>No other arc is begun while this reader still finds a sentence that would mislead somebody.</span></li>
 <li><strong>Then the coordinator loads both,</strong> and you talk with it.</li>
 </ol>
 </section>
 <section class="part item fresh" id="arc-design-6-3">
 <h3>The cost of both</h3>
-<p><span>Some 2.3 million tokens, or a little over half a percent of your week:</span></p>
+<p><span>Some 2.5 million tokens, or a little over half a percent of your week:</span></p>
 <ul>
 <li><span>0.1 for the new names of the fields</span></li>
 <li><span>0.4 to build the steps of section 5</span></li>
@@ -611,6 +610,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><span>0.4 for the two arcs with their check</span></li>
 <li><span>0.35 for the commands, those for writing included</span></li>
 <li><span>0.35 for the tests of the two arcs</span></li>
+<li><span>0.2 for the count of what is still wrong in them</span></li>
 </ul>
 <p>After that come the arcs on the rest of the record.</p>
 </section>

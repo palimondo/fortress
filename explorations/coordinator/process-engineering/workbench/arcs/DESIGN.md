@@ -93,7 +93,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 9. **The subjects come out of the workbench.** Your words: "These things should come up as arcs unprompted if that workbench lens works well". [f6f9f11b-7d50]
 10. **It is tested by using it,** one arc at a time, and you see the result before there is another one.
 11. **Every level is written, checked and read through its scripts.** A model supplies what is to be said. A script puts it into the file, in one form, and refuses what is wrong. So we keep control over the system, and no level depends on a model that types a file correctly. What a user still has to do by hand becomes the next command. The episodes have worked like this since 31 December, when you asked: "What writes the YAML? Is there a script the workers call?" [7d78b92f-11a3, e6f8ac1b-2858]
-12. **Every sentence rests on something one level down, and that is proved.** A script checks that each pointer leads somewhere. Then a small model checks that the sentence can be found in what the pointers lead to. For that the script puts both side by side. [95e15255-be35]
+12. **Every sentence rests on something one level down, and that is proved.** A script checks that each pointer leads somewhere. Then a small model checks that the sentence can be found in what the pointers lead to. For that the script puts both side by side. Your words on the arc: "it's the high-level summary which must be rock solid." [95e15255-be35, comment b1987b16-df4d]
 13. **Scripts put the right context before each model,** so that none has to search for it. The annotations say what each passage does, what it goes back to, and what took its place later. Every writer and every reader of the levels above gets material that is drawn by these marks. Your words: "we should mechanize as much as possible of getting the right context in front of a model doing the whatever work". [7b42ae99-2863]
 
 ## 4. The technical design
@@ -325,7 +325,7 @@ This works because the process of section 5 gives a writer all its material in o
 
 ### What stands already
 
-The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields, the look sideways, and the three faults of their making mended.
+The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields and the look sideways. The three wrong sentences of the arc on FACTS are mended. For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of "Is every sentence grounded?".
 
 ## 5. How new talk becomes episodes and arcs by itself
 
@@ -475,11 +475,12 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 1. **The report from the arc alone.** A writer gets the new arc on FACTS and nothing else, and writes the report. It is held against the one that you have read. What is missing there, the arc still lacks.
 2. **Both arcs together.** A fresh session gets them and your question of 2 January: how did the record as a whole weigh on the coordinator, and how did its parts act on each other?
 3. **The calls of each writer are sorted.** What did it do by hand, and which command was missing? No file of an arc may have been changed without the command.
-4. **Then the coordinator loads both,** and you talk with it.
+4. **What is still wrong gets counted.** An Opus that had no part in the writing or in the check takes both arcs, sentence by sentence, to the talk itself, and not only to the pointers. What it finds has got past the check, as the three sentences did on 1 January. Each fault is mended, and the step that should have caught it too. No other arc is begun while this reader still finds a sentence that would mislead somebody.
+5. **Then the coordinator loads both,** and you talk with it.
 
 ### The cost of both
 
-Some 2.3 million tokens, or a little over half a percent of your week:
+Some 2.5 million tokens, or a little over half a percent of your week:
 
 - 0.1 for the new names of the fields
 - 0.4 to build the steps of section 5
@@ -488,6 +489,7 @@ Some 2.3 million tokens, or a little over half a percent of your week:
 - 0.4 for the two arcs with their check
 - 0.35 for the commands, those for writing included
 - 0.35 for the tests of the two arcs
+- 0.2 for the count of what is still wrong in them
 
 After that come the arcs on the rest of the record.
 
