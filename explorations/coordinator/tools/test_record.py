@@ -67,7 +67,10 @@ class RecordTest(unittest.TestCase):
         cls.template = tempfile.mkdtemp(prefix='test-record-')
         root = cls.template
         for name in COPIED:
-            write(os.path.join(root, COORD, name), git(TREE, 'show', '%s:%s/%s' % (cls.source, COORD, name)))
+            text = git(TREE, 'show', '%s:%s/%s' % (cls.source, COORD, name))
+            if name in ('FACTS.md', 'POSITIONS.md'):      # the old entries cite lines, which the tool refuses today
+                text = R.PLACE.sub(lambda m: m.group(1) or ':n', text)
+            write(os.path.join(root, COORD, name), text)
         write(os.path.join(root, REPORT_REL), REPORT)
         git(root, 'init', '-q')
         git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'add', '-A')
@@ -223,6 +226,26 @@ class RecordTest(unittest.TestCase):
             p = self.run_tool(*args, ok=False)
             self.assertEqual(p.returncode, 1, args)
         self.assertEqual(self.snapshot(), before)
+
+    def test_line_numbers(self):
+        for text, found in (('in `CodeGen.java:812` and `:90-95`', ['CodeGen.java:812', ':90-95']),
+                            ('`Specification/basic/traits.tex:9`', ['Specification/basic/traits.tex:9']),
+                            ('`a874948ac:Library/File.fss:12`, `:14`; `Papers/Variance/lang.tex:113-115`', []),
+                            ('The draft, `Specification-1.0-frozen/a/overview.tex`: it is (`:132-134`)', []),
+                            ('its message is "declared at F.fss:5:12", at `X.fss:77:8-19`', []),
+                            ('`CodeGen.java`, `evalArg`, since 12:30', [])):
+            self.assertEqual(R.line_numbers(text), found, text)
+        new = self.line_file('**A new fact.** It holds (`CodeGen.java:812`).')
+        before = self.snapshot()
+        p = self.run_tool('add', 'F', new, '--section', 'The ledger', '--note', 'n', ok=False)
+        self.assertIn('cites CodeGen.java:812 by line', p.stderr)
+        self.assertEqual(self.snapshot(), before)
+        self.run_tool('add', 'P', new, '--section', 'Numbers', '--note', 'n')      # FACTS alone
+        e = self.store().files['F'].entries[1]                                     # an old one stops no other write, and check names it
+        write(self.p.files['F'], R.read(self.p.files['F']).replace(e.line, e.line + ' See `CodeGen.java:812`.'))
+        self.run_tool('note', e.key, '--note', 'n')
+        self.run_tool('add', 'F', self.line_file('**Another.** It holds.'), '--section', 'The ledger', '--note', 'n')
+        self.assertIn('line-number: %s cites CodeGen.java:812 by line' % e.key, self.run_tool('check', ok=False).stdout)
 
     def test_set_and_provenance(self):
         st = self.store()

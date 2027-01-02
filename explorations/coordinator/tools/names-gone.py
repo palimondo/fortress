@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""names-gone.py OLD NEW [HAND-OVER ...]: the entries of FACTS that name something which stands in the tree at OLD and no longer at NEW.
+"""names-gone.py [--now] OLD NEW [HAND-OVER ...]: the entries of FACTS that name something which stands in the tree at OLD and no longer at NEW.
 
 For a batch or a probe that renames or removes code: a fact that names a method or a class tells nobody when that name is gone.
 OLD and NEW are commits or branches, and FACTS is read at OLD. Each line has the entry and the names that are gone.
+With --now, FACTS is read as it lies in the working tree: what is still to be put right while the record is being written.
 
 A HAND-OVER is the path, at NEW, of a file in which the change already says which facts it touches, such as a probe's record.md.
 The entries that stand in its sections with "fact" in their heading are marked "handed over", the others "NOT HANDED OVER", and
@@ -10,7 +11,7 @@ the last line counts both. Without one, each entry stands without a mark.
 
 A name is a word of mixed case with more than six letters, between backticks in the entry: BaseTask, cellAccess. So it does not
 see a method that keeps its name and does something else, a name of one case such as `choose`, or a name that still stands
-somewhere else in the tree. What it prints is a list to look at, and no fault by itself.
+somewhere else in the tree. It reads `ProjectFortress` and `Library`, and no heading of the specification. What it prints is a list to look at, and no fault by itself.
 
 Reads git alone, in the repository of the working directory, and changes nothing. Written for the final report on FACTS of
 1 January 2027 (process-engineering/workbench/arcs/facts/reports/final.md, "Second"). test_names_gone.py tries it."""
@@ -47,11 +48,12 @@ def words(commit):
     return found
 
 
-def gone(old, new):
-    """The entries of FACTS at `old` by number, each with the names that `new` lacks."""
+def gone(old, new, now=False):
+    """The entries of FACTS at `old`, or with `now` in the working tree, by number, each with the names that `new` lacks."""
     before, after = words(old), words(new)
     found = collections.defaultdict(set)
-    for line in git('show', '%s:%s' % (old, FACTS)).decode().split('\n'):
+    facts = open(git('rev-parse', '--show-toplevel').decode().strip() + '/' + FACTS, 'rb').read() if now else git('show', '%s:%s' % (old, FACTS))
+    for line in facts.decode().split('\n'):
         entry = re.match(r'- (F-\d+) ', line)
         for word in set(WORD.findall(' '.join(re.findall(r'`([^`]+)`', line)))) if entry else ():
             if len(word) > 6 and re.search(r'[a-z][A-Z]', word) and word in before and word not in after:
@@ -71,10 +73,12 @@ def handed(new, paths):
 
 
 def main(args):
+    now = args[:1] == ['--now']
+    args = args[now:]
     if len(args) < 2 or args[0].startswith('-'):
         sys.exit(__doc__)
     old, new, paths = args[0], args[1], args[2:]
-    entries, known = gone(old, new), handed(new, paths)
+    entries, known = gone(old, new, now), handed(new, paths)
     for n in sorted(entries, key=lambda x: int(x[2:])):
         print(n, *(['handed over' if n in known else 'NOT HANDED OVER'] if paths else []), ' '.join(sorted(entries[n])))
     print(len(entries), 'entries name something that is gone' + ('; %d of them stand in no hand-over' % sum(n not in known for n in entries) if paths else ''))

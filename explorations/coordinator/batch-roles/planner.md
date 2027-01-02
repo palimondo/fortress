@@ -18,7 +18,18 @@ Read this before you plan anything. It costs about 200K tokens. A search cannot 
 
 **The whole.** What makes a good batch and a good rung stands in `.claude/skills/coordinator/references/batch.md`, "Planning it". With the record read, you also see where a decision has settled a question already, and where a rung goes against something established.
 
-**Each rung's briefing.** It holds facts, decisions, rows of the gap ledger, sections of the specification and code of the library. The manual, `explorations/coordinator/climb-batch-workflow.md`, "Preparing a batch record", has the whole list. For the facts, go through the openings with the rung's task in mind. Pick those without which its worker would go wrong, for example by building on a form that does not run. Read each of them whole, since an opening leaves out the limits, and give by number those that still belong there.
+**Each rung's briefing.** A rung's worker was not trained on Fortress, and the habits of other languages mislead it. So its list names what it has to know, and nothing else:
+
+- the facts that its task needs. Go through the openings with the task in mind, and pick those without which its worker would go wrong, for example by building on a form that does not run. Read each of them whole, since an opening leaves out the limits, and give by number those that still belong there;
+- the decisions that it rests on;
+- its rows of the gap ledger, with the open ones of the files that it edits (`python3 explorations/coordinator/tools/ledger.py find --defects --cites FILE --all`);
+- the specification's sections, whole, by their headings;
+- the notes on the subject, by section;
+- the library code that is the precedent.
+
+What holds for every rung, such as how to test and commit, stays out: the roles' files and the skill have it. Each key goes through `facts-extract.sh --check` on the base, and matches exactly one place. Mark those that the skeptic reads too, the `checks`: the decisions and rows that the checks need, and the sections and the code that they compare against.
+
+Where a finished patch may have faults is the skeptic's to find. So the section, which the worker reads too, does not say where to look. In one batch it did, and the workers spent three quarters of their time on the skeptic's search.
 
 The batch record holds the whole list under the rung's section, where the curator can read it before his go: each key with one line on why it is there, and with "(check)" those that the skeptic reads too.
 
@@ -26,6 +37,22 @@ The briefing is there to help the worker. It need not show how much you have rea
 
 ## What you get, and what you give back
 
-Your brief names the target of the batch. It also names what was prepared for you: the review of the code that has to change, the probes' reports, and the post-batch review of the batch before.
+Your brief has what holds for this batch alone:
 
-You give back the batch record, `explorations/coordinator/CLIMB-BATCH-<N>.md`, with the fields of each rung. The manual says what they hold, in the section above and in "The manifest and the scatter". `explorations/coordinator/batch-roles/every-role.md`, "What you may decide", tells a question for the curator from one that the sources settle.
+- its target, and the curator's words that bear on it;
+- what was prepared for you: the review of the code that has to change, the probes' reports and finished patches with their branches, the post-batch review of the batch before, and a build that stands;
+- what stays out of it, and why.
+
+Work on a branch of your own, `wip/plan-<N>` from `origin/main`, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. The reproducers of a row that you split run against a build that stands already, which your brief names. Commit by named paths, and push the branch as you finish a part.
+
+First bring your choice, and end your turn with it: the rungs in a line each, why these and not others, and what you left out. The curator can still have a say then. When the coordinator sends you on, work out the record.
+
+You give back the batch record, `explorations/coordinator/CLIMB-BATCH-<N>.md`, with the fields of each rung. The manual, `explorations/coordinator/climb-batch-workflow.md`, says what they hold, in "Preparing a batch record" and in "The manifest and the scatter". `explorations/coordinator/batch-roles/every-role.md`, "What you may decide", tells a question for the curator from one that the sources settle.
+
+Your final message, at most 4,000 characters in plain words, has:
+
+- each rung in one line, with what a Fortress programmer or the next step gains by it;
+- which rungs can start now, and which wait for something;
+- what you left out, and why;
+- the estimate in tokens, from what the last runs wrote;
+- every decision that you took and that the curator might want to take.

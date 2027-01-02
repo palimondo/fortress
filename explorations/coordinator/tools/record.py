@@ -43,7 +43,14 @@ record file in one step. A write is refused only for what would break the
 store: a bad number, a pointer that does not resolve or whose words do not
 open its target's title, a line break in an entry, no provenance (neither
 `--from` nor `--note`; for a noted block, no `--note`), a correction that
-names no block or more than one, two blocks for one entry in one call.
+names no block or more than one, two blocks for one entry in one call. And
+for one thing that goes out of date by itself: a line number in an entry of
+FACTS that is new or whose text changes (`CodeGen.java:812`). Give the
+method's name, for code in no method the class, for the specification the
+section. A place in a text that no longer changes may keep its line: one at a
+commit (`a874948ac:Library/File.fss:12`), in `Specification-1.0-frozen/`,
+`Papers/` or `Documentation/`. So may a message that a program prints, with line and column
+(`F.fss:5:12`).
 Never for size. The tool does not commit: commit the record file and its
 history together.
 
@@ -110,7 +117,8 @@ that continues it; a number on two lines; a pointer R-N to no row of the gap
 ledger (where the checkout has one); a number with no `numbered` or
 `added` block, or one gone from its file whose last block is not `merged into`
 or `removed`; a noted block that holds an earlier line, or whose `correcting`
-names no earlier block of its entry, or more than one; a pointer to no live
+names no earlier block of its entry, or more than one; a line number in an
+entry of FACTS, as above; a pointer to no live
 entry, or quoted words that do not open the target's title; with --base, an
 entry at COMMIT that is neither its line now nor the earlier line of a block
 in its history (pointer words refreshed by the tool aside). It reports, without failing: the entries over 600 characters, the
@@ -158,6 +166,8 @@ HEADING = re.compile(r'(#{2,3}) +(.*\S)\s*$')
 BLOCK_HEAD = re.compile(r'### ([FP])-(\d+)\s*$')
 ELLIPSIS = re.compile(r'\s*(?:\.\.\.|…)\s*')
 CITED = re.compile(r'`([^`\s]+\.(?:md|tex))(?::[\d,:\s-]*)?`,? (?:section |§ )?"([^"]+)"')
+PLACE = re.compile(r'([\w$/.:-]*\.(?:java|scala|rats|fss|fsi|tex|tick|ast|xml|py|sh|js|test|md))(?:`?(:\d+(?:-\d+)?)(?![\d:]))?|(?<=`)(:\d+(?:-\d+)?)(?=`)')
+LASTING = re.compile(r'(?:^|/)(?:Specification-1\.0-frozen|Papers|Documentation)/|^[0-9a-f]{7,40}:|\.tick$')      # a text that changes no more
 STAMP = re.compile(r'\d{4}-\d\d-\d\d \d\d:\d\dZ$')
 TIME_GIVEN = re.compile(r'(?:(\d+)(?:st|nd|rd|th)\s+)?(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)Z?$')    # what --correcting takes
 CORRECTING = re.compile(r'correcting the (?:(\d+)(?:st|nd|rd|th) )?block of (\d{4}-\d\d-\d\d \d\d:\d\dZ)(?=: |$)')
@@ -210,6 +220,17 @@ def title_of(text):
 
 def _segments(words):
     return [norm(s).strip(' .,;:*') for s in ELLIPSIS.split(words.strip())]
+
+
+def line_numbers(line):
+    """The places that an entry cites by a line number which the next edit of the file makes false."""
+    found, lasting = [], False
+    for m in PLACE.finditer(line):
+        if m.group(1):
+            lasting = bool(LASTING.search(m.group(1)))      # `:44` alone goes on with the file before it
+        if not lasting and (m.group(2) or m.group(3)):
+            found.append((m.group(1) or '') + (m.group(2) or m.group(3)))
+    return found
 
 
 def words_open(words, title):
@@ -932,6 +953,9 @@ def execute(store, ops, call_prov, pc):
                     k, p.key, clip(p.words, 80), clip(st.title(p.key), 100)))
         if k in written and '\n' in line:
             errors.append('%s holds a line break' % k)
+        if k[0] == 'F' and line_numbers(line) and any(x in ('added', 'rewritten') for x in changed.get(k, ())):
+            errors.append('%s cites %s by line, which the next edit of the file makes false: name the method, the class or the section' % (
+                k, ', '.join(line_numbers(line))))
     for k in changed:
         try:
             # A noted block's correction is a field of its own after the kind; the other kinds join with commas.
@@ -1422,6 +1446,8 @@ def check(p, base=None):
         if not e.key:
             continue
         where = '%s:%d' % (FILES[e.kind] if e.kind in FILES else '?', e.lineno)
+        if e.kind == 'F' and line_numbers(e.line):
+            fails.append((where, 'line-number', '%s cites %s by line' % (e.key, ', '.join(line_numbers(e.line)))))
         if rows is not None:
             for s_, e_, n in citations.new_rows(e.line):
                 if n not in rows:

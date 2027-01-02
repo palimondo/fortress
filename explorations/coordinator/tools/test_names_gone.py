@@ -49,8 +49,11 @@ with tempfile.TemporaryDirectory() as tree:
     check('the entries whose names are gone, a class by its file too, in the order of their numbers', run(old, new), ['F-2 cellAccess', 'F-10 OldClass', '2 entries name something that is gone'])
     check('   and which of them the change has handed over, by its section on facts alone', run(old, new, 'probe/record.md'),
           ['F-2 handed over cellAccess', 'F-10 NOT HANDED OVER OldClass', '2 entries name something that is gone; 1 of them stand in no hand-over'])
+    put('explorations/coordinator/FACTS.md', '# Facts\n\n- F-2 **`emitCell` is one function.**\n- F-10 **`OldClass` names a file.**\n')
+    check('   and with --now only what the working tree still names', run('--now', old, new), ['F-10 OldClass', '1 entries name something that is gone'])
+    git('checkout', '-q', '--', 'explorations')
     check('nothing is gone between a commit and itself', run(old, old), ['0 entries name something that is gone'])
     check('a path that is not there is said, and not passed over', 'git show' in run(old, new, 'probe/none.md'), True)
-    check('without commits it prints what it is for', run().startswith('names-gone.py OLD NEW'), True)
+    check('without commits it prints what it is for', run().startswith('names-gone.py [--now] OLD NEW'), True)
 print('%d faults' % len(faults) if faults else 'All right.')
 sys.exit(bool(faults))

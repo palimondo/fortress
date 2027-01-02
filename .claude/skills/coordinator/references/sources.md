@@ -1149,3 +1149,11 @@ The curator, `5d99a077-0a69`, as the coordinator's task quotes it: "if you want 
 ## Comments on a page and the wall of text are two things, 2027-01-02
 
 - `SKILL.md`, "When he reads back", the last paragraph, and "Your session", the hook `reads-back.py`: the curator in chat, 2 January 2027, 03:58 UTC (`06be5757-da9b`): "Yes, comments on the pages aren't relevant for detecting wal[l] of text. They are a separate mechanism." In place of "the same thing in another place", of 25 December 2026, and of the half sentence that the coordinator has to notice him itself when he comments on a page. While he comments, the chat gets only ".", and what comes up waits: the curator in chat, 04:01 UTC, on the coordinator's message of 03:40 that had put a question and several reports there: "don't spa[m] the c[hat] here while we talk on the page. There's you create a wall of text. Wasn't that clear already from the old wording? Then a correction is/was needed." The text until then bound only the answer to a comment. So an open question goes to him in the thread; the cold read had wanted it in the chat.
+
+## Three briefs as files, and another question for a new fact, 2027-01-02
+
+Points 1 to 3 of `explorations/coordinator/process-engineering/next-steps-2026-12-31/step-4-again.md`. The curator, 2 January 2027, in chat: "And start 1 to 3." He had read each point in the words of that message. The wording here is the coordinator's.
+
+- `references/batch.md`, "What you tell the post-batch reviewer", in place of "What the post-batch review is asked": the list stands in `explorations/coordinator/batch-roles/after-the-batch.md`, with what was typed by hand for climb batches 45 and 46. One item is new there, which entry on record did not reach a worker, and who should have found it. It takes the place of "how many of the agents that had a briefing opened it". From the synthesis on FACTS (`process-engineering/workbench/arcs/facts/reports/final.md`, "Facts did not reach the workers").
+- `references/batch.md`, "Before the launch", steps 1 and 2: the planner's file and the file of the plan's reviewer (`batch-roles/plan-review.md`, from the brief of climb batch 45's review).
+- `references/record.md`, "The pass", step 1: the question for a new fact, as in `batch-roles/record.md`. It is the proposal of climb batch 46's post-batch review (section 8).

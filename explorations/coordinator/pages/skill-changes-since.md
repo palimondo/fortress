@@ -154,9 +154,11 @@ The items say how the skill reads now, and why. They don't say what came in and 
 @ batch | The landing | After the record landing; After it, see
 **Changed rule.** The coordinator looks only at what the script could not read. Before, it added lines by hand. When a phase closes, a worker also brings the story on the revival page up to date, as you had asked on 23 November.
 
-## The review after a batch also looks at open points, at gaps that were left, and at our remedies
+## The instructions for the planner and for both reviews are files
 @ batch | What the post-batch review is asked
-**New rule.** On 29 December you asked for "a special note in the review" if somebody rewrites a method and leaves a known gap in it. The review points in `PLAN.md` are your idea of 2 January: leave a text as it is, and look after enough work whether the feared fault came. The look at our remedies is the coordinator's.
+@ batch | What you tell the post-batch reviewer
+@ batch | Before the launch | Fable reviews the batch record
+**Changed rule.** Your word of 2 January: "And start 1 to 3." The coordinator typed these instructions anew for each batch, and nobody but the worker saw them. Now each worker gets a file that you can read, and the coordinator types only what holds for one batch. The list that is struck here stands in the file for the review after the batch, on the page of the workers' texts. The review also looks at the gaps that we knew of and left. On 29 December you asked for "a special note in the review" if somebody rewrites a method and leaves a known gap in it. The review points in `PLAN.md` are your idea of 2 January: leave a text as it is, and look after enough work whether the feared fault came. The look at our remedies is the coordinator's.
 
 ## A change of a skill is written on a branch and lands after a fresh reader
 @ skill-rewrite | The method | The writer writes
@@ -177,6 +179,10 @@ The items say how the skill reads now, and why. They don't say what came in and 
 @ workbench | The lenses
 @ workbench | The machinery
 **Changed rule.** A lens is a collection of finds from our talk, such as your objections. You asked on 31 December that the lenses be documented, so that the coordinator finds them. Each now stands in a list by the question that it answers, with its command.
+
+## A new fact goes in only if nothing else would tell a worker
+@ record | The pass | Ask of a draft first; Read the report
+**Changed rule.** Your word of 2 January: "And start 1 to 3." This place is for facts from probes and reviews, outside a batch. The same question stands in the workers' texts for the facts of a batch.
 
 # No rule changed
 
