@@ -266,6 +266,6 @@ Load a part before the work that it is for.
 - `references/consolidation.md`: a workflow is to rewrite, trace or sort entries or rows.
 - `references/skill-rewrite.md`: a skill, a role's file or another text that steers work is to change.
 - `references/pages.md`: a page is to be made or updated.
-- `references/analysis.md`: a question on how we work and what we did, a small one too. It has the commands for asking the conversation, the annotations and the other lenses, the episodes and the arcs. Also what something cost, and what you still owe him or he agreed to.
+- `references/analysis.md`: a question on how we work and what we did, a small one too. It has the commands for asking the conversation, the annotations and the other lenses, the episodes and the arcs. Also what something cost, and the open points: what you still owe him, by the marks and by the inventory check, and what he agreed to.
 - `references/workbench.md`: a lens is to be made or changed, a study is to read much of the past talk, or the project's memory is the subject. It also says which question each lens answers: `phases`, `way`, `mistakes`, `agreements`, `pleased`, `annotations`, `glosses`, `files`, `commits`, `runs`, `workers`, `batches`, `across`, `entries`, `screens`, and above them the episodes and the arcs.
 - `references/sources.md`: where each rule comes from, for the upkeep of this skill only.

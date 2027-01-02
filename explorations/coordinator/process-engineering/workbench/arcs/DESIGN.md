@@ -381,6 +381,14 @@ You asked whether the writer of an episode, who has the whole matter before it, 
 
 **What the writer is not asked:** whether a role is wrong. Most of its objections fell on words that our scheme means otherwise. A complaint is marked as a no there, for example.
 
+### What stands open helps the marking
+
+The model that marks new talk sees only the last points before it. So it can't tie a message of today to an order of three weeks ago. What stands open could help it, and that list exists: `marks.py --owed`, built on the annotations at your word of 24 December ("You know, the open points"). Each open matter in it is a point with an ID already, so nothing in the episodes has to be marked for this. [ed63b51f-05b0]
+
+Today the list is far too long, 2,248 matters with 9,796 entries. Most of them are done, and no tie says so. Of the ties that the trial above found missing, half say just that. So the two belong together: the writer's second question closes what is done, and what is left is short enough to be given to the model that marks, for the topics of the new talk. The Sonnet inventory stays beside it: it reads the last stretch whole and holds it against the files, which the marks can't do.
+
+To be tried: ties over long distances that are known, once with the open matters of the topic and once without.
+
 ### When does new talk still belong to the last episode?
 
 The draft before this one closed an episode after three days without news. That number was a guess of the coordinator's. You asked what the episodes that we have say about it. [ac726435-8f74, evidence/episode-ends.py]
