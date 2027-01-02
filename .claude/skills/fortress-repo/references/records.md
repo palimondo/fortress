@@ -113,7 +113,7 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 ## Writing to the record
 
-**FACTS holds what is true of Fortress and changes what a later worker does.** Whoever writes an entry asks what a later worker would get wrong without it.
+**FACTS holds what is true of Fortress and changes what a later worker does.** Whoever writes an entry asks what a later worker or planner would see if it were missing. If a test that fails, a message, or a comment at that place in the code would tell them, FACTS does not need it. It holds what nothing else would tell them in time.
 
 **Say how far a fact reaches while you know it.** Only you know what your runs covered: which path, which types, which build. Later the sentence is taken to hold everywhere. Your wording gets rewritten afterwards, but nobody can add the limits. The one that is missed most easily is that somebody had changed the build for a trial.
 
@@ -126,8 +126,8 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
   - what shows it: a test, a run, or the code alone; for a measurement, also the commit and the machine;
   - the section of your report that has the detail.
 
-  If you know what a later worker would get wrong without the fact, add a clause on it. If you know of nothing, hand the fact over all the same.
-- An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself.
+  Add in a clause what would tell a later worker the same if FACTS did not: the test that fails, the message, the comment, or nothing that you know of. Hand the fact over in each case.
+- An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself. In FACTS it names the method, the class or the section, since the next edit of a file makes a line number false. `record.py` refuses one.
 - If your brief lets you write FACTS, a wrong entry is rewritten in place. Otherwise the "For FACTS" item names the entry and says what is true, with the evidence.
 - POSITIONS holds each of the curator's decisions, in one place. A worker writes a decision there only if its brief gives the decision to it to record. `exploring.md` says what to do with evidence against one.
 - New files of the work go under `explorations/`. A file that only feeds a report, such as a table or a program, goes in an `evidence/` folder beside it, with no INDEX line. Another note or report directly in `explorations/` or `explorations/reviews/` has its line in INDEX: ``- `PATH`: `` and the text of its header comment, the `<!-- ... -->` with which it begins. The comment says what the note answers and what it found, in the words that a reader would search for. INDEX is read to learn whether a question has an answer already, and ten lines for the parts of one study would hide it.

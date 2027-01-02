@@ -71,8 +71,8 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 
 ## Before the launch
 
-1. The review of the code, the probes, then the planner, by `batch-roles/planner.md`.
-2. Fable reviews the batch record in place of the curator's reading. It says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`.
+1. The review of the code, the probes, then the planner, by `batch-roles/planner.md`. Your brief names that file and has what holds for this batch alone; the file says what that is ("What you get, and what you give back").
+2. Fable reviews the batch record in place of the curator's reading, by `batch-roles/plan-review.md`. Your message gives it the record, its branch and worktree, the target, and the curator's words that bear on it, whole and with their IDs. It says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"), and then edits the record. Read the diff. Its questions count as the batch record's own.
 3. The go.
 4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
 5. `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js', args: {base: '<full hash>', baseBuild: '/home/user/fortress-base<N>'}})`. `lanes` in `args` says how many agents work side by side, 4 if it is not given. Write the arguments, the run's ID and the ID of each armed check-in into the check-in file, `<scratchpad>/batch<N>/checkins.txt`, which the boot note names. `list_triggers` finds a lost one.
@@ -108,24 +108,16 @@ What the gate ran on is tested, and an open point names what is not.
 6. After the record landing, run `python3 explorations/coordinator/tools/revival-page/update.py --check --landing <N>`, which changes no file. Each line `NOT READ` names something that the revival page and the curator's widget on the phone lack, with the source and what the script expected there. If the script stops, it says why. Mend what is wrong: the source, or the script if a right source has only changed its form. A wrong manifest cannot be mended, since the script reads it at the landing commit. For it, add the rungs' rows to `rungs.csv` by hand, under that commit (`README.md` beside the script, "The state file"). Only a run writes the page and the widget's file. So after the mending, run the script with `--landing <N> --run-start base`, and take the two steps that it prints. If a phase has closed, have a worker bring the story on the revival page up to date (`references/pages.md`), since the landing updates only its state.
 7. Run the clarity workflow in the same way on the facts from beside the batches, which `unpassed.py --beside` picks.
 
-### What the post-batch review is asked
+### What you tell the post-batch reviewer
 
-The rungs were judged one by one, by agents in a hurry to land. One fresh reader looks at all of it together, and its list is what the next planner starts from. The review is `explorations/reviews/batch-<N>-review.md`. The record landing finds four of its sections by their headings: "The routing check", "For the curator", "The list for the next planning", and one whose heading has the word "false". As long as no file holds the reviewer's brief, ask for:
+`explorations/coordinator/batch-roles/after-the-batch.md` says what the review is for, what it looks at and what it gives back. The reviewer works by that file, so your message names it and adds only what the reviewer cannot know:
 
-- the landed changes against the decisions on record and the library's own way;
-- of each open point that you gave it, what speaks against it, or that nothing does;
-- what the agents missed, by kind, and what was measured twice;
-- under a heading of its own, the open rows whose fault lies in a method that the batch changed, each with who kept it and why, or, if nobody looked, who should have brought it: the plan, the briefing or the worker;
-- each place in which a rung decides something that the compiler already decides elsewhere: how a value is represented or boxed, a mangled name, a dispatch arm, a rewrite by the class loader, the code for a `builtinPrimitive` binding. It is work for the next batch;
-- the faults that the merged-diff review found and the repair left;
-- the cause of each new or higher row of the checker count: the edit of a rung;
-- for the section "For the curator": each line of the team's tests that a rung rewrote, before and after, since it may hide that the language now behaves otherwise; and each file outside a rung's section that a repair touched;
-- as the routing check: whether every open row, question and step of the batch has a home;
-- the sentences of the skills that the landing made false;
-- what both checks of microGPT show, compiled and under walk;
-- how many of the agents that had a briefing opened it;
-- whether the remedies to our own process worked. The reviewer looks at each test whose time has come, and says what it shows. It names those that stay open, for the next review. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists the new ones, and the last review names the open ones. It also answers each point of `PLAN.md`, "Review points", whose time has come;
-- the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. `spend.py` counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. `python3 explorations/coordinator/tools/batch-measures.py FOLDER...`, over this batch's runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.
+- the batch's number, the commit that it started from, and its landing commit;
+- the open points that you give it ("The landing", above);
+- the folder of the run's transcripts, and the times for the three spans of the cost: the last commit of the batch before, the end of its record landing, this launch, and the run's last commit;
+- what is particular about this batch, such as a measurement that nobody can explain.
+
+What every review has to ask goes into the file, and not into your message.
 
 ### What the record landing leaves to you
 
