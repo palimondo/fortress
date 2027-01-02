@@ -34,6 +34,7 @@ a.src { text-decoration: none; }
 a.src::after { color: var(--accent); }
 h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-bottom: .2rem; }
 section.item section.item h3 { font-size: 1.02rem; }
+pre.file { font-family: var(--mono); font-size: .74rem; line-height: 1.5; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere; margin: .4rem 0 1rem; padding: .7rem .8rem; border: 1px solid var(--rule, currentColor); border-radius: 6px; }
 .refs ol { margin: 0 0 .5rem; padding-left: 1.8rem; }
 '''
 MARKS = '''.add { background: var(--add-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -75,12 +76,17 @@ def text(s, rep):
     s = re.sub(r'(\s*)\[([^\]]+)\]', lambda m: source(m, rep), s)
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', re.sub(r'`([^`]+)`', code, s))
 def blocks(lines, rep, ids=False):                                        # paragraphs and lists; ids: the numbered sources get a place to lead to
-    out, para, kind = [], [], None
+    out, para, kind, pre = [], [], None, None
     def close():
         nonlocal kind
         if para: out.append('<p>%s</p>' % marked(' '.join(para), rep)); para.clear()
         if kind: out.append('</%s>' % kind); kind = None
     for l in lines:
+        if l.startswith('```'):                                           # what stands between two such lines is shown as it is, such as a file
+            if pre is None: close(); pre = []
+            else: out.append('<pre class="file">%s</pre>' % html.escape('\n'.join(pre), quote=False)); pre = None
+            continue
+        if pre is not None: pre.append(l); continue
         b, n = re.match(r'- (.*)', l), re.match(r'(\d+)\. (.*)', l)
         if b or n:
             want = 'ul' if b else 'ol'

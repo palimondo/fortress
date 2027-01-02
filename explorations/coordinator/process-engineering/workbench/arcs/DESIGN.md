@@ -28,8 +28,8 @@ Then the loop closes. Somebody uses an arc to decide something or to do a piece 
 
 Question: why does the coordinator read only the first sentence of most facts?
 
-1. **The arc** on FACTS has a step for that, `arc:facts#first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
-2. **The episode** `12-05-what-a-boot-reads` is named under that step. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.
+1. **The arc** on FACTS has a section for that, `arc:facts#first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
+2. **The episode** `12-05-what-a-boot-reads` is named under that section. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.
 3. **The annotated points** are named under that part of the episode. The point `2cd376aa-cc0d.1` is marked as "takes back", and leads to the promise that it takes back, `cca6f58c-3f8d.3`. It answers your point `af85e8c2-94c8.1`.
 4. **The message** `af85e8c2-94c8` has your words: "I vaguely recall you arguing against this for the facts subset grounding the positions, before."
 5. **The transcript** has the same message under the same ID. After it stands each file that the coordinator looked at before it answered.
@@ -64,7 +64,7 @@ You asked whether the report was shaped by prompts afterwards, or whether the wa
 
 The arc and the report are two things. The arc is the material that a model works from. The report is one text made from it for you. So the two can be held against each other, and the difference shows what the arc lacked.
 
-**From the arc came nearly everything:** the order of the story and all of its sections. Of the arc's thirteen steps twelve are in the story, and the last one is in the advice. So its form with named steps and fields was sound.
+**From the arc came nearly everything:** the order of the story and all of its sections. Of the arc's thirteen sections twelve are in the story, and the last one is in the advice. So its form with named sections and fields was sound.
 
 **The writer had to fetch these:**
 
@@ -85,7 +85,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 1. **Each level is made from the levels below it.** An arc is made from episodes and lenses. Its writer goes down to the conversation where an episode is silent.
 2. **An arc keeps what is essential for its subject.** What went wrong, what was meant, what was tried, what came of it, why it worked or didn't, and what you said about it. Your words: "So that you have the full picture instead of partial understanding of the topic." [5130786c-2abe]
 3. **Everything has an ID that never changes,** and each part names the IDs that it was made from. The IDs follow one scheme, and the same thing has the same name on every level. So one gets from any level to any other by a command.
-4. **A subject is seen together with the others.** Where one part of the record pushes on another, both arcs say so and name each other's step.
+4. **A subject is seen together with the others.** Where one part of the record pushes on another, both arcs say so and name each other's section.
 5. **The form has a fixed frame and room for more.** A script needs some fields to work. A writer needs to add a field where the matter asks for one, as in the episodes.
 6. **An arc grows with the episodes, and by itself.** New points become an episode, and the episode goes to its arcs. The writer then only looks "which sections were affected" and adds the change there. What stands there stays. [b25043ec-c179]
 7. **It serves any use.** The coordinator before a decision, a planner, a worker with a design question, a report for you, the improvements to the skills: each takes from the same arcs what it needs. No use shapes the form.
@@ -137,16 +137,17 @@ These rules hold for all of them:
 On 2 January the coordinator looked through the fields of all lenses, the episodes and the arcs. The same thing has different names on different levels, and some names mean two things. These are the names for all levels:
 
 - **`id`** stands in a lens, and is the message that the line is about. That is so already. An episode, an arc and a section have their ID as the name of the file or of the section, so it is not written a second time.
-- **`title`** is the one line that says what something is about. Today it is called `episode` in an episode, `arc` in an arc and `what` in a step. At the end of an arc `what` is not the title but the text.
-- **`when`** is the time, as today.
-- **A source has the name of the level to which it leads:** `points`, `episodes`, `arcs`, `commits`, `workers`, `docs`. Today the points stand in a field `from`. In the lens of the phases `from` is the point with which a phase begins. The field `arcs` is new. It names the steps of other arcs on which this step pushed, or which pushed on it.
+- **`title`** is the one line that says what something is about. Today it is called `episode` in an episode, `arc` in an arc and `what` in a section of an arc. Below `known`, at the end of an arc, `what` is not the title but the text.
+- **What the transcript has keeps the transcript's name.** You asked for that on 24 December: no "same information under different fields". The conversation and the lenses follow it: `timestamp` is the time of a message on every level, and `model`, `effort` and `usage` are called so too. [4205b4fa-469c, comment b7ff2f6d-ae3a]
+- **`start` and `end`** say over which days an episode, an arc or a section goes. That is no `timestamp`, which is one moment of one record, and the transcript has no field for a span of time. But the lens on the workers has one, and calls it `start` and `end`. Today the episodes and the arcs say it in one field `when`, as "2026-12-05 to 2026-12-07".
+- **A source has the name of the level to which it leads:** `points`, `episodes`, `arcs`, `commits`, `workers`, `docs`. Today the points stand in a field `from`. In the lens of the phases `from` is the point with which a phase begins. The field `arcs` is new. It names the sections of other arcs on which this one pushed, or which pushed on it.
 - **`replaces`** names what something takes the place of. The annotations already use the word so, for a point that replaces an earlier one.
-- **`made`, `by` and `on`** say when something was made, by which model and brief, and from which state of the levels below. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.
+- **`made`, `model`, `effort`, `by` and `on`** say when something was made, by which model at which effort, by which brief or program, and from which state of the levels below. Today `by` holds the model and the brief together, in words. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.
 - **`chain`** is for the points in the conversation that belong to one matter. The annotations call that `episode` today, so the word stands for two different levels.
 
 In a list of IDs a space stands between two of them, because the comma joins the numbers of one whole. Today some fields use one and some the other.
 
-What a lens found keeps its own names, such as `act` and `to` in the annotations. So do the fields of the story, below. There the things differ, and one name for all would say less.
+What a lens found keeps its own names, such as `act` and `to` in the annotations. There the things differ, and one name for all would say less.
 
 **The change comes before the trial,** so that the new arcs are written in the new form. A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before. The commands that read them change in the same step, and so does the program that marks new conversation.
 
@@ -154,44 +155,135 @@ What a lens found keeps its own names, such as `act` and `to` in the annotations
 
 **The frame is fixed.** A script needs it.
 
-- For the arc: `title`, `when`, `made`, `by`, `on`, the steps, and what we know now.
-- For a step: its ID, `title`, `when`, whether it held, and its sources: `episodes`, `points`, `arcs`, and commits or reports where there are some.
+- **For an episode and for an arc:** `title`, `start`, `end`, `made`, `model`, `effort`, `by`, `on`, and the sources.
+- **For an arc:** also its sections, and what we know now.
+- **For a section of an arc:** its name, which is its ID, `title`, `start`, `end`, `held`, which says whether it lasted, and its sources: `episodes`, `points`, `arcs`, and commits or reports where there are some.
 
-**The story of a step stands in fields that the writer chooses.** Most steps have `trouble`, `done`, `came` and `why`. From the comparison above come `meant`, what somebody wanted to reach, and `curator`, what you said about it later. Where a step needs more, the writer adds a field, such as `method`, `measured`, `example` or `refused`. The episodes work like this: all 221 tell the matter, the course, the outcome and what stood open. Some eighty other fields stand only where a matter needed them.
+**An arc is divided by topic, as the first ones were.** An episode tells one matter of a few days, so it needs no sections. An arc goes through months, so it has two parts. Each section in them has a name that says what it is about.
 
-**An arc is divided by topic, as the first ones were.** It has two kinds of sections, and each section has a name that says what it is about, and an ID:
+- **The sections,** in order of time, such as `arc:facts#a-few-hundred-bytes-each` or `arc:facts#searching-in-place-of-reading`. One section can join several episodes. In the files and in the drafts before this one they were called steps.
+- **What we know now,** at the end, such as `arc:facts#a-clean-up-does-not-last`. It stands under `known`. Such an entry says what works or doesn't, and names the sections that show it, across all months. The first arc on FACTS has fifteen of them.
 
-- **The steps,** in order of time, such as `arc:facts#a-few-hundred-bytes-each` or `arc:facts#searching-in-place-of-reading`. A step can join several episodes.
-- **What we know now,** at the end, such as `arc:facts#a-clean-up-does-not-last`. Such a section says what works or doesn't, and names the steps that show it, across all months. The first arc on FACTS has fifteen of them.
+What we know now says only what the sections show. What you have seen yourself counts as seen.
 
-What we know now says only what the steps show. What you have seen yourself counts as seen.
+**The story has the same four fields on both levels:** `matter`, what it was about and what was wrong, `course`, what was done, `outcome`, what came of it, and `open`, what was left. All 221 episodes have them. In the first arcs the same things were called `trouble`, `done` and `came`.
 
-### One step as it would stand there
+**Beside them a writer adds the fields that a matter needs.** In an episode that is `method` or `measured`, for example. In an arc it is mostly `meant`, what somebody wanted to reach, `why`, the reason that it lasted or didn't, and `curator`, what you said about it later.
 
-Written by hand from its two episodes, as an example:
+**Each source stands under the field that rests on it,** on both levels. The episodes have that already for their points. In the first arcs the sources stood below a whole section, so no script could say which sentence rests on which source.
 
-- **ID:** `arc:facts#first-sentences-as-an-index`
-- **title:** The first sentences of FACTS as an index
-- **when:** 30 November to 7 December
-- **trouble:** FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.
-- **meant:** The coordinator sees of every fact what it is about, and reads it whole before it acts on it.
-- **done:** Each fact was brought to one subject, with a first sentence that serves as an index.
-- **why:** In 19 of 30 long facts the rest changes what a reader would do. So the first sentence can only show that a fact matters now.
-- **came:** It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.
-- **refused:** To read only the first sentences of the facts under your decisions. You had that taken back.
-- **held:** yes
-- **arcs:** `arc:boot#the-part-before-the-record`, since the boot stayed at 260K all the same.
-- **episodes:** `11-30-facts-by-openings` `12-05-what-a-boot-reads`
-- **points:** `15c192df-793c.2` `af85e8c2-94c8.1`
+### An episode and an arc side by side
+
+Both are shortened, and written by hand as they would stand in the new form.
+
+The episode, `episodes/2026/12-05-what-a-boot-reads.yaml`:
+
+```
+title: >-
+  The boot reads FACTS by its first
+  sentences, after a wrong cut was
+  taken back
+start: 2026-12-05
+end: 2026-12-07
+matter: >-
+  The curator asked whether FACTS was
+  not being loaded by its openings.
+  That was the last step of a plan, and
+  nobody had taken it.
+course: >-
+  The coordinator cut the facts under
+  the decisions, the one part that was
+  to be read whole. Two hours later it
+  took that back.
+outcome: >-
+  Each boot reads the openings of all
+  facts, and the cited facts whole. The
+  boot did not get smaller.
+open: >-
+  Nothing takes a line off the held
+  list when its point is done.
+method: >-
+  One worker judged each of the 71
+  points on the held list, with
+  evidence for each.
+points:
+  matter: d6c8d9a7-1b08.2,3,4
+  course: cca6f58c-3f8d.1,2,3,4
+  outcome: cd3e4161-dd19.1,2
+  open: ebf95d65-f6bd.5
+  method: ae163f4e-930e.7,8
+commits:
+  course: 5e335f6f88 fff9c360b8
+```
+
+The arc, `arcs/facts.yaml`, with one of its sections and one entry of what we know now:
+
+```
+title: >-
+  FACTS, what we have found out about
+  Fortress, and how it reaches whoever
+  needs it
+start: 2026-08-24
+end: 2026-12-31
+sections:
+  first-sentences-as-an-index:
+    title: >-
+      The first sentences of FACTS as
+      an index
+    start: 2026-11-30
+    end: 2026-12-07
+    matter: >-
+      FACTS took some 170K tokens when
+      it was read whole. To shorten it
+      had failed the week before.
+    meant: >-
+      The coordinator sees of every
+      fact what it is about, and reads
+      it whole before it acts on it.
+    course: >-
+      Each fact was brought to one
+      subject, with a first sentence
+      that tells it. Nobody told the
+      boot to read these sentences,
+      until the curator asked.
+    outcome: >-
+      Each boot reads them. The boot
+      did not get smaller.
+    held: yes
+    episodes:
+      matter: 11-30-facts-by-openings
+      course: 11-30-facts-by-openings
+      outcome: 12-05-what-a-boot-reads
+    points:
+      meant: 15c192df-793c.2
+      course: af85e8c2-94c8.1
+    arcs:
+      outcome: arc:boot#before-the-record
+known:
+  a-clean-up-does-not-last:
+    title: >-
+      A clean-up of FACTS does not last
+    state: does not work
+    text: >-
+      After each cut the file came back
+      to about its old size, because
+      new facts kept coming in.
+    sections: the-great-cut-of-october
+```
+
+So they differ only where the levels differ:
+
+- **Only an arc has** `sections` and `known`, and in a section `held`, `episodes` and `arcs`.
+- **Only an episode has** what leads to the days themselves: the workers, the phases of the conversation, and its kind of matter.
 
 ### How an arc is written
 
 1. **The subject.** The annotations have topics, and a list joins those that belong together. A reader who knew nothing of our lists has also sorted the episodes under 54 subjects. The subjects come from these two.
 2. **A script gathers** the episodes of the subject by the topics of their points, the ties between them, and the lenses that fit: how the file grew, what we had agreed, the mistakes. It also lists what else was changed in the record in the same weeks.
-3. **A writer reads the episodes whole,** in order of time. For each one it asks what changed the course of its subject. It puts episodes together where they belong to one step, and goes down to the messages for what somebody meant and for what you said later.
-4. **The writer looks sideways.** At each step: what else in the record pushed here, and what did this step push on? This question was forbidden in the first iteration.
+3. **A writer reads the episodes whole,** in order of time. For each one it asks what changed the course of its subject. It puts episodes together where they belong to one section, and goes down to the messages for what somebody meant and for what you said later.
+4. **The writer looks sideways.** At each section: what else in the record pushed here, and what did this change push on? This question was forbidden in the first iteration.
 5. **The writer hands over each section,** and `arc.py put` writes it into the file and checks the frame and every ID. Nobody types in the file itself.
-6. **A second reader holds the steps against the episodes:** what is wrong, and what is essential and missing.
+6. **A second reader holds the sections against the episodes:** what is wrong, and what is essential and missing.
 
 The brief for the writer exists, `write.md`. It gets steps 3 and 4 and the two new fields. The section on style stands in it since 1 January, but the three arcs were written before that.
 
@@ -199,18 +291,18 @@ The brief for the writer exists, `write.md`. It gets steps 3 and 4 and the two n
 
 These exist since 1 January, and work:
 
-- `arc.py facts` prints an arc. `arc.py facts first-sentences-as-an-index` prints a step, and below it its episodes and points, a sentence for each.
-- `arc.py --of ID` goes up: to which arcs and steps does this message, episode, commit or file belong?
+- `arc.py facts` prints an arc. `arc.py facts first-sentences-as-an-index` prints a section, and below it its episodes and points, a sentence for each.
+- `arc.py --of ID` goes up: to which arcs and sections does this message, episode, commit or file belong?
 - `arc.py --steps 'came back'` asks across all arcs.
 - `arc.py --stale` shows what was said on the subject since the arc was written.
 
 These are added:
 
 - **A print with the names of the fields,** so that one hears what is what.
-- **Several arcs together,** in one order of time: `arc.py facts boot`. A step that another one names in `arcs` is printed beside it.
+- **Several arcs together,** in one order of time: `arc.py facts boot`. A section that another one names in `arcs` is printed beside it.
 - **A choice of fields.** With the story alone the arc on FACTS has some 9,500 characters in place of 17,000. Twelve arcs of that size would take some 40K tokens together, and most subjects are smaller than FACTS. The rest stays one call away. So the size is settled when one prints, and the writer need not leave out what matters.
 - **An arc as it stood on a day,** for tests.
-- **The context for a question:** from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.
+- **The context for a question:** from a message or a few words to the fitting arcs, their sections, their episodes and your own words on it.
 
 ### Every level goes through its scripts
 
@@ -232,7 +324,7 @@ These are added:
 
 **And for reading:**
 
-- **A step with everything under it:** `arc.py facts#a-few-hundred-bytes-each --whole` prints the step, its episodes whole, and each message with its annotations and the talk around it.
+- **A section with everything under it:** `arc.py facts#a-few-hundred-bytes-each --whole` prints the section, its episodes whole, and each message with its annotations and the talk around it.
 - **Several messages at once.** Today `workbench.py` takes one ID, so each list of messages needed a loop.
 - **Long output in parts.** A command says how much is left and how to go on, so nothing falls off at the end without a word.
 - **The size of a file on given days,** a line for each.
@@ -292,7 +384,7 @@ You asked whether our workflows had a step that checks an account against its so
 
 - **The annotations.** A script checks each answer of a model: the words that it marks have to stand in the message, and each pointer has to lead to a point. No second model looks at the marks each day. But for the ties between points that lie far apart there was just the step that you describe. A script put the words of both points side by side, and a model judged each of the 6,906 ties. Five in a hundred were wrong. [reading-blocks/ACROSS.md]
 - **The episodes.** In the first workflow, of 31 December, a second worker, Opus, went to each point that a field names and asked whether it carries the field. Then nearly all episodes were written anew. In that run the second worker held the account against the days, and nobody asked for it point by point any more.
-- **The arcs.** A checker took the sentences at the end one by one, those on what we know now. The steps were held against the history as a whole, and not sentence by sentence.
+- **The arcs.** A checker took the sentences at the end one by one, those on what we know now. The sections before them were held against the history as a whole, and not sentence by sentence.
 
 So we never had it as a mechanical step. Each checker had to open the sources by itself.
 
@@ -318,7 +410,7 @@ This works because the process of section 5 gives a writer all its material in o
 **What the form needs for that:**
 
 - **Each field names all its sources,** also the commits, the reports and what a worker was told. An episode names those once for the whole file today. So no script can say which sentence rests on a commit, and many quotations come from a brief.
-- **A sentence that draws a conclusion says so.** In an arc the writer may see what no episode says, such as that each cut failed for the same reason. Such a sentence names the steps from which it follows, and the question is whether it follows from them.
+- **A sentence that draws a conclusion says so.** In an arc the writer may see what no episode says, such as that each cut failed for the same reason. Such a sentence names the sections from which it follows, and the question is whether it follows from them.
 
 **What it costs.** A field in the middle has nine sentences on six pointers. An episode in the middle has some 6,000 characters of text. With the narrow context that is some 27,000, or 8,000 tokens. That is little beside the writing. All 221 episodes together would be some two million tokens for a small model.
 
@@ -326,7 +418,7 @@ This works because the process of section 5 gives a writer all its material in o
 
 ### What stands already
 
-The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their steps and sources can be kept. What they need is the new fields and the look sideways. The three wrong sentences of the arc on FACTS are mended by hand, and the trial has the process do it again. For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of "Is every sentence grounded?".
+The transcript, the conversation, the lenses and the episodes stand, with their IDs. So do the commands above and three arcs in the first form. Their sections and sources can be kept. What they need is the new fields and the look sideways. The three wrong sentences of the arc on FACTS are mended by hand, and the trial has the process do it again. For the two other arcs nobody has gone back to the sources since they were checked on 1 January, so nothing is built on them before they have passed the check of "Is every sentence grounded?".
 
 ## 5. How new talk becomes episodes and arcs by itself
 
@@ -359,10 +451,10 @@ And there is a leak, found on 2 January. **When a clone takes your comments on a
 4. **A strong model writes the episode,** from this material and with no tools. If the talk goes on from an episode, the writer also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
 5. **The account is checked twice.** First sentence by sentence against its pointers, as section 4 says under "Is every sentence grounded?". Then a second model holds the whole account against the same material, and says what is missing and what is told wrongly. The writer mends it once.
 6. **The writer gets one more question,** in the same session: which ties between the points of this episode are missing? What it names goes back into the annotations. That stands below, under "The writer gives something back".
-7. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. What was added is checked against its pointers too. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
+7. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new section, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. What was added is checked against its pointers too. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
 8. **All of it is committed and pushed,** with the annotations.
 
-An episode is written again only when something joins it, and then its step in an arc is written again too. Otherwise neither is touched. A new episode adds something below.
+An episode is written again only when something joins it, and then its section in an arc is written again too. Otherwise neither is touched. A new episode adds something below.
 
 ### The writer gives something back
 
