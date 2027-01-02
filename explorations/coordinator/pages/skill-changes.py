@@ -10,7 +10,7 @@
 # What stands on it, and where a worker writes:
 # 1. The changes up to 24 December 2026, each with what the rewriting of 25 December made of it. Source:
 #    ../process-engineering/workbench/arcs/rewritten-texts/evidence/approved-changes.md. When one of its sections A or B is mended, its bullet stays where it
-#    stands and gets a line below it:   - **Mended:** `batch.md`, "The landing": "today's sentence" (commit)
+#    stands and gets a line below it:   - **Mended:** `batch.md`, "The landing": "today's sentence" (commit)     or, with its reason:   - **Left as it is, DAY:** ...
 # 2. The changes since then that the curator has not read: skill-changes-2027.html, items 250 and on. Each new change gets its item there, by hand, in the form of
 #    those that stand there, with the next number, which the script prints.
 # 3. What changed from 25 to 31 December and came onto no page: taken from git between FROM and TO, section by section, with the reasons in WHY.
@@ -49,11 +49,13 @@ def changes():
 
 def block(c):
     cls, label = STATES[c['part']]; mended = [m for m in c['more'] if m.startswith('**Mended:**')]
-    if mended: cls, label = 'stands', 'Back, and it stands'
+    left = [m for m in c['more'] if m.startswith('**Left as it is')]
+    if mended: cls, label = 'stands', 'Mended on 2 January, and it stands'
+    elif left: label = 'Stands in part, and is left so'
     first = [m for m in c['more'] if m.startswith(('**Done differently:**', '**What is done differently:**'))]
-    rest = [m for m in c['more'] if m not in first and m not in mended]
+    rest = [m for m in c['more'] if m not in first and m not in mended and m not in left]
     text = c['text'] or next((m for m in rest if m.startswith('Today, ')), ''); rest = [m for m in rest if m != text]
-    shown = [text] + first
+    shown = [text] + first + left
     body = [m[len('**Mended:**'):].strip() for m in mended]
     if mended: rest, shown = shown + rest, []
     r = ['<aside class="fate %s">' % cls, '<p class="state">Today: %s.</p>' % (label[0].lower() + label[1:])] + ['<p>%s</p>' % inline(p) for p in body + shown if p]
@@ -160,16 +162,18 @@ def page():
     li = lambda a, t: '<li><a href="#%s">%s</a></li>' % (a, t); ul = lambda ns: '<ul>%s</ul>' % ''.join(li('l%d' % n, '%d &middot; %s' % (n, body[n][0])) for n in ns)
     nxt = max(list(names) + [int(x) for x in re.findall(r'id="p?l?(\d+)"', drafts)]) + 1
     css = old[old.index('<link rel="preconnect"'):old.index('<div class="page">')]; words = old[old.index('<section id="words"'):]; words = words[:words.index('</section>') + 10]; js = old[old.rindex('<script>'):].split('</script>')[0] + '</script>\n'
-    counts = '%d of them stand today. %d %s in part, %d %s gone, and %d %s replaced at your word.' % (len(stand) + len(mended), sum(cs[n]['part'] == 'B' for n in open_), 'stands' if sum(cs[n]['part'] == 'B' for n in open_) == 1 else 'stand',
-              sum(cs[n]['part'] == 'A' for n in open_), 'is' if sum(cs[n]['part'] == 'A' for n in open_) == 1 else 'are', len(repl), 'was' if len(repl) == 1 else 'were')
-    if mended: counts += ' %d of those that stand had lost something and %s mended since.' % (len(mended), 'was' if len(mended) == 1 else 'were')
+    left = [n for n in open_ if any(m.startswith('**Left as it is') for m in cs[n]['more'])]; wait = len(open_) - len(left)
+    counts = '%d stood after it, and %d %s replaced at your word. %d had lost something or were gone.' % (len(stand), len(repl), 'was' if len(repl) == 1 else 'were', len(first))
+    if mended: counts += ' %d of these %s mended on 2 January and stand again.' % (len(mended), 'was' if len(mended) == 1 else 'were')
+    if left: counts += ' %d %s left as %s, each with the reason, and you can take any of them back.' % (len(left), 'is' if len(left) == 1 else 'are', 'it is' if len(left) == 1 else 'they are')
+    if wait: counts += ' %d %s still to be mended.' % (wait, 'is' if wait == 1 else 'are')
     out = ['<title>Skill drafts</title>\n<meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. It begins with what a rewriting of the skill made of the earlier changes. It looks like a change log or a tracked-changes review, with a glossary at the end.">\n<meta name="claude:viewport-fit-sides" content="cover">\n', css, CSS,
         '<div class="page">\n<header class="masthead">\n<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; begun on 2 January 2027</p>\n<h1>Changes of the coordinator skill, since the rewrite</h1>\n',
         '<p class="standfirst">For your reviews from 2 January 2027 on. Each new change of the skill comes onto this page. The changes as they read before the rewrite of 25 December stand on <a href="%s">the frozen page</a>, with your comments.</p>\n' % OLD_URL,
         '<div class="note"><p><strong>What the rewrite made of the %d changes on the frozen page.</strong> %s On this page, &ldquo;he&rdquo; is you.</p></div>\n' % (len(cs), counts),
         '</header>\n<nav class="parts" aria-label="Sections">\n<h2>Sections</h2>\n<ul>', li('lost', 'What the rewrite lost or bent: %d' % len(first)), li('new', 'New in January: %d' % len(names)), li('december', '25 to 31 December, never on a page: %d places' % len(did)), li('drafts', 'Waiting for your yes'), li('stand', 'The %d that stand or were replaced' % (len(repl) + len(stand))), li('words', 'Words used on this page'), '</ul>\n',
         '<h3>Lost or bent</h3>\n', ul(first), '<h3>January</h3>\n<ul>', ''.join(li('l%d' % n, '%d &middot; %s' % (n, t)) for n, t in names.items()), '</ul>\n<h3>25 to 31 December</h3>\n<ul>', ''.join(li(a, '%s &middot; %s' % (f.split('/')[-1], t)) for a, f, t, _, _ in did), '</ul>\n</nav>\n',
-        '<section id="lost" class="part">\n<h2>What the rewrite lost or bent</h2>\n<p>The weightiest come first. Each says what is missing, what is done differently because of it, and whether it is mended. 227 went on 28 December and 149 on the 31st, all the others with the rewrite.</p>\n', ''.join(item(n) for n in first), '</section>\n',
+        '<section id="lost" class="part">\n<h2>What the rewrite lost or bent</h2>\n<p>The weightiest come first. Each says what stands today, and what was lost. 227 went on 28 December and 149 on the 31st, all the others with the rewrite.</p>\n', ''.join(item(n) for n in first), '</section>\n',
         '<section id="new" class="part">\n<h2>New in January</h2>\n', new, '</section>\n',
         '<section id="december" class="part">\n<h2>25 to 31 December, never on a page</h2>\n<p>What changed after the rewrite landed, by the place in the skill where it stands. Struck through is the text of the rewrite, underlined is the text of 31 December. Below each place stands why.</p>\n',
         ''.join(CARD % (a, f, t, '<div class="change solo"><div><span class="side legend"></span>\n%s\n</div></div>\n<div class="note">%s</div>' % (x, w)) for a, f, t, x, w in did), '</section>\n',
