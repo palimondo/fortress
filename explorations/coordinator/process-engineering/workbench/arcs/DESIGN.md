@@ -84,7 +84,7 @@ It threw the fields out. The reason was the page of 1 January that you called a 
 
 1. **Each level is made from the levels below it.** An arc is made from episodes and lenses. Its writer goes down to the conversation where an episode is silent.
 2. **An arc keeps what is essential for its subject.** What went wrong, what was meant, what was tried, what came of it, why it worked or didn't, and what you said about it. Your words: "So that you have the full picture instead of partial understanding of the topic." [5130786c-2abe]
-3. **Everything has an ID that never changes,** and each part names the IDs that it was made from. So one gets from any level to any other by a command.
+3. **Everything has an ID that never changes,** and each part names the IDs that it was made from. The IDs follow one scheme, and the same thing has the same name on every level. So one gets from any level to any other by a command.
 4. **A subject is seen together with the others.** Where one part of the record pushes on another, both arcs say so and name each other's step.
 5. **The form has a fixed frame and room for more.** A script needs some fields to work. A writer needs to add a field where the matter asks for one, as in the episodes.
 6. **An arc grows with the episodes.** A new episode adds to it. What stands there stays.
@@ -101,28 +101,53 @@ All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.ya
 
 ### The IDs
 
-One sees from an ID to which level it belongs. The ID of a part is the ID of the whole with a dot and the part.
+One scheme holds on every level: **the whole, a dot, the part.** Several parts of one whole stand behind one dot, with commas: `af85e8c2-94c8.1,3`. So the shared beginning is written once. You settled this form for the points with the coordinator on 31 December. From now on it holds everywhere. [b7c51832-f83e, 04abba06-0b9a]
 
-- **A message** is eight and four digits: `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.
-- **A point in a message** has its number behind it: `af85e8c2-94c8.1`.
+- **A message** is eight and four digits: `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens. A point in it is `af85e8c2-94c8.1`.
 - **An episode** begins with its date: `12-05-what-a-boot-reads`. A field of it is `12-05-what-a-boot-reads.course`.
-- **An arc** begins with the word arc: `arc:facts`. A step of it is `arc:facts.first-sentences-as-an-index`. Until now the name of a step stood alone, and then it looks like a topic or an episode.
-- **Things beside the conversation** keep the IDs that they have: a fact `F-87`, a decision `P-48`, a gap `R-307`, a commit, a worker.
+- **An arc** is `arc:facts`. A section of it is `arc:facts.searching-in-place-of-reading`.
+- **A batch** is `batch:31`, and a rung of it `batch:31.K`. Today the lens on the batches writes `31/K`.
+- **A phase of the conversation** is `phase:79`. Today this number is only the place in a list. If one phase is added, all later numbers move, and the episodes point to the wrong phase. So each phase gets its number written down.
+- **The rest** keeps the ID that it has: a fact `F-87`, a decision `P-48`, a gap `R-307`, a commit, a worker.
 
-Five rules hold for them:
+So one sees the level from the form. Digits mean a message, and a date means an episode. A name that could be anything has the word for its kind in front of it, with a colon.
 
-- **An ID never changes, and is never used again.** The title of an episode or a step can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
-- **If two episodes are joined or one is split,** the new file names the old IDs in a field `was`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
+You wrote `arc:facts#searching-in-place-of-reading`. That is understood at once, and the commands read it too. It is written with the dot, because all 63,800 points and every source in the episodes have the dot already.
+
+These rules hold for all of them:
+
+- **An ID never changes, and is never used again.** The title of an episode or a section can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
+- **If two episodes are joined or one is split,** the new file names the old IDs in the field `replaces`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
+- **New episodes have the year in front,** such as `27-01-12-` and a name. Without it an episode of this January looks like one of the next. The 221 old ones keep their IDs.
+- **From an ID one knows the file.** `arc:facts` is the file `arcs/facts.yaml`. Inside its own file a section is named without the arc, as the annotations name a point by its number alone.
 - **A part points only downwards,** or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.
-- **No level is skipped.** A text made from an arc names the step, and where its writer went further down, also the episode and the message. The report on FACTS names steps and messages and no episode, so there you could not see the level between them. Such a source would read: `arc:facts.a-cut-without-a-yes`, `11-24-facts-grew-back`, `41d5414f-5012.2`.
+- **No level is skipped.** A text made from an arc names the section, and where its writer went further down, also the episode and the message. The report on FACTS names sections and messages and no episode, so there you could not see the level between them. Such a source would read: `arc:facts.a-cut-without-a-yes`, `11-24-facts-grew-back`, `41d5414f-5012.2`.
 - **A script refuses a file** with an ID that leads nowhere, and a source that skips a level.
+
+### One name for one thing
+
+On 2 January the coordinator looked through the fields of all lenses, the episodes and the arcs. The same thing has different names on different levels, and some names mean two things. These are the names for all levels:
+
+- **`id`** stands in a lens, and is the message that the line is about. That is so already. An episode, an arc and a section have their ID as the name of the file or of the section, so it is not written a second time.
+- **`title`** is the one line that says what something is about. Today it is called `episode` in an episode, `arc` in an arc and `what` in a step. At the end of an arc `what` is not the title but the text.
+- **`when`** is the time, as today.
+- **A source has the name of the level to which it leads:** `points`, `episodes`, `arcs`, `commits`, `workers`, `docs`. Today the points stand in a field `from`. In the lens of the phases `from` is the point with which a phase begins. The field `arcs` is new. It names the steps of other arcs on which this step pushed, or which pushed on it.
+- **`replaces`** names what something takes the place of. The annotations already use the word so, for a point that replaces an earlier one.
+- **`made`, `by` and `on`** say when something was made, by which model and brief, and from which state of the levels below. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.
+- **`chain`** is for the points in the conversation that belong to one matter. The annotations call that `episode` today, so the word stands for two different levels.
+
+In a list of IDs a space stands between two of them, because the comma joins the parts of one whole. Today some fields use one and some the other.
+
+What a lens found keeps its own names, such as `act` and `to` in the annotations. So do the fields of the story, below. There the things differ, and one name for all would say less.
+
+**The change comes before the trial,** so that the new arcs are written in the new form. A script renames the fields in the episodes, the three arcs, the phases and the annotations, and then compares: every text must be the same as before. The commands that read them change in the same step, and so does the program that marks new conversation.
 
 ### The fields
 
 **The frame is fixed.** A script needs it.
 
-- For the arc: its subject, its time, up to where the conversation was read, the steps, and what we know now.
-- For a step: its ID, when, a title, whether it held, the episodes and points under it, and `with`, the steps of other arcs that it pushed on or was pushed by.
+- For the arc: `title`, `when`, `made`, `by`, `on`, the steps, and what we know now.
+- For a step: its ID, `title`, `when`, whether it held, and its sources: `episodes`, `points`, `arcs`, and commits or reports where there are some.
 
 **The story of a step stands in fields that the writer chooses.** Most steps have `trouble`, `done`, `came` and `why`. From the comparison above come `meant`, what somebody wanted to reach, and `curator`, what you said about it later. Where a step needs more, the writer adds a field, such as `method`, `measured`, `example` or `refused`. The episodes work like this: all 221 tell the matter, the course, the outcome and what stood open. Some eighty other fields stand only where a matter needed them.
 
@@ -138,6 +163,7 @@ What we know now says only what the steps show. What you have seen yourself coun
 Written by hand from its two episodes, as an example:
 
 - **ID:** `arc:facts.first-sentences-as-an-index`
+- **title:** The first sentences of FACTS as an index
 - **when:** 30 November to 7 December
 - **trouble:** FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.
 - **meant:** The coordinator sees of every fact what it is about, and reads it whole before it acts on it.
@@ -146,9 +172,9 @@ Written by hand from its two episodes, as an example:
 - **came:** It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.
 - **refused:** To read only the first sentences of the facts under your decisions. You had that taken back.
 - **held:** yes
-- **with:** `arc:boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
-- **episodes:** `11-30-facts-by-openings`, `12-05-what-a-boot-reads`
-- **from:** `15c192df-793c.2`, `af85e8c2-94c8.1`
+- **arcs:** `arc:boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
+- **episodes:** `11-30-facts-by-openings` `12-05-what-a-boot-reads`
+- **points:** `15c192df-793c.2` `af85e8c2-94c8.1`
 
 ### How an arc is written
 
@@ -180,7 +206,7 @@ These exist since 1 January, and work:
 These are added:
 
 - **A print with the names of the fields,** so that one hears what is what.
-- **Several arcs together,** in one order of time: `arc.py facts boot`. A step that stands in `with` is printed beside its partner.
+- **Several arcs together,** in one order of time: `arc.py facts boot`. A step that another one names in `arcs` is printed beside it.
 - **A choice of fields.** With the story alone the arc on FACTS has some 9,500 characters in place of 17,000. Twelve arcs of that size would take some 40K tokens together, and most subjects are smaller than FACTS. The rest stays one call away. So the size is settled when one prints, and the writer need not leave out what matters.
 - **An arc as it stood on a day,** for tests.
 - **The context for a question:** from a message or a few words to the fitting arcs, their steps, their episodes and your own words on it.
@@ -198,7 +224,7 @@ The transcript, the conversation, the lenses and the episodes stand, with their 
 3. **An episode that was held back** is added at the end. Does it find its place by the script?
 4. **Then the coordinator loads both,** and you talk with it.
 
-I estimate one million tokens, a quarter of a percent of your week: 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.
+I estimate 1.1 million tokens, a little over a quarter of a percent of your week: 0.1 for the new names of the fields, 0.4 for the two arcs with their check, 0.25 for the commands, and 0.35 for the tests.
 
 After that come the arcs on the rest of the record.
 
@@ -206,4 +232,4 @@ After that come the arcs on the rest of the record.
 
 - **New episodes.** None has been written since 31 December, so nothing flows up into the arcs yet. By the way of that day it would take over one percent of your week, each week. The trial can do without them, and the workbench can't.
 - **Arcs on Fortress itself,** such as numerals or dispatch. The form fits them. But most days of plain work on Fortress have no episodes, and an arc can't be made from what is not there.
-- **The names of the episodes.** They stay as they are from now on. For the 119 that went, the lists of 1 January say what became of each, and a script can fill in `was`.
+- **The names of the episodes.** They stay as they are from now on. For the 119 that went, the lists of 1 January say what became of each, and a script can fill in `replaces`.
