@@ -29,9 +29,9 @@ This is for a question on how we work and what we did. What was found out about 
 - `explorations/coordinator/process-engineering/workbench/STUDIES.md`, "By what one asks": what the studies found, and the timeline of our attempts to work better.
 - `explorations/coordinator/INDEX.md`, by several words for the same thing. A report's line there seldom names each of its findings.
 
-**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single question it asks itself: on a message, to the marks, or on the way of one sentence, report, file or commit.
+**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single question it asks itself.
 
-**Begin at the level of the question, and go down.** The commands below stand by level. Each answer gives the numbers or the IDs that the next level takes, and at the bottom stand the messages. Go by the message: the readers who marked the talk were right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.
+**Begin at the level of the question, and go down.** An arc leads to its episodes, a phase to its chains, and both to the messages: each answer gives the names, numbers or IDs that the next command takes. Go by the message: the marks, the episodes and the arcs are right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.
 
 **phase**
 : Stretch of the talk with one aim or one trouble, in the words of `map.py`. PLAN's phases are another thing.
@@ -40,10 +40,10 @@ This is for a question on how we work and what we did. What was found out about 
 : Account of one subject through all the months: what was tried, what held and why. Each step has a name, such as `first-sentences-as-an-index` in the arc `facts`, and names its episodes.
 
 **episode**
-: Account of one trouble or piece of work of some days: what set it off, how it went, and what came of it. Its ID is its name, which begins with the day on which it starts: `12-05-what-a-boot-reads`.
+: Account of one trouble or piece of work of some days: what set it off, how it went, and what came of it. Its name begins with the day on which it starts: `12-05-what-a-boot-reads`.
 
 **chain**
-: Messages that belong to one thing, up to a compaction at most. `map.py` still prints it as "episode", and lists the chains of a phase with the flag `--episodes`.
+: Messages that belong to one thing, up to a compaction at most. `map.py` prints it as "episode", and lists the chains of a phase with the flag `--episodes`.
 
 **point**
 : Piece of a message that does one thing, such as an ask or a promise. It has the message's ID with a number: `c2622ea3-8415.2`.
@@ -65,17 +65,18 @@ Set these in each Bash call. `W` runs by itself, the others run with `python3`. 
 
 One subject through all the months, an arc:
 
-    python3 $A                                the arcs, a line each, and what has come on each subject since it was made
+    python3 $A                                the arcs, a line each, and what has come on each subject since its arc was made
     python3 $A facts                          an arc whole
     python3 $A facts NAME                     one step, and below it its episodes and messages, a sentence each
-    python3 $A --steps 'came back'            what was tried and came back, across all arcs; without the words, all that was tried
+    python3 $A --steps 'came back'            across all arcs, the steps with one outcome: 'held', 'came back', 'in part' or 'nobody looked'
     python3 $A --of ID                        up from a message, an episode, a commit or a file to the arcs and steps that name it
 
 One trouble or piece of work of some days, an episode:
 
-    python3 $E --on 'WORDS' [PATH]            the episodes of a subject, in the order of the days; with PATH also those that name a commit which changed that file
+    python3 $E --on 'WORDS' [PATH]            the episodes of a subject, in the order of the days; with PATH, also by the commits on that file
     python3 $E --text NAME                    an episode whole
     python3 $E --sources NAME                 the points, commits, workers and reports under it
+    grep -l ID ${E%episode.py}episodes/*      up from a message or a commit to the episodes that rest on it
 
 A period, or how a way of working came about:
 
@@ -153,7 +154,7 @@ Last, the words of the messages between the two of you, for a sentence that you 
     $W --who curator ...                      only his, with a time, a span or --grep
 
 - A tie that `--became` shows between two weeks is right in six of ten cases and half right in most others, so read both messages.
-- The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The other lenses, the episodes and the arcs end at their readers' last run. `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates of the lenses. If `map.py`, `episode.py` or `arc.py` shows nothing for the last days, that means nothing.
+- The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The other lenses, the episodes and the arcs end at their readers' last run. `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates of the lenses. If `map.py`, `episode.py` or `arc.py` shows nothing for the last days, their readers have not come that far.
 - The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again.
 - `explorations/coordinator/tools/journal-text.py [--journal PATH] --out FILE FIELD LABEL...` copies a field of an agent's result out of a workflow run's journal.
 

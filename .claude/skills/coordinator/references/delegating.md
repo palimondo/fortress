@@ -49,7 +49,7 @@ The ground must be in: what the project is, how large it is, what has been measu
 
 ## The facts
 
-Paths start at the root of the repository, and `references/` is a folder of this skill or of the one that is named. A script or folder without a path lies in `explorations/coordinator/tools/`. `workbench.py` is `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. Give a worker this whole path if it looks into past talk or costs.
+Paths start at the root of the repository, and `references/` is a folder of this skill or of the one that is named. A script or folder without a path lies in `explorations/coordinator/tools/`. `workbench.py` is `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`.
 
 ### Which tier runs what
 
@@ -94,7 +94,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 ### What a worker has
 
-- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path. A worker that is to read the conversation, its lenses, the episodes or the arcs gets `.claude/skills/coordinator/references/analysis.md`, "Finding out what happened", as a whole section. It takes single commands in a brief for all that there are, and does the rest by hand.
+- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path. A worker that is to read the conversation, its lenses, the episodes or the arcs gets `.claude/skills/coordinator/references/analysis.md`, "Finding out what happened". Put no single commands into the brief: the worker thinks that there are no others, and searches by hand.
 - It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.
 - A probe puts its report, patch and programs into the `probes/` folder that its brief names.
 - The Write tool refuses a worker a `.md` file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. `fortress-repo` tells it the way around. A worker without that skill needs another file name.
