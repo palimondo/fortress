@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tells the coordinating session, when a message of the curator's arrives, which older text of its own that message answers, and
-when he has begun to read back, the wall of text spiral. A UserPromptSubmit hook. SWITCHED OFF: no line of .claude/settings.json
-runs it. It changes how the two of them talk, so it goes on at his yes. How: "To switch it on", below.
+when he has begun to read back, the wall of text spiral. A UserPromptSubmit hook, a line of .claude/settings.json, on since
+2 January 2027 at his word, "Turn on the hook." (03:53 UTC, a comment on the page old against new, thread 627a66af-055b).
 
 His words: "Add also a distance measure of how far back (in terms of user turns [...]) am I quoting from. This should indicate to
 you whether you should activate the holding pattern to help me recover from wall of text spiral" (23 December 2026,
@@ -25,7 +25,7 @@ How often it would have spoken: reading_back.py --hook PATH, in .claude/skills/c
 readers' links between his words and the text that they answer. From 11 December to 1 January the sign 27 times, 26 of them in a
 stretch of reading back, and in 25 of the 37 stretches.
 Test: test_reads_back.py, beside this file.
-To switch it on: a second command in UserPromptSubmit of .claude/settings.json, in the form of clone-at-arrival.py's:
+To switch it off: take out its command in UserPromptSubmit of .claude/settings.json, in the form of clone-at-arrival.py's:
   timeout -k 1 5 /home/user/fortress/.claude/hooks/reads-back.py 2>/dev/null || true"""
 import datetime, importlib.util, json, os, re, sys
 
