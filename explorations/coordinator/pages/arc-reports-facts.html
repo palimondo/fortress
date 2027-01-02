@@ -111,12 +111,13 @@ section.item section.item h3 { font-size: 1.02rem; }
 <li><a class="p" href="#workbench">From the talk</a>
 <ul>
 <li><a href="#workbench-1">How the file came about</a></li>
-<li><a href="#workbench-2">Why the file grew</a></li>
-<li><a href="#workbench-3">What we tried</a></li>
-<li><a href="#workbench-4">How a fact reaches the one who needs it</a></li>
-<li><a href="#workbench-5">How orders got lost</a></li>
-<li><a href="#workbench-6">What we should do</a></li>
-<li><a href="#workbench-7">Three questions for you</a></li>
+<li><a href="#workbench-2">What the coordinator carries with it</a></li>
+<li><a href="#workbench-3">Why the file grew</a></li>
+<li><a href="#workbench-4">What we tried</a></li>
+<li><a href="#workbench-5">How a fact reaches a worker</a></li>
+<li><a href="#workbench-6">How orders got lost</a></li>
+<li><a href="#workbench-7">What we should do</a></li>
+<li><a href="#workbench-8">Three questions for you</a></li>
 </ul></li>
 <li><a class="p" href="#control">From our reports</a>
 <ul>
@@ -142,18 +143,39 @@ section.item section.item h3 { font-size: 1.02rem; }
 
 <section class="part" id="workbench">
 <h2><span class="num">1 of 3. From the talk, written without our reports</span>FACTS: how we keep what we have found out about Fortress</h2>
-<p>Written from the talk between you and the coordinator. Square brackets name the sources: parts of <code>arc.yaml</code>, and messages. All dates are of 2026.</p>
+<p>Written from the talk between you and the coordinator. Square brackets name the sources: parts of <code>arc.yaml</code>, and messages. Dates without a year are of 2026.</p>
 <section class="part item" id="workbench-1">
 <h3>How the file came about</h3>
 <p>You asked for a report after each exploration, so that nobody searches for the same thing twice. Soon there were so many that nobody knew what we knew, and some were wrong. On 24 August the coordinator wrote that a Fortress program cannot declare its own Σ, and later workers were told this as a verified fact. You did not believe it. A worker who had not heard the claim made such a program run in 19 minutes.<span class="src" data-t=" [began]"></span></p>
-<p>On 15 September you objected that the coordinator repeated what you had both discussed before. So it made FACTS, the file of what we know about Fortress.<span class="src" data-t=" [a-file-read-at-each-start, 7ca6ac37-3ed6]"></span></p>
+<p>On 15 September you objected that the coordinator repeated what you had both discussed before. So it made FACTS, the file of what we know about Fortress, and POSITIONS, the file of your decisions.<span class="src" data-t=" [a-file-read-at-each-start, 7ca6ac37-3ed6]"></span></p>
+<p>Two readers need these files. The coordinator needs them to talk and decide with you. The workers need them for their work. The coordinator got more and more of them, and the workers got too little. This report tells both, and begins with the coordinator.</p>
 </section>
 <section class="part item" id="workbench-2">
+<h3>What the coordinator carries with it</h3>
+<p>A compaction takes away what the coordinator knows. So from the first day it was to read FACTS and your decisions whole at each start, and soon INDEX too, the list of our reports. You wanted it so. On 27 September you wrote that the start gave the coordinator &quot;full context&quot;, and that you &quot;did not have to act as projects memory and Claude reminder&quot;. You were ready to pay 125,000 tokens for that at each start. An hour later a start took 245,000, and you wrote that 250,000 is too much, since the model gets worse when its context is too large.<span class="src" data-t=" [a-file-read-at-each-start, 3f5f3a3a-865d, be47e002-1d40]"></span></p>
+<p>But all the files grew, and the coordinator read all of them. These are the sizes of its context after a start, measured in the transcripts. In September about 75,000 tokens were there before it read anything.<span class="src" data-t=" [boots.py]"></span></p>
+<ul>
+<li><strong>19 September: 132,000 tokens.</strong> FACTS took 32,000 of them.</li>
+<li><strong>29 September: 301,000.</strong> FACTS took 134,000, INDEX 43,000 and your decisions 37,000. Four minutes later your screen showed 323,000, and you asked how that could be.<span class="src" data-t=" [82e915af-ba38]"></span></li>
+<li><strong>13 October: 343,000 before the large clean-up and 234,000 after it.</strong> Now INDEX was the largest, with 74,000.</li>
+<li><strong>16 November: 559,000.</strong> That is more than half of what the coordinator can hold. FACTS took 140,000, INDEX 135,000, your decisions 41,000, and the plan, the boot note and the held list together 60,000.</li>
+</ul>
+<p>This sum was the reason for most of the clean-ups below. You gave a second reason on 27 September: the workers read FACTS too, and pay for it.<span class="src" data-t=" [c9c874ee-488b]"></span></p>
+<p>A clean-up made one file shorter, and the start grew back with all the others. So we also let the coordinator read less.</p>
+<ul>
+<li><strong>From 20 October you ordered a light start when you wanted room for the talk.</strong> It left out FACTS, your decisions and INDEX, and took mostly between 130,000 and 220,000 tokens. The coordinator was to search the files instead, but often did not. In 398 messages you had to correct it 19 times on things that a look would have shown. When it had read FACTS and your decisions, you had to correct it only 2 times in 202.<span class="src" data-t=" [searching-in-place-of-reading, 1920fbf4-8b46, 76055bf8-6942]"></span></li>
+<li><strong>In the middle of November your decisions came back into each start,</strong> whole, with the facts on which they rest. INDEX has only been searched since then, but for one start on 24 November. A start took 250,000 to 300,000.<span class="src" data-t=" [searching-in-place-of-reading]"></span></li>
+<li><strong>On 30 November you decided that the coordinator works from the first sentence of each fact.</strong> Since 5 December it has read all of them at each start. Your decisions stayed whole, with the facts under them, and both grew. By Christmas a start took 340,000 to 390,000 tokens, 80,000 of them for FACTS and 59,000 for your decisions.<span class="src" data-t=" [first-sentences-as-an-index, bc4dfa5c-8516]"></span></li>
+<li><strong>On 29 December you ordered only the first sentences of the facts, and the titles of your decisions.</strong> The start of 2 January 2027 took 186,000 tokens: 25,000 for the facts, 7,000 for the titles, and 16,000 for the plan, the boot note and the held list.<span class="src" data-t=" [short-start-with-titles, a9765526-469f, c9041940-18ba]"></span></li>
+</ul>
+<p>Most of this last start was there before the coordinator read anything: 127,000 of the 186,000. That part holds the instructions of the app, the summary of our talk, and our skills, which the app puts back by itself. In September it was 75,000.<span class="src" data-t=" [boots.py]"></span></p>
+</section>
+<section class="part item" id="workbench-3">
 <h3>Why the file grew</h3>
 <p>In a batch several workers change Fortress at the same time and cannot all write into one file. So since 17 September the coordinator told each worker to hand in the fact that the change &quot;earns&quot;. You later read this word as a condition. The workers had read it as a duty: in 288 pieces of work, none had handed in nothing. So when a repair made whole arrays print, FACTS got a fact about it, though anybody would expect that.<span class="src" data-t=" [a-fact-for-each-change, c60274bf-42c7]"></span></p>
 <p>Facts also hardly ever left the file. When a gap in Fortress was closed, nobody asked whether its fact was still needed. On 24 November the coordinator named its instruction as a cause, but did not change it. A month later the file had more than doubled, to 955,000 characters.<span class="src" data-t=" [a-fact-for-each-change, asked-whether-anybody-needs-it]"></span></p>
 </section>
-<section class="part item" id="workbench-3">
+<section class="part item" id="workbench-4">
 <h3>What we tried</h3>
 <p>In September workers four times moved outdated text into a history file. Within days the batches had filled the file again with new facts, and these were not outdated.<span class="src" data-t=" [clean-ups-by-what-is-old]"></span></p>
 <p>From 2 October the instruction asked the workers for a few hundred bytes for each fact. A piece of work then added some 1,500 characters to the file, where it had added 5,000 before. Six days later the batch's instructions were written anew. The new text still asked for &quot;a few lines&quot;, but the number was gone, and the facts became longer again. You heard of this loss on 24 November. The number was not put back. You wrote that day that a long fact is no problem in itself, and that only all facts together can be too long. Later you wrote that a limit must be soft.<span class="src" data-t=" [a-few-hundred-bytes-each, 20669c34-1651, 41d5414f-5012, 5713c0ea-260e]"></span></p>
@@ -162,31 +184,31 @@ section.item section.item h3 { font-size: 1.02rem; }
 <p>On that day the coordinator had the file shortened again. It showed you a sample of the new texts, but it put five of the twelve parts into the file before you had judged the sample. You refused them, and the old text was restored. Too much meaning was lost. Some facts had been cut because the workers' skill says the same, but the skill is written from the facts.<span class="src" data-t=" [a-cut-without-a-yes, 2eb68b05-8293, 41d5414f-5012]"></span></p>
 <p>On 25 December your questions led back to the instruction of September, and it was changed. A worker who found out nothing now writes &quot;none&quot;. Another worker enters the facts. This worker asks whether somebody would go wrong without the fact, and asks again when the gap is closed. In batch 46 six old facts left the file, and only one of 15 new ones was refused. But the workers of that batch had begun with the old instruction. The next batch will be the first to start with the new one.<span class="src" data-t=" [asked-whether-anybody-needs-it]"></span></p>
 </section>
-<section class="part item" id="workbench-4">
-<h3>How a fact reaches the one who needs it</h3>
+<section class="part item" id="workbench-5">
+<h3>How a fact reaches a worker</h3>
 <p>In September workers took wrong decisions, although our files held the right answer. You proposed a briefing. The planner, who prepares a batch, lists for each worker the facts, decisions and gaps to read.<span class="src" data-t=" [facts-by-name-in-the-briefing]"></span></p>
 <p>When the batch's instructions were written anew on 8 October, the planner was no longer told to list facts. Only facts about our test tools were meant to go. A worker had got 7 to 13 facts, and now got 0 to 4. You learned this on 25 December, and that night the instruction was mended.<span class="src" data-t=" [facts-by-name-in-the-briefing, 8debdaa8-109a, 075240c7-4ad9]"></span></p>
-<p>From 20 October the coordinator often started without reading FACTS. It was to search the file instead, but often did not. In 398 messages you had to correct it 19 times on things that a look would have shown. When it had read FACTS and your decisions, you had to correct it only 2 times in 202. Since December it reads the first sentence of every fact at each start.<span class="src" data-t=" [searching-in-place-of-reading, first-sentences-as-an-index]"></span></p>
 </section>
-<section class="part item" id="workbench-5">
+<section class="part item" id="workbench-6">
 <h3>How orders got lost</h3>
 <p>Since October we have the clarity workflow. It compares each sentence of a fact with its source and corrects it. On 5 November the coordinator's skill was written anew, without the sentence that says when to run this workflow. The coordinator forgot the workflow until 25 December, when you sent it to search. Then the workflow found misleading sentences in 11 of 16 facts.<span class="src" data-t=" [entries-that-read-alone, sources-read-again]"></span></p>
 <p>The limit for a fact's length and the facts in the briefing were lost in the same way. Whoever wrote the instruction anew did not compare it with your orders.<span class="src" data-t=" [a-rewriting-held-against-the-orders]"></span></p>
 </section>
-<section class="part item" id="workbench-6">
+<section class="part item" id="workbench-7">
 <h3>What we should do</h3>
 <ul>
 <li>Before a new instruction replaces an old one, a second reader compares it with your orders.<span class="src" data-t=" [a-rewriting-held-against-the-orders]"></span></li>
+<li>Before we shorten one file, we look at what each part of a start costs. A program shows it now for every start since September.<span class="src" data-t=" [the-files-weigh-together]"></span></li>
 <li>What the coordinator has to read is a fixed step of its start. It seldom follows a rule to look something up.<span class="src" data-t=" [a-step-and-not-a-rule]"></span></li>
 <li>Each fact keeps its number, and only one script writes the file, so every reference still leads to its fact.<span class="src" data-t=" [numbers-instead-of-copies]"></span></li>
 <li>A claim that comes only from reading the code is first tested by a small program.<span class="src" data-t=" [a-run-before-it-counts]"></span></li>
 <li>We do not clean the whole file again while so many new facts come in.<span class="src" data-t=" [a-clean-up-does-not-last]"></span></li>
 </ul>
 </section>
-<section class="part item" id="workbench-7">
+<section class="part item" id="workbench-8">
 <h3>Three questions for you</h3>
 <ol>
-<li><strong>How shall the coordinator start after a compaction?</strong> Its skill orders a long start: your decisions whole, the facts under them whole, and the first sentence of every other fact. On 29 and 31 December you ordered a short one: only the titles of the decisions and the first sentences of the facts. It saves some 85,000 tokens. But the coordinator may act against a decision if it knows only the title. Shall the short start become the rule?<span class="src" data-t=" [a9765526-469f, 5c378e72-43fd, fa93023f-6476]"></span></li>
+<li><strong>How shall the coordinator start after a compaction?</strong> Its skill orders a long start: your decisions whole, the facts under them whole, and the first sentence of every other fact. On 29 and 31 December you ordered a short one: only the titles of the decisions and the first sentences of the facts. It saves some 105,000 tokens: on 28 December the facts and decisions took 138,000, and now they take 32,000. But the coordinator may act against a decision if it knows only the title. Shall the short start become the rule?<span class="src" data-t=" [a9765526-469f, 5c378e72-43fd, fa93023f-6476]"></span></li>
 <li><strong>When may a fact leave the file?</strong> In November you said that facts record what a model would not expect. By that, the fact that whole arrays print could go. In December you said that surprise is the measure only for a chapter of the workers' skill. So this fact could stay. Today a fact leaves when its gap is closed and nobody would go wrong without it. The coordinator chose this. Do you agree?<span class="src" data-t=" [2eb68b05-8293, 93b84af5-eac7, 97044892-6ca5]"></span></li>
 <li><strong>Do facts that are only about Java belong in FACTS?</strong> One says how a coming Java version lays out arrays in memory. That holds for every Java program, but we need it to make microGPT fast. In FACTS the planner sees it. Otherwise it stands only in a report.<span class="src" data-t=" [da25b3bb-219c]"></span></li>
 </ol>
@@ -306,6 +328,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <h3>Your orders fall out when an instruction is written anew</h3>
 <p>On 8 October the facts fell off the lists in this way. On 5 November another rewriting dropped the sentence that says when the clarity workflow runs. It ran once more, for the clean-up of 4 December. Nobody ran it on new facts until you sent the coordinator to search on 25 December. Nobody had held the new texts against your orders. Since 31 December the coordinator's skill asks for that, but somebody has to remember it.<span class="src" data-t=" [walkthrough 13; skill-rewrite.md]"></span></p>
 <p>I propose a step before each launch. A program puts two things side by side: what the planner and the workers are told now, with their lists, and what they were told in the batch before. A fresh reader says where somebody would now act in another way. You get these few lines together with the question for your go. The reader does not report each missing sentence. You looked at several such alarms on 2 January, and most were false: the new text covered the case, or the old reason was gone. By the coordinator's estimate this costs 400,000 tokens to build and 100,000 for each launch. The step does not cover the coordinator's own skill. Today the planner's file and the manual for a batch both say what belongs on a worker's list. I would keep that in the planner's file alone.<span class="src" data-t=" [step-4-from-the-arcs.md, 2; what-was-lost.md, B19 to B23]"></span></p>
+<p>You refused this step on 2 January 2027: &quot;We fix our process. This will serve no purpose.&quot; It is not built.<span class="src" data-t=" [8b41b991-3fed]"></span></p>
 </section>
 <section class="part item" id="final-6">
 <h3>What the next batch has to show</h3>
@@ -321,7 +344,7 @@ section.item section.item h3 { font-size: 1.02rem; }
 <section class="part item" id="final-8">
 <h3>Three questions for you</h3>
 <ol>
-<li><strong>Shall the short start be the rule for the coordinator?</strong> Since 29 December you have ordered it after each compaction of yours. The coordinator then reads only the titles of your decisions and the first sentences of the facts. Its skill still asks for your decisions whole, with the facts under them, some 75,000 tokens more. There is a risk. In autumn the coordinator began without both files and promised to look things up. You had to correct it 19 times in 398 messages on things that a look would have shown, and only twice in 202 when it had read them. But now it at least knows that a decision exists, and the planner reads all of them whole. I would make it the rule.<span class="src" data-t=" [5c378e72-43fd; postmortem-2026-11-16-light-boot/ANALYSIS.md]"></span></li>
+<li><strong>Shall the short start be the rule for the coordinator?</strong> Since 29 December you have ordered it after each compaction of yours. The coordinator then reads only the titles of your decisions and the first sentences of the facts. Its skill still asks for your decisions whole, with the facts under them, some 105,000 tokens more. There is a risk. In autumn the coordinator began without both files and promised to look things up. You had to correct it 19 times in 398 messages on things that a look would have shown, and only twice in 202 when it had read them. But now it at least knows that a decision exists, and the planner reads all of them whole. I would make it the rule.<span class="src" data-t=" [5c378e72-43fd; postmortem-2026-11-16-light-boot/ANALYSIS.md]"></span></li>
 <li><strong>When does the clarity workflow go over the whole file again?</strong> You want one process with two forms, a small one after each batch and a full one. No text says when the full one runs. By my estimate it takes some 100 million tokens, about 30 percent of your week. Before the launch I would have it read only those facts that the planner puts on a list and that it has never read. By my guess that is 20 to 40 facts, for one or two percent. The full one I would run once a batch has shown that fewer needless facts come in. Otherwise the file fills up again.<span class="src" data-t=" [b4bc5d41-b37a; walkthrough 19]"></span></li>
 <li><strong>Does the new question also decide which facts leave?</strong> Today the worker who enters the facts of a batch judges that, when a gap is closed. The coordinator chose this on 25 December and told you. In batch 46 two facts left in this way. And what about facts on Java alone, such as how a coming version stores arrays? They say nothing about Fortress, but some of them help to make microGPT fast. I would use the one question for both.<span class="src" data-t=" [97044892-6ca5; da25b3bb-219c]"></span></li>
 </ol>

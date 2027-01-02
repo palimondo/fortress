@@ -1,8 +1,8 @@
 arc: >-
   FACTS, what the project has established about Fortress and its tree, and how
-  it reaches whoever needs it: numbers, one writer and a fixed reading at each
-  start held, every clean-up grew back, and the last remedy has not met a whole
-  batch yet
+  it reaches whoever needs it: the coordinator carried the whole record at each
+  start until it filled half its context, and the workers got too few facts;
+  every clean-up grew back, and the last remedy has not met a whole batch yet
 when: 2026-08-24 to 2026-12-31
 made:
   until: 2026-12-31T16:00
@@ -28,7 +28,9 @@ steps:
   a-file-read-at-each-start:
     when: 2026-09-15
     what: A file of facts, read at every start
-    trouble: What was established lay scattered in the talk and in reports.
+    trouble: >-
+      What was established lay scattered in the talk and in reports, and a
+      compaction took it out of the coordinator's context.
     before: >-
       In August a file of rules was to be read at each start, and hardly was.
     start: not told
@@ -40,12 +42,21 @@ steps:
     form: home of its own, rule in a text
     came: >-
       The same evening two things that it had called unknown were found in an
-      older note. So INDEX was added, a list of all notes.
+      older note. So INDEX was added, a list of all notes. That list was read
+      whole too. On 27 September the curator called the full start a part of
+      the success, since they did not have to be the coordinator's memory. They
+      would pay 125K tokens for it, but found 250K too much.
     held: in part
-    after: The file and its reading have stayed.
-    from: 7ca6ac37-3ed6.14 f524c9d3-3fce.11,12 f1ad3950-9caf.5,7
+    after: >-
+      The files and their reading stayed until 20 October, and all of them
+      grew. A start took 132K tokens on 19 September, 301K on the 29th (FACTS
+      134K, INDEX 43K, POSITIONS 37K) and 559K on 16 November.
+    from: >-
+      7ca6ac37-3ed6.14 f524c9d3-3fce.11,12 f1ad3950-9caf.5,7
+      3f5f3a3a-865d.2,3,4 be47e002-1d40.1,4 82e915af-ba38.1
     commits: >-
       8ab10d9de3 the first FACTS and its rules, cc1dd66a49 INDEX and the miss
+    episodes: 09-29-boot-size
   a-fact-for-each-change:
     when: 2026-09-17 to 2026-12-25
     what: Each piece of work hands in a fact
@@ -190,7 +201,10 @@ steps:
   searching-in-place-of-reading:
     when: 2026-10-20 to 2026-11-17
     what: Short starts, with the record to be searched
-    trouble: Reading all of the record left the coordinator little room.
+    trouble: >-
+      Reading all of the record left the coordinator little room. The large
+      clean-up of October had brought a start from 343K to 234K tokens, and ten
+      days later it took 356K.
     before: >-
       In September the curator had refused to have INDEX only searched, since a
       search finds only what somebody thinks of asking.
@@ -200,14 +214,13 @@ steps:
       skill as a choice.
     form: rule in a text, habit
     came: >-
-      A start took some 170K tokens instead of more than 340K. But corrections
-      that a look would have spared came 19 times in 398 messages of the
-      curator's, against 2 in 202 with the record read.
+      A light start took mostly 130K to 220K tokens instead of more than 340K.
+      But corrections that a look would have spared came 19 times in 398
+      messages of the curator's, against 2 in 202 with the record read.
     held: in part
     after: >-
       Since 17 November each start reads the decisions whole, with the facts
-      that they cite. On 29 December the curator asked for a short start again,
-      with titles and first sentences alone.
+      that they cite, and INDEX is only searched. That took 250K to 300K.
     episodes: >-
       11-02-light-and-full-boots, 11-16-boot-and-skill-parts,
       09-24-claude-md-timeless
@@ -302,8 +315,10 @@ steps:
       decision cites.
     form: step that runs by itself, one-time work
     came: >-
-      The file hardly shrank. In a test of decisions the new texts did about as
-      well as the old ones.
+      The start did not become smaller, since the decisions and the facts under
+      them were still read whole: 227K to 266K tokens in the first week, and
+      340K to 390K by Christmas (FACTS 80K, POSITIONS 59K). In a test of
+      decisions the new texts did about as well as the old ones.
     held: in part
     after: >-
       The coordinator has kept to it. The sentences were meant for planning
@@ -345,7 +360,47 @@ steps:
     commits: >-
       eb9b03a34c the facts of batch 46 and the six that left, badc47b350 the
       planner's file
+  short-start-with-titles:
+    when: 2026-12-29 to 2027-01-02
+    what: >-
+      Short starts: first sentences of facts, titles of decisions
+    trouble: >-
+      At Christmas a start took 340K to 390K tokens. On 25 December the curator
+      wished for a smaller context from the start on.
+    before: >-
+      The light start of October had left both files out, and the coordinator
+      then missed what they hold.
+    start: from what was known
+    done: >-
+      The curator ordered it on 29 December, and at each compaction of theirs
+      since.
+    form: habit
+    came: >-
+      The facts and decisions cost 32K tokens in place of 138K. The start of 2
+      January took 186K, and 127K of it was there before the coordinator read
+      anything: the app's instructions, the summary of the talk and the skills
+      that the app puts back.
+    held: nobody looked
+    after: >-
+      The skill still orders the long start. Nobody has looked whether the
+      coordinator misses a decision of which it knows only the title.
+    from: a9765526-469f.2,3 c9041940-18ba.1,2 dde175db-f87b.1,3
 known:
+  the-files-weigh-together:
+    state: does not work
+    what: >-
+      To shorten one file of the record by itself. A start costs the sum of all
+      files that it reads, and of what the app puts in before. Each time it was
+      made smaller by reading less.
+    shown: >-
+      After the cut of October INDEX was the largest with 74K tokens, and a
+      month later a full start took 559K. `boots.py` measures each start, part
+      by part.
+    steps: >-
+      the-great-cut-of-october, searching-in-place-of-reading,
+      short-start-with-titles
+    episodes: >-
+      09-29-boot-size, 11-02-light-and-full-boots, 11-16-boot-and-skill-parts
   a-clean-up-does-not-last:
     state: does not work
     what: >-
@@ -494,20 +549,6 @@ known:
       explorations/coordinator/tools/facts-extract.sh
     steps: facts-by-name-in-the-briefing
     from: 579ce972-fb2c.1,4
-  an-end-tied-to-the-gap:
-    state: works
-    what: >-
-      A warning in the workers' skill leaves when its gap is closed, since each
-      landing checks it gap by gap. Until that landing has ended, workers still
-      read it.
-    shown: All 139 warnings that named a closed gap were gone.
-    form: step that runs by itself
-    today: >-
-      explorations/coordinator/tools/orientation/admission.md "A passage that
-      rests on a closed row";
-      explorations/coordinator/tools/record-landing/sort.md "Check the skill in
-      the same way."
-    from: e79f2594-ade2.1,2
   a-rewriting-held-against-the-orders:
     state: works
     what: >-
@@ -525,14 +566,6 @@ known:
     episodes: 12-25-orders-lost-from-the-texts
     from: 8debdaa8-109a.1,3
     commits: e020159857 and f898915bce two rewritings with what they dropped
-  whether-facts-make-better-work:
-    state: nobody looked
-    what: >-
-      Facts are meant above all for planning and deciding, and nobody has
-      measured that. Of 40 faults of workers a missing fact would have
-      prevented one or two. Of 35 facts 12 had shaped later work.
-    shown: One reader judged each count.
-    from: ea2d3357-48f3.2,3 73c020f1-ea49.5 92d5edd3-6cfa.2
   the-question-of-need:
     state: nobody looked
     what: >-
