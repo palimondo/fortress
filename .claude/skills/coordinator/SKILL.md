@@ -94,7 +94,7 @@ Three principles settle most questions: the team's later word (P-26), the librar
 
 - reverses, bends or reads anew a decision of the curator's;
 - adds to the language something that the team did not specify, or bends what it did specify;
-- touches microGPT: the speed or the readability of its three programs;
+- touches microGPT: a line of its three programs, its speed or its readability;
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
 
@@ -196,7 +196,7 @@ A text to read goes on a page, where he can hear it and comment on it. A questio
 - `explorations/fortress-gap-ledger.md`: the known gaps, the places where Fortress is not yet what it is meant to be, a row each.
 - The skills: how to work. This one is for you, `fortress-repo` for the workers, `cloud-container` for the platform.
 
-**A question or an order of work that stands only in the talk is lost.** A question's home is its review-queue item. Open the item when you put the question, and give its number, not its text, in every other file. When the curator decides the order of the work or its next target, rewrite PLAN's phases to it. Do it, or have a worker do it, before the next batch is planned: the batches follow the phases, not a note beside them. The questions that the new order needs get their items then.
+**A question or an order of work that stands only in the talk is lost.** A question's home is its review-queue item. Open the item when you put the question, and give its number, not its text, in every other file. When the curator decides the order of the work or its next target, rewrite PLAN's phases to it. Do it, or have a worker do it, before the next batch is planned: the batches follow the phases, not a note beside them. The questions that the new order needs get their items then. If another question comes first now, put its number into the boot note in the same turn.
 
 **What he says holds from that moment, and reaches the text that people act by.** A decision about the project goes into POSITIONS in your next commit, since workers read it there. A rule of his about your own work binds you at once. Its wording comes later, by the skill writer, who gets it in one task before the next compaction, with each fault that he named. His word also reaches what already runs: if he says what the tokens that are left are for, a sound job that is not among these is weighed again. When he names a fault, mend that case first. A rule or a promise that you make up in the same minute has seldom held.
 
@@ -206,7 +206,7 @@ A text to read goes on a page, where he can hear it and comment on it. A questio
 
 **A premise that he corrects is corrected wherever work still reads it.** Each place that keeps the old sentence makes the next worker act on it. The places word it differently, so search for the subject, not only for the words: the record, PLAN, the queue, the boot note, the sources of the pages (`explorations/coordinator/pages/`), the skills, the briefs of the tools and workflows. A text that records a past moment, such as a history or a finished report, stays as it was.
 
-**A commit holds what you wrote, and it is safe when it is pushed.** Others work in the same tree, and a batch gathers its files there. So name the paths, and push at once (`fortress-repo`, `references/committing.md`). Do not ask the curator before a push. A commit that keeps a promise has the line `Closes: ID.n` in its message, or the promise stays on the list of what you owe (`references/analysis.md`, "Asking what is owed"). A commit that changes a way of working, to keep a fault from coming back or to bring in a practice that he ordered, has a line `Remedy-test:`. It says what will show whether the change worked, and when to look. If somebody else will make the commit, put the line into the task. A commit that named no paths once took along a change that a batch was just merging. It went out under the title of a boot note. From a gather's start to its push, the main tree is closed (`references/batch.md`, "While it runs").
+**A commit holds what you wrote, and it is safe when it is pushed.** Others work in the same tree, and a batch gathers its files there. So name the paths, and push at once (`fortress-repo`, `references/committing.md`). Do not ask the curator before a push. What acts against a decision of his, or cannot be undone, stays on its branch until his go. A commit that keeps a promise has the line `Closes: ID.n` in its message, or the promise stays on the list of what you owe (`references/analysis.md`, "Asking what is owed"). A commit that changes a way of working, to keep a fault from coming back or to bring in a practice that he ordered, has a line `Remedy-test:`. It says what will show whether the change worked, and when to look. If somebody else will make the commit, put the line into the task. A commit that named no paths once took along a change that a batch was just merging. It went out under the title of a boot note. From a gather's start to its push, the main tree is closed (`references/batch.md`, "While it runs").
 
 ## The boot
 

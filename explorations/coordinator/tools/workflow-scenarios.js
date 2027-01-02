@@ -300,8 +300,8 @@ const SCEN = [
   { name: 'G1 the rung that brings testSpecData lands: the gate runs it', over: {}, after: 'gather, gate, record, review, commit', landed: true, specData: true },
   { name: 'G2 the rung that brings testSpecData is dropped: the gate runs it only if the landed summary has it', over: JOINS.length ? { ['skeptic:' + JOINS[0]]: refused, ['judge:' + JOINS[0]]: judge('drop') } : {},
     after: 'gather, gate, record, review, commit', landed: true, specData: false },
-  { name: 'H1 a worker took a step that cannot be undone: it stands open, and the batch lands', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
-    after: 'gather, gate, record, review, commit', landed: true, open: true },
+  { name: 'H1 a worker took a step that cannot be undone: the run stops before the gather, and waits for the curator', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
+    after: '', landed: false },
   { name: 'H2 a reversible point to report: listed', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a value walk prints changed', evidence: 'x:1', staysOpen: false }] }) },
     after: 'gather, gate, record, review, commit', landed: true, open: false },
   { name: 'H3 a malformed point stands open', over: { review: review({ pointsReached: ['not an object'] }) },
@@ -312,7 +312,7 @@ const SCEN = [
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, open: true, promptLacks: { 'repair:review': ['## Points that stand open'] } },
   { name: 'H6 as H4, the repair says settled with no evidence: it stands open', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [OPEN] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles({ openSettled: [{ id: 'open.1', settled: true, evidence: ' ' }] })) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, open: true },
-  { name: 'H7 a rung\'s point against a decision, settled by the gate\'s repair after the review\'s left it: nothing stands open', over: { 'rung:R0': worker({ pointsReached: [OPEN] }), gate: red(), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK], [], settles()) },
+  { name: 'H7 the review\'s point against a decision, settled by the gate\'s repair: nothing stands open', over: { review: review({ pointsReached: [OPEN] }), gate: red(), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK], [], settles()) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, open: false },
   { name: 'K1 the disk under its floor: the run stops before the scatter', over: { disk: () => ({ dfOutput: DF_LOW }) }, agents: 'disk', threwWith: 'under the floor of' },
   { name: 'K2 the disk check returns nothing three times: the run stops before the scatter', over: { disk: nul }, agents: 'disk, disk:attempt2, disk:attempt3', threwWith: 'returned no line of df -P' },
@@ -783,6 +783,15 @@ function check(sc, out) {
     say(o8.result && o8.result.landed && live(o8)[0] === 'gather' && states(o8).FE === 'withheld', 'ST8 resumed with args.gatherAnyway: the approved rung goes on alone: ' + JSON.stringify(states(o8)))
     const o9 = await run({ name: 'ST9', over: {}, args: args({ mended: ['FX'] }) }, null, null, five)
     say(!!o9.threw && /args.mended names no rung/.test(o9.threw.message) && !o9.calls.length, 'ST9 args.mended with a rung that the run does not have: the script refuses to start')
+    // ST10 to ST12: a skeptic reports a step against a decision. The run waits for the curator before the gather, whose push is the first on main.
+    const against = { 'skeptic:FA': skeptic({ pointsReached: [OPEN] }) }, waits = new Map()
+    const o10 = await run({ name: 'ST10', over: against }, waits, null, five)
+    say(o10.result && o10.result.landed === false && /waits for the curator: FA/.test(o10.result.reason) && (o10.result.heldBy || []).length === 1 && !o10.calls.some(c => c.label === 'gather') && o10.logs.some(l => l.includes('args.answered ["FA"]')),
+      'ST10 a rung\'s step against a decision: the run ends before the gather, names the step, and its log says how to go on')
+    const o11 = await run({ name: 'ST11', over: against, args: args({ answered: ['FA'] }) }, null, waits, five)
+    say(o11.result && o11.result.landed && live(o11)[0] === 'gather' && !(o11.result.openPoints || []).length, 'ST11 resumed with args.answered: no rung works again, the batch lands, and the step is not put to the curator a second time')
+    const o12 = await run({ name: 'ST12', over: {}, args: args({ answered: ['FX'] }) }, null, null, five)
+    say(!!o12.threw && /args.answered names no rung/.test(o12.threw.message) && !o12.calls.length, 'ST12 args.answered with a rung that the run does not have: the script refuses to start')
   }
   // CD1: gate_compare. A class with fewer tests is red, and the summary has no word that makes it less: the gate's judge reads
   // the reason in the rung's report (the curator's word of 2026-12-23, "We do not need to declare it somehow up front").
