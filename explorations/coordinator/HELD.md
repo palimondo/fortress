@@ -4,6 +4,11 @@
 
 ## Held in chat (2027-01-01)
 
+- **2 January, 14:45 UTC, what the inventory found without a home:**
+  - **When an episode ends** (his `ac726435-8f74`: "except the 3-day pause. Unless it's based on real data from existing episodes"). A clone looks at how the episodes were split on 31 December and what the 221 show. Its answer goes to him, and the rule into `arcs/DESIGN.md`, section 5, in place of the three days.
+  - **To tell him with a fitting message:** that points 1 to 3 of step 4 landed (06:45 UTC), with the page of the workers' changes, https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm; how item 703 stands; and the search for `xhigh`: only the makers of the arcs had insisted on it, and one sentence is left, in `delegating.md`, that a plan runs at `xhigh`.
+  - **To mend in `arcs/facts/reports/control.md`:** it gives the limit of a few hundred bytes without his later word that a limit is soft, and asks again about test names, which he answered on 24 November (`2eb68b05-8293`).
+  - **The correction of the push** (`3e68745b19`) has had no cold read. One was started at 14:45 UTC; its upheld findings are mended before the next batch.
 - **01-02, 01:05 UTC, his question "What else was lost in the writing?", and what came of it.** The list, each case looked up in git and in today's texts: `process-engineering/workbench/arcs/rewritten-texts/evidence/what-was-lost.md`. 28 rules beyond the three about FACTS, 15 of them his orders or with his yes; all stand again. He was told 35 and 20 at 01:15 UTC; seven cases left the count after his looks from 02:23 to 03:23 UTC (next point). What is open, and what came back last:
   - **The seven that were gone are back** since 01:20 UTC (`418429058f`): his order on style of 15 September, and the six others at his word, "Bring back all six rules" (01:16 UTC, `30a17ecb-775d`). Where each stands: the list, A1 to A7.
   - **65 rules that the writers of that night left out on purpose** stand on the two pages old against new, and the chat never told him that there are such. Whether he wants them held against his orders is his to say.
