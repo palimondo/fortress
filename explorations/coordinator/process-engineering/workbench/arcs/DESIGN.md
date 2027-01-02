@@ -28,7 +28,7 @@ Then the loop closes. Somebody uses an arc to decide something or to do a piece 
 
 Question: why does the coordinator read only the first sentence of most facts?
 
-1. **The arc** on FACTS has a step for that, `arc:facts.first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
+1. **The arc** on FACTS has a step for that, `arc:facts#first-sentences-as-an-index`. It says that FACTS had become too long to read, and that shortening it had failed.
 2. **The episode** `12-05-what-a-boot-reads` is named under that step. It tells how the coordinator made a wrong cut on 5 December and took it back within two hours.
 3. **The annotated points** are named under that part of the episode. The point `2cd376aa-cc0d.1` is marked as "takes back", and leads to the promise that it takes back, `cca6f58c-3f8d.3`. It answers your point `af85e8c2-94c8.1`.
 4. **The message** `af85e8c2-94c8` has your words: "I vaguely recall you arguing against this for the facts subset grounding the positions, before."
@@ -101,27 +101,31 @@ All arcs stand in one folder, `arcs/`, one YAML file for each subject: `facts.ya
 
 ### The IDs
 
-One scheme holds on every level: **the whole, a dot, the part.** Several parts of one whole stand behind one dot, with commas: `af85e8c2-94c8.1,3`. So the shared beginning is written once. You settled this form for the points with the coordinator on 31 December. From now on it holds everywhere. [b7c51832-f83e, 04abba06-0b9a]
+An ID does two things. It names one thing and nothing else, and it should say to whoever reads it what the thing is about. So episodes, arcs and the sections of an arc have a name as their ID, and no number. Your words: "There it's much more useful to have the ids be semantic." [1cc52a72-e1a4] Numbers stand only where nobody could give names, such as for the 63,800 points, and where things have had a number for long, such as the facts.
 
-- **A message** is eight and four digits: `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens. A point in it is `af85e8c2-94c8.1`.
-- **An episode** begins with its date: `12-05-what-a-boot-reads`. A field of it is `12-05-what-a-boot-reads.course`.
-- **An arc** is `arc:facts`. A section of it is `arc:facts.searching-in-place-of-reading`.
-- **A batch** is `batch:31`, and a rung of it `batch:31.K`. Today the lens on the batches writes `31/K`.
-- **A phase of the conversation** is `phase:79`. Today this number is only the place in a list. If one phase is added, all later numbers move, and the episodes point to the wrong phase. So each phase gets its number written down.
+- **A message** is eight and four digits: `af85e8c2-94c8`. These are the first twelve digits of the ID that the app gives to each record. It is the same in the transcript, the conversation and every lens.
+- **An episode** is its date and its name: `12-05-what-a-boot-reads`.
+- **An arc** is the word arc and its name: `arc:facts`. The word in front shows the level, since a bare name could be anything.
+- **A batch** has its number: `batch:31`. A phase of the conversation has one too: `phase:79`. Today this number is only the place in a list. If one phase is added, all later numbers move, and the episodes point to the wrong phase. So each phase gets its number written down.
 - **The rest** keeps the ID that it has: a fact `F-87`, a decision `P-48`, a gap `R-307`, a commit, a worker.
 
-So one sees the level from the form. Digits mean a message, and a date means an episode. A name that could be anything has the word for its kind in front of it, with a colon.
+**A part is named by the whole and the part, by one rule on all levels:**
 
-You wrote `arc:facts#searching-in-place-of-reading`. That is understood at once, and the commands read it too. It is written with the dot, because all 63,800 points and every source in the episodes have the dot already.
+- **A part with a name stands behind a #.** A section of an arc is `arc:facts#searching-in-place-of-reading`, as you wrote it. A field of an episode is `12-05-what-a-boot-reads#course`. A rung of a batch is `batch:31#K`.
+- **A part with a number stands behind a dot.** A point in a message is `af85e8c2-94c8.1`, and two points are `af85e8c2-94c8.1,3`. You settled this form with the coordinator on 31 December. [b7c51832-f83e, 04abba06-0b9a]
+
+So one sees from the sign whether a name or a number follows. It changes nothing that stands: the points have the dot already, and no file yet writes a section together with its arc. Only the lens on the batches writes `31/K` today.
+
+**In a text made from an arc** the sources stay as you liked them in the report on FACTS: short names in brackets that one can read. Two things are added. A section has the # in front, and the episode is named too: `[#a-cut-without-a-yes, 11-24-facts-grew-back, 41d5414f-5012]`. So one sees at a glance what is a section, what an episode and what a message. The arc itself is named once, at the head of the text.
 
 These rules hold for all of them:
 
-- **An ID never changes, and is never used again.** The title of an episode or a section can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
+- **An ID never changes, and is never used again,** also where it is a name. What one wants to say better goes into the title, which can be written anew at any time, since nobody points to a title. You said the same about the facts on 13 October: with a stable identifier "we are free to rewrite the titles and contents freely". [74e154d0-1ec3]
 - **If two episodes are joined or one is split,** the new file names the old IDs in the field `replaces`, and the commands still find them. We did not do that on 1 January. When the episodes were written anew, 119 of 281 names went.
 - **New episodes have the year in front,** such as `27-01-12-` and a name. Without it an episode of this January looks like one of the next. The 221 old ones keep their IDs.
 - **From an ID one knows the file.** `arc:facts` is the file `arcs/facts.yaml`. Inside its own file a section is named without the arc, as the annotations name a point by its number alone.
 - **A part points only downwards,** or sideways to another arc. The way up is found by a script, from the same pointers. So no link has to be kept in two places.
-- **No level is skipped.** A text made from an arc names the section, and where its writer went further down, also the episode and the message. The report on FACTS names sections and messages and no episode, so there you could not see the level between them. Such a source would read: `arc:facts.a-cut-without-a-yes`, `11-24-facts-grew-back`, `41d5414f-5012.2`.
+- **No level is skipped.** A text made from an arc names the section, and where its writer went further down, also the episode and the message. The report on FACTS names sections and messages and no episode, so there you could not see the level between them.
 - **A script refuses a file** with an ID that leads nowhere, and a source that skips a level.
 
 ### One name for one thing
@@ -136,7 +140,7 @@ On 2 January the coordinator looked through the fields of all lenses, the episod
 - **`made`, `by` and `on`** say when something was made, by which model and brief, and from which state of the levels below. Nearly every lens says that in its first line. The arcs say it in other words, and the episodes don't say it at all.
 - **`chain`** is for the points in the conversation that belong to one matter. The annotations call that `episode` today, so the word stands for two different levels.
 
-In a list of IDs a space stands between two of them, because the comma joins the parts of one whole. Today some fields use one and some the other.
+In a list of IDs a space stands between two of them, because the comma joins the numbers of one whole. Today some fields use one and some the other.
 
 What a lens found keeps its own names, such as `act` and `to` in the annotations. So do the fields of the story, below. There the things differ, and one name for all would say less.
 
@@ -153,8 +157,8 @@ What a lens found keeps its own names, such as `act` and `to` in the annotations
 
 **An arc is divided by topic, as the first ones were.** It has two kinds of sections, and each section has a name that says what it is about, and an ID:
 
-- **The steps,** in order of time, such as `arc:facts.a-few-hundred-bytes-each` or `arc:facts.searching-in-place-of-reading`. A step can join several episodes.
-- **What we know now,** at the end, such as `arc:facts.a-clean-up-does-not-last`. Such a section says what works or doesn't, and names the steps that show it, across all months. The first arc on FACTS has fifteen of them.
+- **The steps,** in order of time, such as `arc:facts#a-few-hundred-bytes-each` or `arc:facts#searching-in-place-of-reading`. A step can join several episodes.
+- **What we know now,** at the end, such as `arc:facts#a-clean-up-does-not-last`. Such a section says what works or doesn't, and names the steps that show it, across all months. The first arc on FACTS has fifteen of them.
 
 What we know now says only what the steps show. What you have seen yourself counts as seen.
 
@@ -162,7 +166,7 @@ What we know now says only what the steps show. What you have seen yourself coun
 
 Written by hand from its two episodes, as an example:
 
-- **ID:** `arc:facts.first-sentences-as-an-index`
+- **ID:** `arc:facts#first-sentences-as-an-index`
 - **title:** The first sentences of FACTS as an index
 - **when:** 30 November to 7 December
 - **trouble:** FACTS took some 170K tokens when it was read whole. To cut it had failed the week before, since readers decided worse by the shorter text.
@@ -172,7 +176,7 @@ Written by hand from its two episodes, as an example:
 - **came:** It took 68M tokens, and the file hardly shrank. The last step of the plan was forgotten: nobody told the boot to read the sentences. You noticed that on 5 December.
 - **refused:** To read only the first sentences of the facts under your decisions. You had that taken back.
 - **held:** yes
-- **arcs:** `arc:boot.the-part-before-the-record`, since the boot stayed at 260K all the same.
+- **arcs:** `arc:boot#the-part-before-the-record`, since the boot stayed at 260K all the same.
 - **episodes:** `11-30-facts-by-openings` `12-05-what-a-boot-reads`
 - **points:** `15c192df-793c.2` `af85e8c2-94c8.1`
 
