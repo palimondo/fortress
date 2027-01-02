@@ -53,6 +53,7 @@ def block(c):
     cls, label = STATES[c['part']]; mended = [m for m in c['more'] if m.startswith('**Mended:**')]
     left = [m for m in c['more'] if m.startswith('**Left as it is')]
     if mended: cls, label = 'stands', 'This was lost, and it is back since 2 January. You have nothing to decide'
+    elif left and 'you read it' in left[0]: cls, label = 'stands', 'The old rule is not back in the skill. You have read this, and it stays so. You have nothing to decide'
     elif left: label = 'This is not back in the skill, and the reason stands below. ' + ('You can decide it' if 'say so' in left[0] else 'You have nothing to decide')
     first = [m for m in c['more'] if m.startswith('**What that meant:**')]
     rest = [m for m in c['more'] if m not in first and m not in mended and m not in left]
@@ -70,8 +71,7 @@ def whys():                                # our words on each place of 25 to 31
     for part in re.split(r'^## ', open(DECEMBER, encoding='utf-8').read(), flags=re.M)[1:]:
         head, title, *lines = [l for l in part.split('\n') if l.strip()]; out[tuple(head.split(' | '))] = (title, [l[2:] for l in lines])
     return out
-ASKS = [('l168', 'May a question that you put off come back to you, if a default of weight is about to land?'),
-    ('l171', 'Do you want the exact words of a proposed change in the chat too, or only on this page?'),
+ASKS = [('l171', 'Do you want the exact words of a proposed change in the chat too, or only on this page?'),
     ('d-skill-the-curator-s-role-and-decisions', 'From what size on does a run outside a batch wait for your go?'),
     ('d-delegating-ways-to-start-a-worker', 'Does a change of a file that tells a workflow\'s workers what to do need your yes?'),
     ('d-batch-the-landing', 'The clarity workflow takes only facts with at least 40 changed words. Do you want another number?')]
@@ -169,7 +169,7 @@ def page():
         '<p class="standfirst">On this page you review the changes of the coordinator skill from 2 January 2027 on. Each new change gets an item here. The older changes, as they read before the rewrite of 25 December, stand on <a href="%s">the frozen page</a>, with your comments.</p>\n' % OLD_URL,
         '<div class="note"><p><strong>What became of the older changes.</strong> %s</p>\n' % counts,
         '<p><strong>Who is meant.</strong> The skill speaks to the coordinator. So in a sentence of the skill, &ldquo;you&rdquo; is the coordinator, and &ldquo;he&rdquo; or &ldquo;the curator&rdquo; is you. Beside these sentences we speak to you.</p>\n',
-        '<p><strong>What you can decide.</strong> No work waits for your answer. All that stands here is in the skill already, and you can have any of it changed.%s%s\n</div>\n' % (asks, '' if asks else '</p>'),
+        '<p><strong>What you can decide.</strong> All that stands here is in the skill already, and you can have any of it changed.%s%s\n</div>\n' % (asks, '' if asks else '</p>'),
         '</header>\n<nav class="parts" aria-label="Sections">\n<h2>Sections</h2>\n<ul>', li('lost', 'Lost, whole or in part: %d' % len(first)), li('new', 'New in January: %d' % len(names)), li('december', '25 to 31 December, never on a page: %d places' % len(did)), li('drafts', 'Waiting for your yes'), li('stand', 'The %d that stand or were replaced' % (len(repl) + len(stand))), li('words', 'Words used on this page'), '</ul>\n',
         '<h3>Lost, whole or in part</h3>\n', ul(first), '<h3>January</h3>\n<ul>', ''.join(li('l%d' % n, '%d &middot; %s' % (n, t)) for n, t in names.items()), '</ul>\n<h3>25 to 31 December</h3>\n<ul>', ''.join(li(a, t) for a, f, t, _, _ in did), '</ul>\n</nav>\n',
         '<section id="lost" class="part">\n<h2>Lost, whole or in part</h2>\n<p>These changes had been in the skill, and then all or a part of each was gone. Most went with the rewrite of 25 December. The weightiest come first. Each item says what was lost, what that meant, and what stands now.</p>\n', ''.join(item(n) for n in first), '</section>\n',
