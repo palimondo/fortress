@@ -25,8 +25,8 @@ The workbench's own papers have held this since 24 December: `../REQUIREMENTS.md
 
 1. **The coordinator's proposal of 1 January, 00:43 (`6dd2ae09-7d60`),** made the arc a judgement for the rewriting of the skills: what was tried, what held, why. He called it "mostly good" and said in the same message that it is a lens and no report.
 2. **The answer to that was a file of fields in place of a text.** The fields (`trouble`, `before`, `done`, `came`, `held`, `after`) tell the episodes again in other words, and the conclusions stand below. So it stayed a report, only cut into fields. It has a limit of length, is finished at a date, and takes in nothing new.
-3. **Nobody opened sections 21 to 23 of the requirements for it.** `README.md` and `write.md` here don't name them.
-4. **The basis that he means lay beside it all the time.** The blind reader of 1 January (`evidence/subjects/answer.md`) had put 219 of the 221 episodes under 55 recurring subjects, each with its episodes in order and a line on what each one adds; 140 episodes stand under two subjects or more. It was filed as evidence, to choose three subjects from. The three arcs name 60 episodes.
+3. **The workbench's own requirements were not used for it.** `README.md` and `write.md` here don't name sections 21 to 23.
+4. **The basis that he means lay beside it all the time.** The blind reader of 1 January (`evidence/subjects/answer.md`) had put 209 of the 221 episodes under 54 recurring subjects, each with its episodes in order and a line on what each one adds; 134 episodes stand under two subjects or more. It was filed as evidence, to choose subjects from. The three arcs name 60 episodes.
 5. **On 2 January the coordinator proposed one timeline for all,** again without asking the workbench for his words first.
 
 ## The form
@@ -78,9 +78,9 @@ The workbench's own papers have held this since 24 December: `../REQUIREMENTS.md
 
 ## What stands, and what would be built
 
-- **Stands:** the episodes with their points, the annotations with 1,055 topics, the blind reader's 55 chains, the lenses, and the commands for each single level.
+- **Stands:** the episodes with their points, the annotations with 1,055 topics, the blind reader's 54 chains, the lenses, and the commands for each single level.
 - **To build:** the file form, the command with its way down, `--for`, and the step that appends.
-- **The basis:** a script turns the 55 chains into files. Then a small worker for each arc gets the further episodes that the topics name, takes in what belongs there, sets how the links hang together, and writes `now`.
+- **The basis:** a script turns the 54 chains into files. Then a small worker for each arc gets the further episodes that the topics name, takes in what belongs there, sets how the links hang together, and writes `now`.
 - **The three arcs of 1 January** stay as studies and are no arcs any more. What they found about remedies is looked up in the episodes when somebody asks.
 
 **A trial first, on two arcs that touch: FACTS and the start.** It is good if it does three things:
@@ -92,4 +92,4 @@ The workbench's own papers have held this since 24 December: `../REQUIREMENTS.md
 
 - That the arc holds no judgement of its own, such as "a rule in a text comes back". It would be asked over the chains.
 - That matters from plain work on Fortress, which have no episodes yet, get some when an arc needs them. The births of FACTS, POSITIONS, INDEX and PLAN lie in such days.
-- That all 55 subjects become arcs, those of the language with them.
+- That all 54 subjects become arcs, those of the language with them.

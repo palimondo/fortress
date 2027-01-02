@@ -2,6 +2,8 @@
 
 # The arcs
 
+**The form below is not what the curator means by an arc** (2 January 2027, 08:50 UTC, `3d62365d-3f49`: "it is not structured as a report. It needs to maintain the hierarchical drill down nature, going from arc to episode to conversation with annotations and other lenses combined into it."). `design.md` has his words in order of time and a form made from them, which waits for his word. Until then no arc is made or changed.
+
 **arc**
 : One subject of our work that kept coming back, followed through all the months across the episodes. In a television series, a story arc runs across many episodes, and each episode adds a piece to it. The curator chose the name on 1 January 2027 at 00:42 UTC, "Arc it is." (`b6a281a2-174d`), from four that the coordinator had put to him: arc, case history, thread and lesson.
 
