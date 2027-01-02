@@ -1,14 +1,14 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 04:20 UTC on 2027-01-02, for the compaction that the curator ordered at 04:14. The note before it: `git show 607025348a:explorations/coordinator/BOOT.md`. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 16:50 UTC on 2027-01-02, for the compaction that the curator announced at 15:49. The note before it: `git show 114243679a:explorations/coordinator/BOOT.md`. -->
 
 # Boot note
 
-**State at 04:20 UTC on 2 January 2027** (one hour later his time).
+**State at 16:50 UTC on 2 January 2027** (one hour later his time).
 
-## 0. The boot: the light one, and then one clone
+## 0. The boot: the light one, and then the trial
 
-"We should compact and then analyze where my intent got lost and or misinterpreted (clone analysis on workbench after light boot)" (04:14 UTC, `b983bfb2-408e`). At the last boots: "only openings of facts and positions (no full F&Ps)".
+His words, 15:49 UTC: "I think we should compact after I read the page is designed so that you can start launching the trial." At the last boots: "only openings of facts and positions (no full F&Ps)".
 
-Both skills with the Skill tool (loaded once more just before this compaction). Then, in one go:
+Both skills with the Skill tool. Then, in one go:
 
     cd /home/user/fortress; T=explorations/coordinator/tools
     $T/model-now.sh; tail -1 /home/user/fortress-transcripts-blinded/.backup.log; uptime -s; date -u; git log --oneline -8
@@ -21,45 +21,39 @@ Both skills with the Skill tool (loaded once more just before this compaction). 
     awk '/^## The way to the next batch/{p=1;print;next} /^## /{p=0} p' explorations/coordinator/PLAN.md | cut -c1-700
     awk '/^## /{p=0} /^## Held in chat \(2027-01-01\)/{p=1} p' explorations/coordinator/HELD.md | cut -c1-230
 
-And `references/delegating.md`. Each fact, decision and held point is read whole before you act on it. `record.md` and `records.md` are read before the record is written or searched. The older sections of the held list, 2026-12-29 and before it, are searched when a point of theirs comes up.
+And `references/delegating.md`. **Then, for the trial, before you say a word about it:** `explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md` whole, and `arcs/evidence/his-words.md`, his words on the arc in order of time. Without them you lost the thread three times on 2 January, and he had to bring you back: "You are just doing mad-libs."
 
-**What the last context cost:** 194K after this boot, 570K at the end, 21 hours later. Half of the growth on the first morning were looks of your own on a question about yourself. The comments on a page took 7.5K each until one clone took them over.
+Each fact, decision and held point is read whole before you act on it. `record.md` and `records.md` before the record is written or searched.
+
+**What the last context cost:** some 590K tokens when this was written, 12 hours after the boot. A clone took some 0.1 points of the week at the end, five times as much as early in the context: each one reads all of yours again at every step. So ask for the compaction at about 400K.
 
 ## 1. Where the talk stands, and the first thing to do
 
-**Done since this note was written (04:38 UTC); what stands below in this section is the history of it.**
-- Both analyses were made, and he got the answers by 04:30 UTC. He said "Yes" to the page and to the correction of the push. The page is made anew as he asked, 42 changes, at the same link. The push: a rung with a step against his word waits alone on its branch, the rest lands, and what is found after the merge is repaired by the next commit (`3e68745b19`).
-- The 17 restored rules, at his "just do it", which confirms nothing below that text: three kept, four in principles, ten out (`1b1fdec804`). Not carried out, since it stood below: the two sentences of section 52 and a review point for each of the ten.
-- The sign is written once: the skill and the hook say so (`9b62e73b85`).
-- **At 04:33 UTC he said that he would probably sleep, and then set the next step right:** the synthesis of the two FACTS reports, which he ordered with his go on 1 January (`c86b0554-8fc5`), and not step 4 (PLAN, "The way to the next batch"). That the synthesis is what he meant is the coordinator's reading of his messages; he has not confirmed it. **Done at 04:52 UTC:** written by a fresh Opus writer, held against its sources by a fresh reader, third on https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke. **Step 4, made anew from it** (`process-engineering/next-steps-2026-12-31/step-4-again.md`): his go for points 1 to 3 at 06:26 UTC (`08cf1318-30d3`, "And start 1 to 3."). Landed at 06:45 UTC after a cold read; the workers' texts have a page of their own since then, https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm (`pages/skill-changes.py workers`). To tell him when he is back in the chat: that they landed, and how item 703 stands (`next-steps-2026-12-31/two-asks.md`, 2); after it the sentence "The briefs change only at the curator's yes" goes from `tools/record-landing/README.md`. Since 06:35 UTC he comments on the page of the FACTS reports; one clone takes it. **Point 4, the comparison before a launch, is out at his word:** "I still don't see the point of your point 4. We fix our process. This will serve no purpose. I don't understand your motivation there." (06:28 UTC on 2027-01-02, `8b41b991-3fed`). Next come the three questions of the synthesis and item 727, one at a time.
+**The arc is being designed, and the trial comes next.** An arc is a level of the workbench's memory: script cuts the conversation out of the transcript, lenses and annotations mark it, a model writes episodes from it, and from the episodes the arcs, one for each subject through all the months. Each level is made from the one below and points down to it by IDs. The design is the third draft, with everything that he said since: https://claude.ai/artifact/XB2kGpjQCUs1nfjo56VUtY (made by `arcs/reports.py arc-design` from `arcs/DESIGN.md`).
 
-**He said at 04:14 UTC (`b983bfb2-408e`), on the new page of skill changes:** "What is that new form? The point of freezing old, having special page to did [show what] the principled rewrite and a new review page is to have on the be the same review format as in the old frozen one, with just the delta/diff of changes after the rewrite. It should have been small. I don't understand the questions you've put out there. Seems like you took own initiative and it is not really helpful. Probably wasted quite a few tokens along the way. And it's not what I asked for."
+**He read the page from 15:49 UTC on and commented on it eight times** (16:03 to 16:47). One clone answered in the threads and took all of it into the design. **The page on the net is still the one of 15:42**, so that the text does not change under him. When he says that he is through: publish `explorations/coordinator/pages/arc-design.html` at the link, then tell him what changed.
 
-So there are three pages, each with one purpose:
-1. **The frozen one,** the changes as they read before the rewrite of 25 December: https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr. It stands.
-2. **The special one, what the principled rewrite did:** the two pages old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR (yours, where he comments now) and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL (the workers'). They stand.
-3. **The new one for his reviews:** the same review format as the frozen one, holding only the changes since the rewrite. Small. What stands at https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC is something else: the fate of all 107 older changes, 51 places from December told anew, and a list of questions of ours.
+**Then the trial, by DESIGN.md, section 6.** His go: "so that you can start launching the trial" (15:49 UTC), after his reading and the compaction. Cost told him in the chat: 2.3M tokens, and in the threads 2.6M, a little over half a percent of his week. His offer of "2x usage" ends on 4 January at 00:00 UTC, and the same work then takes twice the share: start at once. In this order:
+1. **The leak first:** his comments on a page, when a clone takes them, never reach the conversation, so no annotation and no episode knows of them (`HELD.md`, 7:06 UTC; DESIGN, section 5).
+2. The one-time script for the schema: the same field names on all levels, `from` and `to` as points, the folder for the year.
+3. The commands for writing and reading an arc, the gatherer that draws the context by the marks (`arcs/evidence/context-by-marks.py` is its trial), the check of the pointers.
+4. The first trial: the process writes the episode on the newest talk; Sonnet and Haiku check the sources; the process mends the arc of 1 January (`6cd821de48`) by itself.
+5. The second: FACTS once more, and the boot beside it. **He sees the result before there is another arc.**
+6. Offered by you and not answered: the associative memory, a script that brings up at each message of his what is on file on its subject, moved forward to right after the first trial.
 
-**First, after the boot, one clone** finds out on the workbench where his intent got lost or was misread, and what it cost in tokens. His messages on it: `5c26b273-57d3` and `a568769e-f1d5` (24 and 25 December), his comment of 2 January, 01:47 UTC (thread `6823478a` on the frozen page), `0c192182-dcc2`, `7bcc7d6c-fa7a`, `109544f9-30a4`, `b983bfb2-408e`. Yours between them, and your prompts to the clones, 01:48 to 02:25 UTC. Tell him the result first. **Nothing is rebuilt or mended before that;** then page 3 is made as he described it, and the questions on it are withdrawn.
+What builds goes to fresh Opus workers with DESIGN.md as their ground, and its text stays his: a change of the form goes to him.
 
-**Second, in the same analysis, his message of 04:19 UTC (`30dfa174-dbb3`).** He quotes two points of yours of 02:07 UTC: that a question which he has put off can come back by itself, and that what only a batch's review finds reaches him after the push, "I take your later word as the one that holds". Then: "I am confused by these messages/changes. You should analyze on the workbench what my intents were and after the analysis give me back brief explanation what changed and whether another correction is needed to get my intent back." So a clone of its own, beside the first, with this question, and a brief answer to him for each of the two: what he wanted, what the text said before the rewrite, what it says now, and whether it needs a correction.
-- **The question that he put off:** his words `3749da5c-7181` (8 December), `a29df3ec-5539` (22 December), and his comment of 2 January, 03:33 UTC, on section 31 ("I don't see a conflict in the new wording. Where do you see it?").
-- **The push of a batch:** his words `fe9b7824-ac1c` (7 November, "This is my choice."), `ea18ec58-cb7c` (28 December), and what he had said on pushing before that, which `ea18ec58-cb7c` calls "as I told you the first time"; yours `2690c2f0-13d0`. The change of 2 January: `f5620febdf` (the batch's script, `batch.md`, `SKILL.md`), made without asking him. You told him that his later word holds without having read his words on pushing in their order.
+**What the design rests on, his words of the day:** the hierarchy and "the hierarchical drill down nature" (08:50); arcs "over different aspects of the record together" that "still fit your memory" so that "you have the full picture", and "I want you then to write the improvements to the skills from" that position (10:31); IDs that speak, "the ids be semantic", with `#` for a named part (11:08); every level through its scripts (14:55); the check of the pointers by a cheap model, and a wider context drawn by scripts at a conflict (15:05, 15:20); the second turn for the episode's writer (15:26); no list of words, and the marks of a summary only if there is a use (15:3x); the open points from `marks.py --owed` and the inventory (15:42). In the page's threads: an arc "must be rock solid"; the prompts are run again in place of a mending by hand; years as folders; halfway to ASD-STE100; no names of our own where the transcript has one; no episode and no arc defines a term.
 
-**He is reading back,** and the sign 🧱📚🌀 went to him at 04:14. Hold until he says that he is done.
+## 2. What else was done on 2 January
 
-**A question of yours that he has not answered** (02:59, 03:04 and 03:24 UTC in the chat): of the 17 rules that came back on 2 January, keep three (a step against his word waits for his go, each worker's reading list in the plan, his order on style), put four into principles, and take the other ten out again, with the two of section 52, each with a review point. The reasons: `process-engineering/workbench/arcs/rewritten-texts/evidence/restored-rules-judged.md`. It is from the same hour and the same zeal as the page, so weigh it again before you repeat it. With it goes a fault to mend before the next batch in any case: the new stop in the batch's script holds all rungs for the step of one.
-
-## 2. What stands since the last boot
-
-- **The count that he ordered: 324 times** since August you told him in clear words that nothing waits for him or needs him, 144 times when something did (`process-engineering/nothing-needs-you-2027-01-01/LIST.md`). He was told. **Not told yet: it can be stopped before he reads it** (`BEFORE-HE-READS.md` there): a hook that holds the message back and sends you to rewrite it. It waits for his yes.
-- **What a long context does to you,** the session that he asked for: https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8 . Your count of 25 December is cited to him no more and decides nothing; his reason for clones stands in the skill again ("because deep in a full one you follow instructions worse"). Six proposals and a trial of some two points of the week wait for him.
-- **The arcs page is given up** ("incoherent hodge podge"; your diagnosis on `HELD.md`, he has not answered it). **The two reports on FACTS** are written anew in plain words, from the sources: https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke . He has not said that he has read them. The synthesis is written anew after he has, with what he says. "Nobody has shown that facts make the work better" and its like are out, and stay out: what he has seen himself is evidence.
-- **The record landing was never the clean-up that he ordered** (`e93ef5c7-246f`); no step goes over all of FACTS. He was told on 2 January, 01:06 UTC.
-- **His comments on page 2,** all answered in their threads and filed on `HELD.md`. Most alarms of "To hear first" were false: where the principle says it, nothing is lost. Regular work needs no `xhigh`. The list `PLAN.md`, "Review points", is his idea: leave a text as it is, and look after enough work whether the feared fault came. Point 1 is due with the second batch from now.
-- **Held at his word, no action:** the story of the 240 runs in `delegating.md` doesn't carry its weight, and the whole text of the skill may need one pass "ASD-STE100 halfway" (03:15 UTC).
-- **The hook for the wall of text runs** (`.claude/hooks/reads-back.py`), by his word of 03:56 UTC. It spoke rightly for the first time at 04:01.
-- **To correct with a fitting message:** the rules lost in the rewrites are 28, 15 of them his (`what-was-lost.md`), and not 35 and 20.
+- **The page of skill changes is made as he asked,** the frozen page's form and only what changed since the rewrite: https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC (`pages/skill-changes.py`). The workers' texts have one too: https://claude.ai/artifact/9DfU95t2RdjRPRbe3e3zEm (`skill-changes.py workers`). **To publish:** the first one was made anew at 16:25 UTC with the new lines on measuring and is not published.
+- **The push of a batch, his yes:** a rung with a step against his word waits alone on its branch, and the rest lands (`3e68745b19`, mended after a cold read in `033273f4af`). No batch has run with it.
+- **The 17 restored rules,** at his "just do it": three kept, four in principles, ten out (`1b1fdec804`).
+- **Step 4, points 1 to 3, landed** at his go of 06:26 UTC: another question for a new fact, two programs for gone names and line numbers, the briefs of the planner and both reviews as files. Point 4, a comparison before each launch, is out: "We fix our process. This will serve no purpose."
+- **The synthesis on FACTS** stands on https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke. He found the page "okay-ish" and too narrow, and that led to the arcs.
+- **The skill names the workbench now:** conversation, annotations, lenses by name, episodes, arcs, open points, and the commands for them stand in `analysis.md`, "Finding out what happened". A brief for work on the workbench points there.
+- **The accounting is mended:** `workbench.py --week`, `--week FROM TO`, `--week --fit`, `--transcripts`. It knows the weeks with the offer and without, counts every session and the probe session, and meets 34 of his usage pages within 0.75 points. Estimates come from a like job (`--week FROM TO --grep`). Not told him yet: on the probe session he was nearly right, its main thread had dropped out of the count since 25 December, and that is mended; the script for the dates was one `jq` line of 24 December, now `transcripts.py`.
 
 ## 3. What binds you, in his words, until a skill holds it
 
@@ -76,19 +70,26 @@ So there are three pages, each with one purpose:
 - A condition that he sets on a proposal is checked before you say that it is met.
 
 For the skill writer's next task, all on the held list: loading both skills before a compaction that he asks for; an answer that stands before a Stop hook is not repeated; the agents that get his messages; four rules from the study of the unused code.
+- **A clone, or a worker?** What needs the talk goes to a clone. A job that stands on its own, such as building a tool from a written design, goes to a fresh Opus worker, which costs a third of a clone in a full context.
+- **Before you propose or explain something on a subject of his, ask the workbench for his words on it:** `marks.py --who curator --about 'WORDS'` takes four seconds. On 2 January you proposed a timeline, a list of open points and a list of words that he had settled, ordered or seen through before.
+- **Times come from `date -u`,** never from a guess: four wrong ones stood in the record on 2 January.
+- Costs go to him in points of the week and tokens, never in dollars.
+- "But let's stop this. It doesn't matter.": a small difference that he waves off is dropped at once, by the workers too.
 
-## 4. The next batch
+Also for the skill writer: 15 words that the episodes use all the time have no entry in a glossary, among them boot, compaction, held list, FACTS, POSITIONS, annotation and workbench (`HELD.md`, 16:47 UTC).
 
-- **The probes have ended,** by his word. The commits, with what lands only together: `HELD.md`, "The probes' state for the next batch's planning". Functions that take any number of values are a consolidation with a probe of its own; you read "the next batch" as the one after this, told him so, and he has not objected (`perf-probes/varargs/NOTES.md` on `probe/session`, 21 open faults).
-- **The way to the batch:** `PLAN.md`, "The way to the next batch". Steps 1 to 3 and 5 are done. **Step 4 waits for his answer since 1 January, 06:50 UTC:** shall the five things be built, and the full rewrite of the skills be left for later (`process-engineering/next-steps-2026-12-31/step-4-from-the-arcs.md`, some 2M tokens)? Weigh it again after the analysis of section 1: its first point, a rewritten text held against the old one, is what produced the false alarms of page 2. Step 6, the plan, has its two lists of open rows in `explorations/compile-ladder/plan-47/`.
+## 4. The way to the next batch
 
-## 5. What waits for him, one at a time, after that
+His order, as you heard it at 10:31 UTC; he confirmed the slip of the dictation and not each step: the arc's design, one arc as a trial that he sees, the arcs on the rest of the record, you load them all and talk until you have the full picture, from there you write the improvements to the skills, and then the batch is planned. `PLAN.md`, "The way to the next batch", has it with what else the plan needs: the probes' commits, the two lists of open rows in `explorations/compile-ladder/plan-47/`, item 727 before the planning, item 35 before the go if the batch takes `dispatch`.
 
-- **Item 703**, to be told; **item 727**, an ask before the planning. Both drafts: `process-engineering/next-steps-2026-12-31/two-asks.md`. **Items 35 and 728** and the word on "size conditions", from the probes: 35 before the go of the batch that takes `dispatch`.
-- **R-773:** whether the three points that he had not been told change his decision (`db0f556f-00eb`). It stands until he says otherwise.
-- The three questions of the FACTS report (`HELD.md`): which start is the rule, when a full pass over FACTS runs, who decides that a fact has ended. Whether the other counts of facts stay (`HELD.md`, 08:15).
-- The process for new stretches of the talk; whether the workflows of our process move beside the coordinator skill; `skills-settled.md`; review-queue items 663, 667, 692, 696, 711 (to be prepared first), 726.
-- **After the critical path, his order of 1 January, 01:08 UTC** (`75e7710a-6bc7`): the systematic review of the whole flow of information, by both lists (`process-engineering/workbench/arcs/README.md`), and his mid-term goal, a level of memory on top.
+## 5. What waits for him, one at a time, and after the trial
+
+- **To tell him with a fitting message:** how item 703 stands (`process-engineering/next-steps-2026-12-31/two-asks.md`, 2); after it the sentence "The briefs change only at the curator's yes" goes from `tools/record-landing/README.md`. The search for `xhigh` (`HELD.md`). The rules lost in the rewrites are 28, 15 of them his, and not 35 and 20.
+- **Item 727,** an ask before the planning (the same file, 1). The three questions at the end of the synthesis: the short boot as the rule, when a full pass over FACTS runs, what makes an old fact leave. Items 35, 728; R-773 (`db0f556f-00eb`).
+- **The message check before he reads** (`process-engineering/nothing-needs-you-2027-01-01/BEFORE-HE-READS.md`): a hook that holds a message back; it waits for his yes. Six proposals and a trial on long contexts, https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8 .
+- The two sentences of section 52 and a review point for each of the ten rules that went out.
+- `skills-settled.md`; whether the workflows of our process move beside the coordinator skill; review-queue items 663, 667, 692, 696, 711 (to be prepared first), 726.
+- **After the critical path, his order of 1 January, 01:08 UTC** (`75e7710a-6bc7`): the systematic review of the whole flow of information. The arcs on the record are its means.
 
 ## 6. Older, not urgent
 
@@ -99,10 +100,10 @@ For the skill writer's next task, all on the held list: loading both skills befo
 
 ## Session
 
-- The session runs on Opus (`model-now.sh`). The machine started at 04:08 UTC on 2 January, so the process stops at about 17:00 UTC if nothing comes before. The week began on 1 January at 10:00 UTC: about 3.6 % used at 15:40 UTC by `workbench.py --week`, whose weights were mended on 2 January and now meet his usage pages within a point.
-- **No check-in is armed, and no run or clone of ours is under way.**
+- The session runs on Opus (`model-now.sh`). The machine started at 04:08 UTC on 2 January, so the process stops at about 17:00 UTC. The week began on 1 January at 10:00 UTC; his page said 4 % at 15:46 UTC on 2 January.
+- **No check-in is armed, and no run or worker of ours is under way** but the clone that takes his comments on the design page.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name. GitHub: `gh api` REST only, no pull request unless he asks.
-- Pages: the arcs, https://claude.ai/artifact/GG6AnpMPUtyZMkrFuwsNzX ; what a long context does to you, https://claude.ai/artifact/HtBEDqTwQw6qtm7cuaX6X8 ; the two FACTS reports, written anew in plain words (from the talk, from our reports; the synthesis is off the page and comes anew after he has read them), https://claude.ai/artifact/NR1PKj5CmB3MTCrvEHh3Ke ; both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL (what landed long ago counts as settled); how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, the page for his reviews since 2 January 2027, https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC (made by `pages/skill-changes.py`; **not what he asked for**, section 1), and the one before it, frozen in the state of before the rewrite of 25 December, to which nobody writes, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (he has read up to change 111 there, 01:47 UTC on 2 January) ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
+- Pages beside those named above: the changes before the rewrite, frozen, to which nobody writes, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; what the rewrite did, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR (mine) and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL (the workers'); the workers' changes up to 2 January, both periods mixed, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the first arcs, given up as a page, https://claude.ai/artifact/GG6AnpMPUtyZMkrFuwsNzX ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
 - **Everything in this project is public.** It is agentic coding research done fully in public, with all session transcripts.
 - What a safety check stopped is not run again, on no model. A headless session or a side worker runs no whole suite.
 - Worktrees that go only at his word: `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe`, `fortress-wordprobe`; also left alone: `fortress-geq`, `fortress-harvest`, `fortress-sealed` (the team's original tree, built).
