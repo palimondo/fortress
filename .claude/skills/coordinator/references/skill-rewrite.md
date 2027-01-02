@@ -6,7 +6,7 @@ A skill steers everybody who loads it, and a change of one is small nearly every
 : Reading of a changed text by a worker that has only the skill, as the skill's own reader would read it.
 
 **draft**
-: Change that waits for the curator's yes to its exact words. It stands on the page of skill drafts, under "Proposed changes".
+: Change that waits for the curator's yes to its exact words. It stands on the page of skill drafts, under "Waiting for your yes".
 
 ## What a skill holds
 
@@ -40,7 +40,7 @@ It is for words that change what somebody does. A dead path only has to be right
 - When the curator comments on an item, every item above it is read, unless he says otherwise.
 - An item can have got a later change to the same passage. His word that he read up to it drops it only if that change was published before the word's time.
 - The landing of words that he approved gets no item. If a path or a section name was mended there, one item shows the mend alone.
-- For the page of skill drafts: its URL and source, the coordinator skill as the one that is compared, and a second section, "Proposed changes": the items that wait for the curator's yes, each shown against the text of today. When an approved item lands, a worker takes it off this section.
+- For the page of skill drafts: its source, `explorations/coordinator/pages/skill-changes.py`, whose head says where a new item goes and which URL to publish to; the coordinator skill as the one that is compared; and a second section, "Waiting for your yes": the items that wait for the curator's yes, each shown against the text of today. When an approved item lands, a worker takes it off this section. The page of before 2 January 2027 is frozen, and nobody writes to it.
 
 ### What waits for his yes
 
