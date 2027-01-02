@@ -66,7 +66,7 @@ The limit for a fact's length and the facts in the briefing were lost in the sam
 
 ## What we should do
 
-- Before a new instruction replaces an old one, a second reader compares it with your orders. [a-rewriting-held-against-the-orders]
+- Before a new instruction replaces an old one, a worker holds it against your orders. The coordinator's skill asks for that since 31 December. [a-rewriting-held-against-the-orders]
 - Before we shorten one file, we look at what each part of a start costs. A program shows it now for every start since September. [the-files-weigh-together]
 - What the coordinator has to read is a fixed step of its start. It seldom follows a rule to look something up. [a-step-and-not-a-rule]
 - Each fact keeps its number, and only one script writes the file, so every reference still leads to its fact. [numbers-instead-of-copies]

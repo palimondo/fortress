@@ -54,13 +54,12 @@ After that the coordinator read your decisions again at each start. From 5 Decem
 
 The lists work. Since 4 December they have named 213 facts, and the workers printed every one of them. A short fact is enough for a decision, if it keeps its conditions and says which choice is still yours. A clean-up does not stop the growth, so a fact has to be short and needed when it is written. Its text has to be checked against the source. And when an instruction is rewritten, rules get lost, as on 8 October [7, 11, 20, 26].
 
-Two proposals have not been tried. The program that writes FACTS could refuse line numbers, which came back after the clean-ups of October and December. And the writer of a fact could say what a worker would see without it: a failing test, a comment in the code, or nothing. It would go in only if the answer is nothing [11, 17].
+Two proposals from our reports are in force since 2 January. The program that writes FACTS refuses line numbers, which had come back after the clean-ups of October and December. And whoever enters a fact has to say what a worker would see without it: a failing test, a comment in the code, or nothing. It goes in only if the answer is nothing [11, 17].
 
-Three questions are for you:
+Two questions are for you:
 
 1. Some facts are about the Java machine alone, such as how it stores an array, and say nothing about Fortress. Do they belong in FACTS [11]?
-2. Shall the names of tests leave FACTS? On 24 November you said yes, if the reports name them. Then the matter was dropped [8].
-3. Who decides that a fact is no longer needed [8]?
+2. Who decides that a fact is no longer needed [8]?
 
 ## Sources
 
