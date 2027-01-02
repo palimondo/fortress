@@ -369,7 +369,7 @@ steps:
       wished for a smaller context from the start on.
     before: >-
       The light start of October had left both files out, and the coordinator
-      then missed what they hold.
+      missed what they hold.
     start: from what was known
     done: >-
       The curator ordered it on 29 December, and at each compaction of theirs
@@ -383,15 +383,15 @@ steps:
     held: nobody looked
     after: >-
       The skill still orders the long start. Nobody has looked whether the
-      coordinator misses a decision of which it knows only the title.
+      coordinator misses a decision whose title alone it knows.
     from: a9765526-469f.2,3 c9041940-18ba.1,2 dde175db-f87b.1,3
 known:
   the-files-weigh-together:
     state: does not work
     what: >-
       To shorten one file of the record by itself. A start costs the sum of all
-      files that it reads, and of what the app puts in before. Each time it was
-      made smaller by reading less.
+      files that it reads, and of what the app puts in before. Reading less
+      made it smaller each time.
     shown: >-
       After the cut of October INDEX was the largest with 74K tokens, and a
       month later a full start took 559K. `boots.py` measures each start, part
