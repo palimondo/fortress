@@ -126,7 +126,12 @@ Five rules hold for them:
 
 **The story of a step stands in fields that the writer chooses.** Most steps have `trouble`, `done`, `came` and `why`. From the comparison above come `meant`, what somebody wanted to reach, and `curator`, what you said about it later. Where a step needs more, the writer adds a field, such as `method`, `measured`, `example` or `refused`. The episodes work like this: all 221 tell the matter, the course, the outcome and what stood open. Some eighty other fields stand only where a matter needed them.
 
-**What we know now** stands at the end: what works, what doesn't, and by what one sees that. It says only what the steps show. What you have seen yourself counts as seen.
+**An arc is divided by topic, as the first ones were.** It has two kinds of sections, and each section has a name that says what it is about, and an ID:
+
+- **The steps,** in order of time, such as `arc:facts.a-few-hundred-bytes-each` or `arc:facts.searching-in-place-of-reading`. A step can join several episodes.
+- **What we know now,** at the end, such as `arc:facts.a-clean-up-does-not-last`. Such a section says what works or doesn't, and names the steps that show it, across all months. The first arc on FACTS has fifteen of them.
+
+What we know now says only what the steps show. What you have seen yourself counts as seen.
 
 ### One step as it would stand there
 
