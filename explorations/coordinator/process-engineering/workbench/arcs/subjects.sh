@@ -20,7 +20,7 @@ if [ "${1:-}" = --size ]; then exit; fi
 [ $old = 0 ] || { echo 'Not started: the run over the old episodes has not put them all in place (../accounts/rewrite/run.py status).'; exit 1; }
 [ ! -e "$out/answer.md" ] || { echo "Not started: $out/answer.md stands already."; exit 1; }
 id=$(python3 -c 'import uuid; print(uuid.uuid4())'); echo "$id" > "$tmp/session"; cd "$tmp/empty"
-FORTRESS_HEADLESS=1 CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000 claude -p --model "${READER_MODEL:-opus}" --effort xhigh --session-id "$id" --tools '' --strict-mcp-config --disable-slash-commands --setting-sources '' \
+FORTRESS_HEADLESS=1 CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000 claude -p --model "${READER_MODEL:-opus}" --effort high --session-id "$id" --tools '' --strict-mcp-config --disable-slash-commands --setting-sources '' \
     --system-prompt 'You read a long text whole and answer the question that stands at its head.' --output-format json < "$tmp/prompt.txt" > "$tmp/result.json" 2> "$tmp/err.txt"
 python3 - "$tmp/result.json" "$out/answer.md" <<'P' || { echo "The reader gave no answer: see $tmp/result.json and err.txt"; exit 1; }
 import json, sys

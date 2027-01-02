@@ -85,6 +85,7 @@ The coordinator watches what a job costs, tells you if it costs much more, and n
 ## references/delegating.md | Which tier runs what
 You hear of a lowered effort before you give your go
 - **25 December.** If your session runs at a lower effort, the workers of a batch run at it too. The coordinator tells you so before you give your go. The rewrite had dropped this.
+- **2 January.** That sentence is gone again: change 255 above.
 - **31 December.** One sentence went: that a piece of work goes to a model by the judgement that it takes, and not by its name. The list of what each model does well stays.
 
 ## references/delegating.md | Ways to start a worker

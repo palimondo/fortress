@@ -38,8 +38,8 @@ CLOSED = ('--strict-mcp-config', '--disable-slash-commands', '--setting-sources'
 SCRIPTS = R.ROOT + '/.claude/skills/coordinator/scripts/'; WB = os.path.dirname(HERE)
 PROGRAMS = ['python3 ' + p for p in (SCRIPTS + 'workbench.py', SCRIPTS + 'annotate/marks.py', WB + '/phases/map.py', ACC + '/episode.py', HERE + '/arc.py')] + ['git -C %s %s' % (R.ROOT, c) for c in ('show', 'log', 'diff')]
 EARLIER = CO + 'tools/facts-extract.sh history'                    # the earlier texts of one entry of the record: history:F-35
-HOW = {'control': dict(cwd=DESK['control'], tools=FILES, more=CLOSED, effort='xhigh'),
-       'arc': dict(cwd=DESK['arc'], tools=('Bash',) + FILES, more=CLOSED + ('--allowedTools',) + tuple('Bash(%s *)' % p for p in PROGRAMS) + ('Bash(%s*)' % EARLIER,), effort='xhigh')}
+HOW = {'control': dict(cwd=DESK['control'], tools=FILES, more=CLOSED, effort='high'),
+       'arc': dict(cwd=DESK['arc'], tools=('Bash',) + FILES, more=CLOSED + ('--allowedTools',) + tuple('Bash(%s *)' % p for p in PROGRAMS) + ('Bash(%s*)' % EARLIER,), effort='high')}
 LIVING = [CO + n for n in ('FACTS.md', 'FACTS-history.md', 'POSITIONS.md', 'POSITIONS-history.md', 'PLAN.md', 'PLAN-history.md', 'HELD.md', 'BOOT.md', 'INDEX.md',
     'review-queue.md', 'review-queue-history.md')] + [R.ROOT + '/explorations/fortress-gap-ledger.md', R.ROOT + '/explorations/fortress-gap-ledger-history.md']     # the record itself is no report
 LENGTH = {'control': 2900, 'lens': 1500, 'final': 2200}            # words of a report, somewhat above what its brief asks for
@@ -183,8 +183,8 @@ def final():
     os.makedirs(T + 'final', exist_ok=True); s = R.session_for('final', 'session'); p = T + 'final/report.md'; f = SUB + '/evidence/'
     cost = 'What it cost, in tokens written: ' + ', '.join('%s %.2fM' % (n, spent(k) / 1e6) for k, n in (('arc', 'the arc'), ('control', 'the control sample'), ('reader', 'the reader'), ('ends', 'the check of what one knows'), ('lens', 'the mending of the arc')) if k in STEPS) + '.'
     a = R.call('final', 'write', brief('final.md', 'The arc: %s/arc.yaml' % SUB, *['The control sample: %s/reports/control.md\nWhat the arc\'s writer made of the arc, as a report in the same form: %s/reports/workbench.md' % (SUB, SUB)] * CONTROL,
-        'The reader\'s page and the check, made before the arc was mended: %sreader.md, %sends.md' % (f, f), 'What the workbench lacked, by the arc\'s writer: %swhat-the-workbench-lacked.md' % f, cost, 'Your file: ' + p), s, True, effort='xhigh')
-    there(p); sound('final', 'final', p, s, effort='xhigh'); end('final', a, [(p, 'reports/final.md')], 'the final report, not read again yet')
+        'The reader\'s page and the check, made before the arc was mended: %sreader.md, %sends.md' % (f, f), 'What the workbench lacked, by the arc\'s writer: %swhat-the-workbench-lacked.md' % f, cost, 'Your file: ' + p), s, True, effort='high')
+    there(p); sound('final', 'final', p, s, effort='high'); end('final', a, [(p, 'reports/final.md')], 'the final report, not read again yet')
 def again():
     if done('again'): return
     page = T + 'again/page.md'; os.makedirs(T + 'again', exist_ok=True)
@@ -198,8 +198,8 @@ def arc_end():
 def final_end():
     if done('final-end'): return
     s = R.state['final']['session']; p = T + 'final/report.md'
-    a = R.call('final-end', 'mend', 'Read your brief and follow it: %s/mend.md\n\nThe reader\'s page: %sagain/page.md; yours is the part on the final report. Your file: %s. It has %d words.' % (HERE, T, p, words(p)), s, False, effort='xhigh')
-    sound('final-end', 'final', p, s, effort='xhigh'); end('final-end', a, [(p, 'reports/final.md')], 'the final report, mended and cut, ready for the curator')
+    a = R.call('final-end', 'mend', 'Read your brief and follow it: %s/mend.md\n\nThe reader\'s page: %sagain/page.md; yours is the part on the final report. Your file: %s. It has %d words.' % (HERE, T, p, words(p)), s, False, effort='high')
+    sound('final-end', 'final', p, s, effort='high'); end('final-end', a, [(p, 'reports/final.md')], 'the final report, mended and cut, ready for the curator')
 
 def key_of(f): return f.__name__.replace('_', '-')
 def together(*steps):                      # side by side; what one of them lacks does not stop the other

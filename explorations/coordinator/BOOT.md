@@ -72,7 +72,7 @@ For the skill writer's next task, all on the held list: loading both skills befo
 
 ## 6. Older, not urgent
 
-- 17 facts from beside the batches without a clarity pass (`unpassed.py --beside`). `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. `workbench.py --named Q-N` looks for settled items in the wrong file. An effort in the `OPUS` line of the landing's and the orientation's scripts. The orientation part, 24.2K characters against his 8 to 12K.
+- 17 facts from beside the batches without a clarity pass (`unpassed.py --beside`). `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. `workbench.py --named Q-N` looks for settled items in the wrong file. The orientation part, 24.2K characters against his 8 to 12K.
 - What parallel work costs, and why four threads run slower than one, promised on 25 December at 10:32. The three counts after the next batch (`HELD.md`). The benchmark suite, designed with him before phase 7.
 - Fable may judge a sharpened principle, and its words are never taken over: "That I'd allow, if its words aren't applied verbatim. But I'd need the page update to check that."
 - `clone-at-arrival.py` is on trial since 25 December, 10:03 UTC; the count is owed after about five contexts and 150 messages.

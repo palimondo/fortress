@@ -72,7 +72,7 @@ What the system card says is in `explorations/reviews/opus-5-6-system-card-2026-
 - Sonnet, high: the second reader, one of the two sorters, the attack with the words, the check of the page.
 - Opus, medium: the checker of the readers, the other sorter, the one set of kinds, the causes, the attack with the numbers, the page.
 
-This departs from `references/delegating.md` of the `coordinator` skill in one point: there every Opus worker runs at `xhigh`.
+When this was planned, on 24 December 2026, `references/delegating.md` of the `coordinator` skill still asked for `xhigh` for every Opus worker. That is gone.
 
 ## The lenses
 
