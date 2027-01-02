@@ -119,7 +119,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><a href="#arc-design-4">4. The technical design</a>
 <ul><li><a href="#arc-design-4-2">The IDs</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-3">One name for one thing</a>: <span class="tagged">new</span></li><li><a href="#arc-design-4-4">The fields</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-5">One step as it would stand there</a>: <span class="tagged">changed</span></li><li><a href="#arc-design-4-7">The commands</a>: <span class="tagged">changed</span></li></ul></li>
 <li><a href="#arc-design-5">5. How new talk becomes episodes and arcs by itself</a>: <span class="tagged">new</span>
-<ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">What it costs</a>: <span class="tagged">new</span></li></ul></li>
+<ul><li><a href="#arc-design-5-1">What runs today</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-2">Why it stops there</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-3">The steps</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-4">When does new talk still belong to the last episode?</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-5">When it runs</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-6">Where episodes and arcs lie</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-7">What keeps it safe</a>: <span class="tagged">new</span></li><li><a href="#arc-design-5-8">What it costs</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-6">6. The trial</a>: <span class="tagged">new</span>
 <ul><li><a href="#arc-design-6-1">First: the newest talk</a>: <span class="tagged">new</span></li><li><a href="#arc-design-6-2">Then: FACTS once more, and the boot beside it</a>: <span class="tagged">new</span></li><li><a href="#arc-design-6-3">The cost of both</a>: <span class="tagged">new</span></li></ul></li>
 <li><a href="#arc-design-7">7. What is open</a>: <span class="tagged">new</span></li>
@@ -389,26 +389,50 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <h3>The steps</h3>
 <ol>
 <li><span><strong>The points are marked,</strong> as today.</span></li>
-<li><span><strong>A small model joins the chains.</strong></span> <span>It gets the lines of the new chains, the episodes that are still open and those that ended last.</span> <span>It says to which episode each chain belongs, which ones begin something new, and which episode has ended.</span> <span>For the talk since 1 January this is a question of 1,700 tokens.</span> <span>An episode ends when you are content with it, or when nothing has come to it for three days.</span></li>
+<li><span><strong>A small model joins the chains.</strong></span> <span>It gets the lines of the new chains, and for each one the last episodes on its subject, however old they are.</span> <span>It says which chains go on from an episode and which begin something new.</span> <span>What decides that stands below, under &quot;When does new talk still belong to the last episode?&quot;</span></li>
 <li><span><strong>A script gathers the material.</strong></span> <span>For each episode: the talk of its chains, the sentence on each point, what the workers of these hours were told and gave back, and the commits.</span> <span>The talk alone is some 52,000 characters for an episode in the middle, which is 14,000 tokens.</span> <span>So a writer can get it whole.</span></li>
-<li><span><strong>A strong model writes the episode,</strong> from this material and with no tools.</span> <span>If the episode is open, it also gets the account that stands.</span> <span>It writes the account anew from the talk itself, and not from the old account alone.</span> <span>Otherwise a mistake or a gap would go from one version to the next.</span></li>
+<li><span><strong>A strong model writes the episode,</strong> from this material and with no tools.</span> <span>If the talk goes on from an episode, the writer also gets the account that stands.</span> <span>It writes the account anew from the talk itself, and not from the old account alone.</span> <span>Otherwise a mistake or a gap would go from one version to the next.</span></li>
 <li><span><strong>A second model holds the account against the same material,</strong> and says what is wrong and what is missing.</span> <span>The writer mends it once.</span> <span>A script checks the form and every ID.</span></li>
 <li><span><strong>The episode goes to its arcs.</strong></span> <span>A script finds them by the topics of its points.</span> <span>For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true.</span> <span>A script puts this in with the date and the episode's ID.</span> <span>It refuses the answer if any other section would change.</span> <span>If the episode adds nothing to an arc, nothing is written.</span> <span>An episode that fits no arc waits.</span> When a second one on the same subject comes, a new arc begins.</li>
 <li><span><strong>All of it is committed and pushed,</strong> with the annotations.</span></li>
 </ol>
-<p><span>An episode that is still open stands in an arc as one open step.</span> <span>That step is written again with the episode, until the episode has ended.</span> <span>After that neither is touched, and what comes later is added below.</span></p>
+<p><span>An episode is written again only when something joins it, and then its step in an arc is written again too.</span> <span>Otherwise neither is touched.</span> <span>A new episode adds something below.</span></p>
 </section>
 <section class="part item fresh" id="arc-design-5-4">
-<h3>When it runs</h3>
-<p><span><strong>When a part of the talk ends,</strong> by a compaction or a <code>/clear</code>, and after a pause of three hours.</span> <span>At these moments the coordinator loses its own view of the talk.</span> <span>After each turn would be too often, because an open episode would then be written ten times a day.</span></p>
-<p><span>It takes some minutes until the last talk is marked and the episodes are written.</span> <span>The boot does not wait for that.</span> <span>For the last hours the coordinator has the summary and the inventory.</span></p>
+<h3>When does new talk still belong to the last episode?</h3>
+<p><span>The draft before this one closed an episode after three days without news.</span> <span>That number was a guess of the coordinator's.</span> <span>You asked what the episodes that we have say about it.<span class="src" data-t=" [ac726435-8f74, evidence/episode-ends.py]"></span></span></p>
+<p><span><strong>How we split them on 31 December.</strong></span> <span>No clock was used.</span> <span>First a writer had made a file for each fault, and that tore one talk into several files.</span> <span>So for each stretch of the talk one worker read all files and decided anew which of them are one talk.</span> <span>The question was whether one message led to the next. 78 accounts were joined from several files that way, and 62 files or parts were kept apart, each with its reason.</span></p>
+<ul>
+<li><span><strong>Joined:</strong> one question or one finding led to the next, or one message of yours began both.</span></li>
+<li><span><strong>Kept apart:</strong> the talk had a new occasion, or went its own way with a question of its own.</span> <span>That also holds for two talks on the same subject in the same night.</span> <span>In 14 of the 62 cases the reason says too that both would not fit into one account.</span></li>
+</ul>
+<p><span><strong>What a clock would have done.</strong></span> <span>The coordinator counted the silences inside the 221 episodes, and the time between an episode and the next one on the same subject.</span></p>
+<ul>
+<li><span><strong>After a day without news,</strong> the matter still came back in the same episode in 28 percent of the cases.</span> <span>After two days it was 9 percent, after three days 5, and after a week 1.</span></li>
+<li><span><strong>Three days would have cut ten episodes in two.</strong></span> <span>The longest silence was seventeen days.</span> <span>On 1 December you forbade the specification to name rows of the gap ledger.</span> <span>The clean-up was done on 24 December.</span> <span>That is one matter.</span></li>
+<li><span><strong>A short silence doesn't join either.</strong></span> <span>Of the new episodes on a subject that we had already, 41 percent began within three days after the last one, or beside it.</span> <span>They were new matters all the same.</span></li>
+</ul>
+<p><span>So time says how likely it is, and it can't decide.</span></p>
+<p><span><strong>The rule from the data: an episode is never closed.</strong></span> <span>For each new chain the model asks two questions about the last episodes on its subject:</span></p>
+<ol>
+<li><span><strong>Does the new talk go on from the episode?</strong></span> <span>It answers the last step, or carries out or takes up what stood open there.</span> <span>Then it joins, also after weeks.</span></li>
+<li><span><strong>Or does it have a new occasion and go its own way?</strong></span> <span>Then it is a new episode, also if it is the same subject and the same night.</span> <span>The arc ties the two together, and says when a trouble came back.</span></li>
+</ol>
+<p><span>If an account would no longer fit into five minutes of listening, the part with a question of its own becomes an episode of its own.</span></p>
+<p><span>A script gives the model what it can find: what stood open in the episode, how long it has been silent, and whether a point of the new talk is linked to one of its points.</span> <span>Such a link helps and does not decide either.</span> <span>It was there in 47 percent of the cases where the matter came back after more than a day, and in 24 percent of the new episodes within a week.</span></p>
+<p><span><strong>What this data can't tell.</strong></span> <span>It shows how one reader for each stretch cut the talk, and the coordinator had chosen the stretches before.</span> <span>You accepted three accounts and did not look at the cuts.</span></p>
 </section>
 <section class="part item fresh" id="arc-design-5-5">
-<h3>Where episodes and arcs lie</h3>
-<p><span><strong>The annotations go with the backup of the transcripts. The episodes and the arcs do not.</strong></span> <span>They lie on <code>main</code>, and somebody commits them by hand.</span></p>
-<p><span>They should move to the other lenses, into the folder of the workbench that the backup commits and pushes.</span> <span>A step that runs by itself can't write to <code>main</code>: while a batch is gathered there, nobody may commit.</span> <span>In the workbench's folder one lock and one commit serve all levels.</span> <span>The briefs and the programs stay on <code>main</code>.</span> <span>Links from our reports to an episode have to be changed once.</span></p>
+<h3>When it runs</h3>
+<p><span><strong>When a part of the talk ends,</strong> by a compaction or a <code>/clear</code>, and after a pause of three hours.</span> <span>At these moments the coordinator loses its own view of the talk.</span> <span>After each turn would be too often, because an episode would then be written ten times a day.</span></p>
+<p><span>It takes some minutes until the last talk is marked and the episodes are written.</span> <span>The boot does not wait for that.</span> <span>For the last hours the coordinator has the summary and the inventory.</span></p>
 </section>
 <section class="part item fresh" id="arc-design-5-6">
+<h3>Where episodes and arcs lie</h3>
+<p><span><strong>The annotations go with the backup of the transcripts. The episodes and the arcs do not.</strong></span> <span>They lie on <code>main</code>, and somebody commits them by hand.</span></p>
+<p><span>They move to the other lenses, into the folder of the workbench that the backup commits and pushes.</span> <span>You agreed to this and to the pause of three hours.<span class="src" data-t=" [ac726435-8f74]"></span> A step that runs by itself can't write to <code>main</code>: while a batch is gathered there, nobody may commit.</span> <span>In the workbench's folder one lock and one commit serve all levels.</span> <span>The briefs and the programs stay on <code>main</code>.</span> <span>Links from our reports to an episode have to be changed once.</span></p>
+</section>
+<section class="part item fresh" id="arc-design-5-7">
 <h3>What keeps it safe</h3>
 <ul>
 <li><span>The models get no tools, so they can change nothing.</span> <span>A script writes the files.</span></li>
@@ -417,7 +441,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><span>Each episode says that it was written by this process, until a person has looked at it.</span></li>
 </ul>
 </section>
-<section class="part item fresh" id="arc-design-5-7">
+<section class="part item fresh" id="arc-design-5-8">
 <h3>What it costs</h3>
 <p><span>Some 0.1 million tokens each time an episode is written, with its check and its arcs, in place of 0.4.</span> <span>With two episodes a day, each written twice on average, that is some 2.8 million tokens a week, or 0.7 percent of your week.</span> <span>These are estimates, and the trial counts them.</span></p>
 </section>
@@ -433,6 +457,7 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 <li><span><strong>The episode on FACTS and the arcs is written three times,</strong> after each of the three parts, as if the process had run.</span> <span>Then it is written once more, in one go from everything.</span> <span>If the third version lacks something that the single one has, then writing again and again loses things.</span></li>
 <li><span><strong>We look for your feedback in it:</strong> the style that you refused, the order of the reports, the doubt about what facts are worth, the page that you called a hodge podge, the weight of the whole record, an arc that is no report, the way down, the fields, the names as IDs.</span> <span>Each has to be there, with what it changed.</span></li>
 <li><span><strong>The arc on FACTS gets the episode,</strong> in the state before the morning of 2 January.</span> <span>A clone then added the short start and the weight of all files by hand.</span> <span>The process has to find these two places by itself, and leave the other sections as they are.</span></li>
+<li><span><strong>The small model decides sixty old cases,</strong> without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week.</span> <span>Where it decides otherwise than we did, somebody reads the talk and says who was right.</span></li>
 </ol>
 <p><span>You hear the episode and see the changed sections of the arc.</span> <span>What you find goes into the briefs.</span> <span>After that the process is switched on.</span></p>
 </section>
@@ -447,11 +472,11 @@ section.fresh { border-left: 4px solid var(--add-rule); padding-left: .8rem; }
 </section>
 <section class="part item fresh" id="arc-design-6-3">
 <h3>The cost of both</h3>
-<p><span>Some 1.9 million tokens, or half a percent of your week:</span></p>
+<p><span>Some 2 million tokens, or half a percent of your week:</span></p>
 <ul>
 <li><span>0.1 for the new names of the fields</span></li>
 <li><span>0.4 to build the steps of section 5</span></li>
-<li><span>0.4 for the trial on the newest talk</span></li>
+<li><span>0.5 for the trial on the newest talk, with the sixty old cases</span></li>
 <li><span>0.4 for the two arcs with their check</span></li>
 <li><span>0.25 for the commands</span></li>
 <li><span>0.35 for the tests of the two arcs</span></li>

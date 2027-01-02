@@ -238,18 +238,46 @@ And there is a leak, found on 2 January. **When a clone takes your comments on a
 ### The steps
 
 1. **The points are marked,** as today.
-2. **A small model joins the chains.** It gets the lines of the new chains, the episodes that are still open and those that ended last. It says to which episode each chain belongs, which ones begin something new, and which episode has ended. For the talk since 1 January this is a question of 1,700 tokens. An episode ends when you are content with it, or when nothing has come to it for three days.
+2. **A small model joins the chains.** It gets the lines of the new chains, and for each one the last episodes on its subject, however old they are. It says which chains go on from an episode and which begin something new. What decides that stands below, under "When does new talk still belong to the last episode?"
 3. **A script gathers the material.** For each episode: the talk of its chains, the sentence on each point, what the workers of these hours were told and gave back, and the commits. The talk alone is some 52,000 characters for an episode in the middle, which is 14,000 tokens. So a writer can get it whole.
-4. **A strong model writes the episode,** from this material and with no tools. If the episode is open, it also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
+4. **A strong model writes the episode,** from this material and with no tools. If the talk goes on from an episode, the writer also gets the account that stands. It writes the account anew from the talk itself, and not from the old account alone. Otherwise a mistake or a gap would go from one version to the next.
 5. **A second model holds the account against the same material,** and says what is wrong and what is missing. The writer mends it once. A script checks the form and every ID.
 6. **The episode goes to its arcs.** A script finds them by the topics of its points. For each one a strong model gets the arc and the episode, and answers only with what changes: a new step, a sentence more in a named section, or a sentence there that is no longer true. A script puts this in with the date and the episode's ID. It refuses the answer if any other section would change. If the episode adds nothing to an arc, nothing is written. An episode that fits no arc waits. When a second one on the same subject comes, a new arc begins.
 7. **All of it is committed and pushed,** with the annotations.
 
-An episode that is still open stands in an arc as one open step. That step is written again with the episode, until the episode has ended. After that neither is touched, and what comes later is added below.
+An episode is written again only when something joins it, and then its step in an arc is written again too. Otherwise neither is touched. A new episode adds something below.
+
+### When does new talk still belong to the last episode?
+
+The draft before this one closed an episode after three days without news. That number was a guess of the coordinator's. You asked what the episodes that we have say about it. [ac726435-8f74, evidence/episode-ends.py]
+
+**How we split them on 31 December.** No clock was used. First a writer had made a file for each fault, and that tore one talk into several files. So for each stretch of the talk one worker read all files and decided anew which of them are one talk. The question was whether one message led to the next. 78 accounts were joined from several files that way, and 62 files or parts were kept apart, each with its reason.
+
+- **Joined:** one question or one finding led to the next, or one message of yours began both.
+- **Kept apart:** the talk had a new occasion, or went its own way with a question of its own. That also holds for two talks on the same subject in the same night. In 14 of the 62 cases the reason says too that both would not fit into one account.
+
+**What a clock would have done.** The coordinator counted the silences inside the 221 episodes, and the time between an episode and the next one on the same subject.
+
+- **After a day without news,** the matter still came back in the same episode in 28 percent of the cases. After two days it was 9 percent, after three days 5, and after a week 1.
+- **Three days would have cut ten episodes in two.** The longest silence was seventeen days. On 1 December you forbade the specification to name rows of the gap ledger. The clean-up was done on 24 December. That is one matter.
+- **A short silence doesn't join either.** Of the new episodes on a subject that we had already, 41 percent began within three days after the last one, or beside it. They were new matters all the same.
+
+So time says how likely it is, and it can't decide.
+
+**The rule from the data: an episode is never closed.** For each new chain the model asks two questions about the last episodes on its subject:
+
+1. **Does the new talk go on from the episode?** It answers the last step, or carries out or takes up what stood open there. Then it joins, also after weeks.
+2. **Or does it have a new occasion and go its own way?** Then it is a new episode, also if it is the same subject and the same night. The arc ties the two together, and says when a trouble came back.
+
+If an account would no longer fit into five minutes of listening, the part with a question of its own becomes an episode of its own.
+
+A script gives the model what it can find: what stood open in the episode, how long it has been silent, and whether a point of the new talk is linked to one of its points. Such a link helps and does not decide either. It was there in 47 percent of the cases where the matter came back after more than a day, and in 24 percent of the new episodes within a week.
+
+**What this data can't tell.** It shows how one reader for each stretch cut the talk, and the coordinator had chosen the stretches before. You accepted three accounts and did not look at the cuts.
 
 ### When it runs
 
-**When a part of the talk ends,** by a compaction or a `/clear`, and after a pause of three hours. At these moments the coordinator loses its own view of the talk. After each turn would be too often, because an open episode would then be written ten times a day.
+**When a part of the talk ends,** by a compaction or a `/clear`, and after a pause of three hours. At these moments the coordinator loses its own view of the talk. After each turn would be too often, because an episode would then be written ten times a day.
 
 It takes some minutes until the last talk is marked and the episodes are written. The boot does not wait for that. For the last hours the coordinator has the summary and the inventory.
 
@@ -257,7 +285,7 @@ It takes some minutes until the last talk is marked and the episodes are written
 
 **The annotations go with the backup of the transcripts. The episodes and the arcs do not.** They lie on `main`, and somebody commits them by hand.
 
-They should move to the other lenses, into the folder of the workbench that the backup commits and pushes. A step that runs by itself can't write to `main`: while a batch is gathered there, nobody may commit. In the workbench's folder one lock and one commit serve all levels. The briefs and the programs stay on `main`. Links from our reports to an episode have to be changed once.
+They move to the other lenses, into the folder of the workbench that the backup commits and pushes. You agreed to this and to the pause of three hours. [ac726435-8f74] A step that runs by itself can't write to `main`: while a batch is gathered there, nobody may commit. In the workbench's folder one lock and one commit serve all levels. The briefs and the programs stay on `main`. Links from our reports to an episode have to be changed once.
 
 ### What keeps it safe
 
@@ -280,6 +308,7 @@ The talk about FACTS and the arcs since 31 December is a good case. It has run o
 2. **The episode on FACTS and the arcs is written three times,** after each of the three parts, as if the process had run. Then it is written once more, in one go from everything. If the third version lacks something that the single one has, then writing again and again loses things.
 3. **We look for your feedback in it:** the style that you refused, the order of the reports, the doubt about what facts are worth, the page that you called a hodge podge, the weight of the whole record, an arc that is no report, the way down, the fields, the names as IDs. Each has to be there, with what it changed.
 4. **The arc on FACTS gets the episode,** in the state before the morning of 2 January. A clone then added the short start and the weight of all files by hand. The process has to find these two places by itself, and leave the other sections as they are.
+5. **The small model decides sixty old cases,** without seeing how we cut them: thirty where a matter came back after more than a day, and thirty where a new episode began on the same subject within a week. Where it decides otherwise than we did, somebody reads the talk and says who was right.
 
 You hear the episode and see the changed sections of the arc. What you find goes into the briefs. After that the process is switched on.
 
@@ -293,11 +322,11 @@ FACTS, because there is a first arc and a report to compare with. The boot, beca
 
 ### The cost of both
 
-Some 1.9 million tokens, or half a percent of your week:
+Some 2 million tokens, or half a percent of your week:
 
 - 0.1 for the new names of the fields
 - 0.4 to build the steps of section 5
-- 0.4 for the trial on the newest talk
+- 0.5 for the trial on the newest talk, with the sixty old cases
 - 0.4 for the two arcs with their check
 - 0.25 for the commands
 - 0.35 for the tests of the two arcs
