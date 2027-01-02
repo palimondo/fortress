@@ -20,3 +20,15 @@
 {"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/reports.py", "version": "0c3b616cd266", "how": "read", "part": "1-30"}
 {"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/README.md", "version": "2a7de011e01d", "how": "searched", "part": "27-27 45-45 70-70 77-77 94-94 97-97", "words": "correction\\|wrong\\|three errors\\|mended"}
 {"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "c047aace1eb5", "how": "read", "part": "part"}
+{"id": "bab62286-5d93", "file": ".claude/hooks/reads-back.py", "version": "1aba8d487ad5", "how": "read", "part": "part"}
+{"id": "bab62286-5d93", "file": ".claude/skills/coordinator/references/sources.md", "version": "762efeb30806", "how": "searched", "part": "1138-1138, filtered", "words": "🧱"}
+{"id": "bab62286-5d93", "file": ".claude/skills/coordinator/SKILL.md", "version": "7ad5600e14aa", "how": "searched", "part": "172-172 251-251, filtered", "words": "🧱"}
+{"id": "bab62286-5d93", "file": ".claude/skills/coordinator/scripts/annotate/reading_back.py", "version": "a77c1cb3553a", "how": "searched", "part": "22-22", "words": "🧱"}
+{"id": "bab62286-5d93", "file": ".claude/hooks/reads-back.py", "version": "1aba8d487ad5", "how": "searched", "part": "33-33", "words": "🧱"}
+{"id": "bab62286-5d93", "file": ".claude/hooks/test_reads_back.py", "version": "0ccc34cc3d38", "how": "searched", "part": "33-33 43-43", "words": "🧱"}
+{"id": "1ac05eb4-2fa6", "file": ".claude/skills/coordinator/references/sources.md", "version": "762efeb30806", "how": "read", "part": "1138-1138, filtered"}
+{"id": "1ac05eb4-2fa6", "file": "explorations/coordinator/pages/skill-changes.py", "version": "dfa90e60025f", "how": "read", "part": "1-40"}
+{"id": "1ac05eb4-2fa6", "file": "explorations/coordinator/pages/skill-changes-since.md", "version": "98d0858e0a8c", "how": "searched", "part": "59-59 64-64", "words": "reads back"}
+{"id": "efcfbb22-f701", "file": "explorations/coordinator/pages/skill-changes-since.md", "version": "98d0858e0a8c", "how": "read", "part": "50-70"}
+{"id": "efcfbb22-f701", "file": "explorations/coordinator/pages/skill-changes.html", "version": "c85acd834e2e", "how": "searched", "part": "1-1", "words": "."}
+{"id": "efcfbb22-f701", "file": "explorations/coordinator/pages/skill-changes.html", "version": "c85acd834e2e", "how": "searched", "part": "1-1", "words": "<title>"}
