@@ -244,7 +244,7 @@ You asked whether the episodes and the arcs make good use of the annotations and
 
 **Hardly, so far.** Each point of the talk has a role: a question, an order, a yes, a no, a promise, a statement, something taken back. Beside the role can stand that it is to hold from now on, holds under a condition, is not sure, or is put off. Ties lead from a point to what it answers, and to what it replaces or takes back. The makers of the episodes used the points as addresses only. The writer of the first arc on FACTS asked the annotations 43 times, mostly by day and by speaker, and once by a role. No check has used a role or a tie.
 
-**What a role shows without a model.** The arc said that you refused limits of length. None of its three pointers is a no. All three are marked "to hold from now on", and two of them "under a condition". So a script would have stopped that sentence. The coordinator tried the same on all episodes: 141 sentences say that you refused something or objected to it. Behind 131 of them stands a point that is marked as a no, or as finding a fault. Ten are left to look at, and most of these are harmless. So for some words, such as refused, promised and took back, a script compares the word with the role. It raises a question and decides nothing.
+**The role stands beside each passage, and the model that checks reads both.** The arc said that you refused limits of length. None of the three passages below it is a no. All three are marked "to hold from now on", and two of them "under a condition". The model sees the sentence, your words and these roles on one sheet. A script alone can't make that comparison, because nothing in a summary says which kind of point its sentence speaks of. The trial script had a list of words for it, such as "refused", and that is out (you, 2 January).
 
 **One script draws the context, in two widths.** [evidence/context-by-marks.py, tried on 2 January]
 
@@ -268,7 +268,7 @@ For a whole episode, in the middle, that is some 21,000 characters, or 6,000 tok
 
 For one passage that is 2,500 characters in the middle, and 14,000 at most.
 
-**The script goes wide by itself** when one of four things is so: the small model found no full support, a word doesn't fit the role, a later word took the place of the passage, or the same message holds a yes beside a no or beside something put off.
+**The script goes wide by itself** when one of three things is so: the small model found no full support, a later word took the place of the passage, or the same message holds a yes beside a no or beside something put off.
 
 **Two real cases:**
 
@@ -305,7 +305,7 @@ So we never had it as a mechanical step. Each checker had to open the sources by
 
 **The check, in six steps:**
 
-1. **A script looks, without a model.** Does each pointer lead somewhere? Does each field name a source? Does each quotation stand word for word in the source? Which numbers and dates of a sentence are not in the source? Does a word such as "refused" fit the role of a passage?
+1. **A script looks, without a model.** Does each pointer lead somewhere? Does each field name a source? Does each quotation stand word for word in the source? Which numbers and dates of a sentence are not in the source?
 2. **The script puts the sheet together.** For each section it prints the sentences with a number, and below them what the pointers lead to, in the narrow width. A bare "Yes" tells a reader nothing without the question. Below a step of an arc also stand the fields of its episodes.
 3. **A small model answers one narrow question for each sentence:** which of these sources carries it, and does it carry all of it? It can say "all", "only this part", "the source says otherwise" or "nothing here". The script refuses an answer that names a source which isn't on the sheet. If all sentences are carried, the section has passed.
 4. **If the source says otherwise, or two passages pull against each other,** a larger model gets the wide context and says what holds. The writer corrects the sentence by that, and it goes through step 3 again.
