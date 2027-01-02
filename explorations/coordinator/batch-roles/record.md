@@ -27,7 +27,7 @@ A rung that did not land leaves no code here. Take its `REPORT.md` and `SKEPTIC.
 
 A rung's lines are drafts. You own the wording of each entry, since the next batch acts on it without opening the report.
 
-Ask of each draft first what a later worker or planner would see if it were missing. A test that fails, a message, or a comment at that place in the code tells them by itself, and then the draft does not go in. It goes in only if nothing would tell them in time. So a repair that only makes Fortress do what anybody expects gives no entry: its test and the closed row hold that. Name what you found, as the test or the comment, and not a mistake that somebody might make: for every draft one can think of such a mistake. Your answer stands in `RECORD.md`, and not in the entry.
+Ask of each draft first what a later worker or planner would see if it were missing. A test that fails, a message, or a comment at that place in the code tells them by itself, and then the draft does not go in. It goes in only if nothing would tell them in time. So a repair that only makes Fortress do what anybody expects gives no entry: its test and the closed row hold that. Name the test or the comment itself. That somebody might make a mistake is no answer, since one can think of a mistake for every draft. Your answer stands in `RECORD.md`, and not in the entry.
 
 An entry whose row this batch closes is looked at too: if nothing in it is needed any more, move it into its history with `record.py remove`, and say why.
 

@@ -124,7 +124,7 @@ section.part.group > details.beside { margin-top: 22px; }
 <header class="masthead">
 <p class="eyebrow">Fortress revival &middot; coordinator skill &middot; changes since the rewrite &middot; 2 January 2027</p>
 <h1>Changes since the rewrite</h1>
-<p class="standfirst">Where the coordinator skill of today differs from the text that the rewrite of 25 December 2026 left: 42 changes. All of them are in the skill. What the rewrite itself did stands on <a href="https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR">the page of both texts</a>, and the changes from before it on <a href="https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr">the frozen page</a>.</p>
+<p class="standfirst">Where the coordinator skill of today differs from the text that the rewrite of 25 December 2026 left: 43 changes. All of them are in the skill. What the rewrite itself did stands on <a href="https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR">the page of both texts</a>, and the changes from before it on <a href="https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr">the frozen page</a>.</p>
 </header>
 <nav class="parts" aria-label="Sections">
 <h2>Sections</h2>
@@ -167,19 +167,20 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l289">289 &middot; Only the rung that goes against your word waits, and the rest of the batch lands</a></li>
 <li><a href="#l290">290 &middot; During a batch, the main tree is closed only while the changes are merged</a></li>
 <li><a href="#l291">291 &middot; After a landing, a script updates the revival page and your widget</a></li>
-<li><a href="#l292">292 &middot; The review after a batch also looks at open points, at gaps that were left, and at our remedies</a></li>
+<li><a href="#l292">292 &middot; The instructions for the planner and for both reviews are files</a></li>
 <li><a href="#l293">293 &middot; A change of a skill is written on a branch and lands after a fresh reader</a></li>
 <li><a href="#l294">294 &middot; A text written anew is held against what you ordered</a></li>
 <li><a href="#l295">295 &middot; How a question on our own past is answered</a></li>
 <li><a href="#l296">296 &middot; A study starts from the lenses, and leaves its finds where the next one sees them</a></li>
+<li><a href="#l297">297 &middot; A new fact goes in only if nothing else would tell a worker</a></li>
 </ul>
 <h3>No rule changed</h3>
 <ul>
-<li><a href="#l297">297 &middot; What the checker count and the distance count</a></li>
-<li><a href="#l298">298 &middot; Where the page for your reviews is made</a></li>
-<li><a href="#l299">299 &middot; Each new rule from a landing goes to the skill writer</a></li>
-<li><a href="#l300">300 &middot; The list of the skill’s parts says more exactly when each one is opened</a></li>
-<li><a href="#l301">301 &middot; Sentences that went because the same stands elsewhere, and pointers that follow</a></li>
+<li><a href="#l298">298 &middot; What the checker count and the distance count</a></li>
+<li><a href="#l299">299 &middot; Where the page for your reviews is made</a></li>
+<li><a href="#l300">300 &middot; Each new rule from a landing goes to the skill writer</a></li>
+<li><a href="#l301">301 &middot; The list of the skill’s parts says more exactly when each one is opened</a></li>
+<li><a href="#l302">302 &middot; Sentences that went because the same stands elsewhere, and pointers that follow</a></li>
 </ul>
 </nav>
 <section id="s1" class="part">
@@ -462,7 +463,8 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">references/batch.md, “Planning it”</p>
 <p>No agent has learned Fortress, and the habits of Java and Scala mislead it. <span class="cut">The planner knows the whole field. So have it gather</span> <span class="add">Each worker sees only its own piece. The planner sees the whole, and gathers</span> for each rung what that rung has to know from the record, the specification and the library: its briefing. <span class="add">So the planner’s brief names <code>explorations/coordinator/batch-roles/planner.md</code>. That file has the planner first read all decisions, all facts at least by their openings, and the list of the open gaps, for about 200K tokens.</span> The briefing helps the worker, who need not prove that it was read. ...</p>
 <p class="where-in">references/batch.md, “Before the launch”</p>
-<p>The review of the code, the probes, then the <span class="cut">planner.</span> <span class="add">planner, by <code>batch-roles/planner.md</code>.</span></p>
+<p><span class="cut">The review of the code, the probes, then the planner.</span></p>
+<p><span class="add">The review of the code, the probes, then the planner, by <code>batch-roles/planner.md</code>. Your brief names that file and has what holds for this batch alone; the file says what that is (“What you get, and what you give back”).</span></p>
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> You said on 24 November: “I don’t like you without full record in context in landing and planning.” None of ten planners had read even the openings of all facts. Now the planner has a file of its own, which begins with that reading.</p></div>
 </section>
@@ -514,14 +516,32 @@ section.part.group > details.beside { margin-top: 22px; }
 <div class="note"><p><strong>Changed rule.</strong> The coordinator looks only at what the script could not read. Before, it added lines by hand. When a phase closes, a worker also brings the story on the revival page up to date, as you had asked on 23 November.</p></div>
 </section>
 <section id="l292" class="part item">
-<h3><span class="num">Change 292</span>The review after a batch also looks at open points, at gaps that were left, and at our remedies</h3>
+<h3><span class="num">Change 292</span>The instructions for the planner and for both reviews are files</h3>
 <div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/batch.md, “Before the launch”</p>
+<p>Fable reviews the batch record in place of the curator’s <span class="cut">reading. It gets his own words on the target and</span> <span class="add">reading, by <code>batch-roles/plan-review.md</code>. Your message gives it the record, its branch and worktree, the target, and the curator’s words that bear on it, whole and with their IDs. It</span> says first whether this is the right batch (<code>references/delegating.md</code>, “Before you send <span class="cut">somebody”). Then it edits the record, with a reason for each change.</span> <span class="add">somebody”), and then edits the record.</span> Read the diff. Its questions count as the batch record’s own. <span class="cut">Its review goes into <code>explorations/coordinator/evidence/</code>, with no line in INDEX.</span> </p>
+<p class="where-in">references/batch.md, “What you tell the post-batch reviewer”</p>
+<p><span class="add"><code>explorations/coordinator/batch-roles/after-the-batch.md</code> says what the review is for, what it looks at and what it gives back. The reviewer works by that file, so your message names it and adds only what the reviewer cannot know:</span></p>
+<p><span class="add">the batch’s number, the commit that it started from, and its landing commit;</span></p>
+<p><span class="add">the open points that you give it (“The landing”, above);</span></p>
+<p><span class="add">the folder of the run’s transcripts, and the times for the three spans of the cost: the last commit of the batch before, the end of its record landing, this launch, and the run’s last commit;</span></p>
+<p><span class="add">what is particular about this batch, such as a measurement that nobody can explain.</span></p>
+<p><span class="add">What every review has to ask goes into the file, and not into your message.</span></p>
 <p class="where-in">references/batch.md, “What the post-batch review is asked”</p>
-<p><span class="add">of each open point that you gave it, what speaks against it, or that nothing does;</span></p>
-<p><span class="add">under a heading of its own, the open rows whose fault lies in a method that the batch changed, each with who kept it and why, or, if nobody looked, who should have brought it: the plan, the briefing or the worker;</span></p>
-<p><span class="add">whether the remedies to our own process worked. The reviewer looks at each test whose time has come, and says what it shows. It names those that stay open, for the next review. <code>git log --grep '^Remedy-test:' &lt;landing commit of the batch before&gt;..</code> lists the new ones, and the last review names the open ones. It also answers each point of <code>PLAN.md</code>, “Review points”, whose time has come;</span></p>
+<p><span class="cut">The rungs were judged one by one, by agents in a hurry to land. One fresh reader looks at all of it together, and its list is what the next planner starts from. The review is <code>explorations/reviews/batch-&lt;N&gt;-review.md</code>. The record landing finds four of its sections by their headings: “The routing check”, “For the curator”, “The list for the next planning”, and one whose heading has the word “false”. As long as no file holds the reviewer’s brief, ask for:</span></p>
+<p><span class="cut">the landed changes against the decisions on record and the library’s own way;</span></p>
+<p><span class="cut">what the agents missed, by kind, and what was measured twice;</span></p>
+<p><span class="cut">each place in which a rung decides something that the compiler already decides elsewhere: how a value is represented or boxed, a mangled name, a dispatch arm, a rewrite by the class loader, the code for a <code>builtinPrimitive</code> binding. It is work for the next batch;</span></p>
+<p><span class="cut">the faults that the merged-diff review found and the repair left;</span></p>
+<p><span class="cut">the cause of each new or higher row of the checker count: the edit of a rung;</span></p>
+<p><span class="cut">for the section “For the curator”: each line of the team’s tests that a rung rewrote, before and after, since it may hide that the language now behaves otherwise; and each file outside a rung’s section that a repair touched;</span></p>
+<p><span class="cut">as the routing check: whether every open row, question and step of the batch has a home;</span></p>
+<p><span class="cut">the sentences of the skills that the landing made false;</span></p>
+<p><span class="cut">what both checks of microGPT show, compiled and under walk;</span></p>
+<p><span class="cut">how many of the agents that had a briefing opened it;</span></p>
+<p><span class="cut">the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. <code>spend.py</code> counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. <code>python3 explorations/coordinator/tools/batch-measures.py FOLDER...</code>, over this batch’s runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.</span></p>
 </div></div>
-<div class="note"><p><strong>New rule.</strong> On 29 December you asked for “a special note in the review” if somebody rewrites a method and leaves a known gap in it. The review points in <code>PLAN.md</code> are your idea of 2 January: leave a text as it is, and look after enough work whether the feared fault came. The look at our remedies is the coordinator’s.</p></div>
+<div class="note"><p><strong>Changed rule.</strong> Your word of 2 January: “And start 1 to 3.” The coordinator typed these instructions anew for each batch, and nobody but the worker saw them. Now each worker gets a file that you can read, and the coordinator types only what holds for one batch. The list that is struck here stands in the file for the review after the batch, on the page of the workers’ texts. The review also looks at the gaps that we knew of and left. On 29 December you asked for “a special note in the review” if somebody rewrites a method and leaves a known gap in it. The review points in <code>PLAN.md</code> are your idea of 2 January: leave a text as it is, and look after enough work whether the feared fault came. The look at our remedies is the coordinator’s.</p></div>
 </section>
 <section id="l293" class="part item">
 <h3><span class="num">Change 293</span>A change of a skill is written on a branch and lands after a fresh reader</h3>
@@ -674,19 +694,28 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>Changed rule.</strong> A lens is a collection of finds from our talk, such as your objections. You asked on 31 December that the lenses be documented, so that the coordinator finds them. Each now stands in a list by the question that it answers, with its command.</p></div>
 </section>
+<section id="l297" class="part item">
+<h3><span class="num">Change 297</span>A new fact goes in only if nothing else would tell a worker</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/record.md, “The pass”</p>
+<p><span class="cut">Read the report, and not only the draft.</span></p>
+<p><span class="add">Ask of a draft first what a later worker or planner would see if it were missing. If a test that fails, a message, or a comment at that place in the code would tell them, it stays out, and nobody spends a check on it. Then read the report, and not only the draft.</span></p>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> Your word of 2 January: “And start 1 to 3.” This place is for facts from probes and reviews, outside a batch. The same question stands in the workers’ texts for the facts of a batch.</p></div>
+</section>
 </section>
 <section id="s2" class="part">
 <h2>No rule changed</h2>
-<section id="l297" class="part item">
-<h3><span class="num">Change 297</span>What the checker count and the distance count</h3>
+<section id="l298" class="part item">
+<h3><span class="num">Change 298</span>What the checker count and the distance count</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/batch.md, “The checker count and the distance”</p>
 <p>Both count errors of the compiled checker on the interpreter’s library, and F-53 has their values. The checker count <span class="cut">looks at the component <code>FortressLibrary</code> and stops in each unit at the first stage that fails.</span> <span class="add">is the number of errors that a programmer is shown of the component <code>FortressLibrary</code>.</span> The distance counts every error over fourteen components, <span class="add">also one that only follows from another,</span> and has to be 0 before the <span class="cut">switch-over, the move of the compiled path onto the interpreter’s library.</span> <span class="add">switch-over.</span> Until then each gate reports both. ... The stage of the count turns the gate red in <span class="cut">three</span> <span class="add">two</span> cases: a crash that no rung announced, <span class="cut">a table without a sum, and an instrumented copy of the checker that no longer matches the source.</span> <span class="add">and a table without a sum.</span></p>
 </div></div>
 <div class="note"><p><strong>Corrected fact.</strong> Since batch 46 the checker goes on after an error. So the checker count is now the number of all errors that a programmer would see in the main component of the library.</p></div>
 </section>
-<section id="l298" class="part item">
-<h3><span class="num">Change 298</span>Where the page for your reviews is made</h3>
+<section id="l299" class="part item">
+<h3><span class="num">Change 299</span>Where the page for your reviews is made</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/skill-rewrite.md, “Changing a skill”</p>
 <p>... It stands on the page of skill drafts, under <span class="cut">“Proposed changes”.</span> <span class="add">“Waiting for your yes”.</span></p>
@@ -695,16 +724,16 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>Corrected fact.</strong> The page of before the rewrite is frozen. This page has its own source.</p></div>
 </section>
-<section id="l299" class="part item">
-<h3><span class="num">Change 299</span>Each new rule from a landing goes to the skill writer</h3>
+<section id="l300" class="part item">
+<h3><span class="num">Change 300</span>Each new rule from a landing goes to the skill writer</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/batch.md, “What the record landing leaves to you”</p>
 <p>... What you take goes to your own skill <span class="cut">writer, and lands after its cold read and the writer’s fixes</span> <span class="add">writer</span> (<code>references/skill-rewrite.md</code>). What you drop, you name with the reason, in one line of the message that carries <code>line</code>.</p>
 </div></div>
 <div class="note"><p><strong>No new rule.</strong> The half sentence on how such a rule lands went. The part on skills says it.</p></div>
 </section>
-<section id="l300" class="part item">
-<h3><span class="num">Change 300</span>The list of the skill’s parts says more exactly when each one is opened</h3>
+<section id="l301" class="part item">
+<h3><span class="num">Change 301</span>The list of the skill’s parts says more exactly when each one is opened</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">SKILL.md, “The parts”</p>
 <p>Load a part before the work that it is for. <span class="cut">The boot loads the first two.</span> </p>
@@ -717,8 +746,8 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>No new rule.</strong> The part on rewriting entries also serves for a few of them. The part on skills also serves for other texts that steer workers. The part on analysis serves for every question on how we worked.</p></div>
 </section>
-<section id="l301" class="part item">
-<h3><span class="num">Change 301</span>Sentences that went because the same stands elsewhere, and pointers that follow</h3>
+<section id="l302" class="part item">
+<h3><span class="num">Change 302</span>Sentences that went because the same stands elsewhere, and pointers that follow</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">SKILL.md, “An ask”</p>
 <p>... Why the thing exists has been looked <span class="cut">up, and a leftover makes no question.</span> <span class="add">up.</span> Then say whether the path to PLAN’s next target needs the answer. For microGPT, say which of its lines change and how fast it runs under each option.</p>
@@ -754,7 +783,6 @@ section.part.group > details.beside { margin-top: 22px; }
 <p class="where-in">references/batch.md, “The go”</p>
 <p>... What does hold up a launch is a hold, and between two runs a question on which the whole next run rests and which nobody can answer with confidence. <span class="cut">Other work goes on meanwhile.</span> </p>
 <p class="where-in">references/batch.md, “Before the launch”</p>
-<p>Fable reviews the batch record in place of the curator’s reading. It <span class="cut">gets his own words on the target and</span> says first whether this is the right batch (<code>references/delegating.md</code>, “Before you send somebody”). ... Its review goes into <code>explorations/coordinator/evidence/</code> <span class="cut">, with no line in INDEX.</span> <span class="add">.</span></p>
 <p><span class="cut">The boot note names the check-in file, <code>&lt;scratchpad&gt;/batch&lt;N&gt;/checkins.txt</code>, since the note cannot be changed from the gather on.</span></p>
 <p>... Write the arguments, the run’s ID and the ID of each armed check-in into the check-in <span class="cut">file.</span> <span class="add">file, <code>&lt;scratchpad&gt;/batch&lt;N&gt;/checkins.txt</code>, which the boot note names.</span> <code>list_triggers</code> finds a lost one.</p>
 <p class="where-in">references/batch.md, “While it runs”</p>

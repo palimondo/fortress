@@ -1,0 +1,299 @@
+<title>Changes for the workers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The texts by which the workers of a batch work, since 2 January 2027: the sentences that differ, old against new, each change with its reason.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+li > ul, li > ol { margin: .35rem 0 .2rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { columns: 2 16rem; margin: 0; }
+nav.parts li { break-inside: avoid; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+
+.sources { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.sources .label { font-weight: 700; display: block; margin-bottom: .25rem; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { margin-bottom: .3rem; max-width: none; }
+.sources code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<style>
+:root { --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8 } }
+:root[data-theme="dark"] { --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8 }
+nav.parts ul { columns: 2 16rem; margin: 0 0 .6rem; padding-left: 0; list-style: none; }
+nav.parts ul li { break-inside: avoid; }
+nav.parts h3 { font-size: .9rem; margin: .7rem 0 .2rem; color: var(--muted); }
+ol.points { padding-left: 1.6rem; }
+ol.points > li { margin-bottom: .7rem; }
+ol.points > li > p { margin: 0 0 .35rem; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+blockquote.held { margin: .3rem 0 .5rem; padding: .1rem 0 .1rem .8rem; border-left: 3px solid var(--rule); }
+blockquote.held p { margin: 0 0 .3rem; }
+blockquote.held .when { display: block; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.note { background: var(--note-bg); border-left: 3px solid var(--note-rule); padding: .5rem .75rem; margin: 0 0 .8rem; border-radius: 0 4px 4px 0; max-width: 65ch; }
+.where-in { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .7rem 0 .25rem; }
+.where-in .since { color: var(--accent); font-weight: 600; }
+.change { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .3rem 0 .5rem; }
+.change.solo { grid-template-columns: minmax(0, 1fr); }
+.change > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .55rem .75rem; min-width: 0; }
+.change .side { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: .3rem; }
+.change p, .change li { font-size: .95rem; max-width: none; }
+.change p { margin: 0 0 .4rem; }
+.change ul, .change ol { margin: 0 0 .4rem; }
+.change pre { font-family: var(--mono); font-size: .8rem; background: var(--code-bg); padding: .4rem .5rem; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; margin: .3rem 0 .5rem; }
+.cut { background: var(--cut-bg); text-decoration: line-through; text-decoration-color: var(--cut-rule); }
+.add { background: var(--add-bg); text-decoration: underline; text-decoration-color: var(--add-rule); text-underline-offset: .15em; }
+@media (max-width: 40rem) { .change { grid-template-columns: minmax(0, 1fr); } }
+section.part.item { border-top-style: dashed; }
+section.part h3 { font-size: 1.15rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+details.prior { margin: .3rem 0 .5rem; background: var(--surface); border: 1px dashed var(--rule); border-radius: 6px; min-width: 0; }
+details.prior > summary { cursor: pointer; padding: .4rem .75rem; font-family: var(--mono); font-size: .74rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+details.prior[open] > summary { border-bottom: 1px dashed var(--rule); }
+details.prior > div { padding: .55rem .75rem; }
+details.prior p, details.prior li { font-size: .95rem; max-width: none; }
+details.prior p { margin: 0 0 .4rem; }
+details.prior ul, details.prior ol { margin: 0 0 .4rem; }
+.change .where-in, details.prior .where-in { margin: .6rem 0 .2rem; }
+.change .where-in:first-child, details.prior .where-in:first-child { margin-top: 0; }
+.reasons { margin-top: .5rem; }
+.reasons p { margin: 0 0 .4rem; }
+.reasons ol, .reasons ul { margin: 0 0 .2rem; }
+.reasons li { max-width: none; }
+section.part > section.part.item { margin-top: 22px; }
+section.part > .sources { margin-top: 1.4rem; }
+.outcome { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .75rem; margin: 0 0 .7rem; max-width: 65ch; }
+.outcome strong { color: var(--accent); }
+section.part > section.part.group { margin-top: 30px; border-top-width: 2px; }
+section.part.group > h3 { font-size: 1.25rem; }
+section.part h4 { font-size: 1.05rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h4 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+section.part.group > details.beside { margin-top: 22px; }
+.change .legend::before { content: "Struck: cut. Underlined: added."; }
+.change .legend { font-weight: 400; }
+.change .legend + .where-in { margin-top: 0; }
+.add.rev { text-decoration-style: double; }
+.note.fold { border-left-style: dashed; }
+.default-mark { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: .1rem .5rem; margin: 0 0 .5rem; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; the workers’ texts &middot; 2 January 2027</p>
+<h1>Changes for the workers</h1>
+<p class="standfirst">What changed before the next batch, at your word of 2 January 2027, “And start 1 to 3.”: 5 changes in the workers’ skill, in the files of the batch’s roles and in the manual. What changed in the coordinator skill by the same word stands on <a href="https://claude.ai/artifact/1MgybQ8wDv7F9tpskFeFYC">its own page</a>.</p>
+</header>
+<nav class="parts" aria-label="Sections">
+<h2>Sections</h2>
+<ul>
+<li><a href="#s1">Changed rules</a></li>
+<li><a href="#words">Words used on this page</a></li>
+</ul>
+<h3>Changed rules</h3>
+<ul>
+<li><a href="#l1">1 &middot; A fact goes in only if nothing else would tell a worker</a></li>
+<li><a href="#l2">2 &middot; Programs look for names that are gone and for line numbers</a></li>
+<li><a href="#l3">3 &middot; What the planner gets, and what a worker’s reading list holds</a></li>
+<li><a href="#l4">4 &middot; The review of a batch’s plan has its instructions in a file</a></li>
+<li><a href="#l5">5 &middot; The review after the batch has its instructions in a file</a></li>
+</ul>
+</nav>
+<section id="s1" class="part">
+<h2>Changed rules</h2>
+<section id="l1" class="part item">
+<h3><span class="num">Change 1</span>A fact goes in only if nothing else would tell a worker</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">.claude/skills/fortress-repo/references/records.md, “Writing to the record”</p>
+<p>FACTS holds what is true of Fortress and changes what a later worker does. Whoever writes an entry asks what a later worker <span class="cut">would get wrong without it.</span> <span class="add">or planner would see if it were missing. If a test that fails, a message, or a comment at that place in the code would tell them, FACTS does not need it. It holds what nothing else would tell them in time.</span></p>
+<p><span class="cut">  If you know what a later worker would get wrong without the fact, add a clause on it. If you know of nothing, hand the fact over all the same.</span></p>
+<p><span class="add">  Add in a clause what would tell a later worker the same if FACTS did not: the test that fails, the message, the comment, or nothing that you know of. Hand the fact over in each case.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/record.md, “The pass over FACTS”</p>
+<p><span class="cut">Ask of each draft first whether a later worker or planner would do something wrong without it. If a repair has only made Fortress do what anybody expects, its test and the closed row hold that, and the draft does not go in. The same question goes to an entry whose row this batch closes: if nothing in it is needed any more, move it into its history with <code>record.py remove</code>, and say why.</span></p>
+<p><span class="add">Ask of each draft first what a later worker or planner would see if it were missing. A test that fails, a message, or a comment at that place in the code tells them by itself, and then the draft does not go in. It goes in only if nothing would tell them in time. So a repair that only makes Fortress do what anybody expects gives no entry: its test and the closed row hold that. Name what you found, as the test or the comment, and not a mistake that somebody might make: for every draft one can think of such a mistake. Your answer stands in <code>RECORD.md</code>, and not in the entry.</span></p>
+<p><span class="add">An entry whose row this batch closes is looked at too: if nothing in it is needed any more, move it into its history with <code>record.py remove</code>, and say why.</span></p>
+<p>In <code>RECORD.md</code>, under “The pass”: a line for each <span class="cut">draft that stayed out and</span> <span class="add">draft, with what would tell a worker the same, or that nothing would, and whether it went in; a line for</span> each entry that left; each entry that you wrote or changed; each sentence of your own in it, with the question that keeps it; each rule of work and each unknown term that you met, for the skill writer.</p>
+</div></div>
+<div class="note"><p><strong>Changed rule,</strong> point 1. Before, the question was what a later worker would get wrong without the fact. For that one, everybody finds an answer: at the last batch the question kept out one fact of 15. Now the worker who enters the facts has to name the test, the message or the comment that would tell a worker the same, or say that nothing would. What makes an old fact leave is unchanged.</p></div>
+</section>
+<section id="l2" class="part item">
+<h3><span class="num">Change 2</span>Programs look for names that are gone and for line numbers</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">.claude/skills/fortress-repo/references/records.md, “Writing to the record”</p>
+<p>An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself. <span class="add">In FACTS it names the method, the class or the section, since the next edit of a file makes a line number false. <code>record.py</code> refuses one.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/record.md, “The record”</p>
+<p><span class="cut"><strong>Cited lines that moved.</strong> An entry cites a place by its name, which stays true when the file changes. So look at each file that <code>git diff --name-only $BASE HEAD</code> prints. Where FACTS cites a line of it that has moved, put the method’s name in place of the number, through <code>python3 explorations/coordinator/tools/record.py set</code>. For code that is in no method, name the class, and in the specification the section.</span></p>
+<p><span class="add"><strong>Names that are gone.</strong> An entry of FACTS cites a place by its name: the method, for code in no method the class, in the specification the section. So a rung that renames or removes something makes entries false that no report names. <code>python3 explorations/coordinator/tools/names-gone.py --now $BASE HEAD</code> lists the entries, as they stand now, that name something which <code>$BASE</code> had and <code>HEAD</code> has not. Put the name of today into each, or correct the sentence that no longer holds, through <code>python3 explorations/coordinator/tools/record.py set</code>. Run it again at the end. An entry that it still lists names the old thing on purpose, and <code>RECORD.md</code> says why. The head of the script says which names it does not see.</span></p>
+</div></div>
+<div class="note"><p><strong>Changed rule,</strong> point 2. The worker who enters the facts runs a program that lists the facts which name something that the batch has removed or renamed. The program that writes FACTS refuses a line number. The 45 facts that still had one now name the method, the object or the section. The search for moved lines by hand is gone.</p></div>
+</section>
+<section id="l3" class="part item">
+<h3><span class="num">Change 3</span>What the planner gets, and what a worker’s reading list holds</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">explorations/coordinator/climb-batch-workflow.md, “Preparing a batch record”</p>
+<p><span class="cut">The planner builds each rung’s briefing as in-context learning: the agents were not trained on Fortress, and the language was never finished (the <code>coordinator</code> skill’s <code>references/batch.md</code>, “Planning it”). A briefing holds what the rung has to know: the facts of FACTS.md that its task needs; the decisions and earlier rulings it rests on, its ledger rows, with the open ones of the files that it edits (<code>ledger.py find --defects --cites FILE --all</code>), the specification’s sections whole by their headings, the notes on the subject by section, and the library code that is the precedent. Process positions and harness facts stay out, because the roles’ files and the skill carry them. Where to look for faults in a finished patch is told to the skeptic alone, never in the text that the worker reads too: at climb batch 46 the workers did the skeptic’s search, and three quarters of their time went into it. Each key goes through <code>facts-extract.sh --check</code> on the base, every key matching exactly one place. Each carries one line on why it is there. The planner marks the <code>checks</code> sub-list: the decisions and rows the checks need, and the sections and precedent code they compare against.</span></p>
+<p>An Opus planning worker drafts <code>CLIMB-BATCH-&lt;n&gt;.md</code> <span class="cut">. Its brief names <code>batch-roles/planner.md</code>.</span> <span class="add">by <code>batch-roles/planner.md</code>, which also says what a rung’s briefing holds.</span> A Fable reviewer edits it in place <span class="add">by <code>batch-roles/plan-review.md</code>,</span> with one reason per change. ...</p>
+<p class="where-in">explorations/coordinator/batch-roles/planner.md, “What you do with it”</p>
+<p><span class="add"><strong>Each rung’s briefing.</strong> A rung’s worker was not trained on Fortress, and the habits of other languages mislead it. So its list names what it has to know, and nothing else:</span></p>
+<p><span class="cut">Each rung’s briefing. It holds facts, decisions, rows of the gap ledger, sections of the specification and code of the library. The manual, <code>explorations/coordinator/climb-batch-workflow.md</code>, “Preparing a batch record”, has the whole list. For the facts, go</span> <span class="add">the facts that its task needs. Go</span> through the openings with the <span class="cut">rung’s task in mind. Pick</span> <span class="add">task in mind, and pick</span> those without which its worker would go wrong, for example by building on a form that does not run. Read each of them whole, since an opening leaves out the limits, and give by number those that still belong <span class="cut">there.</span> <span class="add">there;</span></p>
+<p><span class="add">the decisions that it rests on;</span></p>
+<p><span class="add">its rows of the gap ledger, with the open ones of the files that it edits (<code>python3 explorations/coordinator/tools/ledger.py find --defects --cites FILE --all</code>);</span></p>
+<p><span class="add">the specification’s sections, whole, by their headings;</span></p>
+<p><span class="add">the notes on the subject, by section;</span></p>
+<p><span class="add">the library code that is the precedent.</span></p>
+<p><span class="add">What holds for every rung, such as how to test and commit, stays out: the roles’ files and the skill have it. Each key goes through <code>facts-extract.sh --check</code> on the base, and matches exactly one place. Mark those that the skeptic reads too, the <code>checks</code>: the decisions and rows that the checks need, and the sections and the code that they compare against.</span></p>
+<p><span class="add">Where a finished patch may have faults is the skeptic’s to find. So the section, which the worker reads too, does not say where to look. In one batch it did, and the workers spent three quarters of their time on the skeptic’s search.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/planner.md, “What you get, and what you give back”</p>
+<p><span class="add">Your brief has what holds for this batch alone:</span></p>
+<p><span class="add">its target, and the curator’s words that bear on it;</span></p>
+<p><span class="cut">Your brief names the target of the batch. It also names</span> what was prepared for you: the review of the code that has to change, the probes’ <span class="cut">reports,</span> <span class="add">reports and finished patches with their branches,</span> and the post-batch review of the batch <span class="cut">before.</span> <span class="add">before;</span></p>
+<p><span class="add">what stays out of it, and why.</span></p>
+<p><span class="add">Work on a branch of your own, <code>wip/plan-&lt;N&gt;</code> from <code>origin/main</code>, in a worktree of your own, since others write in the main tree. Build nothing and run no suite, unless your brief asks for it. Commit by named paths, and push the branch as you finish a part.</span></p>
+<p>You give back the batch record, <code>explorations/coordinator/CLIMB-BATCH-&lt;N&gt;.md</code>, with the fields of each rung. The <span class="cut">manual</span> <span class="add">manual, <code>explorations/coordinator/climb-batch-workflow.md</code>,</span> says what they hold, in <span class="cut">the section above</span> <span class="add">“Preparing a batch record”</span> and in “The manifest and the scatter”. <code>explorations/coordinator/batch-roles/every-role.md</code>, “What you may decide”, tells a question for the curator from one that the sources settle.</p>
+<p><span class="add">Your final message, at most 4,000 characters in plain words, has:</span></p>
+<p><span class="add">each rung in one line, with what a Fortress programmer or the next step gains by it;</span></p>
+<p><span class="add">which rungs can start now, and which wait for something;</span></p>
+<p><span class="add">what you left out, and why;</span></p>
+<p><span class="add">the estimate in tokens, from what the last runs wrote;</span></p>
+<p><span class="add">every decision that you took and that the curator might want to take.</span></p>
+</div></div>
+<div class="note"><p><strong>Changed rule,</strong> point 3. The planner’s instructions stood in four places, and one of them was typed anew for each batch. Now they stand in this file, and only what holds for one batch is typed. The list of what a worker reads first came over from the manual.</p></div>
+</section>
+<section id="l4" class="part item">
+<h3><span class="num">Change 4</span>The review of a batch’s plan has its instructions in a file</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “The reviewer of a batch’s plan”</p>
+<p><span class="add">A batch is planned and not launched. Its plan is the batch record, and the curator, who directs the project, does not read it whole: you read it in the curator’s place. A worker takes its section for true. So what is wrong there costs hours, and is often seen only when it has landed.</span></p>
+<p><span class="add">Load <code>fortress-repo</code> first. Your message gives the record, its branch and worktree, the target that the batch is planned for, and the curator’s words that bear on it.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “First: is it the right batch?”</p>
+<p><span class="add">Hold the record against the target and the curator’s words, and not against its own account of them. What brings the project nearer to the target, and what is only easy to take up? What did the curator ask for that is not in it?</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “Then each rung”</p>
+<p><span class="add">Judge with the code and the specification in front of you, not from the record’s words. Look hardest at the steps that somebody read and nobody tried.</span></p>
+<p><span class="add">Is what it calls wrong really wrong? Is what it calls right settled by the text that it cites?</span></p>
+<p><span class="add">Would the way that it names work at that place? Is a step larger than it says, or does it still need a design?</span></p>
+<p><span class="add">Does a step act against a decision of the curator, or take one that is the curator’s? <code>explorations/coordinator/tools/facts-extract.sh 'P-190'</code> prints a decision. The record lists the choices that it made: is one missing, or put wrongly?</span></p>
+<p><span class="add">Do two rungs change one method or one behaviour after all?</span></p>
+<p><span class="add">Does something that will be refused from now on stand in the library, in the team’s tests or demos, or in microGPT? A search answers much of that.</span></p>
+<p><span class="add">Is a probe’s work done twice, or left lying though it is ready?</span></p>
+<p><span class="add">What will most likely turn the gate red, and what would prevent it for little?</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/plan-review.md, “What you do with a finding”</p>
+<p><span class="add">Where the evidence settles it, correct the record in place, in its own plain words. Each change has its reason in your review. Everything else stays a finding. After your edits run the manifest’s commands again, which the record’s section on how it is run names. Build nothing and run no suite: other work shares the machine.</span></p>
+<p><span class="add">Write your review to <code>explorations/coordinator/evidence/climb-batch-&lt;N&gt;-fable-review.md</code>, without a line in INDEX. Sort it by what each finding needs: corrected; to be decided by the coordinator before the launch; the curator’s. Commit both by their paths and push the branch.</span></p>
+<p><span class="add">Your final message, at most 3,500 characters: whether the batch can start as it stands now, what you changed, what the coordinator has to decide, and what is truly the curator’s, each in two plain sentences.</span></p>
+</div></div>
+<div class="note"><p><strong>New file,</strong> point 3. Fable reviews each plan, as you ordered. The questions are those that the coordinator typed for the plan of climb batch 45.</p></div>
+</section>
+<section id="l5" class="part item">
+<h3><span class="num">Change 5</span>The review after the batch has its instructions in a file</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">explorations/coordinator/batch-roles/after-the-batch.md, “The reviewer after the batch”</p>
+<p><span class="add">A batch has landed. Its rungs were judged one by one, by agents in a hurry to land. You are the one fresh reader who looks at all of it together. Your list is what the next planner starts from. And from you the curator, who answers for this tree and rarely sees its code, learns what the batch brought and what is wrong with it. You change nothing but your own report.</span></p>
+<p><span class="add">Load <code>fortress-repo</code> first. Your message gives the batch’s number, the commit that it started from and the one that it landed at, the points that were left open, the folder of the run’s transcripts, the times for the cost, and what is particular about this batch.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/after-the-batch.md, “What to read”</p>
+<p><span class="add">The plan, <code>explorations/coordinator/CLIMB-BATCH-&lt;N&gt;.md</code>.</span></p>
+<p><span class="add">The record of the run, <code>explorations/compile-ladder/climb-batch-&lt;N&gt;/RECORD.md</code>, with the judges’ rulings and the repairs beside it, and the gate’s tables in <code>gate/</code>.</span></p>
+<p><span class="add">Each rung’s <code>REPORT.md</code> and <code>SKEPTIC.md</code>.</span></p>
+<p><span class="add">The last review in <code>explorations/reviews/</code>, for its form and not for its answers.</span></p>
+<p><span class="add">You may build and run small programs, at most two at a time, in a worktree of your own or against the builds that stand. Run no whole suite: the gate has run them.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/after-the-batch.md, “What to look at”</p>
+<p><span class="add">The landed changes against the decisions on record and the library’s own way.</span></p>
+<p><span class="add">Of each open point that your message gives, what speaks against it, or that nothing does.</span></p>
+<p><span class="add">What the agents missed, by kind, and what was measured twice.</span></p>
+<p><span class="add"><strong>What was on record and did not reach a worker.</strong> Take each fault that a skeptic, a judge, the gate or you found, and each wrong way that a worker went. Did an entry of FACTS already say it? Name the entry, and who should have found it: the planner, who gives each worker a list to read first, or the worker, which also searches the record by itself. If it stood on the list and was not used, say that.</span></p>
+<p><span class="add">Under a heading of its own, the open rows whose fault lies in a method that the batch changed, each with who kept it and why, or, if nobody looked, who should have brought it: the plan, the briefing or the worker.</span></p>
+<p><span class="add">Each place in which a rung decides something that the compiler already decides elsewhere: how a value is represented or boxed, a mangled name, a dispatch arm, a rewrite by the class loader, the code for a <code>builtinPrimitive</code> binding. It is work for the next batch.</span></p>
+<p><span class="add">The faults that the review of the merged change found and the repair left.</span></p>
+<p><span class="add">The cause of each new or higher row of the checker count: the edit of a rung.</span></p>
+<p><span class="add">What both checks of microGPT show, compiled and under walk.</span></p>
+<p><span class="add">The sentences of the skills that the landing made false.</span></p>
+<p><span class="add">As the routing check: whether every open row, question and step of the batch has a home.</span></p>
+<p><span class="add">Whether the remedies to our own process worked. Look at each test whose time has come, and say what it shows. Name those that stay open, for the next review. <code>git log --grep '^Remedy-test:' &lt;landing commit of the batch before&gt;..</code> lists the new ones, and the last review names the open ones. Answer also each point of <code>explorations/coordinator/PLAN.md</code>, “Review points”, whose time has come.</span></p>
+<p><span class="add">The cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. <code>explorations/coordinator/tools/spend.py</code> counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. <code>python3 explorations/coordinator/tools/batch-measures.py FOLDER...</code>, over this batch’s runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.</span></p>
+<p class="where-in">explorations/coordinator/batch-roles/after-the-batch.md, “What you give back”</p>
+<p><span class="add"><code>explorations/reviews/batch-&lt;N&gt;-review.md</code>, with its line in INDEX. Write plainly, for a reader who was not there. It begins with ten lines: what the batch brought, what is wrong with it, and what the curator has to know.</span></p>
+<p><span class="add">The record landing finds four sections by their headings, so they have to be there: “The routing check”, “The list for the next planning”, one whose heading has the word “false”, for the sentences of the skills, and “For the curator”. The last one holds also each line of the team’s tests that a rung rewrote, before and after, since it may hide that the language now behaves otherwise, and each file outside a rung’s section that a repair touched.</span></p>
+<p><span class="add">Commit both files by their paths on <code>main</code> and push. Others commit text there too, so fetch first and never force. Your final message is the short form, under 500 words, with the commit.</span></p>
+</div></div>
+<div class="note"><p><strong>New file,</strong> point 3. The list came over from the coordinator skill, and the rest was typed for climb batches 45 and 46. One question is new: which fact on file did not reach a worker, and who should have found it, the planner or the worker. It takes the place of the question how many workers opened their list.</p></div>
+</section>
+</section>
+<section id="words" class="part">
+<h2>Words used on this page</h2>
+<dl class="gloss">
+<dt>you</dt><dd>In a sentence of these texts, the worker who reads it. In the reasons, you, the curator.</dd>
+<dt>draft</dt><dd>Fact that a worker hands over. Another worker, the record’s writer, decides whether it goes into FACTS, and words it.</dd>
+<dt>briefing</dt><dd>List of facts, decisions, gaps and sections that the planner gives a worker to read first.</dd>
+<dt>batch record</dt><dd>Plan of a batch, with a section for each of its changes.</dd>
+<dt>finished patch</dt><dd>Change that a probe has built and tried before the batch.</dd>
+<dt>skeptic</dt><dd>Worker that attacks another worker’s change, and mends it.</dd>
+<dt>base</dt><dd>Commit from which a batch starts.</dd>
+<dt>FACTS, POSITIONS, gap ledger</dt><dd>Three files of the record: the facts of the tree, your decisions, and the known gaps, a row each.</dd>
+<dt>clarity workflow</dt><dd>Workflow that rewrites an entry of the record so that it reads on its own.</dd>
+<dt>batch, rung</dt><dd>Set of changes to the tree that are planned together; and one change of a batch.</dd>
+<dt>gather, gate</dt><dd>Stage of a batch that merges the rungs; and full check of the merged tree.</dd>
+</dl>
+</section>
+</div>
+<script>
+document.querySelectorAll('section.part').forEach(function (sec) {
+  var h = sec.querySelector(':scope > h2, :scope > h3, :scope > h4');
+  if (!h) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sel';
+  b.setAttribute('aria-label', 'Select this section to have it read aloud');
+  h.appendChild(b);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = document.createRange();
+    r.setStart(h, 0);
+    var src = sec.querySelector(':scope > details.old, :scope > .reasons, :scope > .sources');
+    if (src) r.setEndBefore(src); else r.setEnd(sec, sec.childNodes.length);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  });
+});
+</script>

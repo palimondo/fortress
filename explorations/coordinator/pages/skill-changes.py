@@ -153,6 +153,10 @@ WORDS = [('coordinator', 'Coordinating session. The skill speaks to it, so in a 
     ('clarity workflow', 'Workflow that rewrites an entry of the record so that it reads on its own.'), ('batch, rung', 'Set of changes to the tree that are planned together; and one change of a batch.'),
     ('gather, gate', 'Stage of a batch that merges the rungs; and full check of the merged tree.'), ('record landing', 'Workflow that brings the record and the workers\' skill in line after a batch.'),
     ('lens', 'Collection of finds from our talk, such as your objections or our agreements.')]
+if WORKERS: WORDS = [('you', 'In a sentence of these texts, the worker who reads it. In the reasons, you, the curator.'),
+    ('draft', 'Fact that a worker hands over. Another worker, the record\'s writer, decides whether it goes into FACTS, and words it.'),
+    ('briefing', 'List of facts, decisions, gaps and sections that the planner gives a worker to read first.'), ('batch record', 'Plan of a batch, with a section for each of its changes.'),
+    ('finished patch', 'Change that a probe has built and tried before the batch.'), ('skeptic', 'Worker that attacks another worker\'s change, and mends it.'), ('base', 'Commit from which a batch starts.')] + WORDS[6:10]
 CARD = '<section id="l%d" class="part item">\n<h3><span class="num">Change %d</span>%s</h3>\n%s\n<div class="note">%s</div>\n</section>\n'
 def cards(groups, ps): return ''.join('<section id="%s" class="part">\n<h2>%s</h2>\n%s</section>\n' % (a, t, ''.join(CARD % (i['n'], i['n'], inline(i['title']), change(i, ps), ''.join('<p>%s</p>' % inline(w) for w in i['why'])) for i in g)) for a, t, g in groups)
 def words(): return '<section id="words" class="part">\n<h2>Words used on this page</h2>\n<dl class="gloss">\n%s</dl>\n</section>\n</div>\n' % ''.join('<dt>%s</dt><dd>%s</dd>\n' % (w, inline(m)) for w, m in WORDS)
