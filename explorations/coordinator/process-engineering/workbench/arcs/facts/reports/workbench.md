@@ -50,7 +50,7 @@ You wanted a workflow that repeats after each batch what had worked in October. 
 
 On that day the coordinator had the file shortened again. It showed you a sample of the new texts, but it put five of the twelve parts into the file before you had judged the sample. You refused them, and the old text was restored. Too much meaning was lost. Some facts had been cut because the workers' skill says the same, but the skill is written from the facts. [a-cut-without-a-yes, 2eb68b05-8293, 41d5414f-5012]
 
-On 25 December your questions led back to the instruction of September, and it was changed. A worker who found out nothing now writes "none". Another worker enters the facts. This worker asks whether somebody would go wrong without the fact, and asks again when the gap is closed. In batch 46 six old facts left the file, and only one of 15 new ones was refused. But the workers of that batch had begun with the old instruction. The next batch will be the first to start with the new one. [asked-whether-anybody-needs-it]
+On 25 December your questions led back to the instruction of September, and it was changed. A worker who found out nothing now writes "none". Another worker enters the facts. This worker asks whether somebody would go wrong without the fact, and asks again when the gap is closed. In batch 46 two old facts left the file for this reason, four were merged into others, and only one of 15 new ones was refused. But the workers of that batch had begun with the old instruction. The next batch will be the first to start with the new one. [asked-whether-anybody-needs-it]
 
 ## How a fact reaches a worker
 
