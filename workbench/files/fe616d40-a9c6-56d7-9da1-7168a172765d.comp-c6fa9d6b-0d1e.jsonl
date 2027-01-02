@@ -43,3 +43,29 @@
 {"id": "4039a355-c92d", "file": "explorations/coordinator/PLAN.md", "version": "d1f845ccc936", "how": "searched", "part": "46-46", "words": "next-steps-2026-12-31"}
 {"id": "4039a355-c92d", "file": "explorations/coordinator/INDEX.md", "version": "dc7fcb328944", "how": "searched", "part": "807-811 825-828", "words": "next-steps-2026-12-31"}
 {"id": "4b75af97-13ab", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "d5771c5ef37d", "how": "searched", "part": "5-5 30-31 33-33 35-35 59-59, filtered", "words": "fresh reader\\|cold read"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/batch-roles/record.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "Your answer stands in\\|list of step 7"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/batch-roles/record.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "^7\\.\\|names-gone"}
+{"id": "4dac3343-656b", "file": ".claude/skills/coordinator/references/record.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "missing"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/batch-roles/after-the-batch.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "already say"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/batch-roles/planner.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "Build nothing\\|You give back\\|Split a row\\|was prepared for you"}
+{"id": "4dac3343-656b", "file": ".claude/skills/fortress-repo/references/records.md", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "lets you write FACTS\\|refuses one"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/batch-roles/plan-review.md", "tree": "fortress-step4", "how": "read", "part": "part"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/tools/record-landing/routing.md", "tree": "fortress-step4", "how": "read", "part": "35-35"}
+{"id": "4dac3343-656b", "file": "explorations/coordinator/tools/names-gone.py", "tree": "fortress-step4", "how": "searched", "part": "5-5 14-14 17-17 21-21 30-30 43-44 46-46 48-48 83-83 94-94 122-122 130-131", "words": "somewhere else in the tree"}
+{"id": "b2b5ee09-9d75", "file": "explorations/coordinator/batch-roles/planner.md", "tree": "fortress-step4", "how": "read", "part": "38-50"}
+{"id": "b2b5ee09-9d75", "file": ".claude/skills/coordinator/references/batch.md", "tree": "fortress-step4", "how": "searched", "part": "1-1 26-26 35-35 40-40 48-48 50-50", "words": "Planning it"}
+{"id": "b2b5ee09-9d75", "file": ".claude/skills/coordinator/references/batch.md", "tree": "fortress-step4", "how": "searched", "part": "1-1 26-26 35-35 40-40 48-48 50-50", "words": "\"Planning it\"\\|^## The go"}
+{"id": "b2b5ee09-9d75", "file": "explorations/coordinator/batch-roles/record.md", "tree": "fortress-step4", "how": "read", "part": "28-34, filtered"}
+{"id": "b2b5ee09-9d75", "file": "explorations/coordinator/process-engineering/next-steps-2026-12-31/two-asks.md", "version": "2a8c40862bd0", "how": "searched", "part": "1-1 35-35 48-48 50-50 52-52 54-57 59-63 65-65 69-74", "words": "two-asks\\|703"}
+{"id": "b2b5ee09-9d75", "file": "explorations/coordinator/process-engineering/next-steps-2026-12-31/two-asks.md", "version": "2a8c40862bd0", "how": "read", "part": "part, filtered"}
+{"id": "24d34413-50a2", "file": "explorations/coordinator/pages/skill-changes-since.md", "version": "de7fd737fa00", "how": "searched", "part": "6-6 184-184", "words": "Ask of a draft first"}
+{"id": "24d34413-50a2", "file": "explorations/coordinator/pages/worker-changes-since.md", "version": "383716ec1854", "how": "read"}
+{"id": "42bc0026-08cb", "file": "explorations/coordinator/pages/skill-changes-since.md", "version": "de7fd737fa00", "how": "searched", "part": "6-6 187-187", "words": "^# "}
+{"id": "42bc0026-08cb", "file": "explorations/coordinator/pages/worker-changes.html", "version": "ef06b28b4e9c", "how": "read", "part": "1-5, filtered"}
+{"id": "42bc0026-08cb", "file": "explorations/coordinator/pages/worker-changes.html", "version": "ef06b28b4e9c", "how": "searched", "part": "1-5", "words": "title>"}
+{"id": "63f3d9d9-9573", "file": "explorations/coordinator/pages/skill-changes.py", "version": "893ef2b4e60f", "how": "read", "part": "29-29"}
+{"id": "63f3d9d9-9573", "file": "explorations/coordinator/tools/record-landing/README.md", "version": "f2175f870d75", "how": "searched", "part": "29-29", "words": "only at the curator's yes"}
+{"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "d5771c5ef37d", "how": "searched", "part": "35-35 37-37, filtered", "words": "only at the curator's yes"}
+{"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/sources.md", "version": "df7a9417c5d8", "how": "searched", "part": "486-486 488-488 491-491 495-495 497-497 504-504 560-560 614-614 800-800, filtered", "words": "only at the curator's yes"}
+{"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "d5771c5ef37d", "how": "searched", "part": "35-35 37-37, filtered", "words": "fortress-repo changes\\|page of .fortress-repo"}
+{"id": "63f3d9d9-9573", "file": ".claude/skills/coordinator/references/sources.md", "version": "df7a9417c5d8", "how": "searched", "part": "486-486 488-488 491-491 495-495 497-497 504-504 560-560 614-614 800-800, filtered", "words": "fortress-repo changes\\|page of .fortress-repo"}
