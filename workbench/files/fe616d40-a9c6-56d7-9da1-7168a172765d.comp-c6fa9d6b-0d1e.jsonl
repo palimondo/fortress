@@ -12,3 +12,11 @@
 {"id": "b06f8541-056b", "file": "explorations/coordinator/PLAN.md", "version": "309e8274c760", "how": "read", "part": "part, filtered"}
 {"id": "b06f8541-056b", "file": "explorations/coordinator/HELD.md", "version": "71c6b7f966e2", "how": "read", "part": "part, filtered"}
 {"id": "5ba1d392-6d62", "file": ".claude/skills/coordinator/references/delegating.md", "version": "88f1c7504055", "how": "loaded"}
+{"id": "c9c0c3e0-0e6c", "file": "explorations/coordinator/process-engineering/workbench/arcs/plain.md", "version": "10a2a2b7463e", "how": "read", "part": "part"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/final.md", "version": "370e37dfddca", "how": "read", "part": "1-700 bytes"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/final.md", "version": "43d14da201cb", "how": "searched", "part": "1-2 4-4 6-6, filtered", "words": "^#"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "c047aace1eb5", "how": "searched", "part": "1-1 3-3 5-5 7-7 9-9 11-11 13-13 15-15 17-17 19-19 21-21, filtered", "words": "^#"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/final.md", "version": "43d14da201cb", "how": "read", "part": "1-600 bytes"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/reports.py", "version": "0c3b616cd266", "how": "read", "part": "1-30"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/README.md", "version": "2a7de011e01d", "how": "searched", "part": "27-27 45-45 70-70 77-77 94-94 97-97", "words": "correction\\|wrong\\|three errors\\|mended"}
+{"id": "37444f6b-8177", "file": "explorations/coordinator/process-engineering/workbench/arcs/facts/reports/workbench.md", "version": "c047aace1eb5", "how": "read", "part": "part"}
