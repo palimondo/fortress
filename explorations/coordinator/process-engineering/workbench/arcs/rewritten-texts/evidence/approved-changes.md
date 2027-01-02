@@ -6,6 +6,8 @@
 
 **The count.** The page holds 111 changes. 93 stand. 13 stand in part. Four were replaced at his word. One is gone, and that was not his word.
 
+**Since then,** on the same day: ten of these 14 are back in the texts, and four are left as they are, each with its reason. The line below each says which. That was the coordinator's judgement, by his words first.
+
 **How it was judged.** By what somebody does who has only today's text, and not by whether a like word occurs. So a change stands if another sentence leads to the same act. The texts: the three skills with their parts, the files of the batch's roles, the batch's manual, and the briefs under `tools/`. Each quotation under D was compared with its file by a script. Whether a sentence asks for the same is one reader's judgement, and nobody has checked it a second time.
 
 **How the parts were lost.** Eleven of the 13 went on 25 December with the rewriting (`91fccf8516`), and one more, 168, was bent there. 149 was cut on 31 December. On 25 December the writer got each rule's purpose and not its sentence, and the changes from 103 on were not marked as approved, since he had read only up to 102, and 148.
@@ -17,39 +19,53 @@
   - Today, `references/batch.md`, "The landing": "They hold back no push", and "It goes to him as a question."
   - **What is done differently:** every batch is on GitHub before the review has read it. He hears of such a point afterwards.
   - On 28 December he ordered that everybody pushes at once: "do as I told you the first time" (`ea18ec58-cb7c`). That no batch is held for any reason was the coordinator's decision, and the coordinator told him so that day at 10:15: "This part was our decision, not yours" (`2690c2f0-13d0`). No answer of his was found. It went with `87e8b75d30`.
+  - **Mended:** `batch.md`, "The workflow": "If a rung's worker or skeptic reports a step that cannot be undone, or that acts against a decision of his, the run ends before the gather." (`f5620febdf`)
 
 ## B. In part, the weightiest first
 
 - **149, a line of microGPT's three programs.** The sign of a decision of weight was "a line of its three programs, its speed or its readability". Today it is "the speed or the readability of its three programs" (`SKILL.md`, "The curator's role and decisions").
   - **Done differently:** a changed line that reads as well and runs as fast lands first, and he sees it afterwards. Before, it came to him first.
   - Cut on 31 December, with the reason that his yes of 14 October names speed and readability alone (`42d5d100-f3c3`). But by the page's own account he had approved the wording with "a line" in December, when the third program came in and he said "all the same things should apply" (`7be91ca3-2f65`, 8 December). He gave leave to land that day's changes and to look afterwards (`ffec0ad4-8e19`). The old and the new words stand in `next-steps-2026-12-31/who-decides-what-old-and-new.md`, and the list of that evening, `skills-settled.md`, does not name this one.
+  - **Mended:** `SKILL.md`, "The curator's role and decisions": "touches microGPT: a line of its three programs, its speed or its readability;" (`f5620febdf`)
 - **168, an ask that he put off is not put again until he calls for it.** Today: "Remind him when something consequential would otherwise land without him." (`SKILL.md`, "An ask")
   - **Done differently:** a question that he put off can come back by itself.
   - The old rule rests on "I will tell you when to launch the Climb Batch Planner. We are discussing how to make it, so stop pushing." (`3749da5c-7181`, 8 December). The new one rests on his words of 22 December, which speak of questions with a default and not of those that he put off: "you should try to get my attention" (`a29df3ec-5539`). He was told on 25 December, 10:20 (`d31a0a21-af37`). No answer was found.
+  - **Left as it is, 2 January:** the old sentence never had his yes, it landed for his review. Today's keeps his word of 8 December, that his pace holds, and adds his later one of 22 December, that nothing of weight should land without him. He can take it back.
 - **236, a clone does the work of which only the answer is needed.** The rule stands. Missing is its case for past words: a small thing out of the talk, such as one exchange, is fetched by a clone, which knows the words that are meant. Today: "a search in past talk" goes to "a fresh worker" (`SKILL.md`, "The standing goal").
   - **Done differently:** for one exchange a new worker starts, which has to be told what is looked for. By the coordinator's own count such a worker wrote 144K to 540K tokens, and a clone 16K to 59K (`references/sources.md`, "a small fetch of past words goes to a copy"). A message whose ID is known is just printed.
   - On 24 December he wrote "Look it up in your clone." (`e85a693c-fc18`)
   - Another piece was taken back at his word: the hook that stopped the second tool call. He said of the new one "I guess it's worth a try, since the previous iteration of the hook proved ineffective." (`41a8b9f0-803a`, 25 December)
+  - **Mended:** `delegating.md`, "Before you send somebody": "A clone fetches a small thing from the talk, such as one exchange, because it knows which words you mean." (`f5620febdf`)
 - **153, a comparison of models gets nothing of what a model lacked or was criticised for.** Today: "So whatever would tell it the answer stays out, in a design, a review and the trial of a model alike" (`references/delegating.md`, "When you write the brief"). Missing: that P-190 stays out then, and that the coordinator holds the reports against what was kept back.
   - **Done differently:** two other sentences now ask for the opposite. What has been "decided" belongs into the brief, and P-190 stands on the list of what "a brief on design has to know". So a model can again be handed the rule on which it is being tried.
+  - **Mended:** `delegating.md`, "When you write the brief": "In a comparison of models, leave out what one of them lacked or did badly before, and each decision that points to it, such as P-190." (`f5620febdf`)
 - **158, a report names each option that P-193 rules out.** Today the coordinator does it: "If you pass on an option that a decision rules out, name the decision with it." (`SKILL.md`, "The standing goal") P-193 stands among the decisions that a brief on design has to know.
   - **Done differently:** a review or a probe is not asked to say it, and the three signs of such an option stand only in P-193 itself. If the coordinator misses it, nobody has said it.
+  - **Mended:** `fortress-repo`, `records.md`, "What every report holds": "If you offer an option by which a program could see how a value is stored, say that P-193 rules it out." (`f5620febdf`)
 - **152, a probe that gives a named library function a fast path says so in its report.** Today the writer of the fact has to say it (`references/record.md`, "What an entry is").
   - **Done differently:** the probe is not asked which build did this, nor which general change would give every program the same. Whoever writes the fact has to find it out. `fortress-repo` has a worker say in general which build its fact covers.
+  - **Mended:** `fortress-repo`, `records.md`, "What every report holds": "If a probe of yours holds one, say where, and which general change would give every program the same, or that you know none." (`f5620febdf`)
 - **228, a design starts from what the team built, and two designs are compared as working code.** That the team comes first stands, and that a third worker compares both "once both are built to the same point" (`references/delegating.md`, "Before you send somebody"). Missing: when to build two at all, namely when the evidence and the three principles don't decide between them.
   - **Done differently:** such a choice can reach him as an ask on paper, without both having run.
+  - **Mended:** `delegating.md`, "Before you send somebody": "If the evidence and the three principles do not decide between two designs, have each built as working code to the same point, and have a third worker try both on the same cases." (`f5620febdf`)
 - **171, a rule of his binds at once, and its wording goes to the skill writer before the next compaction.** That stands. Missing: a change that waits for his yes is put to him in the chat with its exact words too. Today: "One that waits for it (below) goes on the page of skill drafts with its exact words, by a worker, and you put the question in the chat." (`references/skill-rewrite.md`, "The method")
   - **Done differently:** to read the words that he says yes to, he has to open the page.
+  - **Left as it is, 2 January:** it never had his yes either. On 31 December he asked for such changes on the page: "why aren't you showing them to me as a diff in the artifact on the page with proposed changes?" (`ffec0ad4-8e19`) And by "An ask", the question in the chat still has to hold what he needs to decide.
 - **215, where a report goes that another report draws on, and what its worker commits.** The first half stands: into an `evidence/` folder, with no line in INDEX (`fortress-repo`, `references/records.md`). Missing: "Do not tell it to commit only its report either".
   - **Done differently:** a brief can again say "commit only that file". Then the report's line in INDEX is missing until the next boot finds the gap.
+  - **Mended:** `delegating.md`, "While it works, and after": "None says "commit only your report" either, because the worker also commits the report's line in INDEX." (`f5620febdf`)
 - **108, a reader's flag whose fix would be a list of cases.** The rule stands: "A flag is a question about the text, and no order to add to it." Missing in `references/skill-rewrite.md`: how a reader is started as a headless session, with `FORTRESS_HEADLESS=1` and a new session ID.
   - **Done differently:** a worker that gets only this part starts it without them, as once happened, and the model check can raise a false alarm on his phone. `references/delegating.md` has both, and the coordinator reads that at each boot.
+  - **Mended:** `skill-rewrite.md`, "The method": "If the reader is a headless session, start it as `references/delegating.md`, "Ways to start a worker", says: with `FORTRESS_HEADLESS=1` and a session ID of its own." (`f5620febdf`)
 - **140, PLAN's phases are rewritten before another batch is planned.** That stands, and so does the review-queue item for each new question. Missing: in the turn of his decision, the boot note's next question is exchanged if another one now comes first.
   - **Done differently:** the note names the older question until it is written anew before the next compaction. That matters only if the session is lost before.
+  - **Mended:** `SKILL.md`, "The record: what goes where": "If another question comes first now, put its number into the boot note in the same turn." (`f5620febdf`)
 - **127, when the coordinator reads `road.md`.** Two occasions are missing in the list of the parts: a plan to make the workers' commands faster, and a failure that is to become a batch's target.
   - **Done differently:** with such a plan nobody is sent to the rule. But its two decisions, P-148 and P-150, are read at each boot.
+  - **Left as it is, 2 January:** ours. Both decisions behind it, P-148 and P-150, are read at each boot, and "an obstacle that is to go into PLAN" covers the failure.
 - **124, a consolidation of FACTS runs piece by piece, each piece tested on its decisions.** The pieces, the test with two readers on each side and the order of landing stand (`references/consolidation.md`, "A consolidation"). Missing: 20 to 32 entries in a piece. Today: "The README has the size of a piece", and that says "about ten entries".
   - **Done differently:** pieces of ten, so two to three times as many runs and tests.
+  - **Left as it is, 2 January:** ours. The number stood in two texts and differed. The one that the workflow's own README gives has stayed.
 
 ## C. Replaced at his word
 
