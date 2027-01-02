@@ -72,3 +72,7 @@
 {"id": "a45afd9b-b561", "file": "explorations/coordinator/process-engineering/workbench/arcs/design.md", "version": "4b58a710b0c8", "how": "read"}
 {"id": "785fd8c1-7bc7", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "2946a35eedf6", "how": "read", "part": "part, filtered"}
 {"id": "785fd8c1-7bc7", "file": "explorations/coordinator/process-engineering/workbench/arcs/evidence/subjects/answer.md", "version": "b0410caea01f", "how": "read", "part": "1-2500 bytes"}
+{"id": "3f1ab5c9-9f44", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/b9gqxdfni.txt", "how": "read"}
+{"id": "13ab5828-1752", "file": "explorations/coordinator/process-engineering/workbench/arcs/evidence/sample-boot.yaml", "version": "b4a891720397", "how": "read"}
+{"id": "2c6b68d7-b912", "file": "explorations/coordinator/process-engineering/workbench/arcs/DESIGN.md", "version": "2c06854aba9b", "how": "read"}
+{"id": "3775dac4-2c8f", "file": "explorations/coordinator/process-engineering/workbench/arcs/reports.py", "version": "8187cd3e8c45", "how": "searched", "part": "16-20", "words": "arc-design\\|TEXTS = "}
